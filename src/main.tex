@@ -1,0 +1,234 @@
+\documentclass[a4paper,draft,USenglish]{lipics-like}
+
+\usepackage{amsmath,amsthm}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fixme,datetime}
+\usepackage{cleveref}
+\usepackage{paralist}
+\usepackage[a4paper,margin=2.5cm,top=3cm]{geometry}
+
+%%% Please use define.org for macros.
+\input{define.orgtex}
+
+%%%%%%%%%%%% Please use \xxnote, \xxwarning, \xxerror with xx = your initials
+\FXRegisterAuthor{cb}{cbc}{CBC}
+\FXRegisterAuthor{mc}{amc}{MC}
+\FXRegisterAuthor{cp}{cpc}{CP}
+\FXRegisterAuthor{hs}{hsc}{HSC}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+
+\title{A Stab at the Dot-Depth Hierarchy}
+
+\author{Corentin Barloy}{Universit\'ee de Lille, France}{barloy@uni-lille.fr}{}{}
+
+\author{Michaël Cadilhac}{DePaul University, USA}{michael@cadilhac.name}{https://orcid.org/0000-0001-9828-9129}{}
+
+\author{Charles Paperman}{Universit\'ee de Lille,
+  France}{paperman@uni-lille.fr}{}{}
+
+\author{Howard Straubing}{Boston College, USA}{straubing@bc.edu}{}{}
+
+\authorrunning{C. Barloy, M. Cadilhac, C. Paperman, H. Straubing}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  We make an attempt at improving a thing or two from the literature.
+\end{abstract}
+
+\label{toc}
+\setcounter{tocdepth}{5}
+\tableofcontents
+
+\newpage
+
+\begin{proposition}\label{expansion-pairs}
+  Let \(N\) be an expansion of a monoid \(M\).  The set of \bV_pairs of \(M\) can be
+  computed from the set of \bV_pairs of \(N\).
+\end{proposition}
+
+\begin{definition}
+  Let \(M\) be a monoid and \(E \subseteq M^2\).  The set \(E\) is \bV_tight if for every
+  \((e, u), (e, v) \in E,\) with \(e\) idempotent, and every \((w, e)\) a \bV_pair of
+  \(M\), it holds that \((e, uwv) \in E\).  A tuple \((e, u, v, w)\) that satisfies the
+  hypotheses but not the conclusion (i.e., \((e, uwv) \notin E\)) is said to be
+  \bV_loose for \(E\).
+\end{definition}
+
+\emph{Approach and vocabulary.}  We show that there is a property of monoids
+called \bV_\emph{stable} for which the following holds:
+\begin{compactitem}
+\item Every monoid is \bOne_stable (trivially);
+\item If a monoid \(M\) is \bV_stable, we can compute an expansion of \(M\) that is
+  \(\pol(\dual(\bV))\)_stable (\Cref{v-stable-to-w-stable}).
+\item If a monoid \(M\) is \bV_stable, we can compute its
+  \(\pol(\dual(\bV))\)_pairs from its \bV_pairs (\Cref{stable-climb}).
+\end{compactitem}
+Together with \Cref{expansion-pairs}, this implies the decidability of the
+dot-depth hierarchy.
+
+In the following, we let \(\bW = \pol(\dual(\bV))\).
+
+\section{Stability: Definition and propagation}
+
+\begin{definition}
+  A monoid \(M\) is \emph{\bV_stable} iff for every morphism
+  \(\mu\colon M \to N\), every \bV_pair \((u, e)\) of \(M\) with \(e\) idempotent, and every
+  \((v, x) \in \mu(u) \times \mu(e)\) such that \((v, x)\) is a \bV_pair of
+  \(N\), it holds that \((v, x^\omega)\) is also a \bV_pair of \(N\).
+\end{definition}
+
+\begin{proposition}
+  Being stable is closed under expansion: If \(M\) is a \bV_stable monoid and \(N\)
+  is an expansion of \(M\), then \(N\) is also \bV_stable.
+\end{proposition}
+\begin{proof}
+\begin{verbatim}
+  Ca se voit car si tu as M -> N -> Q une sequence de morphisme relationnelle
+  avec M V-stable, alors une paire (u,e) se relève en une paire (v,x) dans Q qui
+  redescend dans M en une paire (y, e') avec e' idempotents et donc (v,x^w) est
+  une paire.
+\end{verbatim}
+\end{proof}
+
+\begin{theorem}\label{v-stable-to-w-stable}
+  If \(M\) is a \bV_stable monoid, it admits a computable expansion that is
+  \bW_stable.
+\end{theorem}
+\begin{proof}
+\begin{verbatim}
+On montre le Théorème en construisant une expansion basé sur l'idée suivante:
+
+La congruence de M* va deviner pour un mot u donné tout les decoupage u1u2...un
+tel qu'il existe une W-paire (vi,ui) et associé au découpage la valeur de
+v1...vn dans M.
+
+Autrement dit, tout les relèvement par les W-paire d'un mot donné. On prends un
+raffinement commun de M et de cette congruence. On montre que c'est W-stable.
+\end{verbatim}
+\end{proof}
+
+\section{Expansions of stable monoids and witnesses of missing pairs}
+
+\begin{definition}[\(E\)-expansion of \(M\)]
+  Let \(M\) be a monoid and \(E \subseteq M^2\).  Write \(\rho_E\) for the function from
+  \(M\) to \(2^M\) defined by:
+  \[\rho_E(x) = \{y \mid (x, y) \in E\}.\]
+  Extend \(\rho_E\) into a morphism from \(M^*\) to \((2^M)^*\) and define \(M_E\) to be
+  the image under canonical morphisms of the graph of \(\rho_E\), that is:
+  \[M_E = \{(\pi_M(x), \pi_{2^M}(Y)) \mid x \in M^* \land Y = \rho_E(x) \}.\]
+  %
+  We call \(M_E\) the \emph{\(E\)-expansion of \(M\)} and write \(p_i\),
+  \(i = 1,2\), for the projection on the \(i\)-th component for elements of \(M_E\).
+\end{definition}
+
+\begin{lemma}
+  Let \(M\) be a \bV_stable monoid.  For any \bV_pair \((u, e)\) of \(M\), there is a
+  pair of profinite words \((t, s)\) such that:
+  \begin{itemize}
+  \item \(s\) is idempotent,
+  \item \(t \leq_\bV s\),
+  \item \(\hat{\pi_M}(t) = u, \hat{\pi_M}(s) = e\).
+  \end{itemize}
+\end{lemma}
+\begin{proof}
+\begin{verbatim}
+NOTE: Charles changed the order On relève (u, e) dans le profinis et on note x
+<=_W s mais x n'est pas a priori pas idempotent.  On montre qu'on peut faire se
+relèvement avec t idempotent.
+
+
+On énumère tout les monoides finis de M1,...., Mn, ...., (avec |M| generateurs)
+On considère P_i, le monoides obtenus comme expansion de M raffinée par tous ces
+monoides jusqu'au rang i.
+
+Par construction, tout les monoides de Mj avec j<= i sont un quotient de P_i et
+P_i est une expansion de M.
+
+On relève chaque (w_i, e_i) en une une séquence t_i <=_W s_i
+
+On extrait par compacité une limite a t_i et s_i qu'on nomme t et s. Par
+construction, t_i s'envoie sur un idempotent pour tous les monoides M_j avec j<=
+i et par passage a la limite, t s'envoie sur un idempotent pour tout monoide. On
+ne peut donc pas distinguer t et t^2 par un monoides finis et donc t = t^2.
+\end{verbatim}
+\end{proof}
+
+Consider a \bV_stable monoid and a subset \(E\) of its \bW_pairs.  If \(E\) has a
+\bV_loose tuple, but [[magical thing about the expansion]], then that tuple
+actually witnesses a valid \bW_pair not appearing in \(E\):
+\begin{proposition}
+  Let \(M\) be a \bV_stable monoid and \(E\) be a set of \bW_pairs.  Let
+  \((e,u,v,w)\) be \bV_loose for \(E\).  If there is a \bV_pair \((w', e')\) of
+  \(M_E\) with \(e'\) idempotent such that \(p_1(w') = w, p_1(e') = e\) and \(u, v \in
+  p_2(e')\), then \((e, uwv)\) is a \bW_pair of \(M\).  Such a pair is said to be
+  \emph{implicit in}  \(E\).
+\end{proposition}
+\begin{proof}
+\begin{verbatim}
+M_E est V-stable et Par le lemme précédent on peut relever (w', e'), M_E en
+t=t^2 <=_V s dans le profinis.
+
+Les mots de M* qui s'envoie sur e' peuvent se décomposer tous en un nombre borné
+d'application de E comme morphisme. (Voire protoproof pour le détail).
+
+Donc pour chaque élément u dans la preimage de e', il existe u0 e0 u1 .... up
+avec p borné telque p(e') = pi_M(u0 E(e0) u1 ...)  avec ei idempotent.
+
+Cette propriété s'etends au profinis par compacité et donc t = t0 e0 t1 ... up
+
+Pour chaque y dans E(e_i) il existe un relevement profinis de (e_i, y) en E_y
+=>_W y
+
+Et on associe a e_i le produit de tout les E_y ce qui donne un element E_i
+profinis.
+
+On applique le morphisme qui a e_i associe E_i a t et s et on obtient t'<=_Vs'
+par le lemme de substitution (voir protoproof).  Par ailleurs l'image d'un
+idempotent par un morphisme est idempotent donc t' = t'^2
+
+On remarqu'on peut obtenir une preimage profinis de u et de v en appliquant U et
+V tel que U <=_W t' et V<=_W t'.
+
+Pour ca, on utilise la substitution idoine appliqué qui permet d'obtenir u et v.
+
+On conclut car t' >=_W t' s' t' par l'equation et t' s' t' >=_W U s' V.
+\end{verbatim}
+\end{proof}
+
+\begin{lemma}
+  The only product-closed set of \bW_pairs that is \bV_tight is the whole set of
+  \bW_pairs.
+\end{lemma}
+\begin{proof}
+  From tight draft.
+\end{proof}
+
+\begin{theorem}\label{stable-climb}
+  Let \(M\) be a \bV_stable monoid and \(E\) be the set of trivial pairs induced by
+  the \bV_pairs of \(M\).  Iteratively add to \(E\) all of its implicit pairs, until
+  no more pairs are added.  The resulting set is precisely the set of \bW_pairs
+  of \(M\).
+\end{theorem}
+\begin{proof}
+\begin{verbatim}
+On fait ca comme dans le draft par induction sur les forets de factorisations
+mais sur N (= E_M) et pas sur M.
+
+Le cas intéressant est celui des idempotents et ce qu'on obtient est exactement
+le cas d'application de la proposition précédente. Il faut utiliser la
+saturation de N pour l'étape inductive.
+\end{verbatim}
+\end{proof}
+
+\bibliographystyle{plainurl}
+\bibliography{bib}
+\end{document}
+
+%%% Local Variables:
+%%% ispell-local-dictionary: "en_US"
+%%% TeX-master: t
+%%% End:
