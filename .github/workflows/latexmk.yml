@@ -10,7 +10,17 @@ jobs:
         uses: yegor256/latexmk-action@0.8.0
         with:
           packages: amsmath
-      - name: Upload PDF file
+      - name: Upload current version
+        uses: bxb100/action-upload@main
+        with:
+          provider: webdav
+          provider_options: |
+            endpoint=${{ secrets.DAV_ENDPOINT }}
+            username=${{ secrets.DAV_USER }}
+            password=${{ secrets.DAV_PASSWD }}
+            root=/webdav/
+            include: '_build/*.pdf'
+      - name: Create artifact
         uses: actions/upload-artifact@v3
         with:
           name: PDF
