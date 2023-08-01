@@ -120,6 +120,7 @@ In the following, we let \(\bW = \pol(\dual(\bV))\).
 \end{verbatim}
 \end{proof}
 
+
 \begin{theorem}\label{v-stable-to-w-stable}
   If \(M\) is a \bV_stable monoid, it admits a computable expansion that is
   \bW_stable.
@@ -140,17 +141,35 @@ raffinement commun de M et de cette congruence. On montre que c'est W-stable.
 \section{Expansions of stable monoids and witnesses of missing pairs}
 
 \begin{definition}[\(E\)-expansion of \(M\)]
-  Let \(M\) be a monoid and \(E \subseteq M^2\).  Write \(\rho_E\) for the function from
-  \(M\) to \(2^M\) defined by:
-  \[\rho_E(x) = \{y \mid (x, y) \in E\}.\]
-  Extend \(\rho_E\) into a morphism from \(M^*\) to \((2^M)^*\) and define \(M_E\) to be
-  the image under canonical morphisms of the graph of \(\rho_E\), that is:
-  \[M_E = \{(\pi_M(x), \pi_{2^M}(Y)) \mid x \in M^* \land Y = \rho_E(x) \}.\]
-  %
-  We call \(M_E\) the \emph{\(E\)-expansion of \(M\)} and write \(p_i\),
-  \(i = 1,2\), for the projection on the \(i\)-th component for elements of \(M_E\).
+  Let \(M\) be a monoid and \(E \subseteq M^2\).  We will see \(2^M\) as a monoid with product
+  \(XY = \{xy \mid x \in X, y \in Y\}\) and \(M \times 2^M\) as a monoid with componentwise
+  product.
+
+  Define \(\rho_E\) for the function from \(M\) to \(M \times 2^M\) defined by:
+  \[\rho_E(x) = (x, \{y \mid (x, y) \in E\}),\]
+  and extend \(\rho_E\) into a morphism from \(M^*\).  We define \(M_E\) to be the monoid
+  \(\rho_E(M^*)\) and call it the \emph{\(E\)-expansion of \(M\)}.  We write
+  \(p_i\), \(i = 1,2\), for the projection on the \(i\)-th component for elements of
+  \(M_E\).  Note that we have \(\pi_M = p_1 \circ \rho_E\).
 \end{definition}
 
+\begin{fact}\label{metopairs}
+  Let \(M\) be a monoid and \(E \subseteq M^2\) be a monoid under pairwise product.  For any
+  \((x, Y) \in M_E\) and \(y \in Y\), we have \((x, y) \in E\).
+\end{fact}
+\begin{proof}
+  Let \((x, Y) \in M_E\), and consider \(w \in M^*\) such that
+  \(\rho_E(w) = (x, Y)\).  The fact is shown by induction on the length of
+  \(w\).  If \(w = \eps\), then \(\rho_E(w) = (1_M, \{1_M\})\) and the fact holds.  If
+  \(w \in M\) (i.e., \(w\) is of length 1), then \(Y = \{y \mid (x, y) \in E\}\) and the fact
+  holds.  Finally, if \(w = uv\), write \(\rho_E(u) = (x_u, Y_u)\) and
+  \(\rho_E(v) = (x_v, Y_v)\).  Let \(y \in Y = Y_uY_v\), we can write
+  \(y = y_uy_v\) with \(y_u \in Y_u, y_v \in Y_v\).  The induction hypothesis implies
+  that \((x_u, y_u), (x_v, y_v) \in E\), and by closure under product,
+  \((x_ux_v, y_uy_v) = (x, y) \in E\), concluding the proof.
+\end{proof}
+
+\begin{comment}
 \begin{lemma}
   Let \(M\) be a \bV_stable monoid.  For any \bV_pair \((u, e)\) of \(M\), there is a
   pair of profinite words \((t, s)\) such that:
@@ -182,7 +201,8 @@ i et par passage a la limite, t s'envoie sur un idempotent pour tout monoide. On
 ne peut donc pas distinguer t et t^2 par un monoides finis et donc t = t^2.
 \end{verbatim}
 \end{proof}
-
+\end{comment}
+  
 Consider a \bV_stable monoid and a subset \(E\) of its \bW_pairs.  If \(E\) has a
 \bV_loose tuple, but [[magical thing about the expansion]], then that tuple
 actually witnesses a valid \bW_pair not appearing in \(E\):
@@ -193,7 +213,7 @@ actually witnesses a valid \bW_pair not appearing in \(E\):
   p_2(e')\), then \((e, uwv)\) is a \bW_pair of \(M\).  Such a pair is said to be
   \emph{implicit in} \(E\).
 \end{proposition}
-\begin{proof}
+\begin{proof}OKGO
 \begin{verbatim}
 M_E est V-stable et Par le lemme précédent on peut relever (w', e'), M_E en
 t=t^2 <=_V s dans le profinis.
@@ -246,14 +266,12 @@ On conclut car t' >=_W t' s' t' par l'equation et t' s' t' >=_W U s' V.
   we ought to prove the converse.   We start by showing
   that the idempotents of \(M_F\) are ``closed'' under product with \bV_pairs of
   \(M_F\) in the following sense:
-  \begin{lemma}
-    Let \(e\) be an idempotent of \(M_F\) and \(u, v \in p_2(e)\).  For any \bV_pair \((w,
-    e)\) of \(M_F\), it holds that \(up_1(w)v \in p_2(e)\).
-  \end{lemma}
+  \begin{lemma}\label{technical}
+    For any \bV_pair \((w, e)\) of \(M_F\), with \(e \in M_F\) idempotent, and any \(u, v
+    \in p_2(e)\), it holds that \(up_1(w)v \in p_2(e)\).
+  \end{lemma}OKGO
   \begin{proof}
 \begin{verbatim}
-Formulation originale:
-N = M_F ici
 Si on a un mot t de M* qui s'envoie sur e' idempotent de N et u,v dans la p(e'),
 alors pour toute V-paire (w',e') de N et w sa projection dans M, on a que uwv
 dans p(e')
@@ -281,30 +299,31 @@ Pour conclure, on remarque que N est un quotient de ce Ni avec le p associé
 \end{verbatim}
   \end{proof}
 
-  We are now going to show that for every \bW_pair \((x, y)\) of \(M\): (P1) there
-  is an element \(x' \in M_F\) such that \(p_1(x') = x\) and \(y \in p_2(x')\), and (P2)
-  \((x, y) \in F\).  This is showed by induction on the decomposition depth of a
-  mono-type \(u \in \hat{M^*}\) such that \(\hat{\pi_M}(u) = x\).
+  We will prove this statement: for every \(u \leq_\bW v\) with
+  \(u, v \in \hat{M^*}\), it holds that
+  \(\hat{\pi_M}(v) \in p_2(\hat{\rho_F}(u))\).  The proof is then concluded as follows:
+  write \(x = \pi_M(u)\) and \(y = \pi_M(v)\), the statement implies that there is a set
+  \(Y\) such that \((x, Y) \in M_F\) and \(y \in Y\), and \Cref{metopairs} asserts that
+  \((x, y) \in F\), showing that \(F\) contains every \bW_pair of \(M\).
 
-  If \(u\) has binary type: [same as tightness].
+  Let then \(u \leq_\bW v\) with \(u, v \in \hat{M^*}\), we show by induction that
+  \(\hat{\pi_M}(v) \in p_2(\hat{\rho_F}(u))\).  The induction is on the
+  \(\rho_F\)-decomposition depth of \(u\).
+
+  If \(u\) has binary type: [...] such that \(u' \leq_\bW v'\) and
+  \(u'' \leq_\bW v''\).  We can use the induction hypothesis on each pair, showing
+  that \(\hat{\pi_M}(v') \in p_2(\hat{\rho_F}(u'))\) and
+  \(\hat{\pi_M}(v') \in p_2(\hat{\rho_F}(u''))\).  We then have:
+  \[\hat{\pi_M}(v) = \hat{\pi_M}(v')\hat{\pi_M}(v'') \in
+  p_2(\hat{\rho_F}(u'))p_2(\hat{\rho_F}(u'')) = p_2(\hat{\rho_F}(u)).\]
 
   If \(u\) has idempotent type: [same as tightness up to] \(u_1 \leq_\bW v_1\), \(u_2
-  \geq_\bV v_2\), \(u_3 \leq_\bW v_3\).  By induction hypothesis (P2), we have that
-  \((u_i, v_i)\)
-\begin{verbatim}
-Par ailleurs par induction la projection dans M de (u1,v1) et de (un,vn)
-appartiennent a F et l'image de v1 et v2 sont dans p(e).
-
-On a alors: (e,u,v,w) qui se releve (w',e') et u, v dans p(e') avec u [v] la
-projection de v1 [vn] dans M, e [e'] la projection de ui dans M [M_F] et w la
-projection de v' dans N.
-
-Par hypothèse, on a bien que la projection dans M donne la paire (e, uwv) qui
-est F par construction.
-
-Par le lemme precedant on a l'hypothèse d'induction qui se propage
-effectivement.
-\end{verbatim}
+  \geq_\bV v_2\), \(u_3 \leq_\bW v_3\).  By induction hypothesis, we have that
+  \(\hat{\pi_M}(v_1), \hat{\pi_M}(v_3) \in p_2(e)\).  Since \((\hat{\rho_F}(v_2),
+  \hat{\rho_F}(u_2)) = (\hat{\rho_F}(v_2), e)\) is a \bV_pair of \(M_F\),
+  \Cref{technical} directly implies that
+  \(\hat{\pi_M}(v_1)\hat{\pi_M(v_2)}\hat{\pi_M(v_3)} = \hat{\pi_M}(v)\) is in \(p_2(e) =
+  p_2(\hat{\rho_F}(u))\), concluding the proof.
 \end{proof}
 
 \bibliographystyle{plainurl}
