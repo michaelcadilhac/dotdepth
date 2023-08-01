@@ -15,8 +15,11 @@ jobs:
         with:
           root_file: src/main.tex
       - name: Rename document
+        shell: bash
         run: |
-          mv _build/main.pdf dotdepth.$(date -Iseconds | sed 's/-[^-]*$//').${{ github.sha }}.pdf
+          ls -la
+          date -Iseconds
+          cp _build/main.pdf dotdepth.$(date -Iseconds | sed 's/-[^-]*$//').${{ github.sha }}.pdf
       - name: Upload current version
         uses: bxb100/action-upload@main
         with:
