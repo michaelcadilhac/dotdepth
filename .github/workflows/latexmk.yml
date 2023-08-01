@@ -16,7 +16,7 @@ jobs:
           root_file: src/main.tex
       - name: Rename document
         run: |
-          mv /build/_build/main.pdf /build/_build/dotdepth.$(date -Iseconds | sed 's/-[^-]*$//').${{ github.sha }}.pdf
+          mv _build/main.pdf dotdepth.$(date -Iseconds | sed 's/-[^-]*$//').${{ github.sha }}.pdf
       - name: Upload current version
         uses: bxb100/action-upload@main
         with:
@@ -26,7 +26,7 @@ jobs:
             username=${{ secrets.DAV_USER }}
             password=${{ secrets.DAV_PASSWD }}
             root=/dotdepth/
-          include: '_build/*.pdf'
+          include: '*.pdf'
       - name: Create artifact
         uses: actions/upload-artifact@v3
         with:
