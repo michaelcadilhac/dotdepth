@@ -120,7 +120,6 @@ In the following, we let \(\bW = \pol(\dual(\bV))\).
 \end{verbatim}
 \end{proof}
 
-
 \begin{theorem}\label{v-stable-to-w-stable}
   If \(M\) is a \bV_stable monoid, it admits a computable expansion that is
   \bW_stable.
@@ -169,55 +168,34 @@ raffinement commun de M et de cette congruence. On montre que c'est W-stable.
   \((x_ux_v, y_uy_v) = (x, y) \in E\), concluding the proof.
 \end{proof}
 
-\begin{comment}
-\begin{lemma}
-  Let \(M\) be a \bV_stable monoid.  For any \bV_pair \((u, e)\) of \(M\), there is a
-  pair of profinite words \((t, s)\) such that:
-  \begin{itemize}
-  \item \(s\) is idempotent,
-  \item \(t \leq_\bV s\),
-  \item \(\hat{\pi_M}(t) = u, \hat{\pi_M}(s) = e\).
-  \end{itemize}
-\end{lemma}
-\begin{proof}
-\begin{verbatim}
-NOTE: Charles changed the order On relève (u, e) dans le profinis et on note x
-<=_W s mais x n'est pas a priori pas idempotent.  On montre qu'on peut faire se
-relèvement avec t idempotent.
 
-
-On énumère tout les monoides finis de M1,...., Mn, ...., (avec |M| generateurs)
-On considère P_i, le monoides obtenus comme expansion de M raffinée par tous ces
-monoides jusqu'au rang i.
-
-Par construction, tout les monoides de Mj avec j<= i sont un quotient de P_i et
-P_i est une expansion de M.
-
-On relève chaque (w_i, e_i) en une une séquence t_i <=_W s_i
-
-On extrait par compacité une limite a t_i et s_i qu'on nomme t et s. Par
-construction, t_i s'envoie sur un idempotent pour tous les monoides M_j avec j<=
-i et par passage a la limite, t s'envoie sur un idempotent pour tout monoide. On
-ne peut donc pas distinguer t et t^2 par un monoides finis et donc t = t^2.
-\end{verbatim}
-\end{proof}
-\end{comment}
-  
-Consider a \bV_stable monoid and a subset \(E\) of its \bW_pairs.  If \(E\) has a
-\bV_loose tuple, but [[magical thing about the expansion]], then that tuple
-actually witnesses a valid \bW_pair not appearing in \(E\):
+The following proposition asserts that any \bV_pairs \((t, e)\) of \(M_E\), with
+\(e\) idempotent, can be lifted to profinite words \(u_t \leq_\bV u_e\), at the same
+time as any \bW_pair mentioned in \(p_2(e)\):
 \begin{proposition}\label{implicit}
-  Let \(M\) be a \bV_stable monoid and \(E\) be a set of \bW_pairs.  Let
-  \((e,u,v,w)\) be \bV_loose for \(E\).  If there is a \bV_pair \((w', e')\) of
-  \(M_E\) with \(e'\) idempotent such that \(p_1(w') = w, p_1(e') = e\) and \(u, v \in
-  p_2(e')\), then \((e, uwv)\) is a \bW_pair of \(M\).  Such a pair is said to be
-  \emph{implicit in} \(E\).
+  Let \(M\) be a \bV_stable monoid and \(E\) be a set of \bW_pairs of \(M\).  For any
+  \bV_pair \((t, e)\) of \(M_E\) with \(e\) idempotent, and any
+  \(m, n \in p_2(e)\), there are profinite words
+  \(u_e, u_m, u_n, u_t \in \hat{M^*}\) such that:
+  \begin{compactitem}
+  \item
+    \(e = \hat{\rho_E}(u_e), m = \hat{\rho_E}(u_m), n = \hat{\rho_E}(u_n), t =
+    \hat{\rho_E}(u_t)\);
+  \item \(u_e^2 = u_e\);
+  \item \(u_t \leq_\bV u_e\);
+  \item \(u_e \leq_\bW u_m, u_n\).
+  \end{compactitem}
 \end{proposition}
-\begin{proof}OKGO
-\begin{verbatim}
-M_E est V-stable et Par le lemme précédent on peut relever (w', e'), M_E en
-t=t^2 <=_V s dans le profinis.
+\begin{proof}
+  Since \(M\) is \cV_stable, so is \(M_E\).  Thus for any \bV_pair \((t, e)\) of
+  \(M_E\) with \(e\) idempotent, there are profinite words \(u_t \leq_\bV u_e\) with
+  \(u_e\) idempotent and \(\hat{\rho_E}(u_t) = t, \hat{\rho_E}(u_e) = e\).
 
+  \begin{fact}
+    Let \(w \in M^*\) such that \(\rho_E(w) = e\).  
+  \end{fact}
+
+\begin{verbatim}
 Les mots de M* qui s'envoie sur e' peuvent se décomposer tous en un nombre borné
 d'application de E comme morphisme. (Voire protoproof pour le détail).
 
@@ -272,6 +250,22 @@ On conclut car t' >=_W t' s' t' par l'equation et t' s' t' >=_W U s' V.
   \end{lemma}OKGO
   \begin{proof}
 \begin{verbatim}
+Pour toute V-paire (u,e) tout relevement e' de e, il existe u' relevement de u,
+(u', e') est une V-paire.
+
+V-sature => expansion V-sature
+
+     _____ injectif quelconque
+M -> N -> Q
+
+(u', e') de V-paire N, on montre releve dans Q
+
+=> (u, e) dans M, applique V-saturation de M.
+
+--------------------------------------------------------------------------------
+
+Pour tout relevement de (u,e) -> (u', e') est aussi une V-paire.  
+
 Si on a un mot t de M* qui s'envoie sur e' idempotent de N et u,v dans la p(e'),
 alors pour toute V-paire (w',e') de N et w sa projection dans M, on a que uwv
 dans p(e')
@@ -283,6 +277,7 @@ Mi. A priori, les Mi sont autonomes les uns des autres. Appelons ca les Ni. On
 leur associe une fonction pi comme pour les Mi qu'on étend aux mots de M*.
 
 On remarque que pour un mot de M* fixée la fonction pi est croissante.
+
 
 
 Si on a un mot t de M* qui pour toute V-paire (w',e') de N et w sa projection
