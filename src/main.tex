@@ -1,4 +1,4 @@
-\documentclass[a4paper,draft,USenglish]{lipics-like}
+\documentclass[a4paper,USenglish]{lipics-like}
 
 \usepackage{amsmath,amsthm}
 \usepackage{amssymb}
@@ -50,11 +50,13 @@
 Except for the free monoids and the profinite monoids, all (ordered) monoids in
 this work are finite, and we omit explicitly mentioning it.
 
+\subsection{Pairs and their propagation to expansions}
+
 We use the term \emph{monoid expansion} more loosely than Rhodes~(e.g.,
-in~\cite{journals/ijac/RhodesS12}), but with the same
-intention: expansions describe systematic ways of enriching a monoid with more
-information.  Formally, for \(N\) to be an expansion of \(M\), we will only require
-that there be a surjective morphism \(N \to M\).
+in~\cite{journals/ijac/RhodesS12}), but with the same intention: expansions
+describe systematic ways of enriching a monoid with more information.  Formally,
+for \(N\) to be an expansion of \(M\), we will only require that there be a
+surjective morphism \(N \to M\).
 
 Let \(M\) be a monoid and \cV be a variety of ordered monoids.  A pair
 \((m, n) \in M^2\) is a \emph{\cV_pair} if there are profinite words
@@ -64,17 +66,19 @@ Let \(M\) be a monoid and \cV be a variety of ordered monoids.  A pair
 
 \begin{proposition}
   For any monoid \(M\) and variety \cV:
-  \begin{itemize}
+  \begin{compactitem}
   \item The pairwise product of \cV_pairs is a \cV_pair.
   \item If \(N\) is an expansion of \(M\), the \cV_pairs of \(M\) are exactly the
     projection of the \cV_pairs of \(N\) into \(M\).
-  \end{itemize}
+  \end{compactitem}
 \end{proposition}
 
 \begin{corollary}\label{expansion-pairs}
   Let \(N\) be an expansion of a monoid \(M\).  The set of \bV_pairs of \(M\) can be
   computed from the set of \bV_pairs of \(N\).
 \end{corollary}
+
+\subsection{Tightness}
 
 \begin{definition}
   Let \(M\) be a monoid and \(E \subseteq M^2\).  The set \(E\) is \bV_tight if for every
@@ -84,8 +88,10 @@ Let \(M\) be a monoid and \cV be a variety of ordered monoids.  A pair
   \bV_loose for \(E\).
 \end{definition}
 
-\emph{Approach and vocabulary.}  We show that there is a property of monoids
-called \bV_\emph{stable} for which the following holds:
+\subsection{Proof structure}
+
+We show that there is a property of monoids called \bV_\emph{stable} for which
+the following holds:
 \begin{compactitem}
 \item Every monoid is \bOne_stable (trivially);
 \item If a monoid \(M\) is \bV_stable, we can compute an expansion of \(M\) that is
@@ -100,32 +106,49 @@ In the following, we let \(\bW = \pol(\dual(\bV))\).
 
 \section{Stability: Definition and propagation}
 
+
 \begin{definition}
-  A monoid \(M\) is \emph{\bV_stable} iff for every morphism
-  \(\mu\colon M \to N\), every \bV_pair \((u, e)\) of \(M\) with \(e\) idempotent, and every
-  \((v, x) \in \mu(u) \times \mu(e)\) such that \((v, x)\) is a \bV_pair of
-  \(N\), it holds that \((v, x^\omega)\) is also a \bV_pair of \(N\).
+  A monoid \(M\) is \emph{\bV_stable} if for any \bV_pair \((m, e)\) of \(M\) with
+  \(e\) idempotent, there is a pair of profinite words
+  \(u_m, u_e \in \hat{M^*}\) such that:
+  \begin{compactitem}
+  \item \(\hat{\pi_M}(u_m) = m, \hat{\pi_M}(u_e) = e\),
+  \item \(u_e^2 = u_e\),
+  \item \(u_m \leq_\bV u_e\).
+  \end{compactitem}
 \end{definition}
 
-\begin{proposition}
+\begin{remark}
+  We elected to express the previous definition using \(\hat{M^*}\) and
+  \(\pi_M\), it should be noted that any surjective morphism would have led to the
+  same definition.  More precisely, a monoid \(M\) is \bV_stable iff for any
+  \bV_pair \((m, e)\) of \(M\) with \(e\) idempotent and any surjective morphism
+  \(\rho\colon T^* \to M\), there are profinite words \(u_m, u_e \in \hat{T^*}\) such that:
+  \begin{inparaitem}
+  \item \(\hat{\rho}(u_m) = m, \hat{\rho}(u_e) = e\),
+  \item \(u_e^2 = u_e\),
+  \item \(u_m \leq_\bV u_e\).
+  \end{inparaitem}
+\end{remark}
+
+\begin{proposition}\label{stable-preserved-by-exp}
   Being stable is closed under expansion: If \(M\) is a \bV_stable monoid and \(N\)
   is an expansion of \(M\), then \(N\) is also \bV_stable.
 \end{proposition}
 \begin{proof}
-\begin{verbatim}
+\begin{roughsketch}
   Ca se voit car si tu as M -> N -> Q une sequence de morphisme relationnelle
   avec M V-stable, alors une paire (u,e) se relève en une paire (v,x) dans Q qui
-  redescend dans M en une paire (y, e') avec e' idempotents et donc (v,x^w) est
+  redescend dans M en une paire (y, e') avec e' idempotents et donc (v,x omega) est
   une paire.
-\end{verbatim}
+\end{roughsketch}
 \end{proof}
 
 \begin{theorem}\label{v-stable-to-w-stable}
   If \(M\) is a \bV_stable monoid, it admits a computable expansion that is
   \bW_stable.
 \end{theorem}
-\begin{proof}
-\begin{verbatim}
+\begin{roughsketch}
 On montre le Théorème en construisant une expansion basé sur l'idée suivante:
 
 La congruence de M* va deviner pour un mot u donné tout les decoupage u1u2...un
@@ -134,8 +157,7 @@ v1...vn dans M.
 
 Autrement dit, tout les relèvement par les W-paire d'un mot donné. On prends un
 raffinement commun de M et de cette congruence. On montre que c'est W-stable.
-\end{verbatim}
-\end{proof}
+\end{roughsketch}
 
 \section{Expansions of stable monoids and witnesses of missing pairs}
 
@@ -154,13 +176,13 @@ raffinement commun de M et de cette congruence. On montre que c'est W-stable.
 
 \begin{fact}\label{metopairs}
   Let \(M\) be a monoid and \(E \subseteq M^2\) be a monoid under pairwise product.  For any
-  \((x, Y) \in M_E\) and \(y \in Y\), we have \((x, y) \in E\).
+  \(m \in M_E\) and \(n \in p_2(m)\), we have \((p_1(m), n) \in E\).
 \end{fact}
 \begin{proof}
   Let \((x, Y) \in M_E\), and consider \(w \in M^*\) such that
   \(\rho_E(w) = (x, Y)\).  The fact is shown by induction on the length of
   \(w\).  If \(w = \eps\), then \(\rho_E(w) = (1_M, \{1_M\})\) and the fact holds.  If
-  \(w \in M\) (i.e., \(w\) is of length 1), then \(Y = \{y \mid (x, y) \in E\}\) and the fact
+  \(w \in M\) (i.e., \(w\) is of length 1), then \(Y = \{y \mid (w, y) \in E\}\) and the fact
   holds.  Finally, if \(w = uv\), write \(\rho_E(u) = (x_u, Y_u)\) and
   \(\rho_E(v) = (x_v, Y_v)\).  Let \(y \in Y = Y_uY_v\), we can write
   \(y = y_uy_v\) with \(y_u \in Y_u, y_v \in Y_v\).  The induction hypothesis implies
@@ -168,34 +190,41 @@ raffinement commun de M et de cette congruence. On montre que c'est W-stable.
   \((x_ux_v, y_uy_v) = (x, y) \in E\), concluding the proof.
 \end{proof}
 
-
 The following proposition asserts that any \bV_pairs \((t, e)\) of \(M_E\), with
 \(e\) idempotent, can be lifted to profinite words \(u_t \leq_\bV u_e\), at the same
 time as any \bW_pair mentioned in \(p_2(e)\):
 \begin{proposition}\label{implicit}
-  Let \(M\) be a \bV_stable monoid and \(E\) be a set of \bW_pairs of \(M\).  For any
-  \bV_pair \((t, e)\) of \(M_E\) with \(e\) idempotent, and any
-  \(m, n \in p_2(e)\), there are profinite words
+  Let \(M\) be a \bV_stable monoid and \(E\) be a monoid of \bW_pairs of \(M\), under
+  pairwise product.  For any \bV_pair \((t, e)\) of \(M_E\) with \(e\) idempotent, and
+  any \(m, n \in p_2(e)\), there are profinite words
   \(u_e, u_m, u_n, u_t \in \hat{M^*}\) such that:
   \begin{compactitem}
   \item
-    \(e = \hat{\rho_E}(u_e), m = \hat{\rho_E}(u_m), n = \hat{\rho_E}(u_n), t =
-    \hat{\rho_E}(u_t)\);
+    \(\hat{\rho_E}(u_e) = e, \hat{\rho_E}(u_m) = m, \hat{\rho_E}(u_n) = n, \hat{\rho_E}(u_t)
+    = t\);
   \item \(u_e^2 = u_e\);
   \item \(u_t \leq_\bV u_e\);
   \item \(u_e \leq_\bW u_m, u_n\).
   \end{compactitem}
 \end{proposition}
 \begin{proof}
-  Since \(M\) is \cV_stable, so is \(M_E\).  Thus for any \bV_pair \((t, e)\) of
-  \(M_E\) with \(e\) idempotent, there are profinite words \(u_t \leq_\bV u_e\) with
-  \(u_e\) idempotent and \(\hat{\rho_E}(u_t) = t, \hat{\rho_E}(u_e) = e\).
+  Since \(M\) is \cV_stable, so is \(M_E\) by \Cref{stable-preserved-by-exp}.  Thus
+  for any \bV_pair \((t, e)\) of \(M_E\) with \(e\) idempotent, there are profinite
+  words \(u_t, u_e \in \hat{M^*}\) with \(u_e\) idempotent such that
+  \(u_t \leq_\bV u_e\) and \(\hat{\rho_E}(u_t) = t, \hat{\rho_E}(u_e) = e\) (we rely here on
+  \Cref{any-surjective-morphism}).  By \Cref{metopairs}, we have that for any
+  \(m, n \in p_2(e)\), both \((t, m)\) and \((t, n)\) are in \(E\), hence both are
+  \bW_pairs of \(M\).  
 
   \begin{fact}
     Let \(w \in M^*\) such that \(\rho_E(w) = e\).  
   \end{fact}
 
-\begin{verbatim}
+\begin{roughsketch}
+  Soit M un monoid V-stable, E i' ensemble de W-paire.  Si on a un témoin de non
+  tightness (e,u,v,w) avec (w',e') une V-paire de M_E qui releve (w,e) et tel
+  que u,v sont dans p(e') alors (e,uwv) est une W-paire.
+
 Les mots de M* qui s'envoie sur e' peuvent se décomposer tous en un nombre borné
 d'application de E comme morphisme. (Voire protoproof pour le détail).
 
@@ -220,7 +249,7 @@ V tel que U <=_W t' et V<=_W t'.
 Pour ca, on utilise la substitution idoine appliqué qui permet d'obtenir u et v.
 
 On conclut car t' >=_W t' s' t' par l'equation et t' s' t' >=_W U s' V.
-\end{verbatim}
+\end{roughsketch}
 \end{proof}
 
 \begin{lemma}
@@ -249,7 +278,7 @@ On conclut car t' >=_W t' s' t' par l'equation et t' s' t' >=_W U s' V.
     \in p_2(e)\), it holds that \(up_1(w)v \in p_2(e)\).
   \end{lemma}OKGO
   \begin{proof}
-\begin{verbatim}
+\begin{roughsketch}
 Pour toute V-paire (u,e) tout relevement e' de e, il existe u' relevement de u,
 (u', e') est une V-paire.
 
@@ -291,7 +320,7 @@ ce Ni.
 
 Pour conclure, on remarque que N est un quotient de ce Ni avec le p associé
 égale a pi. La propriété recherchée est donc vraie pour N.
-\end{verbatim}
+\end{roughsketch}
   \end{proof}
 
   We will prove this statement: for every \(u \leq_\bW v\) with
