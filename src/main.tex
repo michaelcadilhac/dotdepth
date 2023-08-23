@@ -64,7 +64,7 @@ Let \(M\) be a monoid and \cV be a variety of ordered monoids.  A pair
 \(u \leq_\cV v\).  In language-theoretic terms, \((m, n) \in M^2\) is a \cV_pair iff
 \(\pi_M^{-1}(m)\) is \emph{not} separable from \(\pi_M^{-1}(n)\).
 
-\begin{proposition}
+\begin{proposition}\label{basicpairs}
   For any monoid \(M\) and variety \cV:
   \begin{compactitem}
   \item The pairwise product of \cV_pairs is a \cV_pair.
@@ -167,32 +167,43 @@ raffinement commun de M et de cette congruence. On montre que c'est W-stable.
   product.
 
   Define \(\rho_E\) for the function from \(M\) to \(M \times 2^M\) defined by:
-  \[\rho_E(x) = (x, \{y \mid (x, y) \in E\}),\]
-  and extend \(\rho_E\) into a morphism from \(M^*\).  We define \(M_E\) to be the monoid
-  \(\rho_E(M^*)\) and call it the \emph{\(E\)-expansion of \(M\)}.  We write
-  \(p_i\), \(i = 1,2\), for the projection on the \(i\)-th component for elements of
-  \(M_E\).  Note that we have \(\pi_M = p_1 \circ \rho_E\).
+  \[\rho_E(x) =
+  \begin{cases}
+    (x, \{y \mid (x, y) \in E\}) & \text{if } x^2 = x\\
+    (x, \{x\}) & \text{otherwise.}
+  \end{cases}
+  \]
+  and extend \(\rho_E\) into a morphism from \(M^*\) to \(M \times 2^M\).  We define
+  \(M_E\) to be the monoid \(\rho_E(M^*)\) and call it the \emph{\(E\)-expansion of
+    \(M\)}.  We write \(p_i\), \(i = 1,2\), for the projection on the \(i\)-th component
+  for elements of \(M_E\).  Note that we have \(\pi_M = p_1 \circ \rho_E\).
 \end{definition}
 
 \begin{fact}\label{metopairs}
-  Let \(M\) be a monoid and \(E \subseteq M^2\) be a monoid under pairwise product.  For any
-  \(m \in M_E\) and \(n \in p_2(m)\), we have \((p_1(m), n) \in E\).
+  Let \(M\) be a monoid and \(E \subseteq M^2\) be a set of \bW_pairs of \(M\).  For any
+  \(m \in M_E\) and \(n \in p_2(m)\), \((p_1(m), n)\) is a \bW_pair.
 \end{fact}
 \begin{proof}
+  \mctodo{x, y to m, n}
   Let \((x, Y) \in M_E\), and consider \(w \in M^*\) such that
   \(\rho_E(w) = (x, Y)\).  The fact is shown by induction on the length of
   \(w\).  If \(w = \eps\), then \(\rho_E(w) = (1_M, \{1_M\})\) and the fact holds.  If
-  \(w \in M\) (i.e., \(w\) is of length 1), then \(Y = \{y \mid (w, y) \in E\}\) and the fact
-  holds.  Finally, if \(w = uv\), write \(\rho_E(u) = (x_u, Y_u)\) and
+  \(w \in M\) (i.e., \(w\) is of length 1), then either \(x^2 = x\) and
+  \(Y = \{x\}\), in which case the claim holds vacuously, or
+  \(Y = \{y \mid (x, y) \in E\}\) and the fact holds since \(E\) is a set of \bW_pairs.
+  Finally, if \(w = uv\), write \(\rho_E(u) = (x_u, Y_u)\) and
   \(\rho_E(v) = (x_v, Y_v)\).  Let \(y \in Y = Y_uY_v\), we can write
   \(y = y_uy_v\) with \(y_u \in Y_u, y_v \in Y_v\).  The induction hypothesis implies
-  that \((x_u, y_u), (x_v, y_v) \in E\), and by closure under product,
-  \((x_ux_v, y_uy_v) = (x, y) \in E\), concluding the proof.
+  that \((x_u, y_u)\) and \((x_v, y_v)\) are \bW_pairs, and by closure under product
+  of \bW_pairs (\Cref{basicpairs}), \((x_ux_v, y_uy_v) = (x, y)\) is a \bW_pair.
 \end{proof}
 
 The following proposition asserts that any \bV_pairs \((t, e)\) of \(M_E\), with
 \(e\) idempotent, can be lifted to profinite words \(u_t \leq_\bV u_e\), at the same
-time as any \bW_pair mentioned in \(p_2(e)\):
+time as any \bW_pair of \(M\) mentioned, in the sense of \Cref{metopairs}, in
+\(p_2(e)\).  This not only shows how to obtain potentially new \bW_pairs, which we
+call \emph{implicit} in the following statement, but that these new pairs have
+profinite witnesses that are similar.
 \begin{proposition}\label{implicit}
   Let \(M\) be a \bV_stable monoid and \(E\) be a monoid of \bW_pairs of \(M\), under
   pairwise product.  For any \bV_pair \((t, e)\) of \(M_E\) with \(e\) idempotent, and
@@ -203,24 +214,60 @@ time as any \bW_pair mentioned in \(p_2(e)\):
     \(\hat{\rho_E}(u_e) = e, \hat{\rho_E}(u_m) = m, \hat{\rho_E}(u_n) = n, \hat{\rho_E}(u_t)
     = t\);
   \item \(u_e^2 = u_e\);
-  \item \(u_t \leq_\bV u_e\);
-  \item \(u_e \leq_\bW u_m, u_n\).
+  \item \(u_t \leq_\bV u_e\) (this witnesses that \((t, e)\) is a \bV_pair);
+  \item \(u_e \leq_\bW u_m, u_n\) (this witnesses that \((e, m)\) and \((e, n)\) are
+    \bW_pairs, with the same \(u_e\) used as witness).
   \end{compactitem}
+  In particular, the pair \((p_1(e), mtn)\) is a \bW_pair, called an \emph{implicit
+    pair of \(E\)}.
 \end{proposition}
 \begin{proof}
+% By \Cref{metopairs}, we have that for any
+%   \(m, n \in p_2(e)\), both \((t, m)\) and \((t, n)\) are in \(E\), hence both are
+%   \bW_pairs of \(M\).  
+
+%   \begin{fact}
+%     Let \(w \in M^*\) such that \(\rho_E(w) = e\).  
+%   \end{fact}
+
+  \emph{(A morphism that replaces idempotents \(e\) by \(\prod \{n \mid (e, n) \in E\}\) in
+    the profinite)}\quad
+  Let \(e \in M\) be an idempotent, and consider \(n \in M\) such that
+  \((e, n) \in E\).  By \Cref{metopairs}, \((e, n)\) is a \bW_pair.  Write
+  \(u_{e, n}, v_{e, n}\) for the profinite words in \(\hat{M^*}\) such that
+  \(u_{e, n} \leq_\bW v_{e,n}\) and \(\hat{\pi_M}(u_{e,n}) = e, \hat{\pi_M}(v_{e,n}) = n\).
+
+  Now define the morphism \(\phi\colon \hat{M^*} \to \hat{M^*}\) by setting, for any \(m \in M\):
+  \[\phi(m) =
+  \begin{cases}
+    \prod_{(m, n) \in E} u_{m, n} & \text{if } m^2 = m\\
+    m & \text{otherwise.}
+  \end{cases}
+  \]
+  Note that the product ordering is arbitrary, any will do.
+
+  \emph{(Main proof)}\quad%
   Since \(M\) is \cV_stable, so is \(M_E\) by \Cref{stable-preserved-by-exp}.  Thus
   for any \bV_pair \((t, e)\) of \(M_E\) with \(e\) idempotent, there are profinite
   words \(u_t, u_e \in \hat{M^*}\) with \(u_e\) idempotent such that
   \(u_t \leq_\bV u_e\) and \(\hat{\rho_E}(u_t) = t, \hat{\rho_E}(u_e) = e\) (we rely here on
-  \Cref{any-surjective-morphism}).  By \Cref{metopairs}, we have that for any
-  \(m, n \in p_2(e)\), both \((t, m)\) and \((t, n)\) are in \(E\), hence both are
-  \bW_pairs of \(M\).  
+  \Cref{any-surjective-morphism}).
 
-  \begin{fact}
-    Let \(w \in M^*\) such that \(\rho_E(w) = e\).  
-  \end{fact}
-
+  Note that \(\phi(u_t) \leq_\bV \phi(u_e)\) \mctodo{needs a prop}.  Let us 
+  
 \begin{roughsketch}
+  
+  Pour chaque y dans E(e_i) il existe un relevement profinis de (e_i, y) en E_y
+  =>_W y
+
+  Et on associe a e_i le produit de tout les E_y ce qui donne un element E_i
+  profinis.
+
+  On applique le morphisme qui a e_i associe E_i a t et s et on obtient t'<=_Vs'
+  par le lemme de substitution (voir protoproof).  Par ailleurs l'image d'un
+  idempotent par un morphisme est idempotent donc t' = t'^2
+
+
   Soit M un monoid V-stable, E i' ensemble de W-paire.  Si on a un témoin de non
   tightness (e,u,v,w) avec (w',e') une V-paire de M_E qui releve (w,e) et tel
   que u,v sont dans p(e') alors (e,uwv) est une W-paire.
@@ -251,6 +298,8 @@ Pour ca, on utilise la substitution idoine appliqué qui permet d'obtenir u et v
 On conclut car t' >=_W t' s' t' par l'equation et t' s' t' >=_W U s' V.
 \end{roughsketch}
 \end{proof}
+
+
 
 \begin{lemma}
   The only product-closed set of \bW_pairs that is \bV_tight is the whole set of
@@ -327,7 +376,7 @@ Pour conclure, on remarque que N est un quotient de ce Ni avec le p associé
   \(u, v \in \hat{M^*}\), it holds that
   \(\hat{\pi_M}(v) \in p_2(\hat{\rho_F}(u))\).  The proof is then concluded as follows:
   write \(x = \pi_M(u)\) and \(y = \pi_M(v)\), the statement implies that there is a set
-  \(Y\) such that \((x, Y) \in M_F\) and \(y \in Y\), and \Cref{metopairs} asserts that
+  \(Y\) such that \((x, Y) \in M_F\) and \(y \in Y\), and \Cref{implicit} asserts that
   \((x, y) \in F\), showing that \(F\) contains every \bW_pair of \(M\).
 
   Let then \(u \leq_\bW v\) with \(u, v \in \hat{M^*}\), we show by induction that
