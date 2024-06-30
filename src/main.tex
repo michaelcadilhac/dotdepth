@@ -80,7 +80,9 @@ We will define inductively a sequence of expansions
 
 At each level \(i\), we will define a morphism \(\tl_i\colon M_i^* \to 2^M\) with the
 property, to be proved later in \Cref{correctness}, that for any \(w \in M_i^*\) and
-any \(m \in \tl_i(w)\), \((\rho_i(\pi_i(w)), m)\) is a \cW_pair of \(M\).
+any \(m \in \tl_i(w)\), \((\rho_i(\pi_i(w)), m)\) is a \cW_pair of \(M\).  We will then
+argue, in \Cref{completeness}, that \emph{all} \cW_pairs of \(M\) can be found
+that way.
 
 Equipped with \(\tl_i\), the definition of which is coming in the next paragraph,
 we define:
@@ -99,9 +101,10 @@ we define:
   \(\lift_i\).
 \end{compactitem}
 
-In the following, let us set, for consistency, \(\ctl_{-1}\) to be the function
-that maps any \(x \in M_0\) to \(\{x\}\).  We then define the morphism
-\(\tl_i\colon M_i^* \to 2^M\) by setting, for each \(x \in M_i\):
+We now define \(\tl_i\).  For ease of presentation, we let
+\(\ctl_{-1}\colon M_0 \to 2^M\) be the morphism that maps any \(x \in M_0\) to
+\(\{x\}\).  The morphism \(\tl_i\colon M_i^* \to 2^M\) is defined by setting, for each
+\(x \in M_i\):
 
 \[
 \tl_i(x) = \ctl_{i-1}(x) \cup
@@ -118,7 +121,7 @@ Note that \(\tl_i(1_{M_i})\) contains \(1_M\), but may contain more elements.
 
 \def\burst{\mathsf{burst}}
 
-In the sequel, we fix for all \cV_pairs \((y, x)\) of \(M_i\) a pair
+For all \cV_pairs \((y, x)\) of \(M_i\), we pick an arbitrary pair
 \(v_{xy} \leq_\cV u_{xy}\) of profinite words in \(\hat{M_i^*}\) such that
 \(\hat{\pi_i}(v_{xy}) = y\) and \(\hat{\pi_i}(u_{xy}) = x\).  We say that this pair of
 profinite words is the \emph{witness} of the \cV_pair.
@@ -141,10 +144,10 @@ Write \(\hat{\lift_i}\) for the extension of \(\lift_i\) from
 \(\hat{M_{i+1}^*}\) to \(M_i^*\) and define inductively
 \(\kappa_i \colon M_i^* \to \hat{M_0^*}\) by setting \(\kappa_0 = \burst_0\) and
 \(\kappa_i = \kappa_{i-1} \circ \hat{\lift_{i-1}} \circ \burst_i\).  Note that
-\(\kappa_i\) preserves the value of its input when projected to \(M_0\), that is:
-\(\rho_i \circ \pi_i = \hat{\pi_0} \circ \kappa_i\).  We claim:
+\(\kappa_i\) is a morphism that preserves the value of its input when projected to
+\(M_0\), that is: \(\rho_i \circ \pi_i = \hat{\pi_0} \circ \kappa_i\).  We claim:
 
-\begin{lemma}
+\begin{lemma}\label{correctness}
   For any \(i \geq 0\), any \(w \in M_i^*\), and any
   \(m \in \tl_i(w)\), there is a profinite word \(u_m \in \hat{M_0^*}\) such that
   \(\hat{\pi_0}(u_m) = m\) and \(\kappa_i(w) \leq_\cW u_m\).  Applying
@@ -154,8 +157,8 @@ Write \(\hat{\lift_i}\) for the extension of \(\lift_i\) from
 \begin{proof}
   First, we show that the statement is closed under concatenation, in the
   sense that if the claim is satisfied for two words \(w:= w_1\) and
-  \(w:= w_2\) then it will also be satisfied for \(w_1w_2\).  Let
-  \(m \in \tl_i(w_1w_2)\), since \(\tl_i\) is a morphism,
+  \(w:= w_2\) then it will also be satisfied for \(w := w_1w_2\).  Let
+  \(m \in \tl_i(w_1w_2)\). Since \(\tl_i\) is a morphism,
   \(\tl_i(w_1w_2) = \tl_i(w_1)\tl_i(w_2)\), and so \(m = m_1m_2\) with, for
   \(b=1,2\), \(m_b \in \tl_i(w_b)\).  By hypothesis, there are two words
   \(u_{m_1}, u_{m_2} \in \hat{M_0^*}\) such that, for \(b = 1,2\),
@@ -221,7 +224,7 @@ Write \(\hat{\lift_i}\) for the extension of \(\lift_i\) from
   \(m := \beta\), obtaining profinite words
   \(u_\alpha, u_\beta \in \hat{M_0^*}\) such that
   \(\hat{\pi_0}(u_\alpha) = \alpha\), \(\hat{\pi_0}(u_\beta) = \beta\), and
-  \(\kappa_{i-1}(w_{pxy}) \leq_\cW u_\alpha\) and \(k_{i-1}(w_{xys}) \leq_\cW u_\beta\).
+  \(\kappa_{i-1}(w_{pxy}) \leq_\cW u_\alpha\) and \(\kappa_{i-1}(w_{xys}) \leq_\cW u_\beta\).
 
   We thus obtain:
     \begin{align*}
@@ -234,21 +237,21 @@ Write \(\hat{\lift_i}\) for the extension of \(\lift_i\) from
       & \leq_\cW u_\alpha \cdot  \kappa_i(v_{xy}) \cdot u_\beta.
     \end{align*}
     We can now set \(u_m := u_\alpha \cdot  \kappa_i(v_{xy}) \cdot u_\beta\), and we indeed have that
-    \(\hat{\pi_0}(u_m) = \alpha \rho_i(y) \beta\).
+    \(\hat{\pi_0}(u_m) = \alpha \rho_i(y) \beta = m\).
 \end{proof}
 
 
 \paragraph{Completeness.}
 
 We now assume that the sequence \(M_0, M_1, \ldots\) \mcnote{is it the same as
-  stabilization of the associated morphisms?} is eventually stable, and write
+  stabilization of the associated morphisms?} is eventually stable and write
 \(M_\infty\) for the monoid that eventually repeats infinitely.  Similarly, we write
 \(\tl_\infty, \ctl_\infty, \pi_\infty,\) and \(\rho_\infty\) for the morphisms associated with
 \(M_\infty\).  Since \(M_\infty = M_{\infty + 1}\), \(\ctl_\infty\) is a function from
-\(M_\infty\) to \(2^M\), and \(\tl_\infty = \ctl_\infty \circ \pi_\infty\).
+\(M_\infty\) to \(2^M\) and \(\tl_\infty = \ctl_\infty \circ \pi_\infty\).
 
 The following lemma shows that every \cW_pair of \(M_0\) is computed:
-\begin{lemma}
+\begin{lemma}\label{completeness}
   Let \(u \leq_\cW v\) with \(u, v \in \hat{M_\infty^*}\).  It holds that \(\rho_\infty(\hat{\pi_\infty}(v)) \in
   \hat{\tl_\infty}(u)\).
 \end{lemma}
@@ -256,31 +259,31 @@ The following lemma shows that every \cW_pair of \(M_0\) is computed:
   This is shown by induction on the decomposition depth of \(u\).
 
   \emph{(Base case.)\quad} If \(u\) has decomposition depth 0, it is a letter
-  \(u = x \in M_\infty\). \Cref{almeida} implies that \(v = v_1 x v_2\) with
+  \(u = x \in M_\infty\). Almeida's Lemma implies that \(v = v_1 x v_2\) with
   \(1 \leq_\cW v_1, v_2\).  Consequently, \(v_1 \leq_\cV 1\), and thus, with
   \(v_1' = \hat{\pi_\infty}(v_1)\), the pair \((v_1', 1_{M_\infty})\) is a \cV_pair of
-  \(M_\infty\).  Since \(1_M \in \tl_\infty(1_{M_\infty})\), \(\tl_\infty(1_{M_\infty})\) contains
+  \(M_\infty\).  Since \(1_M \in \tl_\infty(1_{M_\infty})\), \(\tl_{\infty+1}(1_{M_\infty})\) contains
   \(1_M\rho_\infty(v_1')1_M = \rho_\infty(v_1')\).  Similarly, it also contains \(\rho_\infty(v_2')\).
   Now remark that:
   \[\tl_\infty(x) = \ctl_\infty(x) = \ctl_\infty(1_{M_\infty}x1_{M_\infty}) = \tl_\infty(1_{M_\infty}x1_{M_\infty}) =
-  \tl_\infty(1_{M_\infty})\tl_\infty(x)\tl_\infty(1_{M_\infty}),\]
-  and since \(\rho_\infty(x) \in \tl_\infty(x)\), this shows that 
-  \(\rho_\infty(\hat{\pi_\infty}(v)) = \rho_\infty(v_1')\rho_\infty(x)\rho_\infty(v_2') \in \tl_\infty(x)\).
+  \tl_\infty(1_{M_\infty})\tl_\infty(x)\tl_\infty(1_{M_\infty}),\]%
+  and since \(\tl_{\infty+1}(1_{M_\infty}) =\tl_\infty (1_{M_\infty})\) and
+  \(\rho_\infty(x) \in \tl_\infty(x)\), we conclude, as desired, that:
+  \[\rho_\infty(\hat{\pi_\infty}(v)) = \rho_\infty(v_1')\rho_\infty(x)\rho_\infty(v_2') \in \tl_\infty(x).\]
 
   \emph{(Inductive case 1: \(u\) has binary type.)\quad} This implies that \(u =
   u_1u_2\) with \(u_b\), \(b = 1,2\), of strictly smaller decomposition depth.
-  \Cref{almeida} provides us with a rewriting of \(v\) as \(v_1v_2\) with \(u_b \leq_\cW
+  Almeida's Lemma provides us with a rewriting of \(v\) as \(v_1v_2\) with \(u_b \leq_\cW
   v_b\), \(b = 1, 2\).  The induction hypothesis then asserts that
-  \(\rho_\infty(\hat{\pi_\infty}(v_b)) \in \hat{\tl_\infty}(u_b)\), for \(b = 1,2\).  We naturally obtain:
+  \(\rho_\infty(\hat{\pi_\infty}(v_b)) \in \hat{\tl_\infty}(u_b)\), for \(b = 1,2\).  We obtain, as desired:
   \[\rho_\infty(\hat{\pi_\infty}(v)) = \rho_\infty(\hat{\pi_\infty}(v_1v_2)) =
   \rho_\infty(\hat{\pi_\infty}(v_1))\rho_\infty(\hat{\pi_\infty}(v_2)) \in \hat{\tl_\infty}(u_1)\hat{\tl_\infty}(u_2) =
   \hat{\tl_\infty}(u).\]
 
   \emph{(Inductive case 2: \(u\) has idempotent type.)\quad} This implies that
-  \(u = u_1 x u_2\) with \(u_1, u_2\) of strictly smaller decomposition depth, and
-  all of
-  \(\hat{\pi_\infty}(u) = \hat{\pi_\infty}(u_1) = \hat{\pi_\infty}(u_2) = \hat{\pi_\infty}(x) = e\) with
-  \(e \in M_\infty\) idempotent.  \Cref{almeida} shows that \(v = v_1yv_2\) with
+  \(u = u_1 x u_2\) with \(u_1, u_2\) of strictly smaller decomposition depth and
+    \(\hat{\pi_\infty}(u) = \hat{\pi_\infty}(u_1) = \hat{\pi_\infty}(u_2) = \hat{\pi_\infty}(x) = e\) with
+  \(e \in M_\infty\) idempotent.  Almeida's Lemma shows that \(v = v_1yv_2\) with
   \(u_1 \leq_\cW v_1, y \leq_\cW x, u_2 \leq_\cW v_2\).  The induction hypothesis asserts
   that
   \(\rho_\infty(\hat{\pi_\infty}(v_b)) \in \hat{\tl_\infty}(u_b) = \tl_\infty(e)\), for
