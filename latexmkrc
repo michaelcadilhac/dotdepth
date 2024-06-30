@@ -92,7 +92,7 @@ for (@ARGV) {
         exit 0;
     }
     if ($_ eq "\@all") {
-        all_targets ("xargs -d '\n' -n 1 latexmk");
+        all_targets ("tr '\n' '\0' | xargs -0 -n 1 latexmk");
         exit 0;
     }
     if (/^@/) {
