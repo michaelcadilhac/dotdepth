@@ -5,19 +5,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Set up Git repository
-        uses: actions/checkout@v3
-      # - name: Compile LaTeX document
-      #   uses: yegor256/latexmk-action@0.8.0
-      #   with:
-      #     packages: amsmath
-      - name: Compile LaTeX document
-        uses: xu-cheng/latex-action@v2
+        uses: actions/checkout@v4
+      - uses: xu-cheng/texlive-action@v2
         with:
-          root_file: src/main.tex
+          scheme: full
+          run: |
+            latexmk '@all'
       - name: Rename document
         shell: bash
         run: |
-          cp _build/main.pdf dotdepth.$(date -Iseconds | sed 's/-[^-]*\$//').${{ github.sha }}.pdf
+          for f in _build/*.pdf; do cp $f $(basename $f).$(date -Iseconds | sed 's/-[^-]*\$//').${{ github.sha }}.pdf; done
       - name: Upload current version
         uses: bxb100/action-upload@main
         with:
@@ -29,7 +26,7 @@ jobs:
             root=/dotdepth/
           include: '*.pdf'
       - name: Create artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: PDF
-          path: _build/main.pdf
+          path: '_build/*.pdf'
