@@ -57,9 +57,10 @@
 
 \paragraph{A sequence of expansions}
 
-\def\tl{\mathord{\vartriangleleft}}
-\def\ctl{\mathord{\ooalign{\(\tl\)\crcr\hspace{.33em}\(\cdot\)}}}
-  
+\def\tl{\mathord{\vartriangleright}}
+%\def\ctl{\mathord{\ooalign{\(\tl\)\crcr\hspace{.33em}\(\cdot\)}}}
+\def\ctl{\mathord{\ooalign{\(\tl\)\crcr\hspace{.16em}\(\cdot\)}}}
+
 \newcommand{\arrcirc}[1]{\begin{tikzpicture}[baseline=-0.27em,rotate=#1,transform
     shape]
  \begin{scope}
@@ -90,8 +91,10 @@ we define:
 %\item Its morphic extension \(\tl_i\colon M_i^* \to 2^M\), where \(2^M\) is seen as a
 %  monoid with pointwise multiplication;
 \item The next expansion \(M_{i+1} = M_i^* / \sim_i\) where \(u \sim_i v\) iff \(\tl_i(u)
-  = \tl_i(v)\) and \(\pi_i(u) = \pi_i(v)\);
-\item The morphism \(\coll_i \colon M_i^* \to M_{i+1}\) induced by the quotient;
+  = \tl_i(v)\) and \(\rho_i(\pi_i(u)) = \rho_i(\pi_i(v))\);
+\item The morphism \(\coll_i \colon M_i^* \to M_{i+1}\) induced by the quotient, and
+  \(\rho_{i+1}\colon M_{i+1} \to M\) as the surjective morphism \(\rho_i\circ\pi_i\) lifted to the
+  equivalence classes under \(\sim_i\);
 \item The morphism \(\lift_i\colon M_{i+1}^* \to M_i^*\) defined by setting, for any
   \(x \in M_{i+1}\), \(\lift_i(x)\) to be an arbitrary word \(w \in M_i^*\) such that
   \(\coll_i(w) = x\);
@@ -142,17 +145,17 @@ idempotents by profinite words that map to that same idempotent in \(M_i\).
 
 Write \(\hat{\lift_i}\) for the extension of \(\lift_i\) from
 \(\hat{M_{i+1}^*}\) to \(M_i^*\) and define inductively
-\(\kappa_i \colon M_i^* \to \hat{M_0^*}\) by setting \(\kappa_0 = \burst_0\) and
+\(\kappa_i \colon M_i^* \to \hat{M^*}\) by setting \(\kappa_0 = \burst_0\) and
 \(\kappa_i = \kappa_{i-1} \circ \hat{\lift_{i-1}} \circ \burst_i\).  Note that
 \(\kappa_i\) is a morphism that preserves the value of its input when projected to
-\(M_0\), that is: \(\rho_i \circ \pi_i = \hat{\pi_0} \circ \kappa_i\).  We claim:
+\(M\), that is: \(\rho_i \circ \pi_i = \hat{\pi_0} \circ \kappa_i\).  We claim:
 
 \begin{lemma}\label{correctness}
   For any \(i \geq 0\), any \(w \in M_i^*\), and any
-  \(m \in \tl_i(w)\), there is a profinite word \(u_m \in \hat{M_0^*}\) such that
+  \(m \in \tl_i(w)\), there is a profinite word \(u_m \in \hat{M^*}\) such that
   \(\hat{\pi_0}(u_m) = m\) and \(\kappa_i(w) \leq_\cW u_m\).  Applying
   \(\hat{\pi_0}\) on both sides of this latter equation shows that
-  \((\rho_i(\pi_i(w)), m)\) is a \cW_pair of \(M_0 = M\).
+  \((\rho_i(\pi_i(w)), m)\) is a \cW_pair of \(M\).
 \end{lemma}
 \begin{proof}
   First, we show that the statement is closed under concatenation, in the
@@ -161,16 +164,16 @@ Write \(\hat{\lift_i}\) for the extension of \(\lift_i\) from
   \(m \in \tl_i(w_1w_2)\). Since \(\tl_i\) is a morphism,
   \(\tl_i(w_1w_2) = \tl_i(w_1)\tl_i(w_2)\), and so \(m = m_1m_2\) with, for
   \(b=1,2\), \(m_b \in \tl_i(w_b)\).  By hypothesis, there are two words
-  \(u_{m_1}, u_{m_2} \in \hat{M_0^*}\) such that, for \(b = 1,2\),
+  \(u_{m_1}, u_{m_2} \in \hat{M^*}\) such that, for \(b = 1,2\),
   \(\hat{\pi_0}(u_{m_b}) = m_b\) and \(\kappa_i(w_b) \leq_\cW u_{m_b}\).  This implies
-  that \(\hat{\pi_0}(u_{m_1m_2}) = m_1m_2\) and:
+  that \(\hat{\pi_0}(u_{m_1}u_{m_2}) = m_1m_2\) and:
   \[\kappa_i(w_1w_2)=\kappa_i(w_1)\kappa_i(w_2) \leq_\cW 
   u_{m_1}u_{m_2},\]
   so that \(u_m := u_{m_1}u_{m_2}\) satisfies the conclusion of the claim.
 
   Consequently, we need only show the claim when \(w \in M_i\), i.e., it is a
   single-letter word that we will denote \(x\).  We show the claim by induction.
-  Let \(m \in \tl_i(x)\), we construct the word \(u_m \in \hat{M_0^*}\) of the claim.
+  Let \(m \in \tl_i(x)\), we construct the word \(u_m \in \hat{M^*}\) of the claim.
 
   \emph{(Base case: \(i = 0\).)}\quad If \(x^2 \neq x\), then
   \(m \in \ctl_{-1}(x) = \{x\}\) and \(\kappa_0(x) = x\), so that \(u_m := x\) satisfies the
@@ -180,11 +183,11 @@ Write \(\hat{\lift_i}\) for the extension of \(\lift_i\) from
   \(\alpha, \beta\) are both \(x\).  This entails that \(m = xyx\) for a \cV_pair
   \((y, x)\) of \(M_0\) --- note that the case \(m \in \ctl_{-1}(x) = \{x\}\) is thus also
   covered by this case, since \((x, x)\) is a \cV_pair of \(M_0\).  Let
-  \(v_{xy} \leq_\cV u_{xy}\) be the two profinite words of \(\hat{M_0}^*\) that witness
+  \(v_{xy} \leq_\cV u_{xy}\) be the two profinite words of \(\hat{M}^*\) that witness
   the \cV_pair \((y, x)\).  It holds that
   \(u_{xy}^\omega \le_\cW u_{xy}^\omega v_{xy} u_{xy}^\omega\).  Since
   \(\burst_0(x) = pu_{xy}^\omega s\) for some profinite words
-  \(p, s \in \hat{M_0^*}\) that satisfy \(\hat{\pi_0}(p) = \hat{\pi_0}(s) = x\), we have:
+  \(p, s \in \hat{M^*}\) that satisfy \(\hat{\pi_0}(p) = \hat{\pi_0}(s) = x\), we have:
   \begin{align*}
     \kappa_0(x) = \burst_0(x) = pu_{xy}^\omega s
     & \leq_\cW pu_{xy}^\omega v_{xy} u_{xy}^\omega s
@@ -197,7 +200,7 @@ Write \(\hat{\lift_i}\) for the extension of \(\lift_i\) from
   
   \emph{(Inductive step: Case \(m \in \ctl_{i-1}(x)\).)}\quad Let
   \(w = \hat{\lift_{i-1}}(\burst_i(x)) \in M_{i-1}^*\).  We can apply the induction
-  hypothesis on \(w\), giving us a profinite word \(u_m \in \hat{M_0^*}\) such that
+  hypothesis on \(w\), giving us a profinite word \(u_m \in \hat{M^*}\) such that
   \(\hat{\pi_0}(u_m) = m\) and \(\kappa_{i-1}(w) \leq_\cW u_m\).  But
   \(\kappa_{i-1}(w) = \kappa_i(x)\), so it also holds that
   \(\kappa_i(x) \leq_\cW u_m\) and we are done.
@@ -222,7 +225,7 @@ Write \(\hat{\lift_i}\) for the extension of \(\lift_i\) from
   We can thus apply the induction hypothesis at level \(i - 1\), setting
   \(w := w_{pxy}\) and \(m := \alpha\), then \(w := w_{xys}\) and
   \(m := \beta\), obtaining profinite words
-  \(u_\alpha, u_\beta \in \hat{M_0^*}\) such that
+  \(u_\alpha, u_\beta \in \hat{M^*}\) such that
   \(\hat{\pi_0}(u_\alpha) = \alpha\), \(\hat{\pi_0}(u_\beta) = \beta\), and
   \(\kappa_{i-1}(w_{pxy}) \leq_\cW u_\alpha\) and \(\kappa_{i-1}(w_{xys}) \leq_\cW u_\beta\).
 
@@ -250,7 +253,7 @@ We now assume that the sequence \(M_0, M_1, \ldots\) \mcnote{is it the same as
 \(M_\infty\).  Since \(M_\infty = M_{\infty + 1}\), \(\ctl_\infty\) is a function from
 \(M_\infty\) to \(2^M\) and \(\tl_\infty = \ctl_\infty \circ \pi_\infty\).
 
-The following lemma shows that every \cW_pair of \(M_0\) is computed:
+The following lemma shows that every \cW_pair of \(M\) is computed:
 \begin{lemma}\label{completeness}
   Let \(u \leq_\cW v\) with \(u, v \in \hat{M_\infty^*}\).  It holds that \(\rho_\infty(\hat{\pi_\infty}(v)) \in
   \hat{\tl_\infty}(u)\).
