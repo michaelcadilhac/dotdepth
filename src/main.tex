@@ -7,8 +7,9 @@
 
 
 \usepackage[normalem]{ulem}
-\newcommand\hl{\bgroup\markoverwith
-  {\textcolor{black!80}{\rule[-.5ex]{.1pt}{2.5ex}}}\ULon}
+
+% \newcommand\hl{\bgroup\markoverwith
+%   {\textcolor{black!80}{\rule[-.5ex]{.1pt}{2.5ex}}}\ULon}
 
 \usepackage{amsmath,amsthm}
 \usepackage{amssymb}
@@ -16,6 +17,7 @@
 \usepackage{fixme,datetime}
 \usepackage{cleveref}
 \usepackage{paralist}
+\usepackage{soul}
 \usepackage[a4paper,margin=2.5cm,top=3cm,marginparwidth=0.5in]{geometry}
 
 %%% Please use define.org for macros.
@@ -55,7 +57,10 @@
 
 \newpage
 
-\section{Construction}
+\subsection{Construction}
+
+\newcommand*\sq{\mathbin{\vcenter{\hbox{\rule{1.1ex}{.8ex}}}}}
+\def\proofcase#1{\noindent\underline{\emph{\(\,\sq\)~#1.}}\quad}
 
 \makeatletter
 \DeclareRobustCommand*\uell{{\mathpalette\@uell\relax}}
@@ -114,7 +119,7 @@ We construct a sequence \(M_0, M_1, M_2, \ldots\) of submonoids of \(M \times 2^
     \pir(\tl_i(x)) & = E \cup
   \begin{cases}
     \emptyset & \text{if } x^2 \neq x,\\
-    \{\alpha\pil(y)\beta \mid (y, x) \text{ a \cV_pair of } M_i \land \alpha, \beta \in E\} & \text{otherwise.}
+    \{\alpha\pil(y)\beta \mid (x, y) \text{ a \cV_pair of } M_i \land \alpha, \beta \in E\} & \text{otherwise.}
   \end{cases}
   \end{align*}
 \item For any \(i\), the set \(K_i\) is the subset of maximal elements of \(M_i\)
@@ -124,12 +129,20 @@ We construct a sequence \(M_0, M_1, M_2, \ldots\) of submonoids of \(M \times 2^
   \(\tl_i\) as a monoid morphism from \(K_i^*\) to \(M_{i+1}\).
 \end{itemize}
 
-\section{Properties}
+\subsection{Properties}
 
-\begin{fact}
+\begin{fact}\label{canon}
   The canonical semigroup morphism of \(M_i\), from \(M_i^+\) to \(M_i\), is equal to
-  the restriction of \(\pi\) over \(M_i^+\).  This carries to the profinite monoid
-  \(\hat{M_i^+}\), using \(\hatpi\).
+  the restriction of \(\pi\) over \(M_i^+\).  However, the canonical \emph{monoid}
+  morphism of \(M_i\) can differ from \(\pi\) over \(M_i^*\) since the former maps
+  \(\eps\) to \(1_{M_i}\) and the latter to \((1_M, \{1_M\})\), which might be
+  different.
+  
+  Consequently, we will not distinguish these two morphisms and will carefully
+  adjust the few statements in which the empty word plays a role.
+  
+  This carries to the profinite monoid \(\hat{M_i^*}\), using \(\hatpi\), with the
+  same caveat.
 \end{fact}
 
 \begin{fact}\label{xinx}
@@ -139,15 +152,14 @@ We construct a sequence \(M_0, M_1, M_2, \ldots\) of submonoids of \(M \times 2^
   Immediate.
 \end{proof}
 
-
-\section{Correctness}
+\subsection{Correctness}
 
 \def\burst{\mathsf{burst}}
 
-\subsection{Burst}
+\subsubsection{Burst}
 
-For all \cV_pairs \((y, x)\) of \(M_i\), we pick an arbitrary pair
-\(v_{xy} \leq_\cV u_{xy}\) of profinite words in \(\hat{M_i^*}\) such that
+For all \cV_pairs \((x, y)\) of \(M_i\), we pick an arbitrary pair
+\(u_{xy} \leq_\cV v_{xy}\) of profinite words in \(\hat{M_i^*}\) such that
 \(\hatpi(v_{xy}) = y\) and \(\hatpi(u_{xy}) = x\).  We say that this pair of
 profinite words is the \emph{witness} of the \cV_pair.
 
@@ -157,7 +169,7 @@ for any \(x \in K_i\), by:
 \begin{cases}
   \hfill x \hfill\mbox{} & \text{if } x^2 \neq x,\\
   \displaystyle \prod_{%
-  \substack{(y, x) \text{ a \cV_pair}\\\text{of } M_i}%
+  \substack{(x, y) \text{ a \cV_pair}\\\text{of } M_i}%
   } {\hspace{-.4cm}} u_{xy}^\omega & \text{otherwise.}
 \end{cases}
 \]
@@ -166,7 +178,7 @@ important.  In addition, \(\hatpi \circ \burst_i = \pi\), since
 \(\burst_i\) simply replaces idempotents by profinite words that map to that same
 idempotent in \(M_i\).
 
-\subsection{Lift}  We write \(\lift_i\colon M_{i+1}^* \to K_i^*\) for the
+\subsubsection{Lift}  We write \(\lift_i\colon M_{i+1}^* \to K_i^*\) for the
 morphism defined by setting, for any \(x \in M_{i+1}\), \(\lift_i(x)\) to be an
 arbitrary element \(w \in K_i^*\) such that \(\tl_i(w) = x\).  Write
 \(\hatlift_i\) for the profinite extension of \(\lift_i\), going from
@@ -184,21 +196,20 @@ arbitrary element \(w \in K_i^*\) such that \(\tl_i(w) = x\).  Write
   This readily carries to the profinite world.
 \end{proof}
 
-\subsection{Burst and lift}  Define inductively
+\subsubsection{Burst and lift}  Define inductively
 \(\kappa_i \colon K_i^* \to \hat{M_0^*}\) by setting \(\kappa_0 = \burst_0\) and
 \(\kappa_i = \kappa_{i-1} \circ \hatlift_{i-1} \circ \burst_i\).  Note that
 \(\kappa_i\) is a morphism that preserves the value of its input when projected to
 \(M\), that is: \(\pil = \hatpil \circ \kappa_i\).
 
-\subsection{Correctness lemma}
+\subsubsection{Correctness lemma}
 
 \begin{lemma}\label{correctness}
-  For any \(i \geq 0\), any \(w \in K_i^*\), and any \(m \in \pir(\tl_i(w))\), there is a
-  profinite word \(u_m \in \hat{M_0^*}\) such that \(\hatpil(u_m) = m\) and
-  \(\kappa_i(w) \leq_\cW u_m\).  Applying \(\hatpil\) on both sides of the latter equation
-  shows that for any \(w \in K_i^*\) and any \(m \in \pir(\tl_i(w))\),
-  \((\pil(w), m)\) is a \cW_pair of \(M\).
-  \mcnote{Check what's happening with \(w\) being the empty word.}
+  For any \(i \geq 0\), any \(w \in K_i^+\), and any \(m \in \pir(\tl_i(w))\), there is a
+  profinite word \(u_m \in \hat{M_0^*}\), with \(u_m \neq \eps\), such that
+  \(\hatpil(u_m) = m\) and \(\kappa_i(w) \leq_\cW u_m\).  Applying \(\hatpil\) on both sides
+  of the latter equation shows that for any \(w \in K_i^+\) and any
+  \(m \in \pir(\tl_i(w))\), \((\pil(w), m)\) is a \cW_pair of \(M\).
 \end{lemma}
 \begin{proof}
   First, we show that the statement is closed under concatenation, in the sense
@@ -212,24 +223,25 @@ arbitrary element \(w \in K_i^*\) such that \(\tl_i(w) = x\).  Write
   \(\kappa_i(w_b) \leq_\cW u_{m_b}\).  This implies that
   \(\hatpil(u_{m_1}u_{m_2}) = m_1m_2 = m\) and:
   \[\kappa_i(w) = \kappa_i(w_1w_2)=\kappa_i(w_1)\kappa_i(w_2) \leq_\cW 
-  u_{m_1}u_{m_2},\]
-  so that \(u_m := u_{m_1}u_{m_2}\) satisfies the conclusion of the claim.
+  u_{m_1}u_{m_2},\]%
+  so that \(u_m := u_{m_1}u_{m_2}\), which is not \(\eps\) by hypothesis, satisfies
+  the conclusion of the claim.
 
   Consequently, we need only show the claim when \(w \in K_i\), i.e., it is a
   single-letter word that we will denote \(x\).  We proceed by induction on \(i\).
   Let \(m \in \pir(\tl_i(x))\), we construct the word \(u_m \in \hat{M^*}\) of the claim.
 
-  \emph{(Base case: \(i = 0\).)}\quad By definition of \(M_0\), we have that \(x = (t,
+  \proofcase{Base case: \(i = 0\)} By definition of \(M_0\), we have that \(x = (t,
   \{t\})\) for some \(t \in M\).  We distinguish several cases:
   \begin{itemize}
   \item If \(x^2 \neq x\), then \(\kappa_0(x) = \burst_0(x) = x\), and
     \(\tl_0(x) = x\).  Since \(m \in \pir(\tl_0(x))=\pir(x)\), we have that
     \(m = t\).  Consequently, setting \(u_m := x\) satisfies the claim.
   \item Assume now that \(x^2 = x\) and that \(m\) can be written as
-    \(\alpha\pil(y)\beta\) for a \cV_pair \((y, x)\) of \(M_0\) and
+    \(\alpha\pil(y)\beta\) for a \cV_pair \((x, y)\) of \(M_0\) and
     \(\alpha, \beta \in \pir(x)\).  Since \(\pir(x) = \{t\}\), it must hold that
     \(\alpha = \beta = t\).  We thus have that \(m = t\pil(y)t\).  Let
-    \(v_{xy} \leq_\cV u_{xy}\) be the witnesses in \(\hat{M_0^*}\) of the \cV_pair
+    \(u_{xy} \leq_\cV v_{xy}\) be the witnesses in \(\hat{M_0^*}\) of the \cV_pair
     \((y, x)\).  It holds that:
     \[u_{xy}^\omega \le_\cW u_{xy}^\omega v_{xy} u_{xy}^\omega.\]
     Since \(\burst_0(x) = pu_{xy}^\omega s\) for some profinite words
@@ -245,27 +257,27 @@ arbitrary element \(w \in K_i^*\) such that \(\tl_i(w) = x\).  Write
   \item The only case left is if \(x^2 = x\) and \(m \in \pir(x)\).  This entails that
     \(m = t\).  However, since \((x, x)\) is a \cV_pair of \(M_0\), this means that
     \(m = t = ttt\) can be expressed as \(\alpha \pil(y) \beta\) for
-    \(\alpha, \beta \in \pir (x)\) and \((y, x)\) a \cV_pair of \(M_0\), and this is thus covered
+    \(\alpha, \beta \in \pir (x)\) and \((x, y)\) a \cV_pair of \(M_0\), and this is thus covered
     by the previous case.
   \end{itemize}
 
-  \emph{(Inductive step.)}\quad We assume the claim to be true at level \(i - 1\) and
+  \proofcase{Inductive step} We assume the claim to be true at level \(i - 1\) and
   show it holds at level \(i\).   We consider two cases:
 
-  \emph{(Inductive step: Case \(m \in \pir(x)\).)}\quad Let
+  \proofcase{Inductive step: Case \(m \in \pir(x)\)} Let
   \(w = \hat{\lift_{i-1}}(\burst_i(x)) \in K_{i-1}^*\).  We can apply the induction
   hypothesis on \(w\), giving us a profinite word \(u_m \in \hat{M_0^*}\) such that
   \(\hatpil(u_m) = m\) and \(\kappa_{i-1}(w) \leq_\cW u_m\).  But
   \(\kappa_{i-1}(w) = \kappa_i(x)\), so it also holds that
   \(\kappa_i(x) \leq_\cW u_m\) and we are done.
     
-  \emph{(Inductive step: Case \(m \notin \pir(x)\).)} It must hold that \(x^2 = x\), by
-  construction, and so \(m = \alpha\pil(y) \beta\) for some \cV_pair \((y, x)\) of
+  \proofcase{Inductive step: Case \(m \notin \pir(x)\)} It must hold that \(x^2 = x\), by
+  construction, and so \(m = \alpha\pil(y) \beta\) for some \cV_pair \((x, y)\) of
   \(M_i\), and \(\alpha, \beta \in \pir(x)\).  Consider the pair of profinite words
-  \(v_{xy} \leq_\cV u_{xy}\) of \(\hat{M_i^*}\) that witness the \cV_pair
-  \((y, x)\).  We can write \(\burst_i(x)\) as \(pu_{xy}^\omega s\) for some profinite
+  \(u_{xy} \leq_\cV v_{xy}\) of \(\hat{M_i^*}\) that witness the \cV_pair
+  \((x, y)\).  We can write \(\burst_i(x)\) as \(pu_{xy}^\omega s\) for some profinite
   words \(p, s\) that both map to \(x^\omega = x\) through \(\hatpi\).  Since
-  \(v_{xy} \leq_\cV u_{xy}\), it holds that
+  \(u_{xy} \leq_\cV v_{xy}\), it holds that
   \(u_{xy}^\omega \leq_\cW u_{xy}^\omega v_{xy} u_{xy}^\omega\), and so:
   \[\burst_i(x) = pu_{xy}^\omega s \leq_\cW pu_{xy}^\omega v_{xy} u_{xy}^\omega s.\]
 
@@ -299,7 +311,7 @@ arbitrary element \(w \in K_i^*\) such that \(\tl_i(w) = x\).  Write
   \(\hatpil(u_m) = \alpha \pil(y) \beta = m\).
 \end{proof}
 
-\section{Stabilization}
+\subsection{Stabilization}
 
 We now show that the sequence of monoids we build converges in a strong sense.
 
@@ -324,58 +336,62 @@ We now show that the sequence of monoids we build converges in a strong sense.
 We write \(M_\infty, K_\infty, \tl_\infty, \ldots\) for the related objects at the level
 \(i\) given by the previous lemma.
 
-\section{Completeness}
+\subsection{Completeness}
 \def\oneminf{1_{M_\infty}}
+
+In what follows and for the rest of this paper, we will not be looking at the
+different \(M_i\) but only at \(M_\infty\).  Consequently, and to simplify notation, we
+will see \(\pi\) as \emph{the canonical morphism of \(M_\infty\)}.  As noted in
+\Cref{canon}, this has an impact only on \(\pi(\eps)\), which is now valued
+\(\oneminf\).
 
 The following lemma shows that every \cW_pair of \(M\) is computed:
 \begin{lemma}\label{completeness}
-  Let \(u \leq_\cW v\) with \(u, v \in \hat{M_\infty^*}\).  It holds that \(\hatpil(v) \in
-  \hatpir(u)\).
+  Let \(u \leq_\cW v\) with \(u, v \in \hat{M_\infty^*}\).  It holds that
+  \(\hatpil(v) \in \hatpir(u)\).
 \end{lemma}
 \begin{proof}
   This is shown by induction on the decomposition depth of \(u\).
 
-  \emph{(Base case.)\quad} If \(u\) has decomposition depth 0, it is a letter
-  \(u = x \in M_\infty\). Almeida's Lemma implies that \(v = v_1 x v_2\) with
-  \(1 \leq_\cW v_1, v_2\).  Consequently, \(v_1 \leq_\cV 1\), and thus, with
-  \(y_1 = \hatpi(v_1)\), the pair \((y_1, \oneminf)\) \mcnote{Careful here,
-    \(\hatpi\) doesn't map the empty word to \(\oneminf\), this is not the right
-    morphism here.} is a \cV_pair of \(M_\infty\), and similarly,
-  \(y_2 = \hatpi(v_2)\) is such that \((y_2, \oneminf)\) is a \cV_pair of
-  \(M_\infty\).  Let us now rewrite \(\hatpil(v)\) as:
-  \[\hatpil(v) = \hatpil(v_1xv_2) =
-  \pil(\hatpi(v_1)\hatpi(x)\hatpi(v_2)) = \pil(y_1xy_2) = \pil(y_1)\pil(x)\pil(y_2).\]
+  \proofcase{If \(u\) has decomposition depth 0} In that case, \(u\) is either the
+  empty word or a single letter.
+  \begin{itemize}
+  \item If \(u = \eps\), then \(\hatpi(u) = \oneminf\).  Since \(u \leq_\cV v\),
+    \((\oneminf, \hatpil(v))\) is a \cV_pair of \(M_\infty\).  In addition,
+    \(1_M \in \pil(\oneminf)\), thus, by construction,
+    \(\pir(\tl_\infty(\oneminf))\) contains \(1_M\hatpil(v)1_M = \hatpil(v)\).  Since
+    \(\pir(\tl_\infty(\oneminf)) = \hatpir(u)\), we are done.
+  \item If \(u = x \in M_\infty\), then Almeida's Lemma, seeing \(x\) as \(\eps x \eps\),
+    provides \(\eps \leq_\cW v_1, v_2\) with \(v = v_1 x v_2\).  The previous case (\(u
+    = \eps\)) shows that \(\hatpil(v_b) \in \hatpir(\eps)\), \(b = 1,2\).
+    Additionally, \Cref{xinx} shows that \(\hatpil(x) \in \hatpir(x)\), and thus:
+    \[\hatpil(v) = \hatpil(v_1)\hatpil(x)\hatpil(v_2) \in
+    \hatpir(\eps)\hatpir(x)\hatpir(\eps) = \hatpir(x).\]
+  \end{itemize}
 
-  Since \(1_M \in \pir(\oneminf)\),
-  \(\pir(\tl_\infty(\oneminf))\) contains by construction
-  \(1_M\pil(y_1)1_M = \pil(y_1)\).  Similarly, it also contains
-  \(\pil(y_2)\).  Recalling that \(\tl_\infty(\oneminf) = \oneminf\) and \(\pil(x) \in
-  \pir(x)\), the previous chain of equalities shows:
-  \[\hatpil(v) \in \pir(\oneminf)\pir(x)\pir(\oneminf) = \pir(x).\]
-
-  \emph{(Inductive step: Case \(u\) has binary type.)\quad} This implies that \(u =
-  u_1u_2\) with \(u_b\), \(b = 1,2\), of strictly smaller decomposition depth.
-  Almeida's Lemma provides us with a rewriting of \(v\) as \(v_1v_2\) with \(u_b \leq_\cW
-  v_b\), \(b = 1, 2\).  The induction hypothesis then asserts that
+  \proofcase{Inductive step: Case \(u\) has binary type} This implies that
+  \(u = u_1u_2\) with \(u_b\), \(b = 1,2\), of strictly smaller decomposition depth.
+  Almeida's Lemma provides us with a rewriting of \(v\) as \(v_1v_2\) with
+  \(u_b \leq_\cW v_b\), \(b = 1, 2\).  The induction hypothesis then asserts that
   \(\hatpil(v_b) \in \hatpir(u_b)\), for \(b = 1,2\).  We obtain, as desired:
-  \[\hatpil(v) = \hatpil(v_1V_2) = \hatpil(v_1)\hatpil(v_2) \in
+  \[\hatpil(v) = \hatpil(v_1v_2) = \hatpil(v_1)\hatpil(v_2) \in
   \hatpir(u_1)\hatpir(u_2) = \hatpir(u_1u_2) = \hatpir(u).\]
 
-  \emph{(Inductive step: Case \(u\) has idempotent type.)\quad} This implies that
+  \proofcase{Inductive step: Case \(u\) has idempotent type} This implies that
   \(u = u_1 u' u_2\) with \(u_1, u_2\) of strictly smaller decomposition depth and
   \(\hatpi(u) = \hatpi(u_1) = \hatpi(u') = \hatpi(u_2) = x\) with
   \(x \in M_\infty\) idempotent.  Almeida's Lemma shows that \(v = v_1v'v_2\) with
   \(u_b \leq_\cW v_b\), \(b = 1,2\), and \(u' \leq_\cW v'\).  The induction hypothesis
-  asserts that \(\hatpil(v_b)) \in \hatpir(u_b)\), for
-  \(b = 1,2\).  From \(u' \leq_\cW v'\), we obtain that \(v' \leq_\cV u'\), implying that
-  \((\hatpi(v'), \hatpi(u')) = (\hatpi(v'), x)\) is a \cV_pair of \(M_\infty\).  By
+  asserts that \(\hatpil(v_b)) \in \hatpir(u_b)\), for \(b = 1,2\).  From
+  \(u' \leq_\cW v'\), we obtain that \(u' \leq_\cV v'\), implying that
+  \((\hatpi(u'), \hatpi(v')) = (x, \hatpi(v'))\) is a \cV_pair of \(M_\infty\).  By
   construction:
   \[\hatpil(v_1)\hatpil(v')\hatpil(v_2) \in \pir(\tl_\infty(x)),\]
   and since the left-hand side evaluates to \(\hatpil(v_1v'v_2)=\hatpil(v)\) and
   the right-hand side is \(\pir(\tl_\infty(x)) = \pir(x) = \hatpir(u)\), we are done.
 \end{proof}
 
-\section{Wrapping up}
+\subsection{Wrapping up}
 
 \begin{theorem}
   If one can compute the \cV_pairs of any monoid, then one can compute the
@@ -521,7 +537,7 @@ Write \(\hat{\lift_i}\) for the extension of \(\lift_i\) from
   single-letter word that we will denote \(x\).  We show the claim by induction.
   Let \(m \in \tl_i(x)\), we construct the word \(u_m \in \hat{M^*}\) of the claim.
 
-  \emph{(Base case: \(i = 0\).)}\quad If \(x^2 \neq x\), then
+  \proofcase{Base case: \(i = 0\)} If \(x^2 \neq x\), then
   \(m \in \ctl_{-1}(x) = \{x\}\) and \(\kappa_0(x) = x\), so that \(u_m := x\) satisfies the
   claim.  Assume \(x^2 = x\) and that \(m\) can be written as
   \(\alpha\rho_0(y)\beta\) for a \cV_pair \((y, x)\) of \(M_0\) and
@@ -541,10 +557,10 @@ Write \(\hat{\lift_i}\) for the extension of \(\lift_i\) from
   As \(x\) is idempotent, \(u_m := pu_{xy}^\omega v_{xy} u_{xy}^\omega s\) is such that
   \(\hat{\pi_0}(u_m) = xxyxx = xyx = m\), so that \(u_m\) satisfies the claim.
 
-  \emph{(Inductive step.)}\quad We assume the claim to be true at level \(i - 1\) and
+  \proofcase{Inductive step} We assume the claim to be true at level \(i - 1\) and
   show it holds at level \(i\).  There are two cases:
   
-  \emph{(Inductive step: Case \(m \in \ctl_{i-1}(x)\).)}\quad Let
+  \proofcase{Inductive step: Case \(m \in \ctl_{i-1}(x)\)} Let
   \(w = \hat{\lift_{i-1}}(\burst_i(x)) \in K_{i-1}^*\).  We can apply the induction
   hypothesis on \(w\), giving us a profinite word \(u_m \in \hat{M^*}\) such that
   \(\hat{\pi_0}(u_m) = m\) and \(\kappa_{i-1}(w) \leq_\cW u_m\).  But
@@ -784,7 +800,7 @@ Write \(\hat{\lift_i}\) for the extension of \(\lift_i\) from
   single-letter word that we will denote \(x\).  We show the claim by induction.
   Let \(m \in \tl_i(x)\), we construct the word \(u_m \in \hat{M^*}\) of the claim.
 
-  \emph{(Base case: \(i = 0\).)}\quad If \(x^2 \neq x\), then
+  \proofcase{Base case: \(i = 0\)} If \(x^2 \neq x\), then
   \(m \in \ctl_{-1}(x) = \{x\}\) and \(\kappa_0(x) = x\), so that \(u_m := x\) satisfies the
   claim.  Assume \(x^2 = x\) and that \(m\) can be written as
   \(\alpha\rho_0(y)\beta\) for a \cV_pair \((y, x)\) of \(M_0\) and
@@ -804,10 +820,10 @@ Write \(\hat{\lift_i}\) for the extension of \(\lift_i\) from
   As \(x\) is idempotent, \(u_m := pu_{xy}^\omega v_{xy} u_{xy}^\omega s\) is such that
   \(\hat{\pi_0}(u_m) = xxyxx = xyx = m\), so that \(u_m\) satisfies the claim.
 
-  \emph{(Inductive step.)}\quad We assume the claim to be true at level \(i - 1\) and
+  \proofcase{Inductive step} We assume the claim to be true at level \(i - 1\) and
   show it holds at level \(i\).  There are two cases:
   
-  \emph{(Inductive step: Case \(m \in \ctl_{i-1}(x)\).)}\quad Let
+  \proofcase{Inductive step: Case \(m \in \ctl_{i-1}(x)\)} Let
   \(w = \hat{\lift_{i-1}}(\burst_i(x)) \in M_{i-1}^*\).  We can apply the induction
   hypothesis on \(w\), giving us a profinite word \(u_m \in \hat{M^*}\) such that
   \(\hat{\pi_0}(u_m) = m\) and \(\kappa_{i-1}(w) \leq_\cW u_m\).  But
