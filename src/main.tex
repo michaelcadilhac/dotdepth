@@ -1,4 +1,3 @@
-
 \RequirePackage{afterpackage}
 \AfterPackage{amsthm}{
   \RequirePackage{hyperref,cleveref}
@@ -220,19 +219,21 @@ Note that the order in which the product of the \(u_{xy}^\omega\) is taken is no
 important and that \(\burst_i\) is indeed a morphism by \Cref{liftpro}.
 
 \begin{fact}\label{piburst=pi}
-  For any \(i\), \(\hatpi \circ \burst_i = \hatpi\).
+  For any \(i\) and \(u \in \hat{K_i^*}\), \(\hatpi(\burst_i(u)) = \hatpi(u)\).
 \end{fact}
 \begin{proof}
-  The morphism \(\burst_i\) simply replaces idempotents by
-  profinite words that map to that same idempotent in \(M_i\).
+  Since \(\hatpi\) and \(\burst_i\) are morphisms, we need only show this over
+  letters, so let us assume that \(u = x \in K_i\).  By definition of
+  \(\burst_i(x)\), if \(x\) is not an idempotent then the property holds.
+  Otherwise, \(\burst_i(x)\) is the concatenation of profinite words that all map
+  to \(x^\omega = x\) via \(\hatpi\), and so \(\hatpi(\burst_i(x)) = x^\omega = x\).
 \end{proof}
 
 \subsubsection{Lift} We write \(\lift_i\colon \hat{M_{i+1}^*} \to \hat{K_i^*}\) for
 the morphism defined by setting, for any \(x \in M_{i+1}\), \(\lift_i(x)\) to be an
-arbitrary element \(w \in K_i^*\) such that \(\tl_i(w) = x\).
-
-Note that it is a morphism of \emph{words} extended to the respective profinite
-monoids; in particular, if \(x, y \in M_{i+1}\) and \(z = xy\) is their product in
+arbitrary element \(w \in K_i^*\) such that \(\tl_i(w) = x\).  Note that it is a
+morphism of \emph{words} extended to the respective profinite monoids; in
+particular, if \(x, y \in M_{i+1}\) and \(z = xy\) is their product in
 \(M_{i+1}\), it is not true that \(\lift_i(z) = \lift_i(x)\lift_i(y)\).  However,
 \(\tl_i(\lift_i(z)) = \tl_i(\lift_i(x)\lift_i(y))\) and, more generally:
 \begin{fact}\label{tllift=pi}
@@ -240,38 +241,41 @@ monoids; in particular, if \(x, y \in M_{i+1}\) and \(z = xy\) is their product 
   \(\hattl_i(\lift_i(u)) = \hatpi(u)\).
 \end{fact}
 \begin{proof}
-  By construction, for \(x \in M_{i+1}\), \(\tl_i(\lift_i(x)) = x\).  For finite
-  words, we proceed by induction:
-  \[\tl_i(\lift_i(w_1w_2)) =
-  \tl_i(\lift(w_1))\tl_i(\lift(w_2))=\pi(w_1)\pi(w_2) = \pi(w_1w_2).\]
-  This readily carries to the profinite world since \(\tl_i \circ \lift_i\) is a
-  morphism.
+  Since \(\hattl_i \circ \lift_i\) and \(\hatpi\) are morphisms, we need only show this
+  over letters, so let us assume that \(u = x \in M_{i+1}\).  This is then immediate
+  since \(\hattl_i(\lift_i(x)) = x\) by construction.
 \end{proof}
 
 \subsubsection{Burst and lift} Define inductively
 \(\kappa_i \colon \hat{K_i^*} \to \hat{M_0^*}\) by setting
-\(\kappa_0 = \burst_0\) and \(\kappa_i = \kappa_{i-1} \circ \lift_{i-1} \circ \burst_i\).
-
-
-Combining \Cref{piburst=pi} and \Cref{tllift=pi}, we have in particular:
+\(\kappa_0 = \burst_0\) and
+\(\kappa_i = \kappa_{i-1} \circ \lift_{i-1} \circ \burst_i\).  Combining \Cref{piburst=pi} and
+\Cref{tllift=pi}, we have in particular:
 \begin{fact}
   For any \(i \geq 0\) and any \(u \in \hat{K_i^*}\) with \(u \neq \eps\), we have \(\hatpil(u)
   = \hatpil(\kappa_i(u))\).
 \end{fact}
 \begin{proof}
-  We simply need to note that \(\burst_i\) maps nonempty profinite words to
-  nonempty profinite words, and that \(\pil\circ\tl_i = \pil\).
+  We have that \(\hatpil(\lift_{i-1}(\burst_i(u))) = \hatpil(\lift_{i-1}(u))\) by
+  \Cref{piburst=pi}.  Applying \(\hatpil\) on both sides of the equation given by
+  \Cref{tllift=pi}, we get that
+  \(\hatpil(\tl_{i-1}(\lift_{i-1}(u))) = \hatpil(u)\), and by construction of
+  \(\tl_{i-1}\),
+  \(\hatpil(\tl_{i-1}(\lift_{i-1}(u))) = \hatpil(\lift_{i-1}(u))\).  This entails
+  that \(\hatpil(u) = \hatpil(\lift_{i-1}(\burst_i(u)))\), and in turn, iterating
+  the argument, that \(\hatpil(\kappa_i(u)) = \hatpil(u)\).
 \end{proof}
 
 \subsubsection{Correctness lemma}
 
 \begin{lemma}\label{correctness}
-  For any \(i \geq 0\), any \(u \in \hat{K_i^*}\) with \(u \neq \eps\) and any
-  \(m \in \pir(\hattl_i(u))\), there is a profinite word \(u_m \in \hat{M_0^*}\), with
-  \(u_m \neq \eps\), such that \(\hatpil(u_m) = m\) and
-  \(\kappa_i(u) \leq_\cW u_m\).  Applying \(\hatpil\) on both sides of the latter equation
-  shows that for any \(u \in \hat{K_i^*}\) and any \(m \in \pir(\hattl_i(u))\),
-  \((\hatpil(u), m)\) is a \cW_pair of \(M\).
+  For any \(i \geq 0\), any \(u \in \hat{K_i^*}\) with \(u \neq \eps\), and any
+  \(m \in \pir(\hattl_i(u))\), there is a profinite word
+  \(u_m \in \hat{M_0^*}\), with \(u_m \neq \eps\), such that
+  \(\hatpil(u_m) = m\) and \(\kappa_i(u) \leq_\cW u_m\).  Applying \(\hatpil\) on both sides
+  of the latter equation shows that for any \(u \in \hat{K_i^*}\),
+  \(u \neq \eps\), and any \(m \in \pir(\hattl_i(u))\), \((\hatpil(u), m)\) is a \cW_pair
+  of \(M\).
 \end{lemma}
 \begin{proof}
   We first argue, in a standard self-contained argument, that it is
@@ -413,22 +417,34 @@ We now show that the sequence of monoids we build converges in a strong sense.
   \(\downset \tl_i(K_i) = \downset K_i\), from which we deduce that these sets
   have the same maximal elements \(K_i\), showing that
   \(K_i \subseteq \tl_i(K_i)\).  But \(|\tl_i(K_i)| \leq |K_i|\), since
-  \(\tl_i\) is a function, so \(\tl_i(K_i) = K_i\).  Finally, taking any \(x \in K_i\),
-  \(x \preceq \tl_i(x)\), but \(K_i\) contains only incomparable elements, so \(\tl_i(x) =
-  x\).
+  \(\tl_i\) is a function, so \(\tl_i(K_i) = K_i\).  Finally, for any
+  \(x \in K_i\), \Cref{pipreceq} asserts that \(x \preceq \tl_i(x)\), and since
+  \(K_i\) contains only incomparable elements, \(\tl_i(x) = x\).
 \end{proof}
 
-We write \(M_\infty, K_\infty, \tl_\infty, \ldots\) for the related objects at the level
-\(i\) given by the previous lemma.
+We write \(M_\infty, K_\infty, \tl_\infty, \ldots\) for the objects related to the level
+\(i\) given by the previous lemma.  We note that \(M_\infty\) contains a neutral element
+that is not added artificially (using the \(S^1\) construction):
+
+\begin{fact}\label{neutral}
+  The set \(K_\infty\) contains a neutral element for \(M_\infty\), and thus \(M_\infty = \langle K_\infty \rangle\).
+\end{fact}
+\begin{proof}
+  There is an element \(e = (1_M, E) \in K_\infty\), by construction.  Take any other element
+  \(x = (m, F) \in K_\infty\).  Their product \(ex\) is \((m, EF)\), and since \(1_M \in E\) by
+  \Cref{xinx}, \((m, E) \preceq (m, EF)\).  As \(K_\infty\) contains only incomparable
+  elements, \(E = EF\), and so \(ex = x\).  Similarly, \(xe = x\), and \(e\) is indeed
+  a neutral element for \(\langle K_\infty \rangle\).
+\end{proof}
 
 \subsection{Completeness}
 \def\oneminf{1_{M_\infty}}
 
 In what follows and for the rest of this paper, we will not be looking at the
-different \(M_i\) but only at \(M_\infty\).  Consequently, and to simplify notation, we
-will see \(\pi\) as \emph{the canonical morphism of \(M_\infty\)}.  As noted in
-\Cref{canon}, this has an impact only on \(\pi(\eps)\), which is now valued
-\(\oneminf\).
+different \(M_i\)s but only at \(M_\infty\).  To simplify notation, we will see
+\(\pi\) as \emph{the canonical morphism of \(M_\infty\)}.  As noted in \Cref{canon}, this
+has an impact only on \(\pi(\eps)\), which is now valued \(\oneminf\).  We do the same
+for \(\pir\) and \(\pil\).
 
 The following lemma shows that every \cW_pair of \(M\) is computed:
 \begin{lemma}\label{completeness}
@@ -443,7 +459,7 @@ The following lemma shows that every \cW_pair of \(M\) is computed:
   \begin{itemize}
   \item If \(u = \eps\), then \(\hatpi(u) = \oneminf\).  Since \(u \leq_\cV v\),
     \((\oneminf, \hatpil(v))\) is a \cV_pair of \(M_\infty\).  In addition,
-    \(1_M \in \pil(\oneminf)\), thus, by construction,
+    \(1_M \in \pir(\oneminf)\) by \Cref{xinx}, thus, by construction,
     \(\pir(\tl_\infty(\oneminf))\) contains \(1_M\hatpil(v)1_M = \hatpil(v)\).  Since
     \(\pir(\tl_\infty(\oneminf)) = \hatpir(u)\), we are done.
   \item If \(u = x \in M_\infty\), then Almeida's Lemma, seeing \(x\) as \(\eps x \eps\),
@@ -467,13 +483,12 @@ The following lemma shows that every \cW_pair of \(M\) is computed:
   \(\hatpi(u) = \hatpi(u_1) = \hatpi(u') = \hatpi(u_2) = x\) with
   \(x \in M_\infty\) idempotent.  Almeida's Lemma shows that \(v = v_1v'v_2\) with
   \(u_b \leq_\cW v_b\), \(b = 1,2\), and \(u' \leq_\cW v'\).  The induction hypothesis
-  asserts that \(\hatpil(v_b)) \in \hatpir(u_b)\), for \(b = 1,2\).  From
+  asserts that \(\hatpil(v_b) \in \hatpir(u_b)\), for \(b = 1,2\).  From
   \(u' \leq_\cW v'\), we obtain that \(u' \leq_\cV v'\), implying that
   \((\hatpi(u'), \hatpi(v')) = (x, \hatpi(v'))\) is a \cV_pair of \(M_\infty\).  By
   construction:
-  \[\hatpil(v_1)\hatpil(v')\hatpil(v_2) \in \pir(\tl_\infty(x)),\]
-  and since the left-hand side evaluates to \(\hatpil(v_1v'v_2)=\hatpil(v)\) and
-  the right-hand side is \(\pir(\tl_\infty(x)) = \pir(x) = \hatpir(u)\), we are done.
+  \[\hatpil(v) = \hatpil(v_1v'v_2) = \hatpil(v_1)\hatpil(v')\hatpil(v_2) \in
+  \pir(\tl_\infty(x)) = \pir(x) = \hatpir(u).\qedhere\]
 \end{proof}
 
 \subsection{Wrapping up}
@@ -485,10 +500,12 @@ The following lemma shows that every \cW_pair of \(M\) is computed:
 \begin{proof}
   Let \(M\) be a monoid.  We can compute \(M_\infty\) as given by \Cref{stabilization},
   then compute the set:
-  \[R = \{(\pil(x), n) \mid x \in M_\infty \land n \in \pir(x)\}.\]
-  \Cref{correctness} indicates that these are only \cW_pairs of \(M\), while
-  \Cref{completeness} shows that any \cW_pair of \(M\) appears in \(R\).  Thus \(R\)
-  is the set of \cW_pairs.
+  \[R = \{(\pil(x), n) \mid x \in M_\infty \land n \in \pir(x)\}.\] \Cref{correctness}
+  indicates that these are only \cW_pairs of \(M\), while \Cref{completeness}
+  shows that any \cW_pair of \(M\) appears in \(R\).  Thus \(R\) is the set of
+  \cW_pairs.  Note that the caveats about the empty word are not relevant thanks
+  to \Cref{neutral}: The one-letter word \(\oneminf\) maps to the neutral element
+  of \(M_\infty\), and so \(\tl_\infty(\eps) = \tl_\infty(\oneminf)\).
 \end{proof}
 
 
@@ -2182,4 +2199,6 @@ Pour conclure, on remarque que N est un quotient de ce Ni avec le p associé
 %%% TeX-master: t
 %%% End:
 
-% LocalWords:  idempotents monoid surjective morphism
+% LocalWords:  idempotents monoid surjective morphism Profinite xinx profinite
+% LocalWords:  morphisms semigroup pipreceq liftpro monoids piburst tllift
+% LocalWords:  subsequence limlim promow Almeida's concat
