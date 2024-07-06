@@ -57,6 +57,23 @@
 
 \newpage
 
+
+\section{A Profinite Toolbox}
+
+\begin{lemma}\label{limlim}
+  Let \(u = (w_j)_{j\geq 0} \in \hat{A^*}\), \(h\colon \hat{A^*}\to \hat{B^*}\) be a
+  morphism, \(g\colon \hat{B^*} \to M\) be a morphism to a finite monoid, and
+  \(m \in M\).  Assume that for every \(j \geq 0\), there is a profinite word
+  \(u_j \in \hat{B^*}\) such that \(h(w_j) \leq_\cW u_j\) and \(g(u_j) = m\).  Then there
+  is a profinite word \(u_m \in \hat{B^*}\) such that \(h(u) \leq_\cW u_m\) and \(g(u) =
+  m\).
+\end{lemma}
+
+\begin{lemma}\label{liftpro}
+  Every morphism \(h \colon A^* \to \hat{B^*}\) can be extended in a unique way to a
+  uniformly continuous morphism \(\hat{h} \colon \hat{A^*} \to \hat{B^*}\).
+\end{lemma}
+
 \section{Lifting Pairs}
 
 \subsection{Construction}
@@ -189,12 +206,13 @@ important.
 
 \subsubsection{Lift} We write \(\lift_i\colon \hat{M_{i+1}^*} \to \hat{K_i^*}\) for
 the morphism defined by setting, for any \(x \in M_{i+1}\), \(\lift_i(x)\) to be an
-arbitrary element \(w \in K_i^*\) such that \(\tl_i(w) = x\).  Note that it is a
-morphism of \emph{words} extended to the respective profinite monoids; in
-particular, if \(x, y \in M_{i+1}\) and \(z = xy\) is their product in
+arbitrary element \(w \in K_i^*\) such that \(\tl_i(w) = x\).  This is indeed a
+morphism by \Cref{liftpro}.
+
+Note that it is a morphism of \emph{words} extended to the respective profinite
+monoids; in particular, if \(x, y \in M_{i+1}\) and \(z = xy\) is their product in
 \(M_{i+1}\), it is not true that \(\lift_i(z) = \lift_i(x)\lift_i(y)\).  However,
 \(\tl_i(\lift_i(z)) = \tl_i(\lift_i(x)\lift_i(y))\) and, more generally:
-
 \begin{fact}\label{tllift=pi}
   For any \(i \geq 0\) and any \(u \in \hat{M_{i+1}^*}\) with \(u \neq \eps\), it holds that
   \(\hattl_i(\lift_i(u)) = \hatpi(u)\).
@@ -210,8 +228,7 @@ particular, if \(x, y \in M_{i+1}\) and \(z = xy\) is their product in
 
 \subsubsection{Burst and lift} Define inductively
 \(\kappa_i \colon \hat{K_i^*} \to \hat{M_0^*}\) by setting
-\(\kappa_0 = \burst_0\) and
-\(\kappa_i = \kappa_{i-1} \circ \lift_{i-1} \circ \burst_i\).
+\(\kappa_0 = \burst_0\) and \(\kappa_i = \kappa_{i-1} \circ \lift_{i-1} \circ \burst_i\).
 
 
 Combining \Cref{piburst=pi} and \Cref{tllift=pi}, we have in particular:
@@ -265,11 +282,8 @@ Combining \Cref{piburst=pi} and \Cref{tllift=pi}, we have in particular:
     that \(m \in \pir(\tl_i(w_j))\) for any \(j \geq 0\) (taking a subsequence of
     \((w_j)_{j \geq 0}\) as needed).  For any \(j \geq 0\), applying the lemma with
     \(u := w_j\) and \(m\) provides a profinite word \(u_j\) such that
-    \(\hatpil(u_j) = m\) and \(\kappa_i(w_j) \leq_\cW u_j\).  This entails that 
-    \(\lim\kappa_i(w_j) \leq_\cW \lim u_j\), and as
-    \(\lim\kappa_i(w_j)= \kappa_i(\lim w_j) = \kappa_i(u)\), that
-    \(\kappa_i(u) \leq_\cW \lim u_j\).  Setting \(u_m := \lim u_j\) thus provides the
-    desired profinite word, since \(\hatpil(u_m) = m\).
+    \(\hatpil(u_j) = m\) and \(\kappa_i(w_j) \leq_\cW u_j\).  \Cref{limlim}, with
+    \(h := \kappa_i\) and \(g := \hatpil\), provides the desired profinite word \(u_m\).
   \end{proof}
 
   Equipped with the previous fact, we need only show the claim for \(u\) an
