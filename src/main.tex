@@ -84,6 +84,7 @@
 \def\hatpi{\hat{\pi}}
 
 \def\tl{\mathord{\vartriangleright}}
+\def\hattl{\hat{\tl}}
 
 \def\arrcirc#1{\begin{tikzpicture}[baseline=-0.27em,rotate=#1,transform
     shape]
@@ -97,7 +98,7 @@
 \end{tikzpicture}}
 
 \def\coll{\arrcirc{-90}}
-\def\lift{\arrcirc{90}}
+\def\lift{\mathsf{lift}}
 \def\hatlift_#1{\hat{\lift_{#1}}}
 \def\downset{\mathord{\downarrow}}
 
@@ -165,7 +166,7 @@ For all \cV_pairs \((x, y)\) of \(M_i\), we pick an arbitrary pair
 \(\hatpi(u_{xy}) = x\) and \(\hatpi(v_{xy}) = y\).  We say that this pair of
 profinite words is the \emph{witness} of the \cV_pair.
 
-Let the morphism \(\burst_i \colon K_i^* \to \hat{M_i^*}\) be defined,
+Let the morphism \(\burst_i \colon \hat{K_i^*} \to \hat{M_i^*}\) be defined,
 for any \(x \in K_i\), by:
 \[\burst_i(x) =
 \begin{cases}
@@ -176,62 +177,105 @@ for any \(x \in K_i\), by:
 \end{cases}
 \]
 Note that the order in which the product of the \(u_{xy}^\omega\) is taken is not
-important.  In addition, for any \(w \in K_i^+\),
-\(\hatpi(\burst_i(w)) = \pi(w)\), since \(\burst_i\) simply replaces idempotents by
-profinite words that map to that same idempotent in \(M_i\).
+important.  
 
-\subsubsection{Lift}  We write \(\lift_i\colon M_{i+1}^* \to K_i^*\) for the
-morphism defined by setting, for any \(x \in M_{i+1}\), \(\lift_i(x)\) to be an
-arbitrary element \(w \in K_i^*\) such that \(\tl_i(w) = x\).  Write
-\(\hatlift_i\) for the profinite extension of \(\lift_i\), going from
-\(\hat{M_{i+1}^*}\) to \(K_i^*\).
-
-\begin{fact}\label{tllift=pi}
-  For any \(i \geq 0\), and any \(u \in \hat{M_{i+1}^*}\) with \(u \neq \eps\), it holds that
-  \(\tl_i(\hatlift_i(u)) = \hatpi(u)\).
+\begin{fact}\label{piburst=pi}
+  For any \(i\), \(\hatpi \circ \burst_i = \hatpi\).
 \end{fact}
 \begin{proof}
-  By construction, for \(x \in M_{i+1}\), \(\tl_i(\lift_i(x)) = x\).  For words, we
-  proceed by induction:
-  \[\tl_i(\lift_i(uv)) =
-  \tl_i(\lift(u))\tl_i(\lift(v))=\pi(u)\pi(v) = \pi(uv).\]
-  This readily carries to the profinite world.
+  The morphism \(\burst_i\) simply replaces idempotents by
+  profinite words that map to that same idempotent in \(M_i\).
 \end{proof}
 
-\subsubsection{Burst and lift}  Define inductively
-\(\kappa_i \colon K_i^* \to \hat{M_0^*}\) by setting \(\kappa_0 = \burst_0\) and
-\(\kappa_i = \kappa_{i-1} \circ \hatlift_{i-1} \circ \burst_i\).  Note that
-\(\kappa_i\) is a morphism that preserves the value of its input when projected to
-\(M\), that is: \(\pil = \hatpil \circ \kappa_i\).
+\subsubsection{Lift} We write \(\lift_i\colon \hat{M_{i+1}^*} \to \hat{K_i^*}\) for
+the morphism defined by setting, for any \(x \in M_{i+1}\), \(\lift_i(x)\) to be an
+arbitrary element \(w \in K_i^*\) such that \(\tl_i(w) = x\).  Note that it is a
+morphism of \emph{words} extended to the respective profinite monoids; in
+particular, if \(x, y \in M_{i+1}\) and \(z = xy\) is their product in
+\(M_{i+1}\), it is not true that \(\lift_i(z) = \lift_i(x)\lift_i(y)\).  However,
+\(\tl_i(\lift_i(z)) = \tl_i(\lift_i(x)\lift_i(y))\) and, more generally:
+
+\begin{fact}\label{tllift=pi}
+  For any \(i \geq 0\) and any \(u \in \hat{M_{i+1}^*}\) with \(u \neq \eps\), it holds that
+  \(\hattl_i(\lift_i(u)) = \hatpi(u)\).
+\end{fact}
+\begin{proof}
+  By construction, for \(x \in M_{i+1}\), \(\tl_i(\lift_i(x)) = x\).  For finite
+  words, we proceed by induction:
+  \[\tl_i(\lift_i(w_1w_2)) =
+  \tl_i(\lift(w_1))\tl_i(\lift(w_2))=\pi(w_1)\pi(w_2) = \pi(w_1w_2).\]
+  This readily carries to the profinite world since \(\tl_i \circ \lift_i\) is a
+  morphism.
+\end{proof}
+
+\subsubsection{Burst and lift} Define inductively
+\(\kappa_i \colon \hat{K_i^*} \to \hat{M_0^*}\) by setting
+\(\kappa_0 = \burst_0\) and
+\(\kappa_i = \kappa_{i-1} \circ \lift_{i-1} \circ \burst_i\).
+
+
+Combining \Cref{piburst=pi} and \Cref{tllift=pi}, we have in particular:
+\begin{fact}
+  For any \(i \geq 0\) and any \(u \in \hat{K_i^*}\) with \(u \neq \eps\), we have \(\hatpil(u)
+  = \hatpil(\kappa_i(u))\).
+\end{fact}
+\begin{proof}
+  We simply need to note that \(\burst_i\) maps nonempty profinite words to
+  nonempty profinite words, and that \(\pil\circ\tl_i = \pil\).
+\end{proof}
 
 \subsubsection{Correctness lemma}
 
 \begin{lemma}\label{correctness}
-  For any \(i \geq 0\), any \(w \in K_i^+\), and any \(m \in \pir(\tl_i(w))\), there is a
-  profinite word \(u_m \in \hat{M_0^*}\), with \(u_m \neq \eps\), such that
-  \(\hatpil(u_m) = m\) and \(\kappa_i(w) \leq_\cW u_m\).  Applying \(\hatpil\) on both sides
-  of the latter equation shows that for any \(w \in K_i^+\) and any
-  \(m \in \pir(\tl_i(w))\), \((\pil(w), m)\) is a \cW_pair of \(M\).
+  For any \(i \geq 0\), any \(u \in \hat{K_i^*}\) with \(u \neq \eps\) and any
+  \(m \in \pir(\hattl_i(u))\), there is a profinite word \(u_m \in \hat{M_0^*}\), with
+  \(u_m \neq \eps\), such that \(\hatpil(u_m) = m\) and
+  \(\kappa_i(u) \leq_\cW u_m\).  Applying \(\hatpil\) on both sides of the latter equation
+  shows that for any \(u \in \hat{K_i^*}\) and any \(m \in \pir(\hattl_i(u))\),
+  \((\hatpil(u), m)\) is a \cW_pair of \(M\).
 \end{lemma}
 \begin{proof}
-  First, we show that the statement is closed under concatenation, in the sense
-  that if the claim is satisfied for two words \(w:= w_1\) and \(w:= w_2\) then it
-  will also be satisfied for \(w := w_1w_2\).  Let
-  \(m \in \pir(\tl_i(w_1w_2))\).  Since \(\pir \circ \tl_i\) is a morphism,
-  \(\pir(\tl_i(w_1w_2)) = \pir(\tl_i(w_1))\pir(\tl_i(w_2))\), and so
-  \(m = m_1m_2\) with, for \(b=1,2\), \(m_b \in \pir(\tl_i(w_b))\).  By hypothesis,
-  there are two words \(u_{m_1}, u_{m_2} \in \hat{M^*}\) such that, for
-  \(b = 1,2\), \(\hatpil(u_{m_b}) = m_b\) and
-  \(\kappa_i(w_b) \leq_\cW u_{m_b}\).  This implies that
-  \(\hatpil(u_{m_1}u_{m_2}) = m_1m_2 = m\) and:
-  \[\kappa_i(w) = \kappa_i(w_1w_2)=\kappa_i(w_1)\kappa_i(w_2) \leq_\cW 
-  u_{m_1}u_{m_2},\]%
-  so that \(u_m := u_{m_1}u_{m_2}\), which is not \(\eps\) by hypothesis, satisfies
-  the conclusion of the claim.
+  We first argue, in a standard self-contained argument, that it is
+  enough to prove the claim for the case where \(u\) is a single-letter word.
 
-  Consequently, we need only show the claim when \(w \in K_i\), i.e., it is a
-  single-letter word that we will denote \(x\).  We proceed by induction on \(i\).
-  Let \(m \in \pir(\tl_i(x))\), we construct the word \(u_m \in \hat{M^*}\) of the claim.
+  \begin{fact}
+    If the claim holds for any \(u \in K_i\), then it holds for any \(u \in
+    \hat{K_i^*}\) with \(u \neq \eps\).
+  \end{fact}
+  \begin{proof}
+    First, we show that the statement is closed under concatenation over finite
+    words, in the sense that if the claim is satisfied for two finite words
+    \(u:= w_1\) and \(u:= w_2\) then it will also be satisfied for
+    \(u := w_1w_2\).  Let \(m \in \pir(\tl_i(w_1w_2))\).  Since
+    \(\pir \circ \tl_i\) is a morphism,
+    \(\pir(\tl_i(w_1w_2)) = \pir(\tl_i(w_1))\pir(\tl_i(w_2))\), and so
+    \(m = m_1m_2\) with, for \(b=1,2\), \(m_b \in \pir(\tl_i(w_b))\).  By hypothesis,
+    there are two words \(u_{m_1}, u_{m_2} \in \hat{M^*}\) such that, for
+    \(b = 1,2\), \(\hatpil(u_{m_b}) = m_b\) and
+    \(\kappa_i(w_b) \leq_\cW u_{m_b}\).  This implies that
+    \(\hatpil(u_{m_1}u_{m_2}) = m_1m_2 = m\) and:
+    \[\kappa_i(u) = \kappa_i(w_1w_2)=\kappa_i(w_1)\kappa_i(w_2) \leq_\cW u_{m_1}u_{m_2},\]%
+    so that \(u_m := u_{m_1}u_{m_2}\), which is not \(\eps\) by hypothesis, satisfies
+    the conclusion of the claim.
+
+    Next, we argue that showing the claim over finite words implies that it
+    holds over profinite words.  Let \(u = (w_j)_{j \geq 0} \in \hat{K_0^*}\) and
+    \(m \in \pir(\hattl_i(u))\).  Since \(\pir \circ \tl_i\) is a morphism into a finite
+    monoid, it is eventually constant over \((w_j)_{j \geq 0}\); we can thus assume
+    that \(m \in \pir(\tl_i(w_j))\) for any \(j \geq 0\) (taking a subsequence of
+    \((w_j)_{j \geq 0}\) as needed).  For any \(j \geq 0\), applying the lemma with
+    \(u := w_j\) and \(m\) provides a profinite word \(u_j\) such that
+    \(\hatpil(u_j) = m\) and \(\kappa_i(w_j) \leq_\cW u_j\).  This entails that 
+    \(\lim\kappa_i(w_j) \leq_\cW \lim u_j\), and as
+    \(\lim\kappa_i(w_j)= \kappa_i(\lim w_j) = \kappa_i(u)\), that
+    \(\kappa_i(u) \leq_\cW \lim u_j\).  Setting \(u_m := \lim u_j\) thus provides the
+    desired profinite word, since \(\hatpil(u_m) = m\).
+  \end{proof}
+
+  Equipped with the previous fact, we need only show the claim for \(u\) an
+  element of \(K_i\) that we will write \(x\).  We proceed by induction on
+  \(i\).  Let \(m \in \pir(\tl_i(x))\), we construct the word
+  \(u_m \in \hat{M^*}\) of the claim.
 
   \proofcase{Base case: \(i = 0\)} By definition of \(M_0\), we have that \(x = (t,
   \{t\})\) for some \(t \in M\).  We distinguish several cases:
@@ -267,7 +311,7 @@ arbitrary element \(w \in K_i^*\) such that \(\tl_i(w) = x\).  Write
   show it holds at level \(i\).   We consider two cases:
 
   \proofcase{Inductive step: Case \(m \in \pir(x)\)} Let
-  \(w = \hat{\lift_{i-1}}(\burst_i(x)) \in K_{i-1}^*\).  By construction
+  \(w = \hat{\lift_{i-1}}(\burst_i(x)) \in K_{i-1}^*\).  \Cref{tllift=pi} implies that
   \(\tl_{i-1}(w) = \pi(x)\), and we can thus apply the induction hypothesis on
   \(w\) and \(m \in \pir(\tl_{i-1}(w))\), giving us a profinite word
   \(u_m \in \hat{M_0^*}\) such that \(\hatpil(u_m) = m\) and
@@ -285,32 +329,32 @@ arbitrary element \(w \in K_i^*\) such that \(\tl_i(w) = x\).  Write
   \[\burst_i(x) = pu_{xy}^\omega s \leq_\cW pu_{xy}^\omega v_{xy} u_{xy}^\omega s.\]
 
   In order to use our induction hypothesis, let
-  \(w_{pxy} = \hatlift_{i-1}(pu_{xy}^\omega)\) and
-  \(w_{xys} = \hatlift_{i-1}(u_{xy}^\omega s)\), two words in \(K_{i-1}^*\).  By
+  \(u_{pxy} = \lift_{i-1}(pu_{xy}^\omega)\) and
+  \(u_{xys} = \lift_{i-1}(u_{xy}^\omega s)\), two nonempty words in \(\hat{K_{i-1}^*}\).  By
   \Cref{tllift=pi}, and since
   \(\hatpi(pu_{xy}^\omega) = \hatpi(u_{xy}^\omega s) = x\), we have that
-  \(\tl_{i-1}(w_{pxy}) = \tl_{i-1}(w_{xys}) = x\).  This shows that \(\alpha, \beta \in \pir(x) =
-  \pir(\tl_{i-1}(w_{pxy})) = \pir(\tl_{i-1}(w_{xys}))\).
+  \(\hattl_{i-1}(u_{pxy}) = \hattl_{i-1}(u_{xys}) = x\).  This shows that \(\alpha, \beta \in \pir(x) =
+  \pir(\hattl_{i-1}(u_{pxy})) = \pir(\hattl_{i-1}(u_{xys}))\).
 
   We can thus apply the induction hypothesis at level \(i - 1\) twice, setting
-  first \(w := w_{pxy}\) and \(m := \alpha\) then \(w := w_{xys}\) and
+  first \(u := u_{pxy}\) and \(m := \alpha\) then \(u := u_{xys}\) and
   \(m := \beta\), to obtain profinite words
   \(u_\alpha, u_\beta \in \hat{M_0^*}\) such that
   \(\hatpil(u_\alpha) = \alpha\), \(\hatpil(u_\beta) = \beta\),
-  \(\kappa_{i-1}(w_{pxy}) \leq_\cW u_\alpha\), and \(\kappa_{i-1}(w_{xys}) \leq_\cW u_\beta\).
+  \(\kappa_{i-1}(u_{pxy}) \leq_\cW u_\alpha\), and \(\kappa_{i-1}(u_{xys}) \leq_\cW u_\beta\).
 
   We thus obtain:
   \begin{align*}
-    \kappa_i(x) = \kappa_{i-1}(\hatlift_{i-1}(\burst_i(x)))
-    & \leq_\cW \kappa_{i-1}(\hatlift_{i-1}(pu_{xy}^\omega v_{xy} u_{xy}^\omega s))\\
-    & \leq_\cW \kappa_{i-1}(\hatlift_{i-1}(pu_{xy}^\omega)) \cdot \kappa_{i-1}(\hatlift_{i-1}(v_{xy})) \cdot
-      \kappa_{i-1}(\hatlift_{i-1}(u_{xy}^\omega s))\\
-    & \leq_\cW \kappa_{i-1}(w_{pxy}) \cdot \kappa_{i-1}(\hatlift_{i-1}(v_{xy})) \cdot
-      \kappa_{i-1}(w_{xys})\\
-    & \leq_\cW u_\alpha \cdot  \kappa_{i-1}(\hatlift_{i-1}(v_{xy})) \cdot u_\beta.
+    \kappa_i(x) = \kappa_{i-1}(\lift_{i-1}(\burst_i(x)))
+    & \leq_\cW \kappa_{i-1}(\lift_{i-1}(pu_{xy}^\omega v_{xy} u_{xy}^\omega s))\\
+    & \leq_\cW \kappa_{i-1}(\lift_{i-1}(pu_{xy}^\omega)) \cdot \kappa_{i-1}(\lift_{i-1}(v_{xy})) \cdot
+      \kappa_{i-1}(\lift_{i-1}(u_{xy}^\omega s))\\
+    & \leq_\cW \kappa_{i-1}(u_{pxy}) \cdot \kappa_{i-1}(\lift_{i-1}(v_{xy})) \cdot
+      \kappa_{i-1}(u_{xys})\\
+    & \leq_\cW u_\alpha \cdot  \kappa_{i-1}(\lift_{i-1}(v_{xy})) \cdot u_\beta.
   \end{align*}
   We can now set
-  \(u_m := u_\alpha \cdot \kappa_{i-1}(\hatlift_{i-1}(v_{xy})) \cdot u_\beta\), as we indeed have that
+  \(u_m := u_\alpha \cdot \kappa_{i-1}(\lift_{i-1}(v_{xy})) \cdot u_\beta\), as we indeed have that
   \(\hatpil(u_m) = \alpha \pil(y) \beta = m\).
 \end{proof}
 
