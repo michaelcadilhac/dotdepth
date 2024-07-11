@@ -1,0 +1,1680 @@
+
+
+\section{Pushed to oblivion July 2}
+
+
+\paragraph{A sequence of expansions}
+
+\def\tl{\mathord{\vartriangleright}}
+%\def\ctl{\mathord{\ooalign{\(\tl\)\crcr\hspace{.33em}\(\cdot\)}}}
+\def\ctl{\mathord{\ooalign{\(\tl\)\crcr\hspace{.16em}\(\cdot\)}}}
+
+\newcommand{\arrcirc}[1]{\begin{tikzpicture}[baseline=-0.27em,rotate=#1,transform
+    shape]
+ \begin{scope}
+  \clip (-0.33em,0.1em) -| (0,-0.1em) -| (-0.33em,-0.33em) -| (0.33em,0.33em)
+  -| cycle;
+  \draw[line width=0.05em] (0,0) circle[radius=0.3em];
+ \end{scope} 
+ \draw[line width=0.05em] (-0.3em,0) -- (0.15em,0) (0.025em,0.125em) -- 
+ (0.15em,0) -- (0.025em,-0.125em);
+\end{tikzpicture}}
+
+\def\coll{\arrcirc{-90}}
+\def\lift{\arrcirc{90}}
+
+We will define inductively a sequence of expansions
+\(M = M_0, M_1, M_2, \ldots\) of \(M\).  We write \(\rho_i\) for the surjective mapping from
+\(M_i\) to \(M\) and \(\pi_i\) for the canonical mapping from \(M_i^*\) to \(M_i\).
+
+At each level \(i\), we will select some elements \(K_i \subseteq M_i\), with
+\(\rho_i(K_i) = M\), and define a morphism \(\tl_i\colon K_i^* \to 2^M\) with the
+property, to be proved later in \Cref{correctness}, that for any \(x \in K_i\) and
+any \(m \in \tl_i(x)\), \((\rho_i(x), m)\) is a \cW_pair of \(M\).  We will then argue, in
+\Cref{completeness}, that \emph{all} \cW_pairs of \(M\) can be found that way.
+
+Equipped with \(\tl_i\), the definition of which is coming in the next paragraph,
+we define:
+\begin{compactitem}
+\item In order to bootstrap our constructions, \(\ctl_{-1}\colon M_0 \to 2^M\) that
+  maps \(x\) to \(\{x\}\);
+\item The \emph{maximal elements} \(K_i\) of \(M_i\) as
+  \[K_i = \{x \in M_i \mid (\forall y \in M_i)[\left(\rho_i(x) = \rho_i(y) \land \ctl_{i-1}(x) \subseteq
+  \ctl_{i-1}(y)\right) \to x = y]\}.\]
+\item The next expansion \(M_{i+1} = K_i^* / \sim_i\) where \(u \sim_i v\) iff \(\tl_i(u)
+  = \tl_i(v)\) and \(\rho_i(\pi_i(u)) = \rho_i(\pi_i(v))\);
+\item The morphism \(\coll_i \colon K_i^* \to M_{i+1}\) induced by the quotient, and
+  \(\rho_{i+1}\colon M_{i+1} \to M\) as the surjective morphism \(\rho_i\circ\pi_i\) lifted to the
+  equivalence classes under \(\sim_i\);
+\item The morphism \(\lift_i\colon M_{i+1}^* \to K_i^*\) defined by setting, for any
+  \(x \in M_{i+1}\), \(\lift_i(x)\) to be an arbitrary word \(w \in K_i^*\) such that
+  \(\coll_i(w) = x\)
+\item The morphism \(\ctl_i\colon M_{i+1} \to 2^M\) that maps \(x \in M_{i+1}\) to
+  \(\tl_i(\lift_i(x))\); it is indeed a morphism since for \(z = xy\) with
+  \(x, y \in M_{i+1}\), we have \(\coll_i(\lift_i(x)) = x\),
+  \(\coll_i(\lift_i(y)) = y\), so that
+  \(\coll_i(\lift_i(x)\lift_i(y)) = xy = z\), showing that
+  \(\ctl_i(x)\ctl_i(y) = \tl_i(\lift_i(x)) \tl_i(\lift_i(y)) =
+  \tl_i(\lift(x)\lift(y)) = \tl_i(\lift(z))\).  Note that this definition does
+  not depend on the choice of \(\lift_i\).\mcnote{Ain't clear if we need that to
+    be a morphism, in proofs}
+\end{compactitem}
+
+The morphism \(\tl_i\colon K_i^* \to 2^M\) is now defined by setting, for each
+\(x \in K_i\):
+
+\[
+\tl_i(x) = \ctl_{i-1}(x) \cup
+          \begin{cases}
+            \emptyset & \text{if } x^2 \neq x\\
+            \{\alpha \rho_i(y) \beta \mid (y, x) \text{ a \cV-pair of \(M_i\) } \land \alpha, \beta \in
+            \ctl_{i-1}(x)\} & \text{otherwise.}
+          \end{cases}
+\]
+
+%Note that \(\tl_i(1_{M_i})\) contains \(1_M\), but may contain more elements.
+
+\paragraph{Correctness.}
+
+\def\burst{\mathsf{burst}}
+
+For all \cV_pairs \((y, x)\) of \(M_i\), we pick an arbitrary pair
+\(v_{xy} \leq_\cV u_{xy}\) of profinite words in \(\hat{M_i^*}\) such that
+\(\hat{\pi_i}(v_{xy}) = y\) and \(\hat{\pi_i}(u_{xy}) = x\).  We say that this pair of
+profinite words is the \emph{witness} of the \cV_pair.
+
+Let the morphism \(\burst_i \colon K_i^* \to \hat{M_i^*}\) be defined,
+for any \(x \in K_i\), by:
+\[\burst_i(x) =
+\begin{cases}
+  \hfill x \hfill\mbox{} & \text{if } x^2 \neq x\\
+  \displaystyle \prod_{%
+  \substack{(y, x) \text{ a \cV_pair}\\\text{of } M_i}%
+  } {\hspace{-.4cm}} u_{xy}^\omega & \text{otherwise.}
+\end{cases}
+\]
+
+Note that \(\hat{\pi_i} \circ \burst_i = \pi_i\), since \(\burst_i\) simply replaces
+idempotents by profinite words that map to that same idempotent in \(M_i\).
+
+Write \(\hat{\lift_i}\) for the extension of \(\lift_i\) from
+\(\hat{M_{i+1}^*}\) to \(K_i^*\) and define inductively
+\(\kappa_i \colon K_i^* \to \hat{M^*}\) by setting \(\kappa_0 = \burst_0\) and
+\(\kappa_i = \kappa_{i-1} \circ \hat{\lift_{i-1}} \circ \burst_i\).  Note that
+\(\kappa_i\) is a morphism that preserves the value of its input when projected to
+\(M\), that is: \((\forall w \in K_i^*)[\rho_i(\pi_i(w)) = \hat{\pi_0}(\kappa_i(w))\).  We claim:
+
+\begin{lemma}\label{correctness}
+  For any \(i \geq 0\), any \(w \in K_i^*\), and any
+  \(m \in \tl_i(w)\), there is a profinite word \(u_m \in \hat{M^*}\) such that
+  \(\hat{\pi_0}(u_m) = m\) and \(\kappa_i(w) \leq_\cW u_m\).  Applying
+  \(\hat{\pi_0}\) on both sides of this latter equation shows that
+  \((\rho_i(\pi_i(w)), m)\) is a \cW_pair of \(M\).
+\end{lemma}
+\begin{proof}
+  First, we show that the statement is closed under concatenation, in the
+  sense that if the claim is satisfied for two words \(w:= w_1\) and
+  \(w:= w_2\) then it will also be satisfied for \(w := w_1w_2\).  Let
+  \(m \in \tl_i(w_1w_2)\). Since \(\tl_i\) is a morphism,
+  \(\tl_i(w_1w_2) = \tl_i(w_1)\tl_i(w_2)\), and so \(m = m_1m_2\) with, for
+  \(b=1,2\), \(m_b \in \tl_i(w_b)\).  By hypothesis, there are two words
+  \(u_{m_1}, u_{m_2} \in \hat{M^*}\) such that, for \(b = 1,2\),
+  \(\hat{\pi_0}(u_{m_b}) = m_b\) and \(\kappa_i(w_b) \leq_\cW u_{m_b}\).  This implies
+  that \(\hat{\pi_0}(u_{m_1}u_{m_2}) = m_1m_2\) and:
+  \[\kappa_i(w_1w_2)=\kappa_i(w_1)\kappa_i(w_2) \leq_\cW 
+  u_{m_1}u_{m_2},\]
+  so that \(u_m := u_{m_1}u_{m_2}\) satisfies the conclusion of the claim.
+
+  Consequently, we need only show the claim when \(w \in K_i\), i.e., it is a
+  single-letter word that we will denote \(x\).  We show the claim by induction.
+  Let \(m \in \tl_i(x)\), we construct the word \(u_m \in \hat{M^*}\) of the claim.
+
+  \proofcase{Base case: \(i = 0\)} If \(x^2 \neq x\), then
+  \(m \in \ctl_{-1}(x) = \{x\}\) and \(\kappa_0(x) = x\), so that \(u_m := x\) satisfies the
+  claim.  Assume \(x^2 = x\) and that \(m\) can be written as
+  \(\alpha\rho_0(y)\beta\) for a \cV_pair \((y, x)\) of \(M_0\) and
+  \(\alpha, \beta \in \ctl_{-1}(x)\).  Since \(i = 0\), \(\rho_0\) is the identity and
+  \(\alpha, \beta\) are both \(x\).  This entails that \(m = xyx\) for a \cV_pair
+  \((y, x)\) of \(M_0\) --- note that the case \(m \in \ctl_{-1}(x) = \{x\}\) is thus also
+  covered by this case, since \((x, x)\) is a \cV_pair of \(M_0\).  Let
+  \(v_{xy} \leq_\cV u_{xy}\) be the two profinite words of \(\hat{M}^*\) that witness
+  the \cV_pair \((y, x)\).  It holds that
+  \(u_{xy}^\omega \le_\cW u_{xy}^\omega v_{xy} u_{xy}^\omega\).  Since
+  \(\burst_0(x) = pu_{xy}^\omega s\) for some profinite words
+  \(p, s \in \hat{M^*}\) that satisfy \(\hat{\pi_0}(p) = \hat{\pi_0}(s) = x\), we have:
+  \begin{align*}
+    \kappa_0(x) = \burst_0(x) = pu_{xy}^\omega s
+    & \leq_\cW pu_{xy}^\omega v_{xy} u_{xy}^\omega s
+  \end{align*}
+  As \(x\) is idempotent, \(u_m := pu_{xy}^\omega v_{xy} u_{xy}^\omega s\) is such that
+  \(\hat{\pi_0}(u_m) = xxyxx = xyx = m\), so that \(u_m\) satisfies the claim.
+
+  \proofcase{Inductive step} We assume the claim to be true at level \(i - 1\) and
+  show it holds at level \(i\).  There are two cases:
+  
+  \proofcase{Inductive step: Case \(m \in \ctl_{i-1}(x)\)} Let
+  \(w = \hat{\lift_{i-1}}(\burst_i(x)) \in K_{i-1}^*\).  We can apply the induction
+  hypothesis on \(w\), giving us a profinite word \(u_m \in \hat{M^*}\) such that
+  \(\hat{\pi_0}(u_m) = m\) and \(\kappa_{i-1}(w) \leq_\cW u_m\).  But
+  \(\kappa_{i-1}(w) = \kappa_i(x)\), so it also holds that
+  \(\kappa_i(x) \leq_\cW u_m\) and we are done.
+    
+  \emph{(Inductive step: Case \(m \notin \ctl_{i-1}(x)\).)} It must hold that
+  \(x^2 = x\), by construction, and so \(m = \alpha\rho_i(y) \beta\) for some \cV_pair
+  \((y, x)\) of \(M_i\), and \(\alpha, \beta \in \ctl_{i-1}(x)\).  Consider the pair of profinite
+  words \(v_{xy} \leq_\cV u_{xy}\) of \(\hat{M_i^*}\) that witness the \cV_pair
+  \((y, x)\).  We can write \(\burst_i(x)\) as \(pu_{xy}^\omega s\) for some profinite
+  words \(p, s\) that both map to \(x^\omega = x\) through \(\hat{\pi_i}\).  Since
+  \(v_{xy} \leq_\cV u_{xy}\), it holds that
+  \(u_{xy}^\omega \leq_\cW u_{xy}^\omega v_{xy} u_{xy}^\omega\), and so:
+  \[\burst_i(x) = pu_{xy}^\omega s \leq_\cW pu_{xy}^\omega v_{xy} u_{xy}^\omega s.\]
+
+  In order to use our induction hypothesis, let
+  \(w_{pxy} = \hat{\lift_{i-1}}(pu_{xy}^\omega)\), and
+  \(w_{xys} = \hat{\lift_{i-1}}(u_{xy}^\omega s)\), two words in \(K_{i-1}^*\).  Since
+  \(\coll_{i-1}(\lift_{i-1}(x)) = \coll_{i-1}(w_{pxy}) = \coll_{i-1}(w_{xys})\)
+  (recall that \(x\) is idempotent), we have that
+  \(\ctl_{i-1}(x) = \tl_{i-1}(w_{pxy}) = \tl_{i-1}(w_{xys})\).
+
+  We can thus apply the induction hypothesis at level \(i - 1\), setting
+  \(w := w_{pxy}\) and \(m := \alpha\), then \(w := w_{xys}\) and
+  \(m := \beta\), obtaining profinite words
+  \(u_\alpha, u_\beta \in \hat{M^*}\) such that
+  \(\hat{\pi_0}(u_\alpha) = \alpha\), \(\hat{\pi_0}(u_\beta) = \beta\), and
+  \(\kappa_{i-1}(w_{pxy}) \leq_\cW u_\alpha\) and \(\kappa_{i-1}(w_{xys}) \leq_\cW u_\beta\).
+
+  We thus obtain:
+    \begin{align*}
+      \kappa_i(x) = \kappa_{i-1}(\hat{\lift_{i-1}}(\burst_i(x)))
+      & \leq_\cW \kappa_{i-1}(\hat{\lift_{i-1}}(pu_{xy}^\omega v_{xy} u_{xy}^\omega s))\\
+      & \leq_\cW \kappa_{i-1}(\hat{\lift_{i-1}}(pu_{xy}^\omega)) \cdot \kappa_i(v_{xy}) \cdot
+        \kappa_{i-1}(\hat{\lift_{i-1}}(u_{xy}^\omega s))\\
+      & \leq_\cW \kappa_{i-1}(w_{pxy}) \cdot \kappa_i(v_{xy}) \cdot
+        \kappa_{i-1}(w_{xys})\\
+      & \leq_\cW u_\alpha \cdot  \kappa_i(v_{xy}) \cdot u_\beta.
+    \end{align*}
+    We can now set \(u_m := u_\alpha \cdot  \kappa_i(v_{xy}) \cdot u_\beta\), and we indeed have that
+    \(\hat{\pi_0}(u_m) = \alpha \rho_i(y) \beta = m\).
+\end{proof}
+
+
+\paragraph{Completeness.}
+
+We first argue that the sequence \(M_0, M_1, M_2, \ldots\) is ultimately stable:
+\begin{lemma}
+  There is a value \(i\) such that \(\tl_i = \tl_{i+1}\) and
+  \(\pi_i = \pi_{i+1}\).  For the first such value \(i\),
+  \(\tl_i = \tl_{i+1} = \tl_{i+2} = \ldots\) and \(\ctl_i \circ \pi_i = \tl_i\).
+\end{lemma}
+\begin{proof}
+  We start with the following fact:
+  \begin{fact}
+    For each \(m \in K_i\), there is an \(m' \in K_{i+1}\) such that
+    \(\rho_i(m) = \rho_{i+1}(m')\) and \(\tl_i(m) \subseteq \tl_{i+1}(m')\).
+  \end{fact}
+  \begin{proof}
+    We set \(m'\) to be an element of \(K_{i+1}\) such that
+    \(\rho_{i+1}(m') = \rho_{i+1}(\coll(m))\), which is the same as
+    \(\rho_i(m)\), and \(\ctl_i(\coll{m}) \subseteq \ctl_i(m')\) --- in fact,
+    \(m'\) is the element selected in \(K_{i+1}\) that dominates \(\coll{m}\).  Now
+    \(\tl_{i+1}(m')\), by definition, is a superset of \(\ctl_i(m')\), which is a
+    superset of \(\ctl_i(\coll{m}) = \tl_i(m)\).
+  \end{proof}
+
+  
+
+\end{proof}
+
+The following lemma shows that every \cW_pair of \(M\) is computed:
+\begin{lemma}\label{completeness}
+  Let \(u \leq_\cW v\) with \(u, v \in \hat{M_\infty^*}\).  It holds that \(\rho_\infty(\hat{\pi_\infty}(v)) \in
+  \hat{\tl_\infty}(u)\).
+\end{lemma}
+\begin{proof}
+  This is shown by induction on the decomposition depth of \(u\).
+
+  \emph{(Base case.)\quad} If \(u\) has decomposition depth 0, it is a letter
+  \(u = x \in M_\infty\). Almeida's Lemma implies that \(v = v_1 x v_2\) with
+  \(1 \leq_\cW v_1, v_2\).  Consequently, \(v_1 \leq_\cV 1\), and thus, with
+  \(v_1' = \hat{\pi_\infty}(v_1)\), the pair \((v_1', 1_{M_\infty})\) is a \cV_pair of
+  \(M_\infty\).  Since \(1_M \in \tl_\infty(1_{M_\infty})\), \(\tl_{\infty+1}(1_{M_\infty})\) contains
+  \(1_M\rho_\infty(v_1')1_M = \rho_\infty(v_1')\).  Similarly, it also contains \(\rho_\infty(v_2')\).
+  Now remark that:
+  \[\tl_\infty(x) = \ctl_\infty(x) = \ctl_\infty(1_{M_\infty}x1_{M_\infty}) = \tl_\infty(1_{M_\infty}x1_{M_\infty}) =
+  \tl_\infty(1_{M_\infty})\tl_\infty(x)\tl_\infty(1_{M_\infty}),\]%
+  and since \(\tl_{\infty+1}(1_{M_\infty}) =\tl_\infty (1_{M_\infty})\) and
+  \(\rho_\infty(x) \in \tl_\infty(x)\), we conclude, as desired, that:
+  \[\rho_\infty(\hat{\pi_\infty}(v)) = \rho_\infty(v_1')\rho_\infty(x)\rho_\infty(v_2') \in \tl_\infty(x).\]
+
+  \emph{(Inductive case 1: \(u\) has binary type.)\quad} This implies that \(u =
+  u_1u_2\) with \(u_b\), \(b = 1,2\), of strictly smaller decomposition depth.
+  Almeida's Lemma provides us with a rewriting of \(v\) as \(v_1v_2\) with \(u_b \leq_\cW
+  v_b\), \(b = 1, 2\).  The induction hypothesis then asserts that
+  \(\rho_\infty(\hat{\pi_\infty}(v_b)) \in \hat{\tl_\infty}(u_b)\), for \(b = 1,2\).  We obtain, as desired:
+  \[\rho_\infty(\hat{\pi_\infty}(v)) = \rho_\infty(\hat{\pi_\infty}(v_1v_2)) =
+  \rho_\infty(\hat{\pi_\infty}(v_1))\rho_\infty(\hat{\pi_\infty}(v_2)) \in \hat{\tl_\infty}(u_1)\hat{\tl_\infty}(u_2) =
+  \hat{\tl_\infty}(u).\]
+
+  \emph{(Inductive case 2: \(u\) has idempotent type.)\quad} This implies that
+  \(u = u_1 x u_2\) with \(u_1, u_2\) of strictly smaller decomposition depth and
+  \(\hat{\pi_\infty}(u) = \hat{\pi_\infty}(u_1) = \hat{\pi_\infty}(u_2) = \hat{\pi_\infty}(x) = e\) with
+  \(e \in M_\infty\) idempotent.  Almeida's Lemma shows that \(v = v_1yv_2\) with
+  \(u_1 \leq_\cW v_1, y \leq_\cW x, u_2 \leq_\cW v_2\).  The induction hypothesis asserts
+  that
+  \(\rho_\infty(\hat{\pi_\infty}(v_b)) \in \hat{\tl_\infty}(u_b) = \tl_\infty(e)\), for
+  \(b = 1,2\).  From \(y \leq_\cW x\), we obtain that \(x \leq_\cV y\), implying that
+  \((e, \hat{\pi_\infty}(y))\) is a \cV_pair of \(M_\infty\).  By construction,
+  \(\tl_{\infty+1}(e)\) thus contains
+  \(\rho_\infty(\hat{\pi_\infty}(v_1))\rho_\infty(\hat{\pi_\infty}(y))\rho_\infty(\hat{\pi_\infty}(v_2)) = \rho_\infty(\hat{\pi_\infty}(v))\),
+  concluding the proof, since \(\tl_{\infty+1} = \tl_\infty\).
+\end{proof}
+
+\end{document}
+
+
+\paragraph{A sequence of expansions}
+
+\def\tl{\mathord{\vartriangleright}}
+%\def\ctl{\mathord{\ooalign{\(\tl\)\crcr\hspace{.33em}\(\cdot\)}}}
+\def\ctl{\mathord{\ooalign{\(\tl\)\crcr\hspace{.16em}\(\cdot\)}}}
+
+\def\arrcirc#1{\begin{tikzpicture}[baseline=-0.27em,rotate=#1,transform
+    shape]
+ \begin{scope}
+  \clip (-0.33em,0.1em) -| (0,-0.1em) -| (-0.33em,-0.33em) -| (0.33em,0.33em)
+  -| cycle;
+  \draw[line width=0.05em] (0,0) circle[radius=0.3em];
+ \end{scope} 
+ \draw[line width=0.05em] (-0.3em,0) -- (0.15em,0) (0.025em,0.125em) -- 
+ (0.15em,0) -- (0.025em,-0.125em);
+\end{tikzpicture}}
+
+\def\coll{\arrcirc{-90}}
+\def\lift{\arrcirc{90}}
+
+We will define inductively a sequence of expansions
+\(M = M_0, M_1, M_2, \ldots\) of \(M\).  We write \(\rho_i\) for the surjective mapping from
+\(M_i\) to \(M\) and \(\pi_i\) for the canonical mapping from \(M_i^*\) to \(M_i\).
+
+At each level \(i\), we will define a morphism \(\tl_i\colon M_i^* \to 2^M\) with the
+property, to be proved later in \Cref{correctness}, that for any \(w \in M_i^*\) and
+any \(m \in \tl_i(w)\), \((\rho_i(\pi_i(w)), m)\) is a \cW_pair of \(M\).  We will then
+argue, in \Cref{completeness}, that \emph{all} \cW_pairs of \(M\) can be found
+that way.
+
+Equipped with \(\tl_i\), the definition of which is coming in the next paragraph,
+we define:
+\begin{compactitem}
+%\item Its morphic extension \(\tl_i\colon M_i^* \to 2^M\), where \(2^M\) is seen as a
+%  monoid with pointwise multiplication;
+\item The next expansion \(M_{i+1} = M_i^* / \sim_i\) where \(u \sim_i v\) iff \(\tl_i(u)
+  = \tl_i(v)\) and \(\rho_i(\pi_i(u)) = \rho_i(\pi_i(v))\);
+\item The morphism \(\coll_i \colon M_i^* \to M_{i+1}\) induced by the quotient, and
+  \(\rho_{i+1}\colon M_{i+1} \to M\) as the surjective morphism \(\rho_i\circ\pi_i\) lifted to the
+  equivalence classes under \(\sim_i\);
+\item The morphism \(\lift_i\colon M_{i+1}^* \to M_i^*\) defined by setting, for any
+  \(x \in M_{i+1}\), \(\lift_i(x)\) to be an arbitrary word \(w \in M_i^*\) such that
+  \(\coll_i(w) = x\);
+\item The morphism \(\ctl_i\colon M_{i+1} \to 2^M\) that maps \(x \in M_{i+1}\) to
+  \(\tl_i(\lift_i(x))\); it is indeed a morphism since both \(\tl_i\) and
+  \(\lift_i\) are.  Note that this definition does not depend on the choice of
+  \(\lift_i\).
+\end{compactitem}
+
+We now define \(\tl_i\).  For ease of presentation, we let
+\(\ctl_{-1}\colon M_0 \to 2^M\) be the morphism that maps any \(x \in M_0\) to
+\(\{x\}\).  The morphism \(\tl_i\colon M_i^* \to 2^M\) is defined by setting, for each
+\(x \in M_i\):
+
+\[
+\tl_i(x) = \ctl_{i-1}(x) \cup
+          \begin{cases}
+            \emptyset & \text{if } x^2 \neq x\\
+            \{\alpha \rho_i(y) \beta \mid (y, x) \text{ a \cV-pair of \(M_i\) } \land \alpha, \beta \in
+            \ctl_{i-1}(x)\} & \text{otherwise.}
+          \end{cases}
+\]
+
+Note that \(\tl_i(1_{M_i})\) contains \(1_M\), but may contain more elements.
+
+\paragraph{Correctness.}
+
+\def\burst{\mathsf{burst}}
+
+For all \cV_pairs \((y, x)\) of \(M_i\), we pick an arbitrary pair
+\(v_{xy} \leq_\cV u_{xy}\) of profinite words in \(\hat{M_i^*}\) such that
+\(\hat{\pi_i}(v_{xy}) = y\) and \(\hat{\pi_i}(u_{xy}) = x\).  We say that this pair of
+profinite words is the \emph{witness} of the \cV_pair.
+
+Let the morphism \(\burst_i \colon M_i^* \to \hat{M_i^*}\) be defined,
+for any \(x \in M_i\), by:
+\[\burst_i(x) =
+\begin{cases}
+  \hfill x \hfill\mbox{} & \text{if } x^2 \neq x\\
+  \displaystyle \prod_{%
+  \substack{(y, x) \text{ a \cV_pair}\\\text{of } M_i}%
+  } {\hspace{-.4cm}} u_{xy}^\omega & \text{otherwise.}
+\end{cases}
+\]
+
+Note that \(\hat{\pi_i} \circ \burst_i = \pi_i\), since \(\burst_i\) simply replaces
+idempotents by profinite words that map to that same idempotent in \(M_i\).
+
+Write \(\hat{\lift_i}\) for the extension of \(\lift_i\) from
+\(\hat{M_{i+1}^*}\) to \(M_i^*\) and define inductively
+\(\kappa_i \colon M_i^* \to \hat{M^*}\) by setting \(\kappa_0 = \burst_0\) and
+\(\kappa_i = \kappa_{i-1} \circ \hat{\lift_{i-1}} \circ \burst_i\).  Note that
+\(\kappa_i\) is a morphism that preserves the value of its input when projected to
+\(M\), that is: \(\rho_i \circ \pi_i = \hat{\pi_0} \circ \kappa_i\).  We claim:
+
+\begin{lemma}\label{correctness}
+  For any \(i \geq 0\), any \(w \in M_i^*\), and any
+  \(m \in \tl_i(w)\), there is a profinite word \(u_m \in \hat{M^*}\) such that
+  \(\hat{\pi_0}(u_m) = m\) and \(\kappa_i(w) \leq_\cW u_m\).  Applying
+  \(\hat{\pi_0}\) on both sides of this latter equation shows that
+  \((\rho_i(\pi_i(w)), m)\) is a \cW_pair of \(M\).
+\end{lemma}
+\begin{proof}
+  First, we show that the statement is closed under concatenation, in the
+  sense that if the claim is satisfied for two words \(w:= w_1\) and
+  \(w:= w_2\) then it will also be satisfied for \(w := w_1w_2\).  Let
+  \(m \in \tl_i(w_1w_2)\). Since \(\tl_i\) is a morphism,
+  \(\tl_i(w_1w_2) = \tl_i(w_1)\tl_i(w_2)\), and so \(m = m_1m_2\) with, for
+  \(b=1,2\), \(m_b \in \tl_i(w_b)\).  By hypothesis, there are two words
+  \(u_{m_1}, u_{m_2} \in \hat{M^*}\) such that, for \(b = 1,2\),
+  \(\hat{\pi_0}(u_{m_b}) = m_b\) and \(\kappa_i(w_b) \leq_\cW u_{m_b}\).  This implies
+  that \(\hat{\pi_0}(u_{m_1}u_{m_2}) = m_1m_2\) and:
+  \[\kappa_i(w_1w_2)=\kappa_i(w_1)\kappa_i(w_2) \leq_\cW 
+  u_{m_1}u_{m_2},\]
+  so that \(u_m := u_{m_1}u_{m_2}\) satisfies the conclusion of the claim.
+
+  Consequently, we need only show the claim when \(w \in M_i\), i.e., it is a
+  single-letter word that we will denote \(x\).  We show the claim by induction.
+  Let \(m \in \tl_i(x)\), we construct the word \(u_m \in \hat{M^*}\) of the claim.
+
+  \proofcase{Base case: \(i = 0\)} If \(x^2 \neq x\), then
+  \(m \in \ctl_{-1}(x) = \{x\}\) and \(\kappa_0(x) = x\), so that \(u_m := x\) satisfies the
+  claim.  Assume \(x^2 = x\) and that \(m\) can be written as
+  \(\alpha\rho_0(y)\beta\) for a \cV_pair \((y, x)\) of \(M_0\) and
+  \(\alpha, \beta \in \ctl_{-1}(x)\).  Since \(i = 0\), \(\rho_0\) is the identity and
+  \(\alpha, \beta\) are both \(x\).  This entails that \(m = xyx\) for a \cV_pair
+  \((y, x)\) of \(M_0\) --- note that the case \(m \in \ctl_{-1}(x) = \{x\}\) is thus also
+  covered by this case, since \((x, x)\) is a \cV_pair of \(M_0\).  Let
+  \(v_{xy} \leq_\cV u_{xy}\) be the two profinite words of \(\hat{M}^*\) that witness
+  the \cV_pair \((y, x)\).  It holds that
+  \(u_{xy}^\omega \le_\cW u_{xy}^\omega v_{xy} u_{xy}^\omega\).  Since
+  \(\burst_0(x) = pu_{xy}^\omega s\) for some profinite words
+  \(p, s \in \hat{M^*}\) that satisfy \(\hat{\pi_0}(p) = \hat{\pi_0}(s) = x\), we have:
+  \begin{align*}
+    \kappa_0(x) = \burst_0(x) = pu_{xy}^\omega s
+    & \leq_\cW pu_{xy}^\omega v_{xy} u_{xy}^\omega s
+  \end{align*}
+  As \(x\) is idempotent, \(u_m := pu_{xy}^\omega v_{xy} u_{xy}^\omega s\) is such that
+  \(\hat{\pi_0}(u_m) = xxyxx = xyx = m\), so that \(u_m\) satisfies the claim.
+
+  \proofcase{Inductive step} We assume the claim to be true at level \(i - 1\) and
+  show it holds at level \(i\).  There are two cases:
+  
+  \proofcase{Inductive step: Case \(m \in \ctl_{i-1}(x)\)} Let
+  \(w = \hat{\lift_{i-1}}(\burst_i(x)) \in M_{i-1}^*\).  We can apply the induction
+  hypothesis on \(w\), giving us a profinite word \(u_m \in \hat{M^*}\) such that
+  \(\hat{\pi_0}(u_m) = m\) and \(\kappa_{i-1}(w) \leq_\cW u_m\).  But
+  \(\kappa_{i-1}(w) = \kappa_i(x)\), so it also holds that
+  \(\kappa_i(x) \leq_\cW u_m\) and we are done.
+    
+  \emph{(Inductive step: Case \(m \notin \ctl_{i-1}(x)\).)} It must hold that
+  \(x^2 = x\), by construction, and so \(m = \alpha\rho_i(y) \beta\) for some \cV_pair
+  \((y, x)\) of \(M_i\), and \(\alpha, \beta \in \ctl_{i-1}(x)\).  Consider the pair of profinite
+  words \(v_{xy} \leq_\cV u_{xy}\) of \(\hat{M_i^*}\) that witness the \cV_pair
+  \((y, x)\).  We can write \(\burst_i(x)\) as \(pu_{xy}^\omega s\) for some profinite
+  words \(p, s\) that both map to \(x^\omega = x\) through \(\hat{\pi_i}\).  Since
+  \(v_{xy} \leq_\cV u_{xy}\), it holds that
+  \(u_{xy}^\omega \leq_\cW u_{xy}^\omega v_{xy} u_{xy}^\omega\), and so:
+  \[\burst_i(x) = pu_{xy}^\omega s \leq_\cW pu_{xy}^\omega v_{xy} u_{xy}^\omega s.\]
+
+  In order to use our induction hypothesis, let
+  \(w_{pxy} = \hat{\lift_{i-1}}(pu_{xy}^\omega)\), and
+  \(w_{xys} = \hat{\lift_{i-1}}(u_{xy}^\omega s)\), two words in \(M_{i-1}^*\).  Since
+  \(\coll_{i-1}(\lift_{i-1}(x)) = \coll_{i-1}(w_{pxy}) = \coll_{i-1}(w_{xys})\)
+  (recall that \(x\) is idempotent), we have that
+  \(\ctl_{i-1}(x) = \tl_{i-1}(w_{pxy}) = \tl_{i-1}(w_{xys})\).
+
+  We can thus apply the induction hypothesis at level \(i - 1\), setting
+  \(w := w_{pxy}\) and \(m := \alpha\), then \(w := w_{xys}\) and
+  \(m := \beta\), obtaining profinite words
+  \(u_\alpha, u_\beta \in \hat{M^*}\) such that
+  \(\hat{\pi_0}(u_\alpha) = \alpha\), \(\hat{\pi_0}(u_\beta) = \beta\), and
+  \(\kappa_{i-1}(w_{pxy}) \leq_\cW u_\alpha\) and \(\kappa_{i-1}(w_{xys}) \leq_\cW u_\beta\).
+
+  We thus obtain:
+    \begin{align*}
+      \kappa_i(x) = \kappa_{i-1}(\hat{\lift_{i-1}}(\burst_i(x)))
+      & \leq_\cW \kappa_{i-1}(\hat{\lift_{i-1}}(pu_{xy}^\omega v_{xy} u_{xy}^\omega s))\\
+      & \leq_\cW \kappa_{i-1}(\hat{\lift_{i-1}}(pu_{xy}^\omega)) \cdot \kappa_i(v_{xy}) \cdot
+        \kappa_{i-1}(\hat{\lift_{i-1}}(u_{xy}^\omega s))\\
+      & \leq_\cW \kappa_{i-1}(w_{pxy}) \cdot \kappa_i(v_{xy}) \cdot
+        \kappa_{i-1}(w_{xys})\\
+      & \leq_\cW u_\alpha \cdot  \kappa_i(v_{xy}) \cdot u_\beta.
+    \end{align*}
+    We can now set \(u_m := u_\alpha \cdot  \kappa_i(v_{xy}) \cdot u_\beta\), and we indeed have that
+    \(\hat{\pi_0}(u_m) = \alpha \rho_i(y) \beta = m\).
+\end{proof}
+
+
+\paragraph{Completeness.}
+
+We now assume that the sequence \(M_0, M_1, \ldots\) \mcnote{is it the same as
+  stabilization of the associated morphisms?} is eventually stable and write
+\(M_\infty\) for the monoid that eventually repeats infinitely.  Similarly, we write
+\(\tl_\infty, \ctl_\infty, \pi_\infty,\) and \(\rho_\infty\) for the morphisms associated with
+\(M_\infty\).  Since \(M_\infty = M_{\infty + 1}\), \(\ctl_\infty\) is a function from
+\(M_\infty\) to \(2^M\) and \(\tl_\infty = \ctl_\infty \circ \pi_\infty\).
+
+The following lemma shows that every \cW_pair of \(M\) is computed:
+\begin{lemma}\label{completeness}
+  Let \(u \leq_\cW v\) with \(u, v \in \hat{M_\infty^*}\).  It holds that \(\rho_\infty(\hat{\pi_\infty}(v)) \in
+  \hat{\tl_\infty}(u)\).
+\end{lemma}
+\begin{proof}
+  This is shown by induction on the decomposition depth of \(u\).
+
+  \emph{(Base case.)\quad} If \(u\) has decomposition depth 0, it is a letter
+  \(u = x \in M_\infty\). Almeida's Lemma implies that \(v = v_1 x v_2\) with
+  \(1 \leq_\cW v_1, v_2\).  Consequently, \(v_1 \leq_\cV 1\), and thus, with
+  \(v_1' = \hat{\pi_\infty}(v_1)\), the pair \((v_1', 1_{M_\infty})\) is a \cV_pair of
+  \(M_\infty\).  Since \(1_M \in \tl_\infty(1_{M_\infty})\), \(\tl_{\infty+1}(1_{M_\infty})\) contains
+  \(1_M\rho_\infty(v_1')1_M = \rho_\infty(v_1')\).  Similarly, it also contains \(\rho_\infty(v_2')\).
+  Now remark that:
+  \[\tl_\infty(x) = \ctl_\infty(x) = \ctl_\infty(1_{M_\infty}x1_{M_\infty}) = \tl_\infty(1_{M_\infty}x1_{M_\infty}) =
+  \tl_\infty(1_{M_\infty})\tl_\infty(x)\tl_\infty(1_{M_\infty}),\]%
+  and since \(\tl_{\infty+1}(1_{M_\infty}) =\tl_\infty (1_{M_\infty})\) and
+  \(\rho_\infty(x) \in \tl_\infty(x)\), we conclude, as desired, that:
+  \[\rho_\infty(\hat{\pi_\infty}(v)) = \rho_\infty(v_1')\rho_\infty(x)\rho_\infty(v_2') \in \tl_\infty(x).\]
+
+  \emph{(Inductive case 1: \(u\) has binary type.)\quad} This implies that \(u =
+  u_1u_2\) with \(u_b\), \(b = 1,2\), of strictly smaller decomposition depth.
+  Almeida's Lemma provides us with a rewriting of \(v\) as \(v_1v_2\) with \(u_b \leq_\cW
+  v_b\), \(b = 1, 2\).  The induction hypothesis then asserts that
+  \(\rho_\infty(\hat{\pi_\infty}(v_b)) \in \hat{\tl_\infty}(u_b)\), for \(b = 1,2\).  We obtain, as desired:
+  \[\rho_\infty(\hat{\pi_\infty}(v)) = \rho_\infty(\hat{\pi_\infty}(v_1v_2)) =
+  \rho_\infty(\hat{\pi_\infty}(v_1))\rho_\infty(\hat{\pi_\infty}(v_2)) \in \hat{\tl_\infty}(u_1)\hat{\tl_\infty}(u_2) =
+  \hat{\tl_\infty}(u).\]
+
+  \emph{(Inductive case 2: \(u\) has idempotent type.)\quad} This implies that
+  \(u = u_1 x u_2\) with \(u_1, u_2\) of strictly smaller decomposition depth and
+  \(\hat{\pi_\infty}(u) = \hat{\pi_\infty}(u_1) = \hat{\pi_\infty}(u_2) = \hat{\pi_\infty}(x) = e\) with
+  \(e \in M_\infty\) idempotent.  Almeida's Lemma shows that \(v = v_1yv_2\) with
+  \(u_1 \leq_\cW v_1, y \leq_\cW x, u_2 \leq_\cW v_2\).  The induction hypothesis asserts
+  that
+  \(\rho_\infty(\hat{\pi_\infty}(v_b)) \in \hat{\tl_\infty}(u_b) = \tl_\infty(e)\), for
+  \(b = 1,2\).  From \(y \leq_\cW x\), we obtain that \(x \leq_\cV y\), implying that
+  \((e, \hat{\pi_\infty}(y))\) is a \cV_pair of \(M_\infty\).  By construction,
+  \(\tl_{\infty+1}(e)\) thus contains
+  \(\rho_\infty(\hat{\pi_\infty}(v_1))\rho_\infty(\hat{\pi_\infty}(y))\rho_\infty(\hat{\pi_\infty}(v_2)) = \rho_\infty(\hat{\pi_\infty}(v))\),
+  concluding the proof, since \(\tl_{\infty+1} = \tl_\infty\).
+\end{proof}
+
+
+\end{document}
+\newpage
+
+\section{Pushed to Oblivion Jun 28}
+
+Let \(M\) be a monoid, and assume that we can compute the \cV_pairs of any finite
+monoid.
+
+\def\down{\triangledown}
+\def\hdown{\hat{\triangledown}}
+
+
+
+
+Let \(M\) be a monoid, and assume that we can compute the \cV_pairs of any finite
+monoid.
+
+We will be manipulating relations \(R \subseteq M \times M\) that contain the identity; our
+intention is that all the relations we will consider contain only \cW_pairs of
+\(M\).  We will start with \(R\) being the identity relation, and add pairs of
+elements to it that we know are valid \cW_pairs.  This is done iteratively; in
+each iteration, we quotient \(\hat{M^*}\) by \(R\), obtaining a finite monoid that
+is an expansion of \(M\), then compute its \cV_pairs, and add naturally deduced
+new \cW_pairs to \(R\).  The process stops when no more pairs are added to
+\(R\).  We will have to show \emph{correctness} (only \cW_pairs are added to
+\(R\)) and \emph{completeness} (all \cW_pairs of \(M\) are in \(R\)).
+
+\emph{Naming conventions.}  Elements of \(M\) will be written \(m, n\); elements of
+the expansions of \(M\) that we build will be written \(x, y, z\); elements of
+\(\hat{M^*}\) will be written \(u, v, w\).
+
+\def\down{\triangledown}
+\def\hdown{\hat{\triangledown}}
+
+\paragraph{The operator \(\down_R\): applying known \cW_pairs.}  Consider a
+relation \(R \subseteq M \times M\) such that \(R\) contains the identity and write
+\(\cF_R\) for the set of functions \(f\colon M \to M\) such that
+\((\forall m \in M)[(m, f(m)) \in R]\).  We call such a function a \emph{functionalization}
+of \(R\) and extend it implicitly to a morphism from \(\hat{M^*}\) to \(\hat{M^*}\).
+
+The operator \(\down_R\colon \hat{M^*} \to 2^M\) is defined, for
+\(u \in \hat{M^*}\), by replacing portions \(u'\) of \(u\) by \(f(u')\), for \(f\) a
+functionalization of \(R\).  In symbols:
+
+\[\down_R(u) = \{ \pi_M(f_1(u_1)f_2(u_2)\cdots f_p(u_p)) \mid u = u_1u_2\cdots u_p \land (\forall
+i)[f_i \in \cF_R]\}.\]
+
+The intention here is that if \(R\) is a set of \cW_pairs of \(M\), then for any
+word \(u\), \(\pi_M(u) \leq_\cW m\) for any \(m \in \down_R(u)\) --- this will be proved
+formally shortly, but this should make intuitive sense since
+\((\pi_M(u), \pi_M(f(u)))\) is a \cW_pair of \(M\) by hypothesis on \(R\).  We will stress
+the following easy fact:
+\begin{fact}\label{rel}
+  For any words \(u, v \in \hat{M^*}\), \(\down_R(u)\down_R(v) \subseteq \down_R(uv)\).
+\end{fact}
+
+\paragraph{Profinite words with the same \(\down\) set: A computable expansion.}
+The relation \(\down_R\) induces an equivalence relation over \(\hat{M^*}\):
+\(u \sim_R v\) iff \(\down_R(u) = \down_R(v)\).  This next lemma has two goals:
+constructing a well-defined quotient of \(\hat{M^*}\) by \(\sim_R\), and showing that
+this quotient is computable from \(R\).
+
+\begin{lemma}
+  There is a congruence relation of finite index over \(\hat{M^*}\) that refines
+  \(\sim_R\).  The quotient of \(\hat{M^*}\) by this congruence relation is an
+  expansion of \(M\), written \(\hat{M^*} / \sim_R\), that is computable from \(R\).
+\end{lemma}
+\begin{proof}
+  todo
+\end{proof}
+
+Since \(\hat{M^*} / \sim_R\) is an expansion of \(M\), there is a surjective morphism
+\(\mu\) from \(M_i\) to \(M\).  For succinctness, we will always write \(\mu\) for that
+morphism, regardless of \(R\).
+
+\paragraph{Creating new \cW_pairs from \cV_pairs.} Let
+\(R_0 = \{(m, m) \mid m \in M\}\), we will next define a sequence of sets of pairs
+\(R_i\), and each time let \(M_i = \hat{M^*} / \sim_{R_i}\) --- we have in particular
+that \(M_0\) is isomorphic to \(M\).  To lighten the syntactical burden, we write
+\(\down_i\) for \(\down_{R_i}\) and \(\pi_i\) for \(\pi_{M_i}\); note that
+\(\pi_M = \mu \circ \pi_i\) for any \(i\).
+
+By definition of \(M_i\), all the elements \(u\) of \(\hat{M^*}\) that map to an
+element \(x \in M_i\) have the same set \(\down_i(u)\) that we simply write
+\(\down_i(x)\).  The relation \(R_{i+1}\) is defined as:
+
+\begin{align*}
+  R_{i+1} = R_i
+  & \cup \{(\mu(x), m) \mid x \in M_i \land m \in \down_i(x)\} \tag{natural closure}\\
+  & \cup \{(\mu(e), m^\omega\mu(y)m^\omega) \mid (y, e) \text{ a \cV-pair of } M_i \land e^2 = e
+    \land m \in \down_i(e)\} \tag{enrichment}
+\end{align*}
+
+Throughout this proof, we will talk about ``natural closure'' and ``enrichment''
+to refer to the two lines adding new pairs, in the previous equation.  Since
+\(R_i\) never shrinks, this process reaches a fixed point that we call
+\(R_\infty\).  As we did previously, we write \(M_\infty\) for \(M_{R_\infty}\),
+\(\down_\infty\) for \(\down_{R_\infty}\), and \(\pi_\infty\) for \(\pi_{M_\infty}\).
+
+
+
+TODO: \(\cF_i\)
+
+
+\paragraph{Correctness: \(R_\infty\) contains only \cW_pairs of \(M\).}
+
+
+
+\paragraph{Completeness: \(R_\infty\) contains all \cW_pairs of \(M\).}
+
+We start with the fact that natural closure entails closure under concatenation,
+proved in two steps:
+\begin{lemma}\label{liftintfy}
+  If \((m, n) \in R_\infty\), then there is an element \(x \in M_\infty\) such that \(\mu(x) = m\) and
+  \(n \in \down_\infty(x)\).  Natural closure implies that the converse also holds.
+\end{lemma}
+\begin{proof}
+  In this proof, to disambiguate typing, let us add a hat to elements \(m\) in
+  \(M\) (e.g., \(\hat{m}\)) to talk about the 1-letter profinite word that consists
+  of \(m\) as the only letter.
+
+  Consider \((m, n) \in R_\infty\).  Let \(x = \pi_\infty(\hat{m})\); we have that
+  \(\mu(x) = \mu (\pi_\infty(\hat{m})) = \pi_M(\hat{m}) = m\).
+
+  Next, there is a function \(f \in \cF_\infty\) that maps \(m\) to \(n\), and thus,
+  \(f(\hat{m}) = n\).  This shows that \(n \in \down_\infty(\hat{m})\). Finally, we have by
+  definition of \(M_\infty\) as a quotient that \(\down_\infty(x) = \down_\infty(\hat{m})\), and
+  this concludes the proof.
+\end{proof}
+
+\begin{lemma}
+  \(R_\infty\) is closed under componentwise concatenation.
+\end{lemma}
+\begin{proof}
+  Consider \((m, n), (m', n') \in R_\infty\).  \Cref{liftintfy} provides two elements \(x,
+  x' \in M_\infty\) with \(\mu(xx') = mm'\) and \(nn' \in \down_\infty(x)\down_\infty(x')\).  By
+  \Cref{rel}, we obtain that \(nn' \in \down_\infty(xx')\).  Natural closure thus shows
+  that \((mm', nn') \in R_\infty\).
+\end{proof}
+
+We are now ready to prove the completeness of \(R_\infty\):
+\begin{lemma}
+  For any \(u, v \in \hat{M^*}\) such that \(u \leq_\cW v\), it holds that \((\pi_M(u),
+  \pi_M(v)) \in R_\infty\).
+\end{lemma}
+\begin{proof}
+  \emph{Convention.\quad} Throughout the proof, we will talk of Green's relations on
+  profinite words \(w\) as a shorthand for the relations on their projections
+  \(\pi_\infty(w)\).  For instance, the \cJ_depth of \(w\) is
+  \(d_\cJ(w) := d_\cJ(\pi_\infty(w))\), and the \cR_class of \(w\) is \([w]_\cR :=
+  [\pi_\infty(w)]_\cR\).
+  
+
+  \emph{Structure of the proof.\quad} The claim of the lemma is shown by induction
+  on the \cJ_depth of \(u\).  The arguments for both the base case and the
+  induction case rely on the same decomposition technique of \(u\): at the
+  conclusion of the decomposition, we will either appeal to the induction
+  hypothesis or directly conclude if the \cJ_depth of \(u\) is 1.
+
+  \emph{Preliminary definitions.\quad} We will study portions of \(u\) that we call
+  its \emph{\cJ_blocks}: A profinite word \(wa\), with \(a \in M\), is a
+  \emph{\cJ_block} if its \cJ_depth is that of \(u\), and the \cJ_depth of \(w\) is
+  strictly smaller.  A finite concatenation of \cJ_blocks is called a
+  \emph{\cJ_semiblock}.  If \(u\) is of \cJ_depth 1, then \(w\) must be the empty
+  word.
+
+  \emph{(Case 1: \(u\) is a \cJ_block.)\quad} \hl{Write \(u = u_1a\), with either
+  \(u_1\) having strictly smaller \cJ_depth than \(u\), or \(u_1\) being the empty
+  word.  \Cref{almeida} asserts that \(v = v_1 a v_2\), with
+  \(u_1 \leq_\cW v_1\) and \(1 \leq_\cW v_2\).  The second pair implies that
+  \(v_2 \leq_\cV 1\), so that \((\pi_M(v_2), 1_M)\) is a \cV_pair of
+  \(M = M_0\).  The first enrichment step thus puts
+  \((1_M^\omega, 1_M^\omega \pi_M(v_2) 1_M^\omega) = (1_M, \pi_M(v_2))\) in
+  \(R_1\).  For the pair \(u_1 \leq_\cW v_1\), either \(u_1\) has a smaller \cJ_depth
+  than \(u\) and by induction hypothesis
+  \((\pi_M(u_1), \pi_M(v_1)) \in R_\infty\), or \(u_1 = 1\) and the argument for
+  \(1 \leq_\cW v_2\) can be applied to reach the same conclusion.  We thus have that
+  \((\pi_M(u_1), \pi_M(v_1))\), \((\pi_M(a), \pi_M(a))\), and
+  \((\pi_M(1), \pi_M(v_2))\) are all in \(R_\infty\), showing, by \Cref{concat}, that their
+  concatenation \((\pi_M(u), \pi_M(v))\) is in \(R_\infty\).}
+
+  \emph{(Case 2: \(u\) is a \cJ_semiblock concatenated with a profinite word of
+    smaller \cJ_depth)} \hl{This is simply Case 1 applied multiple times and an
+  additional appeal to the closure under concatenation of \(R_\infty\) from
+  \Cref{concat}.}
+
+  \emph{(Case 3: the rest.)}  \def\s{\text{s}}\def\p{\text{p}}%
+  We start with a definition.  A \emph{slice} of \((u, v)\) with type
+  \((e_u, e_v) \in E(M_\infty)^2\) is a splitting \(u = u_\p u_1u_2u_3 u_\s\) and
+  \(v = v_\p v_1v_2v_3v_\s\), where \p{} and \s{} stand for prefix and suffix,
+  such that:
+  \begin{compactitem}
+  \item \(u_i \leq_\cW v_i\) for \(i = \p, 1, 2, 3, \s\),
+  \item \(\pi_\infty(u_1) = \pi_\infty(u_2) = \pi_\infty(u_3) = e_u\) and \(\pi_\infty(v_1) = \pi_\infty(v_3) = e_v\),
+  \item \(u_1\) and \(u_3\) are \cJ_semiblocks,
+  \item \(u_\p \equiv_\cJ u\).
+  \end{compactitem}
+  The slice is \emph{maximal} if there is no slice with \(u = u_\p
+  u_1u_2'u_3'u_\s'\) and \(u_2\) a strict prefix of \(u_2'\).  Note that this is well
+  defined in the following sense:
+  \begin{nest}
+    \begin{fact}[Small Profinite Lemma]\label{smallprofinite}
+      For any slice with \(u = u_\p u_1u_2u_3 u_\s\), there is a \emph{maximal}
+      slice of the same type and with the same \(u_\p\) and \(u_1\).
+    \end{fact}
+  \end{nest}
+
+  We first show that if \(u\) consists of sufficiently many \cJ_blocks, it admits
+  a slice within these first blocks:
+  \begin{nest}
+    \begin{fact}\label{slice}
+      There is a constant \(P\) such that if \(u\) can be written as the
+      concatenation of \(P\) \cJ_blocks followed by some profinite word, then
+      \((u, v)\) has a slice with \(u = u_\p u_1u_2u_3u_\s\) such that
+      \(u_\p u_1\) consists of at most \(P\) \cJ_blocks. [Actually,
+      \(u_\p u_1u_2u_3\) consists of at most \(P\) \cJ_blocks, but it's not useful.]
+    \end{fact}
+  \end{nest}
+  Our goal will now be to decompose \(u\) by looking at \emph{finitely} many
+  maximal slices of each type.  The crucial point here is that if a type appears
+  many times, then not all of them can be maximal (forthcoming
+  \Cref{maxslices}).  We proceed as follows:
+  \begin{enumerate}
+  \item Consider a \emph{maximal} slice of \((u, v)\), with \(u =
+    u_\p u_1u_2u_3 u_\s\) and \(v = v_\p v_1v_2v_3v_\s\) where \(u_\p u_1\) consists of at
+    most \(P\) \cJ_blocks; it exists by \Cref{smallprofinite,slice}.
+  \item Apply Case 2 over \(u := u_\p, v := v_\p\) since \(u_\p\) is a \cJ_semiblock,
+    yielding \(\pi_M(v_\p) \in \down (u_\p)\).
+  \item If \(u_\s\) falls into Case 2, or is itself of \cJ_depth smaller than
+    \(d_\cJ(u)\), our induction hypothesis yields
+    \(\pi_M(v_\s) \in \down (u_\s)\).  Otherwise, repeat the current process (Case 3),
+    starting at Step 1 with \(u := u_\s, v := v_\s\), and obtain that
+    \(\pi_M(v_\s) \in \down (u_\s)\).  We will make sure that this latter case cannot
+    happen more than a finite number of times.
+  \item By closure under concatenation of the induction hypothesis, we are thus
+    left to show \(\pi_M(v_1v_2v_3) \in \down_\infty(u_1u_2u_3) \in R\).  First, since
+    \(u_2 \leq_\cW v_2\), we have \(v_2 \leq_\cV u_2\), so that
+    \((\pi_\infty(v_2), \pi_\infty(u_2)) = (y, e_u)\) is a \cV_pair of
+    \(M_\infty\).  We need to show that \(\pi_M(v_1) = \mu(e_v)\) is in
+    \(\down_\infty(e_u) = \down(u_1)\).  [FIXME]
+  \end{enumerate}
+
+
+  We now show that this process stops:
+  \begin{nest}
+    \begin{fact}\label{maxslices}
+      There is a constant \(K\) such that if \(K\) slices of the same type are found
+      by the previous process, then one of the slices is not maximal.
+    \end{fact}
+    \begin{proof}
+      \def\t#1{^{(#1)}}%
+      \def\ti{\t{i}}\def\tj{\t{j}}\def\tk{\t{k}}\def\tK{\t{K}}%
+      We will focus on \(u\), as the split of \(v\) just follows that of \(u\).  Let
+      us write \(u\) by explicitly naming the \(K\) slices of type, say,
+      \((e_u, e_v)\):
+      \begin{align*}
+        u & = u_\p\t1 u_1\t1 u_2\t1 u_3\t1 u_\p\t2 u_1\t2 u_2\t2 u_3\t2 \cdots u_\p\tK
+            u_1\tK u_2\tK u_3\tK u_\s\tK
+      \end{align*}
+      where, for each \(i\), there is a slice of type \((e_u, e_v)\) starting at
+      \(u_1\ti\).  Note that \(u_\p\ti\) need not be the prefix extracted in Step 1
+      above, as it could include other slices of different types.  It is however
+      guaranteed that \(u_\p\ti \equiv_\cJ u\). 
+
+      Let \(x_{[i,j]}\) be the portion of \(u\) starting at \(u_2\ti\) and ending at
+      \(u_2\tj\), that is:
+      \[x_{[i,j]} = u_2\ti u_3\ti u_\p\t{i+1} u_1\t{i+1} u_2\t{i+1}u_3\t{i+1} \cdots
+      u_\p\tj u_1\tj u_2\tj.\] Note that each \(x_{[i,j]}\) is in the \cH_class of
+      \(e_u\), since \(x_{[i,j]}\equiv_\cJ e_u\) and \(x_{[i,j]} \leq_\cR e_u\) and
+      \(x_{[i,j]} \leq_\cL e_u\) (as \(\pi_\infty(u_2\t\cdot) = e_u\)).  Since this \cH_class
+      contains an idempotent, it is a group.
+
+      Since each \(\pi_\infty(u_2\ti)\) is an idempotent, we have, for all
+      \(i < j < k < K\):
+      \[\pi_\infty(x_{[i,k]}) = \pi_\infty(x_{[i,j]}x_{[j, k]}).\]
+      Consider now the sequence \(\pi_\infty (x_{[1,j]})\) for \(j\) increasing.  As it
+      eventually repeats, we have
+      \(\pi_\infty(x_{[1,j]}) = \pi_\infty(x_{[1,i]}x_{[i,j]})\) for some
+      \(i, j\) with \(i + 1 < j\).  Since all \(x_{[\cdot,\cdot]}\) belong to a group, we have
+      that \(\pi_\infty(x_{[i,j]}) = e_u\).  Consequently, the slice starting at \(u_1\ti\) is
+      not maximal, since starting there, \(u_1\ti x_{[i,j]} u_3\tj\) is also a
+      slice, and \(u_2\ti\) is a strict prefix of \(x_{[i,j]}\).
+    \end{proof}
+  \end{nest}
+\end{proof}
+%\end{document}
+
+\newpage\section{Pushed to oblivion Dec 25}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Pushed to oblivion Dec 25
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% old %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% old %%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%% old %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% old %%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% old %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%% old %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+  We say that the slice \emph{reappears} if \((u_3, v_3)\) has a slice with the
+  same type \((e_u, e_v)\).  Write \((u_2', v_2')\) for that slice, together with
+  profinite words \(u_1', u_3', v_1', v_3'\) --- in particular, \(u_1 \cH u_2 \cH
+  u_1' \cH u_2'\). 
+
+
+ The slices \((u_2, v_2\) and
+  \((u_2', v_2')\) are \emph{co-perfect} if, in addition, we have that
+  \(\pi_\infty(u_1') = e\) (i.e., \(u_2\) and \(u_2'\) are separated by a profinite word that
+  also evaluates to \(e\) in \(M_\infty\)).  Finally, we will be interested in co-perfect
+  slices for which \(u_1'\) is as long as possible; formally, the slices
+  \((u_2, v_2)\) and \((u_2', v_2')\) are \emph{maximally co-perfect} if there are
+  no slices of \((u_3, v_3)\) with the same type, say \((u_2'', v_2'')\) with
+  profinite words \(u_1'', u_3'', v_1'', v_3''\), such that \(u_1'\) is a strict
+  prefix of \(u_1''\).  We remark that this notion is well defined:
+  \begin{fact}
+    If a slice has a co-perfect slice, then it has a maximally co-perfect slice.
+  \end{fact}
+
+  We first show that idempotent slices can be found in bounded prefixes of \(u\):
+  \begin{fact}
+    There is a constant \(P\) such that if \(u\) can be written as the concatenation
+    of \(P\) \cJ_blocks followed by some profinite word, then \((u, v)\) has an
+    idempotent slice \((u_2, v_2)\) together with profinite words
+    \(u_1, u_2, v_1, v_3\) such that \(u_1u_2\) consists of at most \(P\) \cJ_blocks.
+  \end{fact}
+  \begin{proof}
+    \emph{We start by working on \(u\)} until we identify a long sequence of
+    idempotents in a \cJ_semiblock prefix of it.  The variables named in the
+    statement of the Fact will be defined at the very end of the proof, so we
+    reuse those names freely in what follows.
+
+    Write \(u = u_1u_2\cdots u_Pu'\), with each \(u_i\) a \cJ_block and \(P\) a large
+    enough constant that we will describe later.  Consider the pairs
+    \(([u_{i-1}]_\cL, [u_i]_\cR)\); one of them will repeat at least \(P'\) times,
+    at indices \(i_1 < i_2 < \cdots < i_{P'}\), with \(P'\) another large enough
+    constant.  Define the \cJ_semiblocks \(t_j = u_{i_j}\cdots u_{i_{j+1} - 1}\), and let
+    us rewrite \(u\) as \(u = pt_1\cdots t_{P'}s\).   Since \(t_j\) and
+    \(u_{i_j}\) are in the same \cJ_class and \(t_j \leq_\cR u_{i_j}\), they also
+    belong to the same \cR_class, and similarly, \([t_j]_\cL =
+    [u_{i_{j+1}-1}]_\cL\).  Consequently, for any \(j \neq j'\),
+    \([\pi_\infty(t_j)]_\cH = [\pi_\infty(t_{j'})]_\cH\) and their products always stay in the
+    same \cH_class \(H\), which must then be a group (\cite[Prop.~1.13]{pin}).
+
+    Our next step is to find a long sequence of idempotents in the sequence
+    \(t_1\cdots t_{p'}\); this would be immediate if \(M_\infty\) were aperiodic, since we
+    would have that \(\pi_\infty(t_j)\) is idempotent (in fact, the only element of the
+    \cH_class).  We need one more step in the general case.  Consider the
+    sequence of prefixes \(p_i = t_1t_2\cdots t_i\).  Let
+    \(i_0 < i_2 < \cdots < i_{P''}\) be indices such that
+    \(\pi_\infty(p_{i_j})\) are all the same; this exists since \(P'\) is large enough.
+    Let \(r_j = t_{i_{j-1}+1}\cdots t_{i_j} \) for any \(j \geq 1\), and notice that
+    \(p_{i_j} = p_{i_{j-1}} r_j\).  Since
+    \(\pi_\infty(p_{i_j}) = \pi_\infty(p_{i_{j-1}})\) and the elements
+    \(\pi_\infty(t_j)\) live in the group \(H\), we must have that
+    \(e = \pi_\infty(r_j)\) is the neutral element of \(H\).  Let us rewrite
+    \(u\) as: \(u = p' r_1r_2 \cdots r_{P''} s'\).
+
+    \emph{We now turn to \(v\)} and extract from the long sequence of idempotents
+    in \(u\) an idempotent in \(v\).
+    
+    By \Cref{almeida}, we have that \(v = v_0v_1\cdots v_{P''}v_{P''+1}\) with
+    \(p' \leq_\cW v_0\), \(r_i \leq_\cW v_i\), \(s' \leq_\cW v_{P''+1}\).  By
+    \Cref{longsequence}, there is a subsequence \(v_iv_{i+1}\cdots v_j\) that evaluates
+    in \(M_\infty\) to an idempotent.  We are now ready to name the objects of the
+    statement of the lemma --- note that the left-hand side uses the variables of
+    the statement, and the right-hand side the variables of the proof.
+    \begin{itemize}
+    \item \(u_1 := p'r_1r_2\cdots r_{i-1}\), \(u_2 := r_i\cdots r_j\), \(u_3 := r_{j+1}\cdots r_{P''}s'\),
+    \item \(v_1 := v_0v_1\cdots v_{i-1}\), \(v_2 := v_iv_{i+1}\cdots v_j\),
+      \(v_3 := v_{j+1}\cdots v_{P''}v_{P''+1}\).
+    \end{itemize}
+    Note, in particular, that \(u_1\) and \(u_2\) have the same \cL_class and that
+    \(u_3 \leq_\cR u_2\).
+  \end{proof}
+
+
+ we say that the slice type
+  \emph{repeats again} if it repeats in \((u_3', v_3')\). 
+
+
+  The type \emph{reappears again} if it reappears in \(u_6\) and \(v_6\).  The
+  reappearance is \emph{co-perfect} if in addition \(\pi_\infty(u_4) = e\), and
+  \emph{maximally co-perfect} 
+%  \item The type does \emph{not} reappear in \(u_6\).
+%  \end{compactitem}
+
+  Our goal will now be to eliminate that type from \(u\) by looking at
+  \emph{finitely} many apparitions of \(u\).  The crucial point here is that if a
+  type appears many times, then two such appearances are co-perfect.
+  \begin{fact}
+    There is a constant \(K\) such that if a type reappears \(K\) times (that is,
+    reappears again and again \(K\) times), then two nonconsecutive appearances
+    are co-perfect.
+  \end{fact}
+  \begin{proof}
+    Assume \(K\) large enough and write%
+    \def\vleq{\rotatebox{90}{\(\leq\)}}%
+    \def\lw{\vleq_\cW}
+    \[\begin{array}{rccccccccc}
+      u_3&=&w_1&t_1&w_2&t_2&\cdots&w_k&t_k&w_{K+1}\\
+         & &\lw&\lw&\lw&\lw&\cdots\lw&\lw&\lw\\
+      v_3&=&w'_1&t'_1&w'_2&t'_2&\cdots&w'_k&t'_k&w'_{K+1}\\
+    \end{array}\]
+    with \(\pi_\infty(t_i) = e\) and \(\pi_\infty(t_i') = e'\) for all \(i\), and all
+    \(w_i\), \(t_i\) belong to the same \cH_class, except possibly \(w_1\) and
+    \(w_{K+1}\).  For any \(i < j\), let \(z_{[i,j]} = w_it_iw_{i+1}t_{i+1}\cdots w_jt_j\),
+    and note that \(z_{[i, j]}\) also belongs to the \cH_class of \(e\).
+    
+    Now, the sequence
+    \(\pi_\infty(z_{[1,1]}), \pi_\infty(z_{[1,2]}), \pi_\infty(z_{[1, 3]}), \ldots\) will repeat, hence we
+    can set \(i, j\) with \(i + 1 < j\) such that
+    \(\pi_\infty(z_{[1,i-1]}) = \pi_\infty(z_{[1,i-1]} \cdot z_{[i, j]})\).  As the \cH_class in
+    which all the \(z_{[i,j]}\) live is a group, we have that
+    \(\pi_\infty(z_{[i,j]})\) is the neutral element of that \cH_class, that is,
+    \(e\).  Since \(\pi_\infty(t_j) = e\), this means that
+    \(\pi_\infty(w_it_i\cdots w_jt_j) = \pi_\infty (w_it_i\cdots w_j) e = e\), and as the \cH_class of
+    \(e\) is a group, \(\pi_\infty(w_it_i\cdots w_j) = e\).
+
+    This thus means that \(t_{i-1}, t'_{i-1}\) is co-perfect with \(t_j, t'_j\),
+    concluding the proof.
+
+ and note that \(\pi_\infty(z_i)\) is in the \cH_class of
+    \(e\), which is a group {source}.  Since \(e\) is idempotent, it also holds
+    that
+    \(\pi_\infty(z_iz_{i+1}) = \pi_\infty(t_iw_{i+1}t_{i+1}w_{i+2}t_{i+2}\), a subword of
+    \(u_3\), and similarly for the concatenation of any number of consecutive
+    \(z_i\)'s.  Write \(x_i = \pi_\infty(z_1z_2\cdots z_i)\); since \(K\) is large enough,
+    \(x_i = x_j\) for some \(i < j\).  Consequently,
+    \(\pi_\infty(z_1z_2\cdots z_i) = \pi_\infty(z_1z_2\cdots z_i)\pi_\infty(z_{i+1}z_2\cdots z_j)\), and since
+    computations are done in a group, \(\pi_\infty(z_{i+1}z_2\cdots z_j) = e\).
+  \end{proof}
+  
+  We have two cases:
+  \begin{itemize}
+  \item The type does not reappear.  In that case, since
+    \(u_1u_2 \leq_\cW v_1v_2\), Case 2 asserts that
+    \((\pi_\infty(u_1u_2), \pi_\infty(v_1v_2)) \in R_\infty\).  We restart the process in this proof by
+    setting \(u := u_3\) and \(v := v_3\); if the process ends, then
+    \((\pi_\infty(u_3), \pi_\infty(v_3)) \in R_\infty\), and we conclude by closure under
+    concatenation.  We will be showing, shortly, that the process indeed ends.
+  \item The type reappears.  We assume that it reappears maximally, bim bam
+    boom, and then restart the process for the tail.
+  \end{itemize}
+
+  Finally, we need to show that the process terminates.  Assume that the type
+  \((e, e')\) is found \(K\) times, for a constant \(K\) large enough:
+  \def\lw{\rotatebox{90}{\(\leq_\cW\)}}%
+  \[\begin{array}{rccccccccc}
+    u_3&=&w_1&t_1&w_2&t_2&\cdots&w_K&t_K&w_{K+1}\\
+       & &\lw&\lw&\lw&\lw&\cdots\lw&\lw&\lw\\
+    v_3&=&w'_1&t'_1&w'_2&t'_2&\cdots&w'_K&t'_K&w'_{K+1}\\
+  \end{array}\]
+  with \(\pi_\infty(t_i) = e\) and \(\pi_\infty(t_i') = e'\) for all \(i\).  Note that it is
+  impossible that any sequence \(t_iw_i\cdots t_jw_j\), for \(i < j\), maps to
+  \(e\), as this would contradict the maximality of reappearance.  We show however
+  that with \(K\) large enough, this will happen.  Write
+  \(z_i = t_iw_{i+1}t_{i+1}\), and note that \(\pi_\infty(z_i)\) is in the \cH_class of
+  \(e\), which is a group \mcnote{source}.  Since \(e\) is idempotent, it also holds
+  that \(\pi_\infty(z_iz_{i+1}) = \pi_\infty(t_iw_{i+1}t_{i+1}w_{i+2}t_{i+2}\), a subword of
+  \(u_3\), and similarly for the concatenation of any number of consecutive
+  \(z_i\)'s.  Write \(x_i = \pi_\infty(z_1z_2\cdots z_i)\); since \(K\) is large enough,
+  \(x_i = x_j\) for some \(i < j\).  Consequently,
+  \(\pi_\infty(z_1z_2\cdots z_i) = \pi_\infty(z_1z_2\cdots z_i)\pi_\infty(z_{i+1}z_2\cdots z_j)\), and since
+  computations are done in a group, \(\pi_\infty(z_{i+1}z_2\cdots z_j) = e\).
+
+
+
+  %   \begin{fact}
+  %   There is a constant \(P\) such that if \(u\) can be written as the concatenation
+  %   of \(P\) \cJ_blocks followed by a profinite word, then \(u\) can be written as
+  %   \(pu_0u_1u_2u'\) and \(v\) as \(qv_1v'\) such that:
+    
+  %   \begin{compactitem}
+  %   \item \(pu_0 \leq_\cW q\), \(u_1 \leq_\cW v_1\), \(u_2u' \leq_\cW v'\);
+  %   \item \(p, u_0, u_1, u_2\) are \cJ_semiblocks and \(pu_0u_1u_2\) consists of at
+  %     most \(P\) \cJ_blocks,
+  %   \item \(\pi_\infty(u_0) = \pi_\infty(u_1) = \pi_\infty(u_2)\) is an idempotent;
+  %   \item \(\(\pi_\infty(v_1)\) is an idempotent.
+  %   \end{compactitem}
+  % \end{fact}
+  % \begin{proof}
+  %   \emph{We start by working on \(u\)} until we identify a long sequence of
+  %   idempotents in a \cJ_semiblock prefix of it.
+
+  %   Write \(u = u_1u_2\cdots u_Pu'\), with each \(u_i\) a \cJ_block and \(P\) a large
+  %   enough constant that we will describe later.  Consider the pairs
+  %   \(([\pi_\infty(u_{i-1})]_\cL, [\pi_\infty(u_i)]_\cR)\); one of them will repeat at least
+  %   \(P'\) times, at indices \(i_1 < i_2 < \cdots < i_{P'}\), with \(P'\) another large
+  %   enough constant.  Define the \cJ_semiblocks
+  %   \(t_j = u_{i_j}\cdots u_{i_j - 1}\), and let us rewrite \(u\) as \(u = pt_1\cdots t_{P'}s\).
+
+  %   Note that for any \(j \neq j'\),
+  %   \([\pi_\infty(t_j)]_\cH = [\pi_\infty(t_{j'})]_\cH\), by \Cref{dontfall}.  The product of
+  %   the \(\pi_\infty(t_j)\) is thus happening in the unique \cH_class \(H\) in the
+  %   \cJ_class of \(\pi_\infty(u)\), which is a group.  Our next step is to find
+  %   idempotents in the sequence \(t_1\cdots t_{p'}\); this would be immediate if
+  %   \(M_\infty\) were aperiodic, since we would have that \(\pi_\infty(t_j)\) is idempotent (in
+  %   fact, the neutral of the \cH_class).  We need one more step in the general
+  %   case.  Consider the sequence of prefixes \(p_i = t_1t_2\cdots t_i\).  Let
+  %   \(i_0 < i_2 < \cdots < i_{P''}\) be indices such that
+  %   \(\pi_\infty(p_{i_j})\) are all the same; this exists since \(P'\) is large enough.
+  %   Let \(r_j = t_{i_{j-1}+1}\cdots t_{i_j} \) for any \(j \geq 1\), and notice that
+  %   \(p_{i_j} = p_{i_{j-1}} r_j\).  Since
+  %   \(\pi_\infty(p_{i_j}) = \pi_\infty(p_{i_{j-1}})\) and the elements
+  %   \(\pi_\infty(t_j)\) live in the group \(H\), we must have that
+  %   \(e = \pi_\infty(r_j)\) is the neutral element of \(H\).  Let us rewrite
+  %   \(u\) as: \(u = p' r_1r_2 \cdots r_{P''} s'\).
+
+  %   \emph{We now turn to \(v\)} and extract from the long sequence of idempotents
+  %   in \(u\) an idempotent in \(v\).
+    
+  %   By \Cref{almeida}, we have that \(v = v_0v_1\cdots v_{P''}v_{P''+1}\) with
+  %   \(p' \leq_\cW v_0\), \(r_i \leq_\cW v_i\), \(s' \leq_\cW v_{P''+1}\).  By
+  %   \Cref{longsequence}, there is a subsequence \(v_iv_{i+1}\cdots v_j\) that evaluates
+  %   in \(M_\infty\) to an idempotent.  We are now ready to name the objects of the
+  %   statement of the lemma --- note that the left-hand side uses the variables of
+  %   the statement, and the right-hand side the variables of the proof.
+  %   \begin{itemize}
+  %   \item \(p := p'r_1r_2\cdots r_{i-2}\),
+  %   \item \(u_0 := r_{i-1}, u_1 = r_ir_{i+1}\cdots r_j, u_2 = r_{j+1}\),
+  %   \item \(u' := r_{j+2}\cdots r_{P''}s'\),
+  %   \item \(q := v_0v_1\cdots v_{i-1}\),
+  %   \item \(v_1 := v_iv_{i+1}\cdots v_j\),
+  %   \item \(v' := v_{j+1}\cdots v_{P''}v_{P''+1}\).
+  %   \end{itemize}
+  % \end{proof}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% old %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% old %%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%% old %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% old %%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% old %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%% old %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+Consider a relation \(R \subseteq M \times M\) such that \(R\) contains the identity and write
+\(R(m)\) for the set \(\{n \mid (m, n) \in R\}\).  The
+function \(\down_R: M^* \to 2^M\) is defined for \(w \in M^*\) by replacing any portion
+of \(w\) with an element of \(R(\pi_M(w))\), and considering the value of the new word
+in \(M\); that is:
+
+\begin{align*}
+  \text{rewrite}_R(w) & = \bigcup_{w = u_1v_1\cdots u_nv_nu_{n+1}} u_1R(\pi_M(v_1))\cdots
+                       u_nR(\pi_M(v_n)) u_{n+1}, \tag{with \(u_i, v_i \in M^*\)}\\
+  \down_R(w) & = \{\pi_M(t) \mid t \in \text{rewrite}_R(w)\}
+\end{align*}
+
+
+Note that by changing \(\pi_M\) to its profinite version, \(\down_R\) is also
+well defined on profinite words.
+
+\begin{lemma}
+  [add Corentin and] For any \(u, v \in M^* \cup \hat{M^*}\), \(\down_R(u)\down_R(v) \subseteq
+  \down_R(uv)\).
+\end{lemma}
+\begin{proof}
+  TODO.
+\end{proof}
+
+Let \(\sim_R\) be the equivalence relation on \(M^*\) defined as \(u \sim_R v\) iff
+\(\down_R(u) = \down_R(v)\).  While it is not a congruence in general, it can be
+shown that there is a congruence of finite index that refines both \(\sim_R\) and
+\(\pi_M\), and we write \(M_R\) for the quotient of \(M^*\) by this congruence.  It is
+an expansion of \(M\) and we write \(\rho\) for the surjective morphism
+\(M_R \to M\), independently of the choice of \(R\).  For elements
+\(m \in M_R\), we let \(\down_R(m)\) be the unique value of \(\down_R(w)\) for any \(w\)
+with \(\pi_{M_{R_i}}(w) = m\); it holds in particular that for any \(w \in M^*\),
+\(\down_R(w) = \down_R(\pi_{R_M}(w))\).
+
+
+
+We now define a sequence of relations \(R_i\) as follows: \(R_0\) is the identity
+\(\{(x,x) \mid x \in M\}\) (thus \(M_{R_0}\) is isomorphic to \(M\)) and:
+
+\begin{align*}
+  R_{i+1} = R_i
+  & \cup \{(\rho(x), m) \mid x \in M_{R_i} \land m \in \down_{R_i}(x)\} \tag{natural closure}\\
+  & \cup \{(\rho(e), s\rho(u)t) \mid (u, e) \text{ a \cV-pair of M_{R_i}} \land s, t \in \down_{R_i}(e)\} \tag{enrichment}
+\end{align*}
+
+Since \(R_i\) never shrinks, this process reaches a fixed point that we call
+\(R_\infty\).  We write \(\down_\infty\) for \(\down_{R_\infty}\) and \(M_\infty\) for \(M_{R_\infty}\). 
+
+\begin{lemma}
+  \(R_\infty\) is closed under componentwise concatenation.
+\end{lemma}
+\begin{proof}
+  Consider \((x, y) \in R_\infty\).  Since \(x \in M\), it is in particular true that
+  \(x \in M^*\), and we it holds that \(y \in \down_\infty(x)\).  Defining,
+  \(x' = \pi_\infty (x)\), we also have that
+  \(\down_\infty(x) = \down_\infty(x')\).  Consider a second pair
+  \((z, t) \in R_\infty\), and let \(z' = \pi_\infty(z)\).  Now
+  \(\down_\infty(xz) = \hdown_\infty(\pi_\infty(xz)) = \hdown_\infty(x'z')\), and
+  \(yt \in \down_\infty(x)\down_\infty(z) \subseteq \down_\infty(xz) = \hdown(x'z')\).  This shows, by
+  natural closure, that \((\rho(x'z'), yt) = (xz, yt) \in R_\infty\).
+\end{proof}
+
+\begin{lemma}[Completeness]
+  Any \cW_pair of \(M\) appears in \(R_\infty\).
+\end{lemma}
+\begin{proof}
+  Let \(u \leq_\cW v\) with \(u, v \in \hat{M^*}\).  We show that
+  \(\pi_M(v) \in \down(u)\); letting \(u' = \pi_\infty(u)\), and since
+  \(\down_\infty(u) = \down_\infty(u')\), the natural closure of \(R_\infty\) would then entail as
+  expected that \((\rho(\pi_\infty(u)), \pi_M(v)) = (\pi_M(u), \pi_M(v)) \in R_\infty\).
+
+  This claim is shown on the decomposition depth of \(u\).
+
+  \emph{(Base case.)\quad} By \Cref{decomp}, if \(u\) has decomposition depth 0, it is
+  a letter \(u = a\), and we have \(a \leq_\cW v\).  \Cref{almeida} implies that
+  \(v = v_1av_2\) with \(1 \leq_\cW v_1, 1 \leq_\cW v_2\).  Consequently,
+  \(v_1 \leq_\cV 1\), and thus, with \(v_1' = \pi_\infty(v_1)\), the pair
+  \((v_1', 1_{M_\infty})\) is a \cV_pair of \(M_\infty\).  Since
+  \(1_M \in \down(1)\), enrichment asserts that
+  \((\rho(1_{M_\infty}), 1_M\rho(v_1')1_M) \in R_\infty\).  This pair is simply
+  \((1_M, \pi_M(v_1))\), and in a similar fashion,
+  \((1_M, \pi_M(v_2)) \in R_\infty\).  Since
+  \((\pi_M(a), \pi_M(a)) \in R_\infty\), \Cref{rconcatclos} implies that
+  \((1_Ma1_M,\pi_M(v_1)\pi_M(a)\pi_M(v_2)) = (a, \pi_M(v)) \in R_\infty\), which shows that
+  \(\pi_M(v) \in \down(a)\).
+
+  \emph{(Inductive step 1: \(u\) has binary type.)}  By \Cref{decomp}, \(u =
+  u_1u_2\) with \(u_1, u_2\) of strictly smaller decomposition depth.  By
+  \Cref{almeida}, \(v = v_1v_2\) with \(u_i \leq_\cW v_i\), \(i = 1, 2\).  By
+  induction hypothesis, we have that \(\pi_M(v_i) \in \down(u_i)\), \(i = i, 2\).  Thus
+  \(\pi_M(v_1v_2) = \pi_M(v_1)\pi_M(v_2) \in \down(u_1)\down(u_2) \subseteq \down(u_1u_2)\).
+
+  \emph{(Inductive step 2: \(u\) has idempotent type.)} By \Cref{decomp},
+  \(u = u_1 x u_2\) with \(u_1, u_2\) of strictly smaller decomposition depth, and
+  \(\pi_\infty(u) = \pi_\infty(u_1) = \pi_\infty(x) = \pi_\infty(u_2) = e\), an idempotent of
+  \(M_\infty\).  By \Cref{almeida}, \(v = v_1yv_2\) with
+  \(u_1 \leq_\cW v_1, x \leq_\cW y, u_2 \leq_\cW v_2\).  We can apply the induction
+  hypothesis on \(u_1\) and \(u_2\), showing that, for \(i = 1, 2\),
+  \(\pi_M(v_i) \in \down(u_i) = \down(e)\).  For the middle portion,
+  \(x \leq_\cW y\) implies that \(y \leq_\cV x\), and thus
+  \((\pi_\infty(y), \pi_\infty(x)) = (\pi_\infty(y), e)\) is a \cV_pair of \(M_\infty\).  \pi_M(y) \in \down(x) =
+  \down(e) 
+
+
+
+
+By enrichment, \((\rho(e),
+  \pi_M(v_1)\rho(\pi_\infty(y))\pi_M(v_2))\)
+  
+\end{proof}
+
+
+\newpage\section{Pushed to oblivion [NO DATE]}
+
+\newpage
+
+Let \(M\) be a monoid, and assume that we can compute the \cV_pairs of any finite
+monoid.
+
+Consider a relation \(R \subseteq M \times M\) such that \(R\) contains the identity.  The
+\emph{set of functions} of \(R\), denoted \(\cF_R\), is the set:
+\[\cF_R = \{f \colon M \to M \mid (\forall x \in M)[(x, f(x)) \in R]\}.\]
+
+(Note that since \(R\) contains the identity, this set is nonempty.)  We will
+conflate \(f \in \cF_R\) with the natural monoid morphism from \(M^*\) to \(M\) induced
+by \(f\).
+
+The equivalence relation \(\sim_R\) over \(M^*\) is defined as:
+\[u \sim_R v \Leftrightarrow (\forall f \in \cF_R)[f(u) = f(v)].\] Since
+\(\cF_R\) contains the canonical morphism \(M^* \to M\), \(M\) is a submonoid of the
+quotient \(M^*/\sim_R\).
+
+We define a sequence of finite expansions \(M_i\) of \(M\).  To this end, we will
+specify a sequence of relations \(R_i\) and let \(M_i = M^* / \sim_{R_i}\); we will
+also write \(\pi_i\) for the surjective morphism \(M_i \to M\), and we naturally have
+\(\pi_M = \pi_i \circ \pi_{M_i}\).  We start by letting
+\(R_0 = \{ (x, x) \mid x \in M \}\) (in which case \(M_0\) is isomorphic to
+\(M\)).  We then let:
+\[R_{i+1} = R_i \cup \{(\pi_i(e), f(\pi_i(e)) \pi_i(v) f(\pi_i(e))) \mid (v, e) \text{ a
+  \cV-pair of M_i} \land f \in \cF_{R_i}\}. \]
+\mcnote{idem? closure?}
+
+Since \(R_i\) never shrinks, this process reaches a fixed point that we call
+\(R_\infty\), with \(M_\infty\) its associated monoid.
+
+
+\begin{lemma}
+  For any \(i\), if \(M_i\) is \cV_il, then \(R_i\) is a set of \cW_pairs of \(M\).
+\end{lemma}
+
+\begin{lemma}
+  Any \cW_pair of \(M\) appears in \(R_\infty\).
+\end{lemma}
+\begin{proof}
+  Let \(u \leq_\cW v\) with \(u, v \in \hat{M^*}\).  We consider \(\tilde{u} = \pi_{M_\infty}(u)\) and
+  \(\tilde{v} = \pi_{M_\infty}(v)\) and show that
+  \((\pi_\infty(\tilde{u}), \pi_\infty(\tilde{v})) \in R_\infty\), by induction on the \cJ_depth of
+  \(\tilde{u}\).
+
+  \emph{(Base case.)\quad} If \(\tilde{u}\) is in the maximal \cJ_class, and since
+  \(M_\infty\) is aperiodic, we have that \(\tilde{u} = 1_{M_\infty}\).  We thus have that
+  \(1_{M_\infty} \leq_\cW \tilde{v}\), and thus that
+  \(1_M \leq_\cW \pi_\infty(\tilde{v})\), showing that
+  \(\pi_\infty(\tilde{v}) \leq_\cV 1_M\).  Recalling that \(M_0 \equiv M\), we have by construction
+  that \(R_1\) contains \((1_M, 1_M\pi_\infty(\tilde{v})1_M)\), that is,
+  \((\pi_\infty(\tilde{u}), \pi_\infty(\tilde{v})) \in R_1\).
+
+  \emph{(Inductive step.)\quad} For the rest of this proof, we define the \cJ_depth
+  of a profinite word as the \cJ_depth of its projection in \(M_\infty\).  We assume
+  the claim holds for pairs where the \cJ_depth of \(u\) is \(i - 1\), and show that
+  it holds for depth \(i\).  We call a profinite word \(wa\), with \(a \in M\), a
+  \emph{block} if \(w\) has \cJ_depth strictly smaller than \(i\), and \(wa\) has
+  \cJ_depth \(i\).  A finite concatenation of blocks is called a \emph{semiblock}.
+  We explore several cases:
+  \begin{itemize}
+  \item If \(u = w a t\) with \(wa\) a block and \(t\) a word with \cJ_depth
+    strictly smaller than \(i\).  \Cref{almeida} implies that \(v = v_1av_2\) such
+    that \(w \leq_\cW v_1\) and \(t \leq_\cW v_2\).  By induction hypothesis, \((\pi_M(w),
+    \pi_M(v_1))\) and \((\pi_M(t), \pi_M(v_2))\) are in \(R_\infty\); since \((\pi_M(a), \pi_M(a)\) is
+    too and \(R_\infty\) is closed under product, \((\pi_M(wat), \pi_M(v_1av_2))\) is in
+    \(R_\infty\).
+  \item If \(u\) is a semiblock concatenated to a profinite word of \cJ_depth
+    smaller than \(i\), then the previous argument can be repeated in a
+    straightforward fashion.
+  \item We now assume that \(u\) does not fall in the previous cases.  We first
+    sketch this step.  Our goal will now be to split \(u = xyzst\) such that,
+    loosely:
+    \begin{enumerate}
+    \item \(x, y,\) and \(s\) are semiblocks;
+    \item \(\pi_\infty (y) = \pi_\infty (z) = \pi_\infty (s)\) and this is an idempotent \(e\);
+    \item There is a split \(v = x'y'z's't'\) obtained from \Cref{almeida} such
+      that \(\pi_\infty(y') = \pi_\infty(s')\), we name that value \(m\);
+    \item Such a decomposition for \(t \leq_\cW t'\) is not possible with the same
+      values \(e\) and \(m\), and if no decomposition for any pair \((e, m)\) is
+      achievable, then \(t\) is a semiblock.
+    \end{enumerate}
+    The properties on \(xyzs\) and \(x'y'z's'\) then give that \(\pi_M(x) \leq_M \pi_M(x')\)
+    and similarly for \(y\) and \(z\), 
+
+
+    Iterating such a split would conclude, by induction on the number of pairs
+    \((e, m)\) for which the word can be decomposed:
+    
+
+    By iterating the decomposition,
+    we would have \((\pi_M(t), \pi_M(t')) \in R_\infty\);
+
+    Let us first show that long semiblocks are not important in that endeavor:
+    \begin{fact}
+      For any 
+    \end{fact}
+
+
+  \end{itemize}
+  
+\end{proof}
+
+
+
+%\end{document}
+
+\newpage\section{Pushed to oblivion [NO DATE]}
+
+\section{Preliminaries}
+
+Except for the free monoids and the profinite monoids, all (ordered) monoids in
+this work are finite, and we omit explicitly mentioning it.
+
+\subsection{Pairs and their propagation to expansions}
+
+We use the term \emph{monoid expansion} more loosely than Rhodes~(e.g.,
+in~\cite{journals/ijac/RhodesS12}), but with the same intention: expansions
+describe systematic ways of enriching a monoid with more information.  Formally,
+for \(N\) to be an expansion of \(M\), we will only require that there be a
+surjective morphism \(N \to M\).
+
+Let \(M\) be a monoid and \cV be a variety of ordered monoids.  A pair
+\((m, n) \in M^2\) is a \emph{\cV_pair} if there are profinite words
+\(u, v \in \hat{M^*}\) such that \(\hat{\pi_M}(u) = m, \hat{\pi_M}(v) = n,\) and
+\(u \leq_\cV v\).  In language-theoretic terms, \((m, n) \in M^2\) is a \cV_pair iff
+\(\pi_M^{-1}(m)\) is \emph{not} \cV_separable from \(\pi_M^{-1}(n)\).
+
+\begin{proposition}\label{basicpairs}
+  For any monoid \(M\) and variety \cV:
+  \begin{compactitem}
+  \item The pairwise product of \cV_pairs is a \cV_pair.
+  \item If \(N\) is an expansion of \(M\), the \cV_pairs of \(M\) are exactly the
+    projection of the \cV_pairs of \(N\) into \(M\).
+  \end{compactitem}
+\end{proposition}
+
+\begin{corollary}\label{expansion-pairs}
+  Let \(N\) be an expansion of a monoid \(M\).  The set of \bV_pairs of \(M\) can be
+  computed from the set of \bV_pairs of \(N\).
+\end{corollary}
+
+\subsection{Tightness}
+
+\begin{definition}
+  Let \(M\) be a monoid and \(E \subseteq M^2\).  The set \(E\) is \bV_tight if for every
+  \((e, u), (e, v) \in E,\) with \(e\) idempotent, and every \((w, e)\) a \bV_pair of
+  \(M\), it holds that \((e, uwv) \in E\).  A tuple \((e, u, v, w)\) that satisfies the
+  hypotheses but not the conclusion (i.e., \((e, uwv) \notin E\)) is said to be
+  \bV_loose for \(E\).
+\end{definition}
+
+\subsection{Proof structure}
+
+We show that there is a property of monoids called \bV_\emph{stable} for which
+the following holds:
+\begin{compactitem}
+\item Every monoid is \bOne_stable (trivially);
+\item If a monoid \(M\) is \bV_stable, we can compute an expansion of \(M\) that is
+  \(\pol(\dual(\bV))\)_stable (\Cref{v-stable-to-w-stable}).
+\item If a monoid \(M\) is \bV_stable, we can compute its
+  \(\pol(\dual(\bV))\)_pairs from its \bV_pairs (\Cref{stable-climb}).
+\end{compactitem}
+Together with \Cref{expansion-pairs}, this implies the decidability of the
+dot-depth hierarchy.
+
+In the following, we let \(\bW = \pol(\dual(\bV))\).
+
+\section{Stability: Definition and propagation}
+
+\begin{definition}
+  A monoid \(M\) is \emph{\bV_stable} if for any \bV_pair \((m, e)\) of \(M\) with
+  \(e\) idempotent, there is a pair of profinite words
+  \(u_m, u_e \in \hat{M^*}\) such that:
+  \begin{compactitem}
+  \item \(\hat{\pi_M}(u_m) = m, \hat{\pi_M}(u_e) = e\),
+  \item \(u_e^2 = u_e\),
+  \item \(u_m \leq_\bV u_e\).
+  \end{compactitem}
+\end{definition}
+
+\begin{remark}
+  We elected to express the previous definition using \(\hat{M^*}\) and
+  \(\pi_M\), it should be noted that any surjective morphism would have led to the
+  same definition.  More precisely, a monoid \(M\) is \bV_stable iff for any
+  \bV_pair \((m, e)\) of \(M\) with \(e\) idempotent and any surjective morphism
+  \(\rho\colon T^* \to M\), there are profinite words \(u_m, u_e \in \hat{T^*}\) such that:
+  \begin{inparaitem}
+  \item \(\hat{\rho}(u_m) = m, \hat{\rho}(u_e) = e\),
+  \item \(u_e^2 = u_e\),
+  \item \(u_m \leq_\bV u_e\).
+  \end{inparaitem}
+\end{remark}
+
+\begin{proposition}\label{stable-preserved-by-exp}
+  Being stable is closed under expansion: If \(M\) is a \bV_stable monoid and \(N\)
+  is an expansion of \(M\), then \(N\) is also \bV_stable.
+\end{proposition}
+\begin{proof}
+\begin{roughsketch}
+  Ca se voit car si tu as M -> N -> Q une sequence de morphisme relationnelle
+  avec M V-stable, alors une paire (u,e) se relève en une paire (v,x) dans Q qui
+  redescend dans M en une paire (y, e') avec e' idempotents et donc (v,x omega) est
+  une paire.
+\end{roughsketch}
+\end{proof}
+
+\begin{theorem}\label{v-stable-to-w-stable}
+  If \(M\) is a \bV_stable monoid, it admits a computable expansion that is
+  \bW_stable.
+\end{theorem}
+\begin{roughsketch}
+On montre le Théorème en construisant une expansion basé sur l'idée suivante:
+
+La congruence de M* va deviner pour un mot u donné tout les decoupage u1u2...un
+tel qu'il existe une W-paire (vi,ui) et associé au découpage la valeur de
+v1...vn dans M.
+
+Autrement dit, tout les relèvement par les W-paire d'un mot donné. On prends un
+raffinement commun de M et de cette congruence. On montre que c'est W-stable.
+\end{roughsketch}
+
+\section{Expansions of stable monoids and witnesses of missing pairs}
+
+\begin{definition}[\(E\)-expansion of \(M\)]
+  Let \(M\) be a monoid and \(E \subseteq M^2\).  We will see \(2^M\) as a monoid with product
+  \(XY = \{xy \mid x \in X, y \in Y\}\) and \(M \times 2^M\) as a monoid with componentwise
+  product.
+
+  Define \(\rho_E\) for the function from \(M\) to \(M \times 2^M\) defined by:
+  \[\rho_E(x) =
+  \begin{cases}
+    (x, \{y \mid (x, y) \in E\}) & \text{if } x^2 = x\\
+    (x, \{x\}) & \text{otherwise.}
+  \end{cases}
+  \]
+  and extend \(\rho_E\) into a morphism from \(M^*\) to \(M \times 2^M\).  We define
+  \(M_E\) to be the monoid \(\rho_E(M^*)\) and call it the \emph{\(E\)-expansion of
+    \(M\)}.  We write \(p_i\), \(i = 1,2\), for the projection on the \(i\)-th component
+  for elements of \(M_E\).  Note that we have \(\pi_M = p_1 \circ \rho_E\).
+\end{definition}
+
+\begin{fact}\label{metopairs}
+  Let \(M\) be a monoid and \(E \subseteq M^2\) be a set of \bW_pairs of \(M\).  For any
+  \(m \in M_E\) and \(n \in p_2(m)\), \((p_1(m), n)\) is a \bW_pair.
+\end{fact}
+\begin{proof}
+  \mcnote{x, y to m, n}
+  Let \((x, Y) \in M_E\), and consider \(w \in M^*\) such that
+  \(\rho_E(w) = (x, Y)\).  The fact is shown by induction on the length of
+  \(w\).  If \(w = \eps\), then \(\rho_E(w) = (1_M, \{1_M\})\) and the fact holds.  If
+  \(w \in M\) (i.e., \(w\) is of length 1), then either \(x^2 = x\) and
+  \(Y = \{x\}\), in which case the claim holds vacuously, or
+  \(Y = \{y \mid (x, y) \in E\}\) and the fact holds since \(E\) is a set of \bW_pairs.
+  Finally, if \(w = uv\), write \(\rho_E(u) = (x_u, Y_u)\) and
+  \(\rho_E(v) = (x_v, Y_v)\).  Let \(y \in Y = Y_uY_v\), we can write
+  \(y = y_uy_v\) with \(y_u \in Y_u, y_v \in Y_v\).  The induction hypothesis implies
+  that \((x_u, y_u)\) and \((x_v, y_v)\) are \bW_pairs, and by closure under product
+  of \bW_pairs (\Cref{basicpairs}), \((x_ux_v, y_uy_v) = (x, y)\) is a \bW_pair.
+\end{proof}
+
+The following proposition asserts that any \bV_pairs \((t, e)\) of \(M_E\), with
+\(e\) idempotent, can be lifted to profinite words \(u_t \leq_\bV u_e\), at the same
+time as any \bW_pair of \(M\) mentioned, in the sense of \Cref{metopairs}, in
+\(p_2(e)\).  This not only shows how to obtain potentially new \bW_pairs, which we
+call \emph{implicit} in the following statement, but that these new pairs have
+profinite witnesses that are similar.
+\begin{proposition}\label{implicit}
+  Let \(M\) be a \bV_stable monoid and \(E\) be a monoid of \bW_pairs of \(M\), under
+  pairwise product.  For any \bV_pair \((t, e)\) of \(M_E\) with \(e\) idempotent, and
+  any \(m, n \in p_2(e)\), there are profinite words
+  \(u_e, u_m, u_n, u_t \in \hat{M^*}\) such that:
+  \begin{compactitem}
+  \item
+    \(\hat{\rho_E}(u_e) = e, \hat{\rho_E}(u_m) = m, \hat{\rho_E}(u_n) = n, \hat{\rho_E}(u_t)
+    = t\);
+  \item \(u_e^2 = u_e\);
+  \item \(u_t \leq_\bV u_e\) (this witnesses that \((t, e)\) is a \bV_pair);
+  \item \(u_e \leq_\bW u_m, u_n\) (this witnesses that \((e, m)\) and \((e, n)\) are
+    \bW_pairs, with the same \(u_e\) used as witness).
+  \end{compactitem}
+  In particular, the pair \((p_1(e), mtn)\) is a \bW_pair, called an \emph{implicit
+    pair of \(E\)}.
+\end{proposition}
+\begin{proof}
+% By \Cref{metopairs}, we have that for any
+%   \(m, n \in p_2(e)\), both \((t, m)\) and \((t, n)\) are in \(E\), hence both are
+%   \bW_pairs of \(M\).  
+
+%   \begin{fact}
+%     Let \(w \in M^*\) such that \(\rho_E(w) = e\).  
+%   \end{fact}
+
+  \emph{(A morphism that replaces idempotents \(e\) by \(\prod \{n \mid (e, n) \in E\}\) in
+    the profinite)}\quad
+  Let \(e \in M\) be an idempotent, and consider \(n \in M\) such that
+  \((e, n) \in E\).  By \Cref{metopairs}, \((e, n)\) is a \bW_pair.  Write
+  \(u_{e, n}, v_{e, n}\) for the profinite words in \(\hat{M^*}\) such that
+  \(u_{e, n} \leq_\bW v_{e,n}\) and \(\hat{\pi_M}(u_{e,n}) = e, \hat{\pi_M}(v_{e,n}) = n\).
+
+  Now define the morphism \(\phi\colon \hat{M^*} \to \hat{M^*}\) by setting, for any \(m \in M\):
+  \[\phi(m) =
+  \begin{cases}
+    \prod_{(m, n) \in E} u_{m, n} & \text{if } m^2 = m\\
+    m & \text{otherwise.}
+  \end{cases}
+  \]
+  Note that the product ordering is arbitrary, any will do.
+
+  \emph{(Main proof)}\quad%
+  Since \(M\) is \cV_stable, so is \(M_E\) by \Cref{stable-preserved-by-exp}.  Thus
+  for any \bV_pair \((t, e)\) of \(M_E\) with \(e\) idempotent, there are profinite
+  words \(u_t, u_e \in \hat{M^*}\) with \(u_e\) idempotent such that
+  \(u_t \leq_\bV u_e\) and \(\hat{\rho_E}(u_t) = t, \hat{\rho_E}(u_e) = e\) (we rely here on
+  \Cref{any-surjective-morphism}).
+
+  Note that \(\phi(u_t) \leq_\bV \phi(u_e)\) \mcnote{needs a prop}.  Let us 
+  
+\begin{roughsketch}
+  
+  Pour chaque y dans E(e_i) il existe un relevement profinis de (e_i, y) en E_y
+  =>_W y
+
+  Et on associe a e_i le produit de tout les E_y ce qui donne un element E_i
+  profinis.
+
+  On applique le morphisme qui a e_i associe E_i a t et s et on obtient t'<=_Vs'
+  par le lemme de substitution (voir protoproof).  Par ailleurs l'image d'un
+  idempotent par un morphisme est idempotent donc t' = t'^2
+
+
+  Soit M un monoid V-stable, E i' ensemble de W-paire.  Si on a un témoin de non
+  tightness (e,u,v,w) avec (w',e') une V-paire de M_E qui releve (w,e) et tel
+  que u,v sont dans p(e') alors (e,uwv) est une W-paire.
+
+Les mots de M* qui s'envoie sur e' peuvent se décomposer tous en un nombre borné
+d'application de E comme morphisme. (Voire protoproof pour le détail).
+
+Donc pour chaque élément u dans la preimage de e', il existe u0 e0 u1 .... up
+avec p borné telque p(e') = pi_M(u0 E(e0) u1 ...)  avec ei idempotent.
+
+Cette propriété s'etends au profinis par compacité et donc t = t0 e0 t1 ... up
+
+Pour chaque y dans E(e_i) il existe un relevement profinis de (e_i, y) en E_y
+=>_W y
+
+Et on associe a e_i le produit de tout les E_y ce qui donne un element E_i
+profinis.
+
+On applique le morphisme qui a e_i associe E_i a t et s et on obtient t'<=_Vs'
+par le lemme de substitution (voir protoproof).  Par ailleurs l'image d'un
+idempotent par un morphisme est idempotent donc t' = t'^2
+
+On remarqu'on peut obtenir une preimage profinis de u et de v en appliquant U et
+V tel que U <=_W t' et V<=_W t'.
+
+Pour ca, on utilise la substitution idoine appliqué qui permet d'obtenir u et v.
+
+On conclut car t' >=_W t' s' t' par l'equation et t' s' t' >=_W U s' V.
+\end{roughsketch}
+\end{proof}
+
+
+
+\begin{lemma}
+  The only product-closed set of \bW_pairs that is \bV_tight is the whole set of
+  \bW_pairs.
+\end{lemma}
+\begin{proof}
+  From tight draft.
+\end{proof}
+
+\begin{theorem}\label{stable-climb}
+  Let \(M\) be a \bV_stable monoid and
+  \(E^{(0)} = \{(m, m) \mid m \in M\}\).\mcnote{Used to be: \(E^{(0)}\) is the set of
+    \bW_pairs trivially induced by the \bV_pairs of \(M\)} For each \(i > 0\),
+  define \(E^{(i)}\) as the submonoid of \(M^2\) generated by \(E^{(i-1)}\) together
+  with its implicit pairs, and let \(F\) be the first \(E^{(i)}\) with no implicit
+  pair.  The set \(F\) is precisely the set of \bW_pairs of \(M\).
+\end{theorem}
+\begin{proof}
+  \Cref{implicit} directly implies that \(F\) only contains \bW_pairs of \(M\), so
+  we ought to prove the converse.   We start by showing
+  that the idempotents of \(M_F\) are ``closed'' under product with \bV_pairs of
+  \(M_F\) in the following sense:
+  \begin{lemma}\label{technical}
+    For any \bV_pair \((w, e)\) of \(M_F\), with \(e \in M_F\) idempotent, and any \(u, v
+    \in p_2(e)\), it holds that \(up_1(w)v \in p_2(e)\).
+  \end{lemma}OKGO
+  \begin{proof}
+\begin{roughsketch}
+Pour toute V-paire (u,e) tout relevement e' de e, il existe u' relevement de u,
+(u', e') est une V-paire.
+
+V-sature => expansion V-sature
+
+     _____ injectif quelconque
+M -> N -> Q
+
+(u', e') de V-paire N, on montre releve dans Q
+
+=> (u, e) dans M, applique V-saturation de M.
+
+--------------------------------------------------------------------------------
+
+Pour tout relevement de (u,e) -> (u', e') est aussi une V-paire.  
+
+Si on a un mot t de M* qui s'envoie sur e' idempotent de N et u,v dans la p(e'),
+alors pour toute V-paire (w',e') de N et w sa projection dans M, on a que uwv
+dans p(e')
+--
+On note Ei la suite des W-paires obtenus quo converge vers F. On note Mi = M_Ei
+
+On va construire une séquence de monoides un peu différente qui raffine chaque
+Mi. A priori, les Mi sont autonomes les uns des autres. Appelons ca les Ni. On
+leur associe une fonction pi comme pour les Mi qu'on étend aux mots de M*.
+
+On remarque que pour un mot de M* fixée la fonction pi est croissante.
+
+
+
+Si on a un mot t de M* qui pour toute V-paire (w',e') de N et w sa projection
+dans M, on a que uwv dans p(e') s'envoie sur e' idempotent de N et u,v dans la
+pi(t), alors pour toute V-paire (w',e') de Ni et w sa projection dans M, il
+existe un relèvement e" de e' da's N_{i+1} tel que uwv dans p_{i+1}(e")
+
+Par construction de la saturation et de F, on a le résultat qui tient pour tout
+i. Pour i assez grand, on a N_i = N_{i+1} ce qui donne le resultat voulut pour
+ce Ni.
+
+Pour conclure, on remarque que N est un quotient de ce Ni avec le p associé
+égale a pi. La propriété recherchée est donc vraie pour N.
+\end{roughsketch}
+  \end{proof}
+
+  We will prove this statement: for every \(u \leq_\bW v\) with
+  \(u, v \in \hat{M^*}\), it holds that
+  \(\hat{\pi_M}(v) \in p_2(\hat{\rho_F}(u))\).  The proof is then concluded as follows:
+  write \(x = \pi_M(u)\) and \(y = \pi_M(v)\), the statement implies that there is a set
+  \(Y\) such that \((x, Y) \in M_F\) and \(y \in Y\), and \Cref{implicit} asserts that
+  \((x, y) \in F\), showing that \(F\) contains every \bW_pair of \(M\).
+
+  Let then \(u \leq_\bW v\) with \(u, v \in \hat{M^*}\), we show by induction that
+  \(\hat{\pi_M}(v) \in p_2(\hat{\rho_F}(u))\).  The induction is on the
+  \(\rho_F\)-decomposition depth of \(u\).
+
+  If \(u\) has binary type: [...] such that \(u' \leq_\bW v'\) and
+  \(u'' \leq_\bW v''\).  We can use the induction hypothesis on each pair, showing
+  that \(\hat{\pi_M}(v') \in p_2(\hat{\rho_F}(u'))\) and
+  \(\hat{\pi_M}(v') \in p_2(\hat{\rho_F}(u''))\).  We then have:
+  \[\hat{\pi_M}(v) = \hat{\pi_M}(v')\hat{\pi_M}(v'') \in
+  p_2(\hat{\rho_F}(u'))p_2(\hat{\rho_F}(u'')) = p_2(\hat{\rho_F}(u)).\]
+
+  If \(u\) has idempotent type: [same as tightness up to] \(u_1 \leq_\bW v_1\), \(u_2
+  \geq_\bV v_2\), \(u_3 \leq_\bW v_3\).  By induction hypothesis, we have that
+  \(\hat{\pi_M}(v_1), \hat{\pi_M}(v_3) \in p_2(e)\).  Since \((\hat{\rho_F}(v_2),
+  \hat{\rho_F}(u_2)) = (\hat{\rho_F}(v_2), e)\) is a \bV_pair of \(M_F\),
+  \Cref{technical} directly implies that
+  \(\hat{\pi_M}(v_1)\hat{\pi_M(v_2)}\hat{\pi_M(v_3)} = \hat{\pi_M}(v)\) is in \(p_2(e) =
+  p_2(\hat{\rho_F}(u))\), concluding the proof.
+\end{proof}
+
+
