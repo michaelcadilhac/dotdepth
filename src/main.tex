@@ -561,7 +561,7 @@ The following lemma shows that every \cW_pair of \(M\) is computed:
 
 
 \newpage
-\section{\cW_complete and \cW_correct expansions}
+\section{\cW_complete and \cW_correct relational expansions}
 
 \begin{definition}
   A monoid \(N\) is a \emph{relational expansion} of another monoid \(M\) if there
@@ -631,18 +631,377 @@ The following lemma shows that every \cW_pair of \(M\) is computed:
 
 \section{A sequence of relational expansions}
 
+We construct a sequence of relational expansions of \(M\) with the specific aim of
+obtaining a \cW_complete expansion in the limit.  Each expansion will be a
+subsemigroup of \(M \times 2^M\) were the projection on the left will be surjective,
+and the projection on the right will be a relational morphism.
+
+We write \(\pi\colon (M\times 2^M)^* \to M \times 2^M\) for the canonical morphism of
+\(M \times 2^M\).  For any element \(x = (m, E) \in M \times 2^M\), we write
+\(\pil(x) = m\) and \(\pir(x) = E\) and extend \(\pil\) and \(\pir\) to morphisms from
+\((M \times 2^M)^*\) to, respectively, \(M\) and \(2^M\).  We have, in particular, that
+\(\pi(w) = (\pil(w), \pir(w))\), and that \(\pil \circ \pi = \pil\) and \(\pir \circ \pi = \pir\).
+
+The partial order \(\preceq\) over \(M \times 2^M\) is defined by:
+\[(m, E) \preceq (m', E') \Leftrightarrow (m = m' \land E \subseteq E').\]
+
+We construct a sequence \(M_0, M_1, M_2, \ldots\) of subsemigroups of \(M \times 2^M\) that are monoids as follows:
+\begin{itemize}
+\item \(M_0 = \{ (m, \{m\}) \mid m \in M \}\);
+\item For any \(i\), the semigroup morphism
+  \(\tl_i\colon (M \times 2^M)^+ \to M \times 2^M\) is defined, for any
+  \(x = (m, E) \in M \times 2^M\), as:
+  \begin{align*}
+    \pil(\tl_i(x)) & = m\\
+    \pir(\tl_i(x)) & = E \cup
+  \begin{cases}
+    \emptyset & \text{if } x^2 \neq x,\\
+    \{\alpha\pil(y)\beta \mid (x, y) \text{ a \cV_pair of } M_i \land \alpha, \beta \in E\} & \text{otherwise.}
+  \end{cases}
+  \end{align*}
+\item For any \(i\), the set \(K_i\) is the subset of maximal elements of \(M_i\)
+  under \(\preceq\), in other words, it is the smallest subset of \(M_i\) such that \(M_i \subseteq
+  \downset K_i\);
+\item For any \(i\), \(M_{i+1} = \langle \tl_i(K_i) \rangle^1\) and we see
+  \(\tl_i\) as a monoid morphism from \(K_i^*\) to \(M_{i+1}\), so that, in
+  particular, \(M_{i+1} = \tl_i(K_i^*)\).
+\end{itemize}
+
+\subsection{Properties}
+
+\begin{fact}\label{pipreceq}
+  For any \(i \geq 0\) and \(u \in \hat{M_i^*}\), \(\hatpi(u) \preceq \hattl_i(u)\).
+\end{fact}
+\begin{proof}
+  Since \(\hatpi\) and \(\hattl_i\) are continuous morphisms, we need only show the
+  claim for \(u = x \in M_i\), that is, we need to show \(x \preceq \tl_i(x)\).  This is
+  clear by construction, since \(\pil(x) = \pil(\tl_i(x))\) and
+  \(\pir(x) \subseteq \pir(\tl_i(x))\).
+\end{proof}
+
+\begin{fact}\label{canon}
+  The canonical semigroup morphism of \(M_i\), from \(M_i^+\) to \(M_i\), is equal to
+  the restriction of \(\pi\) over \(M_i^+\).  However, the canonical \emph{monoid}
+  morphism of \(M_i\) can differ from \(\pi\) over \(M_i^*\) since the former maps
+  \(\eps\) to \(1_{M_i}\) and the latter to \((1_M, \{1_M\})\), which might be
+  different.
+  
+  Consequently, we will not distinguish these two morphisms and will carefully
+  adjust the few statements in which the empty word plays a role.
+  
+  This carries to the profinite monoid \(\hat{M_i^*}\), using \(\hatpi\), with the
+  same caveat.
+\end{fact}
+
+\begin{fact}\label{xinx}
+  For any \(i \geq 0\) and any \(u \in \hat{M_i^*}\), \(\hatpil(u) \in \hatpir(u)\); this
+  shows that every \(M_i\) satisfies the first condition of \cW_completeness.
+\end{fact}
+\begin{proof}
+  We first note that since \(\hatpil\) and \(\hatpir\) are continuous morphisms, we
+  need only show the claim for \(u = x \in M_i\).
+
+  The claim holds for \(M_0\) by construction.  Let \(i \geq 0\) and assume the claim
+  holds for \(i\).  Let \(x \in M_{i+1}\) and let \(w \in K_i^*\) be such that
+  \(\tl_i(w) = x\).  The claim at level \(i\) with \(u := w\) asserts that
+  \(\pil(w) \in \pir(w)\).  \Cref{pipreceq} then asserts that
+  \(\pi(w) \preceq \tl_i(w)\), and so
+  \(\pil(x) = \pil(w) \in \pir(w) \subseteq \pir(\tl_i(w)) = \pir(x)\).
+\end{proof}
+
 \section{The sequence eventually stabilizes to a \cW_complete relational
   expansion \(M_\infty\)}
 
-\begin{lemma}
-  \(M_\infty\) is a \cW_complete relational expansion of \(M\).
+\begin{lemma}\label{stabilization}
+  There is a value \(i\) such that \(\tl_i\) is the identity over \(M_i\) and
+  \(M_i = M_{i+1} = \cdots\).
 \end{lemma}
+\begin{proof}
+  For any \(i\), by definition, \(\tl_i(x, E) = (x, F)\) for some
+  \(F \supseteq E\).  This implies that
+  \(\downset K_i \subseteq \downset \tl_i(K_i) \subseteq \downset K_{i+1}\).  There is thus a
+  value \(i\) such that:
+  \[\downset K_{i-1} = \downset \tl_{i-1}(K_{i-1}) = \downset K_i =
+  \downset \tl_i (K_i).\]
+  Since all the \(K_i\)'s only contain incomparable elements, \(K_{i-1} = K_i\).
+  
+  We now show that \(\tl_i\) is the identity over \(K_i\).  From
+  \(\downset K_i = \downset\tl_i(K_i)\), we deduce that these sets have the same
+  maximal elements \(K_i\), showing that \(K_i \subseteq \tl_i(K_i)\).  But
+  \(|\tl_i(K_i)| \leq |K_i|\), since \(\tl_i\) is a function, so
+  \(\tl_i(K_i) = K_i\).  Now for any \(x \in K_i\), \Cref{pipreceq} asserts that
+  \(x \preceq \tl_i(x)\), and since \(K_i\) contains only incomparable elements and both
+  \(x\) and \(\tl_i(x)\) are in \(K_i\), \(\tl_i(x) = x\).  The same argument shows that
+  \(\tl_{i-1}\) is the identity over \(K_{i-1} = K_i\), and so:
+  \[M_{i+1} = \langle \tl_i(K_i) \rangle^1 = \langle \tl_{i-1}(K_{i-1}) \rangle^1 = M_i.\]
+
+  We now show that \(\tl_i\) is the identity over \(M_i\).  For any
+  \(x \in M_{i+1}\), we have that \(x = \tl_i(x_1\cdots x_n)\) for some
+  \(x_j \in K_i\), and so:
+  \[\tl_i(x) = \tl_i(\tl_i(x_1\cdots x_n)) =
+  \tl_i(\tl_i(x_1)\cdots\tl_i(x_n)) =
+  %
+  \tl_i(x_1\cdots x_n) = x.\]
+  Since \(M_i = M_{i+1}\), we are done.
+
+  Finally, since \(M_i = M_{i+1}\), we have that \(\tl_i = \tl_{i+1}\) and
+  \(K_i = K_{i+1}\), showing that
+  \(M_{i+2} = \langle\tl_{i+1}(K_{i+1})\rangle^1\) is the same as
+  \(\langle \tl_i(K_i)\rangle^1 = M_{i+1}\).  Iterating this argument shows that
+  \(M_i = M_{i+1} = \cdots\).
+\end{proof}
+
+We write \(M_\infty, K_\infty, \tl_\infty, \ldots\) for the objects related to the level
+\(i\) given by the previous lemma.  An immediate consequence of the previous lemma
+is that:
+
+\begin{corollary}
+  \(M_\infty\) is a \cW_complete relational expansion of \(M\).
+\end{corollary}
+
+We note that \(M_\infty\) contains a neutral element that is not added artificially
+(using the \(S^1\) construction):
+
+\begin{fact}\label{neutral}
+  The set \(K_\infty\) contains a neutral element for \(M_\infty\), and thus \(M_\infty = \langle K_\infty \rangle\).
+\end{fact}
+\begin{proof}
+  There is an element \(e = (1_M, E) \in K_\infty\), by construction.  Take any other
+  element \(x = (m, F) \in K_\infty\).  Their product \(ex\) is \((m, EF)\), and since
+  \(1_M \in E\) by \Cref{xinx}, \((m, F) \preceq (m, EF)\).  However,
+  \(ex \in M_\infty\) since \(\tl_\infty\) is the identity map, and so there is an element
+  \((m, F')\) in \(K_\infty\) such that \((m, EF) \preceq (m, F')\).  As
+  \(K_\infty\) contains only incomparable elements, \(F = EF = F'\), and so
+  \(ex = x\).  Similarly, \(xe = x\), and \(e\) is indeed a neutral element for
+  \(\langle K_\infty \rangle\).
+\end{proof}
 
 \section{\(M_\infty\) is \cW_correct}
+The goal of this section is to show:
 
-\begin{lemma}
+\begin{theorem}
   \(M_\infty\) is a \cW_correct relational expansion of \(M\).
+\end{theorem}
+\begin{proof}
+  We will show, in \Cref{completeness}, that for every \(i\), every
+  \(w \in K_i^*\), and every \(m \in \pir(\tl_i(w))\), the pair \((\pil(w), m)\) is a
+  \cW_pair of \(M\).  Since \(M_\infty = \langle K_\infty \rangle\) and
+  \(\tl_\infty\) is the identity map over \(M_\infty\), this entails in particular that for
+  every \(x \in M_\infty\) and every \(m \in \pir(x)\), the pair
+  \((\pil(x), m)\) is a \cW_pair of \(M\).
+\end{proof}
+
+The main statement of the forthcoming \Cref{completeness} is that for every
+\(x \in M_i\), we can find a profinite word \(\kappa_i(x)\) whose image through \(\hatpil\)
+is the same as \(x\), such that for every \(m \in \pir(x)\), there is a profinite word
+\(u_m\) that maps to \(m\) through \(\hatpil\), and \(\kappa_i(x) \leq_\cW u_m\).  This
+immediately entails that \((\pil(x), m)\) is a \cW_pair of \(M\).  
+
+\subsection{Burst and Lift}
+
+For all \cV_pairs \((x, y)\) of \(M_i\), we pick an arbitrary pair
+\(u_{xy} \leq_\cV v_{xy}\) of profinite words in \(\hat{M_i^*}\) such that
+\(\hatpi(u_{xy}) = x\) and \(\hatpi(v_{xy}) = y\).  We say that this pair of
+profinite words is the \emph{witness} of the \cV_pair.
+
+Let the continuous morphism \(\burst_i \colon \hat{K_i^*} \to \hat{M_i^*}\) be
+defined, for any \(x \in K_i\), by:
+\[\burst_i(x) =
+\begin{cases}
+  \hfill x \hfill\mbox{} & \text{if } x^2 \neq x,\\
+  \displaystyle \prod_{%
+  \substack{(x, y) \text{ a \cV_pair}\\\text{of } M_i}%
+  } {\hspace{-.4cm}} u_{xy}^\omega & \text{otherwise.}
+\end{cases}
+\]
+Note that the order in which the product of the \(u_{xy}^\omega\) is taken is not
+important and that \(\burst_i\) is indeed a continuous morphism by \Cref{liftpro}.
+
+\begin{fact}\label{piburst=pi}
+  For any \(i\) and \(u \in \hat{K_i^*}\), \(\hatpi(\burst_i(u)) = \hatpi(u)\).
+\end{fact}
+\begin{proof}
+  Since \(\hatpi\) and \(\burst_i\) are continuous morphisms, we need only show this
+  over letters, so let us assume that \(u = x \in K_i\).  By definition of
+  \(\burst_i(x)\), if \(x\) is not an idempotent then the property holds.
+  Otherwise, \(\burst_i(x)\) is the concatenation of profinite words that all map
+  to \(x^\omega = x\) via \(\hatpi\), and so \(\hatpi(\burst_i(x)) = x^\omega = x\).
+\end{proof}
+
+We write \(\lift_i\colon \hat{M_{i+1}^*} \to \hat{K_i^*}\) for the continuous
+morphism defined by setting, for any \(x \in M_{i+1}\), \(\lift_i(x)\) to be an
+arbitrary element \(w \in K_i^*\) such that \(\tl_i(w) = x\).  Note that it is a
+morphism of \emph{words} extended to the respective profinite monoids; in
+particular, if \(x, y \in M_{i+1}\) and \(z = xy\) is their product in
+\(M_{i+1}\), it is not true that \(\lift_i(z) = \lift_i(x)\lift_i(y)\).  However,
+\(\tl_i(\lift_i(z)) = \tl_i(\lift_i(x)\lift_i(y))\) and, more generally:
+\begin{fact}\label{tllift=pi}
+  For any \(i \geq 0\) and any \(u \in \hat{M_{i+1}^*}\) with \(u \neq \eps\), we have that
+  \(\hattl_i(\lift_i(u)) = \hatpi(u)\).
+\end{fact}
+\begin{proof}
+  Since \(\hattl_i \circ \lift_i\) and \(\hatpi\) are continuous morphisms, we need only
+  show this over letters, so let us assume that \(u = x \in M_{i+1}\).  This is then
+  immediate since \(\tl_i(\lift_i(x)) = x\) by construction.
+\end{proof}
+
+Define inductively \(\kappa_i \colon \hat{K_i^*} \to \hat{M_0^*}\) by setting
+\(\kappa_0 = \burst_0\) and
+\(\kappa_i = \kappa_{i-1} \circ \lift_{i-1} \circ \burst_i\).  Combining \Cref{piburst=pi} and
+\Cref{tllift=pi}:
+\begin{fact}
+  For any \(i \geq 0\) and any \(u \in \hat{K_i^*}\) with \(u \neq \eps\), we have that \(\hatpil(u)
+  = \hatpil(\kappa_i(u))\).
+\end{fact}
+\begin{proof}
+  We have that \(\hatpil(\lift_{i-1}(\burst_i(u))) = \hatpil(\lift_{i-1}(u))\) by
+  \Cref{piburst=pi}.  Applying \(\hatpil\) on both sides of the equation given by
+  \Cref{tllift=pi}, we get that
+  \(\pil(\hattl_{i-1}(\lift_{i-1}(u))) = \hatpil(u)\), and by construction of
+  \(\tl_{i-1}\),
+  \(\pil(\hattl_{i-1}(\lift_{i-1}(u))) = \hatpil(\lift_{i-1}(u))\).  This entails
+  that \(\hatpil(u) = \hatpil(\lift_{i-1}(\burst_i(u)))\), and in turn, iterating
+  the argument, that \(\hatpil(u) = \hatpil(\kappa_i(u))\).
+\end{proof}
+
+\subsection{Correctness lemma}
+
+We are now ready to prove the correctness lemma:
+
+\begin{lemma}\label{correctness}
+  For any \(i \geq 0\), any \(u \in \hat{K_i^*}\) with \(u \neq \eps\), and any
+  \(m \in \pir(\hattl_i(u))\), there is a profinite word
+  \(u_m \in \hat{M_0^*}\), with \(u_m \neq \eps\), such that
+  \(\hatpil(u_m) = m\) and \(\kappa_i(u) \leq_\cW u_m\).  Applying \(\hatpil\) on both sides
+  of the latter equation shows that for any \(u \in \hat{K_i^*}\),
+  \(u \neq \eps\), and any \(m \in \pir(\hattl_i(u))\), \((\hatpil(u), m)\) is a \cW_pair
+  of \(M\).
 \end{lemma}
+\begin{proof}
+  We first argue, in a standard self-contained argument, that it is
+  enough to prove the claim for the case where \(u\) is a single-letter word.
+
+  \begin{fact}
+    If the claim holds for any \(u \in K_i\), then it holds for any \(u \in
+    \hat{K_i^*}\) with \(u \neq \eps\).
+  \end{fact}
+  \begin{proof}
+    First, we show that the statement is closed under concatenation over finite
+    words, in the sense that if the claim is satisfied for two finite words
+    \(u:= w_1\) and \(u:= w_2\) then it will also be satisfied for
+    \(u := w_1w_2\).  Let \(m \in \pir(\tl_i(w_1w_2))\).  Since
+    \(\pir \circ \tl_i\) is a morphism,
+    \(\pir(\tl_i(w_1w_2)) = \pir(\tl_i(w_1))\pir(\tl_i(w_2))\), and so
+    \(m = m_1m_2\) with, for \(b=1,2\), \(m_b \in \pir(\tl_i(w_b))\).  By hypothesis,
+    there are two words \(u_{m_1}, u_{m_2} \in \hat{M^*}\) such that, for
+    \(b = 1,2\), \(\hatpil(u_{m_b}) = m_b\) and
+    \(\kappa_i(w_b) \leq_\cW u_{m_b}\).  This implies that
+    \(\hatpil(u_{m_1}u_{m_2}) = m_1m_2 = m\) and:
+    \[\kappa_i(u) = \kappa_i(w_1w_2)=\kappa_i(w_1)\kappa_i(w_2) \leq_\cW u_{m_1}u_{m_2},\]%
+    so that \(u_m := u_{m_1}u_{m_2}\), which is not \(\eps\) by hypothesis, satisfies
+    the conclusion of the claim.
+
+    Next, we argue that showing the claim over finite words implies that it
+    holds over profinite words.  Let \(u = (w_j)_{j \geq 0} \in \hat{K_0^*}\) and
+    \(m \in \pir(\hattl_i(u))\).  Since \(\pir \circ \tl_i\) is a morphism into a finite
+    monoid, it is eventually constant over \((w_j)_{j \geq 0}\); we can thus assume
+    that \(m \in \pir(\tl_i(w_j))\) for any \(j \geq 0\) (taking a subsequence of
+    \((w_j)_{j \geq 0}\) as needed).  For any \(j \geq 0\), applying the lemma with
+    \(u := w_j\) and \(m\) provides a profinite word \(u_j\) such that
+    \(\hatpil(u_j) = m\) and \(\kappa_i(w_j) \leq_\cW u_j\).  \Cref{limlim}, with
+    \(h := \kappa_i\) and \(g := \hatpil\), provides the desired profinite word \(u_m\).
+  \end{proof}
+
+  Equipped with the previous fact, we need only show the claim for \(u\) an
+  element of \(K_i\) that we will write \(x\).  We proceed by induction on
+  \(i\).  Let \(m \in \pir(\tl_i(x))\), we construct the word
+  \(u_m \in \hat{M^*}\) of the claim.
+
+  \proofcase{Base case: \(i = 0\)} By definition of \(M_0\), we have that \(x = (t,
+  \{t\})\) for some \(t \in M\).  We distinguish several cases:
+  \begin{itemize}
+  \item If \(x^2 \neq x\), then \(\kappa_0(x) = \burst_0(x) = x\), and
+    \(\tl_0(x) = x\).  Since \(m \in \pir(\tl_0(x))=\pir(x)\), we have that
+    \(m = t\).  Consequently, setting \(u_m := x\) satisfies the claim.
+  \item Assume now that \(x^2 = x\) and that \(m\) can be written as
+    \(\alpha\pil(y)\beta\) for a \cV_pair \((x, y)\) of \(M_0\) and
+    \(\alpha, \beta \in \pir(x)\).  Since \(\pir(x) = \{t\}\), it must hold that
+    \(\alpha = \beta = t\).  We thus have that \(m = t\pil(y)t\).  Let
+    \(u_{xy} \leq_\cV v_{xy}\) be the witnesses in \(\hat{M_0^*}\) of the \cV_pair
+    \((x, y)\).  We have that:
+    \[u_{xy}^\omega \le_\cW u_{xy}^\omega v_{xy} u_{xy}^\omega.\]
+    Since \(\burst_0(x) = pu_{xy}^\omega s\) for some profinite words
+    \(p, s \in \hat{M_0^*}\) that satisfy \(\hatpi(p) = \hatpi(s) = x^\omega = x\), we have:
+    \begin{align*}
+      \kappa_0(x) = \burst_0(x) = pu_{xy}^\omega s
+      & \leq_\cW pu_{xy}^\omega v_{xy} u_{xy}^\omega s
+    \end{align*}
+    As \(x\) is idempotent, \(u_m := pu_{xy}^\omega v_{xy} u_{xy}^\omega s\) is such that
+    \[\hatpil(u_m) = \pil(\hatpi(pu_{xy}^\omega)\hatpi(v_{xy})\hatpi(u_{xy}^\omega
+    s)) = \pil(xyx) = t\pil(y)t = m,\]
+    so that \(u_m\) satisfies the claim.
+  \item The only case left is if \(x^2 = x\) and \(m \in \pir(x)\).  This entails that
+    \(m = t\).  However, since \((x, x)\) is a \cV_pair of \(M_0\), this means that
+    \(m = t = ttt\) can be expressed as \(\alpha \pil(y) \beta\) for
+    \(\alpha, \beta \in \pir (x)\) and \((x, y)\) a \cV_pair of \(M_0\), and this is thus covered
+    by the previous case.
+  \end{itemize}
+
+  \proofcase{Inductive step} We assume the claim to be true at level \(i - 1\) and
+  show it holds at level \(i\).   We consider two cases:
+
+  \proofcase{Inductive step: Case \(m \in \pir(x)\)} Let
+  \(u = \lift_{i-1}(\burst_i(x)) \in \hat{K_{i-1}^*}\).  \Cref{tllift=pi}
+  implies that \(\hattl_{i-1}(u) = \pi(x)\), and we can thus apply the induction
+  hypothesis on \(u\) and \(m \in \pir(\hattl_{i-1}(u))\), giving us a profinite word
+  \(u_m \in \hat{M_0^*}\) such that \(\hatpil(u_m) = m\) and
+  \(\kappa_{i-1}(u) \leq_\cW u_m\).  But \(\kappa_{i-1}(u) = \kappa_i(x)\), so it also holds that
+  \(\kappa_i(x) \leq_\cW u_m\) and we are done.
+    
+  \proofcase{Inductive step: Case \(m \notin \pir(x)\)} It must hold that \(x^2 = x\), by
+  construction, and so \(m = \alpha\pil(y) \beta\) for some \cV_pair \((x, y)\) of
+  \(M_i\), and \(\alpha, \beta \in \pir(x)\).  Consider the pair of profinite words
+  \(u_{xy} \leq_\cV v_{xy}\) of \(\hat{M_i^*}\) that witness the \cV_pair
+  \((x, y)\).  We can write \(\burst_i(x)\) as \(pu_{xy}^\omega s\) for some profinite
+  words \(p, s\) that both map to \(x^\omega = x\) through \(\hatpi\).  Since
+  \(u_{xy} \leq_\cV v_{xy}\), we have that
+  \(u_{xy}^\omega \leq_\cW u_{xy}^\omega v_{xy} u_{xy}^\omega\), and so:
+  \[\burst_i(x) = pu_{xy}^\omega s \leq_\cW pu_{xy}^\omega v_{xy} u_{xy}^\omega s.\]
+
+  In order to use our induction hypothesis, let
+  \(u_{pxy} = \lift_{i-1}(pu_{xy}^\omega)\) and
+  \(u_{xys} = \lift_{i-1}(u_{xy}^\omega s)\), two nonempty profinite words in
+  \(\hat{K_{i-1}^*}\).  By \Cref{tllift=pi}, and since
+  \(\hatpi(pu_{xy}^\omega) = \hatpi(u_{xy}^\omega s) = x\), we have that
+  \(\hattl_{i-1}(u_{pxy}) = \hattl_{i-1}(u_{xys}) = x\).  This shows that
+  \(\alpha, \beta \in \pir(x) = \pir(\hattl_{i-1}(u_{pxy})) = \pir(\hattl_{i-1}(u_{xys}))\).
+
+  We can thus apply the induction hypothesis at level \(i - 1\) twice, setting
+  first \(u := u_{pxy}\) and \(m := \alpha\) then \(u := u_{xys}\) and
+  \(m := \beta\), to obtain profinite words
+  \(u_\alpha, u_\beta \in \hat{M_0^*}\) such that
+  \(\hatpil(u_\alpha) = \alpha\), \(\hatpil(u_\beta) = \beta\),
+  \(\kappa_{i-1}(u_{pxy}) \leq_\cW u_\alpha\), and \(\kappa_{i-1}(u_{xys}) \leq_\cW u_\beta\).
+
+  We thus obtain:
+  \begin{align*}
+    \kappa_i(x) = \kappa_{i-1}(\lift_{i-1}(\burst_i(x)))
+    & {\ooalign{\hfill\(=\)\hfill\crcr\phantom{\(\mbox{} \leq_\cW \mbox{}\)}}}
+      \kappa_{i-1}(\lift_{i-1}(pu_{xy}^\omega s))\\
+    & \leq_\cW \kappa_{i-1}(\lift_{i-1}(pu_{xy}^\omega v_{xy} u_{xy}^\omega s)) \tag{By \Cref{promow}}\\
+    & \leq_\cW \kappa_{i-1}(\lift_{i-1}(pu_{xy}^\omega)) \cdot \kappa_{i-1}(\lift_{i-1}(v_{xy})) \cdot
+      \kappa_{i-1}(\lift_{i-1}(u_{xy}^\omega s))\\
+    & \leq_\cW \kappa_{i-1}(u_{pxy}) \cdot \kappa_{i-1}(\lift_{i-1}(v_{xy})) \cdot
+      \kappa_{i-1}(u_{xys})\\
+    & \leq_\cW u_\alpha \cdot  \kappa_{i-1}(\lift_{i-1}(v_{xy})) \cdot u_\beta.
+  \end{align*}
+  We can now set
+  \(u_m := u_\alpha \cdot \kappa_{i-1}(\lift_{i-1}(v_{xy})) \cdot u_\beta\), as we indeed have that
+  \(\hatpil(u_m) = \alpha \pil(y) \beta = m\).
+\end{proof}
+
+
+
 
 \bibliographystyle{plainurl}
 \bibliography{bib}
