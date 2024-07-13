@@ -63,10 +63,35 @@
   Let \(u = (w_j)_{j\geq 0} \in \hat{A^*}\), \(h\colon \hat{A^*}\to \hat{B^*}\) be a
   continuous morphism, \(g\colon \hat{B^*} \to M\) be a continuous morphism to a
   finite monoid, and \(m \in M\).  Assume that for every \(j \geq 0\), there is a
-  profinite word \(u_j \in \hat{B^*}\) such that \(h(w_j) \leq_\cW u_j\) and
-  \(g(u_j) = m\).  Then there is a profinite word \(u_m \in \hat{B^*}\) such that
-  \(h(u) \leq_\cW u_m\) and \(g(u_{m}) = m\).
+  profinite word \(v_j \in \hat{B^*}\) such that \(h(w_j) \leq_\cW v_j\) and
+  \(g(v_j) = m\).  Then there is a profinite word \(u_m \in \hat{B^*}\) such that
+  \(h(u) \leq_\cW u_m\) and \(g(u_m) = m\).
 \end{lemma}
+\begin{proof}
+  The sequence \((v_j)_{j\geq0}\) has a convergent subsequence, by compacity.  We
+  define \(u_m\) to be its limit.  By continuity of \(g\), we have that
+  \(g(u_m)=m\).  We also have that, since \(h\) is continuous,
+  \((h(w_j))_{j \geq 0}\) converges to \(h(u)\).
+
+  We are thus considering two sequences, \((h(w_j))_{j \geq 0}\) and \((v_j)_{j \geq 0}\),
+  such that the former converges to \(h(u)\) and the latter to \(u_m\), and that
+  \(h(w_j) \leq_\cW v_j\) for any \(j \geq 0\).  We need to conclude that \(h(u) \leq_\cW
+  u_m\).  This is actually a consequence of a general property:
+  \begin{fact}
+    Assume there are words \(\alpha_i, \beta_i \in \hat{B^*}\) such that
+    \(\alpha_i \leq_\cW \beta_i\) for any \(i \geq 0\), and that the sequence
+    \((\alpha_i)_{i\geq0}\) (\resp \((\beta_i)_{i\geq0}\)) has converges to a profinite word
+    \(\alpha\) (\resp \(\beta\)).  Then \(\alpha \leq_\cW \beta\).
+  \end{fact}
+  \begin{proof}
+    We go back to the definition of \(\leq_\cW\): let
+    \(f\colon \hat{B^*} \to (N, \leq)\) be a continuous morphism into a finite ordered
+    monoid in \(\cW\).  There is a \(i \geq 0\) such that
+    \(f(\alpha_i) = f(\alpha)\) and \(f(\beta_i) = f(\beta)\). Since
+    \(f(\alpha_i) \leq f(\beta_i)\), we have that \(f(\alpha) \leq f(\beta)\).  This is true for any
+    continuous morphism into a monoid in \(\cW\), thus \(\alpha \leq_\cW \beta\).
+  \end{proof}
+\end{proof}
 
 \begin{proof}
   The sequence \((u_{j})_{j\geq0}\) has a convergent subsequence, by compacity.
@@ -88,6 +113,48 @@
   Every morphism \(h \colon A^* \to \hat{B^*}\) can be extended in a unique way to a
   uniformly continuous morphism \(\hat{h} \colon \hat{A^*} \to \hat{B^*}\).
 \end{lemma}
+\begin{proof}
+  We first show that \(h\) is uniformly continuous and appeal to a standard result
+  in metric space theory to conclude that \(h\) can be uniquely extended to a
+  uniformly continuous function \(\hat{h}\colon \hat{A^*} \to \hat{B^*}\).
+
+  Recall that \(d\) is the profinite distance.  We show that \(h\) is a \emph{metric
+    map}, implying that it is uniform continuous, i.e., we show that for every
+  \(u,v\in A^*\),
+  \[ d(h(u), h(v)) \leq d(u,v). \]
+
+  We start by proving this assuming that the image of \(h\) is in \(B^*\).  For any
+  monoid \(M\), if \(\rho\colon B^* \to M\) separates \(h(u)\) and \(h(v)\) then
+  \(\rho\circ h\) separates \(u\) and \(v\).  Consequently, any monoid that separates
+  \(h(u)\) and \(h(v)\) separates \(u\) and \(v\), and since this is true of the
+  smallest such monoid, we have \(d(h(u), h(v)) \leq d(u, v)\).
+  
+  We now prove that \(h\) is a metric map in full generality, by exploding \(h\)
+  into an infinite sequence of maps into \(B^*\).  Write
+  \(h(a) = (a_i)_{i\geq0} \in \pro{B^*}\) for any \(a \in A\) and define the morphisms
+  \(h_i\colon A^* \to B^*\) by setting \(h_i(a) = a_i\) for all \(a \in A\), implying that
+  \((h_i(a))_{i\geq0}\) tends to \(h(a)\) for any \(a \in A\).  Since \(h_i\) and
+  \(h\) are morphisms and since concatenation is uniformly continuous
+  \cite[Prop.~X.2.9]{pin}, \(h_i(w))_{i\geq0}\) tends to \(h(w)\) for any word
+  \(w \in A^*\).
+  
+  Consider now two words \(u \neq v\in A^*\), so that \(d(u,v) >0\).  Since
+  \(d(h(w), h_i(w))\) tends to \(0\) for any \(w \in A^*\), there is an
+  \(i \geq 0\) such that \(d(h(u), h_i(u)) \leq d(u,v)\) and
+  \(d(h(v), h_i(v)) \leq d(u,v)\).  Additionally, since \(h_i\) is a metric map, we
+  have that \(d(h_i(u), h_i(v))\leq d(u,v)\).  Relying on the ultrametric triangular
+  inequality of \(d\), we obtain:
+  \begin{align*}
+    d(h(u), h(v)) & \leq \max\{ d(h(u), h_i(u)), \, d(h_i(u), h_i(v)),\, d(h_i(v), h(v)) \}\\
+                  & \leq d(u,v).
+  \end{align*}
+
+  Finally, we show that \(\hat{h}\) is indeed morphism.  Let
+  \(u,v \in \hat{A^*}\), with \(u = (u_i)_{i\geq 0}\) and
+  \(v = (v_i)_{i\geq 0}\).  Since \(h\) is a morphism on finite words,
+  \(h(u_iv_i) = h(u_i)h(v_i)\) for every \(i\geq 0\).  The continuity of \(h\) and of the
+  concatenation entails that \(h(uv)=h(u)h(v)\).
+\end{proof}
 
 \begin{proof}
   We recall that \(d\) is the profinite distance.
@@ -127,9 +194,16 @@
 \end{proof}
 
 \begin{lemma}\label{promow}
-  Let \(h \colon \hat{A^*} \to \hat{B^*}\) be a continuous morphism and \(u \leq_\cV v\)
-  an equation.  Then \(h(u) \leq_\cV h(v)\).
+  Let \(h\colon \hat{A^*} \to \hat{B^*}\) be a continuous morphism and
+  \(u \leq_\cV v\) an equation.  Then \(h(u) \leq_\cV h(v)\).
 \end{lemma}
+\begin{proof}
+  Let \(\rho\colon \hat{B^*} \rightarrow M\) be a morphism into a finite ordered monoid
+  \((M, \leq)\) in \(\cV\).  We have that \(\rho \circ h\) is a morphism from
+  \(A^*\) to \(M\).  By definition of a \cV_pair,
+  \(\rho(h(u)) \leq \rho(h(v))\).  This is true for any morphism \(\rho\), and so
+  \(h(u) \leq_\cV h(v)\) by definition.
+\end{proof}
 
 \begin{proof}
   Let \(\rho: \hat{B^{*}} \rightarrow M\) be a morphism into a finite ordered monoid \(M\) in \(\cV\).
@@ -752,6 +826,19 @@ We construct a sequence \(M_0, M_1, M_2, \ldots\) of subsemigroups of \(M \times
   This carries to the profinite monoid \(\hat{M_i^*}\), using \(\hatpi\), with the
   same caveat.
 \end{fact}
+
+\begin{fact}
+  For any \(i \geq 0\), \(M_i\) is a relational expansion of \(M\).
+\end{fact}
+% I don't think this deserves a proof --mc
+% \begin{proof}
+%   This is true for \(M_0\) trivially.  Let \(\eta\) be the projection on the left of
+%   \(M \times 2^M\) and \(\rho\) be the projection on the right, except that we set
+%   \(\rho(\eps)\) to be the projection of \(1_{M_i}\).  Over \(M_i\), \(\eta\) is surjective.
+%   As for \(\rho\), since it is a morphism from \(M_i\) to \(2^M\), it is in particular
+%   a relational morphism.
+% \end{proof}
+
 
 \begin{fact}\label{xinx}
   For any \(i \geq 0\) and any \(u \in \hat{M_i^*}\), \(\hatpil(u) \in \hatpir(u)\); this
