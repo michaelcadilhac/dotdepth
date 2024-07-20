@@ -56,6 +56,8 @@
 
 \newpage
 
+\newcommand*\sq{\mathbin{\vcenter{\hbox{\rule{1.1ex}{.8ex}}}}}
+\def\proofcase#1{\noindent\underline{\emph{\(\,\sq\)~#1.}}\quad}
 
 \section{A Profinite Toolbox}
 
@@ -171,7 +173,7 @@
     \begin{itemize}
     \item \(u = u_1u_2\), in which case we say that
       \(u\) has binary type;
-    \item \(u = u_1 u' u_2\) with
+    \item \(u = u_1 u' u_2\) for some \(u' \in \hat{A^*}\) with
       \(\hath(u_1) = \hath(u') = \hath(u_2) = \hath(u)\) an idempotent of \(M\), in
       which case we say that \(u\) has idempotent type.
     \end{itemize}
@@ -179,50 +181,54 @@
 \end{theorem}
 
 \begin{proof}
-  The existence of a decomposition depth \(\delta: A^{*} \rightarrow \{0,1, \ldots, 3|M|\}\) for finite words is known as Simon's factorization
-  forest theorem.
-  See for instance Colcombet's survey in the Handbook of automata theory (Chapter 18, specifically Theorem 3.4).
-  In the classical statement, words \(u\) with idempotent type can be written \(u=u_{1} \cdots u_{n}\) and \(h(u) = h(u_{1}) = \cdots = h(u_{n})\)
-  is an idempotent of \(M\).
-  If \(n=2\), we can see it as a word with binary type.
-  If \(n>2\), we set \(u' = u_{2}\cdots u_{n-1}\) to obtain the statement of the theorem, as \(h(u') = h(u_{2})\cdots h(u_{n-1}) = h(u) \) by idempotency.
+  \proofcase{Finite word case}  The existence of a decomposition depth
+  \(\delta\colon A^* \rightarrow \{0,1, \ldots, 3|M|\}\) for finite words is known as Simon's
+  factorization forest theorem~\cite{simon} (see also Colcombet's
+  survey~\cite[Chap.~18]{hoa}).  In Simon's theorem, words \(u\) with idempotent
+  type can be further written \(u=u_1 \cdots u_n\) with
+  \(h(u) = h(u_1) = \cdots = h(u_n)\) an idempotent of \(M\).  To recover the types
+  listed in the present theorem, we simply see the case \(n=2\) as a binary type,
+  and when \(n>2\), we set \(u' := u_2\cdots u_{n-1}\), since
+  \(h(u') = h(u_2)\cdots h(u_{n-1}) = h(u) \) by idempotency.
 
-  We extend this function \(\delta\) into a function \(d\) for profinite words.
-  For \(k\geq 0\), we say that a word \(u\in\hat{A^{*}}\) has a factorization forest of depth \(k\) if there is a sequence \((u_{i})_{i\geq 0}\)
-  of finite words whose image by \(\delta\) is \(k\) and that converges toward \(u\).
-  We set \(d(u)\) to be the minimal \(k\) for which \(u\) has a factorization forest of depth \(k\).
-  With any sequence converging toward \(u\), we know that \(d(u) \leq 3|M|\).
-  We have to show that the properties are preserved.
+  \proofcase{General case} We extend the aforementioned function \(\delta\) into a
+  function \(d\) for profinite words.  For any \(u \in \hat{A^*}\) we set
+  \(d(u)\) to be the minimal value \(k\) such that there is a sequence
+  \((u_i)_{i \geq 0}\) of finite words that converges to \(u\) with
+  \(\delta(u_i) \leq k\) for any \(i\).  Note that the number of \(u_i\)'s with
+  \(\delta(u_i) < k\) has to be finite, otherwise the sequence of these \(u_i\)'s would
+  converge to \(u\), contradicting the minimality of \(d(u)\).  We can thus assume
+  that all the \(u_i\)'s are such that \(\delta(u_i) = k\).
 
+  Let \(u \in \hat{A^*}\) and \((u_i)_{i \geq 0}\) be a sequence of finite words
+  converging to \(u\) with \(\delta(u_i) = d(u)\) for any \(i\).  We show the theorem by
+  induction on \(d(u)\).  If \(d(u) = 0\) then every \(u_i\) is either a letter or the
+  empty word, hence so is \(u\).  If \(d(u)=k\), we address two cases depending of
+  the type of the \(u_i\)'s:
   \begin{itemize}
-    \item If \(d(u) = 0\), then there is a sequence \((u_{i})_{i\geq 0}\) converging toward \(u\) with \(\delta(u_{i}) = 0\).
-          It means that every \(u_{i}\) is either a letter or the empty word.
-          Hence \(u\) is also a letter or the empty word.
-    \item If \(d(u)=k\), let \((u_{i})_{i\geq 0}\) converging toward \(u\) with \(\delta(u_{i}) = k\).
-          There are two cases depending of the type of the \(u_{i}\)s.
-          \begin{itemize}
-            \item There are infinitely many \(u_{i}\)s with binary type. By extraction of a subsequence,
-                  we can assume that all of them are.
-                  So for every \(i\geq 0\), we can write \(u_{i} = u_{i,1}u_{i,2}\) with \(\delta(u_{i,1}), \delta(u_{i,2}) <k\).
-                  Letting \(u_{1}\) (\resp \(u_{2}\)) be the limit of the \(u_{i,1}\) (\resp the \(u_{i,2}\)), we can conclude.
-                  Indeed, \(d(u_{1}), d(u_{2}) <k\) and \(u=u_{1}u_{2}\) by continuity of the product.
-            \item There are infinitely many \(u_{i}\)s with idempotent type. By extraction of a subsequence,
-                  we can assume that all of them are.
-                  We can assume as well that their image in \(M\) is always equal to some idempotent \(e\in M\).
-                  So for every \(i\geq 0\), we can write \(u_{i} = u_{i,1}u'_{i}u_{i,2}\) with \(\delta(u_{i,1}), \delta(u_{i,2}) <k\), and \(h(u_{i,1}) = h(u'_{i}) = h(u_{i,2}) = e\).
-                  Letting \(u_{1}\) (\resp \(u_{2}\), \(u'\)) be the limit of the \(u_{i,1}\) (\resp \(u_{i,2}\), \(u'_{i}\)), we can conclude.
-                  Indeed, \(d(u_{1}), d(u_{2}) <k\) and \(u=u_{1}u'u_{2}\) by continuity of the product.
-                  It stands as well by continuity of \(h\) that \(h(u_{1}) = h(u') = h(u_{2}) = h(u) = e\).
-          \end{itemize}
+  \item Case 1: There are infinitely many \(u_i\)'s with binary type. By
+    extraction of a subsequence, we can assume that all \(u_i\)'s are of binary
+    type.  For every \(i\) we can thus write \(u_i = u_{i,1}u_{i,2}\) with
+    \(\delta(u_{i,1}), \delta(u_{i,2}) <k\).  Letting \(u_1\) (\resp \(u_2\)) be the limit of
+    \((u_{i,1})_{i\geq 0}\) (\resp \((u_{i,2})_{i \geq 0}\)), concludes the case since
+    \(d(u_1), d(u_2) <k\) and \(u=u_1u_2\) by continuity of the product.
+  \item Case 2: There are infinitely many \(u_i\)'s with idempotent type. By
+    extraction of a subsequence, we can assume that all \(u_i\)'s are of
+    idempotent type and that their images in \(M\) are equal to the same
+    idempotent \(e\in M\).  For every \(i\), we can write
+    \(u_i = u_{i,1}u'_iu_{i,2}\) with \(\delta(u_{i,1}), \delta(u_{i,2}) <k\), and
+    \(h(u_{i,1}) = h(u'_i) = h(u_{i,2}) = e\).  Letting \(u_1\) (\resp \(u_2\),
+    \(u'\)) be the limit of \((u_{i,1})_{i \geq 0}\) (\resp
+    \((u_{i,2})_{i \geq 0}\), \((u'_i)_{i \geq 0}\)), concludes the case since
+    \(d(u_1), d(u_2) <k\) and \(u=u_1u'u_2\) by continuity of the product.  It
+    stands as well, by continuity of \(h\), that
+    \(h(u_1) = h(u') = h(u_2) = h(u) = e\).\qedhere
   \end{itemize}
 \end{proof}
 
 \section{Lifting Pairs}
 
 \subsection{Construction}
-
-\newcommand*\sq{\mathbin{\vcenter{\hbox{\rule{1.1ex}{.8ex}}}}}
-\def\proofcase#1{\noindent\underline{\emph{\(\,\sq\)~#1.}}\quad}
 
 \makeatletter
 \DeclareRobustCommand*\uell{{\mathpalette\@uell\relax}}
