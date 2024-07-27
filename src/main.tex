@@ -65,7 +65,7 @@
   \mathord{\lower 0.1ex \hbox{\kern\dimen0\unhbox1\kern\dimen0}}
 }
 
-
+\def\Pol{\mathrm{Pol}}
 \def\@hp{\hat{\pi}}
 \def\@hpu_#1{\hat{\pi_{#1}}}
 \def\hatpi{\@ifnextchar_\@hpu\@hp}
@@ -257,29 +257,30 @@
   \end{itemize}
 \end{proof}
 
-\section{\cW_complete and \cW_correct relational expansions}
+\section{\cV_complete and \cW_correct relational expansions}
 
 \begin{definition}
   A monoid \(N\) is a \emph{relational expansion} of another monoid \(M\) if there
   is a pair \((\eta, \rho)\) with \(\eta\) a surjective morphism from \(N\) to
   \(M\), \(\rho\) a relational morphism from \(N\) to \(M\), and for any
-  \(x \in N\), \(\eta(x) \in \rho(x)\).
+  \(x \in N\), \(\eta(x) \in \rho(x)\).  The \emph{graph} of \(N\) is the set
+  \(\{(\eta(x), m) \mid x \in N \land m \in \rho(x)\}\).
 \end{definition}
 
 \begin{definition}
-  A relational expansion \(N\) of \(M\) is \cW_complete if for any \((x, y)\) a
+  A relational expansion \(N\) of \(M\) is \cV_complete if for any \((x, y)\) a
   \cV_pair of \(N\) with \(x^2 = x\) and any \(\alpha, \beta \in \rho(x)\), we have that
   \(\alpha\eta(y)\beta \in \rho(x)\).
 
-  A relational expansion \(N\) of \(M\) is \cW_correct if any pair
-  \((\eta(x), m)\) with \(x \in N\) and \(m \in \rho(x)\) is a \cW_pair of \(M\).
+  A relational expansion \(N\) of \(M\) is \cW_correct its graph contains only
+  \cW_pairs of \(M\).
 \end{definition}
 
 \begin{lemma}
-  If \(N\) is a \cW_complete expansion of \(M\), then
-  \(\{(\eta(x), m) \mid x \in N \land m \in \rho(x)\}\) contains all the \cW_pairs of
-  \(M\).  If \(N\) is additionally \cW_correct, then this set is exactly the set of
-  all \cW_pairs of \(M\).
+  Let \(N\) is a \cV_complete expansion of \(M\).  For any concatenation-closed
+  ordered variety \cW with \(\cV \subseteq \cW\), the graph of \(N\) contains all the
+  \cW_pairs of \(M\).  If \(N\) is additionally \cW_correct, then the graph of
+  \(N\) is exactly the set of all \cW_pairs of \(M\).
 \end{lemma}
 \begin{proof}
   We show that for any \(u \leq_\cW v\) with \(u, v \in \hat{N^*}\), we have that
@@ -291,7 +292,7 @@
   \begin{itemize}
   \item If \(u = \eps\), then \(\hatpi_N(u) = 1_N\).  Since \(u \leq_\cV v\),
     \((1_N, \hatpi_N(v))\) is a \cV_pair of \(N\).  In addition, since \(N\) is a
-    relational expansion of \(M\), we get that \(1_M \in \rho(1_N)\) and \cW_completeness
+    relational expansion of \(M\), we get that \(1_M \in \rho(1_N)\) and \cV_completeness
     then assert that \(\rho(1_N)\) contains \(1_M\hateta(v)1_M = \hateta(v)\).  Since
     \(\rho(1_N) = \hatrho(u)\), we are done.
   \item If \(u = x \in N\), then Almeida's Lemma, seeing \(x\) as
@@ -319,15 +320,25 @@
   asserts that \(\hateta(v_b) \in \hatrho(u_b)\), for \(b = 1,2\).  From
   \(u' \leq_\cW v'\), we obtain that \(u' \leq_\cV v'\), implying that
   \((\hatpi_N(u'), \hatpi_N(v')) = (x, \hatpi_N(v'))\) is a \cV_pair of \(N\).  From
-  \cW_completeness and since \(\hatrho(u_b) = \rho(x)\) for \(b=1,2\):
+  \cV_completeness and since \(\hatrho(u_b) = \rho(x)\) for \(b=1,2\):
   \[\hateta(v) = \hateta(v_1v'v_2) = \hateta(v_1)\hateta(v')\hateta(v_2) \in
   \rho(x) = \hatrho(u).\qedhere\]
 \end{proof}
 
+If there is a \cV_complete, \cW_correct relational expansion of \(M\), then no
+other \cV_complete expansion of \(M\) can be \(\cW'\)_correct for
+\(\cW \neq \cW'\).  Since we will show that there is a \cV_complete,
+\(\Pol(\cV)\)_correct expansion of \(M\), we get:
+\begin{corollary}
+  \(\Pol(\cV)\) is the unique smallest concatenation-closed ordered variety
+  that includes \cV.  In other terms, any concatenation-closed ordered variety
+  that includes \cV also includes \(\Pol(\cV)\).
+\end{corollary}
+
 \section{A sequence of relational expansions}
 
 We construct a sequence of relational expansions of \(M\) with the specific aim of
-obtaining a \cW_complete expansion in the limit, that we will show is
+obtaining a \cV_complete expansion in the limit, that we will show is
 \cW_correct in \Cref{sec:correctness}.  Each expansion will be a subsemigroup of
 \(M \times 2^M\) were the projection on the left will be surjective, and the projection
 on the right will be a relational morphism.
@@ -419,7 +430,7 @@ We construct a sequence \(M_0, M_1, M_2, \ldots\) of subsemigroups of
   \(\pil(x) = \pil(w) \in \pir(w) \subseteq \pir(\tl_i(w)) = \pir(x)\).
 \end{proof}
 
-\section{The sequence eventually stabilizes to a \cW_complete relational
+\section{The sequence eventually stabilizes to a \cV_complete relational
   expansion \(M_\infty\)}
 
 \begin{lemma}\label{stabilization}
@@ -466,7 +477,7 @@ We write \(M_\infty, K_\infty, \tl_\infty, \ldots\) for the objects related to t
 is that:
 
 \begin{corollary}
-  \(M_\infty\) is a \cW_complete relational expansion of \(M\).
+  \(M_\infty\) is a \cV_complete relational expansion of \(M\).
 \end{corollary}
 \begin{proof}
   Let \((x, y)\) be a \cV_pair of \(M_\infty\) with \(x^2 = x\) and
