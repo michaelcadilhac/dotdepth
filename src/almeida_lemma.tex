@@ -1,0 +1,85 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\newtheorem{theorem}{Theorem}
+\usepackage{amsmath}
+\title{Lifting factorizations (after Almeida-Klima-Kunc)}
+\author{Howard }
+\date{July 2024}
+
+\begin{document}
+
+\maketitle
+
+This is a `for dummies' proof of Theorem 3.1 in `The omega-inequality problem', by Almeida, Klíma and Kunc and its corollary Corollary 3.2---what we've been calling the `Almeida Lemma'. The proof only uses the most basic definitions and properties of profinite words -- just the na\"ive definition of limits of sequences of finite words, continuity of multiplication, and sequential compactness.
+
+We identify varieties of finite ordered monoids with the corresponding varieties of languages, so we'll write stuff like $L\in {\bf V}$ when $L$ is a language as well as $M\in{\bf V}$ when $M$ is a finite ordered monoid. (More careful presentations write `$L\in A^*{\cal V}$' or `$L$ is {\bf V}-recognizable'.)
+
+A variety of finite ordered monoids is {\it polynomially closed} if whenever $L_1, L_2 \subseteq A^*$ with $L_1, L_2 \in {\bf V},$ and $a\in A,$ then $L_1aL_2 \in {\bf V}.$
+\section{The theorem}
+
+We will prove
+
+\begin{theorem}  Let ${\bf V}$ be a polynomially closed variety of finite ordered monoids. Let $u,v \in \widehat {A^*}$ with $u\leq_{\bf V} v.$ Suppose that there are $u',u''\in \widehat {A^*}$ with $u=u'au''.$ Then there exist $v',v'' \in \hat A^*$ such that $v=v'av''$ with $u'\leq_{\bf V} v', u''\leq_{\bf V} v''.$
+\end{theorem}
+
+\section{The proof}
+For the proof, we will use a sequence of morphisms 
+
+$$\psi_i: A^*\to M_i,$$
+where each $M_i\in{\bf V},$ with the following property:  If $\phi:A^*\to M\in {\bf V}$ is any morphism, then $\phi$ factors through $\psi_i$ for all sufficiently large $i.$ That is, there is a morphism of finite ordered monoids $\eta_i:M_i \to M$ such that $\phi=\eta_i\psi_i.$  To construct the sequence, we just enumerate all the (countably many!) surjective morphisms $\phi_i: A^*\to K_i$ where $K_i\in {\bf V}$ and set $\psi_i$ to be the direct product
+$$\prod_{1\leq j\leq i}\phi_j: A^*\to M_i = {\text Im}(\prod_{1\leq j\leq i}\phi_j).$$
+(In fancier language, this is a construction of a cofinal sequence in the directed system of morphisms from $A^*$ onto finite ordered monoids:  It's critical that the morphisms $\eta_i$ between the finite monoids be order-preserving, but this follows immediately from the definition of the direct product of ordered monoids.)
+
+Since $u\in \widehat {A^*},$ $u= \lim u_i$ for some sequence of finite words $u_i.$  Likewise, there are finite words $v_i, u_i', u_i''$ with
+$$v=\lim v_i, u' = \lim u_i', u'' = \lim u_i''.$$
+
+Let $k>0.$  There is some $j_0,$ depending on $k,$ such that if $j\geq j_0,$ then the values 
+$$\psi_k(u_j),\psi_k(u'_j),\psi_k(u''_j),\psi_k(v_j)$$
+are all stable.  Now we define languages
+$$L'_k=\psi_k^{-1}(\uparrow\psi_k(u'_{j_0}))$$
+$$L''_k=\psi_k^{-1}(\uparrow\psi_k(u''_{j_0}))$$
+Since these languages are pre-images of up-sets in $M_k,$ they belong to {\bf V}. Let $L_k=L'_kaL''_k.$ By polynomial closure $L_k\in{\bf V}.$
+
+We have $u'_jau''_j\in  L'_kaL''_k$ for  $j\geq j_0.$ Let $\mu_k$ denote the syntactic morphism of $L_k.$ There is thus some $j_k>j_0$ such that if $j\geq j_k$ 
+then $\mu_k(v_j)$ is stable, and 
+$$\mu_k(u'_jau''_j)=\widehat{\mu_k(u)}\leq \widehat{\mu_k(v)}leq \mu_k(v_j).$$
+This implies that $v_j\in L_k,$ and thus $v_j= v'_jav''_j$ for some $v'_j\in L'_k,$ $v''_j\in L''_k.$ We thus have (by the definitions of $L'_k$ and $L''_k$)
+$$\psi_k(u'_j)\leq \psi_k(v'_j),\psi_k(u''_j)\leq \psi_k(v''_j)$$
+whenever $j\geq j_k.$ In this manner we obtain sequences 
+$$\{u'_{j_k}\}_{k>0},\{u''_{j_k}\}_{k>0},\{v'_{j_k}\}_{k>0},\{v''_{j_k}\}_{k>0}$$
+of finite words.  By sequential compactness, we can extract parallel convergent subsequences from $v'_{j_k}$ and $v''_{j_k}$ converging to limits $v',v''$ respectively.
+
+Let's do a little re-indexing to avoid complicated subscripts and make things easier to read.  This gives us sequences
+$$\{U'_k\},\{U''_k\},\{V'_k\},\{V''_k\},\{U_k\},\{V_k\}$$
+of finite words with the following properties:
+$$\lim U'_k=u',\lim U''_k=u'', 
+\lim V'_k=v',\lim V''_k=v''$$
+$$U_k=U'_kaU''_k, V_k= V'_kaV''_k,$$
+$$\psi_k(U'_k) \leq \psi_k(V'_k), \psi_k(U''_k) \leq \psi_k(V''_k)$$
+
+
+To complete the proof, we must show that $u'\leq_{\bf V} v', u''\leq_{\bf V} v'',$
+and $v=v'av''.$ 
+
+Let $\phi:A^*\to M\in{\bf V}$ be a morphism, and $\hat\phi$ its extension to $\widehat{A^*}.$ To show $\phi(u')\leq \phi(v')$ we need $\phi(U'_k)\leq \phi(V'_k)$ for sufficiently large $k$.  But we know that for all $k,$ $\psi_k(U'_k)\leq \psi_k(V'_k),$ and for sufficiently large $k,$ $\phi$ factors through $\psi_k$ via an order-preserving morphism $\eta_k.$ This gives the desired result.  The same argument works to show $\phi(u'')\leq \phi(v'').$ Thus $u'\leq_{\bf V} v',$ $u''\leq_{\bf V} v''.$
+
+To show $v=v'av'',$ we just apply continuity of multiplication:
+
+$$v = \lim V_k = \lim V'_kaV''_k = (\lim V'_k)a(\lim V''_k) = v'av''.$$
+
+This completes the proof of the theorem.  The corollary is the identical statement without the intermediate letter $a$:  That is, if $u=u'u''$ then there exist $v,v'\in \widehat A^*$ with $v=v'v''$ and $u\leq_{\bf V} u', v\leq_{\bf V} v'.$
+
+\section{The corollary and its proof}
+
+The proof of the corollary is basically the one given in the original paper.
+
+We have $u'=\lim u'_i$ for some sequence  of finite words $u'_i$. If $u''=1$ then we take $v''=v,$ so we can assume that $u''$ is the limit of a sequence  $\{u''_i\}$ of nonempty finite words.   Since the alphabet $A$ is finite, there is some letter $a\in A$ such that infinitely many terms of the sequence have the form $aw''_i,$ where $w''_i\in A^*.$ By sequential compactness, the sequence $\{w''_i\}$ has a convergent subsequence $\{w''_{i_j}\}$converging to some $w\in \widehat{A^*}.$  So 
+
+$$u= u'u'' = (\lim u'_{i_j})a(\lim w''_{i_j}) = u'aw. $$
+
+By the main theorem $v=v'ax$ for some profinite words $v'$ and $x$
+with $u'\leq_{\bf V} v'$ and $w\leq_{\bf V} x.$ Set $v''=ax.$ By multiplicativity of the $\leq_{\bf V}$-relation, we get
+$$u'' = aw \leq_{\bf V} a x = v''.$$
+
+Of course, we can extend this by induction from two factors to any number of factors.
+\end{document}
