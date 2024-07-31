@@ -5,10 +5,12 @@
 \documentclass[a4paper,USenglish,draft]{lipics-like}
 
 \usepackage[normalem]{ulem}
+\usepackage{contour}
 
 % \newcommand\hl{\bgroup\markoverwith
 %   {\textcolor{black!80}{\rule[-.5ex]{.1pt}{2.5ex}}}\ULon}
 
+\usepackage{stmaryrd}
 \usepackage{amsmath,amsthm}
 \usepackage{amssymb}
 \usepackage{microtype}
@@ -66,6 +68,8 @@
 }
 
 \def\Pol{\mathrm{Pol}}
+\def\ccVPol{\mathrm{ccVPol}}
+\def\bar{\overline}
 \def\@hp{\hat{\pi}}
 \def\@hpu_#1{\hat{\pi_{#1}}}
 \def\hatpi{\@ifnextchar_\@hpu\@hp}
@@ -84,11 +88,190 @@
 \def\hatrho{\hat{\rho}}
 
 \newcommand*\sq{\mathbin{\vcenter{\hbox{\rule{1.1ex}{.8ex}}}}}
-\def\proofcase#1{\noindent\underline{\emph{\(\,\sq\)~#1.}}\quad}
+
+
+\setlength{\ULdepth}{1.8pt}
+\contourlength{0.8pt}
+
+\newcommand{\myuline}[1]{
+  \uline{\phantom{#1}}%
+  \llap{\contour{white}{#1}}%
+}
+
+\def\proofcase#1{\noindent\myuline{\emph{\(\,\sq\)~#1.}}\quad}
 
 \def\lift{\mathsf{lift}}
 \def\burst{\mathsf{burst}}
 \def\downset{\mathord{\downarrow}}
+\def\upset{\mathord{\uparrow}}
+
+\section{Equations for the polynomial closure}
+
+
+\begin{lemma}\label{concatno+1}
+  Assume that \(px^\omega q = u_1 \cdots u_n\) for some profinite words \(p, x, q, u_1,
+  \ldots, u_n\).  There is a \(i \geq 1\) and profinite words \(\alpha, \beta\) such that:
+  \begin{compactenum}
+  \item \(px^\omega = u_1\cdots u_{i-1} \alpha\),
+  \item \(\alpha x^\omega \beta = u_i\),
+  \item \(x^\omega q = \beta u_{i+1} \cdots u_n\).
+  \end{compactenum}
+\end{lemma}
+\begin{proof}
+  This is shown by induction on \(n\).
+
+  If \(n = 1\), then \(px^\omega q = u_1\).  We let \(i := 1\),
+  \(\alpha:=px^\omega\), \(\beta := x^\omega q\), and we indeed have that
+  \(\alpha x^\omega \beta = px^\omega \cdot x^\omega \cdot x^\omega q = px^\omega q = u_1\).
+
+  For \(n > 1\), assume \(px^\omega q\) can be decomposed as \(u_1\cdots u_n\).  Writing
+  \(u'_{n-1} = u_{n-1}u_n\) and applying the induction hypothesis on the
+  decomposition \(px^\omega q = u_1\cdots u_{n-2}u_{n-1}'\), we obtain
+  \(i', \alpha', \beta'\) with the properties of the lemma.  If \(i' < n - 1\) then we are done,
+  since the same \(i', \alpha', \beta'\) also satisfy the properties for the original
+  decomposition.  If \(i' = n - 1\), then we have:
+  \[\alpha' x^\omega \beta' = u_{n-1}' = u_{n-1} u_n,\]
+  and so in particular \(u_{n-1}u_n = (\alpha' x^\omega)(x^\omega\beta')\).  By equidivisibility,
+  we get that either:
+  \begin{compactitem}
+  \item \(u_{n-1} = \alpha' x^\omega \beta\) for some profinite word \(\beta\), in which case we set
+    \(i := n - 1\), \(\alpha := \alpha'\), and we are done;
+  \item \(u_{n} = \alpha x^\omega \beta'\) for some profinite word \(\alpha\), in which case we set \(i
+    := n\), \(\beta := \beta'\), and we are done.\qedhere
+  \end{compactitem}
+\end{proof}
+
+\begin{lemma}\label{concat+1}
+  Assume that \(px^{\omega+1} q = u_1 \cdots u_n\) for some profinite words \(p, x, q, u_1,
+  \ldots, u_n\).  There is a \(i \geq 1\) and profinite words \(\alpha, \beta\) such that:
+  \begin{compactenum}
+  \item \(px^\omega = u_1\cdots u_{i-1} \alpha\),
+  \item \(\alpha x^{\omega+1} \beta = u_i\),
+  \item \(x^\omega q = \beta u_{i+1} \cdots u_n\).
+  \end{compactenum}
+\end{lemma}
+\begin{proof}
+  We apply \Cref{concatno+1} on \((px)\cdot x^\omega \cdot q\), that is, by setting \(p := px\),
+  and obtain \(i', \alpha', \beta'\) such that:
+  \begin{inparaenum}
+  \item \((px)x^\omega = u_1\cdots u_{i'-1} \alpha'\),
+  \item \(\alpha' x^\omega \beta' = u_{i'}\),
+  \item \(x^\omega q = \beta' u_{i'+1} \cdots u_n\).
+  \end{inparaenum}
+  By multiplying the first equation by \(x^{\omega-1}\) on the right, we obtain:
+  \[px^\omega = (px)x^\omega x^{\omega-1} = u_1\cdots u_{i'-1}\alpha'x^{\omega - 1}.\]
+  Let \(i := i'\), \(\alpha := \alpha' x^{\omega - 1}\), and \(\beta := \beta'\).  We obtain, as required:
+  \begin{compactenum}
+  \item \(px^\omega = u_1\cdots u_{i-1} \alpha\),
+  \item \(\alpha x^{\omega +1} \beta = \alpha' x^{\omega-1} x^{\omega+1} \beta' = \alpha' x^\omega \beta' = u_{i'} = u_i\),
+  \item \(x^\omega q = \beta' u_{i'+1}\cdots u_n = \beta u_{i+1} \cdots u_n\).\qedhere
+  \end{compactenum}
+\end{proof}
+
+
+\begin{theorem}
+  Let \cV be an ordered variety closed under concatenation.  The following
+  holds:
+  \[\ccVPol(\cV) = \llbracket x^{\omega + 1} \leq x^\omega y x^\omega, \quad\text{for any } x \leq_\cV y\rrbracket.\]
+\end{theorem}
+\begin{proof}
+  \proofcase{Left to right inclusion} Let \(L \in \Pol(\cV)\), we show that it
+  satisfies the equations.  By definition, \(L = L_0 a_1 L_1 \cdots a_n L_n\) for
+  languages \(L_i\) in \(\cV\).  By continuity of concatenation, we also have that:
+  \[\bar{L} = \bar{L_0}a_1\bar{L_1}\cdots a_n \bar{L_n}.\]
+
+  Let \(x \leq_\cV y\) and \(p, q \in \hat{A^*}\).  We need to show that
+  \(p x^{\omega+1} q \in \bar{L}\) implies
+  \(px^\omega y x^\omega q \in \bar{L}\) in order to conclude this proof direction.  From
+  \(p x^{\omega+1}q \in \bar{L}\) we get that
+  \[p x^{\omega+1} q = v_0 a_1 v_1 \cdots a_n v_n, \quad \text{with, for all } i, v_i \in
+  \bar{L_i}. \]
+
+  If \(x = \eps\), we need to show that \(pyq \in \bar{L}\).  In that case, let
+  \(i, \alpha, \beta\) be such that \(p = v_0a_1v_1\cdots a_i\alpha\),
+  \(v_i = \alpha\beta\), and \(q = \beta a_{i+1} v_{i+1} \cdots a_n v_n\).  Since
+  \(v_i \in \bar{L_i}\) and \(L_i \in \cV\), and since \(\eps \leq_\cV y\) by hypothesis,
+  \(\alpha y \beta \in \bar{L_i}\), and thus \(pyq \in \bar{L}\).
+
+  If \(x \neq \eps\), we apply \Cref{concat+1} and since no letter \(a_i\) can be
+  written as \(\alpha x^{\omega+1}\beta\), we have \(i, \alpha, \beta\) such that:
+  \begin{compactenum}
+  \item \(p x^\omega = v_0a_1v_1 \cdots a_i\alpha\),
+  \item \(\alpha x^{\omega+1} \beta = v_i\),
+  \item \(x^\omega q = \beta a_{i+1}v_{i+1} \cdots a_n v_n\).
+  \end{compactenum}
+  Since \(v_i \in \bar{L_i}\) and \(L_i \in \cV\), since \(x \leq_\cV y\), and since \(\alpha
+  x^{\omega+1}\beta = \alpha x^\omega x x^\omega \beta\), we get that \(v_i' := \alpha x^\omega y x^\omega \beta \in \bar{L_i}\).  Finally,
+  we have, as required, that:
+  \begin{align*}
+    (px^\omega) \cdot y \cdot (x^\omega q) = (px^\omega) \cdot (x^\omega y x^\omega) \cdot (x^\omega q)
+    & = (v_0a_1v_1\cdots a_i \alpha) ( x^\omega y x^\omega) (\beta a_{i+1}v_{i+1}\cdots a_n
+      v_n)\\
+    & = v_0a_1v_1\cdots a_i (\alpha x^\omega y x^\omega \beta) a_{i+1}v_{i+1} \cdots a_nv_n\\
+    & = v_0a_1v_1\cdots a_i v_i' a_{i+1}v_{i+1} \cdots a_n v_n \in \bar{L}.
+  \end{align*}
+  
+  \proofcase{Right to left inclusion}  Let \(L\) be a language that satisfies the
+  equations of the statement.  We show that \(L \in \Pol(\cV)\).  Let \(\eta\colon A^* \to
+  (M, \leq)\) be the syntactic ordered morphism of \(L\) and fix, for all \(m \in M\), a
+  language \(L_m \in \cV\) with \(\eta^{-1}(m) \subseteq L_m\) and such that \(\eta^{-1}(m') \cap L_m \neq
+  \emptyset\) if, and only if, \((m, m')\) is a \cV_pair of \(M\).
+
+  For any word \(w \in A^*\), we build a language \(K_w\) by induction on the
+  factorization forest for \(w\):
+  \begin{compactitem}
+  \item If \(w\) is a single letter or the empty word, then \(K_w = L_{1_M}\{w\}L_{1_M}\),
+  \item In the binary case, with \(w = w_1 w_2\), we set \(K_w = K_{w_1}K_{w_2}\),
+  \item In the idempotent case, with \(w = w_1 \cdots w_n\) and \(\eta(w) = \eta(w_1) = \cdots =
+    \eta(w_n) = m\) an idempotent of \(M\), we set \(K_w = K_{w_1}L_mK_{w_n}\).
+  \end{compactitem}
+
+  Clearly, for any \(w\), \(K_w \in \ccVPol(\cV)\).  Moreover, there are only finitely
+  many different \(K_w\) since factorization forests are of bounded depth.  To
+  conclude, we show that \(L = \bigcup_{w \in L} K_w\).
+
+  \begin{fact}
+    For any \(w \in A^*\), \(w \in K_w\).
+  \end{fact}
+  \begin{proof}
+    This is shown by induction on the forest factorization of \(w \in A^*\).  This
+    is true if \(w\) is a single letter, since \(\eps \in L_{1_M}\).  The binary case
+    is immediate from the induction hypothesis.  In the idempotent case, using
+    the notations of the construction, it is enough to note that
+    \(w_1 \in K_{w_1}, w_n \in K_{w_n}\) by induction hypothesis and
+    \(w_2\cdots w_{n-1} \in \eta^{-1}(m) \subseteq L_m\).
+  \end{proof}
+
+  \begin{fact}
+    For any \(w \in A^*\) and any \(w' \in K_w\), \(\eta(w) \leq \eta(w')\).
+  \end{fact}
+  \begin{proof}
+    This is shown by induction on the forest factorization of \(w \in A^*\).   If
+    \(w\) is a letter, then \(w' = w_1' w w_2'\) with \(\eta(w_1') = \eta(w_2') = 1_M\).
+    This implies that \(\eta(w) = \eta(w')\).
+
+    In the binary case, \(w\) is factorized as \(w_1w_2\), and thus
+    \(w' = w'_1w'_2\) with \(w'_1 \in K_{w_1}\), \(w'_2 \in K_{w_2}\).  By induction
+    hypothesis, we have that \(\eta(w_1) \leq \eta(w'_1)\) and
+    \(\eta(w_2) \leq \eta(w'_2)\), and so \(\eta(w) = \eta(w_1)\eta(w_2) \leq \eta(w'_1)\eta(w'_2) = \eta(w')\).
+
+    In the idempotent case, \(w = w_1w_2\cdots w_n\) with \(\eta(w_i) = m\) an idempotent of
+    \(M\) for every \(i\).  By construction, \(w' = w'_1 w'_2 w'_3\) with
+    \(w'_1 \in K_{w_1}, w'_2 \in L_m, w'_3 \in K_{w_n}\).  From
+    \(w'_2 \in L_m\), we deduce that \((m, \eta(w_2'))\) is a \cV_pair of \(M\), that is,
+    there are profinite words \(u \leq_\cV v\) such that
+    \(\hateta(u) = m, \hateta(v) = \eta(w_2')\).  Since \(L\) satisfies the equation
+    \(u^{\omega+1} \leq u^\omega v u^\omega\), and since \(m\) is idempotent, we get that
+    \(m \leq m \eta(w_2') m\).  The induction hypothesis asserts that
+    \(m \leq \eta(w'_1), \eta(w'_3)\), and so we obtain
+    \(\eta(w) = m \leq \eta(w'_1)\eta(w'_2)\eta(w'_3) = \eta(w')\) and we are done.
+  \end{proof}
+
+  The first fact shows that \(L \subseteq \bigcup_{w \in L} K_w\).  For the converse direction,
+  let \(E \subseteq M\) such that \(L = \eta^{-1}(\upset E)\).  Let \(w \in L\) and
+  \(w' \in K_w\).  The second fact shows that \(\eta(w) \leq \eta(w')\) and since
+  \(\eta(w) \in \upset E\), we have that \(\eta(w') \in \upset E\), implying that \(w' \in L\).
+\end{proof}
 
 \section{A Profinite Toolbox}
 
