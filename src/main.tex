@@ -107,10 +107,70 @@
 
 \section{Equations for the polynomial closure}
 
+\subsection{Profinite lemma}
+
+\textbf{OPTION 1: All in one.}
+
+\begin{lemma}\label{concat+1}
+  Assume that \(px^{\omega+1} q = u_1 \cdots u_n\) for some profinite words
+  \(p, x, q, u_1, \ldots, u_n\).  There are \(i \geq 1\) and profinite words
+  \(\alpha, \beta\) such that:
+  \begin{compactenum}
+  \item \(px^\omega = u_1\cdots u_{i-1} \alpha\),
+  \item \(\alpha x^{\omega+1} \beta = u_i\),
+  \item \(x^\omega q = \beta u_{i+1} \cdots u_n\).
+  \end{compactenum}
+\end{lemma}
+\begin{proof}
+  This is shown by induction on \(n\).
+
+  If \(n = 1\), then \(px^{\omega+1} q = u_1\).  We let \(i := 1\),
+  \(\alpha:=px^\omega\), \(\beta := x^\omega q\), and we indeed have that
+  \(\alpha x^{\omega+1} \beta = px^\omega \cdot x^{\omega+1} \cdot x^\omega q = px^{\omega+1} q = u_1\).
+
+  For \(n > 1\), we have \(px^{\omega+1} q = u_1\cdots u_n\).  Writing
+  \(u'_{n-1} = u_{n-1}u_n\) and applying the induction hypothesis on the
+  decomposition
+  \((px)x^{\omega+1} (x^{\omega-1} q) = u_1\cdots u_{n-2}u_{n-1}'\), we obtain
+  \(i', \alpha', \beta'\) with the properties of the lemma.  If \(i' < n - 1\) then we set
+  \(i := i'\), \(\alpha := \alpha' x^{\omega-1}\), and \(\beta := x \beta'\) and we indeed get:
+  \begin{compactenum}
+  \item \(px^\omega = (px)x^\omega x^{\omega-1} = u_1\cdots u_{i-1} \alpha' x^{\omega-1} = u_1\cdots u_{i-1} \alpha\),
+  \item \(\alpha x^{\omega+1} \beta = u_i = \alpha' x^{\omega-1} x^{\omega + 1} x \beta' = \alpha' x^{\omega+1} \beta' = u_i\),
+  \item \(x^\omega q = x x^\omega (x^{\omega-1} q) = x \beta' u_{i+1} \cdots u_n = \beta u_{i+1} \cdots u_n\).
+  \end{compactenum}
+
+  If \(i' = n - 1\), then we have:
+  \[\alpha' x^{\omega+1} \beta' = u_{n-1}' = u_{n-1} u_n,\]
+  and so in particular \(u_{n-1}u_n = (\alpha' x^\omega)(x^{\omega+1}\beta')\).  By equidivisibility,
+  we get that either:
+  \begin{compactitem}
+  \item \(u_{n-1} = \alpha'x^\omega \beta\) for some profinite word
+    \(\beta\) such that \(\beta u_n = x^{\omega+1} \beta'\).  In this case, we set
+    \(i := n - 1\) and \(\alpha := \alpha'x^{\omega-1}\).  We have then:
+    \begin{compactenum}
+    \item \(px^\omega = (px)x^\omega x^{\omega-1} = u_1\cdots u_{n-2}\alpha' x^{\omega - 1} = u_1\cdots u_{n-2} \alpha\),
+    \item \(\alpha x^{\omega+1} \beta = \alpha'x^{\omega-1}x^{\omega+1}\beta = \alpha'x^\omega\beta = u_{n-1}\),
+    \item \(x^\omega q = x^{\omega+1}x^\omega (x^{\omega-1} q) = x^{\omega+1} \beta' = \beta u_n\).
+    \end{compactenum}
+  \item \(u_n = \alpha'' x^{\omega+1}\beta'\) for some profinite word \(\alpha''\) such that \(u_{n-1}\alpha'' =
+    \alpha'x^\omega\).  Write \(u_n = \alpha x^{\omega+1}\beta\) by setting \(\alpha := a'' x^{\omega-1}\) and \(\beta :=
+    x^{\omega+1}\beta'\).  We have then:
+    \begin{compactenum}
+    \item \(px^\omega = (px)x^\omega x^\omega x^{\omega-1} = u_1\cdots u_{n-2}\alpha' x^\omega x^{\omega - 1} = u_1\cdots
+      u_{n-2} u_{n-1} \alpha'' x^{\omega-1} = u_1\cdots u_{n-1} \alpha\),
+    \item \(\alpha x^{\omega+1} \beta = a'' x^{\omega-1} x^{\omega+1} x^{\omega+1} \beta' = \alpha'' x^{\omega+1}\beta' = u_n\),
+    \item \(x^\omega q = x^{\omega+1}x^\omega(x^{\omega-1}q) = x^{\omega+1} \beta' = \beta\).
+    \end{compactenum}
+  \end{compactitem}
+\end{proof}
+
+\textbf{OPTION 2: In two steps.}
 
 \begin{lemma}\label{concatno+1}
-  Assume that \(px^\omega q = u_1 \cdots u_n\) for some profinite words \(p, x, q, u_1,
-  \ldots, u_n\).  There is a \(i \geq 1\) and profinite words \(\alpha, \beta\) such that:
+  Assume that \(px^\omega q = u_1 \cdots u_n\) for some profinite words
+  \(p, x, q, u_1, \ldots, u_n\).  There are \(i \geq 1\) and profinite words
+  \(\alpha, \beta\) such that:
   \begin{compactenum}
   \item \(px^\omega = u_1\cdots u_{i-1} \alpha\),
   \item \(\alpha x^\omega \beta = u_i\),
@@ -142,8 +202,9 @@
 \end{proof}
 
 \begin{lemma}\label{concat+1}
-  Assume that \(px^{\omega+1} q = u_1 \cdots u_n\) for some profinite words \(p, x, q, u_1,
-  \ldots, u_n\).  There is a \(i \geq 1\) and profinite words \(\alpha, \beta\) such that:
+  Assume that \(px^{\omega+1} q = u_1 \cdots u_n\) for some profinite words
+  \(p, x, q, u_1, \ldots, u_n\).  There are \(i \geq 1\) and profinite words
+  \(\alpha, \beta\) such that:
   \begin{compactenum}
   \item \(px^\omega = u_1\cdots u_{i-1} \alpha\),
   \item \(\alpha x^{\omega+1} \beta = u_i\),
