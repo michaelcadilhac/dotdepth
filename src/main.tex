@@ -2,7 +2,7 @@
 \AfterPackage{amsthm}{
   \RequirePackage{hyperref,cleveref}
 }
-\documentclass[a4paper,USenglish,draft]{lipics-like}
+\documentclass[a4paper,USenglish,draft,lineno]{lipics-like}
 
 \usepackage[normalem]{ulem}
 \usepackage{contour}
@@ -291,42 +291,46 @@
   many different \(K_w\) since factorization forests are of bounded depth.  To
   conclude, we show that \(L = \bigcup_{w \in L} K_w\).
 
-  \begin{fact}
-    For any \(w \in A^*\), \(w \in K_w\).
-  \end{fact}
-  \begin{proof}
-    This is shown by induction on the forest factorization of \(w \in A^*\).  This
-    is true if \(w\) is a single letter, since \(\eps \in L_{1_M}\).  The binary case
-    is immediate from the induction hypothesis.  In the idempotent case, using
-    the notations of the construction, it is enough to note that
-    \(w_1 \in K_{w_1}, w_n \in K_{w_n}\) by induction hypothesis and
-    \(w_2\cdots w_{n-1} \in \eta^{-1}(m) \subseteq L_m\).
-  \end{proof}
+  \begin{nest}
+    \begin{fact}
+      For any \(w \in A^*\), \(w \in K_w\).
+    \end{fact}
+    \begin{proof}
+      This is shown by induction on the forest factorization of \(w \in A^*\).  This
+      is true if \(w\) is a single letter, since \(\eps \in L_{1_M}\).  The binary
+      case is immediate from the induction hypothesis.  In the idempotent case,
+      using the notations of the construction, it is enough to note that
+      \(w_1 \in K_{w_1}, w_n \in K_{w_n}\) by induction hypothesis and
+      \(w_2\cdots w_{n-1} \in \eta^{-1}(m) \subseteq L_m\).
+    \end{proof}
+  \end{nest}
 
-  \begin{fact}
-    For any \(w \in A^*\) and any \(w' \in K_w\), \(\eta(w) \leq \eta(w')\).
-  \end{fact}
-  \begin{proof}
-    This is shown by induction on the forest factorization of \(w \in A^*\).   If
-    \(w\) is a letter, then \(w' = w_1' w w_2'\) with \(\eta(w_1') = \eta(w_2') = 1_M\).
-    This implies that \(\eta(w) = \eta(w')\).
+  \begin{nest}
+    \begin{fact}
+      For any \(w \in A^*\) and any \(w' \in K_w\), \(\eta(w) \leq \eta(w')\).
+    \end{fact}
+    \begin{proof}
+      This is shown by induction on the forest factorization of \(w \in A^*\).  If
+      \(w\) is a letter, then \(w' = w_1' w w_2'\) with
+      \(\eta(w_1') = \eta(w_2') = 1_M\).  This implies that \(\eta(w) = \eta(w')\).
 
-    In the binary case, \(w\) is factorized as \(w_1w_2\), and thus
-    \(w' = w'_1w'_2\) with \(w'_1 \in K_{w_1}\), \(w'_2 \in K_{w_2}\).  By induction
-    hypothesis, we have that \(\eta(w_1) \leq \eta(w'_1)\) and
-    \(\eta(w_2) \leq \eta(w'_2)\), and so \(\eta(w) = \eta(w_1)\eta(w_2) \leq \eta(w'_1)\eta(w'_2) = \eta(w')\).
+      In the binary case, \(w\) is factorized as \(w_1w_2\), and thus
+      \(w' = w'_1w'_2\) with \(w'_1 \in K_{w_1}\), \(w'_2 \in K_{w_2}\).  By induction
+      hypothesis, we have that \(\eta(w_1) \leq \eta(w'_1)\) and
+      \(\eta(w_2) \leq \eta(w'_2)\), and so \(\eta(w) = \eta(w_1)\eta(w_2) \leq \eta(w'_1)\eta(w'_2) = \eta(w')\).
 
-    In the idempotent case, \(w = w_1w_2\cdots w_n\) with \(\eta(w_i) = m\) an idempotent of
-    \(M\) for every \(i\).  By construction, \(w' = w'_1 w'_2 w'_3\) with
-    \(w'_1 \in K_{w_1}, w'_2 \in L_m, w'_3 \in K_{w_n}\).  From
-    \(w'_2 \in L_m\), we deduce that \((m, \eta(w_2'))\) is a \cV_pair of \(M\), that is,
-    there are profinite words \(u \leq_\cV v\) such that
-    \(\hateta(u) = m, \hateta(v) = \eta(w_2')\).  Since \(L\) satisfies the equation
-    \(u^{\omega+1} \leq u^\omega v u^\omega\), and since \(m\) is idempotent, we get that
-    \(m \leq m \eta(w_2') m\).  The induction hypothesis asserts that
-    \(m \leq \eta(w'_1), \eta(w'_3)\), and so we obtain
-    \(\eta(w) = m \leq \eta(w'_1)\eta(w'_2)\eta(w'_3) = \eta(w')\) and we are done.
-  \end{proof}
+      In the idempotent case, \(w = w_1w_2\cdots w_n\) with \(\eta(w_i) = m\) an idempotent
+      of \(M\) for every \(i\).  By construction, \(w' = w'_1 w'_2 w'_3\) with
+      \(w'_1 \in K_{w_1}, w'_2 \in L_m, w'_3 \in K_{w_n}\).  From
+      \(w'_2 \in L_m\), we deduce that \((m, \eta(w_2'))\) is a \cV_pair of
+      \(M\), that is, there are profinite words \(u \leq_\cV v\) such that
+      \(\hateta(u) = m, \hateta(v) = \eta(w_2')\).  Since \(L\) satisfies the equation
+      \(u^{\omega+1} \leq u^\omega v u^\omega\), and since \(m\) is idempotent, we get that
+      \(m \leq m \eta(w_2') m\).  The induction hypothesis asserts that
+      \(m \leq \eta(w'_1), \eta(w'_3)\), and so we obtain
+      \(\eta(w) = m \leq \eta(w'_1)\eta(w'_2)\eta(w'_3) = \eta(w')\) and we are done.
+    \end{proof}
+  \end{nest}
 
   The first fact shows that \(L \subseteq \bigcup_{w \in L} K_w\).  For the converse direction,
   let \(E \subseteq M\) such that \(L = \eta^{-1}(\upset E)\).  Let \(w \in L\) and
@@ -355,23 +359,25 @@
   series converges to \(h(u)\) and the latter to \(u_m\).  We need to conclude that
   \(h(u) \leq_\cW u_m\).  This is actually a consequence of a general
   property:\def\qedsymbol{}\qedhere
-  \begin{fact}
-    Assume there are words \(\alpha_i, \beta_i \in \hat{B^*}\) such that
-    \(\alpha_i \leq_\cW \beta_i\) for any \(i \geq 0\), and that the sequence
-    \((\alpha_i)_{i\geq0}\) (\resp \((\beta_i)_{i\geq0}\)) converges to a profinite word
-    \(\alpha\) (\resp \(\beta\)).  Then \(\alpha \leq_\cW \beta\).
-  \end{fact}
-  \begin{proof}
-    We go back to the definition of \(\leq_\cW\): let
-    \(f\colon \hat{B^*} \to (N, \leq)\) be a continuous morphism into a finite ordered
-    monoid in \(\cW\).  There is a \(i \geq 0\) such that
-    \(f(\alpha_i) = f(\alpha)\) and \(f(\beta_i) = f(\beta)\). Since
-    \(f(\alpha_i) \leq f(\beta_i)\), we have that \(f(\alpha) \leq f(\beta)\).  This is true for any
-    continuous morphism into a monoid in \(\cW\), thus \(\alpha \leq_\cW \beta\).
+  \begin{nest}
+    \begin{fact}
+      Assume there are words \(\alpha_i, \beta_i \in \hat{B^*}\) such that
+      \(\alpha_i \leq_\cW \beta_i\) for any \(i \geq 0\), and that the sequence
+      \((\alpha_i)_{i\geq0}\) (\resp \((\beta_i)_{i\geq0}\)) converges to a profinite word
+      \(\alpha\) (\resp \(\beta\)).  Then \(\alpha \leq_\cW \beta\).
+    \end{fact}
+    \begin{proof}
+      We go back to the definition of \(\leq_\cW\): let
+      \(f\colon \hat{B^*} \to (N, \leq)\) be a continuous morphism into a finite
+      ordered monoid in \(\cW\).  There is a \(i \geq 0\) such that
+      \(f(\alpha_i) = f(\alpha)\) and \(f(\beta_i) = f(\beta)\). Since
+      \(f(\alpha_i) \leq f(\beta_i)\), we have that \(f(\alpha) \leq f(\beta)\).  This is true for any
+      continuous morphism into a monoid in \(\cW\), thus \(\alpha \leq_\cW \beta\).
     %
-    \def\qedsymbol{\textcolor{darkgray}{\ensuremath{\blacktriangleleft\hspace{-.3em}\blacktriangleleft}}}
-  \end{proof}
-  \end{proof}
+      \def\qedsymbol{\textcolor{darkgray}{\ensuremath{\blacktriangleleft\hspace{-.3em}\blacktriangleleft}}}
+    \end{proof}
+  \end{nest}
+\end{proof}
 
 
 \begin{lemma}\label{liftpro}
@@ -570,6 +576,8 @@
 \end{proof}
 
 \section{A sequence of relational expansions}
+
+\subsection{Construction}
 
 We construct a sequence of relational expansions of \(M\) with the specific aim of
 obtaining a \cV_complete expansion in the limit, that we will show is
@@ -843,36 +851,39 @@ We are now ready to prove the correctness lemma:
   We first argue, in a standard self-contained argument, that it is
   enough to prove the claim for the case where \(u\) is a single-letter word.
 
-  \begin{fact}
-    If the claim holds for any \(u \in K_i\), then it holds for any \(u \in
-    \hat{K_i^*}\) with \(u \neq \eps\).
-  \end{fact}
-  \begin{proof}
-    First, we show that the statement is closed under concatenation over finite
-    words, in the sense that if the claim is satisfied for two finite words
-    \(u:= w_1\) and \(u:= w_2\) then it will also be satisfied for
-    \(u := w_1w_2\).  Let \(m \in \pir(\tl_i(w_1w_2))\).  Since
-    \(\pir \circ \tl_i\) is a morphism,
-    \(\pir(\tl_i(w_1w_2)) = \pir(\tl_i(w_1))\pir(\tl_i(w_2))\), and so
-    \(m = m_1m_2\) with, for \(b=1,2\), \(m_b \in \pir(\tl_i(w_b))\).  By hypothesis,
-    there are two words \(u_{m_1}, u_{m_2} \in \hat{M^*}\) such that, for
-    \(b = 1,2\), \(\hatpil(u_{m_b}) = m_b\) and
-    \(\tau_i(w_b) \leq_\polV u_{m_b}\).  This implies that
-    \(\hatpil(u_{m_1}u_{m_2}) = m_1m_2 = m\) and:
-    \[\tau_i(u) = \tau_i(w_1w_2)=\tau_i(w_1)\tau_i(w_2) \leq_\polV u_{m_1}u_{m_2},\]%
-    so that \(u_m := u_{m_1}u_{m_2}\), which is not \(\eps\) by hypothesis, satisfies
-    the conclusion of the claim.
+  \begin{nest}
+    \begin{fact}
+      If the claim holds for any \(u \in K_i\), then it holds for any
+      \(u \in \hat{K_i^*}\) with \(u \neq \eps\).
+    \end{fact}
+    \begin{proof}
+      First, we show that the statement is closed under concatenation over
+      finite words, in the sense that if the claim is satisfied for two finite
+      words \(u:= w_1\) and \(u:= w_2\) then it will also be satisfied for
+      \(u := w_1w_2\).  Let \(m \in \pir(\tl_i(w_1w_2))\).  Since
+      \(\pir \circ \tl_i\) is a morphism,
+      \(\pir(\tl_i(w_1w_2)) = \pir(\tl_i(w_1))\pir(\tl_i(w_2))\), and so
+      \(m = m_1m_2\) with, for \(b=1,2\), \(m_b \in \pir(\tl_i(w_b))\).  By hypothesis,
+      there are two words \(u_{m_1}, u_{m_2} \in \hat{M^*}\) such that, for
+      \(b = 1,2\), \(\hatpil(u_{m_b}) = m_b\) and
+      \(\tau_i(w_b) \leq_\polV u_{m_b}\).  This implies that
+      \(\hatpil(u_{m_1}u_{m_2}) = m_1m_2 = m\) and:
+      \[\tau_i(u) = \tau_i(w_1w_2)=\tau_i(w_1)\tau_i(w_2) \leq_\polV
+      u_{m_1}u_{m_2},\]%
+      so that \(u_m := u_{m_1}u_{m_2}\), which is not \(\eps\) by hypothesis,
+      satisfies the conclusion of the claim.
 
-    Next, we argue that showing the claim over finite words implies that it
-    holds over profinite words.  Let \(u = (w_j)_{j \geq 0} \in \hat{K_0^*}\) and
-    \(m \in \pir(\hattl_i(u))\).  Since \(\pir \circ \tl_i\) is a morphism into a finite
-    monoid, it is eventually constant over \((w_j)_{j \geq 0}\); we can thus assume
-    that \(m \in \pir(\tl_i(w_j))\) for any \(j \geq 0\) (taking a subsequence of
-    \((w_j)_{j \geq 0}\) as needed).  For any \(j \geq 0\), applying the lemma with
-    \(u := w_j\) and \(m\) provides a profinite word \(u_j\) such that
-    \(\hatpil(u_j) = m\) and \(\tau_i(w_j) \leq_\polV u_j\).  \Cref{limlim}, with
-    \(h := \tau_i\) and \(g := \hatpil\), provides the desired profinite word \(u_m\).
-  \end{proof}
+      Next, we argue that showing the claim over finite words implies that it
+      holds over profinite words.  Let \(u = (w_j)_{j \geq 0} \in \hat{K_0^*}\) and
+      \(m \in \pir(\hattl_i(u))\).  Since \(\pir \circ \tl_i\) is a morphism into a finite
+      monoid, it is eventually constant over \((w_j)_{j \geq 0}\); we can thus assume
+      that \(m \in \pir(\tl_i(w_j))\) for any \(j \geq 0\) (taking a subsequence of
+      \((w_j)_{j \geq 0}\) as needed).  For any \(j \geq 0\), applying the lemma with
+      \(u := w_j\) and \(m\) provides a profinite word \(u_j\) such that
+      \(\hatpil(u_j) = m\) and \(\tau_i(w_j) \leq_\polV u_j\).  \Cref{limlim}, with
+      \(h := \tau_i\) and \(g := \hatpil\), provides the desired profinite word \(u_m\).
+    \end{proof}
+  \end{nest}
 
   Equipped with the previous fact, we need only show the claim for \(u\) an
   element of \(K_i\) that we will write \(x\).  We proceed by induction on

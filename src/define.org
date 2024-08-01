@@ -27,7 +27,7 @@
 
 * Versioning, watermarks, draft
 
-This gets the version number from SVN:
+This ought to be set by some other mechanism:
 #+BEGIN_SRC latex
   \ifcsname therevision\endcsname\else
     \gdef\therevision{{\color{red}REVISION NOT SET}}
@@ -59,6 +59,41 @@ Rough sketches are not typeset in LaTeX:
     breakable,
     colback=red!5!white, colframe=red!75!black,
     fonttitle=\bfseries, title={}, listing only}
+#+END_SRC
+
+
+If lineno is used, patch amsmath.
+#+BEGIN_SRC latex
+  \AfterPackage{lineno}{
+    \setlength\linenumbersep{0.5cm}
+    \renewcommand\thelinenumber{\color{red!80!black}\arabic{linenumber}~}
+    \newcommand*\patchAmsMathEnvironmentForLineno[1]{%
+      \expandafter\let\csname old#1\expandafter\endcsname\csname #1\endcsname
+      \expandafter\let\csname oldend#1\expandafter\endcsname\csname end#1\endcsname
+      \renewenvironment{#1}%
+      {\linenomath\csname old#1\endcsname}%
+      {\csname oldend#1\endcsname\endlinenomath}}%
+    \newcommand*\patchBothAmsMathEnvironmentsForLineno[1]{%
+      \patchAmsMathEnvironmentForLineno{#1}%
+      \patchAmsMathEnvironmentForLineno{#1*}}%
+    \AtBeginDocument{%
+      \patchBothAmsMathEnvironmentsForLineno{equation}%
+      \patchBothAmsMathEnvironmentsForLineno{align}%
+      \patchBothAmsMathEnvironmentsForLineno{flalign}%
+      \patchBothAmsMathEnvironmentsForLineno{alignat}%
+      \patchBothAmsMathEnvironmentsForLineno{gather}%
+      \patchBothAmsMathEnvironmentsForLineno{multline}%
+    }
+  }
+#+END_SRC
+
+Always use lineno in draft mode.
+#+BEGIN_SRC latex
+  \usepackage{ifdraft}
+  \ifdraft{
+    \usepackage[mathlines]{lineno}
+    \linenumbers
+  }{}
 #+END_SRC
 
 * Macros related to document processing
@@ -305,33 +340,30 @@ I want to nest statements neatly.
   \usepackage{tikz}
   \usetikzlibrary{calc}
   \usepackage[framemethod=tikz]{mdframed}
-
+  \usepackage{lineno}
 
   \ifdraft{
   \newenvironment{nest}
-    {\vspace{-\topsep}\begin{internallinenumbers}}
-    {\end{internallinenumbers}}
+    {\vspace{-\topsep}\internallinenumbers}
+    {}
   }{
   \newenvironment{nest}
     {\vspace{-\topsep}}
     {}
-  }  
+  }
 
   \surroundwithmdframed[%
-  singleextra={%
-    \coordinate (P') at ($(P)+(0,.5em)$);
-    \draw ($(O)+(3pt,0)$) -- (O) -- (P -| O) -- +(3pt, 0);
+    singleextra={%
+      \draw ($(O)+(3pt,0)$) -- (O) -- (P -| O) -- +(3pt, 0);
     },
     firstextra={%
-      \draw (O) -- ($(P -| O) - (0, .5em)$) -- +(8pt, 0);
+      \draw  (O) -- (P -| O) -- +(3pt, 0);
     },
     middleextra={
       \draw (O) -- (P -| O);
     },
     secondextra={
-      \draw (O) -- (P -| O);
-      \node[circle,draw,fill=white,minimum width=0pt, inner sep=1.3pt] at
-      ($(O)+(0,2pt)$) {};
+      \draw ($(O)+(3pt,0)$) -- (O) -- (P -| O);
     },
     hidealllines=true,
     innerrightmargin=0pt,
