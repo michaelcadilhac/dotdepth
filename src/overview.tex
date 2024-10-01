@@ -1,0 +1,535 @@
+\include{header.tex}
+\usetikzlibrary{cd}
+\title{Decidability of the $k + {1\over 2}$ levels of the dot-depth hierarchy} 
+\begin{document}
+
+\maketitle
+
+\section{Overview}
+An outstanding open problem in the theory of automata and regular languages is the determination of the dot-depth of a star-free languages, or, equivalently, the quantifier alternation complexity of a language defined by a first-order sentence over $<.$ In the present paper, we make important progress on this problem:  We show that membership in each of the intermediate levels of the hierarchy--the so-called ${n\over 2}$ levels, where $n$ is odd--is decidable.  Equivalently, given a regular language $L$ defined by a first-order sentence over $<,$ we are able to compute the smallest $k$ such that $L$ is definable by a $\Sigma_k$ sentence.  
+
+In this introductory section we give a  precise definition of the problem and a statement of our principal results, as well as an overview of the structure of our proof.
+
+\subsection{Concatenation hierarchies and quantifier alternation depth}
+
+Let $A$ be a finite alphabet.  The {\it star-free} languages are built by starting from the empty language and closing under boolean operations and the concatenation operation
+
+$$(L_1,L_2)\mapsto L_1aL_2,$$
+where $a\in A.$ These are precisely the languages defined by first-order sentences over $<$. (Cite ...) The most important result about this class of languages is Sch\"utzenberger's theorem:  $L$ is star-free if and only if its syntactic monoid $M(L)$ is aperiodic (that is, it contains no nontrivial groups).
+
+There is a natural notion of complexity within the class of star-free languages.  We define a hierarchy of families of languages within $A^*$  as follows:
+
+$${\cal V}_0 = \{\emptyset\}.$$
+$${\cal BV}_i = \text{boolean closure of } {\cal V}_i$$
+$${\cal V}_{i+1} = \text{finite unions of languages of the form }L_0a_1\cdots a_mL_m,$$
+where
+$ a_1,\ldots,a_m\in A; L_0,\ldots, L_m\in {\cal BV}_i.$
+
+The class of star-free languages is then 
+$$\bigcup_{j=0}^{\infty} {\cal V}_j = \bigcup_{j=0}^{\infty}{\cal BV}_j.$$
+
+Some remarks concerning this hierarchy:
+\begin{itemize}
+\item In the earliest work on  such concatenation hierarchies (cite Cohen and Brzozowski) the zero level consists of either singleton languages or all finite languages, and so the concatenation can be written without intermediate letters, as 
+$$L_0L_1\cdots L_m$$
+In this form the hierarchy is usually called the {\it dot-depth hierarchy,} or sometimes the {\it Brzozowski  hierarchy}. The ${\cal V}_k$ hierarchy that we defined above is often referred to in the literature as the {\it Straubing-Th\'erien hierarchy}, and from an algebraic perspective it is the simpler and more fundamental of the two. The two hierarchies are closely connected, and a solution for the decision problem for one of them implies a solution for the other (see the last remark below).
+\item The levels of the hierarchy admit a  characterization in terms of logic:  The family ${\cal V}_k$ consists of those languages defined by $\Sigma_k$-sentences over $<$; ${\cal BV}_k$ consists of languages defined by boolean combinations of $\Sigma_k$ sentences. (Cite...) This logical description has a number of useful consequences for us. First, ${\cal V}_i$ is closed under intersections as well as unions.  Second, ${\cal V}_{i+1}$ can also be described as the set of finite unions of languages of the form 
+$$L_0a_1\cdots a_mL_m,$$
+where the complements of the languages $L_j$ are in ${\cal V}_i.$. (citation? This follows from representing the formulas in prefix form, but the result holds more generally even without the logical repressentation3).
+\item Languages in ${\cal BV}_k$ are said to be of depth $k,$ and those in ${\cal V}_k$ are said to be of depth ${{2k-1}\over 2}$. So, for example, languages in ${\cal V}_1,$ the smallest nontrivial level, which consists of finite unions of languages of the form
+$$A^*a_1A^*\cdots a_mA^*$$
+have depth ${1\over 2}.$ 
+\item  It has been known for some time that the hierarchy is strict if $|A|>1.$ (multiple citations but the earliest is Brzozowski and Knast).  An outstanding open problem is that of effectively determining if a given regular language belongs to ${\cal V}_k$ or ${\cal BV}_k.$ A solution of any of these decision problems implies a solution for the corresponding levels of the original dot-depth hierarchy (cite Straubing V*D paper for the integer depths; Pin and Weil?? for the half-levels?).  The problem is fairly simple for depth ${1\over 2}$; it was solved for depth 1 in a famous theorem of Simon (...cite), and for depth ${3\over 2}$ by Arfi (cite) and, with a simpler solution, by Pin and Weil (cite).  More recently, in a major breakthrough, Place and Zeitoun found solutions for levels 2, $5\over 2$ and $7\over 2.$ \end{itemize}
+
+Our main result is:
+\begin{theorem} 
+There is an algorithm to decide, given any star-free language $L\subseteq A^*$ and $k\geq 0,$ whether $L\in {\cal V}_k.$
+\end{theorem}
+In other words, depth $n\over 2$ is decidable for all odd $n.$
+
+We  prove similar results for some other concatenation hierarchies built on bases other than the empty language.  However, the problem for the boolean-closed levels ${\cal BV}_k$ for $k>2$ remains open.
+
+\subsection{Varieties of finite ordered monoids}
+
+Whether a language $L$ is star-free, and whether it belongs to a boolean-closed level ${\cal BV}_k$ of the hierarchy is entirely determined by the syntactic monoid $M(L)$ of $L.$  The situation is a little more complicated for the levels ${\cal V}_k$ that we treat here.  For example, if $A=\{a,b\}$ then both the language $A^*aA^*bA^*$ and its complement have isomorphic syntactic monoids, however the first belongs to ${\cal V}_1$  and the second does not.  For these classes, we must work with  the {\it syntactic ordered monoid}, a finite monoid with a partial order compatible that is compatible with multiplication. (Cite Pin on positive varieties.7).  
+
+The syntactic ordered monoid of a regular language $L$ is thus a pair ${(M(L), \leq)}.$ The first component is the usual syntactic monoid, and the syntactic morphism $\eta_L:A^*\to M(L)$ is the same as in the unordered case.
+
+Each of the levels ${\cal V}_k$ corresponds to a  {\it variety of finite ordered monoids} ${\bf V}_k,$ that is, a class of finite ordered monoids closed under finite direct products, submonoids, and quotients.  Note that the quotients here must respect the ordering, so that $M'$ is a quotient of $M$ if there is an onto morphism $M\to M'$ that preserves the ordering relation.  Thus a language $L$ belongs to ${\cal V}_k$ if and only if its syntactic ordered monoid belongs to ${\bf V}_k,$ and we can decide membership in ${\cal V}_k$ if we can decide membership of a given finite ordered monoid in ${\bf V}_k.$
+
+For $k=1,$ there is a simple effective criterion: $(M,\leq) \in {\bf V}_1$ if and only if $1\leq m$ for all $m\in M.$  For example, if $L=A^*aA^*bA^*,$ the syntactic monoid is 
+$$\{1,a=a^2,b=b^2,ba,ab=(ba)^2=0\}$$
+with ordering $1\leq a,b \leq ba \leq 0,$ where $a$ and $b$ are incomparable.
+
+\subsection{Relational morphisms and {\bf V}-pairs}
+
+Rather than give a criterion for determining directly whether a given finite ordered monoid belongs to ${\bf V}_k,$ we will first solve the more complicated problem of computing the {\it ${\bf V}_k$-pairs} of a given finite monoid. We begin by explaining what these are. 
+
+Let $M,N$ be finite monoids.  A {\it relational morphism} $\phi:M\to N$ is a mapping $\phi: M\to 2^N$ such that
+\begin{itemize}
+\item For all $m\in M,$ $\phi(m)\neq \emptyset$.
+\item $1_N\in\phi(1_M).$
+\item For all $m_1,m_2\in M,$ $\phi(m_1)\phi(m_2)\subseteq \phi(m_1m_2).$
+\end{itemize} 
+
+Another way to state these two conditions is that the graph of the relation $\phi$ is a submonoid of $M\times N$ that projects onto $M.$
+\marginpar{I give a non-topological definition of the pairs so that the proof overview can be grasped without the profinite tools, but then of course you have to prove that it is equivalent to the other definition.  You can also avoid the notion of relational morphisms by just talking about morphisms from free monoids.}
+
+Let $\phi: M\to N$ be a relational morphism, and suppose further that $N$ is an ordered finite monoid. We say that $(m_1,m_2)\in M\times M$ is a $\phi$-pair if there exist $n_1\in \phi(m_1), n_2\in \phi(m_2)$ such that $n_1\leq n_2$ in the ordering on $N.$
+
+Let ${\cal V}$ be a variety of finite ordered monoids, and let $M$ be a finite (not necessarily ordered) monoid. We say that $(m_1,m_2)\in M\times M$ is a ${\bf V}$-pair of $M$ if for all relational morphisms $\phi:M\to N,$ where $N\in {\bf V},$ $(m_1,m_2)$ is a $\phi$-pair.  {\bf V}-pairs for ordered monoids appear first in Place and Zeitoun (cite) and extend the notion of {\it pointlike pairs} for varieties of finite monoids (see...). 
+
+\begin{example}\marginpar{HS. We can omit this example, but I think it makes what we are doing more concrete.  Or we can go in another direction and give the proof that every ${\bf V}_1$-pair has this form.}
+
+The ${\bf V}_1$-pairs of a finite monoid $M$ are all the pairs
+$$(m_1\cdots m_r,m'_0m_1m'_1\cdots m_rm'_r),$$
+where $m_i,m'_j\in M$ for $1\leq i\leq r,$ $0\leq j\leq r.$ Here we will show that each of these is a ${\bf V}_1$-pair. (We will omit the proof that every ${\bf V}_1$-pair has this form, which is a little more involved.) 
+
+Let $\phi:M\to N\in {\bf V}_1$ be a relational morphism. Let $m\in M,$ let 
+$$m=m_1\cdots m_r$$
+be a factorization of $m,$ and let $m'_0,\ldots,m'_r\in M.$ Choose elements $n_1,\ldots,n_r,n_0',\ldots,n_r'\in N$ such that 
+$$n_i\in \phi(m_i), n'_j\in \phi(m'_j)$$
+for all $1\leq i\leq r, 0\leq j\leq r.$ Then
+$$n=n_1\ldots n_r\in \phi(m),$$
+$$n'_0n_1n'_1\cdots n_rn'_r\in \phi(m'_0m_1m'_1\cdots m_rm'_r).$$
+Since the ordering on $N$ is compatible with the product and satisfies the condition $1\leq x$ for every $x\in N,$ we have
+$$n\leq n'_0n_1n'_1\cdots n_rn'_r.$$
+Thus 
+$$(m_1\cdots m_r,m'_0m_1m'_1\cdots m_rm'_r)$$
+is a ${\bf V}_1$-pair of $M.$
+\end{example}
+
+Being able to compute the ${\bf V}$-pairs of a finite monoid is stronger than just being able to decide membership in ${\bf V}.$ In fact it is equivalent to the question of deciding {\it {\bf V}-separability.} Rather than discuss separability here, we will simply show how we can decide membership in ${\bf V}$ if we can compute ${\bf V}$-pairs. \marginpar{I'll give the na\"ive proof of this theorem because it's fun, but it is not necessary, since we can prove it more simply using the equivalent profinite definition of {\bf V}-pairs given below. The proof is adapted from Almeida's paper on pointlikes and separation.}
+
+\begin{theorem}
+Let ${\bf V}$ be a variety of ordered finite monoids and let $M$ be an ordered finite monoid.  $M\in {\bf V}$ if and only if for every ${\bf V}$-pair $(m_1,m_2)$ of $M,$ $m_1\leq m_2.$
+\end{theorem}
+
+\begin{proof} First suppose that $M\in {\bf V}$ and let $(m_1,m_2)$ be a {\bf V}-pair of $M.$. The identity map is a relational morphism from $M$ into itself, and thus we have $m_1\leq m_2.$
+
+Conversely, suppose that every {\bf V}-pair $(m_1,m_2)$ of $M$ satisfies $m_1\leq m_2.$ For each pair $(m,m')\in M\times M$ that is {\it not} a {\bf V}-pair,  we can choose a relational morphism $\phi:M\to K\in V$ that witnesses this fact; that is, there is no pair $(n,n')$ in $N$ with $n\in\phi(m),$ $n'\in \phi(m')$ such that $n\leq n'$ unless $(m,m')$ is a {\bf V}-pair.
+
+ Let $\psi:M\to N\in {\bf V}$ be the direct product of these (finitely many) witnesses.  Thus if $m,m'$ are distinct elements of $M,$ we have $\psi(m)\cap \psi(m') = \emptyset$. Suppose not; then any $n$ in the intersection would satisfy $n\leq n$  and thus both $(m,m')$ and $(m',m)$ are {\bf V}-pairs, hence $m\leq m'$ and $m'\leq m,$ so $m=m'.$ 
+ 
+ Thus $\psi^{-1}$ is an ordinary functional morphism from a submonoid of $N$ onto $M.$ Moreover this morphism is order preserving,  because if $\psi^{-1}(n)=n, \psi^{-1}(n') = m',$ then $(m,m')$ is a {\bf V}-pair, and thus $m\leq m'.$ So $M$ is a divisor of $N,$ and hence $M\in{\bf V}.$ \end{proof}
+ 
+ Thus Theorem 1 follows from
+ 
+ \begin{theorem} There is an algorithm that computes, given any $k\geq 0$ and finite monoid $M,$ the set of ${\bf V}_k$-pairs of $M.$
+ \end{theorem}
+
+\subsection{An overview of the principal construction}
+
+ Let {\bf V} be a finite ordered monoid.  We define {\bf Pol(V)} to be the variety of finite ordered monoids generated by the syntactic ordered monoids of languages of the form
+ 
+$$ L_0a_1\cdots a_mL_m,$$
+where $ a_1,\ldots,a_m\in A,$ and where the syntactic ordered monoid of each $L_i$ is in ${\bf V}.$ Let ${\bf W} = {\bf Pol(V)}.$
+
+We will give the details in Section 2.  Here we give a kind of high-level description.  We begin  with a finite monoid $M$ (not necessarily ordered) and construct  a sequence 
+$$M_0, M_1, \ldots $$
+of submonoids of $M\times 2^M.$ The start of the sequence is the monoid
+$$M_0 = \{(m,\{m\}): m \in M\},$$
+which is isomorphic to $M.$ To build $M_{i+1},$ we use the ${\bf V}$-pairs of $M_i.$   We'll say that $(m,m')\in M\times M$ is a {\it pair from} $M_i$ if there is some $(m,P)\in M_i$ such that $m'\in P.$ We will then prove the following properties of the construction.
+\begin{itemize} 
+\item {\it Correctness.} For all $i\geq 0,$ every pair from $M_i$ is a {\bf W}-pair of $M.$
+\item {\it Termination.} The sequence eventually stabilizes in the following sense: Eventually the set of pairs from $M_i$ will equal the set of pairs from $M_{i+1},$ and from that point on, the set of pairs is stable, and the algorithm terminates. (It is not necessarily true that $M_i=M_{i+1}$ at this point, as the sequence of monoids could enter a cycle, but the set of pairs is stable.) \item {\it Completeness.} Every {\bf W}-pair of $M$ is a pair from $M_i,$ where $i$ is chosen large enough so that the sequence stabilizes.
+\end{itemize}
+
+If  we already have an algorithm that computes the ${\bf V}$-pairs of any finite monoid, then this allows us to construct, in turn, the monoids $M_0, M_1,\ldots,$ until the set of pairs in $M_i$ stabilizes and the algorithm terminates. By the correctness and completeness properties, the pairs from $M_{i}$ are precisely the {\bf W}-pairs from $M.$
+
+We thus will have
+
+\begin{theorem}
+Let {\bf V},{\bf W} be varieties of finite ordered monoids as above. Suppose that there is an algorithm for computing the {\bf V}-pairs of any given finite monoid.  Then there is such an algorithm for computing the {\bf W}-pairs.
+\end{theorem}
+
+Let's see why this implies Theorem 4 above. 
+
+Given any finite ordered monoid ${(M,\leq)}$ there is a dual ordered monoid ${(M,\geq)}$ formed by simply reversing the ordering.  This duality extends to varieties of finite ordered monoids:  If {\bf V} is such a variety, then the set {\bf \~V} of duals of the members of {\bf V} is itself a variety of finite ordered monoids.
+
+We then have, for all $k\geq 0,$ 
+$${\bf V}_{k+1} = \text{\bf Pol(\~V}_{k}\text{)}.$$
+
+Furthermore, since ${\bf V}_0$ consists of the trivial monoid alone, the set of ${\bf V}_0$-pairs of any monoid $M$ is $M\times M.$ So Theorem 4 follows from Theorem 5 by induction on $k.$
+
+\subsection{Profinite methods and factorization forests}
+
+While the statement of our main results and the principal construction are all given in elementary terms, the proofs of correctness and completeness rely  on the topological theory of profinite monoids.  This permits us to manipulate infinite sequences of monoids and morphisms as though they were single objects. We will give a relatively non-technical description of this very technical subject, just enough to define the tools that we use. \marginpar{The `relatively non-technical description', a kind of crash course in Profinites for Dummies, is forthcoming, and it is basically what is given in that old Paperman-Straubing draft, where everything is done in terms of convergence of sequences in free monoids.}
+
+
+An important instance of how we use these methods is the treatment of {\bf V}-pairs.  We have defined these based on the behavior of a countably infinite family of morphisms into finite ordered monoids, but we can give an equivalent definition in terms of the free profinite monoid  $\hatastar$ over a finite alphabet $A$: If ${\cal V}$ is a variety of finite ordered monoids and $x,y\in \hatastar,$ then we write $x\leq_{\bf V} y$ if $\theta(x)\leq\theta(y)$ for every morphism from $\hatastar$ into a member of {\bf V}.
+
+\begin{lemma}\label{lemma.vpairsprofinite}
+Let $M$ be a finite monoid, and {\bf V} a variety of finite ordered monoids. Let $A$ be a finite alphabet and $\theta:\hatastar\to M$ an onto morphism. Then  $(m,m')$ is a {\bf V}-pair of $M$ if and only if there exist $x,y\in\hatastar$ with $x\leq_{\bf V} y$ such that $\theta(x)=m, \theta(y)=m'.$
+
+\end{lemma}
+
+This way of defining {\bf V}-pairs makes it appear that the property depends on the alphabet $A$ and the morphism $\theta,$ but the following lemma shows that this is not the case.
+
+  \begin{lemma}
+    Let let $M$ be a finite monoid, and $\theta:A^*\to M,$ $eta:B^*\to M$ be morphisms onto  $M.$  If $(m_1,m_2)\in M\times M$ is a $\V$-pair relative to $\theta,$ it is a $\V$-pair relative to $\eta.$
+    \end{lemma}
+
+When we prove correctness of our construction, we will use a characterization of {\bf Pol(V)} in terms of inequalities of profinite words. (Give credit to Pin and Weil, Place and Zeitoun.)
+ 
+\begin{lemma}\label{lemma.pinweilinequality}
+ Let ${\bf V}$ be a variety of finite ordered monoids, and let ${\bf W}={\bf Pol(V)}.$ Let $x,y$ be profinite words such that $x\leq_{\bf V} y.$ Then
+$$x^{\omega+1}\leq_{\bf W} x^{\omega}yx^{\omega}.$$
+
+\end{lemma}
+
+In fact, the converse is true as well: the variety {\bf W} is defined by these inequalities.  But we will require only the direction that is stated above.
+
+We also require some basic properties of ${\bf V}$-pairs and of the $\leq_{\bf V}$ relation on profinite words; these are all straightforward to prove:
+
+
+    \begin{lemma}\label{lemma.multiplicativity}\
+       \begin{enumerate}
+        \item (Componentwise multiplication) If $(m_1,m_2), (m_1',m_2')$ are $\V$-pairs of $M$ then so is $(m_1m_1',m_2m_2').$
+        \item (Quotient)         Let $\psi:N\to M$ be an onto morphism of finite monoids. This morphism
+        extends componentwise to $\psi:N\times N\to M\times M.$
+        We then have $(m_1,m_2)$ is a $\V$-pair of $M$ if and only if $m_1=\psi(n_1),$ $m_2=\psi(n_2)$ for some ${\bf V}$-pair $(n_1,n_2)$ of $N.$
+        \item (Multiplicativity of $\leq_{\bf V}$) If $x_1,x_2,y_1,y_2\in \hatastar$ with $x_i\leq_{\bf V} y_i$ for $i=1,2,$ then $x_1x_2\leq_{\bf V} y_1y_2$.
+        \item{Preservation of $\leq_{V}$ under morphisms} If $x,y\in\hatastar$ with $x\leq_{\bf V}y$ and $\phi:\widehat{A^*}\to\widehat{B^*}$ is a continuous morphism, then $\phi(x)\leq_{\bf V}\phi(y).$
+    \end{enumerate}
+    \end{lemma}
+
+For the completeness part of the proof, we will use both the profinite characterization of {\bf V}-pairs given in Lemma~\ref{lemma.vpairsprofinite}, and Factorization Forest theorem of Simon, in a form suitable for use with profinite words.
+
+\begin{lemma}\label{lemma.fft}
+Let $A$ be a finite alphabet, and let $\theta:\hat{A^*}\to M$ be a morphism into a finite monoid. There is a constant $K$ depending only on $M,$ and a function $d:\widehat{A^*}\to \{1,\ldots,K\}$ such that for  every $u\in \hat{A^*},$ one of the following holds.
+\begin{itemize}
+\item If $d(u)=0,$ then $u=\epsilon$ or $u\in A.$
+\item If $d(u)>0,$ then there exist $u',u''\in\widehat{A^*}$ with $d(u'),d(u'')<d(u)$ such that either
+\begin{itemize}
+\item $u=u'u'',$ in which case we say that $u$ has {\it binary type}; or
+\item $u=u'vu''$ where $v\in\widehat{A^*}$ and $\theta(u')=\theta(v)=\theta(u'') = e,$ an idempotent of $M,$ in which case $u$ has {\it idempotent type}.
+\end{itemize}
+\end{itemize}
+\end{lemma}
+
+\begin{proof} In the standard statement of the Factorization Forest theorem, we consider only finite words.  The last condition is replaced by 
+$u=u_1\cdots u_r$ where $\theta(u_1)=\theta(u_2)=\cdots=\theta(u_r)=e.$ 
+
+We will say that a profinite word $u$ has depth $k$ if it is the limit of a sequence $u_j$ of finite words of depth no more than $k.$  Every profinite word has a well-defined depth in this sense, because if $u=\lim u_j,$ then it has an infinite subsequence in which every element has depth bounded above by some $k\leq K.$ (This is where we use the crucial fact that no word has depth strictly larger than $K$.
+
+If $u$ has depth 0, then either $u=\lim \epsilon = \epsilon,$ or $u=\lim a = a,$ where $a\in A.$ (Note that a convergent sequence containing empty strings and individual letters must be ultimately constant.)
+
+If $u$ has depth $k>0,$ then $u=\lim u_j,$ where each $u_j$ is a finite word of depth no more than $k.$ There is thus an infinite subsequence consisting of words of binary type of depth no more than $k,$ or of words of idempotent type of depth no more than $k.$ (There might be both kinds of subsequences, in which case we can pick one arbitrarily.)
+
+If $u$ is the limit of a sequence of words of binary type of depth no more than $k,$ then we can write each element of the sequence as $u_1^{(j)}u_2^{(j)},$ where each $u_i^{(j)}$ has depth strictly smaller than $k.$ We can extract a convergent subsequence $\{u_1^{(j_r)}$ from $u_1^{(j)}\}$ and further extract a convergent subsequence from $\{u_2^{(j_r)}\},$ and as a result obtain $u=\lim (u'_ju''_j) = (\lim u'_j) (\lim u''_j)$ where $u'_j$ and $u''_j$ are finite words of depth strictly smaller than $k.$ 
+
+If $u$ is the limit of a sequence $\{u_j\}$ of finite words with idempotent type, then there is an infinite subsequence in which all of the words have the same associated idempotent $e.$ Thus each word in the subsequence factors as 
+$$u'_jv_j^{(1)}\cdots v_j^{(r_j)}u_j''$$
+where 
+$$\theta(u'_j)=\theta(v_j^{(1)})=\cdots = \theta(u''_j)=e$$
+and $u'_j,u''_j,v_j^{(t)}$ all have decomposition depth strictly less than $k.$
+We take the product $v_j$ of all the $v_j^{(t)}$
+and obtain
+$$u = \lim (u'_jvu''_j),$$
+where $\theta(u'_j)=\theta(u''_j)=\theta(v_j)=e.$  We then proceed as in the previous case, and extract a common convergent subsequence from $\{u'_j\}, \{v_j\},$ and $\{u''_j\}.$ To simplify things with the subscripts, we will still denote these subsequences as  $\{u'_j\}, \{v_j\},$ and $\{u''_j\}.$ We then have
+$$u=\lim(u'_jv_ju''_j)=(\lim u_j)(\lim v_j)(\lim u''_j) = u'vu''.$$
+We have $\theta(u')=\theta(\lim u'_j) =\lim \theta(u'_j) = e,$ and likewise for $v$ and $u''.$ We also $d(u'),d(u'')<k,$ as required.
+
+\end{proof}
+
+We will also require the following  result, due to Almeida, Kunc and Klima.
+
+\begin{lemma}\label{lemma.almeida_lemma}
+\begin{enumerate}
+\item
+       Let $\V$ be a variety of ordered monoids such that the corresponding positive variety of languages is closed under concatenation. Let $u,v,w$ be in $\Pro{A}$. 
+       If $uv\leq_\V w$ then there exist  $s,t$ such that
+        $w =st$, 
+        with $u\leq_\V s$
+        and $v\leq_\V t$.
+        
+   \item Let $\V$ be a variety of ordered monoids such that the corresponding positive variety of languages is closed under concatenation. Let $u,v,w$ be in $\Pro{A}$. 
+       If $uav\leq_\V w$ for some $a\in A,$ then there exist  $s,t$ such that
+        $w =sat$, 
+        with $u\leq_\V s$
+        and $v\leq_\V t$.
+\end{enumerate}
+\end{lemma}
+
+
+\subsection{Extensions}
+
+Our main results are somewhat broader than what we have indicated in this summary.  Our decidability results apply to some concatenation hierarchies built on bases other than the empty language; of particular interest is the case of taking level 0 to be the family of group languages. 
+
+The completeness part of the proof works under very general assumptions, and does not depend on the particular details of the construction of the $M_i.$
+
+Finally, the intricate details of the construction make the algorithm for computing ${\bf V}_k$ pairs quite complicated.  In fact, in all examples that we have tested, the algorithm terminates at $M_1.$ We conjecture that this is always the case.
+
+\section{The construction in detail}
+
+We give the details of the construction outlined in 1.4.
+
+Let $M$ be a finite monoid. 
+% We define a partial order on $M\times 2^M$ by setting $(m,E)\preceq (m',E')$ if and only if $m=m'$ and $E\subseteq E'$. $M\times 2^M$ is itself a finite monoid, using the usual element-wise multiplication of subsets of $M.$ 
+
+We write $\pi$ for the canonical morphism $(M\times 2^M)^*$ onto $M\times 2^M$. If $x=(m,E)\in M\times 2^M$ then we write $\pi_{\ell}(x)=m,$ $\pi_r(x)=E,$ and extend $\pi_{\ell}$ and $\pi_r$ to morphisms defined on $(M\times 2^M)^*$. The morphism $\pi$ extends to a continuous morphism $\hat\pi$ from the free profinite monoid $\widehat{(M\times 2^M)^*}$  into $M.$ 
+
+We define a partial order $\preceq$ on $M\times 2^M$ by setting $(m,E)\preceq (m',E')$ if and only if $m=m'$ and $E\subseteq E'.$
+
+This brings up an important distinction that we will need to bear in mind. We sometimes treat $M\times 2^M$   as a finite alphabet (insofar as it generates the free monoid $(M\times 2^M)^*$), and at times as a monoid (when it is used as the codomain of the morphism $\pi$). The same distinction carries over to the submonoids $M_j$ that we define below.  It will always be clear from the context which of the two interpretations is intended, but the reader will have to be attentive to the difference. 
+
+A sequence  $M_0,M_1,\ldots $ of submonoids of $M\times 2^M$ by induction, as follows:  
+$$ E=\begin{cases} E', \text{ if } x^2\neq x\\
+ E' \cup \{\alpha \pi_{\ell}(y)\beta: (x,y) \text{ a } {\bf V}-\text{pair of }  M_i; \alpha,\beta\in E'\},\text{ otherwise }
+ \end{cases}$$
+
+
+For each $i\geq 0$ we define $K_i$ to be the set of maximal elements of $M_i$ under the ordering $\preceq.$
+ 
+We view $K_i$ as a finite alphabet, so that the restriction of $\tl_i$ to $K_i$ extends to a morphism (also denoted $\tl_i$) from $K_i^*$ into $M\times 2^M.$ We define 
+$$M_{i+1}=\tl_i(K_i^*).$$
+That is, $M_{i+1}$ is the submonoid of $M\times 2^M$ generated by $\tl_i(K_i).$ This extends to a morphism 
+$\widehat{\tl_i}:\widehat{K_i^*}$ onto $M_{i+1}.$
+\marginpar{There was a lot of concern in our discussions and in the article drafts about identity elements in these monoids, but so far I'm not seeing any serious issues. The natural way to extend $\tl_i$ to a morphism on the free monoid is to map the empty string to the identity $(1_<,\{1_M\})$ of $M\times 2^M$ and that is the identity of each of the $M_i.$ }
+
+\noindent{\bf Remark.} The restriction to the set $K_i$ of maximal elements is a device to make the completeness proof work.  We could carry out the same construction using all of $M_i$ instead of $K_i,$ and the pairs from $M$ that are constructed would be exactly the same.
+
+We will now proceed to establish the correctness, termination, and completeness properties given in the introduction.
+
+\section{Correctness}
+
+The restrictions of 
+ $\hat\pi$  
+to $\hat{M_i^*}$ and $\hat{K_i^*}$ will still be denoted $\hat\pi.$. 
+
+ If $(x,y)$ is a {\bf V}-pair of $M_i,$ then there are profinite words $u_{xy}\leq_{\bf V} v_{xy}\in \hat{M_i^*}$ witnessing this fact, in the sense that $\pi(u_{xy})=x,\pi(v_{xy})=y.$ (This is Lemma~\ref{lemma.vpairsprofinite}
+ above.)  We pick such a  pair of profinite words for each {\bf V}-pair of $M_i.$  (Observe that we are not required to be able to effectively compute these words: This is not a part of our algorithm, it is just part of the proof that our algorithm is correct.)
+\subsection{Burst maps} 
+Let $i\geq 0.$ For each $x\in K_i$ we define
+
+$$\mathsf{burst}_i(x) = \begin{cases} 
+x, \text{ if } x^2\neq x,\\
+\prod u_{xy}^{\omega +1}, \text{ where the product is over all {\bf V}-pairs } (x,y) \text{ of } M_i, \text{ if } x^2=x
+\end{cases} $$
+Let's pause a moment to consider the types of these objects: $K_i$ is here viewed as a finite alphabet, so $x$ is a single letter, and $\mathsf{burst}_i(x)$ is a profinite word in $\hat{K_i^*}.$ In the case where $x$ is not idempotent, this word is reduced to a single letter. We did not specify the order in which to take the product in the definition of $\mathsf{burst}_i$; we simply choose an arbitrary ordering of these elements. 
+
+We extend $\mathsf{burst}_i$ to a continuous morphism from $\hat{K_i^*}$ to itself, also denoted $\mathsf{burst}_i$.
+
+Observe that for any $u\in \hat{K_i^*},$ 
+$$\hat{\pi}(\mathsf{burst}_i(u))=\hat{\pi}(u).$$
+This equation clearly holds for individual letters of $K_i,$ and extends to a morphism  on $K_i^*$ by multiplication, and then to a continuous $ \hat{K_i^*}$ by continuity.
+
+\subsection{Lift } 
+
+Since $\tl_i:K_i^* \to M_{i+1}$ is a morphism onto $M_{i+1},$ we can define a retract $\mathsf{lift}_i:M_{i+1}\to K_i$ by setting 
+$\mathsf{lift}_i(x)$ to be a word $u\in K_i^*$ such that $\tl_i(u) = m.$ If we view $M_{i+1}$ as a finite alphabet, then this defines $\mathsf{lift}_i$ on letters.  We can then extend this to a continuous morphism, also called $\mathsf{lift}_i,$ from $\hat{M_{i+1}^*}$ to $\widehat{K_i^*}.$
+
+Here is a more explicit description of $\mathsf{lift}_i$:  If $x\in M_{i+1},$ then we choose a factorization of $x$ as 
+$$(m_1,E_1 )\cdots (m_r,E_r ),$$
+where for each $j=1,\ldots,r,$ 
+$$(m,E_j ) = \tl_i(m,E_j'),$$
+as in the definition of $\tl_i.$
+We then set $\mathsf{lift}_i(x)$ to be the word
+$$(m_1,E_1')\cdots (m_r,E_r')$$
+in $K_i^*.$ 
+
+
+ This is then extended to a continuous morphism  from $\hat{M_{i+1}^*}$ to $\hat{K_i^*}.$ It should be clear from this account that $\mathsf{lift}_i$ leaves the left components unchanged in the sense that
+$$\pi_{\ell}(\mathsf{lift}_i(u)) = \pi_{\ell}(u)$$
+for all $u\in \widehat{M_{i+1}^*}.$ 
+
+We now define a morphism 
+$$\tau_i:\hat{M_{i}^*} \to \hat{M_0^*}$$
+by composing all the lifts and bursts:  $\tau_0=\mathsf{burst}_0,$ and for $i>0,$
+$$\tau_{i}=\tau_{i-1}\circ\mathsf{lift}_{i-1}\circ\mathsf{burst}_i.$$
+
+The commutative diagram below shows (almost -- see below) all the relevant morphisms.
+
+\[
+\begin{tikzcd}
+    \widehat{M_0^*}\arrow[d,"\hat{\pi}"'] &
+    \widehat{K_0^*} \arrow[l,"\mathsf{burst}_0"] \arrow[d,"\hat{\pi}"']\arrow[dr, "\widehat{\mathord{\vartriangleright}}_0"] &
+    \widehat{M_1^*} \arrow[l,"\mathsf{lift}_0"] \arrow[d,"\hat{\pi}"'] &
+    \widehat{K_1^*} \arrow[l,"\mathsf{burst}_1"] \arrow[d,"\hat{\pi}"']&
+    \dots
+     \widehat{M_i^*} \arrow[d,"\hat{\pi}"'] &
+        \widehat{K_i^*} \arrow[l,"\mathsf{burst}_i"] \arrow[d,"\hat{\pi}"'] \arrow[dr, "\widehat{\mathord{\vartriangleright}}_i"] &
+         \widehat{M_{i+1}^*} \arrow[l,"\mathsf{lift}_i"] \arrow[d,"\hat{\pi}"'] &
+         \dots  \\
+     M_0 &
+    M_0  \arrow[l,"{\bf id}_{M_0}"]&
+    M_1 &
+    M_1  \arrow[l,"{\bf id}_{M_1}"]&
+     \dots 
+    M_i & 
+    M_i  \arrow[l,"{\bf id}_{M_i}"]& 
+    M_{i+1}&
+    \dots
+    \arrow[ bend right=30, looseness=1.2,  "\tau_i"', from=1-6, to=1-1]
+    \arrow[bend right=20, looseness=1.2,"\tau_1", from=1-4, to=1-1]
+\end{tikzcd}
+\]
+
+\noindent{\it The left components go along for the ride.} The commuting arrows summarize almost all of the properties that we want to use, but we should stress one more property that we will use repeatedly: If there were not a risk of a too-cluttered diagram, then it  should  really contain a third row of objects, all of them labeled $M,$ joined with arrows from right to left labeled ${\bf id}_M,$ and vertical arrows from the second to the third row all labeled $\pi_{\ell}.$ The point is that in the construction of the maps $\mathsf{burst}_i,\mathsf{lift}_i,$ and their compositions $\tau_i,$ the left-hand coordinates are never altered, in the sense that when we map to an instance of $M$ in the third row by whatever path is available in this larger diagram, we will always land on the same element. In particular, if one path from a profinite word in the top row to an occurrence of $M_i$ in the second row, produces an element $(m,E)$ of $M_i,$ then another path that begins at the same element and ends at $M_0,$ will produce an element $(m,\{m\}).$ We will often refer to this property as `preservation of left components'.
+
+\subsection{The Correctness Lemma}
+
+The stage is now set to show that the pairs from each $M_i$ are {\bf W}-pairs of $M.$ We'll prove a slightly stronger result.
+
+\begin{lemma}\label{lemma.correctness} Let $i\geq 0.$ Let $u\in \hat{K_{i}^*}.$  Let $(m,F)=\widehat{\tl_i}(u)\in M_{i+1}$ and let $m'\in F.$ Then there exists $v\in \widehat{M_{0}^*}$ such that $\tau_i(u)\leq_{\bf W} v$ and $\hat\pi(v)=(m',\{m'\}).$
+
+\end{lemma}
+
+Before we turn to the proof of this lemma, let's see how it implies our correctness claim.
+\begin{corollary}
+Let $i\geq 0,$ and let $(m,m')$ be a pair from $M_i.$ Then $(m,m')$ is a {\bf W}-pair of $M.$
+\end{corollary}
+
+\begin{proof} If $i=0,$ then $m=m'$ and $(m,m')$ is a {\bf W}-pair trivially.
+
+If $i>0,$ then $m'\in F$ for some $F$ with $(m,F)\in M_i.$ We then have $(m,F)=\widehat{\tl_{i-1}}(u)$ for some $u\in \widehat{M_{i-1}}^*$. As we observed,  this implies in particular that $\hat\pi_{\ell}(u)= m.$  Applying the correctness lemma to $u$ gives $v\in \widehat{M_0^*}$ such that $\tau_{i-1}(u)\leq_{\bf W} v$ and $\hat\pi(v)=(m',\{m'\}).$ Since  the $\mathsf{burst}$ and $\mathsf{lift}$ maps preserve the left-hand components of the images under $\hat\pi,$ we get $\hat\pi(\tau_{i-1}(u))= (m,\{m\}).$ Thus $((m,\{m\}),(m',\{m'\}))$ is a {\bf W}-pair of $M_0,$ so under the obvious isomorphism, $(m,m')$ is a {\bf W}-pair of $M.$
+\end{proof} 
+
+
+
+
+We first show that one can  reduce to the case where $u$ is a single letter of $K_i$:
+ 
+\begin{lemma}\label{lemma.correctness_reduction}  Let $i\geq 0.$ Suppose that the Lemma~\ref{lemma.correctness} holds for all $u\in K_i.$ Then it holds for all $u\in\widehat{K_i^*}.$
+\end{lemma}
+
+\begin{proof} We first consider the case where $u$ is a finite word over $K_i,$ so that 
+$$u=(m_1,E_1)\cdots (m_r,E_r),$$
+where each $(m_i,E_i)$ is in $K_i$  and the product is taken in $K_i^*.$ Then 
+$$(m,F)=\widehat{\tl_i}(u)=(m_1,F_1)\cdots (m_r,F_r),$$
+where the product is taken in $M_{i+1},$ and where $(m_j,F_j)=\widehat{\tl_j}(m,E_j)$ for each $j.$ Thus $m'=m_1'\cdots m_r'$ where $m_j'\in F_j$ for each $j$ Applying Lemma~\ref{lemma.correctness} to each $(m_j,E_j)$ gives profinite words $v_1,\cdots, v_r\in\widehat{M_0^*}$ such that
+$$\hat\pi(v_j)=(m'_j,\{m_j\})$$
+and
+$$\tau_{j}(m_i,E_i) \leq_{\bf W} v_j,$$
+for all $j.$ 
+We set $v=v_1\cdots v_r$ and obtain the desired result by multiplicativity.
+
+If $u$ is a profinite word, then we have $u=\lim u_j$ for finite words $u_j\in K_i^*.$ Let $(m,F)=\widehat{\tl_i}(u),$  with $m'\in F.$ Since $M_{i+1}$ is finite, we have 
+$(m,F)=\widehat{\tl_i}(u_j)$ for all sufficiently large $j.$ Applying the lemma for finite words over $K_i,$ we find profinite words $v_j\in \widehat{M_0^*}$ such that 
+$$\hat\pi(v_j)=(m',\{m'\})$$
+for sufficiently large $j,$ and
+$$\tau_i(u_j)\leq_{\bf W} v_j$$
+for all $j$.  By sequential compactness, the sequence $\{v_j\}$ has a convergent subsequence.  Letting $v$ be the limit of this subsequence, we obtain the desired result by continuity of $\tau_i$ and of the ordering $\leq_{\bf W}.$
+\end{proof}
+
+%\begin{lemma} Let $i\geq .$ Suppose that the conclusion of  Lemma~\ref{lemma.correctness} holds for all $u\in M_i.$ Then it holds for all $u\in \widehat{M_i^*}.
+%\end{lemma}
+%
+%\begin{proof} first let $u$ be a finite word in $M_i^*.$ If $u=\epsilon$ is the empty string, then $\hat\pi(u)=(1_M,\{1_M\}).$ It so we can take $v=\epsilon\in M_0^*$ and the conclusion of the lemma holds, because $m=m'=1_M.$ If $u$ is a finite nonempty word 
+%$$(m_1,E_1)\cdots (m_k,E_k),$$
+%then $m=m_1\cdots m_k$ and $m'=m_1'\cdots m_k',$ where for each $j,$ $m_j\in E_j.$ Since the lemma is presumed to hold for single letters, for each $j=1,\ldots,k$ we have $v_j\in M_0^*$ such that 
+%$$\tau_i(m_j,E_j) \leq_{\bf W} v_j,$$
+%and $\hatpi(v_j) = (m'_j,\{m'_j\}).$ By Theorem x ($\leq_{\bf W}$-ordering respects multiplication in free monoid), we obtain the desired result with $v=v_1\cdots v_k.$ If $u=\lim u_k$ is the limit of a sequence of finite words, then for each $k$ there exists $v_j\in M_0^*$....
+%\end{proof}
+
+\begin{proof}[of Lemma~\ref{lemma.correctness}]
+
+The proof is by induction on $i.$
+
+\noindent{\it Base case: $i=0$} By Lemma~\ref{lemma.correctness_reduction}, it is sufficient to consider the case where $u=x$ is a single letter $(m,\{m\}).$ Let $(m,F)=\tl_0(m,\{m\})$ and let $m'\in F.$ If $m'=m$ (so that $m'$ is not a new element that was adjoined to $\{m\}$ in the construction of $M_1$) then we can choose $v=\mathsf{burst}_0(x)=\tau_0(x).$ Since $\tau_0$ preserves left components under $\hat\pi,$  we get $\hat\pi(v)=(m,\{m\})=(m',\{m'\}).$
+
+
+If $m'\neq m,$ then $m$ is idempotent, and $m'$ was adjoined in the construction of $M_1$ Thus $m'=mnm$ where $(m,n)$ is a {\bf V}-pair of $M$ (or, more precisely, but equivalently, $((m,\{m\})\, (n,\{n\}))$ is a {\bf V}-pair of $M_0$). We thus have $u_{mn}, v_{mn} \in \widehat{M_0^*}$ with $u_{mn}\leq_{\bf V} v_{mn},$ and $\hat\pi(u_{mn})=m, \hat\pi(v_{mn})=n.$ We then have, by Lemma~\ref{lemma.pinweilinequality}
+$$\tau_0(x)=\mathsf{burst}_0(x)=pu_{mn}^{\omega+1}q\leq_{\bf W} pu_{mn}^{\omega}v_{mn}u_{mn}^{\omega}q,$$
+where $p,q\in \widehat{M_0^*}$ are products of the other $u_{xy}$ that make up the burst map. All of these map to the idempotent $(m,\{m\})$ under $\hat\pi,$ so if we take $v=pu_{mn}^{\omega}v_{mn}u_{mn}^{\omega}q,$ we have $\tau_0(x)\leq_{\bf W} v,$ and $\hat\pi(v)=(mnm,\{mnm\})=(m',\{m'\}),$ as required.
+
+\noindent {\it Inductive step.} Let $i>0,$ and assume that the Lemma holds for $i-1.$ Again, by Lemma~\ref{lemma.correctness_reduction}, it suffices to prove the result in the case where $u=x$ is a single letter $(m,E)$ of $K_i.$  
+
+Let $(m,F)=\widehat{\tl_i}(m,E),$ and let $m'\in F.$ 
+
+Suppose first that we already have $m'\in E.$ Then $u'=\mathsf{lift}_{i-1}\circ\mathsf{burst}_i(x)$ and $\hat\pi(\widehat{\tl_i}(u'))=\hat\pi(\mathsf{burst}_i(x))=\hat\pi(x)=(m,E).$ Thus we can apply the inductive hypothesis to $u'$ and $m'\in E$ and obtain $v\in\widehat{M_0^*}$ such that 
+$$\tau_{i}(u)=\tau_{i-1}(u')\leq_{\bf W} v$$
+and $\hat\pi(v) = (m',\{m'\}),$ as required.
+
+The remaining case is where $m'$ is one of the new elements adjoined in the construction of $M_i$ from $M_{i-1}.$ We thus have 
+$$m'=\alpha n \beta$$
+where $\alpha,\beta\in E,$ and $n=\pi_{\ell}(y)$ for some $y\in M_i$ such that $(x,y)$ is a {\bf V}-pair of $M_i.$ We have, by Lemma~\ref{lemma.pinweilinequality},
+
+$$\mathsf{burst}_i(x)=pu_{xy}^{\omega+1}q \leq_{\bf W} u_{xy}^{\omega}v_{xy}u_{xy}^{\omega},$$
+where $p,q\in \widehat{M_i^*}$ are products of the other $u_{xy'}$ that make up the burst map. Since $x$ is idempotent, $p,q$ and $u_{xy}$ all map to $x$ under $\hat\pi.$ Let $u'=\mathsf{lift}_{i-1}(pu_{xy}^{\omega})$ and $u''=\mathsf{lift}_{i-1}(u_{xy}^{\omega}q).$ We have $\widehat{\tl_i}(u')=\hat\pi(pu_{xy}^{\omega})=(m,E),$ and likewise $\widehat{\tl_i}(u'')=(m,E),$ so we can apply the inductive hypothesis to both $u'$ and $u'',$ using $\alpha$ in place of $m'$ in the first instance, and $\beta$ in place of $m'$ in the second. 
+
+There thus exist $v_{\alpha},v_{\beta} \in \widehat{M_0^*}$ such that $\hat\pi(v_{\alpha})=(\alpha,\{\alpha\}),$ $\hat\pi(v_{\beta})=(\beta,\{\beta\}),$ and
+$$\tau_{i-1}(u')\leq_{\bf W} v_{\alpha},\tau_{i-1}(u'')\leq_{\bf W} v_{\beta}.$$
+We then have (applying Lemma~\ref{lemma.multiplicativity} at several junctures)
+
+\begin{eqnarray*}
+\tau_i(x) &=& \tau_{i-1}(\mathsf{lift}_{i-1}\circ\mathsf{burst}_i(x))\\
+	&=& \tau_{i-1} (\mathsf{lift}_{i-1}(pu_{xy}^{\omega+1}q) \\
+	&\leq_{\bf W} & \tau_{i-1}(u')\cdot\tau_{i-1}(\mathsf{lift}_{i-1}(v_{xy}))\cdot\tau_{i-1}(u'')\\
+	&\leq_{\bf W}& v_{\alpha}\cdot \tau_{i-1}(\mathsf{lift}_{i-1}(v_{xy})) \cdot v_{\beta}.
+\end{eqnarray*}
+
+We have $\hat\pi_{\ell}(v_{xy})=n,$ so by preservation of left components, 
+$$\hat\pi( \tau_{i-1}(\mathsf{lift}_{i-1}(v_{xy}))=(n,\{n\}).$$
+Taking 
+$$v=v_{\alpha}\cdot \tau_{i-1}(\mathsf{lift}_{i-1}(v_{xy}))\cdot v_{\beta}$$
+then gives $$\hat\pi(v) = (\alpha n\beta,\{\alpha n\beta\}) = (m',\{m'\}),$$
+which completes the proof.
+  \end{proof} 
+
+\subsection{Completeness}
+
+Since $M\times 2^M$ is finite, and since the the submonoid $M_{i+1}$ is completely determined by $M_i,$  the sequence of submonoids $M_0,M_1,\ldots,$ eventually enters a loop: There are $s,t$ such that $M_{s'+t} = M_{s'}$ for all $s'\geq s.$ We will prove a stronger result about termination of this sequence.
+
+\begin{lemma}\label{lemma.termination}  For $s$ sufficiently large, $M_s=M_{s+1},$ and ${\tl_s}$ is the identity on $M_s\backslash\{1_{M_s}\}.$ 
+\end{lemma} 
+
+\begin{proof} Choose $s$ large enough so that $M_{s'+t} = M_{s'}$ for all $s'\geq s.$ Let $x=(m,E)\in K_s.$ Then $y^{(1)}={\tl_s}(x)$ is an element of $M_{s+1},$ with $x\preceq y^{(1)},$ and as such there exists a maximal element $x^{(1)}$ of $M_{s+1}$ such that $y^{(1)}\preceq x^{(1)}.$. Since $x^{(1)}\in K_{s+1},$ we can repeat the process for $t$ steps, producing a sequence of elements 
+$$x\preceq y^{(1)}\preceq x^{(1)} \preceq y^{(2)} \preceq \cdots \preceq x^{(t)}\in K_{s+t}=K_s.$$
+By maximality, all of these elements are equal. In particular, $K_s\subseteq \tl_s(K_s),$ but since $|\tl_s(K_s)|\leq |K_s|,$ since $\tl_s$ is a function, we get $K_s=\tl_s(K_s).$ Since $M_s$ is generated by the elements $\tl_s(K_s),$ this shows $M_{s+1}$ is a submonoid of $M_s.$ But the same reasoning can be applied starting from any monoid $M_{s'}$ in the loop, all of these monoids are equal and  $\tl_s$ is the identity on $K_s.$ 
+
+We now prove the stronger claim that $\tl_i$ is  the identity when applied to arbitrary non-identity elements of $M_s.$ If $x\in M_s,$ then since $M_s=M_{s+1} ,$ $x=\tl_s(x_1)\cdots \tl_s(x_r)$ where for each $j,$ $x_j\in K_s.$ We then have
+$$\tl_s(x)=\tl_s(x_1)\cdots\tl_s(x_r)=\tl_s(\tl_s(x_1))\cdots \tl_s(\tl_s(x_r))=\tl_s(\tl_s(x_1)\cdots \tl_s(x_r))=\tl_s(x).$$
+\end{proof}
+
+ 
+
+We will write $M_{\infty}, K_{\infty}, \tl_{\infty}$ for $M_s,K_s,\tl_s$ constructed as in the proof above.
+
+\noindent{\bf Remark.} {\it Pseudo-identity elements.}  The identity element of $M_{\infty}$ is $1_{M_{\infty}}=(1_M,\{1_M\}),$ which is not fixed by $\tl_{\infty}.$ However $(1_M,\{1_M\})\preceq (1_M,I)\in K_{\infty},$ where this is the maximal element of $M_{\infty}$ dominating $1_{M_{\infty}}.$ We then have for any $(m,F)\in K_{\infty},$
+$$(1_M,I)(m,F)=(m,F'),$$
+but since $1_M\in I,$ $F\subseteq F',$ so by maximality, $F=F'.$ We get the same result when we multiply by $(1_M,I)$ on the right, thus
+$$(1_M,I)x=x(1_M,I)=x$$
+for all $x\in K_{\infty},$ and thus for all $m\in M_{\infty}\backslash\{1_{M_{\infty}}.$
+
+We now establish the completeness of the construction:  
+
+\begin{lemma} \label{lemma.completeness} Every {\bf W}-pair of $M$ is a pair from $M_{\infty}.$
+\end{lemma} 
+
+We will prove a somewhat stronger statement: 
+
+\begin{lemma}\label{lemma.completeness2}
+Let $u,v\in \widehat{K_{\infty}^*}$ with $u\leq_{\bf W} v,$ with $u\neq \epsilon.$ Then $\hat\pi_{\ell}(v)\in\hat\pi_r(u).$
+\end{lemma}
+
+Let's first see how this implies the completeness result.
+
+\begin{proof}[ of Lemma~\ref{lemma.completeness} assuming Lemma~\ref{lemma.completeness2}] 
+Suppose that $(m,m')$ is a ${\bf W}$-pair of $M.$ Then since $\pi_{\ell}:\widehat{K_{\infty}^*}\to M$ is a morphism onto $M,$ there exist $u,v\in \widehat{K_{\infty}^*}$ with $u\leq_{\bf W} v,$ $\pi(u)=(,E)m,$ and  $\pi(v)=(m',F).$ As long as $u$ is not the empty string $\epsilon$, the lemma then says that   $m'\in E,$  thus $(m,m')$ is a pair from $M_{\infty}.$ 
+
+We need to treat the case where $u=\epsilon$ separately. (Note that this does not depend on Lemma~\ref{lemma.completeness2}.) In this case  we have $m=1_M.$ We also have  $(\hat\pi_{\ell}(u),\hat\pi_{\ell}(v)) = ((1_M,\{1_M\}),(m',F))$ is a {\bf V}-pair of $M_{\infty},$ since it is a ${\bf W}$-pair, and because ${\bf V}\subseteq {\bf W}.$  We now look at 
+$(1_M,I) =\tl_{\infty}(1_M,I).$ Since $1_M\in I$ and $(1_M,I)$ is idempotent, we obtain $m'=1_Mm'1_M\in I.$ So in this case as well, $(m,m')$ is a pair from $M_{\infty}.$
+
+\end{proof}
+
+\begin{proof}[of Lemma~\ref{lemma.completeness2}]
+We apply the profinite version of the Factorization Forest Theorem (Lemma~\ref{lemma.fft}), and argue by induction on the decomposition depth $d(u)$ of $u.$
+
+If $u$ has decomposition depth 0, then $u$ is a letter $x\in K_{\infty}$ (since we are excluding the case $u=\epsilon$). We  write $u=\epsilon x \epsilon.$ Since $u\leq{\bf W} v,$ and since $x$ is a letter of $K_{\infty},$ we can apply the second part of Lemma~\ref{lemma.almeida_lemma}: There is a factorization $v=v_1xv_2$ where $\epsilon\leq_{\bf W} v_i$ for $i=1,2.$  In the proof of Lemma~\ref{lemma.completeness} we showed directly that in this case $\hat\pi_{\ell}(v_1),\hat\pi_{\ell}(v_2)\in I,$ where $(1_M,I)$ is the pseudo-identity element described above. We have
+$$\hat\pi(x)=(1_M,I)x(1,M_I)$$
+so that 
+$$\hat\pi_{\ell}(v)=\hat\pi_{\ell}(v_1)\hat\pi_{\ell}(x)\hat\pi_{\ell}(v_2) \in I\cdot \hat\pi_r(x)\cdot I=\hat\pi_r(x).$$
+
+\bigskip
+
+If $u$ has positive decomposition depth, then it either has binary or idempotent type.  If it has binary type, then
+$u=u_1u_2,$ where $u_1,u_2$ have strictly smaller decomposition depth. We apply the first part of Lemma~\ref{lemma.almeida_lemma} and obtain a factorization $v=v_1v_2$ with $u_i\leq_{\bf W} v_i$ for $i=1,2.$ By the inductive hypothesis, $\hat\pi_{\ell}(v_i)\in \hat\pi_r(u_i)$ for $i=1,2.$ Since this property is preserved under multiplication, $\hat\pi_{\ell}(v)\in\hat\pi_{\ell}(u).$ 
+
+\bigskip
+
+Finally, suppose that $u$ has idempotent type. Then $u=u_1u'u_2$ where $\hat\pi(u_1)=\hat\pi(u')=\hat\pi(u_2)=(m,E),$ an idempotent of $M_{\infty}.$ We apply the first part of Lemma~\ref{lemma.almeida_lemma} twice in succession and obtain a factorization $v=v_1v'v_2,$ with $u_i\leq_{\bf W} v_i$ for $i=1,2,$ and $u'\leq_{\bf W} v'.$ Since ${\bf V}\subseteq {\bf W},$ we have $u'\leq_{\bf V} v'.$ Let
+By the inductive hypothesis, $E$ contains both $\hat\pi_{\ell}(v_1)$ and $\hat\pi_{\ell}(v_2).$ Since $((m,E),\hat\pi(v'))$ is a ${\bf V}$-pair of $M_{\infty},$ and since $\tl_{\infty}(m,E)=(m,E)$ (by Lemma~\ref{lemma.termination}), $E$ contains $\hat\pi_{\ell}(v_1)\hat\pi_{\ell}(v')\hat\pi_{\ell}(v_2)=\hat\pi_{\ell}(v),$ completing the proof.
+\end{proof}
+\end{document}
