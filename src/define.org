@@ -339,7 +339,7 @@ I want to nest statements neatly.
   \usepackage{ifdraft}
   \usepackage{tikz}
   \usetikzlibrary{calc}
-  \usepackage[framemethod=tikz]{mdframed}
+  %\usepackage[framemethod=tikz]{mdframed}
   \usepackage{lineno}
 
   \ifdraft{
@@ -352,27 +352,39 @@ I want to nest statements neatly.
     {}
   }
 
-  \surroundwithmdframed[%
-    singleextra={%
-      \draw ($(O)+(3pt,0)$) -- (O) -- (P -| O) -- +(3pt, 0);
-    },
-    firstextra={%
-      \draw  (O) -- (P -| O) -- +(3pt, 0);
-    },
-    middleextra={
-      \draw (O) -- (P -| O);
-    },
-    secondextra={
-      \draw ($(O)+(3pt,0)$) -- (O) -- (P -| O);
-    },
-    hidealllines=true,
-    innerrightmargin=0pt,
-    innerleftmargin=6pt,
-    skipabove=\topsep,
-    skipbelow=0pt,
-    innertopmargin=0pt,
-    innerbottommargin=0pt]
-    {nest}
+  \usepackage[most]{tcolorbox}
+
+  \tcolorboxenvironment{nest}{% 
+    blanker, breakable, 
+    before skip=10pt,after skip=10pt,
+    left=3mm,
+    overlay={\draw ([xshift=3pt]frame.north west) -- (frame.north west) -- (frame.south west) -- +(3pt, 0);},
+    overlay first={\draw ([xshift=3pt]frame.north west) -- (frame.north west) -- (frame.south west);},
+    overlay middle={\draw (frame.north west) -- (frame.south west);},
+    overlay last={\draw (frame.north west) -- (frame.south west) -- +(3pt, 0);},
+    }
+
+  %% \surroundwithmdframed[%
+  %%   singleextra={%
+  %%     \draw ($(O)+(3pt,0)$) -- (O) -- (P -| O) -- +(3pt, 0);
+  %%   },
+  %%   firstextra={%
+  %%     \draw  (O) -- (P -| O) -- +(3pt, 0);
+  %%   },
+  %%   middleextra={
+  %%     \draw (O) -- (P -| O);
+  %%   },
+  %%   secondextra={
+  %%     \draw ($(O)+(3pt,0)$) -- (O) -- (P -| O);
+  %%   },
+  %%   hidealllines=true,
+  %%   innerrightmargin=0pt,
+  %%   innerleftmargin=6pt,
+  %%   skipabove=\topsep,
+  %%   skipbelow=0pt,
+  %%   innertopmargin=0pt,
+  %%   innerbottommargin=0pt]
+  %%   {nest}
 
 
   %\renewenvironment{nest}{}{}

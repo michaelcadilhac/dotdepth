@@ -8,7 +8,7 @@
 \usepackage{contour}
 
 % \newcommand\hl{\bgroup\markoverwith
-%   {\textcolor{black!80}{\rule[-.5ex]{.1pt}{2.5ex}}}\ULon}
+% {\textcolor{black!80}{\rule[-.5ex]{.1pt}{2.5ex}}}\ULon}
 
 \usepackage{stmaryrd}
 \usepackage{amsmath,amsthm}
@@ -30,16 +30,16 @@
 \FXRegisterAuthor{hs}{hsc}{HSC}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
 
-\title{A Stab at the Dot-Depth Hierarchy}
+\title{The Alternation Hierarchy of First-Order Logic over Words is Decidable}
 
-\author{Corentin Barloy}{Universit\'ee de Lille, France}{barloy@uni-lille.fr}{}{}
+\author{Corentin Barloy}{Bochum University, Germany}{corentin.barloy@ruhr-uni-bochum.de}{https://orcid.org/0000-0001-5420-8761}{}
 
 \author{Michaël Cadilhac}{DePaul University, USA}{michael@cadilhac.name}{https://orcid.org/0000-0001-9828-9129}{}
 
 \author{Charles Paperman}{Universit\'ee de Lille,
-  France}{paperman@uni-lille.fr}{}{}
+  France}{charles.paperman@univ-lille.fr}{https://orcid.org/0000-0002-6658-5238}{}
 
-\author{Howard Straubing}{Boston College, USA}{straubing@bc.edu}{}{}
+\author{Howard Straubing}{Boston College, USA}{howard.straubing@bc.edu}{https://orcid.org/0000-0002-2939-2410}{}
 
 \authorrunning{C. Barloy, M. Cadilhac, C. Paperman, H. Straubing}
 
@@ -48,7 +48,17 @@
 \maketitle
 
 \begin{abstract}
-  We make an attempt at improving a thing or two from the literature.
+  We show that for any \(i > 0\), it is decidable, given a regular language,
+  whether it is expressible in the \(\Sigma_i\) fragment of first-order logic FO[<].
+  This settles a question open since the 1970s.  Our main technical result
+  relies on the notion of \emph{polynomial closure} of a class of languages: we
+  show that if a class of regular languages with some closure properties
+  (namely, a positive variety) has a decidable separation problem, then so does
+  its polynomial closure.
+
+  Immediate corollaries include the decidability of the group-based
+  concatenation hierarchy and an alternative algorithm for deciding whether a
+  regular language belongs to FO[<].
 \end{abstract}
 
 \label{toc}
@@ -68,7 +78,7 @@
 }
 
 \def\pol{\mathrm{Pol}}
-\def\polV{{\ensuremath{\pol(\cV)}}}
+\def\polV{{\ensuremath{\pol(\bV)}}}
 \def\bar{\overline}
 \def\@hp{\hat{\pi}}
 \def\@hpu_#1{\hat{\pi_{#1}}}
@@ -105,342 +115,74 @@
 \def\downset{\mathord{\downarrow}}
 \def\upset{\mathord{\uparrow}}
 
-\section{Equations for the polynomial closure}
+\section*{Assumptions on the reader}
 
-\subsection{Profinite lemma}
+This draft assumes that the reader has a certain amount of knowledge about the
+objects at play.  We assume familiarity with the concepts of positive varieties,
+profinite inequalities, the notation \(u \leq_\cV v\), and the concept of \bV_pairs of a
+monoid (i.e., the projections of all \((u, v) \in \hat{A^*}\times \hat{A^*}\) such that
+\(u \leq_\cV v\).
 
-\textbf{OPTION 1: All in one.}
+\section*{Structure of the proof}
 
-\begin{lemma}\label{concat+1}
-  Assume that \(px^{\omega+1} q = u_1 \cdots u_n\) for some profinite words
-  \(p, x, q, u_1, \ldots, u_n\).  There are \(i \geq 1\) and profinite words
-  \(\alpha, \beta\) such that:
-  \begin{compactenum}
-  \item \(px^\omega = u_1\cdots u_{i-1} \alpha\),
-  \item \(\alpha x^{\omega+1} \beta = u_i\),
-  \item \(x^\omega q = \beta u_{i+1} \cdots u_n\).
-  \end{compactenum}
+The table of contents should give away the structure of the proof, but we make
+the outline explicit here.  The goal of this proof is to compute the \polV_pairs
+of a monoid \(M\), provided that we know how to compute the \bV_pairs of any
+monoid.
+\begin{itemize}
+\item In \Cref{sec:defs}, we lay out two novel definitions: We will consider
+  \emph{relational expansions} of \(M\), which are finite monoids that contain
+  \(M\) and some extra information.  We can extract a ``\emph{graph}'' from a
+  relational expansion, which is a subset of \(M \times M\).  We say that a
+  relational expansion is \polV_correct if its graph contains only \polV_pairs
+  of \(M\).  We say that a relational expansion is \bV_complete if it satisfies a
+  technical condition presented therein.
+\item In \Cref{sec:completeness}, we justify the name ``complete'' by showing
+  that if a relational expansion is \bV_complete, then its graph contains all the
+  \bW_pairs of \(M\), for any \(\bW \supseteq \bV\).  From this point on, our goal is to
+  construct a \bV_complete, \polV_correct relational expansion of \(M\): its graph
+  is \emph{exactly} the set of \polV_pairs of \(M\).
+\item In \Cref{sec:construction}, we provide an infinite family of relational
+  expansions of \(M\).
+\item In \Cref{sec:stability}, we show that this sequence stabilizes to a
+  \bV_complete relational expansion, named \(M_\infty\).
+\item In \Cref{sec:correctness}, we show that \(M_\infty\) is \polV_correct.
+\end{itemize}
+
+\section{\bV_complete and \bW_correct relational expansions}\label{sec:defs}
+
+\begin{definition}
+  A monoid \(N\) is a \emph{relational expansion} of another monoid \(M\) if there
+  is a pair \((\eta, \rho)\) with \(\eta\) a surjective morphism from \(N\) to
+  \(M\), \(\rho\) a relational morphism from \(N\) to \(M\), and for any
+  \(x \in N\), \(\eta(x) \in \rho(x)\).  The \emph{graph} of \(N\) is the set
+  \(\{(\eta(x), m) \mid x \in N \land m \in \rho(x)\}\).
+\end{definition}
+
+\begin{definition}
+  A relational expansion \(N\) of \(M\) is \bV_complete if for any \((x, y)\) a
+  \bV_pair of \(N\) with \(x^2 = x\) and any \(\alpha, \beta \in \rho(x)\), we have that
+  \(\alpha\eta(y)\beta \in \rho(x)\).
+
+  A relational expansion \(N\) of \(M\) is \bW_correct if its graph contains only
+  \bW_pairs of \(M\).
+\end{definition}
+
+\section{The graph of a \bV_complete expansion contains all the \bW_pairs
+  of the original monoid, for any \(\bW \supseteq \bV\)}\label{sec:completeness}
+
+To show the claimed result, we will rely on this profinite lemma due to Almeida,
+Klima, and Kunc:
+\begin{lemma}\label{almeida}
+  Let \(\bW\) be a concatenation-closed variety of finite ordered monoids. Let
+  \(u,v \in \hat{A^*}\) with \(u\leq_\bW v\).  Suppose that there are
+  \(u',u'' \in \hat{A^*}\) with \(u=u'\ell u''\) and
+  \(\ell \in A \cup \{\eps\}\).  Then there exist \(v',v'' \in \hat{A^*}\) such that
+  \(v=v'av''\) with \(u'\leq_\bV v', u''\leq_\bV v''\).
 \end{lemma}
-\begin{proof}
-  This is shown by induction on \(n\).
 
-  If \(n = 1\), then \(px^{\omega+1} q = u_1\).  We let \(i := 1\),
-  \(\alpha:=px^\omega\), \(\beta := x^\omega q\), and we indeed have that
-  \(\alpha x^{\omega+1} \beta = px^\omega \cdot x^{\omega+1} \cdot x^\omega q = px^{\omega+1} q = u_1\).
-
-  For \(n > 1\), we have \(px^{\omega+1} q = u_1\cdots u_n\).  Writing
-  \(u'_{n-1} = u_{n-1}u_n\) and applying the induction hypothesis on the
-  decomposition
-  \((px)x^{\omega+1} (x^{\omega-1} q) = u_1\cdots u_{n-2}u_{n-1}'\), we obtain
-  \(i', \alpha', \beta'\) with the properties of the lemma.  If \(i' < n - 1\) then we set
-  \(i := i'\), \(\alpha := \alpha' x^{\omega-1}\), and \(\beta := x \beta'\) and we indeed get:
-  \begin{compactenum}
-  \item \(px^\omega = (px)x^\omega x^{\omega-1} = u_1\cdots u_{i-1} \alpha' x^{\omega-1} = u_1\cdots u_{i-1} \alpha\),
-  \item \(\alpha x^{\omega+1} \beta = u_i = \alpha' x^{\omega-1} x^{\omega + 1} x \beta' = \alpha' x^{\omega+1} \beta' = u_i\),
-  \item \(x^\omega q = x x^\omega (x^{\omega-1} q) = x \beta' u_{i+1} \cdots u_n = \beta u_{i+1} \cdots u_n\).
-  \end{compactenum}
-
-  If \(i' = n - 1\), then we have:
-  \[\alpha' x^{\omega+1} \beta' = u_{n-1}' = u_{n-1} u_n,\]
-  and so in particular \(u_{n-1}u_n = (\alpha' x^\omega)(x^{\omega+1}\beta')\).  By equidivisibility,
-  we get that either:
-  \begin{compactitem}
-  \item \(u_{n-1} = \alpha'x^\omega \beta\) for some profinite word
-    \(\beta\) such that \(\beta u_n = x^{\omega+1} \beta'\).  In this case, we set
-    \(i := n - 1\) and \(\alpha := \alpha'x^{\omega-1}\).  We have then:
-    \begin{compactenum}
-    \item \(px^\omega = (px)x^\omega x^{\omega-1} = u_1\cdots u_{n-2}\alpha' x^{\omega - 1} = u_1\cdots u_{n-2} \alpha\),
-    \item \(\alpha x^{\omega+1} \beta = \alpha'x^{\omega-1}x^{\omega+1}\beta = \alpha'x^\omega\beta = u_{n-1}\),
-    \item \(x^\omega q = x^{\omega+1}x^\omega (x^{\omega-1} q) = x^{\omega+1} \beta' = \beta u_n\).
-    \end{compactenum}
-  \item \(u_n = \alpha'' x^{\omega+1}\beta'\) for some profinite word \(\alpha''\) such that \(u_{n-1}\alpha'' =
-    \alpha'x^\omega\).  Write \(u_n = \alpha x^{\omega+1}\beta\) by setting \(\alpha := a'' x^{\omega-1}\) and \(\beta :=
-    x^{\omega+1}\beta'\).  We have then:
-    \begin{compactenum}
-    \item \(px^\omega = (px)x^\omega x^\omega x^{\omega-1} = u_1\cdots u_{n-2}\alpha' x^\omega x^{\omega - 1} = u_1\cdots
-      u_{n-2} u_{n-1} \alpha'' x^{\omega-1} = u_1\cdots u_{n-1} \alpha\),
-    \item \(\alpha x^{\omega+1} \beta = a'' x^{\omega-1} x^{\omega+1} x^{\omega+1} \beta' = \alpha'' x^{\omega+1}\beta' = u_n\),
-    \item \(x^\omega q = x^{\omega+1}x^\omega(x^{\omega-1}q) = x^{\omega+1} \beta' = \beta\).
-    \end{compactenum}
-  \end{compactitem}
-\end{proof}
-
-\textbf{OPTION 2: In two steps.}
-
-\begin{lemma}\label{concatno+1}
-  Assume that \(px^\omega q = u_1 \cdots u_n\) for some profinite words
-  \(p, x, q, u_1, \ldots, u_n\).  There are \(i \geq 1\) and profinite words
-  \(\alpha, \beta\) such that:
-  \begin{compactenum}
-  \item \(px^\omega = u_1\cdots u_{i-1} \alpha\),
-  \item \(\alpha x^\omega \beta = u_i\),
-  \item \(x^\omega q = \beta u_{i+1} \cdots u_n\).
-  \end{compactenum}
-\end{lemma}
-\begin{proof}
-  This is shown by induction on \(n\).
-
-  If \(n = 1\), then \(px^\omega q = u_1\).  We let \(i := 1\),
-  \(\alpha:=px^\omega\), \(\beta := x^\omega q\), and we indeed have that
-  \(\alpha x^\omega \beta = px^\omega \cdot x^\omega \cdot x^\omega q = px^\omega q = u_1\).
-
-  For \(n > 1\), assume \(px^\omega q\) can be decomposed as \(u_1\cdots u_n\).  Writing
-  \(u'_{n-1} = u_{n-1}u_n\) and applying the induction hypothesis on the
-  decomposition \(px^\omega q = u_1\cdots u_{n-2}u_{n-1}'\), we obtain
-  \(i', \alpha', \beta'\) with the properties of the lemma.  If \(i' < n - 1\) then we are done,
-  since the same \(i', \alpha', \beta'\) also satisfy the properties for the original
-  decomposition.  If \(i' = n - 1\), then we have:
-  \[\alpha' x^\omega \beta' = u_{n-1}' = u_{n-1} u_n,\]
-  and so in particular \(u_{n-1}u_n = (\alpha' x^\omega)(x^\omega\beta')\).  By equidivisibility,
-  we get that either:
-  \begin{compactitem}
-  \item \(u_{n-1} = \alpha' x^\omega \beta\) for some profinite word \(\beta\), in which case we set
-    \(i := n - 1\), \(\alpha := \alpha'\), and we are done;
-  \item \(u_{n} = \alpha x^\omega \beta'\) for some profinite word \(\alpha\), in which case we set \(i
-    := n\), \(\beta := \beta'\), and we are done.\qedhere
-  \end{compactitem}
-\end{proof}
-
-\begin{lemma}\label{concat+1}
-  Assume that \(px^{\omega+1} q = u_1 \cdots u_n\) for some profinite words
-  \(p, x, q, u_1, \ldots, u_n\).  There are \(i \geq 1\) and profinite words
-  \(\alpha, \beta\) such that:
-  \begin{compactenum}
-  \item \(px^\omega = u_1\cdots u_{i-1} \alpha\),
-  \item \(\alpha x^{\omega+1} \beta = u_i\),
-  \item \(x^\omega q = \beta u_{i+1} \cdots u_n\).
-  \end{compactenum}
-\end{lemma}
-\begin{proof}
-  We apply \Cref{concatno+1} on \((px)\cdot x^\omega \cdot q\), that is, by setting \(p := px\),
-  and obtain \(i', \alpha', \beta'\) such that:
-  \begin{inparaenum}
-  \item \((px)x^\omega = u_1\cdots u_{i'-1} \alpha'\),
-  \item \(\alpha' x^\omega \beta' = u_{i'}\),
-  \item \(x^\omega q = \beta' u_{i'+1} \cdots u_n\).
-  \end{inparaenum}
-  By multiplying the first equation by \(x^{\omega-1}\) on the right, we obtain:
-  \[px^\omega = (px)x^\omega x^{\omega-1} = u_1\cdots u_{i'-1}\alpha'x^{\omega - 1}.\]
-  Let \(i := i'\), \(\alpha := \alpha' x^{\omega - 1}\), and \(\beta := \beta'\).  We obtain, as required:
-  \begin{compactenum}
-  \item \(px^\omega = u_1\cdots u_{i-1} \alpha\),
-  \item \(\alpha x^{\omega +1} \beta = \alpha' x^{\omega-1} x^{\omega+1} \beta' = \alpha' x^\omega \beta' = u_{i'} = u_i\),
-  \item \(x^\omega q = \beta' u_{i'+1}\cdots u_n = \beta u_{i+1} \cdots u_n\).\qedhere
-  \end{compactenum}
-\end{proof}
-
-
-\begin{theorem}
-  Let \cV be an ordered variety closed under concatenation.  The following
-  holds:
-  \[\polV = \llbracket x^{\omega + 1} \leq x^\omega y x^\omega, \quad\text{for any } x \leq_\cV y\rrbracket.\]
-\end{theorem}
-\begin{proof}
-  \proofcase{Left to right inclusion} Let \(L \in \polV\), we show that it
-  satisfies the equations.  By definition, \(L = L_0 a_1 L_1 \cdots a_n L_n\) for
-  languages \(L_i\) in \(\cV\).  By continuity of concatenation, we also have that:
-  \[\bar{L} = \bar{L_0}a_1\bar{L_1}\cdots a_n \bar{L_n}.\]
-
-  Let \(x \leq_\cV y\) and \(p, q \in \hat{A^*}\).  We need to show that
-  \(p x^{\omega+1} q \in \bar{L}\) implies
-  \(px^\omega y x^\omega q \in \bar{L}\) in order to conclude this proof direction.  From
-  \(p x^{\omega+1}q \in \bar{L}\) we get that
-  \[p x^{\omega+1} q = v_0 a_1 v_1 \cdots a_n v_n, \quad \text{with, for all } i, v_i \in
-  \bar{L_i}. \]
-
-  If \(x = \eps\), we need to show that \(pyq \in \bar{L}\).  In that case, let
-  \(i, \alpha, \beta\) be such that \(p = v_0a_1v_1\cdots a_i\alpha\),
-  \(v_i = \alpha\beta\), and \(q = \beta a_{i+1} v_{i+1} \cdots a_n v_n\).  Since
-  \(v_i \in \bar{L_i}\) and \(L_i \in \cV\), and since \(\eps \leq_\cV y\) by hypothesis,
-  \(\alpha y \beta \in \bar{L_i}\), and thus \(pyq \in \bar{L}\).
-
-  If \(x \neq \eps\), we apply \Cref{concat+1} and since no letter \(a_i\) can be
-  written as \(\alpha x^{\omega+1}\beta\), we have \(i, \alpha, \beta\) such that:
-  \begin{compactenum}
-  \item \(p x^\omega = v_0a_1v_1 \cdots a_i\alpha\),
-  \item \(\alpha x^{\omega+1} \beta = v_i\),
-  \item \(x^\omega q = \beta a_{i+1}v_{i+1} \cdots a_n v_n\).
-  \end{compactenum}
-  Since \(v_i \in \bar{L_i}\) and \(L_i \in \cV\), since \(x \leq_\cV y\), and since \(\alpha
-  x^{\omega+1}\beta = \alpha x^\omega x x^\omega \beta\), we get that \(v_i' := \alpha x^\omega y x^\omega \beta \in \bar{L_i}\).  Finally,
-  we have, as required, that:
-  \begin{align*}
-    (px^\omega) \cdot y \cdot (x^\omega q) = (px^\omega) \cdot (x^\omega y x^\omega) \cdot (x^\omega q)
-    & = (v_0a_1v_1\cdots a_i \alpha) ( x^\omega y x^\omega) (\beta a_{i+1}v_{i+1}\cdots a_n
-      v_n)\\
-    & = v_0a_1v_1\cdots a_i (\alpha x^\omega y x^\omega \beta) a_{i+1}v_{i+1} \cdots a_nv_n\\
-    & = v_0a_1v_1\cdots a_i v_i' a_{i+1}v_{i+1} \cdots a_n v_n \in \bar{L}.
-  \end{align*}
-  
-  \proofcase{Right to left inclusion}  Let \(L\) be a language that satisfies the
-  equations of the statement.  We show that \(L \in \polV\).  Let \(\eta\colon A^* \to
-  (M, \leq)\) be the syntactic ordered morphism of \(L\) and fix, for all \(m \in M\), a
-  language \(L_m \in \cV\) with \(\eta^{-1}(m) \subseteq L_m\) and such that \(\eta^{-1}(m') \cap L_m \neq
-  \emptyset\) if, and only if, \((m, m')\) is a \cV_pair of \(M\).
-
-  For any word \(w \in A^*\), we build a language \(K_w\) by induction on the
-  factorization forest for \(w\):
-  \begin{compactitem}
-  \item If \(w\) is a single letter or the empty word, then \(K_w = L_{1_M}\{w\}L_{1_M}\),
-  \item In the binary case, with \(w = w_1 w_2\), we set \(K_w = K_{w_1}K_{w_2}\),
-  \item In the idempotent case, with \(w = w_1 \cdots w_n\) and \(\eta(w) = \eta(w_1) = \cdots =
-    \eta(w_n) = m\) an idempotent of \(M\), we set \(K_w = K_{w_1}L_mK_{w_n}\).
-  \end{compactitem}
-
-  Clearly, for any \(w\), \(K_w \in \polV\).  Moreover, there are only finitely
-  many different \(K_w\) since factorization forests are of bounded depth.  To
-  conclude, we show that \(L = \bigcup_{w \in L} K_w\).
-
-  \begin{nest}
-    \begin{fact}
-      For any \(w \in A^*\), \(w \in K_w\).
-    \end{fact}
-    \begin{proof}
-      This is shown by induction on the forest factorization of \(w \in A^*\).  This
-      is true if \(w\) is a single letter, since \(\eps \in L_{1_M}\).  The binary
-      case is immediate from the induction hypothesis.  In the idempotent case,
-      using the notations of the construction, it is enough to note that
-      \(w_1 \in K_{w_1}, w_n \in K_{w_n}\) by induction hypothesis and
-      \(w_2\cdots w_{n-1} \in \eta^{-1}(m) \subseteq L_m\).
-    \end{proof}
-  \end{nest}
-
-  \begin{nest}
-    \begin{fact}
-      For any \(w \in A^*\) and any \(w' \in K_w\), \(\eta(w) \leq \eta(w')\).
-    \end{fact}
-    \begin{proof}
-      This is shown by induction on the forest factorization of \(w \in A^*\).  If
-      \(w\) is a letter, then \(w' = w_1' w w_2'\) with
-      \(\eta(w_1') = \eta(w_2') = 1_M\).  This implies that \(\eta(w) = \eta(w')\).
-
-      In the binary case, \(w\) is factorized as \(w_1w_2\), and thus
-      \(w' = w'_1w'_2\) with \(w'_1 \in K_{w_1}\), \(w'_2 \in K_{w_2}\).  By induction
-      hypothesis, we have that \(\eta(w_1) \leq \eta(w'_1)\) and
-      \(\eta(w_2) \leq \eta(w'_2)\), and so \(\eta(w) = \eta(w_1)\eta(w_2) \leq \eta(w'_1)\eta(w'_2) = \eta(w')\).
-
-      In the idempotent case, \(w = w_1w_2\cdots w_n\) with \(\eta(w_i) = m\) an idempotent
-      of \(M\) for every \(i\).  By construction, \(w' = w'_1 w'_2 w'_3\) with
-      \(w'_1 \in K_{w_1}, w'_2 \in L_m, w'_3 \in K_{w_n}\).  From
-      \(w'_2 \in L_m\), we deduce that \((m, \eta(w_2'))\) is a \cV_pair of
-      \(M\), that is, there are profinite words \(u \leq_\cV v\) such that
-      \(\hateta(u) = m, \hateta(v) = \eta(w_2')\).  Since \(L\) satisfies the equation
-      \(u^{\omega+1} \leq u^\omega v u^\omega\), and since \(m\) is idempotent, we get that
-      \(m \leq m \eta(w_2') m\).  The induction hypothesis asserts that
-      \(m \leq \eta(w'_1), \eta(w'_3)\), and so we obtain
-      \(\eta(w) = m \leq \eta(w'_1)\eta(w'_2)\eta(w'_3) = \eta(w')\) and we are done.
-    \end{proof}
-  \end{nest}
-
-  The first fact shows that \(L \subseteq \bigcup_{w \in L} K_w\).  For the converse direction,
-  let \(E \subseteq M\) such that \(L = \eta^{-1}(\upset E)\).  Let \(w \in L\) and
-  \(w' \in K_w\).  The second fact shows that \(\eta(w) \leq \eta(w')\) and since
-  \(\eta(w) \in \upset E\), we have that \(\eta(w') \in \upset E\), implying that \(w' \in L\).
-\end{proof}
-
-\section{A Profinite Toolbox}
-
-\begin{lemma}\label{limlim}
-  Let \(u = (w_j)_{j\geq 0} \in \hat{A^*}\), \(h\colon \hat{A^*}\to \hat{B^*}\) be a
-  continuous morphism, \(g\colon \hat{B^*} \to M\) be a continuous morphism to a
-  finite monoid, and \(m \in M\).  Assume that for every \(j \geq 0\), there is a
-  profinite word \(v_j \in \hat{B^*}\) such that \(h(w_j) \leq_\cW v_j\) and
-  \(g(v_j) = m\).  Then there is a profinite word \(u_m \in \hat{B^*}\) such that
-  \(h(u) \leq_\cW u_m\) and \(g(u_m) = m\).
-\end{lemma}
-\begin{proof}
-  The sequence \((v_j)_{j\geq0}\) has a convergent subsequence, by compacity.  We
-  define \(u_m\) to be its limit.  By continuity of \(g\), we have that
-  \(g(u_m)=m\).  We also have that, since \(h\) is continuous,
-  \((h(w_j))_{j \geq 0}\) converges to \(h(u)\).
-
-  We are thus considering two sequences, \((h(w_j))_{j \geq 0}\) and
-  \((v_j)_{j \geq 0}\), with \(h(w_j) \leq_\cW v_j\) for any \(j \geq 0\), such that the former
-  series converges to \(h(u)\) and the latter to \(u_m\).  We need to conclude that
-  \(h(u) \leq_\cW u_m\).  This is actually a consequence of a general
-  property:\def\qedsymbol{}\qedhere
-  \begin{nest}
-    \begin{fact}
-      Assume there are words \(\alpha_i, \beta_i \in \hat{B^*}\) such that
-      \(\alpha_i \leq_\cW \beta_i\) for any \(i \geq 0\), and that the sequence
-      \((\alpha_i)_{i\geq0}\) (\resp \((\beta_i)_{i\geq0}\)) converges to a profinite word
-      \(\alpha\) (\resp \(\beta\)).  Then \(\alpha \leq_\cW \beta\).
-    \end{fact}
-    \begin{proof}
-      We go back to the definition of \(\leq_\cW\): let
-      \(f\colon \hat{B^*} \to (N, \leq)\) be a continuous morphism into a finite
-      ordered monoid in \(\cW\).  There is a \(i \geq 0\) such that
-      \(f(\alpha_i) = f(\alpha)\) and \(f(\beta_i) = f(\beta)\). Since
-      \(f(\alpha_i) \leq f(\beta_i)\), we have that \(f(\alpha) \leq f(\beta)\).  This is true for any
-      continuous morphism into a monoid in \(\cW\), thus \(\alpha \leq_\cW \beta\).
-    %
-      \def\qedsymbol{\textcolor{darkgray}{\ensuremath{\blacktriangleleft\hspace{-.3em}\blacktriangleleft}}}
-    \end{proof}
-  \end{nest}
-\end{proof}
-
-
-\begin{lemma}\label{liftpro}
-  Every morphism \(h \colon A^* \to \hat{B^*}\) can be extended in a unique way to a
-  uniformly continuous morphism \(\hat{h} \colon \hat{A^*} \to \hat{B^*}\).
-\end{lemma}
-\begin{proof}
-  We first show that \(h\) is uniformly continuous and appeal to a standard result
-  in metric space theory to conclude that \(h\) can be uniquely extended to a
-  uniformly continuous function \(\hat{h}\colon \hat{A^*} \to \hat{B^*}\).
-
-  Recall that \(d\) is the profinite distance.  We show that \(h\) is a \emph{metric
-    map}, implying that it is uniform continuous, i.e., we show that for every
-  \(u,v\in A^*\),
-  \[ d(h(u), h(v)) \leq d(u,v). \]
-
-  We start by proving this assuming that the image of \(h\) is in \(B^*\).  For any
-  monoid \(M\), if \(\rho\colon B^* \to M\) separates \(h(u)\) and \(h(v)\) then
-  \(\rho\circ h\) separates \(u\) and \(v\).  Consequently, any monoid that separates
-  \(h(u)\) and \(h(v)\) separates \(u\) and \(v\), and since this is true of the
-  smallest such monoid, we have \(d(h(u), h(v)) \leq d(u, v)\).
-
-
-  We now prove that \(h\) is a metric map in full generality, by exploding \(h\)
-  into an infinite sequence of maps into \(B^*\).  Write
-  \(h(a) = (a_i)_{i\geq0} \in \hat{B^*}\) for any \(a \in A\) and define the morphisms
-  \(h_i\colon A^* \to B^*\) by setting \(h_i(a) = a_i\) for all \(a \in A\), implying that
-  \((h_i(a))_{i\geq0}\) tends to \(h(a)\) for any \(a \in A\).  Since \(h_i\) and
-  \(h\) are morphisms and since concatenation is uniformly continuous
-  \cite[Prop.~X.2.9]{pin}, \(h_i(w))_{i\geq0}\) tends to \(h(w)\) for any word
-  \(w \in A^*\).
-  
-  Consider now two words \(u \neq v\in A^*\), so that \(d(u,v) >0\).  Since
-  \(d(h(w), h_i(w))\) tends to \(0\) for any \(w \in A^*\), there is an
-  \(i \geq 0\) such that \(d(h(u), h_i(u)) \leq d(u,v)\) and
-  \(d(h(v), h_i(v)) \leq d(u,v)\).  Additionally, since \(h_i\) is a metric map, we
-  have that \(d(h_i(u), h_i(v))\leq d(u,v)\).  Relying on the ultrametric triangular
-  inequality of \(d\), we obtain:
-  \begin{align*}
-    d(h(u), h(v)) & \leq \max\{ d(h(u), h_i(u)), \, d(h_i(u), h_i(v)),\, d(h_i(v), h(v)) \}\\
-                  & \leq d(u,v).
-  \end{align*}
-
-  Finally, we show that \(\hat{h}\) is indeed morphism.  Let
-  \(u,v \in \hat{A^*}\), with \(u = (u_i)_{i\geq 0}\) and
-  \(v = (v_i)_{i\geq 0}\).  Since \(h\) is a morphism on finite words,
-  \(h(u_iv_i) = h(u_i)h(v_i)\) for every \(i\geq 0\).  The continuity of \(h\) and of the
-  concatenation entails that \(h(uv)=h(u)h(v)\).
-\end{proof}
-
-
-\begin{lemma}\label{promow}
-  Let \(h\colon \hat{A^*} \to \hat{B^*}\) be a continuous morphism and
-  \(u \leq_\cV v\) an equation.  Then \(h(u) \leq_\cV h(v)\).
-\end{lemma}
-\begin{proof}
-  Let \(\rho\colon \hat{B^*} \rightarrow M\) be a morphism into a finite ordered monoid
-  \((M, \leq)\) in \(\cV\).  We have that \(\rho \circ h\) is a morphism from
-  \(A^*\) to \(M\).  By definition of a \cV_pair,
-  \(\rho(h(u)) \leq \rho(h(v))\).  This is true for any morphism \(\rho\), and so
-  \(h(u) \leq_\cV h(v)\) by definition.
-\end{proof}
-
+We will also rely on a profinite version of the classical factorization forest
+theorem of Simon:
 
 \begin{theorem}\label{forest}
   \def\hath{\hat{h}}%
@@ -460,7 +202,6 @@
     \end{compactitem}
   \end{compactitem}
 \end{theorem}
-
 \begin{proof}
   \proofcase{Finite word case}  The existence of a decomposition depth
   \(\delta\colon A^* \rightarrow \{0,1, \ldots, 3|M|\}\) for finite words is known as Simon's
@@ -508,46 +249,29 @@
   \end{compactitem}
 \end{proof}
 
-\section{\cV_complete and \cW_correct relational expansions}
-
-\begin{definition}
-  A monoid \(N\) is a \emph{relational expansion} of another monoid \(M\) if there
-  is a pair \((\eta, \rho)\) with \(\eta\) a surjective morphism from \(N\) to
-  \(M\), \(\rho\) a relational morphism from \(N\) to \(M\), and for any
-  \(x \in N\), \(\eta(x) \in \rho(x)\).  The \emph{graph} of \(N\) is the set
-  \(\{(\eta(x), m) \mid x \in N \land m \in \rho(x)\}\).
-\end{definition}
-
-\begin{definition}
-  A relational expansion \(N\) of \(M\) is \cV_complete if for any \((x, y)\) a
-  \cV_pair of \(N\) with \(x^2 = x\) and any \(\alpha, \beta \in \rho(x)\), we have that
-  \(\alpha\eta(y)\beta \in \rho(x)\).
-
-  A relational expansion \(N\) of \(M\) is \cW_correct if its graph contains only
-  \cW_pairs of \(M\).
-\end{definition}
+We are now ready to show the main result of this section:
 
 \begin{lemma}
-  Let \(N\) is a \cV_complete expansion of \(M\).  For any concatenation-closed
-  ordered variety \cW with \(\cV \subseteq \cW\), the graph of \(N\) contains all the
-  \cW_pairs of \(M\).  If \(N\) is additionally \cW_correct, then the graph of
-  \(N\) is exactly the set of all \cW_pairs of \(M\).
+  Let \(N\) be a \bV_complete expansion of \(M\).  For any concatenation-closed
+  positive variety \bW with \(\bV \subseteq \bW\), the graph of \(N\) contains all the
+  \bW_pairs of \(M\).  If \(N\) is additionally \bW_correct, then the graph of
+  \(N\) is exactly the set of all \bW_pairs of \(M\).
 \end{lemma}
 \begin{proof}
-  We show that for any \(u \leq_\cW v\) with \(u, v \in \hat{N^*}\), we have that
+  We show that for any \(u \leq_\bW v\) with \(u, v \in \hat{N^*}\), we have that
   \(\hateta(v) \in \hatrho(u)\).  This is shown by induction on the decomposition
   depth of \(u\), recalling \Cref{forest}.
 
   \proofcase{If \(u\) has decomposition depth 0} In that case, \(u\) is either the
   empty word or a single letter.
   \begin{compactitem}
-  \item If \(u = \eps\), then \(\hatpi_N(u) = 1_N\).  Since \(u \leq_\cV v\),
-    \((1_N, \hatpi_N(v))\) is a \cV_pair of \(N\).  In addition, since \(N\) is a
-    relational expansion of \(M\), we get that \(1_M \in \rho(1_N)\) and \cV_completeness
+  \item If \(u = \eps\), then \(\hatpi_N(u) = 1_N\).  Since \(u \leq_\bV v\),
+    \((1_N, \hatpi_N(v))\) is a \bV_pair of \(N\).  In addition, since \(N\) is a
+    relational expansion of \(M\), we get that \(1_M \in \rho(1_N)\) and \bV_completeness
     then assert that \(\rho(1_N)\) contains \(1_M\hateta(v)1_M = \hateta(v)\).  Since
     \(\rho(1_N) = \hatrho(u)\), we are done.
-  \item If \(u = x \in N\), then Almeida's Lemma, seeing \(x\) as
-    \(\eps x \eps\), provides \(\eps \leq_\cW v_1, v_2\) with \(v = v_1 x v_2\).  The
+  \item If \(u = x \in N\), then \Cref{almeida}, seeing \(x\) as
+    \(\eps x \eps\), provides \(\eps \leq_\bW v_1, v_2\) with \(v = v_1 x v_2\).  The
     previous case (\(u = \eps\)) shows that \(\hateta(v_b) \in \hatrho(\eps)\),
     \(b = 1,2\).  Additionally, since \(N\) is a relational expansion of \(M\), we
     have that \(\hateta(x) \in \hatrho(x)\), and thus:
@@ -557,8 +281,8 @@
 
   \proofcase{Inductive step: Case \(u\) has binary type} This implies that
   \(u = u_1u_2\) with \(u_b\), \(b = 1,2\), of strictly smaller decomposition depth.
-  Almeida's Lemma provides us with a rewriting of \(v\) as \(v_1v_2\) with
-  \(u_b \leq_\cW v_b\), \(b = 1, 2\).  The induction hypothesis then asserts that
+  \Cref{almeida} provides us with a rewriting of \(v\) as \(v_1v_2\) with
+  \(u_b \leq_\bW v_b\), \(b = 1, 2\).  The induction hypothesis then asserts that
   \(\hateta(v_b) \in \hatrho(u_b)\), for \(b = 1,2\).  We obtain, as desired:
   \[\hateta(v) = \hateta(v_1v_2) = \hateta(v_1)\hateta(v_2) \in
   \hatrho(u_1)\hatrho(u_2) \subseteq \hatrho(u_1u_2) = \hatrho(u).\]
@@ -566,22 +290,22 @@
   \proofcase{Inductive step: Case \(u\) has idempotent type} This implies that
   \(u = u_1 u' u_2\) with \(u_1, u_2\) of strictly smaller decomposition depth and
   \(\hatpi_N(u) = \hatpi_N(u_1) = \hatpi_N(u') = \hatpi_N(u_2) = x\) with
-  \(x \in N\) idempotent.  Almeida's Lemma shows that \(v = v_1v'v_2\) with
-  \(u_b \leq_\cW v_b\), \(b = 1,2\), and \(u' \leq_\cW v'\).  The induction hypothesis
+  \(x \in N\) idempotent.  \Cref{almeida} shows that \(v = v_1v'v_2\) with
+  \(u_b \leq_\bW v_b\), \(b = 1,2\), and \(u' \leq_\bW v'\).  The induction hypothesis
   asserts that \(\hateta(v_b) \in \hatrho(u_b)\), for \(b = 1,2\).  From
-  \(u' \leq_\cW v'\), we obtain that \(u' \leq_\cV v'\), implying that
-  \((\hatpi_N(u'), \hatpi_N(v')) = (x, \hatpi_N(v'))\) is a \cV_pair of \(N\).  From
-  \cV_completeness and since \(\hatrho(u_b) = \rho(x)\) for \(b=1,2\):
+  \(u' \leq_\bW v'\), we obtain that \(u' \leq_\bV v'\), implying that
+  \((\hatpi_N(u'), \hatpi_N(v')) = (x, \hatpi_N(v'))\) is a \bV_pair of \(N\).  From
+  \bV_completeness and since \(\hatrho(u_b) = \rho(x)\) for \(b=1,2\):
   \[\hateta(v) = \hateta(v_1v'v_2) = \hateta(v_1)\hateta(v')\hateta(v_2) \in
   \rho(x) = \hatrho(u).\qedhere\]
 \end{proof}
 
-\section{A sequence of relational expansions}
+\section{A sequence \(M_0, M_1, M_2, \ldots\) of relational expansions}\label{sec:construction}
 
 \subsection{Construction}
 
 We construct a sequence of relational expansions of \(M\) with the specific aim of
-obtaining a \cV_complete expansion in the limit, that we will show is
+obtaining a \bV_complete expansion in the limit, that we will show is
 \polV_correct in \Cref{sec:correctness}.  Each expansion will be a subsemigroup of
 \(M \times 2^M\) were the projection on the left will be surjective, and the projection
 on the right will be a relational morphism.
@@ -605,10 +329,10 @@ We construct a sequence \(M_0, M_1, M_2, \ldots\) of subsemigroups of
   \begin{align*}
     \pil(\tl_i(x)) & = m\\
     \pir(\tl_i(x)) & = E \cup
-  \begin{cases}
-    \emptyset & \text{if } x^2 \neq x,\\
-    \{\alpha\pil(y)\beta \mid (x, y) \text{ a \cV_pair of } M_i \land \alpha, \beta \in E\} & \text{otherwise.}
-  \end{cases}
+                     \begin{cases}
+                       \emptyset & \text{if } x^2 \neq x,\\
+                       \{\alpha\pil(y)\beta \mid (x, y) \text{ a \bV_pair of } M_i \land \alpha, \beta \in E\} & \text{otherwise.}
+                     \end{cases}
   \end{align*}
 \item For any \(i\), the set \(K_i\) is the subset of maximal elements of \(M_i\)
   under \(\preceq\), in other words, it is the smallest subset of \(M_i\) such that \(M_i \subseteq
@@ -673,8 +397,8 @@ We construct a sequence \(M_0, M_1, M_2, \ldots\) of subsemigroups of
   \(\pil(x) = \pil(w) \in \pir(w) \subseteq \pir(\tl_i(w)) = \pir(x)\).
 \end{proof}
 
-\section{The sequence eventually stabilizes to a \cV_complete relational
-  expansion \(M_\infty\)}
+\section{The sequence eventually stabilizes to a \bV_complete relational
+  expansion \(M_\infty\)}\label{sec:stability}
 
 \begin{lemma}\label{stabilization}
   There is a value \(i\) such that \(\tl_i\) is the identity over \(M_i\) and
@@ -704,7 +428,7 @@ We construct a sequence \(M_0, M_1, M_2, \ldots\) of subsemigroups of
   \(x_j \in K_i\), and so:
   \[\tl_i(x) = \tl_i(\tl_i(x_1\cdots x_n)) =
   \tl_i(\tl_i(x_1)\cdots\tl_i(x_n)) =
-  %
+  % 
   \tl_i(x_1\cdots x_n) = x.\]
   Since \(M_i = M_{i+1}\), we are done.
 
@@ -720,10 +444,10 @@ We write \(M_\infty, K_\infty, \tl_\infty, \ldots\) for the objects related to t
 is that:
 
 \begin{corollary}
-  \(M_\infty\) is a \cV_complete relational expansion of \(M\).
+  \(M_\infty\) is a \bV_complete relational expansion of \(M\).
 \end{corollary}
 \begin{proof}
-  Let \((x, y)\) be a \cV_pair of \(M_\infty\) with \(x^2 = x\) and
+  Let \((x, y)\) be a \bV_pair of \(M_\infty\) with \(x^2 = x\) and
   \(\alpha, \beta \in \pir(x)\); we need to show that
   \(\alpha\pil(y)\beta \in \pir(x)\).  By construction, \(\pir(\tl_\infty(x))\) contains
   \(\alpha\pil(y)\beta\), but since \(\tl_\infty(x) = x\),
@@ -768,12 +492,22 @@ is the same as \(x\), such that for every \(m \in \pir(x)\), there is a profinit
 \(u_m\) that maps to \(m\) through \(\hatpil\), and \(\tau_i(x) \leq_\polV u_m\).  This
 immediately entails that \((\pil(x), m)\) is a \polV_pair of \(M\).  
 
+The shape of \polV_pairs is well known, a result due to Pin, Place, Zeitoun (a
+self-contained proof is in the appendix as \Cref{thm:equations}):
+\begin{theorem}
+  Let \bV be a positive variety.  The following holds:
+  \[\polV = \llbracket x^{\omega + 1} \leq x^\omega y x^\omega, \quad\text{for any } x \leq_\bV y\rrbracket.\]
+\end{theorem}
+
+Note that, as we are interested in \emph{correctness}, only the right-to-left
+inclusion will be needed.
+
 \subsection{Burst and Lift}
 
-For all \cV_pairs \((x, y)\) of \(M_i\), we pick an arbitrary pair
-\(u_{xy} \leq_\cV v_{xy}\) of profinite words in \(\hat{M_i^*}\) such that
+For all \bV_pairs \((x, y)\) of \(M_i\), we pick an arbitrary pair
+\(u_{xy} \leq_\bV v_{xy}\) of profinite words in \(\hat{M_i^*}\) such that
 \(\hatpi(u_{xy}) = x\) and \(\hatpi(v_{xy}) = y\).  We say that this pair of
-profinite words is the \emph{witness} of the \cV_pair.
+profinite words is the \emph{witness} of the \bV_pair.
 
 Let the continuous morphism \(\burst_i \colon \hat{K_i^*} \to \hat{M_i^*}\) be
 defined, for any \(x \in K_i\), by:
@@ -781,12 +515,13 @@ defined, for any \(x \in K_i\), by:
 \begin{cases}
   \hfill x \hfill\mbox{} & \text{if } x^2 \neq x,\\
   \displaystyle \prod_{%
-  \substack{(x, y) \text{ a \cV_pair}\\\text{of } M_i}%
+  \substack{(x, y) \text{ a \bV_pair}\\\text{of } M_i}%
   } {\hspace{-.4cm}} u_{xy}^{\omega+1} & \text{otherwise.}
 \end{cases}
 \]
 Note that the order in which the product of the \(u_{xy}^{\omega+1}\) is taken is not
-important and that \(\burst_i\) is indeed a continuous morphism by \Cref{liftpro}.
+important and that \(\burst_i\) is indeed a continuous morphism (a proof is
+provided in \Cref{liftpro}, in the appendix).
 
 \begin{fact}\label{piburst=pi}
   For any \(i\) and \(u \in \hat{K_i^*}\), \(\hatpi(\burst_i(u)) = \hatpi(u)\).
@@ -851,6 +586,7 @@ We are now ready to prove the correctness lemma:
 \begin{proof}
   We first argue, in a standard self-contained argument, that it is
   enough to prove the claim for the case where \(u\) is a single-letter word.
+  This argument can safely be skipped on first reading.
 
   \begin{nest}
     \begin{fact}
@@ -880,9 +616,37 @@ We are now ready to prove the correctness lemma:
       monoid, it is eventually constant over \((w_j)_{j \geq 0}\); we can thus assume
       that \(m \in \pir(\tl_i(w_j))\) for any \(j \geq 0\) (taking a subsequence of
       \((w_j)_{j \geq 0}\) as needed).  For any \(j \geq 0\), applying the lemma with
-      \(u := w_j\) and \(m\) provides a profinite word \(u_j\) such that
-      \(\hatpil(u_j) = m\) and \(\tau_i(w_j) \leq_\polV u_j\).  \Cref{limlim}, with
-      \(h := \tau_i\) and \(g := \hatpil\), provides the desired profinite word \(u_m\).
+      \(u := w_j\) and \(m\) provides a profinite word \(v_j\) such that
+      \(\hatpil(v_j) = m\) and \(\tau_i(w_j) \leq_\polV v_j\).
+
+      The sequence \((u_j)_{j \geq 0}\) has a convergent subsequence, by compacity;
+      let \(u_m\) be its limit.  By continuity of \(\hatpil\), we have that
+      \(\hatpil(u_m) = m\).  Since \(\tau_i\) is continuous, \((\tau_i(w_j))_{j \geq 0}\)
+      converges to \(\tau_i(u)\).
+
+      We are thus considering two sequences, \((\tau_i(w_j))_{j \geq 0}\) and
+      \((v_j)_{j \geq 0}\), with \(\tau_i(w_j) \leq_\bW v_j\) for any
+      \(j \geq 0\), such that the former series converges to \(\tau_i(u)\) and the latter
+      to \(u_m\).  We need to conclude that \(\tau_i(u) \leq_\bW u_m\).  This is a
+      consequence of a general property:\def\qedsymbol{}\qedhere
+      \begin{nest}
+        \begin{fact}
+          Assume there are words \(\alpha_i, \beta_i \in \hat{B^*}\) such that
+          \(\alpha_i \leq_\bW \beta_i\) for any \(i \geq 0\), and that the sequence
+          \((\alpha_i)_{i\geq0}\) (\resp \((\beta_i)_{i\geq0}\)) converges to a profinite word
+          \(\alpha\) (\resp \(\beta\)).  Then \(\alpha \leq_\bW \beta\).
+        \end{fact}
+        \begin{proof}
+          We go back to the definition of \(\leq_\bW\): let
+          \(f\colon \hat{B^*} \to (N, \leq)\) be a continuous morphism into a finite
+          ordered monoid in \(\bW\).  There is a \(i \geq 0\) such that
+          \(f(\alpha_i) = f(\alpha)\) and \(f(\beta_i) = f(\beta)\). Since
+          \(f(\alpha_i) \leq f(\beta_i)\), we have that \(f(\alpha) \leq f(\beta)\).  This is true for any
+          continuous morphism into a monoid in \(\bW\), thus \(\alpha \leq_\bW \beta\).
+          % 
+          \def\qedsymbol{\textcolor{darkgray}{\ensuremath{\blacktriangleleft\hspace{-.3em}\blacktriangleleft}}}
+        \end{proof}
+      \end{nest}
     \end{proof}
   \end{nest}
 
@@ -898,10 +662,10 @@ We are now ready to prove the correctness lemma:
     \(\tl_0(x) = x\).  Since \(m \in \pir(\tl_0(x))=\pir(x)\), we have that
     \(m = t\).  Consequently, setting \(u_m := x\) satisfies the claim.
   \item Assume now that \(x^2 = x\) and that \(m\) can be written as
-    \(\alpha\pil(y)\beta\) for a \cV_pair \((x, y)\) of \(M_0\) and
+    \(\alpha\pil(y)\beta\) for a \bV_pair \((x, y)\) of \(M_0\) and
     \(\alpha, \beta \in \pir(x)\).  Since \(\pir(x) = \{t\}\), it must hold that
     \(\alpha = \beta = t\).  We thus have that \(m = t\pil(y)t\).  Let
-    \(u_{xy} \leq_\cV v_{xy}\) be the witnesses in \(\hat{M_0^*}\) of the \cV_pair
+    \(u_{xy} \leq_\bV v_{xy}\) be the witnesses in \(\hat{M_0^*}\) of the \bV_pair
     \((x, y)\).  We have that:
     \[u_{xy}^{\omega+1} \le_\polV u_{xy}^\omega v_{xy} u_{xy}^\omega.\]
     Since \(\burst_0(x) = pu_{xy}^{\omega+1} s\) for some profinite words
@@ -915,9 +679,9 @@ We are now ready to prove the correctness lemma:
     s)) = \pil(xyx) = t\pil(y)t = m,\]
     so that \(u_m\) satisfies the claim.
   \item The only case left is if \(x^2 = x\) and \(m \in \pir(x)\).  This entails that
-    \(m = t\).  However, since \((x, x)\) is a \cV_pair of \(M_0\), this means that
+    \(m = t\).  However, since \((x, x)\) is a \bV_pair of \(M_0\), this means that
     \(m = t = ttt\) can be expressed as \(\alpha \pil(y) \beta\) for
-    \(\alpha, \beta \in \pir (x)\) and \((x, y)\) a \cV_pair of \(M_0\), and this is thus covered
+    \(\alpha, \beta \in \pir (x)\) and \((x, y)\) a \bV_pair of \(M_0\), and this is thus covered
     by the previous case.
   \end{compactitem}
 
@@ -931,14 +695,14 @@ We are now ready to prove the correctness lemma:
   \(u_m \in \hat{M_0^*}\) such that \(\hatpil(u_m) = m\) and
   \(\tau_{i-1}(u) \leq_\polV u_m\).  But \(\tau_{i-1}(u) = \tau_i(x)\), so it also holds that
   \(\tau_i(x) \leq_\polV u_m\) and we are done.
-    
+  
   \proofcase{Inductive step: Case \(m \notin \pir(x)\)} It must hold that \(x^2 = x\), by
-  construction, and so \(m = \alpha\pil(y) \beta\) for some \cV_pair \((x, y)\) of
+  construction, and so \(m = \alpha\pil(y) \beta\) for some \bV_pair \((x, y)\) of
   \(M_i\), and \(\alpha, \beta \in \pir(x)\).  Consider the pair of profinite words
-  \(u_{xy} \leq_\cV v_{xy}\) of \(\hat{M_i^*}\) that witness the \cV_pair
+  \(u_{xy} \leq_\bV v_{xy}\) of \(\hat{M_i^*}\) that witness the \bV_pair
   \((x, y)\).  We can write \(\burst_i(x)\) as \(pu_{xy}^{\omega+1} s\) for some profinite
   words \(p, s\) that both map to \(x\) through \(\hatpi\).  Since
-  \(u_{xy} \leq_\cV v_{xy}\), we have that
+  \(u_{xy} \leq_\bV v_{xy}\), we have that
   \(u_{xy}^{\omega+1} \leq_\polV u_{xy}^\omega v_{xy} u_{xy}^\omega\), and so:
   \[\burst_i(x) = pu_{xy}^{\omega+1} s \leq_\polV pu_{xy}^\omega v_{xy} u_{xy}^\omega s.\]
 
@@ -962,7 +726,8 @@ We are now ready to prove the correctness lemma:
     \tau_i(x) = \tau_{i-1}(\lift_{i-1}(\burst_i(x)))
     & {\ooalign{\hfill\(=\)\hfill\crcr\phantom{\(\mbox{} \leq_\polV \mbox{}\)}}}
       \tau_{i-1}(\lift_{i-1}(pu_{xy}^{\omega+1} s))\\
-    & \leq_\polV \tau_{i-1}(\lift_{i-1}(pu_{xy}^\omega v_{xy} u_{xy}^\omega s)) \tag{By \Cref{promow}}\\
+    & \leq_\polV \tau_{i-1}(\lift_{i-1}(pu_{xy}^\omega v_{xy} u_{xy}^\omega s)) \tag{See
+      \Cref{promow} in appendix}\\
     & \leq_\polV \tau_{i-1}(\lift_{i-1}(pu_{xy}^\omega)) \cdot \tau_{i-1}(\lift_{i-1}(v_{xy})) \cdot
       \tau_{i-1}(\lift_{i-1}(u_{xy}^\omega s))\\
     & \leq_\polV \tau_{i-1}(u_{pxy}) \cdot \tau_{i-1}(\lift_{i-1}(v_{xy})) \cdot
@@ -974,11 +739,305 @@ We are now ready to prove the correctness lemma:
   \(\hatpil(u_m) = \alpha \pil(y) \beta = m\).
 \end{proof}
 
-
-
-
 \bibliographystyle{plainurl}
 \bibliography{bib}
+
+\newpage
+\appendix
+\section{Inequalities for the polynomial closure, a self-contained proof}
+
+We start with some routine lemma on profinite words.
+
+\if0
+  \begin{lemma}\label{concat+1}
+    Assume that \(px^{\omega+1} q = u_1 \cdots u_n\) for some profinite words
+    \(p, x, q, u_1, \ldots, u_n\).  There are \(i \geq 1\) and profinite words
+    \(\alpha, \beta\) such that:
+    \begin{compactenum}
+    \item \(px^\omega = u_1\cdots u_{i-1} \alpha\),
+    \item \(\alpha x^{\omega+1} \beta = u_i\),
+    \item \(x^\omega q = \beta u_{i+1} \cdots u_n\).
+    \end{compactenum}
+  \end{lemma}
+  \begin{proof}
+    This is shown by induction on \(n\).
+
+    If \(n = 1\), then \(px^{\omega+1} q = u_1\).  We let \(i := 1\),
+    \(\alpha:=px^\omega\), \(\beta := x^\omega q\), and we indeed have that
+    \(\alpha x^{\omega+1} \beta = px^\omega \cdot x^{\omega+1} \cdot x^\omega q = px^{\omega+1} q = u_1\).
+
+    For \(n > 1\), we have \(px^{\omega+1} q = u_1\cdots u_n\).  Writing
+    \(u'_{n-1} = u_{n-1}u_n\) and applying the induction hypothesis on the
+    decomposition
+    \((px)x^{\omega+1} (x^{\omega-1} q) = u_1\cdots u_{n-2}u_{n-1}'\), we obtain
+    \(i', \alpha', \beta'\) with the properties of the lemma.  If \(i' < n - 1\) then we set
+    \(i := i'\), \(\alpha := \alpha' x^{\omega-1}\), and \(\beta := x \beta'\) and we indeed get:
+    \begin{compactenum}
+    \item \(px^\omega = (px)x^\omega x^{\omega-1} = u_1\cdots u_{i-1} \alpha' x^{\omega-1} = u_1\cdots u_{i-1} \alpha\),
+    \item \(\alpha x^{\omega+1} \beta = u_i = \alpha' x^{\omega-1} x^{\omega + 1} x \beta' = \alpha' x^{\omega+1} \beta' = u_i\),
+    \item \(x^\omega q = x x^\omega (x^{\omega-1} q) = x \beta' u_{i+1} \cdots u_n = \beta u_{i+1} \cdots u_n\).
+    \end{compactenum}
+
+    If \(i' = n - 1\), then we have:
+    \[\alpha' x^{\omega+1} \beta' = u_{n-1}' = u_{n-1} u_n,\]
+    and so in particular \(u_{n-1}u_n = (\alpha' x^\omega)(x^{\omega+1}\beta')\).  By equidivisibility,
+    we get that either:
+    \begin{compactitem}
+    \item \(u_{n-1} = \alpha'x^\omega \beta\) for some profinite word
+      \(\beta\) such that \(\beta u_n = x^{\omega+1} \beta'\).  In this case, we set
+      \(i := n - 1\) and \(\alpha := \alpha'x^{\omega-1}\).  We have then:
+      \begin{compactenum}
+      \item \(px^\omega = (px)x^\omega x^{\omega-1} = u_1\cdots u_{n-2}\alpha' x^{\omega - 1} = u_1\cdots u_{n-2} \alpha\),
+      \item \(\alpha x^{\omega+1} \beta = \alpha'x^{\omega-1}x^{\omega+1}\beta = \alpha'x^\omega\beta = u_{n-1}\),
+      \item \(x^\omega q = x^{\omega+1}x^\omega (x^{\omega-1} q) = x^{\omega+1} \beta' = \beta u_n\).
+      \end{compactenum}
+    \item \(u_n = \alpha'' x^{\omega+1}\beta'\) for some profinite word \(\alpha''\) such that \(u_{n-1}\alpha'' =
+      \alpha'x^\omega\).  Write \(u_n = \alpha x^{\omega+1}\beta\) by setting \(\alpha := a'' x^{\omega-1}\) and \(\beta :=
+      x^{\omega+1}\beta'\).  We have then:
+      \begin{compactenum}
+      \item \(px^\omega = (px)x^\omega x^\omega x^{\omega-1} = u_1\cdots u_{n-2}\alpha' x^\omega x^{\omega - 1} = u_1\cdots
+        u_{n-2} u_{n-1} \alpha'' x^{\omega-1} = u_1\cdots u_{n-1} \alpha\),
+      \item \(\alpha x^{\omega+1} \beta = a'' x^{\omega-1} x^{\omega+1} x^{\omega+1} \beta' = \alpha'' x^{\omega+1}\beta' = u_n\),
+      \item \(x^\omega q = x^{\omega+1}x^\omega(x^{\omega-1}q) = x^{\omega+1} \beta' = \beta\).
+      \end{compactenum}
+    \end{compactitem}
+  \end{proof}
+
+\fi
+
+\begin{lemma}\label{concatno+1}
+  Assume that \(px^\omega q = u_1 \cdots u_n\) for some profinite words
+  \(p, x, q, u_1, \ldots, u_n\).  There are \(i \geq 1\) and profinite words
+  \(\alpha, \beta\) such that:
+  \begin{compactenum}
+  \item \(px^\omega = u_1\cdots u_{i-1} \alpha\),
+  \item \(\alpha x^\omega \beta = u_i\),
+  \item \(x^\omega q = \beta u_{i+1} \cdots u_n\).
+  \end{compactenum}
+\end{lemma}
+\begin{proof}
+  This is shown by induction on \(n\).
+
+  If \(n = 1\), then \(px^\omega q = u_1\).  We let \(i := 1\),
+  \(\alpha:=px^\omega\), \(\beta := x^\omega q\), and we indeed have that
+  \(\alpha x^\omega \beta = px^\omega \cdot x^\omega \cdot x^\omega q = px^\omega q = u_1\).
+
+  For \(n > 1\), assume \(px^\omega q\) can be decomposed as \(u_1\cdots u_n\).  Writing
+  \(u'_{n-1} = u_{n-1}u_n\) and applying the induction hypothesis on the
+  decomposition \(px^\omega q = u_1\cdots u_{n-2}u_{n-1}'\), we obtain
+  \(i', \alpha', \beta'\) with the properties of the lemma.  If \(i' < n - 1\) then we are done,
+  since the same \(i', \alpha', \beta'\) also satisfy the properties for the original
+  decomposition.  If \(i' = n - 1\), then we have:
+  \[\alpha' x^\omega \beta' = u_{n-1}' = u_{n-1} u_n,\]
+  and so in particular \(u_{n-1}u_n = (\alpha' x^\omega)(x^\omega\beta')\).  By equidivisibility,
+  we get that either:
+  \begin{compactitem}
+  \item \(u_{n-1} = \alpha' x^\omega \beta\) for some profinite word \(\beta\), in which case we set
+    \(i := n - 1\), \(\alpha := \alpha'\), and we are done;
+  \item \(u_{n} = \alpha x^\omega \beta'\) for some profinite word \(\alpha\), in which case we set \(i
+    := n\), \(\beta := \beta'\), and we are done.\qedhere
+  \end{compactitem}
+\end{proof}
+
+\begin{lemma}\label{concat+1}
+  Assume that \(px^{\omega+1} q = u_1 \cdots u_n\) for some profinite words
+  \(p, x, q, u_1, \ldots, u_n\).  There are \(i \geq 1\) and profinite words
+  \(\alpha, \beta\) such that:
+  \begin{compactenum}
+  \item \(px^\omega = u_1\cdots u_{i-1} \alpha\),
+  \item \(\alpha x^{\omega+1} \beta = u_i\),
+  \item \(x^\omega q = \beta u_{i+1} \cdots u_n\).
+  \end{compactenum}
+\end{lemma}
+\begin{proof}
+  We apply \Cref{concatno+1} on \((px)\cdot x^\omega \cdot q\), that is, by setting \(p := px\),
+  and obtain \(i', \alpha', \beta'\) such that:
+  \begin{inparaenum}
+  \item \((px)x^\omega = u_1\cdots u_{i'-1} \alpha'\),
+  \item \(\alpha' x^\omega \beta' = u_{i'}\),
+  \item \(x^\omega q = \beta' u_{i'+1} \cdots u_n\).
+  \end{inparaenum}
+  By multiplying the first equation by \(x^{\omega-1}\) on the right, we obtain:
+  \[px^\omega = (px)x^\omega x^{\omega-1} = u_1\cdots u_{i'-1}\alpha'x^{\omega - 1}.\]
+  Let \(i := i'\), \(\alpha := \alpha' x^{\omega - 1}\), and \(\beta := \beta'\).  We obtain, as required:
+  \begin{compactenum}
+  \item \(px^\omega = u_1\cdots u_{i-1} \alpha\),
+  \item \(\alpha x^{\omega +1} \beta = \alpha' x^{\omega-1} x^{\omega+1} \beta' = \alpha' x^\omega \beta' = u_{i'} = u_i\),
+  \item \(x^\omega q = \beta' u_{i'+1}\cdots u_n = \beta u_{i+1} \cdots u_n\).\qedhere
+  \end{compactenum}
+\end{proof}
+
+The main statement is now proved as follows:
+
+\begin{theorem}\label{thm:equations}
+  Let \bV be a positive variety.  The following holds:
+  \[\polV = \llbracket x^{\omega + 1} \leq x^\omega y x^\omega, \quad\text{for any } x \leq_\bV y\rrbracket.\]
+\end{theorem}
+\begin{proof}
+  \proofcase{Left to right inclusion} Let \(L \in \polV\), we show that it
+  satisfies the inequalities.  By definition, \(L = L_0 a_1 L_1 \cdots a_n L_n\) for
+  languages \(L_i\) in \(\bV\).  By continuity of concatenation, we also have that:
+  \[\bar{L} = \bar{L_0}a_1\bar{L_1}\cdots a_n \bar{L_n}.\]
+
+  Let \(x \leq_\bV y\) and \(p, q \in \hat{A^*}\).  We need to show that
+  \(p x^{\omega+1} q \in \bar{L}\) implies
+  \(px^\omega y x^\omega q \in \bar{L}\) in order to conclude this proof direction.  From
+  \(p x^{\omega+1}q \in \bar{L}\) we get that
+  \[p x^{\omega+1} q = v_0 a_1 v_1 \cdots a_n v_n, \quad \text{with, for all } i, v_i \in
+  \bar{L_i}. \]
+
+  If \(x = \eps\), we need to show that \(pyq \in \bar{L}\).  In that case, let
+  \(i, \alpha, \beta\) be such that \(p = v_0a_1v_1\cdots a_i\alpha\),
+  \(v_i = \alpha\beta\), and \(q = \beta a_{i+1} v_{i+1} \cdots a_n v_n\).  Since
+  \(v_i \in \bar{L_i}\) and \(L_i \in \bV\), and since \(\eps \leq_\bV y\) by hypothesis,
+  \(\alpha y \beta \in \bar{L_i}\), and thus \(pyq \in \bar{L}\).
+
+  If \(x \neq \eps\), we apply \Cref{concat+1} and since no letter \(a_i\) can be
+  written as \(\alpha x^{\omega+1}\beta\), we have \(i, \alpha, \beta\) such that:
+  \begin{compactenum}
+  \item \(p x^\omega = v_0a_1v_1 \cdots a_i\alpha\),
+  \item \(\alpha x^{\omega+1} \beta = v_i\),
+  \item \(x^\omega q = \beta a_{i+1}v_{i+1} \cdots a_n v_n\).
+  \end{compactenum}
+  Since \(v_i \in \bar{L_i}\) and \(L_i \in \bV\), since \(x \leq_\bV y\), and since \(\alpha
+  x^{\omega+1}\beta = \alpha x^\omega x x^\omega \beta\), we get that \(v_i' := \alpha x^\omega y x^\omega \beta \in \bar{L_i}\).  Finally,
+  we have, as required, that:
+  \begin{align*}
+    (px^\omega) \cdot y \cdot (x^\omega q) = (px^\omega) \cdot (x^\omega y x^\omega) \cdot (x^\omega q)
+    & = (v_0a_1v_1\cdots a_i \alpha) ( x^\omega y x^\omega) (\beta a_{i+1}v_{i+1}\cdots a_n
+      v_n)\\
+    & = v_0a_1v_1\cdots a_i (\alpha x^\omega y x^\omega \beta) a_{i+1}v_{i+1} \cdots a_nv_n\\
+    & = v_0a_1v_1\cdots a_i v_i' a_{i+1}v_{i+1} \cdots a_n v_n \in \bar{L}.
+  \end{align*}
+  
+  \proofcase{Right to left inclusion}  Let \(L\) be a language that satisfies the
+  inequalities of the statement.  We show that \(L \in \polV\).  Let \(\eta\colon A^* \to
+  (M, \leq)\) be the syntactic ordered morphism of \(L\) and fix, for all \(m \in M\), a
+  language \(L_m \in \bV\) with \(\eta^{-1}(m) \subseteq L_m\) and such that \(\eta^{-1}(m') \cap L_m \neq
+  \emptyset\) if, and only if, \((m, m')\) is a \bV_pair of \(M\).
+
+  For any word \(w \in A^*\), we build a language \(K_w\) by induction on the
+  factorization forest for \(w\):
+  \begin{compactitem}
+  \item If \(w\) is a single letter or the empty word, then \(K_w = L_{1_M}\{w\}L_{1_M}\),
+  \item In the binary case, with \(w = w_1 w_2\), we set \(K_w = K_{w_1}K_{w_2}\),
+  \item In the idempotent case, with \(w = w_1 \cdots w_n\) and \(\eta(w) = \eta(w_1) = \cdots =
+    \eta(w_n) = m\) an idempotent of \(M\), we set \(K_w = K_{w_1}L_mK_{w_n}\).
+  \end{compactitem}
+
+  Clearly, for any \(w\), \(K_w \in \polV\).  Moreover, there are only finitely
+  many different \(K_w\) since factorization forests are of bounded depth.  To
+  conclude, we show that \(L = \bigcup_{w \in L} K_w\).
+
+  \begin{nest}
+    \begin{fact}
+      For any \(w \in A^*\), \(w \in K_w\).
+    \end{fact}
+    \begin{proof}
+      This is shown by induction on the forest factorization of \(w \in A^*\).  This
+      is true if \(w\) is a single letter, since \(\eps \in L_{1_M}\).  The binary
+      case is immediate from the induction hypothesis.  In the idempotent case,
+      using the notations of the construction, it is enough to note that
+      \(w_1 \in K_{w_1}, w_n \in K_{w_n}\) by induction hypothesis and
+      \(w_2\cdots w_{n-1} \in \eta^{-1}(m) \subseteq L_m\).
+    \end{proof}
+  \end{nest}
+
+  \begin{nest}
+    \begin{fact}
+      For any \(w \in A^*\) and any \(w' \in K_w\), \(\eta(w) \leq \eta(w')\).
+    \end{fact}
+    \begin{proof}
+      This is shown by induction on the forest factorization of \(w \in A^*\).  If
+      \(w\) is a letter, then \(w' = w_1' w w_2'\) with
+      \(\eta(w_1') = \eta(w_2') = 1_M\).  This implies that \(\eta(w) = \eta(w')\).
+
+      In the binary case, \(w\) is factorized as \(w_1w_2\), and thus
+      \(w' = w'_1w'_2\) with \(w'_1 \in K_{w_1}\), \(w'_2 \in K_{w_2}\).  By induction
+      hypothesis, we have that \(\eta(w_1) \leq \eta(w'_1)\) and
+      \(\eta(w_2) \leq \eta(w'_2)\), and so \(\eta(w) = \eta(w_1)\eta(w_2) \leq \eta(w'_1)\eta(w'_2) = \eta(w')\).
+
+      In the idempotent case, \(w = w_1w_2\cdots w_n\) with \(\eta(w_i) = m\) an idempotent
+      of \(M\) for every \(i\).  By construction, \(w' = w'_1 w'_2 w'_3\) with
+      \(w'_1 \in K_{w_1}, w'_2 \in L_m, w'_3 \in K_{w_n}\).  From
+      \(w'_2 \in L_m\), we deduce that \((m, \eta(w_2'))\) is a \bV_pair of
+      \(M\), that is, there are profinite words \(u \leq_\bV v\) such that
+      \(\hateta(u) = m, \hateta(v) = \eta(w_2')\).  Since \(L\) satisfies the inequality
+      \(u^{\omega+1} \leq u^\omega v u^\omega\), and since \(m\) is idempotent, we get that
+      \(m \leq m \eta(w_2') m\).  The induction hypothesis asserts that
+      \(m \leq \eta(w'_1), \eta(w'_3)\), and so we obtain
+      \(\eta(w) = m \leq \eta(w'_1)\eta(w'_2)\eta(w'_3) = \eta(w')\) and we are done.
+    \end{proof}
+  \end{nest}
+
+  The first fact shows that \(L \subseteq \bigcup_{w \in L} K_w\).  For the converse direction,
+  let \(E \subseteq M\) such that \(L = \eta^{-1}(\upset E)\).  Let \(w \in L\) and
+  \(w' \in K_w\).  The second fact shows that \(\eta(w) \leq \eta(w')\) and since
+  \(\eta(w) \in \upset E\), we have that \(\eta(w') \in \upset E\), implying that \(w' \in L\).
+\end{proof}
+
+\section{Technical (but simple) profinite lemmas}
+
+\begin{lemma}\label{liftpro}
+  Every morphism \(h \colon A^* \to \hat{B^*}\) can be extended in a unique way to a
+  uniformly continuous morphism \(\hat{h} \colon \hat{A^*} \to \hat{B^*}\).
+\end{lemma}
+\begin{proof}
+  We first show that \(h\) is uniformly continuous and appeal to a standard result
+  in metric space theory to conclude that \(h\) can be uniquely extended to a
+  uniformly continuous function \(\hat{h}\colon \hat{A^*} \to \hat{B^*}\).
+
+  Recall that \(d\) is the profinite distance.  We show that \(h\) is a \emph{metric
+    map}, implying that it is uniform continuous, i.e., we show that for every
+  \(u,v\in A^*\),
+  \[ d(h(u), h(v)) \leq d(u,v). \]
+
+  We start by proving this assuming that the image of \(h\) is in \(B^*\).  For any
+  monoid \(M\), if \(\rho\colon B^* \to M\) separates \(h(u)\) and \(h(v)\) then
+  \(\rho\circ h\) separates \(u\) and \(v\).  Consequently, any monoid that separates
+  \(h(u)\) and \(h(v)\) separates \(u\) and \(v\), and since this is true of the
+  smallest such monoid, we have \(d(h(u), h(v)) \leq d(u, v)\).
+
+
+  We now prove that \(h\) is a metric map in full generality, by exploding \(h\)
+  into an infinite sequence of maps into \(B^*\).  Write
+  \(h(a) = (a_i)_{i\geq0} \in \hat{B^*}\) for any \(a \in A\) and define the morphisms
+  \(h_i\colon A^* \to B^*\) by setting \(h_i(a) = a_i\) for all \(a \in A\), implying that
+  \((h_i(a))_{i\geq0}\) tends to \(h(a)\) for any \(a \in A\).  Since \(h_i\) and
+  \(h\) are morphisms and since concatenation is uniformly continuous
+  \cite[Prop.~X.2.9]{pin}, \((h_i(w))_{i\geq0}\) tends to \(h(w)\) for any word
+  \(w \in A^*\).
+  
+  Consider now two words \(u \neq v\in A^*\), so that \(d(u,v) >0\).  Since
+  \(d(h(w), h_i(w))\) tends to \(0\) for any \(w \in A^*\), there is an
+  \(i \geq 0\) such that \(d(h(u), h_i(u)) \leq d(u,v)\) and
+  \(d(h(v), h_i(v)) \leq d(u,v)\).  Additionally, since \(h_i\) is a metric map, we
+  have that \(d(h_i(u), h_i(v))\leq d(u,v)\).  Relying on the ultrametric triangular
+  inequality of \(d\), we obtain:
+  \begin{align*}
+    d(h(u), h(v)) & \leq \max\{ d(h(u), h_i(u)), \, d(h_i(u), h_i(v)),\, d(h_i(v), h(v)) \}\\
+                  & \leq d(u,v).
+  \end{align*}
+
+  Finally, we show that \(\hat{h}\) is indeed morphism.  Let
+  \(u,v \in \hat{A^*}\), with \(u = (u_i)_{i\geq 0}\) and
+  \(v = (v_i)_{i\geq 0}\).  Since \(h\) is a morphism on finite words,
+  \(h(u_iv_i) = h(u_i)h(v_i)\) for every \(i\geq 0\).  The continuity of \(h\) and of the
+  concatenation entails that \(h(uv)=h(u)h(v)\).
+\end{proof}
+
+\begin{lemma}\label{promow}
+  Let \(h\colon \hat{A^*} \to \hat{B^*}\) be a continuous morphism and
+  \(u \leq_\bV v\) an inequality.  Then \(h(u) \leq_\bV h(v)\).
+\end{lemma}
+\begin{proof}
+  Let \(\rho\colon \hat{B^*} \rightarrow M\) be a morphism into a finite ordered monoid
+  \((M, \leq)\) in \(\bV\).  We have that \(\rho \circ h\) is a morphism from
+  \(A^*\) to \(M\).  By definition of a \bV_pair,
+  \(\rho(h(u)) \leq \rho(h(v))\).  This is true for any morphism \(\rho\), and so
+  \(h(u) \leq_\bV h(v)\) by definition.
+\end{proof}
+
 \end{document}
 
 %%% Local Variables:
