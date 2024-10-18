@@ -160,7 +160,9 @@ monoid.
   is a pair \((\eta, \rho)\) with \(\eta\) a surjective morphism from \(N\) to
   \(M\), \(\rho\) a relational morphism from \(N\) to \(M\), and for any
   \(x \in N\), \(\eta(x) \in \rho(x)\).  The \emph{graph} of \(N\) is the set
-  \(\{(\eta(x), m) \mid x \in N \land m \in \rho(x)\}\).
+  \(\{(\eta(x), m) \mid x \in N \land m \in \rho(x)\}\).  We will also use these definitions
+  for \emph{semigroup} relational expansions, where the morphisms are adjusted
+  to be semigroup morphisms.  We will make the distinction only when needed.
 \end{definition}
 
 \begin{definition}
@@ -256,10 +258,11 @@ theorem of Simon:
 We are now ready to show the main result of this section:
 
 \begin{lemma}
-  Let \(N\) be a \bV_complete relational expansion of a finite monoid \(M\).  For any
-  concatenation-closed positive variety \bW with \(\bV \subseteq \bW\), the graph of
-  \(N\) contains all the \bW_pairs of \(M\).  If \(N\) is additionally \bW_correct,
-  then the graph of \(N\) is exactly the set of all \bW_pairs of \(M\).
+  Let \(N\) be a monoid that is a \bV_complete relational expansion of a finite
+  monoid \(M\).  For any concatenation-closed positive variety \bW with
+  \(\bV \subseteq \bW\), the graph of \(N\) contains all the \bW_pairs of \(M\).  If
+  \(N\) is additionally \bW_correct, then the graph of \(N\) is exactly the set of
+  all \bW_pairs of \(M\).
 \end{lemma}
 \begin{proof}
   Since \(N\) is a relational expansion of \(M\), there are, by definition,\( (\eta, \rho)\)
@@ -312,18 +315,20 @@ We are now ready to show the main result of this section:
 
 \subsection{Construction}
 
-We construct a sequence of relational expansions of \(M\) with the specific aim of
-obtaining a \bV_complete expansion in the limit, that we will show is
-\polV_correct in \Cref{sec:correctness}.  Each expansion will be a submonoids of
-\(M \times 2^M\) were the projection on the left will be surjective, and the projection
-on the right will be a relational morphism.
+Let \(M\) be a finite monoid.  We construct a sequence of relational expansions of
+\(M\) with the specific aim of obtaining a monoid that is a \bV_complete expansion
+in the limit of \(M\), that we will show is \polV_correct in
+\Cref{sec:correctness}.  Each expansion will be a \emph{subsemigroup} of
+\(M \times 2^M\) where the projection on the left will be surjective and the projection
+on the right will be a relational morphism.  In the limit, this subsemigroup
+will have a neutral element and thus be a monoid.
 
 \textbf{\bfseries\sffamily Equipment on \(M \times 2^M\).\quad}
 %
-We write \(\pi\colon (M\times 2^M)^* \to M \times 2^M\) for the canonical morphism of
+We write \(\pi\colon (M\times 2^M)^+ \to M \times 2^M\) for the canonical semigroup morphism of
 \(M \times 2^M\).  For any element \(x = (m, E) \in M \times 2^M\), we write
 \(\pil(x) = m\) and \(\pir(x) = E\) and extend \(\pil\) and \(\pir\) to morphisms from
-\((M \times 2^M)^*\) to, respectively, \(M\) and \(2^M\).  We have, in particular, that
+\((M \times 2^M)^+\) to, respectively, \(M\) and \(2^M\).  We have, in particular, that
 \(\pi(w) = (\pil(w), \pir(w))\), and that \(\pil \circ \pi = \pil\) and \(\pir \circ \pi = \pir\).
 
 The partial order \(\preceq\) over \(M \times 2^M\) is defined by
@@ -332,7 +337,7 @@ The partial order \(\preceq\) over \(M \times 2^M\) is defined by
 \textbf{\bfseries\sffamily The construction.\quad}
 %
 We construct a sequence \(M_0, M_1, M_2, \ldots\) of subsemigroups of
-\(M \times 2^M\) that are monoids as follows:
+\(M \times 2^M\) as follows:
 \begin{compactitem}
 \item \(M_0 = \{ (m, \{m\}) \mid m \in M \}\);
 \item For any \(i\), the semigroup morphism
@@ -349,27 +354,26 @@ We construct a sequence \(M_0, M_1, M_2, \ldots\) of subsemigroups of
 \item For any \(i\), the set \(K_i\) is the subset of maximal elements of \(M_i\)
   under \(\preceq\), in other words, it is the smallest subset of \(M_i\) such that \(M_i \subseteq
   \downset K_i\);
-\item For any \(i\), \(M_{i+1} = \langle \tl_i(K_i) \rangle^1\) and we see
-  \(\tl_i\) as a monoid morphism from \(K_i^*\) to \(M_{i+1}\), so that, in
-  particular, \(M_{i+1} = \tl_i(K_i^*)\).
+\item For any \(i\), \(M_{i+1} = \tl_i(K_i^+)\).
 \end{compactitem}
 
 
-Here is the situation:
+Here is the situation, depicted as a commutative diagram of semigroups, on which
+we will be adding more edges in \Cref{sec:correctness}:
 
 \begin{center}
   \(
   \begin{tikzcd}[row sep=3em]
-    {M_0^*} \arrow[d, "\pi" description, two heads]
-    & {K_0^*} \arrow[ld, "\pi" description]
+    {M_0^+} \arrow[d, "\pi" description, two heads]
+    & {K_0^+} \arrow[ld, "\pi" description]
      \arrow[rd, "\tl_0" description, two heads]
      \arrow[l, phantom, "\supseteq"']
-     & {M_1^*} \arrow[d, "\pi" description, two heads]
-     &  {K_1^*} \arrow[ld, "\pi" description]
+     & {M_1^+} \arrow[d, "\pi" description, two heads]
+     &  {K_1^+} \arrow[ld, "\pi" description]
      \arrow[rd, "\tl_1" description, two heads]
      \arrow[l, phantom, "\supseteq"'] 
-     & {M_2^*} \arrow[d, "\pi" description, two heads]
-     & {K_2^*} \arrow[ld, "\pi" description]
+     & {M_2^+} \arrow[d, "\pi" description, two heads]
+     & {K_2^+} \arrow[ld, "\pi" description]
      \arrow[l, phantom, "\supseteq"']
      &
      {\cdots}
@@ -386,7 +390,7 @@ Here is the situation:
 \subsection{Properties}
 
 \begin{fact}\label{pipreceq}
-  For any \(i \geq 0\) and \(u \in \hat{M_i^*}\), \(\hatpi(u) \preceq \hattl_i(u)\).
+  For any \(i \geq 0\) and \(u \in \hat{M_i^+}\), \(\hatpi(u) \preceq \hattl_i(u)\).
 \end{fact}
 \begin{proof}
   Since \(\hatpi\) and \(\hattl_i\) are continuous morphisms, we need only show the
@@ -395,51 +399,24 @@ Here is the situation:
   \(\pir(x) \subseteq \pir(\tl_i(x))\).
 \end{proof}
 
-\begin{fact}\label{canon}
-  The canonical semigroup morphism of \(M_i\), from \(M_i^+\) to \(M_i\), is equal to
-  the restriction of \(\pi\) over \(M_i^+\).  However, the canonical \emph{monoid}
-  morphism of \(M_i\) can differ from \(\pi\) over \(M_i^*\) since the former maps
-  \(\eps\) to \(1_{M_i}\) and the latter to \((1_M, \{1_M\})\), which might be
-  different.
-  
-  Consequently, we will not distinguish these two morphisms and will carefully
-  adjust the few statements in which the empty word plays a role.
-  
-  This carries to the profinite monoid \(\hat{M_i^*}\), using \(\hatpi\), with the
-  same caveat.
-\end{fact}
-
-% \begin{fact}
-%   For any \(i \geq 0\), \(M_i\) is a relational expansion of \(M\).
-% \end{fact}
-% I don't think this deserves a proof --mc
-% \begin{proof}
-%   This is true for \(M_0\) trivially.  Let \(\eta\) be the projection on the left of
-%   \(M \times 2^M\) and \(\rho\) be the projection on the right, except that we set
-%   \(\rho(\eps)\) to be the projection of \(1_{M_i}\).  Over \(M_i\), \(\eta\) is surjective.
-%   As for \(\rho\), since it is a morphism from \(M_i\) to \(2^M\), it is in particular
-%   a relational morphism.
-% \end{proof}
-
-
 \begin{fact}\label{xinx}
-  For any \(i \geq 0\) and any \(u \in \hat{M_i^*}\), \(\hatpil(u) \in \hatpir(u)\); this
-  shows that every \(M_i\) is indeed a relational expansion of \(M\).
+  For any \(i \geq 0\) and any \(u \in \hat{M_i^+}\), \(\hatpil(u) \in \hatpir(u)\); this
+  shows that every \(M_i\) is indeed a semigroup that is a relational expansion of \(M\).
 \end{fact}
 \begin{proof}
-  We first note that since \(\hatpil\) and \(\hatpir\) are continuous morphisms, we
-  need only show the claim for \(u = x \in M_i\).
+  Since \(\hatpil\) and \(\hatpir\) are continuous morphisms, we need only show the
+  claim for \(u = x \in M_i\).
 
   The claim holds for \(M_0\) by construction.  Let \(i \geq 0\) and assume the claim
-  holds for \(i\).  Let \(x \in M_{i+1}\) and let \(w \in K_i^*\) be such that
+  holds for \(i\).  Let \(x \in M_{i+1}\) and let \(w \in K_i^+\) be such that
   \(\tl_i(w) = x\).  The claim at level \(i\) with \(u := w\) asserts that
   \(\pil(w) \in \pir(w)\).  \Cref{pipreceq} then asserts that
   \(\pi(w) \preceq \tl_i(w)\), and so
   \(\pil(x) = \pil(w) \in \pir(w) \subseteq \pir(\tl_i(w)) = \pir(x)\).
 \end{proof}
 
-\section{The sequence eventually stabilizes to a \bV_complete relational
-  expansion \(M_\infty\)}\label{sec:stability}
+\section{The sequence eventually stabilizes to a monoid \(M_\infty\) that is a
+  \bV_complete relational expansion}\label{sec:stability}
 
 \begin{lemma}\label{stabilization}
   There is a value \(i\) such that \(\tl_i\) is the identity over \(M_i\) and
@@ -462,7 +439,7 @@ Here is the situation:
   \(x \preceq \tl_i(x)\), and since \(K_i\) contains only incomparable elements and both
   \(x\) and \(\tl_i(x)\) are in \(K_i\), \(\tl_i(x) = x\).  The same argument shows that
   \(\tl_{i-1}\) is the identity over \(K_{i-1} = K_i\), and so:
-  \[M_{i+1} = \langle \tl_i(K_i) \rangle^1 = \langle \tl_{i-1}(K_{i-1}) \rangle^1 = M_i.\]
+  \[M_{i+1} = \langle \tl_i(K_i) \rangle = \langle \tl_{i-1}(K_{i-1}) \rangle = M_i.\]
 
   We now show that \(\tl_i\) is the identity over \(M_i\).  For any
   \(x \in M_{i+1}\), we have that \(x = \tl_i(x_1\cdots x_n)\) for some
@@ -475,8 +452,8 @@ Here is the situation:
 
   Finally, since \(M_i = M_{i+1}\), we have that \(\tl_i = \tl_{i+1}\) and
   \(K_i = K_{i+1}\), showing that
-  \(M_{i+2} = \langle\tl_{i+1}(K_{i+1})\rangle^1\) is the same as
-  \(\langle \tl_i(K_i)\rangle^1 = M_{i+1}\).  Iterating this argument shows that
+  \(M_{i+2} = \langle\tl_{i+1}(K_{i+1})\rangle\) is the same as
+  \(\langle \tl_i(K_i)\rangle = M_{i+1}\).  Iterating this argument shows that
   \(M_i = M_{i+1} = \cdots\).
 \end{proof}
 
@@ -485,31 +462,25 @@ We write \(M_\infty, K_\infty, \tl_\infty, \ldots\) for the objects related to t
 is that:
 
 \begin{corollary}
-  \(M_\infty\) is a \bV_complete relational expansion of \(M\).
+  \(M_\infty\) is a monoid that is a \bV_complete relational expansion of \(M\).
 \end{corollary}
 \begin{proof}
-  Let \((x, y)\) be a \bV_pair of \(M_\infty\) with \(x^2 = x\) and
-  \(\alpha, \beta \in \pir(x)\); we need to show that
-  \(\alpha\pil(y)\beta \in \pir(x)\).  By construction, \(\pir(\tl_\infty(x))\) contains
-  \(\alpha\pil(y)\beta\), but since \(\tl_\infty(x) = x\),
-  \(\pir(\tl_\infty(x)) = \pir(x)\) and we are done.
-\end{proof}
-
-We note, although it is not needed, that \(M_\infty\) contains a neutral element that
-is not added artificially (using the \(S^1\) construction):
-
-\begin{fact}\label{neutral}
-  The set \(K_\infty\) contains a neutral element for \(M_\infty\), and thus \(M_\infty = \langle K_\infty \rangle\).
-\end{fact}
-\begin{proof}
-  There is an element \(e = (1_M, E) \in K_\infty\), by construction.  Take any other
-  element \(x = (m, F) \in K_\infty\).  Their product \(ex\) is \((m, EF)\), and since
+  We first show that \(M_\infty\) is a monoid.  There is an element
+  \(e = (1_M, E) \in K_\infty\), by construction.  Take any other element
+  \(x = (m, F) \in K_\infty\).  Their product \(ex\) is \((m, EF)\), and since
   \(1_M \in E\) by \Cref{xinx}, \((m, F) \preceq (m, EF)\).  However,
   \(ex \in M_\infty\) since \(\tl_\infty\) is the identity map, and so there is an element
   \((m, F')\) in \(K_\infty\) such that \((m, EF) \preceq (m, F')\).  As
   \(K_\infty\) contains only incomparable elements, \(F = EF = F'\), and so
   \(ex = x\).  Similarly, \(xe = x\), and \(e\) is indeed a neutral element for
-  \(\langle K_\infty \rangle\).
+  \(\langle K_\infty \rangle\).  Finally, we note that for \(M_\infty\) to be a monoid relational
+  expansion, we set \(\hatpil(\eps) = 1_M\) and \(\hatpir(\eps)\) to be \(E\).
+
+  We now argue that \(M_\infty\) is \bV_complete.  Let \((x, y)\) be a \bV_pair of
+  \(M_\infty\) with \(x^2 = x\) and \(\alpha, \beta \in \pir(x)\); we need to show that
+  \(\alpha\pil(y)\beta \in \pir(x)\).  By construction, \(\pir(\tl_\infty(x))\) contains
+  \(\alpha\pil(y)\beta\), but since \(\tl_\infty(x) = x\),
+  \(\pir(\tl_\infty(x)) = \pir(x)\) and we are done.
 \end{proof}
 
 \section{\(M_\infty\) is \polV_correct}\label{sec:correctness}
@@ -520,7 +491,7 @@ The goal of this section is to show:
 \end{theorem}
 \begin{proof}
   We will show, in \Cref{correctness}, that for every \(i\), every
-  \(w \in K_i^*\), and every \(m \in \pir(\tl_i(w))\), the pair \((\pil(w), m)\) is a
+  \(w \in K_i^+\), and every \(m \in \pir(\tl_i(w))\), the pair \((\pil(w), m)\) is a
   \polV_pair of \(M\).  Since \(M_\infty = \langle K_\infty \rangle\) and
   \(\tl_\infty\) is the identity map over \(M_\infty\), this entails in particular that for
   every \(x \in M_\infty\) and every \(m \in \pir(x)\), the pair
@@ -546,11 +517,11 @@ inclusion will be needed.
 \subsection{Burst and Lift}
 
 For all \bV_pairs \((x, y)\) of \(M_i\), we pick an arbitrary pair
-\(u_{xy} \leq_\bV v_{xy}\) of profinite words in \(\hat{M_i^*}\) such that
+\(u_{xy} \leq_\bV v_{xy}\) of profinite words in \(\hat{M_i^+}\) such that
 \(\hatpi(u_{xy}) = x\) and \(\hatpi(v_{xy}) = y\).  We say that this pair of
 profinite words is the \emph{witness} of the \bV_pair.
 
-Let the continuous morphism \(\burst_i \colon \hat{K_i^*} \to \hat{M_i^*}\) be
+Let the continuous morphism \(\burst_i \colon \hat{K_i^+} \to \hat{M_i^+}\) be
 defined, for any \(x \in K_i\), by:
 \[\burst_i(x) =
 \begin{cases}
@@ -565,7 +536,7 @@ important and that \(\burst_i\) is indeed a continuous morphism (a proof is
 provided in \Cref{liftpro}, in the appendix).
 
 \begin{fact}\label{piburst=pi}
-  For any \(i\) and \(u \in \hat{K_i^*}\), \(\hatpi(\burst_i(u)) = \hatpi(u)\).
+  For any \(i\) and \(u \in \hat{K_i^+}\), \(\hatpi(\burst_i(u)) = \hatpi(u)\).
 \end{fact}
 \begin{proof}
   Since \(\hatpi\) and \(\burst_i\) are continuous morphisms, we need only show this
@@ -575,15 +546,15 @@ provided in \Cref{liftpro}, in the appendix).
   to \(x^{\omega+1} = x\) via \(\hatpi\), and so \(\hatpi(\burst_i(x)) = x\).
 \end{proof}
 
-We write \(\lift_i\colon \hat{M_{i+1}^*} \to \hat{K_i^*}\) for the continuous
+We write \(\lift_i\colon \hat{M_{i+1}^+} \to \hat{K_i^+}\) for the continuous
 morphism defined by setting, for any \(x \in M_{i+1}\), \(\lift_i(x)\) to be an
-arbitrary element \(w \in K_i^*\) such that \(\tl_i(w) = x\).  Note that it is a
+arbitrary element \(w \in K_i^+\) such that \(\tl_i(w) = x\).  Note that it is a
 morphism of \emph{words} extended to the respective profinite monoids; in
 particular, if \(x, y \in M_{i+1}\) and \(z = xy\) is their product in
 \(M_{i+1}\), it is not true that \(\lift_i(z) = \lift_i(x)\lift_i(y)\).  However,
 \(\tl_i(\lift_i(z)) = \tl_i(\lift_i(x)\lift_i(y))\) and, more generally:
 \begin{fact}\label{tllift=pi}
-  For any \(i \geq 0\) and any \(u \in \hat{M_{i+1}^*}\) with \(u \neq \eps\), we have that
+  For any \(i \geq 0\) and any \(u \in \hat{M_{i+1}^+}\), we have that
   \(\hattl_i(\lift_i(u)) = \hatpi(u)\).
 \end{fact}
 \begin{proof}
@@ -592,12 +563,12 @@ particular, if \(x, y \in M_{i+1}\) and \(z = xy\) is their product in
   immediate since \(\tl_i(\lift_i(x)) = x\) by construction.
 \end{proof}
 
-Define inductively \(\tau_i \colon \hat{K_i^*} \to \hat{M_0^*}\) by setting
+Define inductively \(\tau_i \colon \hat{K_i^+} \to \hat{M_0^+}\) by setting
 \(\tau_0 = \burst_0\) and
 \(\tau_i = \tau_{i-1} \circ \lift_{i-1} \circ \burst_i\).  (Here, \(\tau\) is short for the French
 word \emph{\scalebox{1}[1.05]{\(\tau\)}\kern-1.8pt émoin}.)  Combining \Cref{piburst=pi} and \Cref{tllift=pi}:
 \begin{fact}
-  For any \(i \geq 0\) and any \(u \in \hat{K_i^*}\) with \(u \neq \eps\), we have that \(\hatpil(u)
+  For any \(i \geq 0\) and any \(u \in \hat{K_i^+}\), we have that \(\hatpil(u)
   = \hatpil(\tau_i(u))\).
 \end{fact}
 \begin{proof}
@@ -611,7 +582,7 @@ word \emph{\scalebox{1}[1.05]{\(\tau\)}\kern-1.8pt émoin}.)  Combining \Cref{pi
   the argument, that \(\hatpil(u) = \hatpil(\tau_i(u))\).
 \end{proof}
 
-Here is the situation:
+Here is the situation, depicted as a commutative diagram of semigroups:
 % \tikzcdset{
 %   tilt/.initial=-3em, colsep/.initial=6em,
 %   my tilted diagram/.style={
@@ -625,19 +596,20 @@ Here is the situation:
 % https://tikzcd.yichuanshen.de/#N4Igdg9gJgpgziAXAbVABwnAlgFyxMJZABgBpiBdUkANwEMAbAVxiRAB12ALOnYAWQD6xAHoAqAL4gJpdJlz5CKAIzkqtRizacefANLDxUmXOx4CRAExrq9Zq0QduvAYOVHpskBjOKiAZhsNe21nfTcPE295cyVkABYguy1HHRchS0ivHwULFABWJM0HJ11gA0zJT1NcuOtldWSSoWVq6N88hNIG22K2DLac2KIyHuCUkCFiQZi-FAB2IpDHGY64gDYlidXaok2xprZpdRgoAHN4IlAAMwAnCABbJDIQHAgkAA5e5dLeNCwQNQGHQAEYwBgABVmeRAWDA2FggJAXBgdCgbBwAHcICi0QgondHkhVK93ogviBgWDIdClLD4VhEd8JmkcP82oSnogSW8kJtxiVWTgGMIkVTwVC1mw4QjWNRcejHFicaioPivJykNZSXzmYKwuygaCJbTpQymcjVRjsQr1Td7lzAjrEPzDqkDQCjdTJbtHDLGawCQ6kE7eYhFgLQrphW4xcaaVK-ea5Za0daVXiOcHEIlnRG3b82Z7KfGfcMk7KkQr07as0TEIU83qo38AUH6zyyS8C5wQUxbnAcKKvSbEyBblgzlwcHWudqwySe+wGFhrkPpiOE77x5Pp7OQ9Qw9ql32B0PWpuy3Md1OZ+2ubmw06lyu17HL6bHBPb-uG4eybmJ79oOgiWHG3qfjee73gezovGCYCKgAtP43Z9O6OB0EwsYwX+cHUAhyGoc2GFYaBv4AJz-s8JFOJh2H+EihFIChLwrmAJRQHQcAouiuHKC8YaNuxnHcbxv6NguJIiWwXE8acxwSEAA
   \begin{tikzcd}[row sep=3em,
     execute at end picture={
+      \coordinate[yshift=0.5cm] (t) at (current bounding box.north);
       \pgfresetboundingbox
-      \clip[use as bounding box] (tikz@f@2-1-1.north west)[yshift=1.5cm] rectangle (tikz@f@2-2-7.south east);
+      \clip[use as bounding box] (tikz@f@2-1-1.north west |- t) rectangle (tikz@f@2-2-7.south west);
       \path[commutative diagrams/.cd, every arrow, every label, shift right=2,
       dashed, bend right] (tikz@f@2-1-8) edge (tikz@f@2-1-1);}]
-\hat{M_0^*} \arrow[d, "\hatpi" description, two heads] & \hat{K_0^*} \arrow[ld,
+\hat{M_0^+} \arrow[d, "\hatpi" description, two heads] & \hat{K_0^+} \arrow[ld,
 "\hatpi" description] \arrow[rd, "\hattl_0" description, two heads] \arrow[l,
-"\burst_0"'] & \hat{M_1^*} \arrow[d, "\hatpi" description, two heads] \arrow[l,
-"\lift_0"'] & \hat{K_1^*} \arrow[ld, "\hatpi" description] \arrow[rd, "\hattl_1"
+"\burst_0"'] & \hat{M_1^+} \arrow[d, "\hatpi" description, two heads] \arrow[l,
+"\lift_0"'] & \hat{K_1^+} \arrow[ld, "\hatpi" description] \arrow[rd, "\hattl_1"
 description, two heads] \arrow[l, "\burst_1"'] \arrow[lll, "\tau_1", bend
-right,shift right=2] & \hat{M_2^*} \arrow[d, "\hatpi" description, two heads]
-\arrow[l, "\lift_1"'] & \hat{K_2^*} \arrow[ld, "\hatpi" description] \arrow[l, "\burst_2"']
-\arrow[lllll, "\tau_2", bend right,shift right=2] \arrow[rd, dashed] & {} \arrow[l,
-dashed] & {}  \\
+right,shift right=2] & \hat{M_2^+} \arrow[d, "\hatpi" description, two heads]
+\arrow[l, "\lift_1"'] & \hat{K_2^+} \arrow[ld, "\hatpi" description] \arrow[l, "\burst_2"']
+\arrow[lllll, "\tau_2", bend right,shift right=2] \arrow[rd, dashed] & {\phantom{\hat{M_3^+}}} \arrow[l,
+dashed] & {\phantom{\hat{K_3^+}}}  \\
 M_0                                                    &                                                                                                                   & M_1                                                                          &                                                                                                                                                     & M_2                                                                          &                                                                                                                & {}                   &                                                 
 \end{tikzcd}
 \)
@@ -647,13 +619,12 @@ M_0                                                    &                        
 We are now ready to prove the correctness lemma:
 
 \begin{lemma}\label{correctness}
-  For any \(i \geq 0\), any \(u \in \hat{K_i^*}\) with \(u \neq \eps\), and any
+  For any \(i \geq 0\), any \(u \in \hat{K_i^+}\), and any
   \(m \in \pir(\hattl_i(u))\), there is a profinite word
-  \(u_m \in \hat{M_0^*}\), with \(u_m \neq \eps\), such that
-  \(\hatpil(u_m) = m\) and \(\tau_i(u) \leq_\polV u_m\).  Applying \(\hatpil\) on both sides
-  of the latter equation shows that for any \(u \in \hat{K_i^*}\),
-  \(u \neq \eps\), and any \(m \in \pir(\hattl_i(u))\), \((\hatpil(u), m)\) is a \polV_pair
-  of \(M\).
+  \(u_m \in \hat{M_0^+}\), such that \(\hatpil(u_m) = m\) and
+  \(\tau_i(u) \leq_\polV u_m\).  Applying \(\hatpil\) on both sides of the latter equation
+  shows that for any \(u \in \hat{K_i^+}\) and any \(m \in \pir(\hattl_i(u))\),
+  \((\hatpil(u), m)\) is a \polV_pair of \(M\).
 \end{lemma}
 \begin{proof}
   We first argue, in a standard self-contained argument, that it is
@@ -663,7 +634,7 @@ We are now ready to prove the correctness lemma:
   \begin{nest}
     \begin{fact}
       If the claim holds for any \(u \in K_i\), then it holds for any
-      \(u \in \hat{K_i^*}\) with \(u \neq \eps\).
+      \(u \in \hat{K_i^+}\).
     \end{fact}
     \begin{proof}
       First, we show that the statement is closed under concatenation over
@@ -673,7 +644,7 @@ We are now ready to prove the correctness lemma:
       \(\pir \circ \tl_i\) is a morphism,
       \(\pir(\tl_i(w_1w_2)) = \pir(\tl_i(w_1))\pir(\tl_i(w_2))\), and so
       \(m = m_1m_2\) with, for \(b=1,2\), \(m_b \in \pir(\tl_i(w_b))\).  By hypothesis,
-      there are two words \(u_{m_1}, u_{m_2} \in \hat{M^*}\) such that, for
+      there are two words \(u_{m_1}, u_{m_2} \in \hat{M^+}\) such that, for
       \(b = 1,2\), \(\hatpil(u_{m_b}) = m_b\) and
       \(\tau_i(w_b) \leq_\polV u_{m_b}\).  This implies that
       \(\hatpil(u_{m_1}u_{m_2}) = m_1m_2 = m\) and:
@@ -683,7 +654,7 @@ We are now ready to prove the correctness lemma:
       satisfies the conclusion of the claim.
 
       Next, we argue that showing the claim over finite words implies that it
-      holds over profinite words.  Let \(u = (w_j)_{j \geq 0} \in \hat{K_0^*}\) and
+      holds over profinite words.  Let \(u = (w_j)_{j \geq 0} \in \hat{K_0^+}\) and
       \(m \in \pir(\hattl_i(u))\).  Since \(\pir \circ \tl_i\) is a morphism into a finite
       monoid, it is eventually constant over \((w_j)_{j \geq 0}\); we can thus assume
       that \(m \in \pir(\tl_i(w_j))\) for any \(j \geq 0\) (taking a subsequence of
@@ -703,15 +674,15 @@ We are now ready to prove the correctness lemma:
       consequence of a general property:\def\qedsymbol{}\qedhere
       \begin{nest}
         \begin{fact}
-          Assume there are words \(\alpha_i, \beta_i \in \hat{B^*}\) such that
+          Assume there are words \(\alpha_i, \beta_i \in \hat{B^+}\) such that
           \(\alpha_i \leq_\bW \beta_i\) for any \(i \geq 0\), and that the sequence
           \((\alpha_i)_{i\geq0}\) (\resp \((\beta_i)_{i\geq0}\)) converges to a profinite word
           \(\alpha\) (\resp \(\beta\)).  Then \(\alpha \leq_\bW \beta\).
         \end{fact}
         \begin{proof}
           We go back to the definition of \(\leq_\bW\): let
-          \(f\colon \hat{B^*} \to (N, \leq)\) be a continuous morphism into a finite
-          ordered monoid in \(\bW\).  There is a \(i \geq 0\) such that
+          \(f\colon \hat{B^+} \to (N, \leq)\) be a continuous morphism into a finite
+          ordered semigroup in \(\bW\).  There is a \(i \geq 0\) such that
           \(f(\alpha_i) = f(\alpha)\) and \(f(\beta_i) = f(\beta)\). Since
           \(f(\alpha_i) \leq f(\beta_i)\), we have that \(f(\alpha) \leq f(\beta)\).  This is true for any
           continuous morphism into a monoid in \(\bW\), thus \(\alpha \leq_\bW \beta\).
@@ -725,7 +696,7 @@ We are now ready to prove the correctness lemma:
   Equipped with the previous fact, we need only show the claim for \(u\) an
   element of \(K_i\) that we will write \(x\).  We proceed by induction on
   \(i\).  Let \(m \in \pir(\tl_i(x))\), we construct the word
-  \(u_m \in \hat{M^*}\) of the claim.
+  \(u_m \in \hat{M^+}\) of the claim.
 
   \proofcase{Base case: \(i = 0\)} By definition of \(M_0\), we have that \(x = (t,
   \{t\})\) for some \(t \in M\).  We distinguish several cases:
@@ -737,11 +708,11 @@ We are now ready to prove the correctness lemma:
     \(\alpha\pil(y)\beta\) for a \bV_pair \((x, y)\) of \(M_0\) and
     \(\alpha, \beta \in \pir(x)\).  Since \(\pir(x) = \{t\}\), it must hold that
     \(\alpha = \beta = t\).  We thus have that \(m = t\pil(y)t\).  Let
-    \(u_{xy} \leq_\bV v_{xy}\) be the witnesses in \(\hat{M_0^*}\) of the \bV_pair
+    \(u_{xy} \leq_\bV v_{xy}\) be the witnesses in \(\hat{M_0^+}\) of the \bV_pair
     \((x, y)\).  We have that:
     \[u_{xy}^{\omega+1} \le_\polV u_{xy}^\omega v_{xy} u_{xy}^\omega.\]
     Since \(\burst_0(x) = pu_{xy}^{\omega+1} s\) for some profinite words
-    \(p, s \in \hat{M_0^*}\) that satisfy \(\hatpi(p) = \hatpi(s) = x\), we have:
+    \(p, s \in \hat{M_0^+}\) that satisfy \(\hatpi(p) = \hatpi(s) = x\), we have:
     \begin{align*}
       \tau_0(x) = \burst_0(x) = pu_{xy}^{\omega+1} s
       & \leq_\polV pu_{xy}^\omega v_{xy} u_{xy}^\omega s
@@ -761,17 +732,17 @@ We are now ready to prove the correctness lemma:
   show it holds at level \(i\).   We consider two cases:
 
   \proofcase{Inductive step: Case \(m \in \pir(x)\)} Let
-  \(u = \lift_{i-1}(\burst_i(x)) \in \hat{K_{i-1}^*}\).  \Cref{tllift=pi}
+  \(u = \lift_{i-1}(\burst_i(x)) \in \hat{K_{i-1}^+}\).  \Cref{tllift=pi}
   implies that \(\hattl_{i-1}(u) = \pi(x)\), and we can thus apply the induction
   hypothesis on \(u\) and \(m \in \pir(\hattl_{i-1}(u))\), giving us a profinite word
-  \(u_m \in \hat{M_0^*}\) such that \(\hatpil(u_m) = m\) and
+  \(u_m \in \hat{M_0^+}\) such that \(\hatpil(u_m) = m\) and
   \(\tau_{i-1}(u) \leq_\polV u_m\).  But \(\tau_{i-1}(u) = \tau_i(x)\), so it also holds that
   \(\tau_i(x) \leq_\polV u_m\) and we are done.
   
   \proofcase{Inductive step: Case \(m \notin \pir(x)\)} It must hold that \(x^2 = x\), by
   construction, and so \(m = \alpha\pil(y) \beta\) for some \bV_pair \((x, y)\) of
   \(M_i\), and \(\alpha, \beta \in \pir(x)\).  Consider the pair of profinite words
-  \(u_{xy} \leq_\bV v_{xy}\) of \(\hat{M_i^*}\) that witness the \bV_pair
+  \(u_{xy} \leq_\bV v_{xy}\) of \(\hat{M_i^+}\) that witness the \bV_pair
   \((x, y)\).  We can write \(\burst_i(x)\) as \(pu_{xy}^{\omega+1} s\) for some profinite
   words \(p, s\) that both map to \(x\) through \(\hatpi\).  Since
   \(u_{xy} \leq_\bV v_{xy}\), we have that
@@ -780,8 +751,8 @@ We are now ready to prove the correctness lemma:
 
   In order to use our induction hypothesis, let
   \(u_{pxy} = \lift_{i-1}(pu_{xy}^\omega)\) and
-  \(u_{xys} = \lift_{i-1}(u_{xy}^\omega s)\), two nonempty profinite words in
-  \(\hat{K_{i-1}^*}\).  By \Cref{tllift=pi}, and since
+  \(u_{xys} = \lift_{i-1}(u_{xy}^\omega s)\), two profinite words in
+  \(\hat{K_{i-1}^+}\).  By \Cref{tllift=pi}, and since
   \(\hatpi(pu_{xy}^\omega) = \hatpi(u_{xy}^\omega s) = x\), we have that
   \(\hattl_{i-1}(u_{pxy}) = \hattl_{i-1}(u_{xys}) = x\).  This shows that
   \(\alpha, \beta \in \pir(x) = \pir(\hattl_{i-1}(u_{pxy})) = \pir(\hattl_{i-1}(u_{xys}))\).
@@ -789,7 +760,7 @@ We are now ready to prove the correctness lemma:
   We can thus apply the induction hypothesis at level \(i - 1\) twice, setting
   first \(u := u_{pxy}\) and \(m := \alpha\) then \(u := u_{xys}\) and
   \(m := \beta\), to obtain profinite words
-  \(u_\alpha, u_\beta \in \hat{M_0^*}\) such that
+  \(u_\alpha, u_\beta \in \hat{M_0^+}\) such that
   \(\hatpil(u_\alpha) = \alpha\), \(\hatpil(u_\beta) = \beta\),
   \(\tau_{i-1}(u_{pxy}) \leq_\polV u_\alpha\), and \(\tau_{i-1}(u_{xys}) \leq_\polV u_\beta\).
 
