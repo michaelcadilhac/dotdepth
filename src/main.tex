@@ -121,10 +121,11 @@
 \section*{Assumptions on the reader}
 
 This draft assumes that the reader has a certain amount of knowledge about the
-objects at play.  We assume familiarity with the concepts of positive varieties,
-profinite inequalities, the notation \(u \leq_\cV v\), and the concept of \bV_pairs of a
-monoid (i.e., the projections of all \((u, v) \in \hat{A^*}\times \hat{A^*}\) such that
-\(u \leq_\cV v\)).
+objects at play.  For instance, we assume familiarity with the concepts of
+positive varieties, profinite inequalities, the notation \(u \leq_\bV v\), the fact
+that \(u \leq_\bW\) implies \(u \leq_\bV v\) for \(\bV \subseteq \bW\), and the concept of \bV_pairs
+of a monoid (i.e., the projections of all
+\((u, v) \in \hat{A^*}\times \hat{A^*}\) such that \(u \leq_\bV v\)).
 
 \section*{Structure of the proof}
 
@@ -179,9 +180,9 @@ Klima, and Kunc:
 \begin{lemma}\label{almeida}
   Let \(\bW\) be a concatenation-closed variety of finite ordered monoids. Let
   \(u,v \in \hat{A^*}\) with \(u\leq_\bW v\).  Suppose that there are
-  \(u',u'' \in \hat{A^*}\) with \(u=u'\ell u''\) and
-  \(\ell \in A \cup \{\eps\}\).  Then there exist \(v',v'' \in \hat{A^*}\) such that
-  \(v=v'av''\) with \(u'\leq_\bV v', u''\leq_\bV v''\).
+  \(u',u'' \in \hat{A^*}\) and \(\ell \in A \cup \{\eps\}\) such that
+  \(u=u'\ell u''\).  Then there exist \(v',v'' \in \hat{A^*}\) such that
+  \(v=v'\ell v''\) with \(u'\leq_\bW v', u''\leq_\bW v''\).
 \end{lemma}
 
 We will also rely on a profinite version of the classical factorization forest
@@ -195,7 +196,7 @@ theorem of Simon:
   \begin{compactitem}
   \item If \(d(u) = 0\), then \(u = \eps\) or \(u \in A\);
   \item If \(d(u) > 0\), then there are words \(u_1, u_2 \in \hat{A^*}\) with \(d(u_1),
-    d(u_2) < d(u)\) such that one of the followings holds:
+    d(u_2) < d(u)\) such that one of the following holds:
     \begin{compactitem}
     \item \(u = u_1u_2\), in which case we say that
       \(u\) has binary type;
@@ -255,24 +256,28 @@ theorem of Simon:
 We are now ready to show the main result of this section:
 
 \begin{lemma}
-  Let \(N\) be a \bV_complete expansion of \(M\).  For any concatenation-closed
-  positive variety \bW with \(\bV \subseteq \bW\), the graph of \(N\) contains all the
-  \bW_pairs of \(M\).  If \(N\) is additionally \bW_correct, then the graph of
-  \(N\) is exactly the set of all \bW_pairs of \(M\).
+  Let \(N\) be a \bV_complete relational expansion of a finite monoid \(M\).  For any
+  concatenation-closed positive variety \bW with \(\bV \subseteq \bW\), the graph of
+  \(N\) contains all the \bW_pairs of \(M\).  If \(N\) is additionally \bW_correct,
+  then the graph of \(N\) is exactly the set of all \bW_pairs of \(M\).
 \end{lemma}
 \begin{proof}
+  Since \(N\) is a relational expansion of \(M\), there are, by definition,\( (\eta, \rho)\)
+  with \(\eta\) a surjective morphism from \(N\) to \(M\) and \(\rho\) a relational morphism
+  from \(N\) to \(M\), and for any \(x \in N\), \(\eta(x) \in \rho(x)\).
+
   We show that for any \(u \leq_\bW v\) with \(u, v \in \hat{N^*}\), we have that
   \(\hateta(v) \in \hatrho(u)\).  This is shown by induction on the decomposition
-  depth of \(u\), recalling \Cref{forest}.
+  depth of \(u\), as defined in \Cref{forest}.
 
   \proofcase{If \(u\) has decomposition depth 0} In that case, \(u\) is either the
   empty word or a single letter.
   \begin{compactitem}
-  \item If \(u = \eps\), then \(\hatpi_N(u) = 1_N\).  Since \(u \leq_\bV v\),
-    \((1_N, \hatpi_N(v))\) is a \bV_pair of \(N\).  In addition, since \(N\) is a
-    relational expansion of \(M\), we get that \(1_M \in \rho(1_N)\) and \bV_completeness
-    then assert that \(\rho(1_N)\) contains \(1_M\hateta(v)1_M = \hateta(v)\).  Since
-    \(\rho(1_N) = \hatrho(u)\), we are done.
+  \item If \(u = \eps\), then \(\hatpi_N(u) = 1_N\).  Since \(u \leq_\bW v\) implies that
+    \(u \leq_\bV v\), the pair \((1_N, \hatpi_N(v))\) is a \bV_pair of \(N\).  In
+    addition, since \(N\) is a relational expansion of \(M\), we get that
+    \(1_M \in \rho(1_N)\) and \bV_completeness then assert that \(\rho(1_N)\) contains
+    \(1_M\hateta(v)1_M = \hateta(v)\).  Since \(\rho(1_N) = \hatrho(u)\), we are done.
   \item If \(u = x \in N\), then \Cref{almeida}, seeing \(x\) as
     \(\eps x \eps\), provides \(\eps \leq_\bW v_1, v_2\) with \(v = v_1 x v_2\).  The
     previous case (\(u = \eps\)) shows that \(\hateta(v_b) \in \hatrho(\eps)\),
@@ -309,19 +314,23 @@ We are now ready to show the main result of this section:
 
 We construct a sequence of relational expansions of \(M\) with the specific aim of
 obtaining a \bV_complete expansion in the limit, that we will show is
-\polV_correct in \Cref{sec:correctness}.  Each expansion will be a subsemigroup of
+\polV_correct in \Cref{sec:correctness}.  Each expansion will be a submonoids of
 \(M \times 2^M\) were the projection on the left will be surjective, and the projection
 on the right will be a relational morphism.
 
+\textbf{\bfseries\sffamily Equipment on \(M \times 2^M\).\quad}
+%
 We write \(\pi\colon (M\times 2^M)^* \to M \times 2^M\) for the canonical morphism of
 \(M \times 2^M\).  For any element \(x = (m, E) \in M \times 2^M\), we write
 \(\pil(x) = m\) and \(\pir(x) = E\) and extend \(\pil\) and \(\pir\) to morphisms from
 \((M \times 2^M)^*\) to, respectively, \(M\) and \(2^M\).  We have, in particular, that
 \(\pi(w) = (\pil(w), \pir(w))\), and that \(\pil \circ \pi = \pil\) and \(\pir \circ \pi = \pir\).
 
-The partial order \(\preceq\) over \(M \times 2^M\) is defined by:
-\[(m, E) \preceq (m', E') \Leftrightarrow (m = m' \land E \subseteq E').\]
+The partial order \(\preceq\) over \(M \times 2^M\) is defined by
+\((m, E) \preceq (m', E') \Leftrightarrow (m = m' \land E \subseteq E')\)
 
+\textbf{\bfseries\sffamily The construction.\quad}
+%
 We construct a sequence \(M_0, M_1, M_2, \ldots\) of subsemigroups of
 \(M \times 2^M\) that are monoids as follows:
 \begin{compactitem}
@@ -344,6 +353,35 @@ We construct a sequence \(M_0, M_1, M_2, \ldots\) of subsemigroups of
   \(\tl_i\) as a monoid morphism from \(K_i^*\) to \(M_{i+1}\), so that, in
   particular, \(M_{i+1} = \tl_i(K_i^*)\).
 \end{compactitem}
+
+
+Here is the situation:
+
+\begin{center}
+  \(
+  \begin{tikzcd}[row sep=3em]
+    {M_0^*} \arrow[d, "\pi" description, two heads]
+    & {K_0^*} \arrow[ld, "\pi" description]
+     \arrow[rd, "\tl_0" description, two heads]
+     \arrow[l, phantom, "\supseteq"']
+     & {M_1^*} \arrow[d, "\pi" description, two heads]
+     &  {K_1^*} \arrow[ld, "\pi" description]
+     \arrow[rd, "\tl_1" description, two heads]
+     \arrow[l, phantom, "\supseteq"'] 
+     & {M_2^*} \arrow[d, "\pi" description, two heads]
+     & {K_2^*} \arrow[ld, "\pi" description]
+     \arrow[l, phantom, "\supseteq"']
+     &
+     {\cdots}
+     \\
+     M_0
+     &
+     & M_1
+     &
+     & M_2
+   \end{tikzcd}
+\)
+\end{center}
 
 \subsection{Properties}
 
@@ -574,30 +612,36 @@ word \emph{\scalebox{1}[1.05]{\(\tau\)}\kern-1.8pt émoin}.)  Combining \Cref{pi
 \end{proof}
 
 Here is the situation:
-\tikzcdset{
-  tilt/.initial=-3em, colsep/.initial=6em,
-  my tilted diagram/.style={
-    column sep={\pgfkeysvalueof{/tikz/commutative diagrams/colsep},between origins},
-    /tikz/every odd row/.append style={,xshift=\pgfkeysvalueof{/tikz/commutative
-        diagrams/tilt}}},
-  down/.style={pos=0.3}}
+% \tikzcdset{
+%   tilt/.initial=-3em, colsep/.initial=6em,
+%   my tilted diagram/.style={
+%     column sep={\pgfkeysvalueof{/tikz/commutative diagrams/colsep},between origins},
+%     /tikz/every odd row/.append style={,xshift=\pgfkeysvalueof{/tikz/commutative
+%         diagrams/tilt}}},
+%   down/.style={pos=0.3}}
 
-\[
-% https://tikzcd.yichuanshen.de/#N4Igdg9gJgpgziAXAbVABwnAlgFyxMJZAJgBoAGAXVJADcBDAGwFcYkQAdDgC3p2ADSAfXIA9AFQBfEJNLpMufIRTlSARmp0mrdgFkRMuSAzY8BImQ00GLNohD61h+aaVEALBU02d9rr35hNQlpWRdFcxRPKy1bPSFiZ2MFM2VkAGYva207Th4+YEcQpJMItIBWLNjfPIDChOKw5NdI5AA2Kp9c-wLhYkajUtSiNU6c9h7+fTEpEpS3FA6Yrvj0uZa0gHYxuPsZTRgoAHN4IlAAMwAnCABbJFUQHAgkMhBuGHoodhwAdwh3z4IbK7Wp8HCMAw0Rj0ABGMEYAAV5pEQJcsEduDgkldbkhMo9nohPNVuvkcOChE4obD4UiNuw0RisTQAV97L9-h8oAgmji7oh8U8kJUSRMODDmJc4DhKSBqXDEcjlKj0Zjsdd+SKhYgHis-BxGFhzjLyHKQNCFXSygzVVjeRqkB0CUhiXrQTg0Fgzazvn9WTyjHzhTRta83ZNPd6ub7OYCzRbaUr2IwYMb1bjEAAOEOE0ai-UBSMs6Psv1coHmmmK+n2FNp+0Zh7a7P5vISqUm+NVq3DeyMtUN-lO7X48MGo0yqmVy1Jvu29P87bOxBOsft6Wy+WJmsqpkLpBL7UATmBNUmFMSW+r1rne+Lnxj-v3iDUTcJS8NYFyUHocHeX0HJBXxzJAT3NLAv3YH8-0OKMH1LWNuWfQVCRbOEwDZABadJdXGfUcHoZhNxAP8JzxQDEEPVCaHQrCcJoUi0wFU9SQIojEkkShJCAA
-\begin{tikzcd}[my tilted diagram]
-    & \hat{M_0^*} \arrow[ld, "\hatpi", two heads, down] & \hat{K_0^*} \arrow[d,
-    "\hattl_0"', two heads, down] \arrow[l, "\burst_0"'] & \hat{M_1^*} \arrow[l,
-    "\lift_0"'] \arrow[ld, "\hatpi", two heads, down] & \hat{K_1^*} \arrow[d,
-    "\hattl_1"', two heads, down] \arrow[l, "\burst_1"'] \arrow[lll, "\tau_1", bend
-    right, shift right=1] & \hat{M_2^*} \arrow[ld, "\hatpi", two heads, down]
-    \arrow[l, "\lift_1"'] & \hat{K_2^*} \arrow[l, "\burst_1"'] \arrow[d,
-    "\hattl_2"', two heads, down] \arrow[lllll, "\tau_2", bend right, shift
-    right=1] & {} \arrow[l, dashed] \arrow[ld, two heads, dashed] & {}
-    \arrow[lllllll,bend right,
-    shift right=1, dashed]\\
-M_0 &                                             & M_1                                                                  &                                                                   & M_2                                                                                                                   &                                                                   & M_3                                                                                                                     &                                                   
+\begin{center}
+  \(
+% https://tikzcd.yichuanshen.de/#N4Igdg9gJgpgziAXAbVABwnAlgFyxMJZABgBpiBdUkANwEMAbAVxiRAB12ALOnYAWQD6xAHoAqAL4gJpdJlz5CKAIzkqtRizacefANLDxUmXOx4CRAExrq9Zq0QduvAYOVHpskBjOKiAZhsNe21nfTcPE295cyVkABYguy1HHRchS0ivHwULFABWJM0HJ11gA0zJT1NcuOtldWSSoWVq6N88hNIG22K2DLac2KIyHuCUkCFiQZi-FAB2IpDHGY64gDYlidXaok2xprZpdRgoAHN4IlAAMwAnCABbJDIQHAgkAA5e5dLeNCwQNQGHQAEYwBgABVmeRAWDA2FggJAXBgdCgbBwAHcICi0QgondHkhVK93ogviBgWDIdClLD4VhEd8JmkcP82oSnogSW8kJtxiVWTgGMIkVTwVC1mw4QjWNRcejHFicaioPivJykNZSXzmYKwuygaCJbTpQymcjVRjsQr1Td7lzAjrEPzDqkDQCjdTJbtHDLGawCQ6kE7eYhFgLQrphW4xcaaVK-ea5Za0daVXiOcHEIlnRG3b82Z7KfGfcMk7KkQr07as0TEIU83qo38AUH6zyyS8C5wQUxbnAcKKvSbEyBblgzlwcHWudqwySe+wGFhrkPpiOE77x5Pp7OQ9Qw9ql32B0PWpuy3Md1OZ+2ubmw06lyu17HL6bHBPb-uG4eybmJ79oOgiWHG3qfjee73gezovGCYCKgAtP43Z9O6OB0EwsYwX+cHUAhyGoc2GFYaBv4AJz-s8JFOJh2H+EihFIChLwrmAJRQHQcAouiuHKC8YaNuxnHcbxv6NguJIiWwXE8acxwSEAA
+  \begin{tikzcd}[row sep=3em,
+    execute at end picture={
+      \pgfresetboundingbox
+      \clip[use as bounding box] (tikz@f@2-1-1.north west)[yshift=1.5cm] rectangle (tikz@f@2-2-7.south east);
+      \path[commutative diagrams/.cd, every arrow, every label, shift right=2,
+      dashed, bend right] (tikz@f@2-1-8) edge (tikz@f@2-1-1);}]
+\hat{M_0^*} \arrow[d, "\hatpi" description, two heads] & \hat{K_0^*} \arrow[ld,
+"\hatpi" description] \arrow[rd, "\hattl_0" description, two heads] \arrow[l,
+"\burst_0"'] & \hat{M_1^*} \arrow[d, "\hatpi" description, two heads] \arrow[l,
+"\lift_0"'] & \hat{K_1^*} \arrow[ld, "\hatpi" description] \arrow[rd, "\hattl_1"
+description, two heads] \arrow[l, "\burst_1"'] \arrow[lll, "\tau_1", bend
+right,shift right=2] & \hat{M_2^*} \arrow[d, "\hatpi" description, two heads]
+\arrow[l, "\lift_1"'] & \hat{K_2^*} \arrow[ld, "\hatpi" description] \arrow[l, "\burst_2"']
+\arrow[lllll, "\tau_2", bend right,shift right=2] \arrow[rd, dashed] & {} \arrow[l,
+dashed] & {}  \\
+M_0                                                    &                                                                                                                   & M_1                                                                          &                                                                                                                                                     & M_2                                                                          &                                                                                                                & {}                   &                                                 
 \end{tikzcd}
-\]
+\)
+\end{center}
 \subsection{Correctness lemma}
 
 We are now ready to prove the correctness lemma:
