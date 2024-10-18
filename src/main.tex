@@ -11,6 +11,9 @@
 % {\textcolor{black!80}{\rule[-.5ex]{.1pt}{2.5ex}}}\ULon}
 
 \usepackage{stmaryrd}
+\usepackage{tikz}
+\usetikzlibrary{calc,automata,arrows,chains,matrix,positioning,scopes,matrix,cd}
+
 \usepackage{amsmath,amsthm}
 \usepackage{amssymb}
 \usepackage{microtype}
@@ -570,6 +573,31 @@ word \emph{\scalebox{1}[1.05]{\(\tau\)}\kern-1.8pt émoin}.)  Combining \Cref{pi
   the argument, that \(\hatpil(u) = \hatpil(\tau_i(u))\).
 \end{proof}
 
+Here is the situation:
+\tikzcdset{
+  tilt/.initial=-3em, colsep/.initial=6em,
+  my tilted diagram/.style={
+    column sep={\pgfkeysvalueof{/tikz/commutative diagrams/colsep},between origins},
+    /tikz/every odd row/.append style={,xshift=\pgfkeysvalueof{/tikz/commutative
+        diagrams/tilt}}},
+  down/.style={pos=0.3}}
+
+\[
+% https://tikzcd.yichuanshen.de/#N4Igdg9gJgpgziAXAbVABwnAlgFyxMJZAJgBoAGAXVJADcBDAGwFcYkQAdDgC3p2ADSAfXIA9AFQBfEJNLpMufIRTlSARmp0mrdgFkRMuSAzY8BImQ00GLNohD61h+aaVEALBU02d9rr35hNQlpWRdFcxRPKy1bPSFiZ2MFM2VkAGYva207Th4+YEcQpJMItIBWLNjfPIDChOKw5NdI5AA2Kp9c-wLhYkajUtSiNU6c9h7+fTEpEpS3FA6Yrvj0uZa0gHYxuPsZTRgoAHN4IlAAMwAnCABbJFUQHAgkMhBuGHoodhwAdwh3z4IbK7Wp8HCMAw0Rj0ABGMEYAAV5pEQJcsEduDgkldbkhMo9nohPNVuvkcOChE4obD4UiNuw0RisTQAV97L9-h8oAgmji7oh8U8kJUSRMODDmJc4DhKSBqXDEcjlKj0Zjsdd+SKhYgHis-BxGFhzjLyHKQNCFXSygzVVjeRqkB0CUhiXrQTg0Fgzazvn9WTyjHzhTRta83ZNPd6ub7OYCzRbaUr2IwYMb1bjEAAOEOE0ai-UBSMs6Psv1coHmmmK+n2FNp+0Zh7a7P5vISqUm+NVq3DeyMtUN-lO7X48MGo0yqmVy1Jvu29P87bOxBOsft6Wy+WJmsqpkLpBL7UATmBNUmFMSW+r1rne+Lnxj-v3iDUTcJS8NYFyUHocHeX0HJBXxzJAT3NLAv3YH8-0OKMH1LWNuWfQVCRbOEwDZABadJdXGfUcHoZhNxAP8JzxQDEEPVCaHQrCcJoUi0wFU9SQIojEkkShJCAA
+\begin{tikzcd}[my tilted diagram]
+    & \hat{M_0^*} \arrow[ld, "\hatpi", two heads, down] & \hat{K_0^*} \arrow[d,
+    "\hattl_0"', two heads, down] \arrow[l, "\burst_0"'] & \hat{M_1^*} \arrow[l,
+    "\lift_0"'] \arrow[ld, "\hatpi", two heads, down] & \hat{K_1^*} \arrow[d,
+    "\hattl_1"', two heads, down] \arrow[l, "\burst_1"'] \arrow[lll, "\tau_1", bend
+    right, shift right=1] & \hat{M_2^*} \arrow[ld, "\hatpi", two heads, down]
+    \arrow[l, "\lift_1"'] & \hat{K_2^*} \arrow[l, "\burst_1"'] \arrow[d,
+    "\hattl_2"', two heads, down] \arrow[lllll, "\tau_2", bend right, shift
+    right=1] & {} \arrow[l, dashed] \arrow[ld, two heads, dashed] & {}
+    \arrow[lllllll,bend right,
+    shift right=1, dashed]\\
+M_0 &                                             & M_1                                                                  &                                                                   & M_2                                                                                                                   &                                                                   & M_3                                                                                                                     &                                                   
+\end{tikzcd}
+\]
 \subsection{Correctness lemma}
 
 We are now ready to prove the correctness lemma:
