@@ -383,7 +383,7 @@ which we will be adding more edges in \Cref{sec:burstlift}:
 
 \begin{center}
   \(
-  \begin{tikzcd}[row sep=3em]
+  \begin{tikzcd}[row sep=3em, column sep=4em]
     {M_0^+} \arrow[d, "\pi" description, two heads]
     & {K_0^+} \arrow[ld, "\pi" description]
      \arrow[rd, "\tl_0" description, two heads]
@@ -400,10 +400,10 @@ which we will be adding more edges in \Cref{sec:burstlift}:
      \\
      M_0 \arrow[d, "\pil" description, two heads]
      &
-     & M_1 \arrow[lld, "\pil" description, two heads, bend left=10]
+     & M_1 \arrow[lld, "\pil" description, no head, bend left=15,end anchor=east]
      &
-     & M_2 \arrow[lllld, "\pil" description, two heads, bend left=10]
-     & & {\cdots} \arrow[lllllld, two heads, dashed, bend left=10]\\
+     & M_2 \arrow[lllld, "\pil" description, end anchor=east,two heads, bend left=10]
+     & & {\cdots} \arrow[lllllld, dashed, end anchor=east,no head, bend left=10]\\
      M
    \end{tikzcd}
 \)
@@ -623,29 +623,33 @@ semigroups:
 \begin{center}
   \(
 % https://tikzcd.yichuanshen.de/#N4Igdg9gJgpgziAXAbVABwnAlgFyxMJZABgBpiBdUkANwEMAbAVxiRAB12ALOnYAWQD6xAHoAqAL4gJpdJlz5CKAIzkqtRizacefANLDxUmXOx4CRAExrq9Zq0QduvAYOVHpskBjOKiAZhsNe21nfTcPE295cyVkABYguy1HHRchS0ivHwULFABWJM0HJ11gA0zJT1NcuOtldWSSoWVq6N88hNIG22K2DLac2KIyHuCUkCFiQZi-FAB2IpDHGY64gDYlidXaok2xprZpdRgoAHN4IlAAMwAnCABbJDIQHAgkAA5e5dLeNCwQNQGHQAEYwBgABVmeRAWDA2FggJAXBgdCgbBwAHcICi0QgondHkhVK93ogviBgWDIdClLD4VhEd8JmkcP82oSnogSW8kJtxiVWTgGMIkVTwVC1mw4QjWNRcejHFicaioPivJykNZSXzmYKwuygaCJbTpQymcjVRjsQr1Td7lzAjrEPzDqkDQCjdTJbtHDLGawCQ6kE7eYhFgLQrphW4xcaaVK-ea5Za0daVXiOcHEIlnRG3b82Z7KfGfcMk7KkQr07as0TEIU83qo38AUH6zyyS8C5wQUxbnAcKKvSbEyBblgzlwcHWudqwySe+wGFhrkPpiOE77x5Pp7OQ9Qw9ql32B0PWpuy3Md1OZ+2ubmw06lyu17HL6bHBPb-uG4eybmJ79oOgiWHG3qfjee73gezovGCYCKgAtP43Z9O6OB0EwsYwX+cHUAhyGoc2GFYaBv4AJz-s8JFOJh2H+EihFIChLwrmAJRQHQcAouiuHKC8YaNuxnHcbxv6NguJIiWwXE8acxwSEAA
-  \begin{tikzcd}[row sep=3em,
+  \begin{tikzcd}[row sep=3em, column sep=4em,
     execute at end picture={
       \coordinate[yshift=0.5cm] (t) at (current bounding box.north);
       \coordinate[yshift=0.5cm] (b) at (current bounding box.south east);
       \pgfresetboundingbox
-      \clip[use as bounding box] (tikz@f@2-1-1.north west |- t) rectangle (b);
-      \path[commutative diagrams/.cd, every arrow, every label, shift right=3,
-      dashed, bend right=20] (tikz@f@2-1-8) edge (tikz@f@2-1-1);}]
+      \clip[use as bounding box] (tikz@f@2-1-1.north west |- t) rectangle
+      (tikz@f@2-1-7 |- b);
+      \path[commutative diagrams/.cd, every arrow, every label, shift right=4,
+      end anchor={[yshift=-.5mm]north east},no head,dashed, bend right=20] (tikz@f@2-1-8) edge (tikz@f@2-1-1);}]
 \hat{M_0^+} \arrow[d, "\hatpi" description, two heads] & \hat{K_0^+} \arrow[ld,
 "\hatpi" description] \arrow[rd, "\hattl_0" description, two heads] \arrow[l,
+"=" description, "\tau_0",
 "\burst_0"'] & \hat{M_1^+} \arrow[d, "\hatpi" description, two heads] \arrow[l,
 "\lift_0"'] & \hat{K_1^+} \arrow[ld, "\hatpi" description] \arrow[rd, "\hattl_1"
-description, two heads] \arrow[l, "\burst_1"'] \arrow[lll, "\tau_1" description, bend
-right=15,shift right=3] & \hat{M_2^+} \arrow[d, "\hatpi" description, two heads]
+description, two heads] \arrow[l, "\burst_1"'] \arrow[lll, no head,start
+anchor=north west,end
+anchor=north east,"\tau_1" description, bend
+right=15] & \hat{M_2^+} \arrow[d, "\hatpi" description, two heads]
 \arrow[l, "\lift_1"'] & \hat{K_2^+} \arrow[ld, "\hatpi" description] \arrow[l, "\burst_2"']
-\arrow[lllll, "\tau_2" description, bend right=17,shift right=3] \arrow[rd, dashed] & {\phantom{\hat{M_3^+}}} \arrow[l,
+\arrow[lllll, "\tau_2" description, bend right=17,start anchor=north west,end anchor=north east] \arrow[rd, dashed] & {\cdots} \arrow[l,
 dashed] & {\phantom{\hat{K_3^+}}}  \\
      M_0 \arrow[d, "\pil" description, two heads]
      &
-     & M_1 \arrow[lld, "\pil" description, two heads, bend left=10]
+     & M_1 \arrow[lld, "\pil" description, no head, bend left=15,end anchor=east]
      &
-     & M_2 \arrow[lllld, "\pil" description, two heads, bend left=10]
-     & & {\cdots} \arrow[lllllld, two heads, dashed, bend left=10]\\
+     & M_2 \arrow[lllld, "\pil" description, end anchor=east,two heads, bend left=10]
+     & & {\cdots} \arrow[lllllld, dashed, end anchor=east,no head, bend left=10]\\
      M
 \end{tikzcd}
 \)
