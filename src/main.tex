@@ -1,11 +1,18 @@
-\RequirePackage{afterpackage}
-\AfterPackage{amsthm}{
-  \RequirePackage{hyperref,cleveref}
-}
-\documentclass[a4paper,USenglish,draft]{lipics-like}
+\RequirePackage[OT1]{fontenc}
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
 
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{orcidlink}
 \usepackage[normalem]{ulem}
 \usepackage{contour}
+\usepackage{babel}
 
 % \newcommand\hl{\bgroup\markoverwith
 % {\textcolor{black!80}{\rule[-.5ex]{.1pt}{2.5ex}}}\ULon}
@@ -21,38 +28,38 @@
 \usepackage{cleveref}
 \usepackage{paralist}
 \usepackage{soul}
-\usepackage[a4paper,margin=2.5cm,top=3cm,marginparwidth=0.5in]{geometry}
 
 %%% Please use define.org for macros.
 \input{define.orgtex}
 
-%%%%%%%%%%%% Please use \xxnote, \xxwarning, \xxerror with xx = your initials
-\FXRegisterAuthor{cb}{cbc}{CBC}
-\FXRegisterAuthor{mc}{amc}{MC}
-\FXRegisterAuthor{cp}{cpc}{CP}
-\FXRegisterAuthor{hs}{hsc}{HSC}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-
-\title{The Alternation Hierarchy of First-Order Logic over Words is Decidable}
-
-\author{Corentin Barloy}{Bochum University, Germany}{corentin.barloy@ruhr-uni-bochum.de}{https://orcid.org/0000-0001-5420-8761}{}
-
-\author{Michaël Cadilhac}{DePaul University, USA}{michael@cadilhac.name}{https://orcid.org/0000-0001-9828-9129}{}
-
-\author{Charles Paperman}{Universit\'ee de Lille,
-  France}{charles.paperman@univ-lille.fr}{https://orcid.org/0000-0002-6658-5238}{}
-
-\author{Howard Straubing}{Boston College, USA}{howard.straubing@bc.edu}{https://orcid.org/0000-0002-2939-2410}{}
-
-\authorrunning{C. Barloy, M. Cadilhac, C. Paperman, H. Straubing}
-
 \begin{document}
+
+\title{The Alternation Hierarchy of First-Order Logic on Words is Decidable
+\thanks{Identify applicable funding agency here. If none, delete this.}
+}
+
+\author{\IEEEauthorblockN{Corentin Barloy\orcidlink{0000-0001-5420-876}}
+\IEEEauthorblockA{\emph{Ruhr-Universität Bochum} \\
+  Bochum, Germany}
+\and
+\IEEEauthorblockN{Micha\"el Cadilhac\orcidlink{https://orcid.org/0000-0001-9828-9129}}
+\IEEEauthorblockA{\emph{DePaul University} \\
+Chicago, USA}
+\and
+\IEEEauthorblockN{Charles Paperman\orcidlink{https://orcid.org/0000-0002-6658-5238}}
+\IEEEauthorblockA{\emph{Universit\'e de Lille} \\
+Lille, France}
+\and
+\IEEEauthorblockN{Howard Straubing\orcidlink{https://orcid.org/0000-0002-2939-2410}}
+\IEEEauthorblockA{\emph{Boston College} \\
+  Boston, USA}
+}
 
 \maketitle
 
 \begin{abstract}
   We show that for any \(i > 0\), it is decidable, given a regular language,
-  whether it is expressible in the \(\Sigma_i\) fragment of first-order logic FO[<].
+  whether it is expressible in the \(\Sigma_i\) fragment of first-order logic FO[\(<\)].
   This settles a question open since the 1970s.  Our main technical result
   relies on the notion of \emph{polynomial closure} of a class of languages: we
   show that if a class of regular languages with some closure properties
@@ -61,8 +68,12 @@
 
   Immediate corollaries include the decidability of the group-based
   concatenation hierarchy and an alternative algorithm for deciding whether a
-  regular language belongs to FO[<].
+  regular language belongs to FO[\(<\)].
 \end{abstract}
+
+\begin{IEEEkeywords}
+  regular languages, first-order logic, alternation hierarchy, decidability.
+\end{IEEEkeywords}
 
 \label{toc}
 \setcounter{tocdepth}{5}
@@ -129,7 +140,7 @@ a monoid (i.e., the projections of all \((u, v) \in \hat{A^*}\times \hat{A^*}\) 
 separation problem (hence the membership problem) for \bV is decidable, and
 relational morphisms.
 
-\section*{Structure of the proof}
+\section{Structure of the proof}
 
 The table of contents gives away the structure of the proof, but we make the
 outline explicit here.  The goal of this proof is to compute the \polV_pairs of
@@ -325,24 +336,7 @@ and thus be a monoid.
 
 
 
-%\def\mypar#1{\par\mbox{}\llap{\raisebox{2pt}{\rule{.8\parindent}{1pt}\ }}{\bfseries\sffamily#1.}\quad}
-
-%\newtcbox{\maypar}{size=\tight,boxrule=0pt,sharp corners,enhanced, frame hidden,after={},left=5pt,right=0pt,top=0pt,bottom=0pt,box
-%  align=base,
-  %borderline north={1pt}{0mm}{black},
-%  borderline west={2pt}{0mm}{black},fontupper={\bfseries\sffamily}}
-
-%\newtcbox{\mypar}{enhanced,boxrule=0pt, boxsep=0pt,leftrule=4pt, colback={black!80}, colframe={black!40},sharp corners, nobeforeafter,box align=base,arc=0pt,,top=2pt,bottom=2pt,left=.5em,right=2pt,fontupper=\color{white}}
-
-\newtcbox{\mytcpar}{blanker,before={\vspace{3pt}\par\noindent},after={\quad},
-  % equal height group=par,
-  left=4pt,top=2pt,
-  overlay={\draw[line width=3pt] (frame.south west) |-
-    (frame.north west);
-    \draw ([xshift=-1pt]frame.north west) -- (frame.north east);},
-  box align=base,fontupper={\bfseries\sffamily},interior engine=spartan,colback=black!10}
-
-\def\mypar#1{\par\noindent\mytcpar{\llap{\phantom{lp\(2^M\)}}#1.\mbox{~}}}
+\def\mypar#1{\par\vspace{.5em}\noindent\myuline{\em #1.}\mbox{~}}
 
 \mypar{Machinery on \(M \times 2^M\)}
 %
@@ -380,9 +374,10 @@ We construct a sequence \(M_0, M_1, M_2, \ldots\) of subsemigroups of
 \end{compactitem}
 
 \mypar{The situation}%
-Here the state of affairs, depicted as a commutative diagram of semigroups on
-which we will be adding more edges in \Cref{sec:burstlift}:
+The state of affairs is depicted in \Cref{fig:cd1} as a commutative diagram of
+semigroups on which we will be adding more edges in \Cref{sec:burstlift}.
 
+\begin{figure*}[htbp]
 \begin{center}
   \(
   \begin{tikzcd}[row sep=3em, column sep=4em]
@@ -410,6 +405,9 @@ which we will be adding more edges in \Cref{sec:burstlift}:
    \end{tikzcd}
 \)
 \end{center}
+\caption{Commutative diagram of semigroups for the main construction.}
+\label{fig:cd1}
+\end{figure*}
 
 \subsection{Properties}
 
@@ -468,10 +466,11 @@ which we will be adding more edges in \Cref{sec:burstlift}:
   We now show that \(\tl_i\) is the identity over \(M_i\).  For any
   \(x \in M_{i+1}\), we have that \(x = \tl_i(x_1\cdots x_n)\) for some
   \(x_j \in K_i\), and so:
-  \[\tl_i(x) = \tl_i(\tl_i(x_1\cdots x_n)) =
-  \tl_i(\tl_i(x_1)\cdots\tl_i(x_n)) =
-  % 
-  \tl_i(x_1\cdots x_n) = x.\]
+  \begin{align*}
+    \tl_i(x) & = \tl_i(\tl_i(x_1\cdots x_n)) \\
+             & = \tl_i(\tl_i(x_1)\cdots\tl_i(x_n)) \\
+             & = \tl_i(x_1\cdots x_n) = x.
+  \end{align*}
   Since \(M_i = M_{i+1}\), we are done.
 
   Finally, since \(M_i = M_{i+1}\), we have that \(\tl_i = \tl_{i+1}\) and
@@ -612,8 +611,8 @@ word \emph{\scalebox{1}[1.05]{\(\tau\)}\kern-1.8pt émoin}.)  Combining \Cref{pi
 \end{proof}
 
 \mypar{The situation}%
-Here is the current state of affairs, depicted as a commutative diagram of
-semigroups:
+The current state of affairs is depicted as a commutative diagram of semigroups
+in \Cref{fig:cd2}.
 % \tikzcdset{
 %   tilt/.initial=-3em, colsep/.initial=6em,
 %   my tilted diagram/.style={
@@ -622,13 +621,14 @@ semigroups:
 %         diagrams/tilt}}},
 %   down/.style={pos=0.3}}
 
-\begin{center}
+\begin{figure*}[htbp]
+  \begin{center}
   \(
 % https://tikzcd.yichuanshen.de/#N4Igdg9gJgpgziAXAbVABwnAlgFyxMJZABgBpiBdUkANwEMAbAVxiRAB12ALOnYAWQD6xAHoAqAL4gJpdJlz5CKAIzkqtRizacefANLDxUmXOx4CRAExrq9Zq0QduvAYOVHpskBjOKiAZhsNe21nfTcPE295cyVkABYguy1HHRchS0ivHwULFABWJM0HJ11gA0zJT1NcuOtldWSSoWVq6N88hNIG22K2DLac2KIyHuCUkCFiQZi-FAB2IpDHGY64gDYlidXaok2xprZpdRgoAHN4IlAAMwAnCABbJDIQHAgkAA5e5dLeNCwQNQGHQAEYwBgABVmeRAWDA2FggJAXBgdCgbBwAHcICi0QgondHkhVK93ogviBgWDIdClLD4VhEd8JmkcP82oSnogSW8kJtxiVWTgGMIkVTwVC1mw4QjWNRcejHFicaioPivJykNZSXzmYKwuygaCJbTpQymcjVRjsQr1Td7lzAjrEPzDqkDQCjdTJbtHDLGawCQ6kE7eYhFgLQrphW4xcaaVK-ea5Za0daVXiOcHEIlnRG3b82Z7KfGfcMk7KkQr07as0TEIU83qo38AUH6zyyS8C5wQUxbnAcKKvSbEyBblgzlwcHWudqwySe+wGFhrkPpiOE77x5Pp7OQ9Qw9ql32B0PWpuy3Md1OZ+2ubmw06lyu17HL6bHBPb-uG4eybmJ79oOgiWHG3qfjee73gezovGCYCKgAtP43Z9O6OB0EwsYwX+cHUAhyGoc2GFYaBv4AJz-s8JFOJh2H+EihFIChLwrmAJRQHQcAouiuHKC8YaNuxnHcbxv6NguJIiWwXE8acxwSEAA
   \begin{tikzcd}[row sep=3em, column sep=4em,
     execute at end picture={
       \coordinate[yshift=0.5cm] (t) at (current bounding box.north);
-      \coordinate[yshift=0.5cm] (b) at (current bounding box.south east);
+      \coordinate (b) at (current bounding box.south east);
       \pgfresetboundingbox
       \clip[use as bounding box] (tikz@f@2-1-1.north west |- t) rectangle
       (tikz@f@2-1-7 |- b);
@@ -656,6 +656,10 @@ dashed] & {\phantom{\hat{K_3^+}}}  \\
 \end{tikzcd}
 \)
 \end{center}
+\caption{Commutative diagram of semigroups for the main construction, with
+  additional morphisms.}
+\label{fig:cd2}
+\end{figure*}
 \subsection{Correctness lemma}
 
 We are now ready to prove the correctness lemma:
@@ -760,8 +764,11 @@ We are now ready to prove the correctness lemma:
       & \leq_\polV pu_{xy}^\omega v_{xy} u_{xy}^\omega s
     \end{align*}
     As \(x\) is idempotent, \(u_m := pu_{xy}^\omega v_{xy} u_{xy}^\omega s\) is such that
-    \[\hatpil(u_m) = \pil(\hatpi(pu_{xy}^\omega)\hatpi(v_{xy})\hatpi(u_{xy}^\omega
-    s)) = \pil(xyx) = t\pil(y)t = m,\]
+    \begin{align*}
+      \hatpil(u_m) & = \pil(\hatpi(pu_{xy}^\omega)\hatpi(v_{xy})\hatpi(u_{xy}^\omega
+                     s)) \\
+      & = \pil(xyx) = t\pil(y)t = m,
+    \end{align*}
     so that \(u_m\) satisfies the claim.
   \item The only case left is if \(x^2 = x\) and \(m \in \pir(x)\).  This entails that
     \(m = t\).  However, since \((x, x)\) is a \bV_pair of \(M_0\), this means that
@@ -806,18 +813,18 @@ We are now ready to prove the correctness lemma:
   \(\hatpil(u_\alpha) = \alpha\), \(\hatpil(u_\beta) = \beta\),
   \(\tau_{i-1}(u_{pxy}) \leq_\polV u_\alpha\), and \(\tau_{i-1}(u_{xys}) \leq_\polV u_\beta\).
 
-  We thus obtain:
+  We thus obtain the following chain, where \(\leq\) is \(\leq_\polV\):
   \begin{align*}
-    \tau_i(x) = \tau_{i-1}(\lift_{i-1}(\burst_i(x)))
-    & {\ooalign{\hfill\(=\)\hfill\crcr\phantom{\(\mbox{} \leq_\polV \mbox{}\)}}}
+    \tau_i(x) & = \tau_{i-1}(\lift_{i-1}(\burst_i(x))) \\
+    & {\ooalign{\hfill\(=\)\hfill\crcr\phantom{\(\mbox{} \leq \mbox{}\)}}}
       \tau_{i-1}(\lift_{i-1}(pu_{xy}^{\omega+1} s))\\
-    & \leq_\polV \tau_{i-1}(\lift_{i-1}(pu_{xy}^\omega v_{xy} u_{xy}^\omega s)) \tag{See
+    & \leq \tau_{i-1}(\lift_{i-1}(pu_{xy}^\omega v_{xy} u_{xy}^\omega s)) \tag{See
       \Cref{promow} in appendix}\\
-    & \leq_\polV \tau_{i-1}(\lift_{i-1}(pu_{xy}^\omega)) \cdot \tau_{i-1}(\lift_{i-1}(v_{xy})) \cdot
+    & \leq \tau_{i-1}(\lift_{i-1}(pu_{xy}^\omega)) \cdot \tau_{i-1}(\lift_{i-1}(v_{xy})) \cdot
       \tau_{i-1}(\lift_{i-1}(u_{xy}^\omega s))\\
-    & \leq_\polV \tau_{i-1}(u_{pxy}) \cdot \tau_{i-1}(\lift_{i-1}(v_{xy})) \cdot
+    & \leq \tau_{i-1}(u_{pxy}) \cdot \tau_{i-1}(\lift_{i-1}(v_{xy})) \cdot
       \tau_{i-1}(u_{xys})\\
-    & \leq_\polV u_\alpha \cdot  \tau_{i-1}(\lift_{i-1}(v_{xy})) \cdot u_\beta.
+    & \leq u_\alpha \cdot  \tau_{i-1}(\lift_{i-1}(v_{xy})) \cdot u_\beta.
   \end{align*}
   We can now set
   \(u_m := u_\alpha \cdot \tau_{i-1}(\lift_{i-1}(v_{xy})) \cdot u_\beta\), as we indeed have that
