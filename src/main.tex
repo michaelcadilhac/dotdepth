@@ -25,12 +25,14 @@
 \usepackage{microtype}
 \usepackage{datetime}
 
-\usepackage[multiuser,layout=margin,draft]{fixme}
+\usepackage[textwidth=1.5cm]{todonotes}
+\setlength{\marginparwidth}{1.2cm}
 
-\FXRegisterAuthor{mc}{amc}{MC}
-\FXRegisterAuthor{cp}{cpp}{CP}
-\FXRegisterAuthor{hs}{hsp}{HS}
-\FXRegisterAuthor{cb}{cbp}{CB}
+\newcommand{\mcnote}[2][]{\todo[color=red!20, #1]{MC: #2}}
+\newcommand{\cpnote}[2][]{\todo[color=yellow!20, #1]{CP: #2}}
+\newcommand{\hsnote}[2][]{\todo[color=green!20, #1]{HS: #2}}
+\newcommand{\cbnote}[2][]{\todo[color=blue!20, #1]{CB: #2}}
+
 
 \usepackage{cleveref}
 \usepackage{paralist}
@@ -42,7 +44,7 @@
 \def\mypar#1{\par\vspace{.5em}\noindent\myuline{\em #1.}\mbox{~~}\@ifnextchar\par\@gobble\relax}
 \makeatother
 
-\usepackage[backend=biber,bibencoding=utf8,style=numeric]{biblatex}
+\usepackage[backend=biber,bibencoding=utf8,texencoding=ascii,style=numeric]{biblatex}
 
 \DeclareSourcemap{
   \maps[datatype = bibtex]{
@@ -105,6 +107,22 @@ Lille, France}
 \setcounter{tocdepth}{5}
 \tableofcontents
 
+\section*{Todo list}
+
+\begin{itemize}
+\item Make notation consistent for morphisms, words, profinite words, monoid
+  elements.
+\item Add the proof of Almeida's lemma in appendix; ensure that the hypothesis
+  is simply ``polynomially-closed'' and that there's nothing fishy with
+  ``concatenation-closed.''
+\item Write the historical perspective subsection.
+\item Write corollaries.  Should we say something about FO[reg]?
+\item Write tightness conjecture, with experiments.
+\item Check that ``ordered'' is not misused; do we need the expansions to be
+  ordered?  I don't think so.
+\item Write conclusion / perspectives.
+\end{itemize}
+
 \cleardoublepage
 
 \makeatletter
@@ -118,6 +136,7 @@ Lille, France}
 }
 
 \def\pol{\mathrm{Pol}}
+\def\polcV{{\ensuremath{\pol(\cV)}}\xspace}
 \def\polV{{\ensuremath{\pol(\bV)}}\xspace}
 \def\bar{\overline}
 \def\@hp{\hat{\pi}}
@@ -168,26 +187,27 @@ setting, one quantifies over positions ($\exists x$: there is a position,
 expresses that there is a position with an \(a\), such that after it, every
 position with a \(b\) is followed at some point by a \(c\):
 \begin{align*}
-  (\exists x)[\la(x) \land (\forall y)[(y > x \land \lb(y)) \rightarrow (\exists z)[z > y \land \lc(z)]]].
+  (\exists x)\Bigl[\la(x) \land (\forall y)\bigl[(y > x \land \lb(y)) \rightarrow (\exists z)[z > y \land \lc(z)]\bigr]\Bigr].
 \end{align*}
 As a regular expression, the \emph{language} of this formula can be written as
-\(A^*a(a+c+bA^*c)*\).  A key measure of the complexity of such a formula is the
+\(A^*a(a+c+bA^*c)^*\).  A key measure of the complexity of such a formula is the
 number of times it alternates between existential and universal quantifications.
 Here, it is of the shape
 \((\exists x)[\cdots (\forall y)[\cdots (\exists z)[\cdots]]]\), and we say that the formula (and, by metonymy, its
 language) is in \(\Sigma_3\): \(\Sigma\) means that it starts with \(\exists\) and
 \(3\) is the number of alternations plus one.  Can our previous formula be
 ``improved'' under that metric?  The astute reader may have realized that the
-language expressed is simply: the string contains an \(a\) and ends either with
-\(a\) or \(c\); this can be expressed as:
+language expressed can be reworded as ``the string contains an \(a\) and ends
+either with \(a\) or \(c\);'' this can be written as:
 \begin{align*}
-  (\exists x)[\la(x)] \land (\exists x)[(\la(x) \lor \lc(x)) \land (\forall z)[\neg(x < z)]].
+  (\exists x)[\la(x)] \; \land \; (\exists x)\bigl[(\la(x) \lor \lc(x)) \land (\forall z)[\neg(x < z)]\bigr].
 \end{align*}
-This only alternates \emph{once} between \(\exists\) and \(\forall\).  We note that this
-complexity measure is equal to the minimal depth of an equivalent Boolean
-circuit, and that depth is tied to the speed at which the circuit can be
-evaluated.  It is thus of crucial importance to find \emph{what is the minimal
-  number of alternations required to express a language}.
+This only alternates \emph{once} between quantifier types: it is a \(\Sigma_2\)
+formula.  We note that this complexity measure is conjectured to be equal to the
+minimal depth of an equivalent Boolean circuit~\cite{...}, and that depth is
+tied to the speed at which the circuit can be evaluated~\cite{str94}.  It is
+thus of crucial importance to find \emph{what is the minimal number of
+  alternations required to express a language}.
 
 Such an investigation ought to start with a simpler question: What are the
 languages that \emph{can} be expressed as a first-order formula?  This was
@@ -198,17 +218,22 @@ be computed?  We provide a positive answer to that question.
 
 To state our main technical theorem, let us explore what \emph{are} the
 languages in each \(\Sigma_i\), that is, the languages expressible with a formula
-starting with \(\exists\) and alternating between \(\exists\) and \(\forall\) at most
-\(i-1\) times.  It is folklore (see, e.g., \cite{pin-weil-1995}) that
-\(\Sigma_1\) corresponds to finite unions of languages of the form
-\(A^*a_1A^*\cdots a_kA^*\) where each \(a_i\) is a letter.  To go higher in the
-hierarchy, it turns out that a simple operation suffices: the \emph{polynomial
-  closure}. For \cV a class of languages, let \(\pol(\cV)\) be the set of
-languages that are finite unions of languages of the form
-\(L_0a_1L_1 \cdots a_nL_n\), where each \(a_i\) is a letter of \(A\) and each
+starting with \(\exists\) and alternating between quantifier types at most
+\(i-1\) times.  Without quantifiers, a formula is either always true or always
+false, hence \(\Sigma_0\) corresponds to the two languages
+\(\{\emptyset, A^*\}\).  To go higher in the hierarchy, it turns out that a simple
+operation suffices: the \emph{polynomial closure}. For \cV a class of languages,
+let \(\pol(\cV)\) be the set of languages that are finite unions of languages of
+the form \(L_0a_1L_1 \cdots a_nL_n\), where each \(a_i\) is a letter of \(A\) and each
 \(L_i\) a language of \cV.  Writing \(\Pi_i\) for the set of complements of languages
 in \(\Sigma_i\), a result due to Z~\cite{??}  expresses that:
 \[\Sigma_i = \pol(\Pi_{i-1}).\]
+Our previous example language can be seen to be in \(\Sigma_2\) using this
+language-theoretic construction as follows.  First, \(\{\eps\}\), the language
+that only contains the empty word, is the complement of
+\(A^*aA^* \cup A^*bA^* \cup A^*cA^*\), so it is in \(\Pi_1\).  Second, the language of words
+that contain an \(a\) and end either in \(a\) or \(c\) is
+\(A^*a\{\eps\} \cup A^*aA^*c\{\eps\}\), hence it is in \(\Sigma_2\).
 
 The precise statement of our main theorem requires three ingredients:
 \begin{compactitem}
@@ -219,8 +244,8 @@ The precise statement of our main theorem requires three ingredients:
   not complement;
 \item The problem of \cV_separation for a class of regular languages \cV; it
   asks, given two languages \(L, L'\) whether there is a language \(K \in \cV\) with
-  \(L \subseteq K\) and \(K \cap L' = \emptyset\).  Naturally, a language \(L\) is in \cV iff
-  \(L\) and its complement are \cV_separable.
+  \(L \subseteq K\) and \(L' \cap K = \emptyset\).  Naturally, a language \(L\) is in \cV if, and only
+  if, \(L\) and its complement are \cV_separable.
 \end{compactitem}
 
 We show:
@@ -229,28 +254,29 @@ We show:
   then so is \(\pol(\cV)\)_separation.
 \end{theorem}
 
-Since \(\Sigma_1\) is decidable and the decidability of \(\Pi_i\) is equivalent to that of
+Since \(\Sigma_0\) is decidable and the decidability of \(\Pi_i\) is equivalent to that of
 \(\Sigma_i\), this readily implies the decidability of each level of the alternation
 hierarchy of first-order logic.
 
 \subsection*{Other applications and corollaries}
 
-Our generic result implies a wealth of other decidability results, some of which
+\mcnote[inline]{To write in the corollary section; check correctness}
+
+Our generic result implies a number of other decidability results, some of which
 are more algebraic in flavor:
 \begin{compactitem}
 \item We provide an alternative algorithm for separation by
   star-free languages;
 \item The levels of any hierarchy built by starting with a decidable class of
-  languages by applying language complementation and polynomial closure are
+  languages and applying language complementation and polynomial closure are
   shown decidable.  These are called \emph{concatenation hierarchies} and this
   includes the levels of the so-called \emph{group concatenation hierarchy},
   which starts from group languages.
 \item Combining the (ideas behind the) last two points, we show that the
   separation problem for the class of languages that is the infinite union of
   all the levels of any concatenation hierarchy is decidable.  In algebraic
-  terms, this can be worded as: taking the semidirect product of the aperiodic
-  monoids with any variety with decidable separation preserves the decidability
-  of separation.
+  terms, this can be worded as: the block product of the aperiodic monoids with
+  any variety \(\bV\) is decidable whenever \(\bV\) is.
 \item A careful analysis of our proof reveals that the complexity of
   \(\Sigma_i\)_separation is in EXPTIME (in the size of the monoid that recognizes the
   given regular languages).  We propose a conjecture that has been empirically
@@ -259,11 +285,13 @@ are more algebraic in flavor:
 
 \subsection*{Historical perspective}
 
+\mcnote[inline]{To write.}
+
 \subsection*{Organization of the paper}
 
 In \Cref{sec:prelims}, we introduce all the concepts required to go through our
 proof.  We strive to keep the mathematical objects as simple as possible,
-perhaps at the cost of spelling out arguments that would have been more
+sometimes at the cost of spelling out arguments that would have been more
 elegantly proved using more powerful topological or algebraic tools.
 \Crefrange{sec:mainthm}{sec:correctness} present the proof of our main theorem,
 starting with an overview.  In \Cref{sec:cor}, we provide some additional
@@ -275,8 +303,8 @@ questions.
 \subsection{Sets, languages} 
  
 We will manipulate partially ordered sets \((M, \leq)\) and, with
-\(E \subseteq M\), we will write \(\upset E\) for its upper set
-\(\{y \mid (\exists x \in E)[x \leq y]\}\), and \(\downset E\) for its downset
+\(E \subseteq M\), we will write \(\upset E\) for the upper set
+\(\{y \mid (\exists x \in E)[x \leq y]\}\), and \(\downset E\) for the downset
 \(\{y \mid (\exists x \in E)[y \leq x]\}\).
 
 We use \(A, B\) for alphabets and write \(A^*\) for the set of words over \(A\).  We
@@ -293,35 +321,44 @@ languages of the form \(L_0a_1L_1 \cdots a_nL_n\), where each \(a_i\) is a lette
 \subsection{Algebraic structures}
 
 In the algebraic approach to regular languages, languages live side-by-side
-algebraic objects: monoids and semigroups.  We focus here on simple definitions.
+algebraic objects.  Monoids and semigroups describe equivalence classes of words
+within a language, in a similar way that an automaton considers to be equivalent
+two words if they induce the same map from states to states.
 
 \mypar{Semigroup, monoid, morphisms}
 
-A semigroup is a set equipped with an associative product.  A monoid is a
-semigroup that has a neutral element; for a monoid \(M\), we write that element
-\(1_M\).  An ordered semigroup is a semigroup \(M\) equipped with an order relation
-\(\leq\) which is compatible with the product: for every \(x, y, z \in M\) such that
-\(x \leq y\), we have that \(zx \leq zy\) and \(xz \leq yz\).  An ordered monoid is an ordered
-semigroup that is a monoid.  \emph{Throughout this article, all finite
-  semigroups and monoids are ordered.  The only infinite monoids will be \(A^*\)
-  and the forthcoming \(\hat{A^*}\) (potentially with other alphabets).}
+A \emph{semigroup} is a set equipped with an associative product.  A
+\emph{monoid} is a semigroup that has a neutral element; for a monoid \(M\), we
+write that element \(1_M\).  A semigroup element \(e\) is \emph{idempotent} if
+\(e^2 = e\).  If \(M\) is a finite semigroup, for any \(m \in M\) there is a value
+\(r > 0\) such that \(m^r\) is idempotent (this is reminiscent of the notion of
+\emph{order} in finite groups); we write \(m^\omega\) for the idempotent power of \(m\).
 
-A semigroup morphism is a function \(h \colon M \to N\) with \(M, N\) semigroups such
-that \(h(mm') = h(m)h(m')\) for every \(m, m' \in M\).  It is a \emph{monoid morphism}
-if additionally \(M, N\) are monoids and \(h(1_M) = 1_N\). {Need define
-  ordered version?}
+An \emph{ordered semigroup} is a semigroup \(M\) equipped with an order relation
+\(\leq\) which is compatible with the product: for every \(x, y, z \in M\) such that
+\(x \leq y\), we have that \(zx \leq zy\) and \(xz \leq yz\).  An \emph{ordered monoid} is an
+ordered semigroup that is a monoid.  \emph{Throughout this article, all finite
+  semigroups and monoids are ordered.\mcnote{Is it true?}  The only infinite
+  monoids will be \(A^*\) and the forthcoming \(\hat{A^*}\) (potentially with other
+  alphabets).}
+
+A \emph{semigroup morphism} is a function \(h \colon M \to N\) with \(M, N\)
+semigroups such that \(h(mm') = h(m)h(m')\) for every \(m, m' \in M\).  It is a
+\emph{monoid morphism} if additionally \(M, N\) are monoids and
+\(h(1_M) = 1_N\).  If \(M, N\) are ordered, we require additionally that \(m \leq m'\)
+implies \(h(m) \leq h(m')\) for every \(m, m' \in M\).
 
 A language \(L \subseteq A^*\) is \emph{recognized} by an ordered monoid \(M\) if there is a
 morphism \(h \colon A^* \to M\) and a subset \(E \subseteq M\) such that
-\(L = h^{-1}(\upset E)\).  A language is regular if it is recognized by some
-monoid.
+\(L = h^{-1}(\upset E)\).  A language is \emph{regular} if it is recognized by
+some monoid.
 
 Finally, we introduce a classical generalization of morphisms.  A
 \emph{relational morphism} \(\tau \colon M \xrightarrow{\triangle} N\) between two semigroups
 \(M, N\) is a function from \(M\) to \(2^N\) that satisfies, for every
 \(m, m' \in M\), \(\tau(m) \neq \emptyset\) and
 \(\tau(m)\tau(m') \subseteq \tau(mm')\) --- the product of two elements
-\(E, F \in 2^N\) is simply the \(\{ef \mid e \in E \land f \in F\}\).  For monoids, we
+\(E, F \in 2^N\) is defined as \(\{ef \mid e \in E \land f \in F\}\).  For monoids, we
 require additionally that \(1_N \in \tau(1_M)\).
 
 \mypar{Varieties}
@@ -330,33 +367,36 @@ A class of regular languages is a \emph{positive variety} if it is closed under
 union, intersection, inverse morphisms (from morphisms \(h\colon A^* \to B^*\)), and
 quotient (the operation that maps a language \(L\) and a word \(u\) to
 \(\{v \mid uv \in L\}\), and symmetrically, the operation that maps to
-\(\{v \mid vu \in L\}\)).  We note that if \cV is a positive variety, then so it
-\(\pol(\cV)\).
+\(\{v \mid vu \in L\}\)).  We note that if \cV is a positive variety, then so are its
+dual \(\{\overline{L} \mid L \in \cV\}\) and its polynomial closure
+\(\pol(\cV)\)~\cite{pin,zeitoun?}.
 
-A class of ordered monoids is a \emph{variety (of ordered
-  monoids)} if it is closed under taking ordered submonoids (i.e., subsets of a
-monoid closed under the internal product), quotients (i.e., images of morphisms)
-and finite products.
+A class of ordered monoids is a \emph{variety (of ordered monoids)} if it is
+closed under taking ordered submonoids (i.e., subsets of a monoid closed under
+the internal product), quotients (i.e., images of ordered morphisms) and finite
+products.
 
 We denote varieties of ordered monoids in boldface (\bV) and the set of
-languages they recognize in calligraphic style (\cV).  Eilenberg's Theorem state
-that the correspondence \(\bV \to \cV\) is a bijective correspondence between
-varieties of ordered monoids and positive varieties of languages.  Accordingly,
-we will write \polV for the variety of ordered monoids that corresponds to
-\(\pol(\cV)\).
+languages they recognize in calligraphic style (\cV).  Eilenberg's Theorem
+states that the correspondence \(\bV \to \cV\) is a bijective correspondence between
+varieties of ordered monoids and positive varieties of languages~\cite{??}.
+Accordingly, we will write \polV for the variety of ordered monoids that
+corresponds to \polcV.  We will recall in \Cref{thm:eqs} how \polV can be
+defined directly from \bV; for this, we require the formalism of profinite words
+and inequalities.
 
 \subsection{Profinite words and inequalities}
 
 Profinite words speak, in a succinct way, of the behavior of monoids and
 morphisms on infinite sequences of words that are ultimately indistinguishable
-by any monoid.  We follow the presentation of Pin~\cite{mpri}.
+by any fixed monoid.  We follow the presentation of Pin~\cite{mpri}.
 
 \mypar{A metric}
 
 Let \(M\) be a finite monoid.  A morphism \(h \colon A^* \to M\) \emph{separates} two
 words \(u\) and \(v\) of \(A^*\) if \(h(u) \neq h(v)\). By extension, we say that a monoid
-\(M\) separates two words if there is a morphism from \(A^*\) onto \(M\) that
-separates them.
+\(M\) separates two words if there is a morphism from \(A^*\) to \(M\) that separates
+them.
 
 We now define a metric on \(A^*\) with the following intuitive idea in mind: two
 words are close for this metric if a large monoid is required to separate them.
@@ -364,23 +404,34 @@ Formally, for two words \(u, v \in A^*\), we set \(r(u,v)\) to be the minimum si
 a monoid that separates \(u\) and \(v\), and define \(d(u, v) = 2^{-r(u,v)}\) (letting
 \(d(u, v) = 0\) if \(u = v\)).
 
+\mypar{Infinite sequences of words}
+
+Consider an infinite sequence of words such that the distance between elements
+gets eventually smaller than any constant: this is a so-called Cauchy sequence.
+This is a sequence of words that eventually behave all the same on any fixed
+automaton; equivalently, this means that the images of each element of the
+sequence through a fixed morphism \(h\colon A^* \to M\), with \(M\) a finite monoid,
+are eventually all the same.  Some of these sequences of words are eventually
+constant themselves and ``converge'' to that repeated word; some other sequences
+are not eventually constant, but by ``completing'' \(A^*\), we will ensure that
+they converge to some object.
+
+Formally, the sequence of words \((w_i)_{i > 0}\) is \emph{Cauchy} if for every
+positive real number \(\eps > 0\), there is an \(N\) such that for all
+\(m,n > N\), we have \(d(w_m, w_n) < \eps\).  Note that every subsequence of a
+Cauchy sequence is itself Cauchy.  Two Cauchy sequences are \emph{equivalent} if
+their interleaving (i.e., the infinite sequence that alternates between the two
+sequences) is still Cauchy.  As we mentioned, a sequence \((w_i)_{i>0}\) is Cauchy
+if and only if for any morphism \(h \colon A^* \to M\), the sequence \((h(w_i))_{i >
+  0}\) is ultimately constant.
+
 \mypar{The profinite monoid}
 
-We will consider the \emph{completion} of the metric space \((A^*, d)\), a
-classical operation that we make explicit for accessibility.  We focus on
-infinite sequences of words such that the distance between elements gets
-eventually smaller than any constant: these are the Cauchy sequences.  This
-corresponds to sequences of words that eventually behave all the same on any
-automaton.
-
-Formally, the sequence \((w_i)_{i > 0}\) is Cauchy if for every positive real
-number \(\eps > 0\), there is an \(N\) such that for all \(m,n > N\), we have
-\(d(w_m, w_n) < \eps\).  Note that every subsequence of a Cauchy sequence is
-itself Cauchy.  Two Cauchy sequences are \emph{equivalent} if their interleaving
-(i.e., the infinite sequence that alternates between the two sequences) is still
-Cauchy.  Finally, the completion \(\hat{A^*}\) consists in the equivalence classes
-of Cauchy sequences over \(A^*\); we note that the distance \(d\) can be extended,
-in a unique way, to work on \(\hat{A^*}\), but we will not need that.  The set
+We will rely on the \emph{completion} of the metric space \((A^*, d)\), a
+classical operation that we make explicit for accessibility.  The
+\emph{completion} \(\hat{A^*}\) of \(A^*\) consists in the equivalence classes of
+Cauchy sequences over \(A^*\); we note that the distance \(d\) can be extended, in a
+unique way, to work on \(\hat{A^*}\), although we will not need that.  The set
 \(\hat{A^*}\) is the \emph{profinite monoid} generated by \(A\) and its elements are
 the \emph{profinite words} over \(A\).  Its product corresponds to the pointwise
 concatenation of the Cauchy sequences: the fact that this sequence is still
@@ -389,61 +440,65 @@ metric~\cite[Proposition 2.9]{mpri}.  As we just did in the last sentence, we
 often blur the distinction between Cauchy sequences and their equivalence
 classes, and identify each profinite word with some Cauchy sequence.
 
-Every Cauchy sequence \emph{converges} to an element: the equivalence class of
-the sequence; conversely, every convergent sequence is Cauchy --- this is what
-``complete'' in ``completion'' refers to.  From now on, we will use the term
-\emph{converging sequence} rather than Cauchy sequence.  The central property of
-the profinite monoid that we will use is \emph{compactness}: every sequence has
-a subsequence that is convergent.
+Every Cauchy sequence \emph{converges} to a profinite word, which is the
+equivalence class of that sequence; conversely, every convergent sequence is
+Cauchy.  From now on, we will use the term \emph{converging sequence} rather
+than Cauchy sequence.  The central property of the profinite monoid that we will
+use is \emph{compactness}: \emph{every} sequence of words has a subsequence that
+is convergent in \(\hat{A^*}\).
 
 Any morphism \(h\colon A^* \to M\) can be extended (uniquely) to a morphism
-\(\hat{h}\colon \hat{A^*} \to M\), since for a converging sequence
-\((w_i)_{i > 0}\), the sequence \(h(w_i)\) is ultimately constant (the fact that it
-is a morphism is easily proved~\cite[Proposition 2.10]{mpri}).
+\(\hat{h}\colon \hat{A^*} \to M\) --- for a converging sequence
+\((w_i)_{i > 0}\), its value is obviously well defined since the sequence
+\((h(w_i))_{i > 0}\) is ultimately constant; the fact that \(\hat{h}\) \emph{is} a
+morphism is easily proved~\cite[Proposition 2.10]{mpri}.
 
 \mypar{Some profinite words}
 
-Finite words \(u \in A^*\) are embedded into \(\hat{A^*}\) by equating them with the
-infinite sequence \((u, u, \ldots)\).  We single out an operation on profinite words:
+Finite words \(w \in A^*\) are embedded into \(\hat{A^*}\) by equating them with the
+infinite sequence \((w, w, \ldots)\).  We single out an operation on profinite words:
 Let \(u \in \hat{A^*}\) with \(u = (w_i)_{i > 0}\) a converging sequence, we define
 \(u^\omega\) as the converging sequence \((w_i^{i!})_{i > 0}\).  Note that it is indeed
-converging since for any morphism \(h\), \(h(w_i)\) is ultimately constant, say with
-value \(s\), and since there is a \(r > 0\) such that \(s^r\) is idempotent, we have
-that for any \(n\) large enough, \(s^{n!} = s^r\).  This also shows that
-\(u^\omega\) is idempotent: \(u^\omega={u^\omega}^2\).  We will abuse notation and write \(u^{\omega +
-  1}\) for \(uu^\omega\).
+converging since, for any morphism \(h\), \(h(w_i)\) is ultimately constant, say
+with value \(s\), and since there is a \(r > 0\) such that \(s^r\) is idempotent, we
+have that for any \(n\) large enough, \(s^{n!} = s^r\).  This also shows that
+\(u^\omega\) is idempotent: \(u^\omega={u^\omega}^2\).  We will abuse notation and write
+\(u^{\omega + 1}\) for \(uu^\omega\).
 
 \mypar{Inequalities}
 
-An ordered monoid \(M\) satisfies the \emph{profinite inequality} \(u \leq v\),
-for profinite words \(u, v\), if for each morphism \(h\colon A^* \to M\), one has
-\(\hat{h}(u) \leq \hat{h}(v)\).  For a set \(S\) of profinite inequalities, we write
-\(\llbracket S \rrbracket\) for the set of ordered monoids that satisfy all the
-inequalities of \(S\).  Reiterman's theorem (and its variants) express that a
-class of ordered monoids is a variety iff it can be defined by a set of
-profinite inequalities --- this implies in particular that if a monoid satisfies
-a given inequality, so does any of its quotients.
+An ordered monoid \(M\) satisfies the \emph{profinite inequality} \(u \leq v\), for
+profinite words \(u, v\), if for each morphism \(h\colon A^* \to M\), one has
+\(\hat{h}(u) \leq \hat{h}(v)\).  In particular, if a monoid satisfies a given
+inequality, so do all of its quotients.  For a set \(S\) of profinite
+inequalities, we write \(\llbracket S \rrbracket\) for the set of ordered monoids
+that satisfy all the inequalities of \(S\).  Reiterman's theorem express that a
+class of ordered monoids is a variety if, and only if, it can be defined by a set of
+profinite inequalities~\cite{mpri}.
 
-If every ordered monoid of a variety \bV satisfies the profinite inequality
+If all the ordered monoid of a variety \bV satisfy the profinite inequality
 \(u \leq v\), we write that \(u \leq_\bV v\).  Naturally, if
-\(\bV \subseteq \bW\) are two varieties, then \(u \leq_\bW v\) implies \(u \leq_\bV v\).
+\(\bV \subseteq \bW\) are two varieties, then \(u \leq_\bW v\) implies
+\(u \leq_\bV v\).  Note that, given a variety \(\bV = \llbracket S \rrbracket\), we can
+have \(u \leq_\bV v\) without \(u \leq v\) being an equation in \(S\).
 
 \subsection{\bV_pairs and separation}
 
-Consider a variety of ordered monoids \bV and an ordered monoid \(M\).  Let
-\(h \colon A^* \to M\) be an arbitrary surjective morphism, the set
-\(\{(\hat{h}(u), \hat{h}(v)) \mid u, v \in \hat{A^*} \land u \leq_\bV v\}\) is the set of
+Consider a variety of ordered monoids \bV and an ordered monoid \(M\).  With
+\(h \colon A^* \to M\) an arbitrary surjective morphism, we call the set
+\(\{(\hat{h}(u), \hat{h}(v)) \mid u, v \in \hat{A^*} \land u \leq_\bV v\}\) the set of
 \emph{\bV_pairs} of \(M\).  Crucially, this set does not depend on the choice of
-\(h\).  Naturally, \(M \in \bV\) iff for any \bV_pair \((m, n)\) of \(M\),
-\(m \leq n\) (this relies on the aforementioned fact that inequalities are preserved
-under quotient).
+\(h\)~\cite{???}.  Naturally, \(M \in \bV\) if, and only if, for any \bV_pair
+\((m, n)\) of \(M\), \(m \leq n\) (this relies on the aforementioned fact that
+inequalities are preserved under quotient).
 
 We say that \emph{\bV_pairs are computable} if there is an algorithm which,
 given an arbitrary monoid \(M\), computes its \(\bV\)_pairs.  These
 \(\bV\)_pairs are computable if, and only if, \cV_separation is decidable; this is
 a result of Almeida~\cite{...} in the unordered case, and we include an
-elementary proof for completeness and as a warm up on profinite methods.  We
-first state the close link between \bV_pairs and separability:
+elementary proof for completeness and as a warm up to profinite methods.  We
+first state the precise link between being a \bV_pair and not being
+\cV_separable, then deduce the aforementioned equivalence of decidability.
 \begin{lemma}\label{one-hot-sep-eq-pairs}
   Let \(\bV\) be a variety of ordered monoids.  Let \(h\colon A^* \to M\) be a
   surjective morphism and \(x, y \in M\).  The pair \((x, y)\) is a \bV_pair of
@@ -455,11 +510,13 @@ first state the close link between \bV_pairs and separability:
 
   Let \(u, v \in \hat{A^*}\) such that \(u \leq_\bV v\) and
   \(\hat{h}(u) = x, \hat{h}(v) = y\).  Let \(K \in \cV\) such that
-  \(L_x \subseteq K\), with \(g\colon A^* \to N\) a surjective morphism with
-  \(N \in \bV\), and \(E \subseteq N\) such that \(K = g^{-1}(\upset E)\).
+  \(L_x \subseteq K\), we show that \(K\) contains a word of \(L_y\), so that no language of
+  \(\cV\) separates \(L_x\) and \(L_y\).
 
-  Let us write \(u, v\) as converging sequences \((u_i)_{i > 0}, (v_i)_{i > 0}\).  For
-  any \(n\) large enough, \(h(u_n) = x\), so that \(u_n \in L_x \subseteq K\).  This means that
+  By hypothesis on \(K\), there is a surjective morphism \(g\colon A^* \to N\), with
+  \(N \in \bV\), and \(E \subseteq N\) such that \(K = g^{-1}(\upset E)\).  Let us write
+  \(u, v\) as converging sequences \((u_i)_{i > 0}, (v_i)_{i > 0}\).  For any
+  \(n\) large enough, \(h(u_n) = x\), so that \(u_n \in L_x \subseteq K\).  This means that
   \(g(u_n) \in \upset E\) and, ultimately, that \(\hat{g}(u) \in \upset E\).  Since
   \(N \in \bV\), and \(u \leq_\bV v\), this entails that
   \(\hat{g}(v) \in \upset E\).  However, for any \(n\) large enough,
@@ -476,19 +533,20 @@ first state the close link between \bV_pairs and separability:
   \(L_y\) that we know should map to ordered elements in every monoid.
 
   Let \(g_1, g_2, \ldots\) be an enumeration of all morphisms from \(A^*\) to a monoid of
-  \(\bV\) and write \(g_i \colon A^* \to M_i\).  Construct the morphisms \(h_i\) by
-  setting \(h_1 = g_1\) and, for \(i > 1\), defining
-  \(h_i\colon A^* \to M_1 \times \cdots \times M_i\) by setting
-  \(h_i(w) = (h_{i-1}(w), g_i(w))\) for any \(w \in A^*\) .  Note that the order
-  on \(M_1 \times \cdots \times M_i\) is the product of the orders on \(M_i\), so that if \(h_i(w) \leq
-  h_i(w')\), then for any \(j \leq i\), \(g_j(w) \leq g_j(w')\).
+  \(\bV\) and write \(g_i \colon A^* \to M_i\).  Construct a family
+  \((h_i)_{i > 0}\) of morphisms, with
+  \(h_i\colon A^* \to M_1 \times \cdots \times M_i\), by setting \(h_1 = g_1\) and, for
+  \(i > 1\), letting \(h_i(w) = (h_{i-1}(w), g_i(w))\) for any \(w \in A^*\) .  Note
+  that the order on \(M_1 \times \cdots \times M_i\) is the product of the orders on
+  \(M_i\), so that if \(h_i(w) \leq h_i(w')\), then for any \(j \leq i\),
+  \(g_j(w) \leq g_j(w')\).
 
   Since \(L_x\) and \(L_y\) are not \cV_separable, for every \(i\) the set
   \(\upset h_i(L_x) \cap h_i(L_y)\) is nonempty; let
   \(u_i \in L_x, v_i \in L_y\) be such that \(h_i(u_i) \leq h_i(v_i)\).  Let
   \(u\) be a converging subsequence of \((u_i)_{i > 0}\) and similarly \(v\) a
   converging subsequence of \((v_i)_{i>0}\), such that the indices taken in the
-  two sequences are the same for \(u\) and \(v\) (that we are allowed to do that is
+  two sequences are the same for \(u\) and \(v\) (we are allowed to do that as
   a consequence of compactness).  We clearly have that \(\hat{h}(u) = x\) and
   \(\hat{h}(v) = y\).
 
@@ -508,13 +566,14 @@ first state the close link between \bV_pairs and separability:
 \begin{proof}
   The right-to-left direction is an immediate consequence of
   \Cref{one-hot-sep-eq-pairs}.  For the other direction, consider
-  \(L, L' \subseteq A^*\) two languages, and a surjective morphism
+  \(L, L' \subseteq A^*\) two languages and a surjective morphism
   \(h\colon A^* \to M\) such that there are sets \(E, E'\) with
   \(L = h^{-1}(\upset E)\) and \(L' = h^{-1}(\upset E')\).  Since \cV is a variety,
-  \(L\) and \(L'\) are \cV_separable if for every pair
+  \(L\) and \(L'\) are \cV_separable if, and only if, for every pair
   \((m, m') \in \upset E \times \upset E'\), the languages \(h^{-1}(m)\) and
-  \(h^{-1}(m')\) are \cV_separable, or, thanks to \Cref{one-hot-sep-eq-pairs}, if
-  \((m, m')\) is not a \cV_pair.
+  \(h^{-1}(m')\) are \cV_separable\mcnote{I seem to be skipping a step here.
+    Spell it out.}, or, thanks to \Cref{one-hot-sep-eq-pairs}, if \((m, m')\) is
+  not a \cV_pair.  This is decidable by hypothesis.
 \end{proof}
 
 \section{Main theorem and structure of the proof}\label{sec:mainthm}
@@ -528,8 +587,8 @@ the following, which will be the statement we prove:
 
 We now sketch the proof structure, which is split in several sections.  Let
 \(M\) be a monoid, \(\bV\) a variety of ordered monoids, and assume we can compute
-the \(\bV\)_pairs of any ordered semigroup; our goal is to compute the \polV_pairs
-of \(M\).
+the \(\bV\)_pairs of any ordered monoid; our goal is to compute the \polV_pairs of
+\(M\).
 
 \begin{itemize}
 \item In \Cref{sec:defs}, we introduce the notion of \emph{relational
@@ -555,21 +614,21 @@ of \(M\).
 \section{\bV_complete and \bW_correct relational expansions}\label{sec:defs}
 
 \begin{definition}
-  A monoid \(N\) is a \emph{relational expansion} of another monoid \(M\) if there
-  is a pair \((\eta, \rho)\) with \(\eta\) a surjective morphism from \(N\) to
-  \(M\), \(\rho\) a relational morphism from \(N\) to \(M\), and for any
-  \(x \in N\), \(\eta(x) \in \rho(x)\).  We will also use these definitions for
-  \emph{semigroup} relational expansions, where the morphisms are adjusted to be
-  semigroup morphisms.  We will make the distinction explicit in the following
-  as needed.
+  An ordered monoid \(N\) is a \emph{relational expansion} of another ordered
+  monoid \(M\) if there is a pair \((\eta, \rho)\) with \(\eta\) a surjective morphism from
+  \(N\) to \(M\), \(\rho\) a relational morphism from \(N\) to \(M\), and for any
+  \(x \in N\), \(\eta(x) \in \rho(x)\).
 
   The \emph{graph} of \(N\) is the set \(\{(\eta(x), m) \mid x \in N \land m \in \rho(x)\}\).
 
-  Let \bV and \bW be positive varieties of semigroups.  The relational expansion
+  Let \bV and \bW be varieties of ordered semigroups.  The relational expansion
   \(N\) is \emph{\bV_complete} if for any \bV_pair \((x, y)\) of \(N\) with
   \(x^2 = x\) and any \(\alpha, \beta \in \rho(x)\), we have that
   \(\alpha\eta(y)\beta \in \rho(x)\).  The relational expansion \(N\) is \emph{\bW_correct} if its
   graph contains only \bW_pairs of \(M\).
+
+  We will also use these definitions for \emph{semigroup} relational expansions,
+  where the morphisms are adjusted to be semigroup morphisms.
 \end{definition}
 
 \section{The graph of a \bV_complete expansion contains all the \bW_pairs
@@ -579,7 +638,7 @@ To show the claimed result, we will rely on the following lemma which appears in
 {\cite[Thm.~3.1 \& Cor.~3.2]{almeidaKK18}} (a self-contained proof is in the
 appendix):
 \begin{lemma}\label{almeida}
-  Let \(\bW\) be a concatenation-closed variety of finite ordered monoids. Let
+  Let \(\bW\) be a variety of ordered monoids such that \(\pol(\bW) = \bW\). Let
   \(u,v \in \hat{A^*}\) with \(u\leq_\bW v\).  Suppose that there are
   \(u',u'' \in \hat{A^*}\) and \(\ell \in A \cup \{\eps\}\) such that
   \(u=u'\ell u''\).  Then there exist \(v',v'' \in \hat{A^*}\) such that
@@ -656,12 +715,11 @@ theorem of Simon:
 We are now ready to show the main result of this section:
 
 \begin{lemma}
-  Let \(N\) be a monoid that is a \bV_complete relational expansion of a finite
-  monoid \(M\).  For any concatenation-closed \mcnote{What did we say in the end
-    on concatenation closed?} positive variety \bW with
-  \(\bV \subseteq \bW\), the graph of \(N\) contains all the \bW_pairs of \(M\).  If
-  \(N\) is additionally \bW_correct, then the graph of \(N\) is exactly the set of
-  all \bW_pairs of \(M\).
+  Let \(N\) be an ordered monoid that is a \bV_complete relational expansion of a
+  finite ordered monoid \(M\).  For any variety of ordered monoids \bW with
+  \(\pol(\bW) = \bW\) and \(\bV \subseteq \bW\), the graph of \(N\) contains all the \bW_pairs
+  of \(M\).  If \(N\) is additionally \bW_correct, then the graph of \(N\) is exactly
+  the set of all \bW_pairs of \(M\).
 \end{lemma}
 \begin{proof}
   Since \(N\) is a relational expansion of \(M\), there are, by definition,
@@ -716,14 +774,14 @@ We are now ready to show the main result of this section:
 
 \subsection{Construction}
 
-Let \(M\) be a finite monoid.  We construct a sequence of relational expansions of
-\(M\) with the specific aim of obtaining, in the limit, a monoid that is a
-\bV_complete relational expansion of \(M\), that we will show is \polV_correct in
-\Cref{sec:correctness}.  Each expansion will be a \emph{subsemigroup} of
-\(M \times 2^M\) where the projection on the left will be surjective and the projection
-on the right will be a relational morphism (abiding by the definition of
-relational expansion).  In the limit, this expansion will have a neutral element
-and thus be a monoid.
+Let \(M\) be a finite ordered monoid.  We construct a sequence of relational
+expansions of \(M\) with the specific aim of obtaining, in the limit, an ordered
+monoid that is a \bV_complete relational expansion of \(M\), that we will show is
+\polV_correct in \Cref{sec:correctness}.  Each expansion will be a
+\emph{subsemigroup} of \(M \times 2^M\) where the projection on the left will be
+surjective and the projection on the right will be a relational morphism
+(abiding by the definition of relational expansion).  In the limit, this
+expansion will have a neutral element and thus be a monoid.
 
 \mypar{Machinery on \(M \times 2^M\)}
 
@@ -924,7 +982,7 @@ immediately entails that \((\pil(x), m)\) is a \polV_pair of \(M\).
 To show correctness, we will need to have a clear understanding of what are the
 \polV_pairs.  The following is a result due to Pin, Place, Zeitoun (a
 self-contained proof is in the appendix as \Cref{thm:equations}):
-\begin{theorem}
+\begin{theorem}\label{thm:eqs}
   Let \bV be a variety of ordered monoids.  The following holds:
   \[\polV = \llbracket x^{\omega + 1} \leq x^\omega y x^\omega, \quad\text{for any } x \leq_\bV y\rrbracket.\]
 \end{theorem}
@@ -1226,8 +1284,12 @@ We are now ready to prove the correctness lemma:
 
 \section{Applications \& corollaries}\label{sec:cor}
 
+\mcnote[inline]{To write.}
+
 
 \section{Conclusion and perspectives}\label{sec:conc}
+
+\mcnote[inline]{To write.}
 
 \printbibliography
 
@@ -1363,7 +1425,7 @@ The main statement is now proved as follows:
   \[\polV = \llbracket x^{\omega + 1} \leq x^\omega y x^\omega, \quad\text{for any } x \leq_\bV y\rrbracket.\]
 \end{theorem}
 \begin{proof}
-  \proofcase{Left to right inclusion} Let \(L \in \polV\), we show that it
+  \proofcase{Left to right inclusion} Let \(L \in \polcV\), we show that it
   satisfies the inequalities.  By definition, \(L = L_0 a_1 L_1 \cdots a_n L_n\) for
   languages \(L_i\) in \(\bV\).  By continuity of concatenation, we also have that:
   \[\bar{L} = \bar{L_0}a_1\bar{L_1}\cdots a_n \bar{L_n}.\]
@@ -1399,11 +1461,12 @@ The main statement is now proved as follows:
     & = v_0a_1v_1\cdots a_i v_i' a_{i+1}v_{i+1} \cdots a_n v_n \in \bar{L}.
   \end{align*}
   
-  \proofcase{Right to left inclusion}  Let \(L\) be a language that satisfies the
-  inequalities of the statement.  We show that \(L \in \polV\).  Let \(\eta\colon A^* \to
-  (M, \leq)\) be the syntactic ordered morphism of \(L\) and fix, for all \(m \in M\), a
-  language \(L_m \in \bV\) with \(\eta^{-1}(m) \subseteq L_m\) and such that \(\eta^{-1}(m') \cap L_m \neq
-  \emptyset\) if, and only if, \((m, m')\) is a \bV_pair of \(M\).
+  \proofcase{Right to left inclusion} Let \(L\) be a language that satisfies the
+  inequalities of the statement.  We show that \(L \in \polcV\).  Let
+  \(\eta\colon A^* \to (M, \leq)\) be an arbitrary morphism with \(M \in \polV\)
+  recognizing\mcnote{Is surjective needed?}  \(L\) and fix, for all \(m \in M\), a
+  language \(L_m \in \bV\) with \(\eta^{-1}(m) \subseteq L_m\) and such that
+  \(\eta^{-1}(m') \cap L_m \neq \emptyset\) if, and only if, \((m, m')\) is a \bV_pair of \(M\).
 
   For any word \(w \in A^*\), we build a language \(K_w\) by induction on the
   factorization forest for \(w\):
@@ -1476,9 +1539,9 @@ The main statement is now proved as follows:
   in metric space theory to conclude that \(h\) can be uniquely extended to a
   uniformly continuous function \(\hat{h}\colon \hat{A^*} \to \hat{B^*}\).
 
-  Recall that \(d\) is the profinite distance.  We show that \(h\) is a \emph{metric
-    map}, implying that it is uniform continuous, i.e., we show that for every
-  \(u,v\in A^*\),
+  Recall that \(d\) is the distance introduced in the Preliminaries.  We show that
+  \(h\) is a \emph{metric map}, implying that it is uniform continuous, i.e., we
+  show that for every \(u,v\in A^*\):
   \[ d(h(u), h(v)) \leq d(u,v). \]
 
   We start by proving this assuming that the image of \(h\) is in \(B^*\).  For any
