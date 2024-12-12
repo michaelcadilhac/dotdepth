@@ -26,13 +26,14 @@
 \usepackage{datetime}
 
 \usepackage[textwidth=1.5cm]{todonotes}
+\usepackage{verbatimbox}
 \setlength{\marginparwidth}{1.2cm}
+
 
 \newcommand{\mcnote}[2][]{\todo[color=red!20, #1]{MC: #2}}
 \newcommand{\cpnote}[2][]{\todo[color=yellow!20, #1]{CP: #2}}
 \newcommand{\hsnote}[2][]{\todo[color=green!20, #1]{HS: #2}}
 \newcommand{\cbnote}[2][]{\todo[color=blue!20, #1]{CB: #2}}
-
 
 \usepackage{cleveref}
 \usepackage{paralist}
@@ -525,9 +526,9 @@ first state the precise link between being a \bV_pair and not being
   \(n\) large enough, \(h(u_n) = x\), so that \(u_n \in L_x \subseteq K\).  This means that
   \(g(u_n) \in \upset E\) and, ultimately, that \(\hat{g}(u) \in \upset E\).  Since
   \(N \in \bV\), and \(u \leq_\bV v\), this entails that
-  \(\hat{g}(v) \in \upset E\).  However, for any \(n\) large enough,
-  \(h(v_n) = y\), so that \(v_n \in L_y\), showing that there is an element of
-  \(L_y\) in \(K\).
+  \(\hat{g}(v) \in \upset E\).  However, for any \(n\) large enough, we have both that
+  \(h(v_n) = y\), so that \(v_n \in L_y\), and \(\hat{g}(v) = g(v_n)\), so that
+  \(v_n \in K \cap L_y\).
 
   \mypar{Right-to-left direction}
 
@@ -577,7 +578,19 @@ first state the precise link between being a \bV_pair and not being
   \(L = h^{-1}(\upset E)\) and \(L' = h^{-1}(\upset E')\).  Since \cV is a variety,
   \(L\) is \cV_separable from \(L'\) if, and only if, for every pair
   \((m, m') \in \upset E \times \upset E'\), the language \(h^{-1}(m)\) is \cV_separable
-  from \(h^{-1}(m')\)\mcnote{I seem to be skipping a step here.  Spell it out.},
+  from \(h^{-1}(m')\)\mcnote[inline]{I seem to be skipping a step here.  Spell it
+    out.}%
+  \newsavebox{\qbcom}
+  \begin{lrbox}{\qbcom}
+    \begin{lstlisting}[breaklines=true]
+1. We should explicit the definition of V-sep decidable (here we assume that both languages are given with the same h). Ofc this differs only by a simple product construct.
+2. If L and L' are separable by K, than K also separates every h-1(m) and h^-1(m') that are both smaller than L and L'.
+Now, for every (m,m') we assume that h-1(m) and h-1(m') are separated by K(m,m'). Then K = Union_m Inter_m' K(m,m') works. Indeed, Inter_m' K(m,m') separates h-1(m)
+from L' (all of them contains h-1(m) and every element of L' is avoided by one of them). For the dual reason, K contains all of L and avoids L'.
+Finally, K is in V par variety closure properties.
+    \end{lstlisting}
+  \end{lrbox}
+  \cbnote[inline]{\\\usebox{\qbcom}},
   or, thanks to \Cref{one-hot-sep-eq-pairs}, if \((m, m')\) is not a \cV_pair.
   This is decidable by hypothesis.
 \end{proof}
