@@ -40,6 +40,8 @@
 
 %%% Please use define.org for macros.
 \input{define.orgtex}
+\crefname{lemma}{lemma}{lemmas}
+
 \makeatletter
 \def\mypar#1{\par\vspace{.5em}\noindent\myuline{\em #1.}\mbox{~~}\@ifnextchar\par\@gobble\relax}
 \makeatother
@@ -245,7 +247,7 @@ The precise statement of our main theorem requires three ingredients:
 \item The problem of \cV_separation for a class of regular languages \cV; it
   asks, given two languages \(L, L'\) whether there is a language \(K \in \cV\) with
   \(L \subseteq K\) and \(L' \cap K = \emptyset\).  Naturally, a language \(L\) is in \cV if, and only
-  if, \(L\) and its complement are \cV_separable.
+  if, \(L\) is \cV_separable form its complement.
 \end{compactitem}
 
 We show:
@@ -254,8 +256,9 @@ We show:
   then so is \(\pol(\cV)\)_separation.
 \end{theorem}
 
-Since \(\Sigma_0\) is decidable and the decidability of \(\Pi_i\) is equivalent to that of
-\(\Sigma_i\), this readily implies the decidability of each level of the alternation
+Since \(\Sigma_0\)_separation is decidable and the decidability of
+\(\Pi_i\)_separation is equivalent to that of \(\Sigma_i\)_separation, this readily implies
+the decidability of separation and membership for each level of the alternation
 hierarchy of first-order logic.
 
 \subsection*{Other applications and corollaries}
@@ -303,14 +306,14 @@ questions.
 \subsection{Sets, languages} 
  
 We will manipulate partially ordered sets \((M, \leq)\) and, with
-\(E \subseteq M\), we will write \(\upset E\) for the upper set
-\(\{y \mid (\exists x \in E)[x \leq y]\}\), and \(\downset E\) for the downset
+\(E \subseteq M\), we will write \(\upset E\) for the \emph{upset}
+\(\{y \mid (\exists x \in E)[x \leq y]\}\), and \(\downset E\) for the \emph{downset}
 \(\{y \mid (\exists x \in E)[y \leq x]\}\).
 
 We use \(A, B\) for alphabets and write \(A^*\) for the set of words over \(A\).  We
 write \(\eps\) for the empty word and \(A^+\) for \(A^* \setminus \{\eps\}\).  For a class of
-languages \(\cV\) and two languages \(L, L'\) we say that \(L\) and \(L'\) are
-\cV_separable if there is \(K \in \cV\) with \(L \subseteq K\) and \(L' \cap K = \emptyset\).
+languages \(\cV\) and two languages \(L, L'\) we say that \(L\) is 
+\cV_separable from \(L'\) if there is \(K \in \cV\) with \(L \subseteq K\) and \(L' \cap K = \emptyset\).
 
 Let \cV be a class of languages over \(A\).  A \cV_polynomial is a finite union of
 languages of the form \(L_0a_1L_1 \cdots a_nL_n\), where each \(a_i\) is a letter of
@@ -320,12 +323,12 @@ languages of the form \(L_0a_1L_1 \cdots a_nL_n\), where each \(a_i\) is a lette
 
 \subsection{Algebraic structures}
 
-In the algebraic approach to regular languages, languages live side-by-side
+In the algebraic approach to regular languages, languages live alongside
 algebraic objects.  Monoids and semigroups describe equivalence classes of words
 within a language, in a similar way that an automaton considers to be equivalent
 two words if they induce the same map from states to states.
 
-\mypar{Semigroup, monoid, morphisms}
+\mypar{Semigroups, monoids, morphisms}
 
 A \emph{semigroup} is a set equipped with an associative product.  A
 \emph{monoid} is a semigroup that has a neutral element; for a monoid \(M\), we
@@ -462,7 +465,7 @@ Let \(u \in \hat{A^*}\) with \(u = (w_i)_{i > 0}\) a converging sequence, we def
 converging since, for any morphism \(h\), \(h(w_i)\) is ultimately constant, say
 with value \(s\), and since there is a \(r > 0\) such that \(s^r\) is idempotent, we
 have that for any \(n\) large enough, \(s^{n!} = s^r\).  This also shows that
-\(u^\omega\) is idempotent: \(u^\omega={u^\omega}^2\).  We will abuse notation and write
+\(u^\omega\) is idempotent: \(u^\omega=u^\omega u^\omega\).  We will abuse notation and write
 \(u^{\omega + 1}\) for \(uu^\omega\).
 
 \mypar{Inequalities}
@@ -490,7 +493,10 @@ Consider a variety of ordered monoids \bV and an ordered monoid \(M\).  With
 \emph{\bV_pairs} of \(M\).  Crucially, this set does not depend on the choice of
 \(h\)~\cite{???}.  Naturally, \(M \in \bV\) if, and only if, for any \bV_pair
 \((m, n)\) of \(M\), \(m \leq n\) (this relies on the aforementioned fact that
-inequalities are preserved under quotient).
+inequalities are preserved under quotient).  A surprising fact about \cV_pairs
+is that, because they ``collapse'' infinite properties of profinite words into a
+finite monoid, they are \emph{not} transitive: if \((m, m')\) and \((m', m'')\) are
+\cV_pairs, it does \emph{not} imply that \((m, m'')\) is a \cV_pair.
 
 We say that \emph{\bV_pairs are computable} if there is an algorithm which,
 given an arbitrary monoid \(M\), computes its \(\bV\)_pairs.  These
@@ -502,8 +508,8 @@ first state the precise link between being a \bV_pair and not being
 \begin{lemma}\label{one-hot-sep-eq-pairs}
   Let \(\bV\) be a variety of ordered monoids.  Let \(h\colon A^* \to M\) be a
   surjective morphism and \(x, y \in M\).  The pair \((x, y)\) is a \bV_pair of
-  \(M\) if, and only if, \(L_x = h^{-1}(x)\) and \(L_y = h^{-1}(y)\) are \emph{not}
-  \cV_separable.
+  \(M\) if, and only if, \(L_x = h^{-1}(x)\) is \emph{not} \cV_separable from
+  \(L_y = h^{-1}(y)\).
 \end{lemma}
 \begin{proof}
   \mypar{Left-to-right direction}
@@ -511,7 +517,7 @@ first state the precise link between being a \bV_pair and not being
   Let \(u, v \in \hat{A^*}\) such that \(u \leq_\bV v\) and
   \(\hat{h}(u) = x, \hat{h}(v) = y\).  Let \(K \in \cV\) such that
   \(L_x \subseteq K\), we show that \(K\) contains a word of \(L_y\), so that no language of
-  \(\cV\) separates \(L_x\) and \(L_y\).
+  \(\cV\) separates \(L_x\) from \(L_y\).
 
   By hypothesis on \(K\), there is a surjective morphism \(g\colon A^* \to N\), with
   \(N \in \bV\), and \(E \subseteq N\) such that \(K = g^{-1}(\upset E)\).  Let us write
@@ -525,7 +531,7 @@ first state the precise link between being a \bV_pair and not being
 
   \mypar{Right-to-left direction}
 
-  Assume \(L_x\) and \(L_y\) are not \cV_separable.  We need to show that there are
+  Assume \(L_x\) is not \cV_separable from \(L_y\).  We need to show that there are
   \(u, v \in \hat{A^*}\) such that \(\hat{h}(u) = x, \hat{h}(v) = y\), and
   \(u \leq_\bV v\).  To do so, we will look at all the possible ways a language that
   contains \(L_x\) can be recognized by a monoid in \bV and extract from these an
@@ -536,18 +542,18 @@ first state the precise link between being a \bV_pair and not being
   \(\bV\) and write \(g_i \colon A^* \to M_i\).  Construct a family
   \((h_i)_{i > 0}\) of morphisms, with
   \(h_i\colon A^* \to M_1 \times \cdots \times M_i\), by setting \(h_1 = g_1\) and, for
-  \(i > 1\), letting \(h_i(w) = (h_{i-1}(w), g_i(w))\) for any \(w \in A^*\) .  Note
-  that the order on \(M_1 \times \cdots \times M_i\) is the product of the orders on
+  \(i > 1\), letting \(h_i(w) = (h_{i-1}(w), g_i(w))\) for any \(w \in A^*\).  Note
+  \(M_1 \times \cdots \times M_i \in \cV\) and that its order is the product of the orders on
   \(M_i\), so that if \(h_i(w) \leq h_i(w')\), then for any \(j \leq i\),
   \(g_j(w) \leq g_j(w')\).
 
-  Since \(L_x\) and \(L_y\) are not \cV_separable, for every \(i\) the set
+  Since \(L_x\) is not \cV_separable from \(L_y\), for every \(i\) the set
   \(\upset h_i(L_x) \cap h_i(L_y)\) is nonempty; let
   \(u_i \in L_x, v_i \in L_y\) be such that \(h_i(u_i) \leq h_i(v_i)\).  Let
   \(u\) be a converging subsequence of \((u_i)_{i > 0}\) and similarly \(v\) a
   converging subsequence of \((v_i)_{i>0}\), such that the indices taken in the
-  two sequences are the same for \(u\) and \(v\) (we are allowed to do that as
-  a consequence of compactness).  We clearly have that \(\hat{h}(u) = x\) and
+  two sequences are the same for \(u\) and \(v\) (we are allowed to do that as a
+  consequence of compactness).  We clearly have that \(\hat{h}(u) = x\) and
   \(\hat{h}(v) = y\).
 
   We now show that \(u \leq_\bV v\) by going back to the definition.  Consider any
@@ -564,16 +570,16 @@ first state the precise link between being a \bV_pair and not being
   decidable if, and only if, \(\bV\)_pairs are computable.
 \end{corollary}
 \begin{proof}
-  The right-to-left direction is an immediate consequence of
+  The left-to-right direction is an immediate consequence of
   \Cref{one-hot-sep-eq-pairs}.  For the other direction, consider
   \(L, L' \subseteq A^*\) two languages and a surjective morphism
   \(h\colon A^* \to M\) such that there are sets \(E, E'\) with
   \(L = h^{-1}(\upset E)\) and \(L' = h^{-1}(\upset E')\).  Since \cV is a variety,
-  \(L\) and \(L'\) are \cV_separable if, and only if, for every pair
-  \((m, m') \in \upset E \times \upset E'\), the languages \(h^{-1}(m)\) and
-  \(h^{-1}(m')\) are \cV_separable\mcnote{I seem to be skipping a step here.
-    Spell it out.}, or, thanks to \Cref{one-hot-sep-eq-pairs}, if \((m, m')\) is
-  not a \cV_pair.  This is decidable by hypothesis.
+  \(L\) is \cV_separable from \(L'\) if, and only if, for every pair
+  \((m, m') \in \upset E \times \upset E'\), the language \(h^{-1}(m)\) is \cV_separable
+  from \(h^{-1}(m')\)\mcnote{I seem to be skipping a step here.  Spell it out.},
+  or, thanks to \Cref{one-hot-sep-eq-pairs}, if \((m, m')\) is not a \cV_pair.
+  This is decidable by hypothesis.
 \end{proof}
 
 \section{Main theorem and structure of the proof}\label{sec:mainthm}
