@@ -314,15 +314,20 @@ We will manipulate partially ordered sets \((M, \leq)\) and, with
 \(\{y \mid (\exists x \in E)[y \leq x]\}\).
 
 We use \(A, B\) for alphabets and write \(A^*\) for the set of words over \(A\).  We
-write \(\eps\) for the empty word and \(A^+\) for \(A^* \setminus \{\eps\}\).  For a class of
-languages \(\cV\) and two languages \(L, L'\) we say that \(L\) is 
-\cV_separable from \(L'\) if there is \(K \in \cV\) with \(L \subseteq K\) and \(L' \cap K = \emptyset\).
+write \(\eps\) for the empty word and \(A^+\) for \(A^* \setminus \{\eps\}\).  Classes of
+regular languages are usually written \(\cV\) or \(\cW\).
 
-Let \cV be a class of languages over \(A\).  A \cV_polynomial is a finite union of
+A language \(K\) \emph{separates} a language \(L\) from another language \(L'\) if
+\(L \subseteq K\) and \(L' \cap K = \emptyset\).  With \(\cV\) a class of regular languages, a language
+\(L\) is \emph{\cV_separable} from \(L'\) if there is \(K \in \cV\) that separates
+\(L\) from \(L'\).  We say that \cV_separation is decidable if there is an algorithm
+that decides, given two regular languages \(L, L'\), whether \(L\) is \cV_separable
+from \(L'\).
+
+For \cV a class of regular languages, a \cV_polynomial is a finite union of
 languages of the form \(L_0a_1L_1 \cdots a_nL_n\), where each \(a_i\) is a letter of
 \(A\) and each \(L_i\) a language of \cV.  The polynomial closure of \cV, written
 \(\pol(\cV)\), is the set of all \cV_polynomials.
-
 
 \subsection{Algebraic structures}
 
@@ -489,9 +494,16 @@ of wording Reiterman's theorem is thus to say that \(M \in \bV\) if, and only if
 for every inequality \(u \leq_\bV v\) and every morphism \(h\colon A^* \to M\), one has
 \(\hat{h}(u) \leq \hat{h}(v)\).
 
-Finally, we note that if \(\bV \subseteq \bW\) are two varieties, then
-\(u \leq_\bW v\) implies \(u \leq_\bV v\): an inequality that holds in a variety holds in
-any subvariety.
+We note that if \(\bV \subseteq \bW\) are two varieties, then \(u \leq_\bW v\) implies
+\(u \leq_\bV v\): an inequality that holds in a variety holds in any subvariety.
+We are now equipped to express the polynomial closure in purely algebraic
+terms, a result due to Pin, Place, Zeitoun \cite{fixme}  (a
+self-contained proof is in the appendix as \Cref{thm:equations}):
+\begin{theorem}\label{thm:eqs}
+  Let \bV be a variety of ordered monoids.  The following holds:
+  \[\polV = \llbracket x^{\omega + 1} \leq x^\omega y x^\omega, \quad\text{for any } x \leq_\bV y\rrbracket.\]
+\end{theorem}
+
 % Note that, given a variety \(\bV = \llbracket S \rrbracket\), we can have
 % \(u \leq_\bV v\) without \(u \leq v\) being an equation in \(S\).
 
@@ -583,27 +595,28 @@ first state the precise link between being a \bV_pair and not being
 \end{corollary}
 \begin{proof}
   The left-to-right direction is an immediate consequence of
-  \Cref{one-hot-sep-eq-pairs}.  For the other direction, consider
-  \(L, L' \subseteq A^*\) two languages and a surjective morphism
-  \(h\colon A^* \to M\) such that there are sets \(E, E'\) with
-  \(L = h^{-1}(\upset E)\) and \(L' = h^{-1}(\upset E')\).  Since \cV is a variety,
-  \(L\) is \cV_separable from \(L'\) if, and only if, for every pair
-  \((m, m') \in \upset E \times \upset E'\), the language \(h^{-1}(m)\) is \cV_separable
-  from \(h^{-1}(m')\)\mcnote[inline]{I seem to be skipping a step here.  Spell it
-    out.}%
-  \newsavebox{\qbcom}
-  \begin{lrbox}{\qbcom}
-    \begin{lstlisting}[breaklines=true]
-1. We should explicit the definition of V-sep decidable (here we assume that both languages are given with the same h). Ofc this differs only by a simple product construct.
-2. If L and L' are separable by K, than K also separates every h-1(m) and h^-1(m') that are both smaller than L and L'.
-Now, for every (m,m') we assume that h-1(m) and h-1(m') are separated by K(m,m'). Then K = Union_m Inter_m' K(m,m') works. Indeed, Inter_m' K(m,m') separates h-1(m)
-from L' (all of them contains h-1(m) and every element of L' is avoided by one of them). For the dual reason, K contains all of L and avoids L'.
-Finally, K is in V par variety closure properties.
-    \end{lstlisting}
-  \end{lrbox}
-  \cbnote[inline]{\\\usebox{\qbcom}},
-  or, thanks to \Cref{one-hot-sep-eq-pairs}, if \((m, m')\) is not a \bV_pair.
-  This is decidable by hypothesis.
+  \Cref{one-hot-sep-eq-pairs}.
+
+  For the other direction, consider \(L, L' \subseteq A^*\) two regular languages and
+  morphisms \(h\colon A^* \to M, h' \colon A^* \to M'\) such that there are sets
+  \(E, E'\) with \(L = h^{-1}(\upset E)\) and \(L' = h'^{-1}(\upset E')\).  We show
+  that \(L\) is \cV_separable from \(L'\) if, and only if, for every
+  \(m \in \upset E\) and \(m' \in \upset E'\), the language \(h^{-1}(m)\) is \cV_separable
+  from \(h'^{-1}(m')\).  This, together with \Cref{one-hot-sep-eq-pairs}, entails
+  that \cV_separation is decidable if \bV_pairs are computable.
+
+  Assume \(K \in \cV\) separates \(L\) from \(L'\), then certainly, for every
+  \(m \in \upset E\) and \(m' \in \upset E'\), \(K\) separates \(h^{-1}(m)\) from
+  \(h'^{-1}(m')\).  Conversely, if for any \(m \in \upset E\) and
+  \(m' \in \upset E'\) there is a language \(K_{m,m'} \in \cV\) that separates
+  \(h^{-1}(m)\) from \(h'^{-1}(m')\), then
+  \(K = \bigcup_{m\in \upset E} \bigcap_{m' \in \upset E'} K_{m, m'}\) separates
+  \(L\) from \(L'\); indeed, \(\bigcap_{m' \in \upset E'} K_{m, m'}\) separates
+  \(h^{-1}(m)\) from every \(h'^{-1}(m')\), \(m' \in \upset E'\), which means that it
+  separates \(h^{-1}(m)\) from \(\bigcup_{m' \in \upset E'}h'^{-1}(m') = L'\).
+  Consequently, \(K\) separates \(L\) from \(L'\).  Additionally, \(K\) is a finite
+  union of finite intersections of languages in \cV, and since \cV is a positive
+  variety, \(K \in \cV\).
 \end{proof}
 
 \section{Main theorem and structure of the proof}\label{sec:mainthm}
@@ -1010,15 +1023,9 @@ is the same as \(x\), such that for every \(m \in \pir(x)\), there is a profinit
 immediately entails that \((\pil(x), m)\) is a \polV_pair of \(M\).  
 
 To show correctness, we will need to have a clear understanding of what are the
-\polV_pairs.  The following is a result due to Pin, Place, Zeitoun (a
-self-contained proof is in the appendix as \Cref{thm:equations}):
-\begin{theorem}\label{thm:eqs}
-  Let \bV be a variety of ordered monoids.  The following holds:
-  \[\polV = \llbracket x^{\omega + 1} \leq x^\omega y x^\omega, \quad\text{for any } x \leq_\bV y\rrbracket.\]
-\end{theorem}
-
-Note that, as we are interested in \emph{correctness}, only the right-to-left
-inclusion will be needed.
+\polV_pairs.  This is provided by \Cref{thm:eqs} in the Preliminaries.  Note
+that, as we are interested in \emph{correctness}, only the right-to-left
+inclusion of that theorem will be needed.
 
 \subsection{Burst and Lift}\label{sec:burstlift}
 
