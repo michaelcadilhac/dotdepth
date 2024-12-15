@@ -176,7 +176,7 @@ Lille, France}
 \def\burst{\mathsf{burst}}
 \def\downset{\mathord{\downarrow}}
 \def\upset{\mathord{\uparrow}}
-
+\def\relto{\xrightarrow{\scriptscriptstyle \triangle}}
 \section{Introduction}
 \def\la{\mathbf{a}}
 \def\lb{\mathbf{b}}
@@ -356,8 +356,14 @@ ordered semigroup that is a monoid.  \emph{Throughout this article, all finite
 A \emph{semigroup morphism} is a function \(h \colon M \to N\) with \(M, N\)
 semigroups such that \(h(mm') = h(m)h(m')\) for every \(m, m' \in M\).  It is a
 \emph{monoid morphism} if additionally \(M, N\) are monoids and
-\(h(1_M) = 1_N\).  If \(M, N\) are ordered, we require additionally that \(m \leq m'\)
-implies \(h(m) \leq h(m')\) for every \(m, m' \in M\).
+\(h(1_M) = 1_N\).  These definitions also apply when \(M = A^*\) for some alphabet
+\(A\).  If \(M, N\) are ordered, we require additionally that \(m \leq m'\) implies
+\(h(m) \leq h(m')\) for every \(m, m' \in M\).  We will often rely on the surjective
+morphism \(\pi_M \colon M^* \to M\), for any monoid \(M\) (or
+\(\pi_M \colon M^+ \to M\) when \(M\) is a semigroup): this is the \emph{canonical
+  morphism} of \(M\), which simply evaluates the product in \(M\).  For instance, if
+\(m_1m_2\) is a 2-letter word in \(M^*\) and the product of \(m_1\) and \(m_2\) in
+\(M\) is \(m\), then \(\pi_M(m_1m_2) = m\).
 
 A language \(L \subseteq A^*\) is \emph{recognized} by an ordered monoid \(M\) if there is a
 morphism \(h \colon A^* \to M\) and a subset \(E \subseteq M\) such that
@@ -365,7 +371,7 @@ morphism \(h \colon A^* \to M\) and a subset \(E \subseteq M\) such that
 some monoid.
 
 Finally, we introduce a classical generalization of morphisms.  A
-\emph{relational morphism} \(\tau \colon M \xrightarrow{\triangle} N\) between two semigroups
+\emph{relational morphism} \(\tau \colon M \relto N\) between two semigroups
 \(M, N\) is a function from \(M\) to \(2^N\) that satisfies, for every
 \(m, m' \in M\), \(\tau(m) \neq \emptyset\) and
 \(\tau(m)\tau(m') \subseteq \tau(mm')\) --- the product of two elements
@@ -472,8 +478,9 @@ Let \(u \in \hat{A^*}\) with \(u = (w_i)_{i > 0}\) a converging sequence, we def
 \(u^\omega\) as the converging sequence \((w_i^{i!})_{i > 0}\).  Note that it is indeed
 converging since, for any morphism \(h\), \(h(w_i)\) is ultimately constant, say
 with value \(s\), and since there is a \(r > 0\) such that \(s^r\) is idempotent, we
-have that for any \(n\) large enough, \(s^{n!} = s^r\).  This also shows that
-\(u^\omega\) is idempotent: \(u^\omega=u^\omega u^\omega\).  We will abuse notation and write
+have that for any \(n\) large enough, \(s^{n!} = s^r\).  In particular, for any
+morphism \(h\) to a finite monoid, \(h(u^\omega)\) is itself idempotent.  This also shows
+that \(u^\omega\) is idempotent: \(u^\omega = u^\omega u^\omega\).  We will abuse notation and write
 \(u^{\omega + 1}\) for \(uu^\omega\).
 
 \mypar{Inequalities}
@@ -492,7 +499,8 @@ inequalities that are satisfied by \emph{all} the monoids in \bV.  Let us write
 \(u \leq_\bV v\) to indicate that every monoid of \bV satisfies \(u \leq v\).  Another way
 of wording Reiterman's theorem is thus to say that \(M \in \bV\) if, and only if,
 for every inequality \(u \leq_\bV v\) and every morphism \(h\colon A^* \to M\), one has
-\(\hat{h}(u) \leq \hat{h}(v)\).
+\(\hat{h}(u) \leq \hat{h}(v)\).  Note that \(\leq_\bV\) is transitive, since the order of
+any ordered monoid is.
 
 We are now equipped to express the polynomial closure in purely algebraic
 terms, a result due to Pin, Place, Zeitoun \cite{fixme}  (a
@@ -514,14 +522,22 @@ Consider a variety of ordered monoids \bV and an ordered monoid \(M\).  With
 \(h \colon A^* \to M\) an arbitrary surjective morphism, we call the set
 \(\{(\hat{h}(u), \hat{h}(v)) \mid u, v \in \hat{A^*} \land u \leq_\bV v\}\) the set of
 \emph{\bV_pairs} of \(M\).  Crucially, this set does not depend on the choice of
-\(h\) as long as it is surjective~\cite{???}; if \(h\) is not surjective, then the
-set created is a \emph{subset} of all the \bV_pairs (this is a consequence of
-the aforementioned fact that inequalities are preserved under quotient).
+\(h\) as long as it is surjective~\cite{???}, and we will often consider
+\(h := \pi_M\), the canonical morphism of \(M\).  If \(h\) is not surjective, then the
+set created is a \emph{subset} of all the \bV_pairs --- this is a consequence of
+the aforementioned fact that inequalities are preserved under quotient.
 Consequently, \(M \in \bV\) if, and only if, for any \bV_pair \((m, n)\) of
-\(M\), \(m \leq n\).  A surprising fact about \bV_pairs is that, because they
+\(M\), \(m \leq n\).
+
+When considering a \bV_pair \((m, m')\), we will call \emph{witnesses} a pair of
+profinite words \(u \leq_\bV v\) with \(\hatpi_M(u) \leq \hatpi_M(v)\).  Witnesses of
+\bV_pairs always exist.  A surprising fact about \bV_pairs is that, because they
 ``collapse'' infinite properties of profinite words into a finite monoid, they
 are \emph{not} transitive: if \((m, m')\) and \((m', m'')\) are \bV_pairs, it does
-\emph{not} imply that \((m, m'')\) is a \bV_pair.
+\emph{not} imply that \((m, m'')\) is a \bV_pair.  Specifically, \((m, m')\) may be
+witnessed by \(u \leq_\bV v\), and \((m', m'')\) by \(u' \leq_\bV v'\), and there is no
+reason why \(v\) and \(u'\) would be equal, so we cannot deduce
+\(u \leq_\bV v'\), which would indeed imply that \((m, m'')\) is a \bV_pair.
 
 We say that \emph{\bV_pairs are computable} if there is an algorithm which,
 given an arbitrary monoid \(M\), computes its \(\bV\)_pairs.  These
@@ -658,10 +674,12 @@ the \(\bV\)_pairs of any ordered monoid; our goal is to compute the \polV_pairs 
 \section{\bV_complete and \bW_correct relational expansions}\label{sec:defs}
 
 \begin{definition}
-  An ordered monoid \(N\) is a \emph{relational expansion} of another ordered
-  monoid \(M\) if there is a pair \((\eta, \rho)\) with \(\eta\) a surjective morphism from
-  \(N\) to \(M\), \(\rho\) a relational morphism from \(N\) to \(M\), and for any
-  \(x \in N\), \(\eta(x) \in \rho(x)\).
+  An ordered monoid \(N\) together with a pair \((\eta, \rho)\) of morphisms is a
+  \emph{relational expansion} of another ordered monoid \(M\) if \(\eta\) is a
+  surjective morphism from \(N\) to \(M\), \(\rho\) a relational morphism from
+  \(N\) to \(M\), and for any \(x \in N\), \(\eta(x) \in \rho(x)\).  We usually say that
+  \(N\) itself is a relational expansion, with \((\eta, \rho)\) implicitly defined, and,
+  conversely, we may speak of the relational expansion induced by \((\eta, \rho)\).
 
   The \emph{graph} of \(N\) is the set \(\{(\eta(x), m) \mid x \in N \land m \in \rho(x)\}\).
 
@@ -675,7 +693,44 @@ the \(\bV\)_pairs of any ordered monoid; our goal is to compute the \polV_pairs 
   where the morphisms are adjusted to be semigroup morphisms.
 \end{definition}
 
-\section{The graph of a \bV_complete expansion contains all the \bW_pairs
+\begin{remark}[On completeness]\label{rk:trans}
+  The definition of \bV_complete is designed to mimic the inequalities of
+  \Cref{thm:eqs}.  Let us make that more concrete.  Assume we wish to construct
+  a relational expansion of a monoid \(M\) such that its graph is exactly the set
+  of \polV_pairs.  \Cref{thm:eqs} provides a set of inequalities that generate
+  \polV, so we can build our relational expansion by including those.
+  Specifically, consider the relational expansion of \(M\) induced by letting
+  \(\eta\colon M \to M\) be the identity, and \(\rho\colon M \relto M\) be defined by
+  setting \(\rho(m)\) to \(\{m\}\) if \(m^2 \neq m\) and, otherwise, to:
+  \[\{mm'm \mid (m, m') \text{ a \bV_pair of } M\}.\]%
+  Disregarding the fact that \(\rho\) may not be a relational morphism, this
+  relational expansion \emph{is} \polV_correct thanks to \Cref{thm:eqs}.
+  Indeed, let \(u \leq_\bV v\) witness the \bV_pair \((m, m')\) with
+  \(m^2 = m\).  \Cref{thm:eqs} asserts that
+  \(u^{\omega+1} \leq_\polV u^\omega v u^\omega\), and projecting each side of this inequality with
+  \(\hatpi_M\), we obtain that \((m, mm'm)\) is a \polV_pair of \(M\).
+
+  So what are the \polV_pairs that are missing from the graph of this expansion?
+  First, we may need some extra closure properties to ensure that \(\rho\) is indeed
+  a relational morphism (a property that is crucially needed in the forthcoming
+  \Cref{lem:completeness}) --- this is not hard to ensure.  Second, and much more
+  importantly, the operation \(\llbracket S \rrbracket\), as used in
+  \Cref{thm:eqs}, induces a closure under transitivity: recall that
+  \(u \leq_\bW v\) and \(v \leq_\bW w\) implies \(u \leq_\bW w\).  Some profinite inequalities
+  induced by this closure do \emph{not} appear as
+  \(u^{\omega+1} \leq u^\omega v u^\omega\).  This is why the definition of completeness is not
+  simply requiring that \(\eta(x)\eta(y)\eta(x) \in \rho(x)\), but
+  \(\alpha\eta(y)\beta \in \rho(x)\), for \(\alpha, \beta \in \rho(x)\).  If the graph of the relational expansion
+  is seen as ``the \polV_pairs already computed,'' then this simple modification
+  ensures that a step of transitivity is applied.  We encourage the reader to
+  keep this subtlety in mind while going through the proof that \bV_completeness
+  entails that all \polV_pairs are computed (\Cref{lem:completeness}).  We will
+  further discuss how \cV_completeness and \polV_correctness conspire to make
+  finding a relational expansion with both properties difficult in
+  \Cref{sec:difficulty}.
+\end{remark}
+
+\section{The graph of a \bV_complete relational expansion contains all the \bW_pairs
   of the original monoid, for any \(\bW \supseteq \bV\)}\label{sec:completeness}
 
 To show the claimed result, we will rely on the following lemma which appears in
@@ -758,7 +813,7 @@ theorem of Simon:
 
 We are now ready to show the main result of this section:
 
-\begin{lemma}
+\begin{lemma}\label{lem:completeness}
   Let \(N\) be an ordered monoid that is a \bV_complete relational expansion of a
   finite ordered monoid \(M\).  For any variety of ordered monoids \bW with
   \(\pol(\bW) = \bW\) and \(\bV \subseteq \bW\), the graph of \(N\) contains all the \bW_pairs
@@ -815,6 +870,65 @@ We are now ready to show the main result of this section:
 \end{proof}
 
 \section{A sequence \(M_0, M_1, M_2, \ldots\) of relational expansions}\label{sec:construction}
+
+\subsection{The difficulty}\label{sec:difficulty}
+
+Before going further, we identify the challenges presented by constructing a
+\bV_complete, \polV_correct relational expansion.
+
+It is fairly easy to construct a \bV_complete relational expansion of a monoid
+\(M\): the one induced by letting \(\eta\colon M \to M\) be the identity map and
+\(\rho\colon M \relto M\) be \(\rho(m) = M\), for any \(m \in M\), is \bV_complete, but since
+its graph is \(M \times M\), this does not give us any interesting information on
+\bW_pairs for some variety \bW.  Similarly, we have seen in \Cref{rk:trans} that
+it is not hard to construct an \polV_correct relational expansion.  An even
+simpler \polV_correct relational expansion than the one of \Cref{rk:trans} is
+the one induced by setting \(\eta\colon M \to M\) to the identity and \(\rho\) to map any
+\(m \in M\) to \(\{m\}\).  This expansion is correct for any variety, since its graph
+is simply \(\{(m, m) \mid m \in M\}\).  Constructing a \bV_complete, \polV_correct
+relational expansion is thus a task where our two goals seem to pull in opposite
+directions.
+
+A natural strategy is to start with the trivial relational expansion, the one
+with \(\rho(m) = \{m\}\), and to \emph{add} elements to \(\rho(m)\), iteratively, so that
+we reach \bV_completeness --- we simply need to ensure that if we add an element
+\(x\) to \(\rho(m)\), we have that \((m, x)\) is a \polV_pair.
+
+The most natural inductive definition is as follows.  Let \(\eta\colon M\to M\) be the
+identity, and for every \(m \in M\), define \(\rho_0(m) = \{m\}\) and set
+\(\rho_i(m)\) to be \(\rho_{i-1}(m)\) if \(m^2 \neq m\), and, otherwise, set \(\rho_i(m)\) to:
+\begin{align*}\label{eq:rho}
+  & \rho_{i-1}(m) \cup \mbox{} \\
+  & \qquad \{\alpha m' \beta \mid \alpha, \beta \in \rho_{i-1}(m) \land (m, m') \text{ a \bV_pair of } M\}.
+\end{align*}
+Since this follows closely the definition of \bV_completeness, this certainly
+seems to converge to a \bV_complete relational expansion (we disregard the
+technicality that \(\rho_i\) may not be a relational morphism).  One would like to
+conclude that the relational expansion \(M\) induced by
+\((\eta, \lim_i \rho_i)\) is \polV_correct, by inductively proving that each relational
+expansion is \polV_correct.  Let us attempt to do so.
+
+Assume that the relational expansion at level \(i - 1\) is \polV_correct.  We want
+to show that the new elements added to the graph of the relational expansion at
+level \(i\) are indeed \polV_pairs.
+
+Consider \(m \in M\) such that \(m^2 = m\), a \bV_pair \((m, m')\), and
+\(\alpha, \beta \in \rho_{i-1}(m)\), we want to show that
+\((m, \alpha m'\beta)\) is a \polV_pair.  Since \((m, m')\) is a \bV_pair of
+\(M\), it is witnessed by profinite words \(u \leq_\bV v\).  Similarly, by hypothesis,
+we have that \((m, \alpha)\) is witnessed by \(u_\alpha \leq_\polV v_\alpha\) and
+\((m, \beta)\) is witnessed by \(u_\beta \leq_\polV v_\beta\).  Assume that
+\(u^\omega = u_\alpha = u_\beta\), then we can deduce:
+\begin{align*}
+  u^{\omega+1} &\leq_\polV u^\omega v u^\omega \tag{\Cref{thm:eqs}}\\
+  & \leq_\polV u_\alpha v u_\beta.
+\end{align*}
+Taking the image under \(\hatpi_M\) on both side, we do obtain that
+\((m, \alpha m' \beta)\) is a \bV_pair.  Here lies the crux of the difficulty: We cannot
+assume, in general, that \(u^\omega = u_\alpha = u_\beta\).  We have no information within this
+relational expansion about how the computed \polV_pairs can be witnessed.  We
+thus need to build relational expansions that embed enough information to help
+us ``lift'' pre-computed \polV_pairs in a simultaneous way.
 
 \subsection{Construction}
 
@@ -1023,19 +1137,15 @@ is the same as \(x\), such that for every \(m \in \pir(x)\), there is a profinit
 \(u_m\) that maps to \(m\) through \(\hatpil\), and \(\tau_i(x) \leq_\polV u_m\).  This
 immediately entails that \((\pil(x), m)\) is a \polV_pair of \(M\).  
 
-To show correctness, we will need to have a clear understanding of what are the
-\polV_pairs.  This is provided by \Cref{thm:eqs} in the Preliminaries.  Note
-that, as we are interested in \emph{correctness}, only the right-to-left
-inclusion of that theorem will be needed.
-
 \subsection{Burst and Lift}\label{sec:burstlift}
 
-For all \bV_pairs \((x, y)\) of \(M_i\), we pick an arbitrary pair
-\(u_{xy} \leq_\bV v_{xy}\) of profinite words in \(\hat{M_i^+}\) such that
-\(\hatpi(u_{xy}) = x\) and \(\hatpi(v_{xy}) = y\).  We say that this pair of
-profinite words is the \emph{witness} of the \bV_pair.
-
 \mypar{Burst}%
+
+Let \(i \geq 0\).  Let us fix a pair of witnesses for each \bV_pair of \(M_i\);
+specifically, for \((x, y)\) a \bV_pair of \(M_i\), let
+\(u_{xy} \leq_\bV v_{xy}\) be profinite words in \(\hat{M_i^+}\) such that
+\(\hatpi(u_{xy}) = x\) and \(\hatpi(v_{xy}) = y\).
+
 Let the continuous morphism \(\burst_i \colon \hat{K_i^+} \to \hat{M_i^+}\) be
 defined, for any \(x \in K_i\), by:
 \[\burst_i(x) =
@@ -1062,12 +1172,13 @@ provided in \Cref{liftpro}, in the appendix).
 \end{proof}
 
 \mypar{Lift}%
-We write \(\lift_i\colon \hat{M_{i+1}^+} \to \hat{K_i^+}\) for the continuous
-morphism defined by setting, for any \(x \in M_{i+1}\), \(\lift_i(x)\) to be an
-arbitrary element \(w \in K_i^+\) such that \(\tl_i(w) = x\).  Note that it is a
-morphism of \emph{words} extended to the respective profinite semigroups; in
-particular, if \(x, y \in M_{i+1}\) and \(z = xy\) is their product in
-\(M_{i+1}\), it is not true that \(\lift_i(z) = \lift_i(x)\lift_i(y)\).  However,
+Let \(i \geq 0\).  We write \(\lift_i\colon \hat{M_{i+1}^+} \to \hat{K_i^+}\) for the
+continuous morphism defined by setting, for any \(x \in M_{i+1}\),
+\(\lift_i(x)\) to be an arbitrary element \(w \in K_i^+\) such that
+\(\tl_i(w) = x\).  Note that it is a morphism of \emph{words} extended to the
+respective profinite semigroups; in particular, if \(x, y \in M_{i+1}\) and
+\(z = xy\) is their product in \(M_{i+1}\), it is not true that
+\(\lift_i(z) = \lift_i(x)\lift_i(y)\).  However,
 \(\tl_i(\lift_i(z)) = \tl_i(\lift_i(x)\lift_i(y))\) and, more generally:
 \begin{fact}\label{tllift=pi}
   For any \(i \geq 0\) and any \(u \in \hat{M_{i+1}^+}\), we have that
@@ -1157,7 +1268,7 @@ We are now ready to prove the correctness lemma:
   For any \(i \geq 0\), any \(u \in \hat{K_i^+}\), and any
   \(m \in \pir(\hattl_i(u))\), there is a profinite word
   \(u_m \in \hat{M_0^+}\), such that \(\hatpil(u_m) = m\) and
-  \(\tau_i(u) \leq_\polV u_m\).  Applying \(\hatpil\) on both sides of the latter equation
+  \(\tau_i(u) \leq_\polV u_m\).  Applying \(\hatpil\) on both sides of the latter inequality
   shows that for any \(u \in \hat{K_i^+}\) and any \(m \in \pir(\hattl_i(u))\),
   \((\hatpil(u), m)\) is a \polV_pair of \(M\).
 \end{lemma}
