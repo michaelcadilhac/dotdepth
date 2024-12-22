@@ -14,7 +14,8 @@ jobs:
       - name: Rename document
         shell: bash
         run: >-
-          [[ "$GITHUB_REF" == 'main' -o "$GITHUB_REF" == 'master' ]] || br=-$(basename "$GITHUB_REF");
+          br=-$(basename "$GITHUB_REF");
+          [[ "$GITHUB_REF" == '-main' -o "$GITHUB_REF" == '-master' ]] && br='';
           for f in _build/*.pdf; do
             bn=$(echo $f | sed "s@.*/\(.*\)\.pdf@\1$br@");
             cp $f $bn.pdf;
