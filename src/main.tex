@@ -228,7 +228,7 @@ false, hence \(\Sigma_0\) corresponds to the two languages
 operation suffices: the \emph{polynomial closure}. For \cV a class of languages,
 let \(\pol(\cV)\) be the set of languages that are finite unions of languages of
 the form \(L_0a_1L_1 \cdots a_nL_n\), where each \(a_i\) is a letter of \(A\) and each
-\(L_i\) a language of \cV.  Writing \(\Pi_i\) for \emph{dual} of \(\Sigma_i\), that is, the
+\(L_i\) a language of \cV.  Writing \(\Pi_i\) for the \emph{dual} of \(\Sigma_i\), that is, the
 set of complements of languages in \(\Sigma_i\), a result due to Z~\cite{??} expresses
 that:
 \[\Sigma_i = \pol(\Pi_{i-1}).\]
@@ -428,7 +428,7 @@ Consider a sequence of words \(u = (w_1, w_2, \ldots)\) that is convergent.  Cer
 any word \(x\), the sequence \(u' = (x, w_1, w_2, \ldots)\) is also convergent; even further:
 for any morphism \(h\) to a finite monoid, the limits of \(h\) on \(u\) and on \(u'\) are
 the same.  Intuitively, \(u\) and \(u'\) describe the same behaviors with respect to
-any morphism, and we shall deem these two sequence as being equivalent.
+any morphism, and we shall deem these two sequences to be equivalent.
 Formally, two convergent sequences \(u\) and \(u'\) are \emph{equivalent} if for
 every morphism \(h\) to a finite monoid, the limits of \(h\) on \(u\) and \(u'\) are the
 same.
@@ -535,12 +535,11 @@ Consider a variety of ordered monoids \bV and an ordered monoid \(M\).  With
 \(h \colon A^* \to M\) an arbitrary surjective morphism, we call the set
 \(\{(\hat{h}(u), \hat{h}(v)) \mid u, v \in \hat{A^*} \land u \leq_\bV v\}\) the set of
 \emph{\bV_pairs} of \(M\).  Crucially, this set does not depend on the choice of
-\(h\) as long as it is surjective~\cite{???}, and we will often consider
+\(h\) nor \(A\) as long as \(h\) is surjective~\cite{???}, and we will often consider
 \(h := \pi_M\), the canonical morphism of \(M\).  If \(h\) is not surjective, then the
-set created is a \emph{subset} of all the \bV_pairs --- this is a consequence of
-the aforementioned fact that inequalities are preserved under quotient.
-Consequently, \(M \in \bV\) if, and only if, for any \bV_pair \((m, n)\) of
-\(M\), \(m \leq n\).
+set created is a \emph{subset} of all the \bV_pairs.  Consequently, relying on
+our last rewording of Reiterman's theorem, we have that \(M \in \bV\) if, and only
+if, for any \bV_pair \((m, n)\) of \(M\), \(m \leq n\).
 
 When considering a \bV_pair \((m, m')\), we will call \emph{witnesses} a pair of
 profinite words \(u \leq_\bV v\) with \(m = \hatpi_M(u)\) and
@@ -692,21 +691,22 @@ the \(\bV\)_pairs of any ordered monoid; our goal is to compute the \polV_pairs 
   a subset of \(M \times M\) that we call the \emph{graph} of the expansion.
 \item In the same \Cref{sec:defs}, we introduce two types of relational
   expansions: A relational expansion is \emph{\polV_correct} if its graph
-  contains only \polV_pairs of \(M\).  It is \emph{\bV_complete} if it satisfies a
-  technical condition presented therein.
-\item In \Cref{sec:completeness}, we justify the name ``complete'' by showing
-  that if a relational expansion is \bV_complete, then its graph contains all
-  the \bW_pairs of \(M\), \emph{for any} \(\bW \supseteq \bV\).  From this point on, our
-  goal is to construct a \bV_complete, \polV_correct relational expansion of
-  \(M\): its graph is \emph{exactly} the set of \polV_pairs of \(M\).
+  contains only \polV_pairs of \(M\), \emph{\polV_complete} if it contains all
+  \polV_pairs of \(M\).  We also introduce therein a more technically defined
+  property: the relational expansion is \emph{\polV_stable} if it satisfies some
+  closure condition related to \Cref{thm:eqs}.
+\item In \Cref{sec:completeness}, we show that if a relational expansion is
+  \polV_stable, then it is \polV_complete.  From this point on, our goal is to
+  construct a \polV_stable, \polV_correct relational expansion of \(M\): its graph
+  is \emph{exactly} the set of \polV_pairs of \(M\).
 \item In \Cref{sec:construction}, we provide an infinite family of relational
   expansions of \(M\).
-\item In \Cref{sec:stability}, we show that this sequence stabilizes to a
-  \bV_complete relational expansion, named \(M_\infty\).
+\item In \Cref{sec:stability}, we show that this sequence eventually reaches a
+  \polV_stable relational expansion, named \(M_\infty\).
 \item In \Cref{sec:correctness}, we show that \(M_\infty\) is \polV_correct.
 \end{itemize}
 
-\section{\bV_complete and \bW_correct relational expansions}\label{sec:defs}
+\section{Correct, concrete, and stable relational expansions}\label{sec:defs}
 
 \begin{definition}
   An ordered monoid \(N\) together with a pair \((\eta, \rho)\) of morphisms is a
@@ -718,26 +718,25 @@ the \(\bV\)_pairs of any ordered monoid; our goal is to compute the \polV_pairs 
 
   The \emph{graph} of \(N\) is the set \(\{(\eta(x), m) \mid x \in N \land m \in \rho(x)\}\).
 
-  Let \bV and \bW be varieties of ordered semigroups.  The relational expansion
-  \(N\) is \emph{\bV_complete} if for any \bV_pair \((x, y)\) of \(N\) with
-  \(x^2 = x\) and any \(\alpha, \beta \in \rho(x)\), we have that
-  \(\alpha\eta(y)\beta \in \rho(x)\).  The relational expansion \(N\) is \emph{\bW_correct} if its
-  graph contains only \bW_pairs of \(M\).
-
+  Let \bV be a variety of ordered semigroups.  The relational expansion
+  \(N\) is:
+  \begin{itemize}
+  \item \emph{\polV_correct} if its graph contains only \polV_pairs;
+  \item \emph{\polV_complete} if its graph contains all \polV_pairs;
+  \item \emph{\polV_stable} if for any \bV_pair \((x, y)\) of \(N\) with
+    \(x^2 = x\) and any \(\alpha, \beta \in \rho(x)\), we have that \(\alpha\eta(y)\beta \in \rho(x)\).
+  \end{itemize}
   We will also use these definitions for \emph{semigroup} relational expansions,
   where the morphisms are adjusted to be semigroup morphisms.
 \end{definition}
 
-\begin{remark}[On completeness]\label{rk:trans}
-  Our main goal is to construct, given a monoid \(M\), a \polV_correct relational
-  expansion of \(M\) whose graph contains \emph{all} the \polV_pairs.  However, we
-  elected not to define ``completeness'' in that latter sense of ``containing
-  all pairs.''  The reason is that our definition entails that the graph of a
-  \bV_complete expansion of \(M\) contains the \bW_pairs of \(M\) for \emph{any}
-  polynomially-closed variety \(\bW \supseteq \bV\): this is the contents of the
-  forthcoming \Cref{lem:completeness}.
+\begin{remark}[On the definition of \emph{stable}]\label{rk:trans}
+  Our main goal is to construct, given a monoid \(M\), a \polV_correct and
+  \polV_complete relational expansion of \(M\).  We will show in the next section
+  that stability implies completeness; we first sketch the intuition behind the
+  definition of stability.
 
-  The definition of \bV_complete is designed to mimic the inequalities of
+  The definition of \polV_stable is designed to mimic the inequalities of
   \Cref{thm:eqs}.  Let us make that more concrete.  Assume we wish to construct
   a relational expansion of a monoid \(M\) such that its graph is exactly the set
   of \polV_pairs.  \Cref{thm:eqs} provides a set of inequalities that generate
@@ -753,28 +752,26 @@ the \(\bV\)_pairs of any ordered monoid; our goal is to compute the \polV_pairs 
   \(u^{\omega+1} \leq_\polV u^\omega v u^\omega\), and projecting each side of this inequality with
   \(\hatpi_M\), we obtain that \((m, mm'm)\) is a \polV_pair of \(M\).
 
-  So what are the \polV_pairs that are missing from the graph of this expansion?
-  First, we may need some extra closure properties to ensure that \(\rho\) is indeed
-  a relational morphism (a property that is crucially needed in the forthcoming
-  \Cref{lem:completeness}) --- this is not hard to ensure.  Second, and much more
-  importantly, the operation \(\llbracket S \rrbracket\), as used in
-  \Cref{thm:eqs}, induces a closure under transitivity: recall that
+  So what are the \polV_pairs that are missing for this expansion to be
+  \polV_complete?  First, we may need some extra closure properties to ensure
+  that \(\rho\) is indeed a relational morphism (a property that is crucially needed
+  in the forthcoming \Cref{lem:completeness}) --- this is not hard to ensure.
+  Second, and much more importantly, the operation \(\llbracket S \rrbracket\), as
+  used in \Cref{thm:eqs}, induces a closure under transitivity: recall that
   \(u \leq_\bW v\) and \(v \leq_\bW w\) implies \(u \leq_\bW w\).  Some profinite inequalities
   induced by this closure do \emph{not} appear as
-  \(u^{\omega+1} \leq u^\omega v u^\omega\).  This is why the definition of completeness is not
-  simply requiring that \(\eta(x)\eta(y)\eta(x) \in \rho(x)\), but
+  \(u^{\omega+1} \leq u^\omega v u^\omega\).  This is why the definition of stability is not simply
+  requiring that \(\eta(x)\eta(y)\eta(x) \in \rho(x)\), but
   \(\alpha\eta(y)\beta \in \rho(x)\), for \(\alpha, \beta \in \rho(x)\).  If the graph of the relational expansion
   is seen as ``the \polV_pairs already computed,'' then this simple modification
   ensures that a step of transitivity is applied.  We encourage the reader to
-  keep this subtlety in mind while going through the proof that \bV_completeness
-  entails that all \polV_pairs are computed (\Cref{lem:completeness}).  We will
-  further discuss how \cV_completeness and \polV_correctness conspire to make
-  finding a relational expansion with both properties difficult in
-  \Cref{sec:difficulty}.
+  keep this subtlety in mind while going through the proof that \polV_stability
+  entails \polV_completeness (\Cref{lem:completeness}).  We will further discuss
+  how \polV_stability and \polV_correctness conspire to make finding a
+  relational expansion with both properties difficult in \Cref{sec:difficulty}.
 \end{remark}
 
-\section{The graph of a \bV_complete relational expansion contains all the \bW_pairs
-  of the original monoid, for any \(\bW \supseteq \bV\)}\label{sec:completeness}
+\section{\polV_stable implies \polV_complete}\label{sec:completeness}
 
 To show the claimed result, we will rely on the following lemma which appears in
 {\cite[Thm.~3.1 \& Cor.~3.2]{almeidaKK18}} (a self-contained proof is in the
@@ -856,31 +853,28 @@ theorem of Simon:
 We are now ready to show the main result of this section:
 
 \begin{lemma}\label{lem:completeness}
-  Let \(N\) be an ordered monoid that is a \bV_complete relational expansion of a
-  finite ordered monoid \(M\).  For any variety of ordered monoids \bW with
-  \(\pol(\bW) = \bW\) and \(\bV \subseteq \bW\), the graph of \(N\) contains all the \bW_pairs
-  of \(M\).  If \(N\) is additionally \bW_correct, then the graph of \(N\) is exactly
-  the set of all \bW_pairs of \(M\).
+  Any relational expansion that is \polV_stable is also \polV_complete.
 \end{lemma}
 \begin{proof}
-  Since \(N\) is a relational expansion of \(M\), there are, by definition,
-  \((\eta, \rho)\) with \(\eta\) a surjective morphism from \(N\) to \(M\) and
-  \(\rho\) a relational morphism from \(N\) to \(M\), and for any \(x \in N\), \(\eta(x) \in \rho(x)\).
+  Let \(N\) be a relational expansion of some monoid \(M\), and let
+  \((\eta, \rho)\) be the morphisms that induce \(N\).  Recall that \(\eta\) is a surjective
+  morphism from \(N\) to \(M\) and \(\rho\) is a relational morphism from \(N\) to
+  \(M\), such that for any \(x \in N\), \(\eta(x) \in \rho(x)\).
 
-  We show that for any \(u \leq_\bW v\) with \(u, v \in \hat{N^*}\), we have that
+  We show that for any \(u \leq_\polV v\) with \(u, v \in \hat{N^*}\), we have that
   \(\hateta(v) \in \hatrho(u)\).  This is shown by induction on the decomposition
   depth of \(u\), as defined in \Cref{forest}.
 
   \proofcase{If \(u\) has decomposition depth 0} In that case, \(u\) is either the
   empty word or a single letter.
   \begin{compactitem}
-  \item If \(u = \eps\), then \(\hatpi_N(u) = 1_N\).  Since \(u \leq_\bW v\) implies that
+  \item If \(u = \eps\), then \(\hatpi_N(u) = 1_N\).  Since \(u \leq_\polV v\) implies that
     \(u \leq_\bV v\), the pair \((1_N, \hatpi_N(v))\) is a \bV_pair of \(N\).  In
     addition, since \(N\) is a relational expansion of \(M\), we get that
-    \(1_M \in \rho(1_N)\) and \bV_completeness then assert that \(\rho(1_N)\) contains
+    \(1_M \in \rho(1_N)\) and \polV_stability then assert that \(\rho(1_N)\) contains
     \(1_M\hateta(v)1_M = \hateta(v)\).  Since \(\rho(1_N) = \hatrho(u)\), we are done.
   \item If \(u = x \in N\), then \Cref{almeida}, seeing \(x\) as
-    \(\eps x \eps\), provides \(\eps \leq_\bW v_1, v_2\) with \(v = v_1 x v_2\).  The
+    \(\eps x \eps\), provides \(\eps \leq_\polV v_1, v_2\) with \(v = v_1 x v_2\).  The
     previous case (\(u = \eps\)) shows that \(\hateta(v_b) \in \hatrho(\eps)\),
     \(b = 1,2\).  Additionally, since \(N\) is a relational expansion of \(M\), we
     have that \(\hateta(x) \in \hatrho(x)\), and thus:
@@ -891,7 +885,7 @@ We are now ready to show the main result of this section:
   \proofcase{Inductive step: Case \(u\) has binary type} This implies that
   \(u = u_1u_2\) with \(u_b\), \(b = 1,2\), of strictly smaller decomposition depth.
   \Cref{almeida} provides us with a rewriting of \(v\) as \(v_1v_2\) with
-  \(u_b \leq_\bW v_b\), \(b = 1, 2\).  The induction hypothesis then asserts that
+  \(u_b \leq_\polV v_b\), \(b = 1, 2\).  The induction hypothesis then asserts that
   \(\hateta(v_b) \in \hatrho(u_b)\), for \(b = 1,2\).  We obtain, as desired:
   \begin{align*}
     & \hateta(v) = \hateta(v_1v_2) = \hateta(v_1)\hateta(v_2) \in\\
@@ -902,11 +896,11 @@ We are now ready to show the main result of this section:
   \(u = u_1 u' u_2\) with \(u_1, u_2\) of strictly smaller decomposition depth and
   \(\hatpi_N(u) = \hatpi_N(u_1) = \hatpi_N(u') = \hatpi_N(u_2) = x\) with
   \(x \in N\) idempotent.  \Cref{almeida} shows that \(v = v_1v'v_2\) with
-  \(u_b \leq_\bW v_b\), \(b = 1,2\), and \(u' \leq_\bW v'\).  The induction hypothesis
+  \(u_b \leq_\polV v_b\), \(b = 1,2\), and \(u' \leq_\polV v'\).  The induction hypothesis
   asserts that \(\hateta(v_b) \in \hatrho(u_b)\), for \(b = 1,2\).  From
-  \(u' \leq_\bW v'\), we obtain that \(u' \leq_\bV v'\), implying that
+  \(u' \leq_\polV v'\), we obtain that \(u' \leq_\bV v'\), implying that
   \((\hatpi_N(u'), \hatpi_N(v')) = (x, \hatpi_N(v'))\) is a \bV_pair of \(N\).  From
-  \bV_completeness and since \(\hatrho(u_b) = \rho(x)\) for \(b=1,2\):
+  \polV_stability and since \(\hatrho(u_b) = \rho(x)\) for \(b=1,2\):
   \[\hateta(v) = \hateta(v_1v'v_2) = \hateta(v_1)\hateta(v')\hateta(v_2) \in
   \rho(x) = \hatrho(u).\qedhere\]
 \end{proof}
@@ -916,24 +910,24 @@ We are now ready to show the main result of this section:
 \subsection{The difficulty}\label{sec:difficulty}
 
 Before going further, we identify the challenges presented by constructing a
-\bV_complete, \polV_correct relational expansion.
+\polV_stable, \polV_correct relational expansion.
 
-It is fairly easy to construct a \bV_complete relational expansion of a monoid
+It is fairly easy to construct a \polV_stable relational expansion of a monoid
 \(M\): the one induced by letting \(\eta\colon M \to M\) be the identity map and
-\(\rho\colon M \relto M\) be \(\rho(m) = M\), for any \(m \in M\), is \bV_complete, but since
+\(\rho\colon M \relto M\) be \(\rho(m) = M\), for any \(m \in M\), is \polV_stable, but since
 its graph is \(M \times M\), this does not give us any interesting information on
-\bW_pairs for some variety \bW.  Similarly, we have seen in \Cref{rk:trans} that
-it is not hard to construct an \polV_correct relational expansion.  An even
-simpler \polV_correct relational expansion than the one of \Cref{rk:trans} is
-the one induced by setting \(\eta\colon M \to M\) to the identity and \(\rho\) to map any
+\polV_pairs.  Similarly, we have seen in \Cref{rk:trans} that it is not hard to
+construct a \polV_correct relational expansion.  An even simpler \polV_correct
+relational expansion than the one of \Cref{rk:trans} is the one induced by
+setting \(\eta\colon M \to M\) to the identity and \(\rho\) to map any
 \(m \in M\) to \(\{m\}\).  This expansion is correct for any variety, since its graph
-is simply \(\{(m, m) \mid m \in M\}\).  Constructing a \bV_complete, \polV_correct
+is simply \(\{(m, m) \mid m \in M\}\).  Constructing a \polV_stable, \polV_correct
 relational expansion is thus a task where our two goals seem to pull in opposite
 directions.
 
 A natural strategy is to start with the trivial relational expansion, the one
 with \(\rho(m) = \{m\}\), and to \emph{add} elements to \(\rho(m)\), iteratively, so that
-we reach \bV_completeness --- we simply need to ensure that if we add an element
+we reach \polV_stability --- we simply need to ensure that if we add an element
 \(x\) to \(\rho(m)\), we have that \((m, x)\) is a \polV_pair.
 
 The most natural inductive definition is as follows.  Let \(\eta\colon M\to M\) be the
@@ -943,8 +937,8 @@ identity, and for every \(m \in M\), define \(\rho_0(m) = \{m\}\) and set
   & \rho_{i-1}(m) \cup \mbox{} \\
   & \qquad \{\alpha m' \beta \mid \alpha, \beta \in \rho_{i-1}(m) \land (m, m') \text{ a \bV_pair of } M\}.
 \end{align*}
-Since this follows closely the definition of \bV_completeness, this certainly
-seems to converge to a \bV_complete relational expansion (we disregard the
+Since this follows closely the definition of \polV_stability, this certainly
+seems to converge to a \polV_stable relational expansion (we disregard the
 technicality that \(\rho_i\) may not be a relational morphism).  One would like to
 conclude that the relational expansion \(M\) induced by
 \((\eta, \lim_i \rho_i)\) is \polV_correct, by inductively proving that each relational
@@ -976,7 +970,7 @@ us ``lift'' pre-computed \polV_pairs in a simultaneous way.
 
 Let \(M\) be a finite ordered monoid.  We construct a sequence of relational
 expansions of \(M\) with the specific aim of obtaining, in the limit, an ordered
-monoid that is a \bV_complete relational expansion of \(M\), that we will show is
+monoid that is a \polV_stable relational expansion of \(M\), that we will show is
 \polV_correct in \Cref{sec:correctness}.  Each expansion will be a
 \emph{subsemigroup} of \(M \times 2^M\) where the projection on the left will be
 surjective and the projection on the right will be a relational morphism
@@ -1088,8 +1082,8 @@ semigroups on which we will be adding more edges in \Cref{sec:burstlift}.
   \(\pil(x) = \pil(w) \in \pir(w) \subseteq \pir(\tl_i(w)) = \pir(x)\).
 \end{proof}
 
-\section{The sequence eventually stabilizes to a monoid \(M_\infty\) that is a
-  \bV_complete relational expansion}\label{sec:stability}
+\section{The sequence eventually reaches a monoid \(M_\infty\) that is a \polV_stable
+  relational expansion}\label{sec:stability}
 
 \begin{lemma}\label{stabilization}
   There is a value \(i\) such that \(\tl_i\) is the identity over \(M_i\) and
@@ -1136,7 +1130,7 @@ We write \(M_\infty, K_\infty, \tl_\infty, \ldots\) for the objects related to t
 is that:
 
 \begin{corollary}
-  \(M_\infty\) is a monoid that is a \bV_complete relational expansion of \(M\).
+  \(M_\infty\) is a monoid that is a \polV_stable relational expansion of \(M\).
 \end{corollary}
 \begin{proof}
   We first show that \(M_\infty\) is a monoid.  There is an element
@@ -1151,7 +1145,7 @@ is that:
   \(\pil(e) = 1_M\), and \(\pir\) is indeed a relational morphism \emph{of monoids,}
   since \(1_M \in \pir(e) = E\).
 
-  We now argue that \(M_\infty\) is \bV_complete.  Let \((x, y)\) be a \bV_pair of
+  We now argue that \(M_\infty\) is \polV_stable.  Let \((x, y)\) be a \bV_pair of
   \(M_\infty\) with \(x^2 = x\) and \(\alpha, \beta \in \pir(x)\); we need to show that
   \(\alpha\pil(y)\beta \in \pir(x)\).  By construction, \(\pir(\tl_\infty(x))\) contains
   \(\alpha\pil(y)\beta\), but since \(\tl_\infty(x) = x\),
@@ -1362,7 +1356,8 @@ We are now ready to prove the correctness lemma:
       consequence of a general property:\def\qedsymbol{}\qedhere
       \begin{nest}
         \begin{fact}
-          Assume there are words \(\alpha_i, \beta_i \in \hat{B^+}\) such that
+          Let \bW be any variety.  Assume there are words
+          \(\alpha_i, \beta_i \in \hat{B^+}\) such that
           \(\alpha_i \leq_\bW \beta_i\) for any \(i \geq 0\), and that the sequence
           \((\alpha_i)_{i\geq0}\) (\resp \((\beta_i)_{i\geq0}\)) converges to a profinite word
           \(\alpha\) (\resp \(\beta\)).  Then \(\alpha \leq_\bW \beta\).
