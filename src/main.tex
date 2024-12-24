@@ -4,7 +4,7 @@
 % The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
 
 \usepackage{amsmath,amssymb,amsfonts}
-\usepackage{algorithmic}
+\usepackage{algorithm,algpseudocode}
 \usepackage{graphicx}
 \usepackage{textcomp}
 \usepackage{xcolor}
@@ -532,14 +532,17 @@ any subvariety.
 \subsection{\bV_pairs and separation}
 
 Consider a variety of ordered monoids \bV and an ordered monoid \(M\).  With
-\(h \colon A^* \to M\) an arbitrary surjective morphism, we call the set
-\(\{(\hat{h}(u), \hat{h}(v)) \mid u, v \in \hat{A^*} \land u \leq_\bV v\}\) the set of
-\emph{\bV_pairs} of \(M\).  Crucially, this set does not depend on the choice of
-\(h\) nor \(A\) as long as \(h\) is surjective~\cite{???}, and we will often consider
-\(h := \pi_M\), the canonical morphism of \(M\).  If \(h\) is not surjective, then the
-set created is a \emph{subset} of all the \bV_pairs.  Consequently, relying on
-our last rewording of Reiterman's theorem, we have that \(M \in \bV\) if, and only
-if, for any \bV_pair \((m, n)\) of \(M\), \(m \leq n\).
+\(h \colon A^* \to M\) an arbitrary surjective morphism, the set of \emph{\bV_pairs}
+of \(M\) is:
+\begin{align}\label{eq:vpair}
+  \{(\hat{h}(u), \hat{h}(v)) \mid u, v \in \hat{A^*} \land u \leq_\bV v\}. 
+\end{align}
+Crucially, this set does not depend on the choice of \(h\) nor \(A\), as long as
+\(h\) is surjective~\cite{???}, and we will often consider \(h := \pi_M\), the
+canonical morphism of \(M\).  If \(h\) is not surjective, then the set induced by
+\Cref{eq:vpair} is a \emph{subset} of all the \bV_pairs.  Consequently, relying
+on our last rewording of Reiterman's theorem, we have that \(M \in \bV\) if, and
+only if, for any \bV_pair \((m, n)\) of \(M\), \(m \leq n\).
 
 When considering a \bV_pair \((m, m')\), we will call \emph{witnesses} a pair of
 profinite words \(u \leq_\bV v\) with \(m = \hatpi_M(u)\) and
@@ -674,7 +677,7 @@ following; we will not rely on this result.
 
 In light of \Cref{sep-is-pairs}, our Main Theorem can be equivalently worded as
 the following, which will be the statement we prove:
-\begin{theorem}[Main theorem, reformulated]
+\begin{theorem}[Main theorem, reformulated]\label{thm:pairs}
   Let \(\bV\) be a variety of ordered monoids.  If \bV_pairs are computable, so
   are \polV_pairs.
 \end{theorem}
@@ -699,12 +702,17 @@ the \(\bV\)_pairs of any ordered monoid; our goal is to compute the \polV_pairs 
   \polV_stable, then it is \polV_complete.  From this point on, our goal is to
   construct a \polV_stable, \polV_correct relational expansion of \(M\): its graph
   is \emph{exactly} the set of \polV_pairs of \(M\).
-\item In \Cref{sec:construction}, we provide an infinite family of relational
-  expansions of \(M\).
-\item In \Cref{sec:stability}, we show that this sequence eventually reaches a
-  \polV_stable relational expansion, named \(M_\infty\).
+\item In \Cref{sec:construction}, we provide a infinite family of
+  computable relational expansions \(M_0, M_1, M_2, \ldots\) of \(M\).
+\item In \Cref{sec:stability}, we show that this sequence admits a computable
+  index \(i\) such that \(M_i = M_{i+1} = \ldots\), and we call \(M_\infty\) this relational
+  expansion.  We then show that \(M_\infty\) is \polV_stable.
 \item In \Cref{sec:correctness}, we show that \(M_\infty\) is \polV_correct.
+\item In \Cref{sec:algo}, we recapitulate this process by explicitly providing
+  the algorithm for \Cref{thm:pairs}.
 \end{itemize}
+
+
 
 \section{Correct, concrete, and stable relational expansions}\label{sec:defs}
 
@@ -1090,7 +1098,8 @@ semigroups on which we will be adding more edges in \Cref{sec:burstlift}.
 
 \begin{lemma}\label{stabilization}
   There is a value \(i\) such that \(\tl_i\) is the identity over \(M_i\) and
-  \(M_i = M_{i+1} = \cdots\).
+  \(M_i = M_{i+1} = \cdots\).  The value of \(i\) can be taken to be the first index such
+  that \(K_{i-1} = K_i\).
 \end{lemma}
 \begin{proof}
   For any \(i\), by definition, \(\tl_i(x, E) = (x, F)\) for some
@@ -1132,7 +1141,7 @@ We write \(M_\infty, K_\infty, \tl_\infty, \ldots\) for the objects related to t
 \(i\) given by the previous lemma.  An immediate consequence of the previous lemma
 is that:
 
-\begin{corollary}
+\begin{corollary}\label{minfisstable}
   \(M_\infty\) is a monoid that is a \polV_stable relational expansion of \(M\).
 \end{corollary}
 \begin{proof}
@@ -1158,7 +1167,7 @@ is that:
 \section{\(M_\infty\) is \polV_correct}\label{sec:correctness}
 The goal of this section is to show:
 
-\begin{theorem}
+\begin{theorem}\label{thm:correctness}
   \(M_\infty\) is a \polV_correct relational expansion of \(M\).
 \end{theorem}
 \begin{proof}
@@ -1470,6 +1479,43 @@ We are now ready to prove the correctness lemma:
   \(u_m := u_\alpha \cdot \tau_{i-1}(\lift_{i-1}(v_{xy})) \cdot u_\beta\), as we indeed have that
   \(\hatpil(u_m) = \alpha \pil(y) \beta = m\).
 \end{proof}
+
+\section{Wrapping up: The algorithm}
+
+To compute the \polV_pairs of a monoid \(M\), we can compute each relational
+expansion \(M_i\) one after the other, which is doable assuming we can compute
+\bV_pairs; once we reach \(K_{i-1} = K_i\), we have that \(M_i = M_\infty\)
+(\Cref{stabilization}), and since it is \polV_stable (\Cref{minfisstable}) ---
+hence \polV_complete (\Cref{lem:completeness}) --- and \polV_correct
+(\Cref{thm:correctness}), its graph is exactly the set of \polV_pairs of \(M\).
+As an algorithm:
+
+  \begin{algorithm}
+    \caption{Computes \polV_pair of a monoid, assuming \bV_pairs are computable}
+    \begin{algorithmic}[1]
+      \Procedure{PolVPairs}{$M$}\Comment{$M$ a finite monoid}
+      \State $Exp \gets \{ (m, \{m\}) \mid m \in M\}$ \Comment{\(Exp = M_0\)}
+      \State $MaxElts \gets Exp$ \Comment{\(MaxElts = K_0\)}
+      \Repeat
+      \State $NewExp \leftarrow \{ (m, E) \in Exp \mid m^2 \neq m\}$
+      \ForAll{$(m, E) \in Exp$ with \(m^2 = m\)}
+      \State $E' \gets E$
+      \ForAll{$((m, E), (m', F))$ \bV_pair of $Exp$}
+      \ForAll{$\alpha, \beta \in E$}
+      \State $E' \gets E' \cup \{\alpha m' \beta\}$
+      \EndFor
+      \EndFor
+      \State $NewExp \gets NewExp \cup \{(m, E')\}$
+      \EndFor
+      \State $OldMaxElts \gets MaxElts$
+      \State $Exp \gets NewExp$
+      \State $MaxElts \gets \{ (m, T) \in Exp \mid \mbox{}$
+      \State \qquad\quad $(\forall T' \neq T)[(m, T') \in Exp \Rightarrow T \not\subseteq T']\}$
+      \Until{$OldMaxElts = MaxElts$}
+      \State \textbf{return} $\{(m, m') \mid (\exists E)[(m, E) \in Exp \land m' \in E]\}$
+      \EndProcedure
+    \end{algorithmic}
+  \end{algorithm}
 
 \section{Applications \& corollaries}\label{sec:cor}
 
