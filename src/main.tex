@@ -349,10 +349,9 @@ write that element \(1_M\).  A semigroup element \(e\) is \emph{idempotent} if
 An \emph{ordered semigroup} is a semigroup \(M\) equipped with an order relation
 \(\leq\) which is compatible with the product: for every \(x, y, z \in M\) such that
 \(x \leq y\), we have that \(zx \leq zy\) and \(xz \leq yz\).  An \emph{ordered monoid} is an
-ordered semigroup that is a monoid.  \emph{Throughout this article, all finite
-  semigroups and monoids are ordered.\mcnote{Is it true?}  The only infinite
-  monoids will be \(A^*\) and the forthcoming \(\hat{A^*}\) (potentially with other
-  alphabets).}
+ordered semigroup that is a monoid.  \emph{Throughout this article, all
+  semigroups and monoids are finite, with the exceptions of \(A^*\) and the
+  forthcoming \(\hat{A^*}\) (potentially with other alphabets).}
 
 A \emph{semigroup morphism} is a function \(h \colon M \to N\) with \(M, N\)
 semigroups such that \(h(mm') = h(m)h(m')\) for every \(m, m' \in M\).  It is a
@@ -530,9 +529,9 @@ any subvariety.
 % Note that, given a variety \(\bV = \llbracket S \rrbracket\), we can have
 % \(u \leq_\bV v\) without \(u \leq v\) being an equation in \(S\).
 
-\subsection{\bV_pairs and separation}
+\subsection{\bV_pairs}
 
-Consider a variety of ordered monoids \bV and an ordered monoid \(M\).  With
+Consider a variety of ordered monoids \bV and a monoid \(M\).  With
 \(h \colon A^* \to M\) an arbitrary surjective morphism, the set of \emph{\bV_pairs}
 of \(M\) is:
 \begin{align}\label{eq:vpair}
@@ -541,9 +540,8 @@ of \(M\) is:
 Crucially, this set does not depend on the choice of \(h\) nor \(A\), as long as
 \(h\) is surjective~\cite{???}, and we will often consider \(h := \pi_M\), the
 canonical morphism of \(M\).  If \(h\) is not surjective, then the set induced by
-\Cref{eq:vpair} is a \emph{subset} of all the \bV_pairs.  Consequently, relying
-on our last rewording of Reiterman's theorem, we have that \(M \in \bV\) if, and
-only if, for any \bV_pair \((m, n)\) of \(M\), \(m \leq n\).
+\Cref{eq:vpair} is a \emph{subset} of all the \bV_pairs.  The set of \bV_pairs
+of a monoid \(M\) does not depend on whether \(M\) is ordered or what its order is.
 
 When considering a \bV_pair \((m, m')\), we will call \emph{witnesses} a pair of
 profinite words \(u \leq_\bV v\) with \(m = \hatpi_M(u)\) and
@@ -556,18 +554,21 @@ profinite words into a finite monoid, they are \emph{not} transitive: if
 \(v\) and \(u'\) would be equal, so we cannot deduce \(u \leq_\bV v'\), which would
 indeed imply that \((m, m'')\) is a \bV_pair.
 
-We say that \emph{\bV_pairs are computable} if there is an algorithm which,
-given an arbitrary monoid \(M\), computes its \(\bV\)_pairs.  These
-\(\bV\)_pairs are computable if, and only if, \cV_separation is decidable; this is
-a result of Almeida~\cite{...} in the unordered case, and we include an
-elementary proof for completeness and as a warm up to profinite methods.  We
-first state the precise link between being a \bV_pair and not being
-\cV_separable, then deduce the aforementioned equivalence of decidability.
+\subsection{The semantics of \bV_pairs: separation}
+
+When \(M\) is ordered, our last rewording of Reiterman's theorem provides a
+salient semantics for the compatibility of pairs and the order: \(M \in \bV\) if,
+and only if, for any \bV_pair \((m, n)\) of \(M\), \(m \leq n\).  In general, even when
+\(M\) is not ordered, \bV_pairs offer a fine-grained characterization of how
+\cV_languages can separate preimages of elements of \(M\); the following is due to
+Almeida and we include an elementary proof both for completeness and as a warm
+up to profinite methods:
+
 \begin{lemma}\label{one-hot-sep-eq-pairs}
   Let \(\bV\) be a variety of ordered monoids.  Let \(h\colon A^* \to M\) be a
-  surjective morphism and \(x, y \in M\).  The pair \((x, y)\) is a \bV_pair of
-  \(M\) if, and only if, \(L_x = h^{-1}(x)\) is \emph{not} \cV_separable from
-  \(L_y = h^{-1}(y)\).
+  surjective morphism and \(x, y \in M\), for a monoid \(M\).  The pair
+  \((x, y)\) is a \bV_pair of \(M\) if, and only if, \(L_x = h^{-1}(x)\) is \emph{not}
+  \cV_separable from \(L_y = h^{-1}(y)\).
 \end{lemma}
 \begin{proof}
   \mypar{Left-to-right direction}
@@ -623,6 +624,10 @@ first state the precise link between being a \bV_pair and not being
   \(\hat{g_i}(u) \leq \hat{g_i}(v)\).  This concludes the proof.
 \end{proof}
 
+We say that \emph{\bV_pairs are computable} if there is an algorithm which,
+given an arbitrary monoid \(M\), computes its \(\bV\)_pairs.  The previous lemma
+implies:
+
 \begin{corollary}\label{sep-is-pairs}
   Let \(\bV\) be a variety of ordered monoids.  The problem of \(\cV\)_separation is
   decidable if, and only if, \(\bV\)_pairs are computable.
@@ -659,7 +664,9 @@ than membership in our context.  Recall that our main goal will be to show
 \polcV_separation.  A simpler property, already used by \cite{pz14}, is the
 following; we will not rely on this result.
 \begin{proposition}
-  If \cV_separation is decidable, then \polcV_membership is decidable.
+  Let \(\bV\) be a variety of ordered monoids.  If \bV_pairs are computable, or,
+  equivalently, if \cV_separation is decidable, then \polcV_membership is
+  decidable.
 \end{proposition}
 \begin{proof}
   \Cref{thm:eqs} asserts that a monoid \(M\) is in \polV if, and only if, it
@@ -670,8 +677,7 @@ following; we will not rely on this result.
   \(\hatpi_M(x^{\omega+1}) \leq \hatpi_M(x^\omega yx^\omega)\) for all
   \(x \leq_\bV y\).  Equivalently, this means that
   \(mm^\omega \leq m^\omega m' m^\omega\) for any \bV_pair \((m, m')\) of \(M\).  Provided that
-  \bV_pairs are computable, which is implied by the decidability of
-  \cV_separation, this latter property can thus be tested.
+  \bV_pairs are computable, this latter property can thus be tested.
 \end{proof}
 
 \section{Main theorem and structure of the proof}\label{sec:mainthm}
@@ -686,7 +692,7 @@ the following, which will be the statement we prove:
 
 We now sketch the proof structure, which is split in several sections.  Let
 \(M\) be a monoid, \(\bV\) a variety of ordered monoids, and assume we can compute
-the \(\bV\)_pairs of any ordered monoid; our goal is to compute the \polV_pairs of
+the \(\bV\)_pairs of any monoid; our goal is to compute the \polV_pairs of
 \(M\).
 
 \begin{itemize}
@@ -724,8 +730,8 @@ the \(\bV\)_pairs of any ordered monoid; our goal is to compute the \polV_pairs 
 \section{Correct, concrete, and stable relational expansions}\label{sec:defs}
 
 \begin{definition}
-  An ordered monoid \(N\) together with a pair \((\eta, \rho)\) of morphisms is a
-  \emph{relational expansion} of another ordered monoid \(M\) if \(\eta\) is a
+  A monoid \(N\) together with a pair \((\eta, \rho)\) of morphisms is a
+  \emph{relational expansion} of another monoid \(M\) if \(\eta\) is a
   surjective morphism from \(N\) to \(M\), \(\rho\) a relational morphism from
   \(N\) to \(M\), and for any \(x \in N\), \(\eta(x) \in \rho(x)\).  We usually say that
   \(N\) itself is a relational expansion, with \((\eta, \rho)\) implicitly defined, and,
@@ -988,8 +994,8 @@ us ``lift'' pre-computed \polV_pairs in a simultaneous way.
 
 \subsection{Construction}
 
-Let \(M\) be a finite ordered monoid.  We construct a sequence of relational
-expansions of \(M\) with the specific aim of obtaining, in the limit, an ordered
+Let \(M\) be a finite monoid.  We construct a sequence of relational
+expansions of \(M\) with the specific aim of obtaining, in the limit, a 
 monoid that is a \polV_stable relational expansion of \(M\), that we will show is
 \polV_correct in \Cref{sec:correctness}.  Each expansion will be a
 \emph{subsemigroup} of \(M \times 2^M\) where the projection on the left will be
@@ -1005,7 +1011,7 @@ We write \(\pi\colon (M\times 2^M)^+ \to M \times 2^M\) for the canonical semigr
 \((M \times 2^M)^+\) to, respectively, \(M\) and \(2^M\).  We have, in particular, that
 \(\pi(w) = (\pil(w), \pir(w))\), and that \(\pil \circ \pi = \pil\) and \(\pir \circ \pi = \pir\).
 
-The partial order \(\preceq\) over \(M \times 2^M\) is defined by
+We define a partial order \(\preceq\) over \(M \times 2^M\) by
 \((m, E) \preceq (m', E') \Leftrightarrow (m = m' \land E \subseteq E')\).  For a set
 \(K \subseteq M \times 2^M\), we write \(\downset K\) for the set of elements in
 \(M \times 2^M\) that are \(\preceq\)-smaller than some element in \(K\).
@@ -1204,14 +1210,10 @@ specifically, for \((x, y)\) a \bV_pair of \(M_i\), let
 \(\hatpi(u_{xy}) = x\) and \(\hatpi(v_{xy}) = y\).
 
 Let the continuous morphism \(\burst_i \colon \hat{K_i^+} \to \hat{M_i^+}\) be
-defined, for any \(x \in K_i\), by:
-\[\burst_i(x) =
-\begin{cases}
-  \hfill x \hfill\mbox{} & \text{if } x^2 \neq x,\\
-  \displaystyle \prod_{%
+defined, for any \(x \in K_i\), by \(\burst_i(x) = x\) if \(x^2 \neq x\), and otherwise:
+\[\burst_i(x) = \prod_{%
   \substack{(x, y) \text{ a \bV_pair}\\\text{of } M_i}%
-  } {\hspace{-.4cm}} u_{xy}^{\omega+1} & \text{otherwise.}
-\end{cases}
+  } {\hspace{-.4cm}} u_{xy}^{\omega+1}.
 \]
 Note that the order in which the product of the \(u_{xy}^{\omega+1}\) is taken is not
 important and that \(\burst_i\) is indeed a continuous morphism (a proof is
