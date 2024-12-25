@@ -1483,39 +1483,42 @@ We are now ready to prove the correctness lemma:
 \section{Wrapping up: The algorithm}
 
 To compute the \polV_pairs of a monoid \(M\), we can compute each relational
-expansion \(M_i\) one after the other, which is doable assuming we can compute
-\bV_pairs; once we reach \(K_{i-1} = K_i\), we have that \(M_i = M_\infty\)
-(\Cref{stabilization}), and since it is \polV_stable (\Cref{minfisstable}) ---
-hence \polV_complete (\Cref{lem:completeness}) --- and \polV_correct
-(\Cref{thm:correctness}), its graph is exactly the set of \polV_pairs of \(M\).
-As an algorithm:
+expansion \(M_i^1\) one after the other, which is doable assuming we can compute
+\bV_pairs (recall that \(M_i^1\) is \(M_i\) with possibly a neutral element added to
+ensure it is a monoid).  Once we reach \(K_{i-1} = K_i\), we have that
+\(M_i^1 = M_\infty\) (\Cref{stabilization}).  Since \(M_\infty\) is \polV_stable
+(\Cref{minfisstable}) --- hence \polV_complete (\Cref{lem:completeness}) --- and
+\polV_correct (\Cref{thm:correctness}), its graph is exactly the set of
+\polV_pairs of \(M\).  As an algorithm, we obtain the following.  Therein,
+\(Exp\) takes the role of the successive expansions \(M_0^1, M_1^1, \ldots\) and
+\(MaxElts\) is used for \(K_0, K_1, \ldots\)
 
-  \begin{algorithm}
-    \caption{Computes \polV_pair of a monoid, assuming \bV_pairs are computable}
-    \begin{algorithmic}[1]
-      \Procedure{PolVPairs}{$M$}\Comment{$M$ a finite monoid}
-      \State $Exp \gets \{ (m, \{m\}) \mid m \in M\}$ \Comment{\(Exp = M_0\)}
-      \State $MaxElts \gets Exp$ \Comment{\(MaxElts = K_0\)}
-      \Repeat
-      \State $NewExp \leftarrow \{ (m, E) \in Exp \mid m^2 \neq m\}$
-      \ForAll{$(m, E) \in Exp$ with \(m^2 = m\)}
-      \State $E' \gets E$
-      \ForAll{$((m, E), (m', F))$ \bV_pair of $Exp$}
-      \ForAll{$\alpha, \beta \in E$}
-      \State $E' \gets E' \cup \{\alpha m' \beta\}$
-      \EndFor
-      \EndFor
-      \State $NewExp \gets NewExp \cup \{(m, E')\}$
-      \EndFor
-      \State $OldMaxElts \gets MaxElts$
-      \State $Exp \gets NewExp$
-      \State $MaxElts \gets \{ (m, T) \in Exp \mid \mbox{}$
-      \State \qquad\quad $(\forall T' \neq T)[(m, T') \in Exp \Rightarrow T \not\subseteq T']\}$
-      \Until{$OldMaxElts = MaxElts$}
-      \State \textbf{return} $\{(m, m') \mid (\exists E)[(m, E) \in Exp \land m' \in E]\}$
-      \EndProcedure
-    \end{algorithmic}
-  \end{algorithm}
+\begin{algorithm}
+  \caption{Computes \polV_pair of a monoid, assuming \bV_pairs are computable}
+  \begin{algorithmic}[1]
+    \Procedure{PolVPairs}{$M$}\Comment{$M$ a finite monoid}
+    \State $Exp \gets \{ (m, \{m\}) \mid m \in M\}$ \Comment{\(Exp = M_0 = M_0^1\)}
+    \State $MaxElts \gets Exp$ \Comment{\(MaxElts = K_0\)}
+    \Repeat
+    \State $NewExp \leftarrow \{ (m, E) \in Exp \mid m^2 \neq m\}$
+    \ForAll{$(m, E) \in Exp$ with \(m^2 = m\)}
+    \State $E' \gets E$
+    \ForAll{$((m, E), (m', F))$ \bV_pair of $Exp$}
+    \ForAll{$\alpha, \beta \in E$}
+    \State $E' \gets E' \cup \{\alpha m' \beta\}$
+    \EndFor
+    \EndFor
+    \State $NewExp \gets NewExp \cup \{(m, E')\}$
+    \EndFor
+    \State $OldMaxElts \gets MaxElts$
+    \State $Exp \gets \langle NewExp \rangle^1$
+    \State $MaxElts \gets \{ (m, T) \in Exp \mid \mbox{}$
+    \State \qquad\quad $(\forall T' \neq T)[(m, T') \in Exp \Rightarrow T \not\subseteq T']\}$
+    \Until{$OldMaxElts = MaxElts$}
+    \State \textbf{return} $\{(m, m') \mid (\exists E)[(m, E) \in Exp \land m' \in E]\}$
+    \EndProcedure
+  \end{algorithmic}
+\end{algorithm}
 
 \section{Applications \& corollaries}\label{sec:cor}
 
