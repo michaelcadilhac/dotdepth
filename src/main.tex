@@ -12,6 +12,7 @@
 \usepackage[normalem]{ulem}
 \usepackage{contour}
 \usepackage[english]{babel}
+\usepackage{tabularx}
 
 % \newcommand\hl{\bgroup\markoverwith
 % {\textcolor{black!80}{\rule[-.5ex]{.1pt}{2.5ex}}}\ULon}
@@ -678,8 +679,9 @@ following; we will not rely on this result.
 In light of \Cref{sep-is-pairs}, our Main Theorem can be equivalently worded as
 the following, which will be the statement we prove:
 \begin{theorem}[Main theorem, reformulated]\label{thm:pairs}
-  Let \(\bV\) be a variety of ordered monoids.  If \bV_pairs are computable, so
-  are \polV_pairs.
+  Let \(\bV\) be a variety of ordered monoids and assume that \bV_pairs are
+  computable.  There is an algorithm that computes the \polV_pairs of any given
+  monoid.
 \end{theorem}
 
 We now sketch the proof structure, which is split in several sections.  Let
@@ -688,31 +690,36 @@ the \(\bV\)_pairs of any ordered monoid; our goal is to compute the \polV_pairs 
 \(M\).
 
 \begin{itemize}
-\item In \Cref{sec:defs}, we introduce the notion of \emph{relational
-    expansions} of \(M\).  These are finite semigroups that contain \(M\) and some
-  extra information.  We can extract from a relational expansion, by projection,
-  a subset of \(M \times M\) that we call the \emph{graph} of the expansion.
+\item In \Cref{sec:defs}, we introduce the notion of \emph{relational expansion}
+  of \(M\).  This is a finite semigroup that contains \(M\) and some extra
+  information.  We can extract from a relational expansion, by projection, a
+  subset of \(M \times M\) that we call the \emph{graph} of the expansion.
 \item In the same \Cref{sec:defs}, we introduce two types of relational
   expansions: A relational expansion is \emph{\polV_correct} if its graph
   contains only \polV_pairs of \(M\), \emph{\polV_complete} if it contains all
   \polV_pairs of \(M\).  We also introduce therein a more technically defined
-  property: the relational expansion is \emph{\polV_stable} if it satisfies some
+  property: a relational expansion is \emph{\polV_stable} if it satisfies some
   closure condition related to \Cref{thm:eqs}.
 \item In \Cref{sec:completeness}, we show that if a relational expansion is
-  \polV_stable, then it is \polV_complete.  From this point on, our goal is to
-  construct a \polV_stable, \polV_correct relational expansion of \(M\): its graph
-  is \emph{exactly} the set of \polV_pairs of \(M\).
-\item In \Cref{sec:construction}, we provide a infinite family of
-  computable relational expansions \(M_0, M_1, M_2, \ldots\) of \(M\).
-\item In \Cref{sec:stability}, we show that this sequence admits a computable
-  index \(i\) such that \(M_i = M_{i+1} = \ldots\), and we call \(M_\infty\) this relational
-  expansion.  We then show that \(M_\infty\) is \polV_stable.
-\item In \Cref{sec:correctness}, we show that \(M_\infty\) is \polV_correct.
+  \polV_stable, then it is \polV_complete.  To compute \polV_pairs, it is thus
+  sufficient to construct a \polV_stable, \polV_correct relational expansion of
+  \(M\): its graph is \emph{exactly} the set of \polV_pairs of \(M\).  This is what
+  the algorithm of \Cref{thm:pairs} does.
+\item In \Cref{sec:construction}, we provide an infinite family of
+  relational expansions \(M_0, M_1, M_2, \ldots\) of \(M\).  These expansions are
+  computable provided that \bV_pairs are computable. The algorithm for
+  \Cref{thm:pairs} will compute each of these expansions, one by one.
+\item In \Cref{sec:stability}, we show that this sequence is eventually
+  constant.  We call \(M_\infty\) this final relational expansion and note that there
+  is a computable property that asserts that \(M_i\) is \(M_\infty\): the algorithm for
+  \Cref{thm:pairs} will then stop computing \(M_i\)'s.  We show in that section
+  that \(M_\infty\) is \polV_stable, implying that it is \polV_complete.
+\item In \Cref{sec:correctness}, we show that \(M_\infty\) is \polV_correct.  Its graph
+  is thus the set of \polV_pairs of \(M\), and the algorithm for \Cref{thm:pairs}
+  can return that set.
 \item In \Cref{sec:algo}, we recapitulate this process by explicitly providing
   the algorithm for \Cref{thm:pairs}.
 \end{itemize}
-
-
 
 \section{Correct, concrete, and stable relational expansions}\label{sec:defs}
 
@@ -724,7 +731,9 @@ the \(\bV\)_pairs of any ordered monoid; our goal is to compute the \polV_pairs 
   \(N\) itself is a relational expansion, with \((\eta, \rho)\) implicitly defined, and,
   conversely, we may speak of the relational expansion induced by \((\eta, \rho)\).
 
-  The \emph{graph} of \(N\) is the set \(\{(\eta(x), m) \mid x \in N \land m \in \rho(x)\}\).
+  % The \emph{graph} of \(N\) is the set \(\{(\eta(x), m) \mid x \in N \land m \in \rho(x)\}\).
+  The \emph{graph} of \(N\) is the set:
+  \[\{(m, m') \mid (\exists x \in N)[m = \eta(x) \land m' \in \rho(x)]\}.\]
 
   Let \bV be a variety of ordered semigroups.  The relational expansion
   \(N\) is:
@@ -1480,7 +1489,7 @@ We are now ready to prove the correctness lemma:
   \(\hatpil(u_m) = \alpha \pil(y) \beta = m\).
 \end{proof}
 
-\section{Wrapping up: The algorithm}
+\section{Wrapping up: The algorithm}\label{sec:algo}
 
 To compute the \polV_pairs of a monoid \(M\), we can compute each relational
 expansion \(M_i^1\) one after the other, which is doable assuming we can compute
@@ -1494,7 +1503,11 @@ ensure it is a monoid).  Once we reach \(K_{i-1} = K_i\), we have that
 \(MaxElts\) is used for \(K_0, K_1, \ldots\)
 
 \begin{algorithm}
-  \caption{Computes \polV_pair of a monoid, assuming \bV_pairs are computable}
+  \caption{
+    \begin{tabularx}{7.15cm}[t]{@{\hspace{.1cm}}|@{\hspace{.1cm}}X}
+      Compute \polV_pair of a monoid, assuming \bV_pairs are computable
+    \end{tabularx}
+  }
   \begin{algorithmic}[1]
     \Procedure{PolVPairs}{$M$}\Comment{$M$ a finite monoid}
     \State $Exp \gets \{ (m, \{m\}) \mid m \in M\}$ \Comment{\(Exp = M_0 = M_0^1\)}
