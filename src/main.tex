@@ -990,6 +990,12 @@ relational expansion about how the computed \polV_pairs can be witnessed.  We
 thus need to build relational expansions that embed enough information to help
 us ``lift'' pre-computed \polV_pairs in a simultaneous way.
 
+Let us stress that we do not know whether the relational expansion we just
+constructed \emph{is} \polV_correct.  We simply do not know how to show that it
+is.  We will come back to this point in \Cref{rem:tightness}, where we present a
+property of our more complex expansions that would entail that this construction
+is indeed correct.
+
 \subsection{Construction}
 
 Let \(M\) be a finite monoid.  We construct a sequence of relational
@@ -1532,6 +1538,46 @@ ensure it is a monoid).  Once we reach \(K_{i-1} = K_i\), we have that
     \EndProcedure
   \end{algorithmic}
 \end{algorithm}
+
+The halting condition of the previous algorithm is the one provided by
+\Cref{stabilization}.  An early exit can be made by testing a property of the
+graph:
+\begin{lemma}\label{lem:tightness}
+  Consider the sequence of relational expansions \(M_0, M_1, \ldots\) of \(M\) defined
+  earlier.  If the graph \(G\) of one of the \(M_i\)'s satisfies, for every \bV_pair
+  \((m, y)\) of \(M\) with \(m^2 = m\):
+  \[(\forall (m, x), (m, z) \in G)[(m, xyz) \in G],\]
+  then \(G\) is the set of \polV_pairs of \(M\).
+\end{lemma}
+\begin{proof}
+  By \Cref{thm:correctness}, \(G\) contains only \polV_pairs of \(M\).
+
+  Note that \(G\) is a submonoid of \(M \times M\): if
+  \((m, m'), (n, n') \in G\), then there are \(x, y \in M_i\) such that
+  \(m = \pil(x), n = \pil(y)\), and \(m' \in \pir(x), n' \in \pir(y)\).  Consequently,
+  \(mn = \pil(xy)\) and \(m'n' \in \pir(x)\pir(y) \subseteq \pir(xy)\).  Hence
+  \((mn, m'n') \in G\).
+
+  Consider now the relational expansion of \(M\) induced by letting
+  \(\eta\colon M \to M\) be the identity and letting
+  \(\rho(m) = \{m' \mid (m, m') \in G\}\) for any \(m \in M\).  Note that
+  \(\rho\) is indeed a relational morphism, since \(G\) is a submonoid of
+  \(M \times M\), and that, by construction, the graph of this expansion is \(G\).
+
+  The hypothesis on \(G\) immediately entails that this expansion is \polV_stable.
+  By \Cref{lem:completeness}, \(G\) thus contains all the \polV_pairs of \(M\).
+\end{proof}
+
+\begin{remark}\label{rem:tightness}
+  If the condition of \Cref{lem:tightness} is satisfied, then the set of
+  \polV_pairs of \(M\) is the smallest submonoid \(P\) of \(M \times M\) that has the
+  property of the lemma --- this is also the graph of the construction presented
+  in \Cref{sec:difficulty}.  To show this, using the notations of
+  \Cref{lem:tightness}, first note that \(P \subseteq G\), hence \(P\) contains only
+  \polV_pairs of \(M\).  Next, the argument showing that \(G\) contains \emph{all}
+  \polV_pairs of \(M\) can be repeated for \(P\), showing that \(P\) is indeed the set
+  of all \polV_pairs of \(M\).
+\end{remark}
 
 \section{Applications \& corollaries}\label{sec:cor}
 
