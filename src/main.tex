@@ -1539,14 +1539,17 @@ ensure it is a monoid).  Once we reach \(K_{i-1} = K_i\), we have that
   \end{algorithmic}
 \end{algorithm}
 
+\cleardoublepage
 The halting condition of the previous algorithm is the one provided by
 \Cref{stabilization}.  An early exit can be made by testing a property of the
 graph:
 \begin{lemma}\label{lem:tightness}
+  We say that a subset \(G \subseteq M \times M\) is \emph{\polV_tight} if for
+  every \bV_pair \((m, y)\) of \(M\) with \(m^2 = m\) and for every \((m, x), (m, z) \in
+  G\), we have that \((m, xyz) \in G\).
+
   Consider the sequence of relational expansions \(M_0, M_1, \ldots\) of \(M\) defined
-  earlier.  If the graph \(G\) of one of the \(M_i\)'s satisfies, for every \bV_pair
-  \((m, y)\) of \(M\) with \(m^2 = m\):
-  \[(\forall (m, x), (m, z) \in G)[(m, xyz) \in G],\]
+  earlier.  If there is an \(i \geq 0\) such that the graph \(G\) of \(M_i\) is \polV_tight,
   then \(G\) is the set of \polV_pairs of \(M\).
 \end{lemma}
 \begin{proof}
@@ -1569,14 +1572,34 @@ graph:
 \end{proof}
 
 \begin{remark}\label{rem:tightness}
-  If the condition of \Cref{lem:tightness} is satisfied, then the set of
-  \polV_pairs of \(M\) is the smallest submonoid \(P\) of \(M \times M\) that has the
-  property of the lemma --- this is also the graph of the construction presented
-  in \Cref{sec:difficulty}.  To show this, using the notations of
-  \Cref{lem:tightness}, first note that \(P \subseteq G\), hence \(P\) contains only
-  \polV_pairs of \(M\).  Next, the argument showing that \(G\) contains \emph{all}
-  \polV_pairs of \(M\) can be repeated for \(P\), showing that \(P\) is indeed the set
-  of all \polV_pairs of \(M\).
+  If any relational expansion \(M_i\) has a \polV_tight graph \(G\), then \(G\) is the
+  smallest submonoid \(P\) of \(M \times M\) that is \polV_tight.  To show this, first
+  note that \(P \subseteq G\) by definition.  Next, the argument of the previous lemma
+  showing that \(G\) contains \emph{all} \polV_pairs of \(M\) can be repeated for
+  \(P\), hence \(G \subseteq P\), since \(G\) is the set of all \polV_pairs.
+
+  This set \(P\) is also the graph of the construction presented in
+  \Cref{sec:difficulty} and it is computable in polynomial time given the monoid
+  \(M\), provided that computing \bV_pairs is also doable in polynomial time.  We
+  conjecture:
+
+\begin{conjecture}
+  For any variety of ordered monoid \bV and any monoid \(M\), one of the
+  expansions \(M_0, M_1, \ldots\) has a \polV_tight graph.  Consequently, if \bV_pairs are
+  computable in polynomial time, so are \polV_pairs.
+\end{conjecture}
+
+\noindent{\normalfont\textbf{\Cref{rem:tightness} (continued).}}
+This conjecture is supported by experimentation on XXX randomly created monoids,
+using \(\bV = \Sigma_0, \Sigma_1, \Sigma_2, \ldots\), until the computation of pairs at
+\(\Sigma_n\) results in the same pairs at \(\Sigma_{n+1}\).  We note that for XXX\% of these
+monoids, \(M_1\) itself has a \polV_tight graph.  In only YY examples was it
+required to compute \(M_2\) in order to obtain a \polV_tight graph.  Since
+computing the graph of \(M_1\) is doable in polynomial time, provided \bV_pairs
+are computable in polynomial time, this means that in XXX\% of our tests, one
+can check the conjecture in polynomial time, and thus return the set of
+\polV_pairs in polynomial time.
+
 \end{remark}
 
 \section{Applications \& corollaries}\label{sec:cor}
