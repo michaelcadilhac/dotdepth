@@ -181,56 +181,74 @@ Lille, France}
 \def\lb{\mathbf{b}}
 \def\lc{\mathbf{c}}
 
+
 First-order formulas can be used to express properties of strings.  In this
 setting, one quantifies over positions ($\exists x$: there is a position,
 \(\forall x\): for all positions), can test whether a position appears before another
 ($x < y$), and whether a position contains a given letter (e.g., $\la(x)$ or
-\(\lb(x)\)).  For instance, over the alphabet \(A = \{a, b, c\}\), the following
-expresses that there is a position with an \(a\), such that after it, every
+\(\lb(x)\)).  For instance, over the alphabet \(A = \{a, b, c\}\), the following sentence
+says that there is a position with an \(a\), such that after it, every
 position with a \(b\) is eventually followed by a \(c\):
 \begin{align*}
   (\exists x)\Bigl[\la(x) \land (\forall y)\bigl[(y > x \land \lb(y)) \rightarrow (\exists z)[z > y \land \lc(z)]\bigr]\Bigr].
 \end{align*}
-As a regular expression, the \emph{language} of this formula can be written as
+As a regular expression, the \emph{language} defined by this sentence --- that is,
+the set of strings having the stated property --- can be written as
 \(A^*a(a+c+bA^*c)^*\).  A key measure of the complexity of such a formula is the
 number of times it alternates between existential and universal quantifications.
-Here, it is of the shape
-\((\exists x)[\cdots (\forall y)[\cdots (\exists z)[\cdots]]]\), and we say that the formula (and, by metonymy, its
-language) is in \(\Sigma_3\): \(\Sigma\) means that it starts with \(\exists\) and
-\(3\) is the number of alternations plus one.  Can our previous formula be
-``improved'' under that metric?  The astute reader may have realized that the
-language expressed can be reworded as ``the string contains an \(a\) and ends
-either with \(a\) or \(c\);'' this can be written as:
+In this example, the sentence is logically equivalent to the following sentence
+in prefix form:
 \begin{align*}
-  (\exists x)[\la(x)] \; \land \; (\exists x)\bigl[(\la(x) \lor \lc(x)) \land (\forall z)[\neg(x < z)]\bigr].
+  (\exists x)(\forall y)(\exists z)\Bigl[\la(x) \land \bigl[(y > x \land \lb(y)) \rightarrow [z > y \land \lc(z)]\bigr]\Bigr].
 \end{align*}
-This only alternates \emph{once} between quantifier types: it is a \(\Sigma_2\)
-formula.  We note that this complexity measure is conjectured to be equal to the
-minimal depth of an equivalent Boolean circuit~\cite{...}, and that depth is
-tied to the speed at which the circuit can be evaluated~\cite{str94}.  It is
-thus of crucial importance to find \emph{what is the minimal number of
-  alternations required to express a language}.
+%\((\exists x)[\cdots (\forall y)[\cdots (\exists z)[\cdots]]]\), and we say that the formula (and, by metonymy, its
+%language) is in \(\Sigma_3\): \(\Sigma\) means that it starts with \(\exists\) and
+%\(3\) is the number of alternations plus one. 
+The resulting sentence consists of three blocks of alternating existential and
+universal quantifiers --- in this instance the `blocks' each consist of a single
+quantifier --- beginning with an existential quantifier. So the language is
+defined by a $\Sigma_3$ sentence: \(\Sigma\) to indicate that it starts with an existential
+quantifier block, \(3\) for the number of quantifier blocks.  We will also say
+that the language itself is in $\Sigma_3.$
+
+Can our previous formula be ``improved'' under that metric?  The astute reader
+may have realized that the language defined can be reworded as ``the string
+contains an \(a\) and ends either with \(a\) or \(c\);'' this can be written as:
+\begin{align*}
+  (\exists x)(\exists y)(\forall z)[\la(x)] \; \land \; \bigl[(\la(y) \lor \lc(y)) \land [\neg(y < z)]\bigr].
+\end{align*}
+The prefix contains only two blocks of alternating quantifiers, beginning with
+an existential quantifier: thus the language is in \(\Sigma_2\).  We note that this
+complexity measure is conjectured to be equal to the minimal depth of an
+equivalent Boolean circuit~\cite{...}, and that depth is tied to the speed at
+which the circuit can be evaluated~\cite{str94} --- this conjecture is known to
+hold up to \(\Sigma_2\)~\cite{bcpz22}.  It is thus of crucial importance to find
+\emph{what is the minimal number of alternations required to define a given
+  language}.
 
 Such an investigation ought to start with a simpler question: What are the
-languages that \emph{can} be expressed as a first-order formula?  This was
-answered by X and Y in the 1970s: they are the so-called \emph{star-free
-  languages}, and one can decide, given a regular language, if it is star-free.
-This left open the fined-grained question: can the minimal number of alternations
-be computed?  We provide a positive answer to that question.
+languages that \emph{can} be defined by first-order sentences?  This was
+answered by Sch\"utzenberger~\cite{..} and McNaughton and Papert~\cite{...} in
+the 1960's: they are the so-called \emph{star-free languages}, and one can
+decide, given a regular language, if it is star-free.  This left open the
+finer-grained question: can the minimal number of alternations be computed?  We
+provide a positive answer to that question.
 
-To state our main technical theorem, let us explore what \emph{are} the
-languages in each \(\Sigma_i\), that is, the languages expressible with a formula
-starting with \(\exists\) and alternating between quantifier types at most
-\(i-1\) times.  Without quantifiers, a formula is either always true or always
-false, hence \(\Sigma_0\) corresponds to the two languages
-\(\{\emptyset, A^*\}\).  To go higher in the hierarchy, it turns out that a simple
+To state our main technical theorem, we will work with an equivalent formulation
+of the languages in each \(\Sigma_i\), that is, the languages definable by a sentence
+in prefix form starting with \(\exists\) and alternating between quantifier types at
+most \(i-1\) times. The only quantifier-free sentences are equivalent to $\top$
+(always true) and $\bot$ (always false), hence \(\Sigma_0\) consists of the two languages
+\(\emptyset\) and \(A^*\).  To go higher in the hierarchy, it turns out that a simple
 operation suffices: the \emph{polynomial closure}. For \cV a class of languages,
 let \(\pol(\cV)\) be the set of languages that are finite unions of languages of
 the form \(L_0a_1L_1 \cdots a_nL_n\), where each \(a_i\) is a letter of \(A\) and each
-\(L_i\) a language of \cV.  Writing \(\Pi_i\) for the \emph{dual} of \(\Sigma_i\), that is, the
-set of complements of languages in \(\Sigma_i\), a result due to Z~\cite{??} expresses
-that:
+\(L_i\) a language of \cV.  Writing \(\Pi_i\) for the \emph{dual} of
+\(\Sigma_i\), that is, the set of complements of languages in \(\Sigma_i\), Pin and
+Weil~\cite{??} showed that that:
 \[\Sigma_i = \pol(\Pi_{i-1}).\]
+\hsnote[inline]{Wrote in Pin and Weil because they state this result explicitly. But THEY cite Thomas and Perrin-Pin as the source. I think Pin-Perrin might be right.}
+
 Our previous example language can be seen to be in \(\Sigma_2\) using this
 language-theoretic construction as follows.  First, \(\{\eps\}\), the language
 that only contains the empty word, is the complement of
@@ -241,15 +259,18 @@ that contain an \(a\) and end either in \(a\) or \(c\) is
 The precise statement of our main theorem requires three ingredients:
 \begin{compactitem}
 \item The polynomial closure;
-\item Some closure properties on the class of regular languages we study: they
+\item Some closure properties of the classes of regular languages that we study: they
   have to be ``positive varieties of languages'' (formally defined in
   \Cref{sec:prelims}), which entails closure under union and intersection, but
   not complement; notably, these closure properties are preserved by taking the
   dual or the polynomial closure of a class;
-\item The problem of \cV_separation for a class of regular languages \cV; it
-  asks, given two regular languages \(L, L'\) whether there is a language
-  \(K \in \cV\) with \(L \subseteq K\) and \(L' \cap K = \emptyset\).  Naturally, a language
-  \(L\) is in \cV if, and only if, \(L\) is \cV_separable from its complement.
+\item The problem of \cV_separation for a class of regular languages \cV: it
+  asks, given a pair \((L, L')\) of regular languages, whether there is a language
+  \(K \in \cV\) with \(L \subseteq K\) and \(L' \cap K = \emptyset\).  Note that this relation is not
+  symmetric. Naturally, a language \(L\) is in \cV if, and only if, \(L\) is
+  \cV_separable from its complement; thus if we can decide the separation
+  problem for a class of regular languages, we can decide whether a given
+  regular language is a member of the class.
 \end{compactitem}
 %
 We show:
@@ -332,11 +353,12 @@ languages of the form \(L_0a_1L_1 \cdots a_nL_n\), where each \(a_i\) is a lette
 
 In the algebraic approach to regular languages, languages live alongside
 algebraic objects.  Monoids and semigroups describe equivalence classes of words
-within a language, in a similar way that an automaton considers to be equivalent
-two words if they induce the same map from states to states.
+within a language, similarly to the way in which an automaton considers 
+two words to be equivalent if they induce the same map from states to states.
 
 \mypar{Semigroups, monoids, morphisms}
-
+\hsnote[inline] {I moved a few things around, giving the definition of recognition and regular
+language before introducing ordered semigroups.}
 A \emph{semigroup} is a set equipped with an associative product.  A
 \emph{monoid} is a semigroup that has a neutral element; for a monoid \(M\), we
 write that element \(1_M\).  A semigroup element \(e\) is \emph{idempotent} if
@@ -344,29 +366,51 @@ write that element \(1_M\).  A semigroup element \(e\) is \emph{idempotent} if
 \(r > 0\) such that \(m^r\) is idempotent (this is reminiscent of the notion of
 \emph{order} in finite groups); we write \(m^\omega\) for the idempotent power of \(m\).
 
-An \emph{ordered semigroup} is a semigroup \(M\) equipped with an order relation
-\(\leq\) which is compatible with the product: for every \(x, y, z \in M\) such that
-\(x \leq y\), we have that \(zx \leq zy\) and \(xz \leq yz\).  An \emph{ordered monoid} is an
-ordered semigroup that is a monoid.  \emph{Throughout this article, all
-  semigroups and monoids are finite, with the exceptions of \(A^*\) and the
-  forthcoming \(\hat{A^*}\) (potentially with other alphabets).}
+\emph{Throughout this article, all semigroups and monoids are finite, with the
+  exceptions of the free monoid \(A^*\) over a finite alphabet \(A\) and the monoid
+  \(\hat{A^*}\), which will be defined in \Cref{sec:prof}.}
 
 A \emph{semigroup morphism} is a function \(h \colon M \to N\) with \(M, N\)
 semigroups such that \(h(mm') = h(m)h(m')\) for every \(m, m' \in M\).  It is a
 \emph{monoid morphism} if additionally \(M, N\) are monoids and
-\(h(1_M) = 1_N\).  These definitions also apply when \(M = A^*\) for some alphabet
-\(A\).  If \(M, N\) are ordered, we require additionally that \(m \leq m'\) implies
-\(h(m) \leq h(m')\) for every \(m, m' \in M\).  We will often rely on the surjective
+\(h(1_M) = 1_N\).
+
+A language \(L \subseteq A^*\) is \emph{recognized} by a monoid \(M\) if there is a morphism
+\(h \colon A^* \to M\) and a subset \(E \subseteq M\) such that
+\(L = h^{-1}(E)\).  A language is \emph{regular} if it is recognized by some
+finite monoid.\mcnote[inline]{I had assumed ``regular'' to be known by the
+  reader, hence I used it in the previous section.  Should we word this as a
+  characterization (with iff)?}
+
+We will often rely on the surjective
 morphism \(\pi_M \colon M^* \to M\), for any monoid \(M\) (or
 \(\pi_M \colon M^+ \to M\) when \(M\) is a semigroup): this is the \emph{canonical
   morphism} of \(M\), which simply evaluates the product in \(M\).  For instance, if
 \(m_1m_2\) is a 2-letter word in \(M^*\) and the product of \(m_1\) and \(m_2\) in
 \(M\) is \(m\), then \(\pi_M(m_1m_2) = m\).
 
-A language \(L \subseteq A^*\) is \emph{recognized} by an ordered monoid \(M\) if there is a
-morphism \(h \colon A^* \to M\) and a subset \(E \subseteq M\) such that
-\(L = h^{-1}(\upset E)\).  A language is \emph{regular} if it is recognized by
-some monoid.
+An \emph{ordered semigroup} is a semigroup \(M\) equipped with a partial order 
+\(\leq\) that is compatible with the product: for every \(x, y, z \in M\) such that
+\(x \leq y\), we have that \(zx \leq zy\) and \(xz \leq yz\).  An \emph{ordered monoid} is an
+ordered semigroup that is a monoid. A morphism \( h:M\to N \) of ordered semigroups or monoids is a
+morphism in the sense defined above, with the additional property  \(m \leq m'\) implies
+\(h(m) \leq h(m')\) for every \(m, m' \in M\).  
+
+We say that an ordered monoid \(M\) \emph{recognizes} a language
+\( L\subseteq A^*\) if if there is a morphism \(h \colon A^* \to M\) and a subset
+\(E \subseteq M\) such that \(L = h^{-1}(\upset E)\).
+
+\begin{remark}[Recognition by ordered vs.\ unordered monoids]
+  Note that this notion of recognition is a stronger requirement than in the
+  unordered case: For example, if \(A = \{a,b\}\) and \(M\) is the ordered monoid
+  \( \{0,1\} \) with the ordering \( 0 \leq 1\), then \(M\) recognizes
+  \(A^*aA^*\) in the unordered sense by the morphism mapping \(a\) to \(0\) and
+  \(b\) to \(1\), and taking \(E = \{0\}\).  However \(E\) is not upwardly closed, so
+  this \(M\) does not recognize this language in the ordered sense. Observe that
+  the monoid \(\{0,1\}\) does recognize \(A^*aA^*\) in the ordered sense if we
+  change the order to \( 1\leq 0\), or to the trivial order in which 0 and 1 are
+  incomparable.
+\end{remark}
 
 Finally, we introduce a classical generalization of morphisms.  A
 \emph{relational morphism} \(\tau \colon M \relto N\) between two semigroups
@@ -386,113 +430,157 @@ quotient (the operation that maps a language \(L\) and a word \(u\) to
 dual \(\{\overline{L} \mid L \in \cV\}\) and its polynomial closure
 \(\pol(\cV)\)~\cite{pin,zeitoun?}.
 
-A class of ordered monoids is a \emph{variety (of ordered monoids)} if it is
+A class of ordered finite monoids is a \emph{variety (of ordered monoids)} if it is
 closed under taking ordered submonoids (i.e., subsets of a monoid closed under
-the internal product), quotients (i.e., images of ordered morphisms) and finite
+the product), quotients (i.e., images of ordered morphisms) and finite direct
 products.
 
 We denote varieties of ordered monoids in boldface (\bV) and the set of
-languages they recognize in calligraphic style (\cV).  Eilenberg's Theorem
-states that the correspondence \(\bV \to \cV\) is a bijective correspondence between
-varieties of ordered monoids and positive varieties of languages~\cite{??}.
+languages they recognize in calligraphic style (\cV).  The correspondence
+\(\bV \to \cV\) is a bijective correspondence between varieties of ordered monoids
+and positive varieties of languages; this theorem is due to Eilenberg~\cite{},
+in the unordered case and to Pin~\cite{??} for varieties of ordered monoids.
 Accordingly, we will write \polV for the variety of ordered monoids that
 corresponds to \polcV.  We will recall in \Cref{thm:eqs} how \polV can be
 defined directly from \bV; for this, we require the formalism of profinite words
 and inequalities.
 
-\subsection{Profinite words and inequalities}
+\subsection{Profinite words and inequalities}\label{sec:prof}
 
-Profinite words speak, in a succinct way, of the behavior of monoids and
-morphisms on infinite sequences of words that are ultimately indistinguishable
-by any fixed monoid.  
+Profinite words allow to speak, in a succinct way, about infinite sequences of
+words that are ultimately indistinguishable by any fixed monoid.  Here we give a
+self-contained sketch of the theory that does not require any background in
+topology, and that is sufficient for our purposes in this paper.  For a more
+thorough introduction, see the survey by Pin~\cite{...}
 
-\mypar[]{Infinite sequences of\ldots}
+\mypar{Convergence}
 
 We say that an infinite sequence \((m_i)_{i >0}\) of elements of a finite monoid
-\(M\) \emph{has a limit} if the sequence is ultimately constant; we call that
-constant the \emph{limit} of the sequence.
+\(M\) is \emph{convergent} if the sequence is ultimately constant; that is, there
+is some \(m\in M\) such that \(m_i=m\) for all sufficiently large \(i\). We write
+\(m=\lim_i m_i\). The termwise product \( \{m_in_i\}_{i>0} \) of two convergent
+sequences \((m_i)_{i >0}\) and \((n_i)_{i >0}\) is itself convergent, and clearly
+\[ \lim_i m_in_i = (\lim_i m_i)(\lim_i n_i).\sum_x x\]
 %
-Let \(u = (w_i)_{i > 0}\) be an infinite sequence of words in \(A^*\) and \(M\) be a
-finite monoid.  We say that a morphism \(h\colon A^* \to M\) \emph{has a limit} on
-\(u\) if \((h(w_i))_{i>0}\) has a limit; we call that limit the \emph{limit} of
-\(h\) on \(u\).
 
-With \(u\) an infinite sequence of words in \(A^*\), we say that \(u\) is
-\emph{convergent} if for every morphism \(h\colon A^* \to M\), with \(M\) a finite
-monoid, \(h\) has a limit on \(u\).  Convergent sequences embody the idea of ``a
+We say that an infinite sequence \(u=\{w_i\}_{i>0}\) of words in \(A^*\) is \emph{convergent} if for every
+morphism \(h\colon A^*\to M\), where \(M\) is a finite monoid, the sequence \( \{h(w_i)\}_{i>0}\) is convergent. Convergent sequences embody the idea of ``a
 sequence of words ultimately indistinguishable by finite monoids.''
 
-Consider a sequence of words \(u = (w_1, w_2, \ldots)\) that is convergent.  Certainly, for
-any word \(x\), the sequence \(u' = (x, w_1, w_2, \ldots)\) is also convergent; even further:
-for any morphism \(h\) to a finite monoid, the limits of \(h\) on \(u\) and on \(u'\) are
-the same.  Intuitively, \(u\) and \(u'\) describe the same behaviors with respect to
-any morphism, and we shall deem these two sequences to be equivalent.
-Formally, two convergent sequences \(u\) and \(u'\) are \emph{equivalent} if for
-every morphism \(h\) to a finite monoid, the limits of \(h\) on \(u\) and \(u'\) are the
-same.
+An obvious example of a convergent sequence of words is any ultimately constant sequence. A more interesting (and important) example is the sequence
+\[ \{w^{i!}\}_{i>0},\]
+where \(w\in A^*\).  If \( h\colon A^*\to M \) is any morphism into a finite monoid, and
+\(i > 0\) is large enough, then \(h(w^{i!}) = h(w)^{i!} = h(w)^\omega\), the unique
+idempotent power of \(h(w)\), hence
+\[\lim_i h(w^{i!}) = h(w)^{\omega}.\]
 
-\mypar{The profinite monoid}
+We say that two convergent sequences  \(u = (u_1, u_2, \ldots)\) and  \(u' = (u'_1, u'_2, \ldots)\) are
+\emph{equivalent} if 
+\[ \lim_i h(u_i) = \lim_i h(u'_i) \]
+for all morphisms \(h\) from \(A^*\) into a finite monoid. 
 
-Let us equip the set of infinite sequences of words with an internal operation:
-pointwise concatenation, i.e., with \(u = (u_1, u_2, \ldots)\) and
+\mypar{The free profinite monoid}
+
+What does a convergent sequence of words converge \emph{to}?  Let us equip the
+set of infinite sequences of words with an internal operation: termwise
+concatenation, i.e., with \(u = (u_1, u_2, \ldots)\) and
 \(v = (v_1, v_2, \ldots)\), the concatenation \(uv\) is
-\((u_1v_1, u_2v_2, \ldots)\).  Clearly, \(uv\) is convergent if \(u\) and \(v\) are.
-Further, equivalence of convergent sequences is a \emph{congruence} on the set
-of all convergent sequences over \(A^*\).  The quotient of that infinite monoid by
-the equivalence relation is called the \emph{profinite monoid} of \(A\) and is
+\((u_1v_1, u_2v_2, \ldots)\).  Clearly, \(uv\) is convergent if \(u\) and \(v\) are.  This
+turns the set of convergent sequences into a monoid \( \tilde{A^*} \). If
+\( h\colon A^*\to M \) is a morphism into a finite monoid, then setting, for every
+\(u \in \tilde{A^*}\),
+\[\tilde{h}(u) = \lim_i h(u_i) \]
+gives a morphism from \( \tilde{A^*} \) into \(M\).
+
+Equivalence of convergent sequences is a \emph{congruence} on  \( \tilde{A^*} \).  The quotient of  \( \tilde{A^*} \) by
+the equivalence relation is called the \emph{free profinite monoid} of \(A\) and is
 denoted \(\hat{A^*}\).  Its elements, that is, the equivalence classes of
-convergent sequences, are called the \emph{profinite words}.
+convergent sequences, are called  \emph{profinite words}. If \( h\colon A^*\to M \) is a 
+morphism into a finite monoid, then by definition, the morphism \(\tilde{h}\)
+factors through\mcnote{Undefined, and we don't want to define it}
+the equivalence relation, and thus we obtain a morphism 
+\[\hat h\colon \hat{A^*}\to M.\] 
+Thus if  \(u = (u_1, u_2, \ldots)\) is a convergent sequence of words, we can define \( \lim_i u_i\) to 
+be the equivalence class of \( u \).  This gives us the following \emph{continuity} property: For every
+morphism \(h\colon A^*\to M,\) where \(M \) is finite,
+\[ \hat h(\lim_i u_i) = \lim_i \hat h(u_i).\]
 
-Consider a morphism \(h\colon A^* \to M\) with \(M\) a finite monoid and \(u\) a
-profinite word.  Let \(v = (v_1, v_2, \ldots)\) be a representative of the equivalence
-class \(u\).  By definition, \(h\) has a limit on \(v\), and further, that limit does
-not depend on the choice of \(v\).  We write \(\hat{h}(u)\) for that limit.
-Strikingly, \(\hat{h}\) can be shown to be a monoid morphism from \(\hat{A^*}\) to
-\(M\)~\cite{pin}.
+%Consider a morphism \(h\colon A^* \to M\) with \(M\) a finite monoid and \(u\) a
+%profinite word.  Let \(v = (v_1, v_2, \ldots)\) be a representative of the equivalence
+%class \(u\).  By definition, \(h\) has a limit on \(v\), and further, that limit does
+%not depend on the choice of \(v\).  We write \(\hat{h}(u)\) for that limit.
+%Strikingly, \(\hat{h}\) can be shown to be a monoid morphism from \(\hat{A^*}\) to
+%\(M\)~\cite{pin}.
 
-All the behaviors we will study on profinite words will rely on such morphisms;
-we can thus pick an arbitrary representative for every profinite word, and blur
-the distinction between converging sequences and their equivalence classes.  In
-particular, we will allow ourselves to say that a convergent sequences of words
-\emph{is} a profinite word, or that a sequence of words \emph{converges to} a
-profinite word, or that a profinite word is the \emph{limit} of a sequence of
-words.
+Everything that we do with profinite words will depend on these morphisms
+\( \hat h \).  This allows us to blur the distinction between convergent sequences
+and their equivalence classes.  In particular, we will often say that a
+convergent sequence of words \emph{is} a profinite word.
 
+\mypar{Some profinite words}
+
+The monoid \(A^*\) embeds in \(\hat{A^*}\) by mapping each \(w\in A^*\) to the sequence
+\( (w,w,\ldots)\). (For any two distinct words \(w,w'\), there is a morphism into a finite monoid
+that maps \(w\) and \(w'\) to different elements, so this map is indeed injective.) As we discussed above, if 
+\(u\in A^*\) and \( h\colon A^*\to M\) is a morphism into a finite monoid, then the sequence
+\[ v = (u^{i!})_{i>0} \] is convergent, and maps under \(\hat h\) to \(h(u)^{\omega}\). We thus denote \( v\) by \(u^{\omega}\), which
+gives us the equation
+\[ \hat h(u^{\omega}) = h(u)^{\omega}. \]  
+This readily implies that \(u^\omega\) itself is idempotent:
+\(u^\omega = u^\omega u^\omega\).  We will abuse notation and write
+\(u^{\omega + 1}\) for \(uu^\omega\).
+
+\mypar{Convergent sequences of profinite words}
 The existence of \(\hat{h}\) for a morphism \(h\) naturally leads to extending the
-notion of convergence to infinite sequences of \emph{profinite words}; however,
+notion of convergence to infinite sequences of \emph{profinite words}. We do not need to
+introduce new elements into our algebra to capture the limits of such sequences;  
 any convergent sequence of profinite words behaves the same, with respect to
 morphisms, as a single profinite word.  Let us make this more precise.  A sequence
 \((u_i)_{i > 0}\) of profinite words is \emph{convergent} if for every morphism
 \(h\colon A^* \to M\), with \(M\) a finite monoid, \((\hat{h}(u_i))_{i > 0}\) is
-ultimately constant, a constant we call the limit of \(h\) on \((u_i)_{i > 0}\).  By
-picking within a representative for each \(u_i\) a single word \(w_i \in A^*\), we can
-build a profinite word \(v = (w_i)_{i>0}\) such that, for every morphism
-\(h \colon A^* \to M\), the limits of \(h\) on \(v\) and on \((u_i)_{i > 0}\) are the
-same.  We continue abusing vocabulary, allowing ourselves to say that
-the sequence \((u_i)_{i>0}\) \emph{converges} to \(v\).
+ultimately constant. We then have 
+\begin{lemma} \label{prolimits}
+For every convergent sequence \((u_i)_{i > 0}\) of profinite words over \(A\), there
+exists \( v \in \hat{A^*}\) such that  for every morphism \(h\colon A^*\to M\) with \(M\) finite, 
+we have
+\[ \hat h(v) = \lim_i \hat h(u_i).\]
+\end{lemma}
+\hsnote[inline]{Proof here or in appendix?}
+\begin{proof}
+\end{proof} 
 
-One fundamental property of the profinite monoid that we will rely on
-repetitively is \emph{compactness}: every infinite sequence of profinite words
-has a convergent subsequence.
+We will can then write \( v = \lim_i u_i\). In particular, we can extend the definition of \(u^{\omega}\) given above to the case where \(u\) is a profinite
+word.
+
 
 \mcnote{Introduce continuity, but beforehand, check that the uses of
   ``continuous'' are correct throughout.}
+We will repeatedly rely on two additional properties of convergence in \(\hat{A^*}\), given in the next two lemmas.  The first 
+allows us to extend morphisms from \(A^*\) into a free profinite monoid (over a possibly different alphabet) to continuous morphisms on \(\hat{A^*}\):
 
-\mypar{Some profinite words}
+\begin{lemma} \label{prolimits}
+Let \(A,B\) be finite alphabets, and let
+\[h\colon A^*\to \hat{B}^*\]
+be a morphism.  Then there is a unique morphism
+\[\hat{h}\colon \hat{A^*} \to \hat{B^*}\]
+such that \(\hat{h}(w) = h(w) \) for every \( w \in A^*\), and such that
+\(\hat{h}\) is continuous; that is, if \((u_i)_{i > 0}\) is a convergent sequence
+of profinite words over \(A\), then \((\hat{h}(u_i))_{i > 0}\) is convergent, and
+\[ \lim_i \hat{h}(u_i) = \hat{h}(\lim_i u_i).\]
+\end{lemma}
+\hsnote[inline]{Proof here or in appendix?}
+\begin{proof}
+\end{proof} 
 
-Finite words \(w \in A^*\) are embedded into \(\hat{A^*}\) by equating them with the
-infinite sequence \((w, w, \ldots)\).  We single out an operation on profinite words:
-Let \(u \in \hat{A^*}\) with \(u = (w_i)_{i > 0}\) a convergent sequence, we define
-\(u^\omega\) as the convergent sequence \((w_i^{i!})_{i > 0}\).  Note that it is indeed
-convergent since, for any morphism \(h\), \(h(w_i)\) is ultimately constant, say
-with value \(s\), and since there is a \(r > 0\) such that \(s^r\) is idempotent, we
-have that for any \(n\) large enough, \(s^{n!} = s^r\).  In particular, for any
-morphism \(h\) to a finite monoid, \(\hat{h}(u^\omega)\) is itself idempotent: indeed,
-\(\hat{h}(u^\omega) = h(u)^\omega\), with the latter \(\omega\) being that of the idempotent power
-with a finite monoid.  This also shows that \(u^\omega\) itself is idempotent:
-\(u^\omega = u^\omega u^\omega\), a fact that is also easily seen by considering the definition
-of concatenation within \(\hat{A^*}\).  We will abuse notation and write
-\(u^{\omega + 1}\) for \(uu^\omega\).
+The second is a sequential compactness property for sequences of profinite words:
+
+\begin{lemma} \label{compact}
+Every sequence of elements of \(\hat{A^*}\) has a convergent subsequence. 
+\end{lemma}
+\hsnote[inline]{Proof here or in appendix?}
+\begin{proof}
+\end{proof} 
+
 
 \mypar{Inequalities}
 
