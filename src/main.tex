@@ -115,13 +115,18 @@ Lille, France}
 
 \begin{itemize}
 \item Ensure notation is consistent for morphisms, words, profinite words,
-  monoid elements.
+  monoid elements. (Checked 1/1.)
+  \begin{compactitem}
+  \item Monoid elements: \(m, n, m', n'\);
+  \item Expansion elements: \(x, y\)
+  \item Words: \(w, w'\)
+  \item Profinite words: \(u, v\)
+  \item Morphisms: Greek letter.
+  \end{compactitem}
 \item Add the proof of Almeida's lemma in appendix; ensure that the hypothesis
   is simply ``polynomially-closed'' and that there's nothing fishy with
   ``concatenation-closed.''
-\item Write the historical perspective subsection.
 \item Write corollaries.  Should we say something about FO[reg]?
-\item Write tightness conjecture, with experiments.
 \item Write conclusion / perspectives.
 \end{itemize}
 
@@ -370,14 +375,14 @@ write that element \(1_M\).  A semigroup element \(e\) is \emph{idempotent} if
   exceptions of the free monoid \(A^*\) over a finite alphabet \(A\) and the monoid
   \(\hat{A^*}\), which will be defined in \Cref{sec:prof}.}
 
-A \emph{semigroup morphism} is a function \(h \colon M \to N\) with \(M, N\)
-semigroups such that \(h(mm') = h(m)h(m')\) for every \(m, m' \in M\).  It is a
+A \emph{semigroup morphism} is a function \(\mu \colon M \to N\) with \(M, N\)
+semigroups such that \(\mu(mm') = \mu(m)\mu(m')\) for every \(m, m' \in M\).  It is a
 \emph{monoid morphism} if additionally \(M, N\) are monoids and
-\(h(1_M) = 1_N\).
+\(\mu(1_M) = 1_N\).
 
 A language \(L \subseteq A^*\) is \emph{recognized} by a monoid \(M\) if there is a morphism
-\(h \colon A^* \to M\) and a subset \(E \subseteq M\) such that
-\(L = h^{-1}(E)\).  A language is \emph{regular} if it is recognized by some
+\(\mu \colon A^* \to M\) and a subset \(E \subseteq M\) such that
+\(L = \mu^{-1}(E)\).  A language is \emph{regular} if it is recognized by some
 finite monoid.\mcnote[inline]{I had assumed ``regular'' to be known by the
   reader, hence I used it in the previous section.  Should we word this as a
   characterization (with iff)?}
@@ -389,16 +394,16 @@ morphism \(\pi_M \colon M^* \to M\), for any monoid \(M\) (or
 \(m_1m_2\) is a 2-letter word in \(M^*\) and the product of \(m_1\) and \(m_2\) in
 \(M\) is \(m\), then \(\pi_M(m_1m_2) = m\).
 
-An \emph{ordered semigroup} is a semigroup \(M\) equipped with a partial order 
-\(\leq\) that is compatible with the product: for every \(x, y, z \in M\) such that
-\(x \leq y\), we have that \(zx \leq zy\) and \(xz \leq yz\).  An \emph{ordered monoid} is an
-ordered semigroup that is a monoid. A morphism \( h:M\to N \) of ordered semigroups or monoids is a
-morphism in the sense defined above, with the additional property  \(m \leq m'\) implies
-\(h(m) \leq h(m')\) for every \(m, m' \in M\).  
+An \emph{ordered semigroup} is a semigroup \(M\) equipped with a partial order
+\(\leq\) that is compatible with the product: for every \(m, m', n \in M\) such that
+\(m \leq m'\), we have that \(mn \leq m'n\) and \(nm \leq nm'\).  An \emph{ordered monoid} is an
+ordered semigroup that is a monoid. A morphism \( \mu\colon M\to N \) of ordered
+semigroups or monoids is a morphism in the sense defined above, with the
+additional property \(m \leq m'\) implies \(\mu(m) \leq \mu(m')\) for every \(m, m' \in M\).
 
 We say that an ordered monoid \(M\) \emph{recognizes} a language
-\( L\subseteq A^*\) if if there is a morphism \(h \colon A^* \to M\) and a subset
-\(E \subseteq M\) such that \(L = h^{-1}(\upset E)\).
+\( L\subseteq A^*\) if if there is a morphism \(\mu \colon A^* \to M\) and a subset
+\(E \subseteq M\) such that \(L = \mu^{-1}(\upset E)\).
 
 \begin{remark}[Recognition by ordered vs.\ unordered monoids]
   Note that this notion of recognition is a stronger requirement than in the
@@ -423,7 +428,7 @@ require additionally that \(1_N \in \tau(1_M)\).
 \mypar{Varieties}
 
 A class of regular languages is a \emph{positive variety} if it is closed under
-union, intersection, inverse morphisms (from morphisms \(h\colon A^* \to B^*\)), and
+union, intersection, inverse morphisms (from morphisms \(\mu\colon A^* \to B^*\)), and
 quotient (the operation that maps a language \(L\) and a word \(u\) to
 \(\{v \mid uv \in L\}\), and symmetrically, the operation that maps to
 \(\{v \mid vu \in L\}\)).  We note that if \cV is a positive variety, then so are its
@@ -464,20 +469,20 @@ sequences \((m_i)_{i >0}\) and \((n_i)_{i >0}\) is itself convergent, and clearl
 %
 
 We say that an infinite sequence \(u=\{w_i\}_{i>0}\) of words in \(A^*\) is \emph{convergent} if for every
-morphism \(h\colon A^*\to M\), where \(M\) is a finite monoid, the sequence \( \{h(w_i)\}_{i>0}\) is convergent. Convergent sequences embody the idea of ``a
+morphism \(\mu\colon A^*\to M\), where \(M\) is a finite monoid, the sequence \( \{\mu(w_i)\}_{i>0}\) is convergent. Convergent sequences embody the idea of ``a
 sequence of words ultimately indistinguishable by finite monoids.''
 
 An obvious example of a convergent sequence of words is any ultimately constant sequence. A more interesting (and important) example is the sequence
 \[ \{w^{i!}\}_{i>0},\]
-where \(w\in A^*\).  If \( h\colon A^*\to M \) is any morphism into a finite monoid, and
-\(i > 0\) is large enough, then \(h(w^{i!}) = h(w)^{i!} = h(w)^\omega\), the unique
-idempotent power of \(h(w)\), hence
-\[\lim_i h(w^{i!}) = h(w)^{\omega}.\]
+where \(w\in A^*\).  If \( \mu\colon A^*\to M \) is any morphism into a finite monoid, and
+\(i > 0\) is large enough, then \(\mu(w^{i!}) = \mu(w)^{i!} = \mu(w)^\omega\), the unique
+idempotent power of \(\mu(w)\), hence
+\[\lim_i \mu(w^{i!}) = \mu(w)^{\omega}.\]
 
 We say that two convergent sequences  \(u = (u_1, u_2, \ldots)\) and  \(u' = (u'_1, u'_2, \ldots)\) are
 \emph{equivalent} if 
-\[ \lim_i h(u_i) = \lim_i h(u'_i) \]
-for all morphisms \(h\) from \(A^*\) into a finite monoid. 
+\[ \lim_i \mu(u_i) = \lim_i \mu(u'_i) \]
+for all morphisms \(\mu\) from \(A^*\) into a finite monoid. 
 
 \mypar{The free profinite monoid}
 
@@ -487,33 +492,33 @@ concatenation, i.e., with \(u = (u_1, u_2, \ldots)\) and
 \(v = (v_1, v_2, \ldots)\), the concatenation \(uv\) is
 \((u_1v_1, u_2v_2, \ldots)\).  Clearly, \(uv\) is convergent if \(u\) and \(v\) are.  This
 turns the set of convergent sequences into a monoid \( \tilde{A^*} \). If
-\( h\colon A^*\to M \) is a morphism into a finite monoid, then setting, for every
+\( \mu\colon A^*\to M \) is a morphism into a finite monoid, then setting, for every
 \(u \in \tilde{A^*}\),
-\[\tilde{h}(u) = \lim_i h(u_i) \]
+\[\tilde{\mu}(u) = \lim_i \mu(u_i) \]
 gives a morphism from \( \tilde{A^*} \) into \(M\).
 
 Equivalence of convergent sequences is a \emph{congruence} on  \( \tilde{A^*} \).  The quotient of  \( \tilde{A^*} \) by
 the equivalence relation is called the \emph{free profinite monoid} of \(A\) and is
 denoted \(\hat{A^*}\).  Its elements, that is, the equivalence classes of
-convergent sequences, are called  \emph{profinite words}. If \( h\colon A^*\to M \) is a 
-morphism into a finite monoid, then by definition, the morphism \(\tilde{h}\)
+convergent sequences, are called  \emph{profinite words}. If \( \mu\colon A^*\to M \) is a 
+morphism into a finite monoid, then by definition, the morphism \(\tilde{\mu}\)
 factors through\mcnote{Undefined, and we don't want to define it}
 the equivalence relation, and thus we obtain a morphism 
-\[\hat h\colon \hat{A^*}\to M.\] 
+\[\hat \mu\colon \hat{A^*}\to M.\] 
 Thus if  \(u = (u_1, u_2, \ldots)\) is a convergent sequence of words, we can define \( \lim_i u_i\) to 
 be the equivalence class of \( u \).  This gives us the following \emph{continuity} property: For every
-morphism \(h\colon A^*\to M,\) where \(M \) is finite,
-\[ \hat h(\lim_i u_i) = \lim_i \hat h(u_i).\]
+morphism \(\mu\colon A^*\to M,\) where \(M \) is finite,
+\[ \hat \mu(\lim_i u_i) = \lim_i \hat \mu(u_i).\]
 
-%Consider a morphism \(h\colon A^* \to M\) with \(M\) a finite monoid and \(u\) a
+%Consider a morphism \(\mu\colon A^* \to M\) with \(M\) a finite monoid and \(u\) a
 %profinite word.  Let \(v = (v_1, v_2, \ldots)\) be a representative of the equivalence
-%class \(u\).  By definition, \(h\) has a limit on \(v\), and further, that limit does
-%not depend on the choice of \(v\).  We write \(\hat{h}(u)\) for that limit.
-%Strikingly, \(\hat{h}\) can be shown to be a monoid morphism from \(\hat{A^*}\) to
+%class \(u\).  By definition, \(\mu\) has a limit on \(v\), and further, that limit does
+%not depend on the choice of \(v\).  We write \(\hat{\mu}(u)\) for that limit.
+%Strikingly, \(\hat{\mu}\) can be shown to be a monoid morphism from \(\hat{A^*}\) to
 %\(M\)~\cite{pin}.
 
 Everything that we do with profinite words will depend on these morphisms
-\( \hat h \).  This allows us to blur the distinction between convergent sequences
+\( \hat \mu \).  This allows us to blur the distinction between convergent sequences
 and their equivalence classes.  In particular, we will often say that a
 convergent sequence of words \emph{is} a profinite word.
 
@@ -522,28 +527,28 @@ convergent sequence of words \emph{is} a profinite word.
 The monoid \(A^*\) embeds in \(\hat{A^*}\) by mapping each \(w\in A^*\) to the sequence
 \( (w,w,\ldots)\). (For any two distinct words \(w,w'\), there is a morphism into a finite monoid
 that maps \(w\) and \(w'\) to different elements, so this map is indeed injective.) As we discussed above, if 
-\(u\in A^*\) and \( h\colon A^*\to M\) is a morphism into a finite monoid, then the sequence
-\[ v = (u^{i!})_{i>0} \] is convergent, and maps under \(\hat h\) to \(h(u)^{\omega}\). We thus denote \( v\) by \(u^{\omega}\), which
+\(u\in A^*\) and \( \mu\colon A^*\to M\) is a morphism into a finite monoid, then the sequence
+\[ v = (u^{i!})_{i>0} \] is convergent, and maps under \(\hat \mu\) to \(\mu(u)^{\omega}\). We thus denote \( v\) by \(u^{\omega}\), which
 gives us the equation
-\[ \hat h(u^{\omega}) = h(u)^{\omega}. \]  
+\[ \hat \mu(u^{\omega}) = \mu(u)^{\omega}. \]  
 This readily implies that \(u^\omega\) itself is idempotent:
 \(u^\omega = u^\omega u^\omega\).  We will abuse notation and write
 \(u^{\omega + 1}\) for \(uu^\omega\).
 
 \mypar{Convergent sequences of profinite words}
-The existence of \(\hat{h}\) for a morphism \(h\) naturally leads to extending the
+The existence of \(\hat{\mu}\) for a morphism \(\mu\) naturally leads to extending the
 notion of convergence to infinite sequences of \emph{profinite words}. We do not need to
 introduce new elements into our algebra to capture the limits of such sequences;  
 any convergent sequence of profinite words behaves the same, with respect to
 morphisms, as a single profinite word.  Let us make this more precise.  A sequence
 \((u_i)_{i > 0}\) of profinite words is \emph{convergent} if for every morphism
-\(h\colon A^* \to M\), with \(M\) a finite monoid, \((\hat{h}(u_i))_{i > 0}\) is
+\(\mu\colon A^* \to M\), with \(M\) a finite monoid, \((\hat{\mu}(u_i))_{i > 0}\) is
 ultimately constant. We then have 
 \begin{lemma} \label{prolimits}
 For every convergent sequence \((u_i)_{i > 0}\) of profinite words over \(A\), there
-exists \( v \in \hat{A^*}\) such that  for every morphism \(h\colon A^*\to M\) with \(M\) finite, 
+exists \( v \in \hat{A^*}\) such that  for every morphism \(\mu\colon A^*\to M\) with \(M\) finite, 
 we have
-\[ \hat h(v) = \lim_i \hat h(u_i).\]
+\[ \hat \mu(v) = \lim_i \hat \mu(u_i).\]
 \end{lemma}
 \hsnote[inline]{Proof here or in appendix?}
 \begin{proof}
@@ -560,13 +565,13 @@ allows us to extend morphisms from \(A^*\) into a free profinite monoid (over a 
 
 \begin{lemma} \label{prolimits}
 Let \(A,B\) be finite alphabets, and let
-\[h\colon A^*\to \hat{B}^*\]
+\[\mu\colon A^*\to \hat{B}^*\]
 be a morphism.  Then there is a unique morphism
-\[\hat{h}\colon \hat{A^*} \to \hat{B^*}\]
-such that \(\hat{h}(w) = h(w) \) for every \( w \in A^*\), and such that
-\(\hat{h}\) is continuous; that is, if \((u_i)_{i > 0}\) is a convergent sequence
-of profinite words over \(A\), then \((\hat{h}(u_i))_{i > 0}\) is convergent, and
-\[ \lim_i \hat{h}(u_i) = \hat{h}(\lim_i u_i).\]
+\[\hat{\mu}\colon \hat{A^*} \to \hat{B^*}\]
+such that \(\hat{\mu}(w) = \mu(w) \) for every \( w \in A^*\), and such that
+\(\hat{\mu}\) is continuous; that is, if \((u_i)_{i > 0}\) is a convergent sequence
+of profinite words over \(A\), then \((\hat{\mu}(u_i))_{i > 0}\) is convergent, and
+\[ \lim_i \hat{\mu}(u_i) = \hat{\mu}(\lim_i u_i).\]
 \end{lemma}
 \hsnote[inline]{Proof here or in appendix?}
 \begin{proof}
@@ -585,8 +590,8 @@ Every sequence of elements of \(\hat{A^*}\) has a convergent subsequence.
 \mypar{Inequalities}
 
 An ordered monoid \(M\) satisfies the \emph{profinite inequality} \(u \leq v\), for
-profinite words \(u, v\), if for each morphism \(h\colon A^* \to M\), one has
-\(\hat{h}(u) \leq \hat{h}(v)\).  In particular, if a monoid satisfies a given
+profinite words \(u, v\), if for each morphism \(\mu\colon A^* \to M\), one has
+\(\hat{\mu}(u) \leq \hat{\mu}(v)\).  In particular, if a monoid satisfies a given
 inequality, so do all of its quotients.  For a set \(S\) of profinite
 inequalities, we write \(\llbracket S \rrbracket\) for the set of ordered monoids
 that satisfy all the inequalities of \(S\).
@@ -597,8 +602,8 @@ inequalities~\cite{mpri}.  This latter set is precisely the set of profinite
 inequalities that are satisfied by \emph{all} the monoids in \bV.  Let us write
 \(u \leq_\bV v\) to indicate that every monoid of \bV satisfies \(u \leq v\).  Another way
 of wording Reiterman's theorem is thus to say that \(M \in \bV\) if, and only if,
-for every inequality \(u \leq_\bV v\) and every morphism \(h\colon A^* \to M\), one has
-\(\hat{h}(u) \leq \hat{h}(v)\).  Note that \(\leq_\bV\) is transitive, since the order of
+for every inequality \(u \leq_\bV v\) and every morphism \(\mu\colon A^* \to M\), one has
+\(\hat{\mu}(u) \leq \hat{\mu}(v)\).  Note that \(\leq_\bV\) is transitive, since the order of
 any ordered monoid is.
 
 We are now equipped to express the polynomial closure in purely algebraic
@@ -606,7 +611,7 @@ terms, a result due to Pin, Place, Zeitoun \cite{fixme}  (a
 self-contained proof is in the appendix as \Cref{thm:equations}):
 \begin{theorem}\label{thm:eqs}
   Let \bV be a variety of ordered monoids.  The following holds:
-  \[\polV = \llbracket x^{\omega + 1} \leq x^\omega y x^\omega, \quad\text{for any } x \leq_\bV y\rrbracket.\]
+  \[\polV = \llbracket u^{\omega + 1} \leq u^\omega v u^\omega, \quad\text{for any } u \leq_\bV v\rrbracket.\]
 \end{theorem}
 
 Finally, we note that if \(\bV \subseteq \bW\) are two varieties, then
@@ -618,14 +623,14 @@ any subvariety.
 \subsection{\bV_pairs}
 
 Consider a variety of ordered monoids \bV and a monoid \(M\).  With
-\(h \colon A^* \to M\) an arbitrary surjective morphism, the set of \emph{\bV_pairs}
+\(\mu \colon A^* \to M\) an arbitrary surjective morphism, the set of \emph{\bV_pairs}
 of \(M\) is:
 \begin{align}\label{eq:vpair}
-  \{(\hat{h}(u), \hat{h}(v)) \mid u, v \in \hat{A^*} \land u \leq_\bV v\}. 
+  \{(\hat{\mu}(u), \hat{\mu}(v)) \mid u, v \in \hat{A^*} \land u \leq_\bV v\}. 
 \end{align}
-Crucially, this set does not depend on the choice of \(h\) nor \(A\), as long as
-\(h\) is surjective~\cite{???}, and we will often consider \(h := \pi_M\), the
-canonical morphism of \(M\).  If \(h\) is not surjective, then the set induced by
+Crucially, this set does not depend on the choice of \(\mu\) nor \(A\), as long as
+\(\mu\) is surjective~\cite{???}, and we will often consider \(\mu := \pi_M\), the
+canonical morphism of \(M\).  If \(\mu\) is not surjective, then the set induced by
 \Cref{eq:vpair} is a \emph{subset} of all the \bV_pairs.  The set of \bV_pairs
 of a monoid \(M\) does not depend on whether \(M\) is ordered or what its order is.
 
@@ -651,63 +656,63 @@ Almeida and we include an elementary proof both for completeness and as a warm
 up to profinite methods:
 
 \begin{lemma}\label{one-hot-sep-eq-pairs}
-  Let \(\bV\) be a variety of ordered monoids.  Let \(h\colon A^* \to M\) be a
-  surjective morphism and \(x, y \in M\), for a monoid \(M\).  The pair
-  \((x, y)\) is a \bV_pair of \(M\) if, and only if, \(L_x = h^{-1}(x)\) is \emph{not}
-  \cV_separable from \(L_y = h^{-1}(y)\).
+  Let \(\bV\) be a variety of ordered monoids.  Let \(\mu\colon A^* \to M\) be a
+  surjective morphism and \(m, n \in M\), for a monoid \(M\).  The pair
+  \((m, m')\) is a \bV_pair of \(M\) if, and only if, \(L_m = \mu^{-1}(m)\) is \emph{not}
+  \cV_separable from \(L_{m'} = \mu^{-1}(m')\).
 \end{lemma}
 \begin{proof}
   \mypar{Left-to-right direction}
 
   Let \(u, v \in \hat{A^*}\) such that \(u \leq_\bV v\) and
-  \(\hat{h}(u) = x, \hat{h}(v) = y\).  Let \(K \in \cV\) such that
-  \(L_x \subseteq K\), we show that \(K\) contains a word of \(L_y\), so that no language of
-  \(\cV\) separates \(L_x\) from \(L_y\).
+  \(\hat{\mu}(u) = m, \hat{\mu}(v) = m'\).  Let \(K \in \cV\) such that
+  \(L_m \subseteq K\), we show that \(K\) contains a word of \(L_{m'}\), so that no language of
+  \(\cV\) separates \(L_m\) from \(L_{m'}\).
 
-  By hypothesis on \(K\), there is a surjective morphism \(g\colon A^* \to N\), with
-  \(N \in \bV\), and \(E \subseteq N\) such that \(K = g^{-1}(\upset E)\).  Let us write
+  By hypothesis on \(K\), there is a surjective morphism \(\nu\colon A^* \to N\), with
+  \(N \in \bV\), and \(E \subseteq N\) such that \(K = \nu^{-1}(\upset E)\).  Let us write
   \(u, v\) as convergent sequences \((u_i)_{i > 0}, (v_i)_{i > 0}\).  For any
-  \(n\) large enough, \(h(u_n) = x\), so that \(u_n \in L_x \subseteq K\).  This means that
-  \(g(u_n) \in \upset E\) and, ultimately, that \(\hat{g}(u) \in \upset E\).  Since
+  \(n\) large enough, \(\mu(u_n) = m\), so that \(u_n \in L_m \subseteq K\).  This means that
+  \(\nu(u_n) \in \upset E\) and, ultimately, that \(\hat{\nu}(u) \in \upset E\).  Since
   \(N \in \bV\), and \(u \leq_\bV v\), this entails that
-  \(\hat{g}(v) \in \upset E\).  However, for any \(n\) large enough, we have both that
-  \(h(v_n) = y\), so that \(v_n \in L_y\), and \(\hat{g}(v) = g(v_n)\), so that
-  \(v_n \in K \cap L_y\).
+  \(\hat{\nu}(v) \in \upset E\).  However, for any \(n\) large enough, we have both that
+  \(\mu(v_n) = m'\), so that \(v_n \in L_{m'}\), and \(\hat{\nu}(v) = \nu(v_n)\), so that
+  \(v_n \in K \cap L_{m'}\).
 
   \mypar{Right-to-left direction}
 
-  Assume \(L_x\) is not \cV_separable from \(L_y\).  We need to show that there are
-  \(u, v \in \hat{A^*}\) such that \(\hat{h}(u) = x, \hat{h}(v) = y\), and
+  Assume \(L_m\) is not \cV_separable from \(L_{m'}\).  We need to show that there are
+  \(u, v \in \hat{A^*}\) such that \(\hat{\mu}(u) = m, \hat{\mu}(v) = m'\), and
   \(u \leq_\bV v\).  To do so, we will look at all the possible ways a language that
-  contains \(L_x\) can be recognized by a monoid in \bV and extract from these an
-  infinite sequence of words from \(L_x\) and an infinite sequence of words from
-  \(L_y\) that we know should map to ordered elements in every monoid.
+  contains \(L_m\) can be recognized by a monoid in \bV and extract from these an
+  infinite sequence of words from \(L_m\) and an infinite sequence of words from
+  \(L_{m'}\) that we know should map to ordered elements in every monoid.
 
-  Let \(g_1, g_2, \ldots\) be an enumeration of all morphisms from \(A^*\) to a monoid of
-  \(\bV\) and write \(g_i \colon A^* \to M_i\).  Construct a family
-  \((h_i)_{i > 0}\) of morphisms, with
-  \(h_i\colon A^* \to M_1 \times \cdots \times M_i\), by setting \(h_1 = g_1\) and, for
-  \(i > 1\), letting \(h_i(w) = (h_{i-1}(w), g_i(w))\) for any \(w \in A^*\).  Note
+  Let \(\nu_1, \nu_2, \ldots\) be an enumeration of all morphisms from \(A^*\) to a monoid of
+  \(\bV\) and write \(\nu_i \colon A^* \to M_i\).  Construct a family
+  \((\mu_i)_{i > 0}\) of morphisms, with
+  \(\mu_i\colon A^* \to M_1 \times \cdots \times M_i\), by setting \(\mu_1 = \nu_1\) and, for
+  \(i > 1\), letting \(\mu_i(w) = (\mu_{i-1}(w), \nu_i(w))\) for any \(w \in A^*\).  Note
   \(M_1 \times \cdots \times M_i \in \cV\) and that its order is the product of the orders on
-  \(M_i\), so that if \(h_i(w) \leq h_i(w')\), then for any \(j \leq i\),
-  \(g_j(w) \leq g_j(w')\).
+  \(M_i\), so that if \(\mu_i(w) \leq \mu_i(w')\), then for any \(j \leq i\),
+  \(\nu_j(w) \leq \nu_j(w')\).
 
-  Since \(L_x\) is not \cV_separable from \(L_y\), for every \(i\) the set
-  \(\upset h_i(L_x) \cap h_i(L_y)\) is nonempty; let
-  \(u_i \in L_x, v_i \in L_y\) be such that \(h_i(u_i) \leq h_i(v_i)\).  Let
+  Since \(L_m\) is not \cV_separable from \(L_{m'}\), for every \(i\) the set
+  \(\upset \mu_i(L_m) \cap \mu_i(L_{m'})\) is nonempty; let
+  \(u_i \in L_m, v_i \in L_{m'}\) be such that \(\mu_i(u_i) \leq \mu_i(v_i)\).  Let
   \(u\) be a convergent subsequence of \((u_i)_{i > 0}\) and similarly \(v\) a
   convergent subsequence of \((v_i)_{i>0}\), such that the indices taken in the
   two sequences are the same for \(u\) and \(v\) (we are allowed to do that as a
-  consequence of compactness).  We clearly have that \(\hat{h}(u) = x\) and
-  \(\hat{h}(v) = y\).
+  consequence of compactness).  We clearly have that \(\hat{\mu}(u) = m\) and
+  \(\hat{\mu}(v) = m'\).
 
   We now show that \(u \leq_\bV v\) by going back to the definition.  Consider any
-  morphism from \(A^*\) to a monoid in \bV: it is \(g_i\) for some \(i\).  There is a
+  morphism from \(A^*\) to a monoid in \bV: it is \(\nu_i\) for some \(i\).  There is a
   \(j > i\) such that \(u_j\) appears in the sequence \(u\), \(v_j\) appears in the
-  sequence \(v\), and \(\hat{g_i}(u) = g_i(u_j)\) and
-  \(\hat{g_i}(v) = g_i(v_j)\).  Since \(h_j(u_j) \leq h_j(v_j)\) and \(i < j\), we have
-  that \(g_i(u_j) \leq g_i(u_j)\); consequently,
-  \(\hat{g_i}(u) \leq \hat{g_i}(v)\).  This concludes the proof.
+  sequence \(v\), and \(\hat{\nu_i}(u) = \nu_i(u_j)\) and
+  \(\hat{\nu_i}(v) = \nu_i(v_j)\).  Since \(\mu_j(u_j) \leq \mu_j(v_j)\) and \(i < j\), we have
+  that \(\nu_i(u_j) \leq \nu_i(u_j)\); consequently,
+  \(\hat{\nu_i}(u) \leq \hat{\nu_i}(v)\).  This concludes the proof.
 \end{proof}
 
 We say that \emph{\bV_pairs are computable} if there is an algorithm which,
@@ -723,22 +728,22 @@ implies:
   \Cref{one-hot-sep-eq-pairs}.
 
   For the other direction, consider \(L, L' \subseteq A^*\) two regular languages and
-  morphisms \(h\colon A^* \to M, h' \colon A^* \to M'\) such that there are sets
-  \(E, E'\) with \(L = h^{-1}(\upset E)\) and \(L' = h'^{-1}(\upset E')\).  We show
+  morphisms \(\mu\colon A^* \to M, h' \colon A^* \to M'\) such that there are sets
+  \(E, E'\) with \(L = \mu^{-1}(\upset E)\) and \(L' = h'^{-1}(\upset E')\).  We show
   that \(L\) is \cV_separable from \(L'\) if, and only if, for every
-  \(m \in \upset E\) and \(m' \in \upset E'\), the language \(h^{-1}(m)\) is \cV_separable
+  \(m \in \upset E\) and \(m' \in \upset E'\), the language \(\mu^{-1}(m)\) is \cV_separable
   from \(h'^{-1}(m')\).  This, together with \Cref{one-hot-sep-eq-pairs}, entails
   that \cV_separation is decidable if \bV_pairs are computable.
 
   Assume \(K \in \cV\) separates \(L\) from \(L'\), then certainly, for every
-  \(m \in \upset E\) and \(m' \in \upset E'\), \(K\) separates \(h^{-1}(m)\) from
+  \(m \in \upset E\) and \(m' \in \upset E'\), \(K\) separates \(\mu^{-1}(m)\) from
   \(h'^{-1}(m')\).  Conversely, if for any \(m \in \upset E\) and
   \(m' \in \upset E'\) there is a language \(K_{m,m'} \in \cV\) that separates
-  \(h^{-1}(m)\) from \(h'^{-1}(m')\), then
+  \(\mu^{-1}(m)\) from \(h'^{-1}(m')\), then
   \(K = \bigcup_{m\in \upset E} \bigcap_{m' \in \upset E'} K_{m, m'}\) separates
   \(L\) from \(L'\); indeed, \(\bigcap_{m' \in \upset E'} K_{m, m'}\) separates
-  \(h^{-1}(m)\) from every \(h'^{-1}(m')\), \(m' \in \upset E'\), which means that it
-  separates \(h^{-1}(m)\) from \(\bigcup_{m' \in \upset E'}h'^{-1}(m') = L'\).
+  \(\mu^{-1}(m)\) from every \(h'^{-1}(m')\), \(m' \in \upset E'\), which means that it
+  separates \(\mu^{-1}(m)\) from \(\bigcup_{m' \in \upset E'}h'^{-1}(m') = L'\).
   Consequently, \(K\) separates \(L\) from \(L'\).  Additionally, \(K\) is a finite
   union of finite intersections of languages in \cV, and since \cV is a positive
   variety, \(K \in \cV\).
@@ -756,12 +761,12 @@ following; we will not rely on this result.
 \end{proposition}
 \begin{proof}
   \Cref{thm:eqs} asserts that a monoid \(M\) is in \polV if, and only if, it
-  satisfies the inequalities \(x^{\omega + 1} \leq x^\omega y x^\omega\) for all
-  \(x \leq_\bV y\).  Note that this is indeed sufficient: we need not check
+  satisfies the inequalities \(u^{\omega + 1} \leq u^\omega v u^\omega\) for all
+  \(u \leq_\bV v\).  Note that this is indeed sufficient: we need not check
   \emph{every} inequality that holds in \polV, as the generating ones suffice.
   Satisfying these inequalities means, by definition, that
-  \(\hatpi_M(x^{\omega+1}) \leq \hatpi_M(x^\omega yx^\omega)\) for all
-  \(x \leq_\bV y\).  Equivalently, this means that
+  \(\hatpi_M(u^{\omega+1}) \leq \hatpi_M(u^\omega yx^\omega)\) for all
+  \(u \leq_\bV v\).  Equivalently, this means that
   \(mm^\omega \leq m^\omega m' m^\omega\) for any \bV_pair \((m, m')\) of \(M\).  Provided that
   \bV_pairs are computable, this latter property can thus be tested.
 \end{proof}
@@ -895,9 +900,9 @@ appendix):
 
 We will also rely on a profinite version of the classical factorization forest
 theorem of Simon:
+\def\hatmu{\hat{\mu}}%
 \begin{theorem}\label{forest}
-  \def\hath{\hat{h}}%
-  Let \(h \colon A^* \to M\) be a morphism with \(M\) a finite monoid.  There is a
+  Let \(\mu \colon A^* \to M\) be a morphism with \(M\) a finite monoid.  There is a
   function \(d \colon \hat{A^*} \to \{0, 1, \ldots, 3|M|\}\) called the
   \emph{decomposition depth} such that for any \(u \in \hat{A^*}\):
   \begin{compactitem}
@@ -908,7 +913,7 @@ theorem of Simon:
     \item \(u = u_1u_2\), in which case we say that
       \(u\) has binary type;
     \item \(u = u_1 u' u_2\) for some \(u' \in \hat{A^*}\) with
-      \(\hath(u_1) = \hath(u') = \hath(u_2) = \hath(u)\) an idempotent of \(M\), in
+      \(\hatmu(u_1) = \hatmu(u') = \hatmu(u_2) = \hatmu(u)\) an idempotent of \(M\), in
       which case we say that \(u\) has idempotent type.
     \end{compactitem}
   \end{compactitem}
@@ -919,10 +924,10 @@ theorem of Simon:
   factorization forest theorem~\cite{Simon90} (see also Colcombet's
   survey~\cite[Chap.~18]{DBLP:books/ems/21/Colcombet21}).  In Simon's theorem,
   words \(u\) with idempotent type can be further written \(u=u_1 \cdots u_n\) with
-  \(h(u) = h(u_1) = \cdots = h(u_n)\) an idempotent of \(M\).  To recover the types
+  \(\mu(u) = \mu(u_1) = \cdots = \mu(u_n)\) an idempotent of \(M\).  To recover the types
   listed in the present theorem, we simply see the case \(n=2\) as a binary type,
   and when \(n>2\), we set \(u' := u_2\cdots u_{n-1}\), since
-  \(h(u') = h(u_2)\cdots h(u_{n-1}) = h(u) \) by idempotency.
+  \(\mu(u') = \mu(u_2)\cdots \mu(u_{n-1}) = \mu(u) \) by idempotency.
 
   \proofcase{General case} We extend the aforementioned function \(\delta\) into a
   function \(d\) for profinite words.  For any \(u \in \hat{A^*}\) we set
@@ -950,12 +955,12 @@ theorem of Simon:
     idempotent type and that their images in \(M\) are equal to the same
     idempotent \(e\in M\).  For every \(i\), we can write
     \(u_i = u_{i,1}u'_iu_{i,2}\) with \(\delta(u_{i,1}), \delta(u_{i,2}) <k\), and
-    \(h(u_{i,1}) = h(u'_i) = h(u_{i,2}) = e\).  Letting \(u_1\) (\resp \(u_2\),
+    \(\mu(u_{i,1}) = \mu(u'_i) = \mu(u_{i,2}) = e\).  Letting \(u_1\) (\resp \(u_2\),
     \(u'\)) be the limit of \((u_{i,1})_{i \geq 0}\) (\resp
     \((u_{i,2})_{i \geq 0}\), \((u'_i)_{i \geq 0}\)), concludes the case since
     \(d(u_1), d(u_2) <k\) and \(u=u_1u'u_2\) by continuity of the product.  It
-    stands as well, by continuity of \(h\), that
-    \(\hat{h}(u_1) = \hat{h}(u') = \hat{f}h(u_2) = \hat{h}(u) = e\).\qedhere
+    stands as well, by continuity of \(\mu\), that
+    \(\hatmu(u_1) = \hatmu(u') = \hatmu(u_2) = \hatmu(u) = e\).\qedhere
   \end{compactitem}
 \end{proof}
 
@@ -1040,7 +1045,7 @@ directions.
 A natural strategy is to start with the trivial relational expansion, the one
 with \(\rho(m) = \{m\}\), and to \emph{add} elements to \(\rho(m)\), iteratively, so that
 we reach \polV_stability --- we simply need to ensure that if we add an element
-\(x\) to \(\rho(m)\), we have that \((m, x)\) is a \polV_pair.
+\(m'\) to \(\rho(m)\), we have that \((m, m')\) is a \polV_pair.
 
 The most natural inductive definition is as follows.  Let \(\eta\colon M\to M\) be the
 identity, and for every \(m \in M\), define \(\rho_0(m) = \{m\}\) and set
@@ -1641,8 +1646,8 @@ base monoid).  This latter property can be worded as a property of the graph
 itself:
 \begin{lemma}\label{lem:tightness}
   We say that a subset \(G \subseteq M \times M\) is \emph{\polV_tight} if for
-  every \bV_pair \((m, y)\) of \(M\) with \(m^2 = m\) and for every \((m, x), (m, z) \in
-  G\), we have that \((m, xyz) \in G\).
+  every \bV_pair \((m, n)\) of \(M\) with \(m^2 = m\) and for every \((m, m'), (m, m'') \in
+  G\), we have that \((m, m'nm'') \in G\).
 
   Consider the sequence of relational expansions \(M_0, M_1, \ldots\) of \(M\) defined
   earlier.  If there is an \(i \geq 0\) such that the graph \(G\) of \(M_i\) is \polV_tight,
@@ -1947,64 +1952,64 @@ The main statement is now proved as follows:
 \section{Technical (but simple) profinite lemmas}
 
 \begin{lemma}\label{liftpro}
-  Every morphism \(h \colon A^* \to \hat{B^*}\) can be extended in a unique way to a
-  uniformly continuous morphism \(\hat{h} \colon \hat{A^*} \to \hat{B^*}\).
+  Every morphism \(\mu \colon A^* \to \hat{B^*}\) can be extended in a unique way to a
+  uniformly continuous morphism \(\hat{\mu} \colon \hat{A^*} \to \hat{B^*}\).
 \end{lemma}
 \begin{proof}
-  We first show that \(h\) is uniformly continuous and appeal to a standard result
-  in metric space theory to conclude that \(h\) can be uniquely extended to a
-  uniformly continuous function \(\hat{h}\colon \hat{A^*} \to \hat{B^*}\).
+  We first show that \(\mu\) is uniformly continuous and appeal to a standard result
+  in metric space theory to conclude that \(\mu\) can be uniquely extended to a
+  uniformly continuous function \(\hat{\mu}\colon \hat{A^*} \to \hat{B^*}\).
 
   We rely on the definition of the profinite monoid as a metric space, see,
   e.g., \cite{mpri}.  Let us call \(d\) the profinite distance.  We show that
-  \(h\) is a \emph{metric map}, implying that it is uniform continuous, i.e., we
+  \(\mu\) is a \emph{metric map}, implying that it is uniform continuous, i.e., we
   show that for every \(u,v\in A^*\):
-  \[ d(h(u), h(v)) \leq d(u,v). \]
+  \[ d(\mu(u), \mu(v)) \leq d(u,v). \]
 
-  We start by proving this assuming that the image of \(h\) is in \(B^*\).  For any
-  monoid \(M\), if \(\rho\colon B^* \to M\) separates \(h(u)\) and \(h(v)\) then
-  \(\rho\circ h\) separates \(u\) and \(v\).  Consequently, any monoid that separates
-  \(h(u)\) and \(h(v)\) separates \(u\) and \(v\), and since this is true of the
-  smallest such monoid, we have \(d(h(u), h(v)) \leq d(u, v)\).
+  We start by proving this assuming that the image of \(\mu\) is in \(B^*\).  For any
+  monoid \(M\), if \(\rho\colon B^* \to M\) separates \(\mu(u)\) and \(\mu(v)\) then
+  \(\rho\circ \mu\) separates \(u\) and \(v\).  Consequently, any monoid that separates
+  \(\mu(u)\) and \(\mu(v)\) separates \(u\) and \(v\), and since this is true of the
+  smallest such monoid, we have \(d(\mu(u), \mu(v)) \leq d(u, v)\).
 
 
-  We now prove that \(h\) is a metric map in full generality, by exploding \(h\)
+  We now prove that \(\mu\) is a metric map in full generality, by exploding \(\mu\)
   into an infinite sequence of maps into \(B^*\).  Write
-  \(h(a) = (a_i)_{i\geq0} \in \hat{B^*}\) for any \(a \in A\) and define the morphisms
-  \(h_i\colon A^* \to B^*\) by setting \(h_i(a) = a_i\) for all \(a \in A\), implying that
-  \((h_i(a))_{i\geq0}\) tends to \(h(a)\) for any \(a \in A\).  Since \(h_i\) and
-  \(h\) are morphisms and since concatenation is uniformly continuous
-  (see, e.g., \cite[Prop.~X.2.9]{pin}), \((h_i(w))_{i\geq0}\) tends to \(h(w)\) for any word
+  \(\mu(a) = (a_i)_{i\geq0} \in \hat{B^*}\) for any \(a \in A\) and define the morphisms
+  \(\mu_i\colon A^* \to B^*\) by setting \(\mu_i(a) = a_i\) for all \(a \in A\), implying that
+  \((\mu_i(a))_{i\geq0}\) tends to \(\mu(a)\) for any \(a \in A\).  Since \(\mu_i\) and
+  \(\mu\) are morphisms and since concatenation is uniformly continuous
+  (see, e.g., \cite[Prop.~X.2.9]{pin}), \((\mu_i(w))_{i\geq0}\) tends to \(\mu(w)\) for any word
   \(w \in A^*\).
   
   Consider now two words \(u \neq v\in A^*\), so that \(d(u,v) >0\).  Since
-  \(d(h(w), h_i(w))\) tends to \(0\) for any \(w \in A^*\), there is an
-  \(i \geq 0\) such that \(d(h(u), h_i(u)) \leq d(u,v)\) and
-  \(d(h(v), h_i(v)) \leq d(u,v)\).  Additionally, since \(h_i\) is a metric map, we
-  have that \(d(h_i(u), h_i(v))\leq d(u,v)\).  Relying on the ultrametric triangular
+  \(d(\mu(w), \mu_i(w))\) tends to \(0\) for any \(w \in A^*\), there is an
+  \(i \geq 0\) such that \(d(\mu(u), \mu_i(u)) \leq d(u,v)\) and
+  \(d(\mu(v), \mu_i(v)) \leq d(u,v)\).  Additionally, since \(\mu_i\) is a metric map, we
+  have that \(d(\mu_i(u), \mu_i(v))\leq d(u,v)\).  Relying on the ultrametric triangular
   inequality of \(d\), we obtain:
   \begin{align*}
-    d(h(u), h(v)) & \leq \max\{ d(h(u), h_i(u)), \, d(h_i(u), h_i(v)),\\ & \hspace{1.5cm} d(h_i(v), h(v)) \}\\
+    d(\mu(u), \mu(v)) & \leq \max\{ d(\mu(u), \mu_i(u)), \, d(\mu_i(u), \mu_i(v)),\\ & \hspace{1.5cm} d(\mu_i(v), \mu(v)) \}\\
                   & \leq d(u,v).
   \end{align*}
 
-  Finally, we show that \(\hat{h}\) is indeed morphism.  Let
+  Finally, we show that \(\hat{\mu}\) is indeed morphism.  Let
   \(u,v \in \hat{A^*}\), with \(u = (u_i)_{i\geq 0}\) and
-  \(v = (v_i)_{i\geq 0}\).  Since \(h\) is a morphism on finite words,
-  \(h(u_iv_i) = h(u_i)h(v_i)\) for every \(i\geq 0\).  The continuity of \(h\) and of the
-  concatenation entails that \(h(uv)=h(u)h(v)\).
+  \(v = (v_i)_{i\geq 0}\).  Since \(\mu\) is a morphism on finite words,
+  \(\mu(u_iv_i) = \mu(u_i)\mu(v_i)\) for every \(i\geq 0\).  The continuity of \(\mu\) and of the
+  concatenation entails that \(\mu(uv)=\mu(u)\mu(v)\).
 \end{proof}
 
 \begin{lemma}\label{promow}
-  Let \(h\colon \hat{A^*} \to \hat{B^*}\) be a continuous morphism and
-  \(u \leq_\bV v\) an inequality.  Then \(h(u) \leq_\bV h(v)\).
+  Let \(\mu\colon \hat{A^*} \to \hat{B^*}\) be a continuous morphism and
+  \(u \leq_\bV v\) an inequality.  Then \(\mu(u) \leq_\bV \mu(v)\).
 \end{lemma}
 \begin{proof}
   Let \(\rho\colon \hat{B^*} \rightarrow M\) be a morphism into a finite ordered monoid
-  \((M, \leq)\) in \(\bV\).  We have that \(\rho \circ h\) is a morphism from
+  \((M, \leq)\) in \(\bV\).  We have that \(\rho \circ \mu\) is a morphism from
   \(A^*\) to \(M\).  By definition of a \bV_pair,
-  \(\rho(h(u)) \leq \rho(h(v))\).  This is true for any morphism \(\rho\), and so
-  \(h(u) \leq_\bV h(v)\) by definition.
+  \(\rho(\mu(u)) \leq \rho(\mu(v))\).  This is true for any morphism \(\rho\), and so
+  \(\mu(u) \leq_\bV \mu(v)\) by definition.
 \end{proof}
 
 \end{document}
