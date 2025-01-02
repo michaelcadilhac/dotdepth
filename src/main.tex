@@ -331,6 +331,9 @@ questions.
 
 \section{Preliminaries}\label{sec:prelims}
 
+We assume familiarity with basic automata theory, including the definitions of
+alphabet, word, language, and regular language.
+
 \subsection{Sets, languages} 
  
 We will manipulate partially ordered sets \((M, \leq)\) and, with
@@ -380,10 +383,11 @@ semigroups such that \(\mu(mm') = \mu(m)\mu(m')\) for every \(m, m' \in M\).  It
 
 A language \(L \subseteq A^*\) is \emph{recognized} by a monoid \(M\) if there is a morphism
 \(\mu \colon A^* \to M\) and a subset \(E \subseteq M\) such that
-\(L = \mu^{-1}(E)\).  A language is \emph{regular} if it is recognized by some
-finite monoid.\mcnote[inline]{I had assumed ``regular'' to be known by the
-  reader, hence I used it in the previous section.  Should we word this as a
-  characterization (with iff)?}
+\(L = \mu^{-1}(E)\).  A language is regular if, and only if, it is recognized by
+some finite monoid.  This is effective: Given a finite automaton, one can
+compute a morphism \(\mu\colon A^* \to M\) and a set \(E\) such that
+\(\mu^{-1}(E)\) is the language of the automaton.  However, the monoid \(M\) may be
+exponentially larger than the automaton.
 
 We will often rely on the surjective
 morphism \(\pi_M \colon M^* \to M\), for any monoid \(M\) (or
@@ -412,7 +416,10 @@ We say that an ordered monoid \(M\) \emph{recognizes} a language
   this \(M\) does not recognize this language in the ordered sense. Observe that
   the monoid \(\{0,1\}\) does recognize \(A^*aA^*\) in the ordered sense if we
   change the order to \( 1\leq 0\), or to the trivial order in which 0 and 1 are
-  incomparable.
+  incomparable.  Note additionally that every finite monoid can be seen as an
+  ordered monoid with the trivial order \(m \leq m'\) if, and only if, \(m\) and
+  \(m'\) are equal.  This shows that a language is regular if, and only if, it is
+  recognized by some ordered monoid.
 \end{remark}
 
 Finally, we introduce a classical generalization of morphisms.  A
@@ -658,9 +665,9 @@ up to profinite methods:
 
 \begin{lemma}\label{one-hot-sep-eq-pairs}
   Let \(\bV\) be a variety of ordered monoids.  Let \(\mu\colon A^* \to M\) be a
-  surjective morphism and \(m, n \in M\), for a monoid \(M\).  The pair
-  \((m, m')\) is a \bV_pair of \(M\) if, and only if, \(L_m = \mu^{-1}(m)\) is \emph{not}
-  \cV_separable from \(L_{m'} = \mu^{-1}(m')\).
+  surjective morphism and \(m, n \in M\), for a monoid \(M\).\mcnote{Why surj?}  The
+  pair \((m, m')\) is a \bV_pair of \(M\) if, and only if, \(L_m = \mu^{-1}(m)\) is
+  \emph{not} \cV_separable from \(L_{m'} = \mu^{-1}(m')\).
 \end{lemma}
 \begin{proof}
   \mypar{Left-to-right direction}
@@ -948,19 +955,23 @@ theorem of Simon:
   \item \emph{There are infinitely many \(u_i\)'s with binary type.} By extraction
     of a subsequence, we can assume that all \(u_i\)'s are of binary type.  For
     every \(i\) we can thus write \(u_i = u_{i,1}u_{i,2}\) with
-    \(\delta(u_{i,1}), \delta(u_{i,2}) <k\).  With \(u_1\) (\resp \(u_2\)) the limit of
-    \((u_{i,1})_{i\geq 0}\) (\resp \((u_{i,2})_{i \geq 0}\)), this concludes the case
-    since \(d(u_1), d(u_2) <k\) and \(u=u_1u_2\) by continuity of the product.
+    \(\delta(u_{i,1}), \delta(u_{i,2}) <k\).  By extracting a further subsequence of
+    \((u_i)_{i\geq 0}\), we can assume that both \((u_{i,1})_{i \geq 0}\) and
+    \((u_{i,2})_{i \geq 0}\) are convergent, and we write \(u_1\) and \(u_2\) for their
+    limits, respectively.  This concludes the case since \(d(u_1), d(u_2) <k\) and
+    \(u=u_1u_2\) by continuity of the product.
   \item \emph{There are infinitely many \(u_i\)'s with idempotent type.} By
     extraction of a subsequence, we can assume that all \(u_i\)'s are of
     idempotent type and that their images in \(M\) are equal to the same
     idempotent \(e\in M\).  For every \(i\), we can write
     \(u_i = u_{i,1}u'_iu_{i,2}\) with \(\delta(u_{i,1}), \delta(u_{i,2}) <k\), and
-    \(\mu(u_{i,1}) = \mu(u'_i) = \mu(u_{i,2}) = e\).  Letting \(u_1\) (\resp \(u_2\),
-    \(u'\)) be the limit of \((u_{i,1})_{i \geq 0}\) (\resp
-    \((u_{i,2})_{i \geq 0}\), \((u'_i)_{i \geq 0}\)), concludes the case since
-    \(d(u_1), d(u_2) <k\) and \(u=u_1u'u_2\) by continuity of the product.  It
-    stands as well, by continuity of \(\mu\), that
+    \(\mu(u_{i,1}) = \mu(u'_i) = \mu(u_{i,2}) = e\).  By extracting a further
+    subsequence of \((u_i)_{i\geq 0}\), we can assume that
+    \((u_{i,1})_{i \geq 0}\), \((u_i')_{i \geq 0}\), and \((u_{i,2})_{i\geq 0}\) are all
+    convergent, and we write \(u_1\), \(u'\), and \(u_2\) for their limits,
+    respectively.  This concludes the case since \(d(u_1), d(u_2) <k\) and
+    \(u=u_1u'u_2\) by continuity of the product.  It stands as well, by continuity
+    of \(\mu\), that
     \(\hatmu(u_1) = \hatmu(u') = \hatmu(u_2) = \hatmu(u) = e\).\qedhere
   \end{compactitem}
 \end{proof}
