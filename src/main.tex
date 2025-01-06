@@ -1,4 +1,4 @@
-\RequirePackage[OT1]{fontenc}
+\RequirePackage[T1]{fontenc}
 \documentclass[conference]{IEEEtran}
 
 \IEEEoverridecommandlockouts
@@ -91,7 +91,7 @@ Lille, France}
 
 \begin{abstract}
   We show that for any \(i > 0\), it is decidable, given a regular language,
-  whether it is expressible in the \(\Sigma_i\) fragment of first-order logic FO[\(<\)].
+  whether it is expressible in the \(\Sigma_i[<]\) fragment of first-order logic FO[\(<\)].
   This settles a question open since the 1970s.  Our main technical result
   relies on the notion of \emph{polynomial closure} of a class of languages: we
   show that if a class of regular languages with some closure properties
@@ -215,9 +215,10 @@ in prefix form:
 The resulting sentence consists of three blocks of alternating existential and
 universal quantifiers --- in this instance the `blocks' each consist of a single
 quantifier --- beginning with an existential quantifier. So the language is
-defined by a $\Sigma_3$ sentence: \(\Sigma\) to indicate that it starts with an existential
-quantifier block, \(3\) for the number of quantifier blocks.  We will also say
-that the language itself is in $\Sigma_3.$
+defined by a $\Sigma_3[<]$ sentence: \(\Sigma\) to indicate that it starts with an
+existential quantifier block, \(3\) for the number of quantifier blocks, \(<\) as
+this is the only predicate on positions used.  We will also say that the
+language itself is in $\Sigma_3[<].$
 
 Can our previous formula be ``improved'' under that metric?  The astute reader
 may have realized that the language defined can be reworded as ``the string
@@ -226,11 +227,11 @@ contains an \(a\) and ends either with \(a\) or \(c\);'' this can be written as:
   (\exists x)(\exists y)(\forall z)[\la(x)] \; \land \; \bigl[(\la(y) \lor \lc(y)) \land [\neg(y < z)]\bigr].
 \end{align*}
 The prefix contains only two blocks of alternating quantifiers, beginning with
-an existential quantifier: thus the language is in \(\Sigma_2\).  We note that this
+an existential quantifier: thus the language is in \(\Sigma_2[<]\).  We note that this
 complexity measure is conjectured to be equal to the minimal depth of an
 equivalent Boolean circuit~\cite{...}, and that depth is tied to the speed at
 which the circuit can be evaluated~\cite{str94} --- this conjecture is known to
-hold up to \(\Sigma_2\)~\cite{bcpz22}.  It is thus of crucial importance to find
+hold up to \(\Sigma_2[<]\)~\cite{bcpz22}.  It is thus of crucial importance to find
 \emph{what is the minimal number of alternations required to define a given
   language}.
 
@@ -243,26 +244,26 @@ finer-grained question: can the minimal number of alternations be computed?  We
 provide a positive answer to that question.
 
 To state our main technical theorem, we will work with an equivalent formulation
-of the languages in each \(\Sigma_i\), that is, the languages definable by a sentence
+of the languages in each \(\Sigma_i[<]\), that is, the languages definable by a sentence
 in prefix form starting with \(\exists\) and alternating between quantifier types at
 most \(i-1\) times. The only quantifier-free sentences are equivalent to $\top$
-(always true) and $\bot$ (always false), hence \(\Sigma_0\) consists of the two languages
+(always true) and $\bot$ (always false), hence \(\Sigma_0[<]\) consists of the two languages
 \(\emptyset\) and \(A^*\).  To go higher in the hierarchy, it turns out that a simple
 operation suffices: the \emph{polynomial closure}. For \cV a class of languages,
 let \(\pol(\cV)\) be the set of languages that are finite unions of languages of
 the form \(L_0a_1L_1 \cdots a_nL_n\), where each \(a_i\) is a letter of \(A\) and each
-\(L_i\) a language of \cV.  Writing \(\Pi_i\) for the \emph{dual} of
-\(\Sigma_i\), that is, the set of complements of languages in \(\Sigma_i\), Pin and
+\(L_i\) a language of \cV.  Writing \(\Pi_i[<]\) for the \emph{dual} of
+\(\Sigma_i[<]\), that is, the set of complements of languages in \(\Sigma_i[<]\), Pin and
 Weil~\cite{??} showed that that:
-\[\Sigma_i = \pol(\Pi_{i-1}).\]
+\[\Sigma_i[<] = \pol(\Pi_{i-1}[<]).\]
 \hsnote[inline]{Wrote in Pin and Weil because they state this result explicitly. But THEY cite Thomas and Perrin-Pin as the source. I think Pin-Perrin might be right.}
 
-Our previous example language can be seen to be in \(\Sigma_2\) using this
+Our previous example language can be seen to be in \(\Sigma_2[<]\) using this
 language-theoretic construction as follows.  First, \(\{\eps\}\), the language
 that only contains the empty word, is the complement of
-\(A^*aA^* \cup A^*bA^* \cup A^*cA^*\), so it is in \(\Pi_1\).  Second, the language of words
+\(A^*aA^* \cup A^*bA^* \cup A^*cA^*\), so it is in \(\Pi_1[<]\).  Second, the language of words
 that contain an \(a\) and end either in \(a\) or \(c\) is
-\(A^*a\{\eps\} \cup A^*aA^*c\{\eps\}\), hence it is in \(\Sigma_2\).
+\(A^*a\{\eps\} \cup A^*aA^*c\{\eps\}\), hence it is in \(\Sigma_2[<]\).
 
 The precise statement of our main theorem requires three ingredients:
 \begin{compactitem}
@@ -287,8 +288,8 @@ We show:
   decidable, then so is \(\pol(\cV)\)_separation.
 \end{theorem}
 
-Since \(\Sigma_0\)_separation is trivially decidable and the decidability of
-\(\Pi_i\)_separation is equivalent to that of \(\Sigma_i\)_separation, this readily implies
+Since \(\Sigma_0[<]\)_separation is trivially decidable and the decidability of
+\(\Pi_i[<]\)_separation is equivalent to that of \(\Sigma_i[<]\)_separation, this readily implies
 the decidability of separation and membership for each level of the alternation
 hierarchy of first-order logic.
 
@@ -312,7 +313,7 @@ are more algebraic in flavor:
   terms, this can be worded as: the block product of the aperiodic monoids with
   any variety \(\bV\) is decidable whenever \(\bV\) is.
 \item A careful analysis of our proof reveals that the complexity of
-  \(\Sigma_i\)_separation is in EXPTIME (in the size of the monoid that recognizes the
+  \(\Sigma_i[<]\)_separation is in EXPTIME (in the size of the monoid that recognizes the
   given regular languages).  We propose a conjecture that has been empirically
   tested that would entail that our algorithm is PTIME.
 \end{compactitem}
@@ -390,7 +391,8 @@ A language \(L \subseteq A^*\) is \emph{recognized} by a monoid \(M\) if there i
 some finite monoid.  This is effective: Given a finite automaton, one can
 compute a morphism \(\mu\colon A^* \to M\) and a set \(E\) such that
 \(\mu^{-1}(E)\) is the language of the automaton.  However, the monoid \(M\) may be
-exponentially larger than the automaton.
+exponentially larger than the automaton: we stress that all our complexity
+results assume that the morphism (hence the monoid) is provided as input.
 
 We will often rely on the surjective
 morphism \(\pi_M \colon M^* \to M\), for any monoid \(M\) (or
@@ -732,29 +734,40 @@ implies:
 
 \begin{corollary}\label{sep-is-pairs}
   Let \(\bV\) be a variety of ordered monoids.  The problem of \(\cV\)_separation is
-  decidable if, and only if, \(\bV\)_pairs are computable.
+  decidable if, and only if, \(\bV\)_pairs are computable.  Moreover, the two
+  problems are polytime-reducible to one another.
 \end{corollary}
 \begin{proof}
   The left-to-right direction is an immediate consequence of
   \Cref{one-hot-sep-eq-pairs}.
 
-  For the other direction, consider \(L, L' \subseteq A^*\) two regular languages and
-  morphisms \(\mu\colon A^* \to M, h' \colon A^* \to M'\) such that there are sets
-  \(E, E'\) with \(L = \mu^{-1}(\upset E)\) and \(L' = h'^{-1}(\upset E')\).  We show
-  that \(L\) is \cV_separable from \(L'\) if, and only if, for every
-  \(m \in \upset E\) and \(m' \in \upset E'\), the language \(\mu^{-1}(m)\) is \cV_separable
-  from \(h'^{-1}(m')\).  This, together with \Cref{one-hot-sep-eq-pairs}, entails
-  that \cV_separation is decidable if \bV_pairs are computable.
+  For the other direction, consider \(L, L' \subseteq A^*\) two regular languages.  First,
+  we note that we can assume that \(L\) and \(L'\) are recognized by the same
+  surjective morphism.  Indeed, let
+  \(\mu\colon A^* \to M, \mu' \colon A^* \to M'\) be surjective morphisms such that there
+  are sets \(E, E'\) with \(L = \mu^{-1}(\upset E)\) and
+  \(L' = \mu'^{-1}(\upset E')\).  We can construct the surjective morphism
+  \(\theta\colon A^* \to M \times M'\) by letting
+  \(\theta(a) = (\mu(a), \mu'(a))\) for any \(a \in A\), and then
+  \(L = \theta^{-1}(\upset E \times M')\) and \(L' = \theta^{-1}(M \times \upset E')\).
+
+  Thus, we assume that \(L, L'\) are recognized by the surjective morphism
+  \(\mu\colon A^* \to M\), so that \(L = \mu^{-1}(\upset E)\) and
+  \(L' = \mu^{-1}(\upset E')\).  We show that \(L\) is \cV_separable from \(L'\) if, and
+  only if, for every \(m \in \upset E\) and \(m' \in \upset E'\), the language
+  \(\mu^{-1}(m)\) is \cV_separable from \(\mu^{-1}(m')\).  This, together with
+  \Cref{one-hot-sep-eq-pairs}, entails that \cV_separation is decidable if
+  \bV_pairs are computable.
 
   Assume \(K \in \cV\) separates \(L\) from \(L'\), then certainly, for every
   \(m \in \upset E\) and \(m' \in \upset E'\), \(K\) separates \(\mu^{-1}(m)\) from
-  \(h'^{-1}(m')\).  Conversely, if for any \(m \in \upset E\) and
+  \(\mu^{-1}(m')\).  Conversely, if for any \(m \in \upset E\) and
   \(m' \in \upset E'\) there is a language \(K_{m,m'} \in \cV\) that separates
-  \(\mu^{-1}(m)\) from \(h'^{-1}(m')\), then
+  \(\mu^{-1}(m)\) from \(\mu^{-1}(m')\), then
   \(K = \bigcup_{m\in \upset E} \bigcap_{m' \in \upset E'} K_{m, m'}\) separates
   \(L\) from \(L'\); indeed, \(\bigcap_{m' \in \upset E'} K_{m, m'}\) separates
-  \(\mu^{-1}(m)\) from every \(h'^{-1}(m')\), \(m' \in \upset E'\), which means that it
-  separates \(\mu^{-1}(m)\) from \(\bigcup_{m' \in \upset E'}h'^{-1}(m') = L'\).
+  \(\mu^{-1}(m)\) from every \(\mu^{-1}(m')\), \(m' \in \upset E'\), which means that it
+  separates \(\mu^{-1}(m)\) from \(\bigcup_{m' \in \upset E'}\mu^{-1}(m') = L'\).
   Consequently, \(K\) separates \(L\) from \(L'\).  Additionally, \(K\) is a finite
   union of finite intersections of languages in \cV, and since \cV is a positive
   variety, \(K \in \cV\).
@@ -1608,15 +1621,15 @@ We are now ready to prove the correctness lemma:
 \subsection{The algorithm}
 
 To compute the \polV_pairs of a monoid \(M\), we can compute each relational
-expansion \(M_i^1\) one after the other, which is doable assuming we can compute
-\bV_pairs (recall that \(M_i^1\) is \(M_i\) with possibly a neutral element added to
-ensure it is a monoid).  Once we reach \(K_{i-1} = K_i\), we have that
-\(M_i^1 = M_\infty\) (\Cref{stabilization}).  Since \(M_\infty\) is \polV_stable
-(\Cref{minfisstable}) --- hence \polV_complete (\Cref{lem:completeness}) --- and
-\polV_correct (\Cref{thm:correctness}), its graph is exactly the set of
-\polV_pairs of \(M\).  As an algorithm, we obtain the following.  Therein,
-\(Exp\) takes the role of the successive expansions \(M_0^1, M_1^1, \ldots\) and
-\(MaxElts\) is used for \(K_0, K_1, \ldots\)
+expansion \(M_i^1\) one after the other (recall that \(M_i^1\) is \(M_i\) with
+possibly a neutral element added to ensure it is a monoid).  These relational
+expansions can be computed provided that \bV_pairs are computable.  Once we
+reach \(K_{i-1} = K_i\), we have that \(M_i^1 = M_\infty\) (\Cref{stabilization}).  Since
+\(M_\infty\) is \polV_stable (\Cref{minfisstable}) --- hence \polV_complete
+(\Cref{lem:completeness}) --- and \polV_correct (\Cref{thm:correctness}), its
+graph is exactly the set of \polV_pairs of \(M\).  As an algorithm, we obtain the
+following.  Therein, \(Exp\) takes the role of the successive expansions
+\(M_0^1, M_1^1, \ldots\) and \(MaxElts\) is used for \(K_0, K_1, \ldots\)
 
 \begin{algorithm}
   \caption{
@@ -1649,7 +1662,22 @@ ensure it is a monoid).  Once we reach \(K_{i-1} = K_i\), we have that
   \end{algorithmic}
 \end{algorithm}
 
-\subsection{Early exits}
+\begin{theorem}
+  If \bV_pairs are computable in time \(c_\bV(n)\) with \(c_\bV(n) \geq n\), then
+  \polcV_pairs are computable in time \(O(c_\bV(2^{O(n)}))\).
+\end{theorem}
+\begin{proof}
+  Consider one turn of the main loop of \Cref{algorithm}.  Note that
+  \(|Exp| \in O(2^n)\).  The internal loop at line~\ref{ln:iterE} takes time
+  \(n^2\), while the loop at line~\ref{ln:iterV} is taken \(n^2\times 2^{2n}\) times,
+  each time requiring to call the algorithm for \bV_pairs.  All in all,
+  lines~\ref{ln:nonidem} to~\ref{ln:endloop} take time \(O(c_\cV(2^{O(n)}))\),
+  since \(c_\bV\) is at least linear.  As was shown in the proof of
+  \Cref{stabilization}, the set \(\downset MaxElts\) always grows, hence the main
+  loop can be taken at most \(O(2^n)\), showing the claim.
+\end{proof}
+
+\subsection{Tightness: Early exit and a conjecture}
 
 The halting condition of the previous algorithm is the one provided by
 \Cref{stabilization}.  A different condition is to test that \(Exp\) itself is
@@ -1696,34 +1724,126 @@ itself:
 
   This set \(P\) is also the graph of the construction presented in
   \Cref{sec:difficulty} and it is computable in polynomial time given the monoid
-  \(M\), provided that computing \bV_pairs is also doable in polynomial time.  We
+  \(M\), provided that computing \bV_pairs is also polynomial time.  We
   conjecture:
 
-\begin{conjecture}
-  For any variety of ordered monoid \bV and any monoid \(M\), one of the
-  expansions \(M_0, M_1, \ldots\) has a \polV_tight graph.  Consequently, if \bV_pairs are
-  computable in polynomial time, so are \polV_pairs.
-\end{conjecture}
-
-\noindent{\normalfont\textbf{\Cref{rem:tightness} (continued).}}
-This conjecture is supported by experimentation on XXX randomly created monoids,
-using \(\bV = \Sigma_0, \Sigma_1, \Sigma_2, \ldots\), until the computation of pairs at
-\(\Sigma_n\) results in the same pairs at \(\Sigma_{n+1}\).  We note that for XXX\% of these
-monoids, \(M_1\) itself has a \polV_tight graph.  In only YY examples was it
-required to compute \(M_2\) in order to obtain a \polV_tight graph.  Since
-computing the graph of \(M_1\) is doable in polynomial time, provided \bV_pairs
-are computable in polynomial time, this means that in XXX\% of our tests, one
-can check the conjecture in polynomial time, and thus return the set of
-\polV_pairs in polynomial time.
-
+  \begin{conjecture}
+    For any variety of ordered monoid \bV and any monoid \(M\), one of the
+    expansions \(M_0, M_1, \ldots\) has a \polV_tight graph.  Consequently, if
+    \bV_pairs are computable in polynomial time, so are \polV_pairs.
+  \end{conjecture}
+% This conjecture is supported by experimentation on XXX randomly created monoids,
+% using \(\bV = \Sigma_0, \Sigma_1, \Sigma_2, \ldots\), until the computation of pairs at
+% \(\Sigma_n\) results in the same pairs at \(\Sigma_{n+1}\).  We note that for XXX\% of these
+% monoids, \(M_1\) itself has a \polV_tight graph.  In only YY examples was it
+% required to compute \(M_2\) in order to obtain a \polV_tight graph.  Since
+% computing the graph of \(M_1\) is doable in polynomial time, provided \bV_pairs
+% are computable in polynomial time, this means that in XXX\% of our tests, one
+% can check the conjecture in polynomial time, and thus return the set of
+% \polV_pairs in polynomial time.
 \end{remark}
 
 \section{Applications \& corollaries}\label{sec:cor}
 
-\mcnote[inline]{To write.}
+\def\rdots{\rotatebox[origin=l]{29}{$\scriptscriptstyle\ldots\mathstrut$}}
 
+\begin{corollary}\label{sigmaisep}
+  For any \(i \geq 0\), \(\Sigma_i[<]\)_separation is decidable in time
+  \(2^{2^{\rdots^{2^{O(n)}}}}\) where the tower of exponentials is of length \(i\).
+\end{corollary}
+\begin{proof}
+  For \(i = 0\), \(\Sigma_0[<]\)_separation amounts to deciding whether, for given
+  regular languages \(L, L'\), we either have \(L = \emptyset\) or \(L' = \emptyset\).  This is
+  decidable in time \(O(n)\).  For \(i > 0\), this is shown by induction using
+  \Cref{thm:sigmapi} and \Cref{lem:cpx}, noting that the \(\Pi_i[<]\)_pairs are
+  simply the reverse of the \(\Sigma_i[<]\)_pairs.
+\end{proof}
+
+More generally, we have:
+\begin{corollary}
+  Let \(\cV\) be a positive variety of regular languages.  The \emph{concatenation
+    hierarchy} over \cV is defined by setting the base level as \(\cV\) and the
+  \(i\)-th level as the polynomial closure of the Boolean closure of the level
+  \(i-1\).  If \cV_separation is decidable, then separation is decidable for each
+  level of the hierarchy.  This is the case, in particular, for \(\cV = \cG\), the
+  group languages.
+\end{corollary}
+\begin{proof}
+  We note that the \(i\)-th level can alternatively be defined as the polynomial
+  closure of the \emph{dual} of the level \(i - 1\) \cite{pz}, and that the pairs
+  for the dual of a variety can be obtained by swapping the pairs of a variety
+  (\((m, n)\) becomes \((n, m)\)).  Also, \cG_separation is decidable by a result of
+  \cite{....}.
+\end{proof}
+
+\begin{corollary}
+  There is an algorithm that decides, given a regular language \(L\), whether
+  \(L\) is FO-definable, in which case it can produce a \(\Sigma_i[<]\) formula for it
+  with smallest possible \(i\).  The algorithm has complexity
+  \(2^{2^{\rdots^{2^{O(n)}}}}\) where the tower of exponentials is of length
+  \(n\).  
+\end{corollary}
+\begin{proof}
+  This is immediate from \Cref{sigmaisep} and the fact that if \(L\) is
+  FO-definable, then there is a formula for \(L\) of quantifier depth bounded by
+  the size of its recognizing monoid. 
+\end{proof}
+
+\begin{corollary}
+  If \Cref{conj:tight} holds, then the problems of \Cref{sigmaisep} and
+  \Cref{findi} are solvable in polynomial time.  Further, FO[<]_separability is
+  also polynomial time.
+\end{corollary}
+\begin{proof}
+  The first part is immediate.  As for FO[<]_separability, note that
+  \Cref{conj:tight} implies that there is a function that takes a set of pairs
+  \(E\) of a monoid \(M\), and produces another set of pairs \(E'\), such that for any
+  variety \cV, if \(E\) were the \cV_pairs of \(M\), then \(E'\) is the \polV_pairs of
+  \(M\).  In particular, this means that for any \(i \geq 0\), if the
+  \(\Sigma_i[<]\)_pairs of \(M\) are the same as the \(\Sigma_{i+1}\)_pairs, then the set of
+  pairs is the same for any \(\Sigma_j\), \(j \geq i\).  Since the sets of pairs only shrink
+  in size from \(\Sigma_i[<]\) to \(\Sigma_{i+1}[<]\), this means that for any
+  \(i, j > |M|^2\) the \(\Sigma_i[<]\)_pairs and the \(\Sigma_j[<]\)_pairs are the same.
+  Assuming \Cref{conj:tight}, we can thus compute \emph{all} the
+  \(\Sigma_i[<]\)_pairs, for all \(i \geq 0\), in polynomial time, and thus decide if an
+  FO-formula of \emph{any} quantifier depth separates two given languages
+  (following the proof of \Cref{septopairs}).
+\end{proof}
 
 \section{Conclusion and perspectives}\label{sec:conc}
+
+\mypar{Boolean closures}
+
+We leave open whether membership is decidable for the
+Boolean closure of \(\Sigma_i[<]\).  Intuitively, long sequences of Boolean connectors
+will need to be expressed with long chains of \bV_pairs, and bounding the length
+of these chains is key for decidability.  We conjecture:
+\begin{conjecture}
+  For any positive variety \cV of regular languages, if \cV_separation is
+  decidable, then membership to the Boolean closure of \cV is decidable.
+\end{conjecture}
+
+\mypar{FO with other predicates}
+
+Common extensions of FO revolve around equipping first-order logic with
+additional predicates on positions to express more languages.  The logic
+FO[arb], for instance, allows \emph{any} predicate (e.g., \(x = y \times z\)), while
+FO[<, +1, mod] only enriches FO[<] with predicates \(x = y + 1\) and
+\(x = 0 \mod p\), for any constant \(p\).  A striking fact, conjectured by
+McNaughton in the 1960s~\cite{...} and showed by Straubing~\cite{...}, is that
+the regular languages of FO[arb] are precisely the languages expressible in
+FO[<, +1, mod].  Techniques of \cite{...} translate the decidability of the
+\mcnote{membership?  sep?} alternation hierarchy \(\Sigma_i[<]\) to the alternation
+hierarchy \(\Sigma_i[<, +1, \text{mod}]\), but leaves open the decidability for
+\(\Sigma_i[\text{mod}]\).  If the requirement of ``variety'' were relaxed to
+``quotienting algebra'' in our main result, then a result of Place and
+Zeitoun~\cite{Separation and covering for group based concatenation hierarchies}
+would entail:
+\begin{conjecture}
+  Separation for \(\Sigma_i[\text{mod}]\) is decidable.
+\end{conjecture}
+
+
 
 \mcnote[inline]{To write.}
 
