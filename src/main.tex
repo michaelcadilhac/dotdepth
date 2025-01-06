@@ -255,7 +255,9 @@ the form \(L_0a_1L_1 \cdots a_nL_n\), where each \(a_i\) is a letter of \(A\) an
 \(L_i\) a language of \cV.  Writing \(\Pi_i[<]\) for the \emph{dual} of
 \(\Sigma_i[<]\), that is, the set of complements of languages in \(\Sigma_i[<]\), Pin and
 Weil~\cite{??} showed that that:
-\[\Sigma_i[<] = \pol(\Pi_{i-1}[<]).\]
+\begin{theorem}\label{thm:sigmapi}
+  \[\Sigma_i[<] = \pol(\Pi_{i-1}[<]).\]
+\end{theorem}
 \hsnote[inline]{Wrote in Pin and Weil because they state this result explicitly. But THEY cite Thomas and Perrin-Pin as the source. I think Pin-Perrin might be right.}
 
 Our previous example language can be seen to be in \(\Sigma_2[<]\) using this
@@ -1642,11 +1644,11 @@ following.  Therein, \(Exp\) takes the role of the successive expansions
     \State $Exp \gets \{ (m, \{m\}) \mid m \in M\}$ \Comment{\(Exp = M_0 = M_0^1\)}
     \State $MaxElts \gets Exp$ \Comment{\(MaxElts = K_0\)}
     \Repeat
-    \State $NewExp \leftarrow \{ (m, E) \in Exp \mid m^2 \neq m\}$
+    \State $NewExp \leftarrow \{ (m, E) \in Exp \mid m^2 \neq m\}$\label{ln:nonidem}
     \ForAll{$(m, E) \in Exp$ with \(m^2 = m\)}
     \State $E' \gets E$
-    \ForAll{$((m, E), (m', F))$ \bV_pair of $Exp$}
-    \ForAll{$\alpha, \beta \in E$}
+    \ForAll{$((m, E), (m', F))$ \bV_pair of $Exp$}\label{ln:iterV}
+    \ForAll{$\alpha, \beta \in E$}\label{ln:iterE}
     \State $E' \gets E' \cup \{\alpha m' \beta\}$
     \EndFor
     \EndFor
@@ -1656,18 +1658,18 @@ following.  Therein, \(Exp\) takes the role of the successive expansions
     \State $Exp \gets \langle NewExp \rangle^1$
     \State $MaxElts \gets \{ (m, T) \in Exp \mid \mbox{}$
     \State \qquad\quad $(\forall T' \neq T)[(m, T') \in Exp \Rightarrow T \not\subseteq T']\}$
-    \Until{$OldMaxElts = MaxElts$}
+    \Until{$OldMaxElts = MaxElts$}\label{ln:endloop}
     \State \textbf{return} $\{(m, m') \mid (\exists E)[(m, E) \in Exp \land m' \in E]\}$
     \EndProcedure
   \end{algorithmic}
 \end{algorithm}
 
-\begin{theorem}
+\begin{theorem}\label{thm:cpx}
   If \bV_pairs are computable in time \(c_\bV(n)\) with \(c_\bV(n) \geq n\), then
   \polcV_pairs are computable in time \(O(c_\bV(2^{O(n)}))\).
 \end{theorem}
 \begin{proof}
-  Consider one turn of the main loop of \Cref{algorithm}.  Note that
+  Consider one turn of the main loop of Algorithm~1.  Note that
   \(|Exp| \in O(2^n)\).  The internal loop at line~\ref{ln:iterE} takes time
   \(n^2\), while the loop at line~\ref{ln:iterV} is taken \(n^2\times 2^{2n}\) times,
   each time requiring to call the algorithm for \bV_pairs.  All in all,
@@ -1727,7 +1729,7 @@ itself:
   \(M\), provided that computing \bV_pairs is also polynomial time.  We
   conjecture:
 
-  \begin{conjecture}
+  \begin{conjecture}\label{conj:tight}
     For any variety of ordered monoid \bV and any monoid \(M\), one of the
     expansions \(M_0, M_1, \ldots\) has a \polV_tight graph.  Consequently, if
     \bV_pairs are computable in polynomial time, so are \polV_pairs.
@@ -1755,7 +1757,7 @@ itself:
   For \(i = 0\), \(\Sigma_0[<]\)_separation amounts to deciding whether, for given
   regular languages \(L, L'\), we either have \(L = \emptyset\) or \(L' = \emptyset\).  This is
   decidable in time \(O(n)\).  For \(i > 0\), this is shown by induction using
-  \Cref{thm:sigmapi} and \Cref{lem:cpx}, noting that the \(\Pi_i[<]\)_pairs are
+  \Cref{thm:sigmapi} and \Cref{thm:cpx}, noting that the \(\Pi_i[<]\)_pairs are
   simply the reverse of the \(\Sigma_i[<]\)_pairs.
 \end{proof}
 
@@ -1776,7 +1778,7 @@ More generally, we have:
   \cite{....}.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{findi}
   There is an algorithm that decides, given a regular language \(L\), whether
   \(L\) is FO-definable, in which case it can produce a \(\Sigma_i[<]\) formula for it
   with smallest possible \(i\).  The algorithm has complexity
@@ -1807,7 +1809,7 @@ More generally, we have:
   Assuming \Cref{conj:tight}, we can thus compute \emph{all} the
   \(\Sigma_i[<]\)_pairs, for all \(i \geq 0\), in polynomial time, and thus decide if an
   FO-formula of \emph{any} quantifier depth separates two given languages
-  (following the proof of \Cref{septopairs}).
+  (following the proof of \Cref{sep-is-pairs}).
 \end{proof}
 
 \section{Conclusion and perspectives}\label{sec:conc}
