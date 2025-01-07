@@ -351,12 +351,12 @@ compute a morphism \(\mu\colon A^* \to M\) and a set \(E\) such that
 exponentially larger than the automaton: we stress that all our complexity
 results assume that the morphism (hence the monoid) is provided as input.
 
-We will often rely on the surjective
-morphism \(\pi_M \colon M^* \to M\), for any monoid \(M\) (or
-\(\pi_M \colon M^+ \to M\) when \(M\) is a semigroup): this is the \emph{canonical
-  morphism} of \(M\), which simply evaluates the product in \(M\).  For instance, if
-\(m_1m_2\) is a 2-letter word in \(M^*\) and the product of \(m_1\) and \(m_2\) in
-\(M\) is \(m\), then \(\pi_M(m_1m_2) = m\).
+We will often see a monoid \(M\) as an alphabet and consider words in \(M^*\).  As a
+prime example, we will rely on the surjective morphism
+\(\pi_M \colon M^* \to M\), for any monoid \(M\) (or \(\pi_M \colon M^+ \to M\) when
+\(M\) is a semigroup): this is the \emph{canonical morphism} of \(M\), which simply
+evaluates the product in \(M\).  For instance, if \(m_1m_2\) is a 2-letter word in
+\(M^*\) and the product of \(m_1\) and \(m_2\) in \(M\) is \(m\), then \(\pi_M(m_1m_2) = m\).
 
 An \emph{ordered semigroup} is a semigroup \(M\) equipped with a partial order
 \(\leq\) that is compatible with the product: for every \(m, m', n \in M\) such that
@@ -592,17 +592,22 @@ any subvariety.
 
 \subsection{\bV_pairs}
 
-Consider a variety of ordered monoids \bV and a monoid \(M\).  With
-\(\mu \colon A^* \to M\) an arbitrary surjective morphism, the set of \emph{\bV_pairs}
-of \(M\) is:
-\begin{align}\label{eq:vpair}
-  \{(\hat{\mu}(u), \hat{\mu}(v)) \mid u, v \in \hat{A^*} \land u \leq_\bV v\}. 
-\end{align}
-Crucially, this set does not depend on the choice of \(\mu\) nor \(A\), as long as
-\(\mu\) is surjective~\cite{???}, and we will often consider \(\mu := \pi_M\), the
-canonical morphism of \(M\).  If \(\mu\) is not surjective, then the set induced by
-\Cref{eq:vpair} is a \emph{subset} of all the \bV_pairs.  The set of \bV_pairs
-of a monoid \(M\) does not depend on whether \(M\) is ordered or what its order is.
+Consider a variety of ordered monoids \bV and a monoid \(M\).  The set of
+\emph{\bV_pairs} of \(M\) is:
+\[\{(\hat{\pi_M}(u), \hat{\pi_M}(v)) \mid u, v \in \hat{M^*} \land u \leq_\bV v\}. \]
+
+Note that this set does not depend on whether \(M\) is ordered or what its order
+is.  Crucially, this set would be the same if we were to use, instead of
+\(\pi_M\), any other surjective morphism:
+\begin{lemma}\label{lem:pairsurj}
+  For any surjective morphism \(\mu\colon A^* \to M\), the set
+  \begin{align}
+    \{(\hat{\mu}(u), \hat{\mu}(v)) \mid u, v \in \hat{M^*} \land u \leq_\bV v\}\label{eq:p}
+  \end{align}
+  is the set
+  of \bV_pairs of \(M\).  If \(\mu\) is not surjective, then the set induced by
+  \Cref{eq:p} is a \emph{subset} of all the \bV_pairs.
+\end{lemma}
 
 When considering a \bV_pair \((m, m')\), we will call \emph{witnesses} a pair of
 profinite words \(u \leq_\bV v\) with \(m = \hatpi_M(u)\) and
@@ -627,17 +632,17 @@ up to profinite methods:
 
 \begin{lemma}\label{one-hot-sep-eq-pairs}
   Let \(\bV\) be a variety of ordered monoids.  Let \(\mu\colon A^* \to M\) be a
-  surjective morphism and \(m, n \in M\), for a monoid \(M\).\mcnote{Why surj?}  The
-  pair \((m, m')\) is a \bV_pair of \(M\) if, and only if, \(L_m = \mu^{-1}(m)\) is
+  surjective morphism and \(m, n \in M\), for a monoid \(M\).  The pair
+  \((m, m')\) is a \bV_pair of \(M\) if, and only if, \(L_m = \mu^{-1}(m)\) is
   \emph{not} \cV_separable from \(L_{m'} = \mu^{-1}(m')\).
 \end{lemma}
 \begin{proof}
   \mypar{Left-to-right direction}
 
   Let \(u, v \in \hat{A^*}\) such that \(u \leq_\bV v\) and
-  \(\hat{\mu}(u) = m, \hat{\mu}(v) = m'\).  Let \(K \in \cV\) such that
-  \(L_m \subseteq K\), we show that \(K\) contains a word of \(L_{m'}\), so that no language of
-  \(\cV\) separates \(L_m\) from \(L_{m'}\).
+  \(\hat{\mu}(u) = m, \hat{\mu}(v) = m'\) --- they exist by \Cref{lem:pairsurj}.  Let
+  \(K \in \cV\) such that \(L_m \subseteq K\), we show that \(K\) contains a word of
+  \(L_{m'}\), so that no language of \(\cV\) separates \(L_m\) from \(L_{m'}\).
 
   By hypothesis on \(K\), there is a surjective morphism \(\nu\colon A^* \to N\), with
   \(N \in \bV\), and \(E \subseteq N\) such that \(K = \nu^{-1}(\upset E)\).  Let us write
@@ -1281,10 +1286,11 @@ The goal of this section is to show:
 \end{proof}
 
 The main statement of the forthcoming \Cref{correctness} is that for every
-\(x \in M_i\), we can find a profinite word \(\tau_i(x)\) whose image through \(\hatpil\)
-is the same as \(x\), such that for every \(m \in \pir(x)\), there is a profinite word
-\(u_m\) that maps to \(m\) through \(\hatpil\), and \(\tau_i(x) \leq_\polV u_m\).  This
-immediately entails that \((\pil(x), m)\) is a \polV_pair of \(M\).  
+\(x \in M_i\), we can find a profinite word \(\tau_i(x)\) whose image through
+\(\hatpil\) is the same as \(x\), such that for every \(m \in \pir(x)\), there is a
+profinite word \(u_m\) that maps to \(m\) through \(\hatpil\), and
+\(\tau_i(x) \leq_\polV u_m\).  This immediately entails that \((\pil(x), m)\) is a
+\polV_pair of \(M\), by \Cref{lem:pairsurj}.
 
 \subsection{Burst and Lift}\label{sec:burstlift}
 
@@ -1413,9 +1419,13 @@ We are now ready to prove the correctness lemma:
   For any \(i \geq 0\), any \(u \in \hat{K_i^+}\), and any
   \(m \in \pir(\hattl_i(u))\), there is a profinite word
   \(u_m \in \hat{M_0^+}\), such that \(\hatpil(u_m) = m\) and
-  \(\tau_i(u) \leq_\polV u_m\).  Applying \(\hatpil\) on both sides of the latter inequality
-  shows that for any \(u \in \hat{K_i^+}\) and any \(m \in \pir(\hattl_i(u))\),
-  \((\hatpil(u), m)\) is a \polV_pair of \(M\).
+  \(\tau_i(u) \leq_\polV u_m\).
+  \mcnote[inline]{This used to have this part, but it's a repeat of what is said
+    at the beginning of the section, and is distracting here:
+    Applying \(\hatpil\) on both sides of the latter
+  inequality and relying on \Cref{lem:pairsurj}, this shows that for any
+  \(u \in \hat{K_i^+}\) and any \(m \in \pir(\hattl_i(u))\), \((\hatpil(u), m)\) is a
+  \polV_pair of \(M\).}
 \end{lemma}
 \begin{proof}
   We first argue, in a standard self-contained argument, that it is
