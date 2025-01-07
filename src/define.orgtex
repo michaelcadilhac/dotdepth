@@ -255,6 +255,54 @@
   \def\dual(#1){\widetilde{#1}}
   \def\hat#1{\widehat{#1}}
   \defmath\eps{\varepsilon}
+
+  \DeclareRobustCommand*\uell{{\mathpalette\@uell\relax}}
+  \newcommand*\@uell[2]{
+    % We need to adjust the width of \uell to be the same as \ell
+    \setbox0=\hbox{$#1\ell$}
+    \setbox1=\hbox{\rotatebox{10}{$#1\ell$}}
+    \dimen0=\wd0 \advance\dimen0 by -\wd1 \divide\dimen0 by 2
+    \mathord{\lower 0.1ex \hbox{\kern\dimen0\unhbox1\kern\dimen0}}
+  }
+
+  \def\pol{\mathrm{Pol}}
+  \def\polcV{{\ensuremath{\pol(\cV)}}\xspace}
+  \def\polV{{\ensuremath{\pol(\bV)}}\xspace}
+  \def\bar{\overline}
+  \def\@hp{\hat{\pi}}
+  \def\@hpu_#1{\hat{\pi_{#1}}}
+  \def\hatpi{\@ifnextchar_\@hpu\@hp}
+
+  \def\pil{\pi_\uell}
+  \def\hatpil{\hat{\pil}}
+
+  \def\pir{\pi_{\mathrm{r}}}
+  \def\hatpir{\hat{\pir}}
+
+  \def\tl{\mathord{\vartriangleright}}
+  \def\hattl{\hat{\tl}}
+
+  \def\hateta{\hat{\eta}}
+  \def\hatrho{\hat{\rho}}
+
+  \newcommand*\sq{\mathbin{\vcenter{\hbox{\rule{1.1ex}{.8ex}}}}}
+
+
+  \setlength{\ULdepth}{1.8pt}
+  \contourlength{0.8pt}
+
+  \newcommand{\myuline}[1]{%
+    \uline{\phantom{#1}}%
+    \llap{\contour{white}{#1}}%
+  }
+
+  \def\proofcase#1{\noindent\myuline{\emph{\(\,\sq\)~#1.}}\quad}
+
+  \def\lift{\mathsf{lift}}
+  \def\burst{\mathsf{burst}}
+  \def\downset{\mathord{\downarrow}}
+  \def\upset{\mathord{\uparrow}}
+  \def\relto{\xrightarrow{\scriptscriptstyle \triangle}}
   \let\saved@lim=\lim
   \def\my@lim{{\textstyle\saved@lim}\,}
   \def\my@limu_#1{{\textstyle\saved@lim_#1}\,}
