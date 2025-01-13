@@ -393,12 +393,17 @@ require additionally that \(1_N \in \tau(1_M)\).
 
 \mypar{Varieties}
 
-A class of regular languages is a \emph{positive variety} if it is closed under
-union, intersection, inverse morphisms (from morphisms \(\mu\colon A^* \to B^*\)), and
-quotient (the operation that maps a language \(L\) and a word \(u\) to
-\(\{v \mid uv \in L\}\), and symmetrically, the operation that maps to
-\(\{v \mid vu \in L\}\)).  We note that if \cV is a positive variety, then so are its
-dual \(\{\overline{L} \mid L \in \cV\}\) and its polynomial closure
+A class of regular languages is a \emph{positive variety}%
+\footnote{%
+  Formally, a variety maps alphabets to languages over that alphabet.  As is
+  standard, we elect to sidestep the resulting notational burden by considering
+  varieties themselves to be sets of languages.  This has no impact on our
+  results and their proofs.}  %
+if it is closed under union, intersection, inverse morphisms (from morphisms
+\(\mu\colon A^* \to B^*\)), and quotient (the operation that maps a language
+\(L\) and a word \(u\) to \(\{v \mid uv \in L\}\), and symmetrically, the operation that
+maps to \(\{v \mid vu \in L\}\)).  We note that if \cV is a positive variety, then so
+are its dual \(\{\overline{L} \mid L \in \cV\}\) and its polynomial closure
 \(\pol(\cV)\)~\cite{pin,zeitoun?}.
 
 A class of ordered finite monoids is a \emph{variety (of ordered monoids)} if it is
@@ -528,9 +533,11 @@ word.
 
 
 \mcnote{Introduce continuity, but beforehand, check that the uses of
-  ``continuous'' are correct throughout.}
-We will repeatedly rely on two additional properties of convergence in \(\hat{A^*}\), given in the next two lemmas.  The first 
-allows us to extend morphisms from \(A^*\) into a free profinite monoid (over a possibly different alphabet) to continuous morphisms on \(\hat{A^*}\):
+  ``continuous'' are correct throughout.}  We will repeatedly rely on two
+additional properties of convergence in \(\hat{A^*}\), given in the next two
+lemmas.  The first allows us to extend morphisms from \(A^*\) into a free
+profinite monoid (over a possibly different alphabet) to continuous morphisms on
+\(\hat{A^*}\):
 
 \begin{lemma} \label{liftpro}
   Let \(A,B\) be finite alphabets, and let
@@ -760,28 +767,32 @@ implies:
   variety, \(K \in \cV\).
 \end{proof}
 
-Finally, we wish to emphasize the fact that separation is qualitatively harder
-than membership in our context.  Recall that our main goal will be to show
-\Cref{thm:main}, that is, if \cV_separation is decidable, then so is
-\polcV_separation.  A simpler property, already used by \cite{pz14}, is the
-following; we will not rely on this result.
-\hsnote[inline]{If space is tight, axe this proof}
-\begin{proposition}
-  Let \(\bV\) be a variety of ordered monoids.  If \bV_pairs are computable, or,
-  equivalently, if \cV_separation is decidable, then \polcV_membership is
+\begin{remark}
+  Let us emphasize the fact that separation is qualitatively harder than
+  membership in our context.  Recall that our main goal will be to show
+  \Cref{thm:main}, that is, if \cV_separation is decidable, then so is
+  \polcV_separation.  A simpler property, already used by \cite{pz14}, is the
+  following, which can be readily proved using \Cref{thm:eqs} and
+  \Cref{sep-is-pairs}: if \cV_separation is decidable, then \polcV_membership is
   decidable.
-\end{proposition}
-\begin{proof}
-  \Cref{thm:eqs} asserts that a monoid \(M\) is in \polV if, and only if, it
-  satisfies the inequalities \(u^{\omega + 1} \leq u^\omega v u^\omega\) for all
-  \(u \leq_\bV v\).  Note that this is indeed sufficient: we need not check
-  \emph{every} inequality that holds in \polV, as the generating ones suffice.
-  Satisfying these inequalities means, by definition, that
-  \(\hatpi_M(u^{\omega+1}) \leq \hatpi_M(u^\omega yx^\omega)\) for all
-  \(u \leq_\bV v\).  Equivalently, this means that
-  \(mm^\omega \leq m^\omega m' m^\omega\) for any \bV_pair \((m, m')\) of \(M\).  Provided that
-  \bV_pairs are computable, this latter property can thus be tested.
-\end{proof}
+\end{remark}
+
+% Finally, 
+% \begin{proposition}
+%   Let \(\bV\) be a variety of ordered monoids.  If \bV_pairs are computable, or,
+%   equivalently, 
+% \end{proposition}
+% \begin{proof}
+%   \Cref{thm:eqs} asserts that a monoid \(M\) is in \polV if, and only if, it
+%   satisfies the inequalities \(u^{\omega + 1} \leq u^\omega v u^\omega\) for all
+%   \(u \leq_\bV v\).  Note that this is indeed sufficient: we need not check
+%   \emph{every} inequality that holds in \polV, as the generating ones suffice.
+%   Satisfying these inequalities means, by definition, that
+%   \(\hatpi_M(u^{\omega+1}) \leq \hatpi_M(u^\omega yx^\omega)\) for all
+%   \(u \leq_\bV v\).  Equivalently, this means that
+%   \(mm^\omega \leq m^\omega m' m^\omega\) for any \bV_pair \((m, m')\) of \(M\).  Provided that
+%   \bV_pairs are computable, this latter property can thus be tested.
+% \end{proof}
 
 \section{Main theorem and structure of the proof}\label{sec:mainthm}
 
@@ -1799,9 +1810,9 @@ itself:
 \begin{remark}
   Two concatenation hierarchies are extensively studied in the literature.  The
   first one was mentioned in the introduction: it is defined by setting
-  \(\cV = \{\emptyset, A^*\}\), and it turns out that
+  \(\cV := \{\emptyset, A^*\}\), and it turns out that
   \(\ch_{i+{1 \over 2}}(\cV)\) is \(\Sigma_i[<]\).  The other one is defined by setting
-  \(\cV = \cG\), the variety of \emph{group languages}, that is, languages
+  \(\cV := \cG\), the variety of \emph{group languages}, that is, languages
   recognized by groups.  We note that separability for \cV, in both cases, can
   be done in polynomial time: this is trivial for \(\cV = \{\emptyset, A^*\}\) and proved
   by XXX~\cite{...} in the case of \(\cV = \cG\).
@@ -1881,9 +1892,9 @@ FO[<, +1, mod] only enriches FO[<] with predicates \(x = y + 1\) and
 \(x = 0 \mod p\), for any constant \(p\).  A striking fact, conjectured by
 McNaughton in the 1960s~\cite{...} and showed by Straubing~\cite{...}, is that
 the regular languages of FO[arb] are precisely the languages expressible in
-FO[<, +1, mod].  Techniques of \cite{...} translate the decidability of the
-\mcnote{membership?  sep?} alternation hierarchy \(\Sigma_i[<]\) to the alternation
-hierarchy \(\Sigma_i[<, +1, \text{mod}]\), but leaves open the decidability for
+FO[<, +1, mod].  Techniques of \cite{...} translate the decidability of
+membership to the alternation hierarchy \(\Sigma_i[<]\) to the alternation hierarchy
+\(\Sigma_i[<, +1]\) and \(\Sigma_i[<, +1, \text{mod}]\), but leaves open the decidability for
 \(\Sigma_i[\text{mod}]\).  If the requirement of ``variety'' were relaxed to
 ``quotienting algebra'' in our main result, then a result of Place and
 Zeitoun~\cite{Separation and covering for group based concatenation hierarchies}
