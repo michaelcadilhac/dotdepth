@@ -148,12 +148,12 @@
 
 
 First-order formulas can be used to express properties of strings.  In this
-setting, one quantifies over positions ($\exists x$: there is a position,
-\(\forall x\): for all positions), can test whether a position appears before another
-($x < y$), and whether a position contains a given letter (e.g., $\la(x)$ or
-\(\lb(x)\)).  For instance, over the alphabet \(A = \{a, b, c\}\), the following sentence
-says that there is a position with an \(a\), such that after it, every
-position with a \(b\) is eventually followed by a \(c\):
+setting, one quantifies over positions in a word ($\exists x, \forall y$), can test whether
+a position appears before another ($x < y$), and whether a position contains a
+given letter (e.g., $\la(x)$ or \(\lb(x)\)).  For instance, over the alphabet
+\(A = \{a, b, c\}\), the following sentence says that there is a position with an
+\(a\), such that after it, every position with a \(b\) is eventually followed by a
+position with a \(c\):
 \begin{align*}
   (\exists x)\Bigl[\la(x) \land (\forall y)\bigl[(y > x \land \lb(y)) \rightarrow (\exists z)[z > y \land \lc(z)]\bigr]\Bigr].
 \end{align*}
@@ -409,7 +409,7 @@ products.
 We denote varieties of ordered monoids in boldface (\bV) and the set of
 languages they recognize in calligraphic style (\cV).  The correspondence
 \(\bV \to \cV\) is a bijective correspondence between varieties of ordered monoids
-and positive varieties of languages; this theorem is due to Eilenberg~\cite{}
+and positive varieties of regular languages; this theorem is due to Eilenberg~\cite{}
 in the unordered case and to Pin~\cite{??} for varieties of ordered monoids.
 Accordingly, we will write \polV for the variety of ordered monoids that
 corresponds to \polcV.  We will recall in \Cref{thm:eqs} how \polV can be
@@ -1777,71 +1777,86 @@ itself:
   % \polV_pairs in polynomial time.
 \end{remark}
 
-\section{Applications \& corollaries}\label{sec:cor}
+\section{Application to Concatenation Hierarchies}\label{sec:cor}
+\def\ch{\mathsf{ch}}
+\def\bool{\ensuremath{\mathrm{Bool}}\xspace}
+\def\dual{\ensuremath{\mathrm{dual}}\xspace}
+\let\tilde=\widetilde
+\def\tow{\text{Tower}}
 
-\def\rdots{\rotatebox[origin=l]{29}{$\scriptscriptstyle\ldots\mathstrut$}}
+\begin{definition}
+  The \emph{concatenation hierarchy} over a positive variety of regular languages
+  \(\cV\) is defined by setting \(\ch_0(\cV) = \cV\) and, for any \(i \geq 0\),
+  \(\ch_{i+{1\over 2}}(\cV) = \pol(\ch_i(\cV))\) and
+  \(\ch_{i+1}(\cV) = \bool(\ch_{i+{1\over 2}}(\cV))\), where \bool denotes the
+  Boolean closure of a class.  We write \(\ch(\cV)\) for
+  \(\bigcup_i\ch_i(\cV)\).  We write \(\ch_i(\bV)\) and \(\ch(\bV)\) for the algebraic
+  counterparts of these varieties, as provided by the ordered version of
+  Eilenberg theorem.\mcnote[inline]{Would anyone be angry if we were to define
+    \(\ch_{i+1}(\cV) = \pol(\bool(\ch_i(\cV)))\)?}
+\end{definition}
 
-\begin{corollary}\label{sigmaisep}
-  Let \(Tow(n, i)\) be defined by \(Tow(n, 0) = n\) and
-  \(Tow(n, i) = 2^{Tow(n, i-1)}\).  For any \(i \geq 0\),
-  \(\Sigma_i[<]\)_separation is decidable in time \(Tow(O(n), i)\).
-\end{corollary}
+\begin{remark}
+  Two concatenation hierarchies are extensively studied in the literature.  The
+  first one was mentioned in the introduction: it is defined by setting
+  \(\cV = \{\emptyset, A^*\}\), and it turns out that
+  \(\ch_{i+{1 \over 2}}(\cV)\) is \(\Sigma_i[<]\).  The other one is defined by setting
+  \(\cV = \cG\), the variety of \emph{group languages}, that is, languages
+  recognized by groups.  We note that separability for \cV, in both cases, can
+  be done in polynomial time: this is trivial for \(\cV = \{\emptyset, A^*\}\) and proved
+  by XXX~\cite{...} in the case of \(\cV = \cG\).
+\end{remark}
+
+\begin{theorem}\label{thm:ch}
+  Let \cV be a positive variety of regular languages and assume \cV_separation is
+  decidable in time \(c_\cV(n)\).  Let \(\tow(n, i)\) be defined by \(\tow(n, 0) = n\) and
+  \(\tow(n, i) = 2^{\tow(n, i-1)}\).  For any \(i \geq 0\), \(\ch_{i+{1\over
+      2}}(\cV)\)_separation is decidable in time \(\tow(O(c_\cV(n)), i)\).
+\end{theorem}
 \begin{proof}
-  For \(i = 0\), \(\Sigma_0[<]\)_separation amounts to deciding whether, for given
-  regular languages \(L, L'\), we either have \(L = \emptyset\) or \(L' = \emptyset\).  This is
-  decidable in time \(O(n)\).  For \(i > 0\), this is shown by induction using
-  \Cref{thm:sigmapi} and \Cref{thm:cpx}, noting that the \(\Pi_i[<]\)_pairs are
-  simply the reverse of the \(\Sigma_i[<]\)_pairs.
+  We first note that \Cref{thm:sigmapi} is an example of a more general
+  property~\cite{pz}: for any \cV, \(\pol(\bool(\cV))\) is equal to the polynomial
+  closure of the \emph{dual} of \cV, that is, the set \(\dual(\cV)\) of
+  complements of languages in \cV.  Hence:
+  \[\ch_{i+{1\over 2}}(\cV) = \pol(\dual(\ch_{i-{1 \over 2}}(\cV))).\]
+  Consequently, if we inductively assume that we can decide separation for
+  \(\ch_{i-{1 \over 2}}(\cV)\), we simply need to deduce that we can decide
+  separation for \(\dual(\ch_{i-{1 \over 2}}(\cV))\) with the same time complexity
+  in order to apply \Cref{thm:cpx} and conclude.  The time complexity bound
+  given in the statement holds inductively.
+
+  On the algebraic side, the ordered version of Eilenberg shows that the variety
+  of ordered monoids that corresponds to \(\dual(\cV)\), for any positive variety
+  of regular languages \(\cV\), is the \emph{dual} of \bV.  This is the set
+  \(\dual(\bV)\) of ordered monoids of \(\bV\) for which the partial order is
+  inverted.  This entails that for any profinite words \(u, v\), we have that
+  \(u \leq_\bV v\) if, and only if, \(v \leq_{\dual(\bV)} u\).  Hence for any monoid
+  \(M\), \((m, m')\) is a \(\dual(\bV)\)_pair of \(M\) if, and only if,
+  \((m', m)\) is a \bV_pair of \(M\), so that computing \(\dual(\bV)\)_pairs is as
+  easy as computing \bV_pairs.  By \Cref{sep-is-pairs}, this means we can decide
+  \(\dual(\cV)\)_separation, and we are done.
 \end{proof}
 
-More generally, we have:
 \begin{corollary}
-  Let \(\cV\) be a positive variety of regular languages.  The \emph{concatenation
-    hierarchy} over \cV is defined by setting the base level as \(\cV\) and the
-  \(i\)-th level as the polynomial closure of the Boolean closure of the level
-  \(i-1\).  If \cV_separation is decidable, then separation is decidable for each
-  level of the hierarchy.  This is the case, in particular, for \(\cV = \cG\), the
-  group languages.
+  Assume \Cref{conj:tight} holds.  Let \cV be a positive variety of regular languages
+  and assume \cV_separation is decidable in time \(c_\cV(n)\).  For any
+  \(i \geq 0\), \(\ch_{i+{1 \over 2}}(\cV)\)_separation is decidable in time polynomial
+  in \(c_\cV(n)\).  Further, so is \(\ch(\cV)\)_separation.
 \end{corollary}
 \begin{proof}
-  We note that the \(i\)-th level can alternatively be defined as the polynomial
-  closure of the \emph{dual} of the level \(i - 1\) \cite{pz}, and that the pairs
-  for the dual of a variety can be obtained by swapping the pairs of a variety
-  (\((m, n)\) becomes \((n, m)\)).  Also, \cG_separation is decidable by a result of
-  \cite{....}.
-\end{proof}
-
-\begin{corollary}\label{findi}
-  There is an algorithm that decides, given a regular language \(L\), whether
-  \(L\) is FO-definable, in which case it can produce a \(\Sigma_i[<]\) formula for it
-  with smallest possible \(i\).  The algorithm has complexity \(Tow(O(n), n)\), using
-  the notation of \Cref{sigmaisep}.
-\end{corollary}
-\begin{proof}
-  This is immediate from \Cref{sigmaisep} and the fact that if \(L\) is
-  FO-definable, then there is a formula for \(L\) of quantifier depth bounded by
-  the size of its recognizing monoid. 
-\end{proof}
-
-\begin{corollary}
-  If \Cref{conj:tight} holds, then the problems of \Cref{sigmaisep} and
-  \Cref{findi} are solvable in polynomial time.  Further, FO[<]_separability is
-  also polynomial time.
-\end{corollary}
-\begin{proof}
-  The first part is immediate.  As for FO[<]_separability, note that
+  The first part is immediate.  As for \(\ch(\cV)\)_separability, note that
   \Cref{conj:tight} implies that there is a function that takes a set of pairs
   \(E\) of a monoid \(M\), and produces another set of pairs \(E'\), such that for any
-  variety \cV, if \(E\) were the \cV_pairs of \(M\), then \(E'\) is the \polV_pairs of
-  \(M\).  In particular, this means that for any \(i \geq 0\), if the
-  \(\Sigma_i[<]\)_pairs of \(M\) are the same as the \(\Sigma_{i+1}\)_pairs, then the set of
-  pairs is the same for any \(\Sigma_j\), \(j \geq i\).  Since the sets of pairs only shrink
-  in size from \(\Sigma_i[<]\) to \(\Sigma_{i+1}[<]\), this means that for any
-  \(i, j > |M|^2\) the \(\Sigma_i[<]\)_pairs and the \(\Sigma_j[<]\)_pairs are the same.
-  Assuming \Cref{conj:tight}, we can thus compute \emph{all} the
-  \(\Sigma_i[<]\)_pairs, for all \(i \geq 0\), in polynomial time, and thus decide if an
-  FO-formula of \emph{any} quantifier depth separates two given languages
-  (following the proof of \Cref{sep-is-pairs}).
+  variety \bW, if \(E\) were the \bW_pairs of \(M\), then \(E'\) is the
+  \(\pol(\bW)\)_pairs of \(M\).  In particular, this means that for any
+  \(i \geq 0\), if the \(\ch_{i-{1 \over 2}}(\bV)\)_pairs of \(M\) are the same as the
+  \(\ch_{i+{1 \over 2}}(\bV)\)_pairs, then the set of pairs is the same for any
+  \(\ch_{j+{1\over 2}}(\bV)\), \(j \geq i\).  Since the sets of pairs only shrink in
+  size from \(\ch_{i-{1\over 2}}(\bV)\) to \(\ch_{i+{1\over 2}}(\bV)\), this means
+  that the \(\ch(\bV)\)_pairs of \(M\) are the same as its
+  \(\ch_{|M|^2+{1 \over 2}}(\bV)\)_pairs.  We can thus compute the
+  \(\ch(\bV)\)_pairs in polynomial time and, by \Cref{seq-is-pairs}, decide
+  \(\ch(\cV)\)_separation in polynomial time.
 \end{proof}
 
 \section{Conclusion and perspectives}\label{sec:conc}
