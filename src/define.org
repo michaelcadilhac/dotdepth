@@ -490,28 +490,28 @@ Theorems should be defined before =\begin{document}= for cleveref to catch them.
     \ifcsname #1\endcsname%
       \def\@tempa{\gobbletheorem}%
     \else%
+      \AddToHook{env/#1/begin}{%
+        \zcsetup{countertype={theorem=#1}}}
       \def\@tempa{\newtheorem{#1}}%
     \fi%
     \@tempa}
 
-  \AfterPackage{cleveref}{
+
     \theoremstyle{theorem}
     \maybenewtheorem{theorem}{Theorem}
+    \zcRefTypeSetup{fact}{Name-sg = Fact, Name-pl = Facts}
     \maybenewtheorem{fact}{Fact}
-    \Crefname{fact}{Fact}{Facts}
     \maybenewtheorem{proposition}[theorem]{Proposition}
     \maybenewtheorem{lemma}[theorem]{Lemma}
     \maybenewtheorem{corollary}[theorem]{Corollary}
-    \Crefname{corollary}{Corollary}{Corollaries}
     \maybenewtheorem{conjecture}[theorem]{Conjecture}
-    \Crefname{conjecture}{Conjecture}{Conjectures}
+    \zcRefTypeSetup{conjecture}{Name-sg = Conjecture, Name-pl = Conjectures}
     \maybenewtheorem{problem}[theorem]{Problem}
     \maybenewtheorem{definition}[theorem]{Definition}
     \maybenewtheorem{property}[theorem]{Property}
     \maybenewtheorem{example}[theorem]{Example}
     \maybenewtheorem{question}[theorem]{Question}
     \maybenewtheorem{remark}[theorem]{Remark}
-  }
 #+END_SRC
 
 To redefine theorems (should not be used in nondraft)
