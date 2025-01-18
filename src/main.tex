@@ -43,6 +43,12 @@
 \usepackage{zref-clever,zref-vario}
 \zcsetup{cap}
 \let\Cref=\zcref
+
+\NewExpandableDocumentCommand{\myautoref}{O{}m}{\autoref{#2}}
+\pdfstringdefDisableCommands{%
+  \let\Cref\myautoref
+}
+
 \usepackage{paralist}
 \usepackage{soul}
 
@@ -70,7 +76,7 @@
 \begin{document}
 
 \title{The Alternation Hierarchy of First-Order Logic on Words is Decidable
-  \thanks{Identify applicable funding agency here. If none, delete this.}
+  %\thanks{Identify applicable funding agency here. If none, delete this.}
 }
 
 \author{\IEEEauthorblockN{Corentin Barloy\orcidlink{0000-0001-5420-876}}
@@ -160,19 +166,20 @@ contains an \(a\) and ends either with \(a\) or \(c\);'' this can be written as:
 The prefix contains only two blocks of alternating quantifiers, beginning with
 an existential quantifier: thus the language is in \(\Sigma_2[<]\).  We note that this
 complexity measure is conjectured to be equal to the minimal depth of an
-equivalent Boolean circuit~\cite{...}, and that depth is tied to the speed at
-which the circuit can be evaluated~\cite{str94} --- this conjecture is known to
-hold up to \(\Sigma_2[<]\)~\cite{bcpz22}.  It is thus of crucial importance to find
-\emph{what is the minimal number of alternations required to define a given
-  language}.
+equivalent Boolean circuit~\cite{...},\mcnote{Howard, didn't you have an old
+  paper you wanted to put here?} and that depth is tied to the speed
+at which the circuit can be evaluated~\cite{straubing94} --- this conjecture is
+known to hold up to \(\Sigma_2[<]\)~\cite{BarloyCPZ22}.  It is thus of crucial
+importance to find \emph{what is the minimal number of alternations required to
+  define a given language}.
 
 Such an investigation ought to start with a simpler question: What are the
 languages that \emph{can} be defined by first-order sentences?  This was
-answered by Sch\"utzenberger~\cite{schutzenberger65 } and McNaughton and Papert~\cite{mcnaughton-papert71} in
-the 1960's: they are the so-called \emph{star-free languages}, and one can
-decide, given a regular language, if it is star-free.  This left open the
-finer-grained question: can the minimal number of alternations be computed?  We
-provide a positive answer to that question.
+answered by Sch\"utzenberger~\cite{schutzenberger65} and McNaughton and
+Papert~\cite{mcnaughton-papert71} in the 1960's: they are the so-called
+\emph{star-free languages}, and one can decide, given a regular language, if it
+is star-free.  This left open the finer-grained question: can the minimal number
+of alternations be computed?  We provide a positive answer to that question.
 
 To state our main technical theorem, we will work with an equivalent formulation
 of the languages in each \(\Sigma_i[<]\), that is, the languages definable by a sentence
@@ -187,7 +194,7 @@ the form \(L_0a_1L_1 \cdots a_nL_n\), where each \(a_i\) is a letter of \(A\) an
 \(\Sigma_i[<]\), that is, the set of complements of languages in \(\Sigma_i[<]\). Pin and
 Weil~\cite{piwe97}, building on Perrin and Pin~\cite{perrin-pin86},  showed that that:
 \begin{theorem}\label{thm:sigmapi}
-  \[\Sigma_i[<] = \pol(\Pi_{i-1}[<]).\]
+  For any \(i > 0\), \(\Sigma_i[<] = \pol(\Pi_{i-1}[<]).\)
 \end{theorem}
 
 Our previous example language can be seen to be in \(\Sigma_2[<]\) using this
@@ -236,9 +243,11 @@ alternation hierarchy of first-order logic.
   our theorem applies, is the \emph{group concatenation hierarchy}, which starts
   from group languages.
 
-\item For time complexity, we obtain that if \cV_separation is decidable in time
-  \(c(n)\), then \polcV_separation is decidable in time \(O(c(2^{O(n)}))\).  This
-  implies that \mbox{\(\Sigma_i[<]\)}_separation can be decided in a tower of
+\item For time complexity, we consider that the input regular languages are
+  provided as morphisms --- this can be exponentially larger than the equivalent
+  automaton.  In that setting, we obtain that if \cV_separation is decidable in
+  time \(c(n)\), then \polcV_separation is decidable in time \(O(c(2^{O(n)}))\).
+  This implies that \mbox{\(\Sigma_i[<]\)}_separation can be decided in a tower of
   exponentials of height \(i\).  We propose a conjecture that would entail that
   our algorithm only adds a polynomial blow-up and, consequently, that
   \(\Sigma_i[<]\)_separation and FO[<]_separation are both in PTIME.
@@ -255,12 +264,14 @@ sometimes at the cost of spelling out arguments that would have been more
 elegantly proved using more powerful topological or algebraic tools.
 \Cref[range]{sec:mainthm,sec:algo} present the proof of our main theorem,
 starting with an overview.  In \Cref{sec:cor}, we provide some corollaries to
-our main theorem.  In \Cref{sec:conc}, we conclude with some open questions.
+our main theorem.  In \Cref{sec:conc}, we close with some open questions.
 
 \section{Preliminaries}\label{sec:prelims}
 
 We assume familiarity with basic automata theory, including the definitions of
-alphabet, word, language, and regular language.
+alphabet, word, language, and regular language.  Every statement singled out as
+a Lemma or Theorem in this section has an elementary proof that is provided in
+appendix.
 
 \subsection{Sets, languages} 
 
@@ -395,12 +406,11 @@ and inequalities.
 
 \subsection{Profinite words and inequalities}\label{sec:prof}
 
-Profinite words allow us to speak, in a succinct way, about infinite sequences of
-words that are ultimately indistinguishable by any fixed monoid.  Here we give a
-self-contained sketch of the theory that does not require any background in
-topology, and that is sufficient for our purposes in this paper. Proofs of all of the
-properties of profinite words that we use are in the appendix. For a more
-thorough introduction, see the survey by Pin~\cite{pin2009}
+Profinite words allow us to speak, in a succinct way, about infinite sequences
+of words that are ultimately indistinguishable by any fixed monoid.  Here we
+give a self-contained sketch of the theory that does not require any background
+in topology, and that is sufficient for our purposes in this paper.  For a more
+thorough introduction, see the survey by Pin~\cite{pin2009}.
 
 \mypar{Convergence}
 
@@ -495,8 +505,6 @@ ultimately constant. We then have
   \[ \hat \mu(w) = \lim_i \hat \mu(u_i).\]
 \end{lemma}
 
-The proof is in the appendix.
-
 We can then write \( v = \lim_i u_i\). In particular, we can extend the definition of \(u^{\omega}\) given above to the case where \(u\) is a profinite
 word.
 
@@ -517,15 +525,11 @@ alphabet) to continuous morphisms on \(\hat{A^*}\):
   \[ \lim_i \hat{\mu}(u_i) = \hat{\mu}(\lim_i u_i).\]
 \end{lemma}
 
-The proof is in the appendix.
-
 The second is a sequential compactness property for sequences of profinite words:
 
 \begin{lemma} \label{lem:compact}
   Every sequence of elements of \(\hat{A^*}\) has a convergent subsequence. 
 \end{lemma}
-
-The proof is in the appendix.
 
 \mypar{Inequalities}
 
@@ -536,18 +540,17 @@ inequality, so do all of its quotients and submonoids.  For a set \(S\) of
 profinite inequalities, we write \(\llbracket S \rrbracket\) for the set of
 ordered monoids that satisfy all the inequalities of \(S\).
 
-Reiterman's theorem asserts that a class \bV of ordered monoids is a variety
-if, and only if, it can be defined by a set of profinite
-inequalities~\cite{mpri}.  This latter set is precisely the set of profinite
-inequalities that are satisfied by \emph{all} the monoids in \bV.  Let us write
-\(u \leq_\bV v\) to indicate that every monoid of \bV satisfies \(u \leq v\).  Another way
-of wording Reiterman's theorem is thus to say that \(M \in \bV\) if, and only if,
-for every inequality \(u \leq_\bV v\) and every morphism \(\mu\colon A^* \to M\), one has
-\(\hat{\mu}(u) \leq \hat{\mu}(v)\).  Note that \(\leq_\bV\) is transitive, since the order of
-any ordered monoid is.
+Reiterman's theorem (in the ordered setting) asserts that a class \bV of ordered
+monoids is a variety if, and only if, it can be defined by a set of profinite
+inequalities~\cite{pin-weil96b}.  This latter set is precisely the set of
+profinite inequalities that are satisfied by \emph{all} the monoids in \bV.  Let
+us write \(u \leq_\bV v\) to indicate that every monoid of \bV satisfies
+\(u \leq v\).  Another way of wording Reiterman's theorem is thus to say that
+\(M \in \bV\) if, and only if, for every inequality \(u \leq_\bV v\) and every morphism
+\(\mu\colon A^* \to M\), one has \(\hat{\mu}(u) \leq \hat{\mu}(v)\).  Note that
+\(\leq_\bV\) is transitive, since the order of any ordered monoid is.
 
-We will make use of a few simple properties of the relation $\leq_{\bf V}.$ The proof is 
-in the appendix.
+We will make use of a few simple properties of the relation $\leq_{\bf V}.$
 
 \begin{lemma} \label{lem:inequalities}
   Let \bV be a variety of ordered monoids, and let \(A,B\) be finite alphabets.
@@ -570,8 +573,6 @@ terms, a result due to Pin and Weil \cite{piwe97}.
   Let \bV be a variety of ordered monoids.  The following holds:
   \[\polV = \llbracket u^{\omega + 1} \leq u^\omega v u^\omega, \quad\text{for any } u \leq_\bV v\rrbracket.\]
 \end{theorem}
-
-The proof is in the appendix.
 
 Finally, we note that if \(\bV \subseteq \bW\) are two varieties, then
 \(u \leq_\bW v\) implies \(u \leq_\bV v\): an inequality that holds in a variety holds in
@@ -596,8 +597,6 @@ is.  Crucially, this set would be the same if we were to use, instead of
   of \bV_pairs of \(M\).  If \(\mu\) is not surjective,  then it  is a \emph{subset} of all the \bV_pairs.
 \end{lemma}
 
-The proof is in the appendix. 
-
 \hsnote[inline] {To save space, I don't think this next paragraph adds much
   apart from emphasizing that the V-pair relation is not transitve.}
 \mcnote[inline]{Corentin, at the very least, wanted that we insist on that.
@@ -619,11 +618,10 @@ When \(M\) is ordered, our last rewording of Reiterman's theorem provides a
 salient semantics for the compatibility of pairs and the order: \(M \in \bV\) if,
 and only if, for any \bV_pair \((m, n)\) of \(M\), \(m \leq n\).  In general, even when
 \(M\) is not ordered, \bV_pairs offer a fine-grained characterization of how
-\cV_languages can separate preimages of elements of \(M\); the following is due to
-Almeida~\cite{almeida99}  for the unordered case. We include an elementary proof both for completeness and as a warm
-up to profinite methods:
+\cV_languages can separate preimages of elements of \(M\).  We include an
+elementary proof both for completeness and as a warm up to profinite methods:
 
-\begin{lemma}\label{one-hot-sep-eq-pairs}
+\begin{lemma}[\cite{almeida99} for the unordered case]\label{one-hot-sep-eq-pairs}
   Let \(\bV\) be a variety of ordered monoids.  Let \(\mu\colon A^* \to M\) be a
   surjective morphism and \(m, n \in M\), for a monoid \(M\).  The pair
   \((m, m')\) is a \bV_pair of \(M\) if, and only if, \(L_m = \mu^{-1}(m)\) is
@@ -733,11 +731,11 @@ implies:
   %Let us emphasize the fact that separation is qualitatively harder than
   % membership in our context.
   Recall that our main goal is to show that if \cV_separation is decidable, then
-  so is \polcV_separation.  A simpler property, already used by \cite{pz14}, is
-  the following: if \cV_separation is decidable, then so is
-  \polcV_\emph{membership}.  This is easily shown: \polV_membership can be
-  decided by testing that the inequalities of \Cref{thm:eqs} hold, that is, for
-  a monoid \(M\), testing
+  so is \polcV_separation.  A simpler property, already used by
+  \cite{place-zeitoun2019}, is the following: if \cV_separation is decidable,
+  then so is \polcV_\emph{membership}.  This is easily shown: \polV_membership
+  can be decided by testing that the inequalities of \Cref{thm:eqs} hold, that
+  is, for a monoid \(M\), testing
   \(\hatpi_M(u^{\omega+1}) \leq \hatpi_M(u^\omega yx^\omega)\) for all
   \(u \leq_\bV v\).  Equivalently, this means that
   \(mm^\omega \leq m^\omega m' m^\omega\) for all \bV_pairs \((m, m')\) of
@@ -920,7 +918,7 @@ theorem of Simon:
 \begin{proof}
   \proofcase{Finite word case} The existence of a decomposition depth
   \(\delta\colon A^* \rightarrow \{0,1, \ldots, D\}\) for finite words is known as Simon's
-  factorization forest theorem~\cite{Simon90} (see also Colcombet's
+  factorization forest theorem~\cite{simon90} (see also Colcombet's
   survey~\cite[Chap.~18]{DBLP:books/ems/21/Colcombet21}).  In Simon's theorem,
   words \(u\) with idempotent type can be further written \(u=u_1 \cdots u_n\) with
   \(\mu(u) = \mu(u_1) = \cdots = \mu(u_n)\) an idempotent of \(M\).  To recover the types
@@ -1695,7 +1693,7 @@ this condition would not reduce significantly the number of times the main loop
 is taken.  Rather than testing whether \(M_i\) is \polV_stable, we can test
 whether \(M_i\)'s graph induces a \polV_stable relational expansion (with \(M\) as
 base monoid).  This latter property can be worded as a property of the graph
-itself:
+itself, which can be tested in polynomial time:
 \begin{lemma}\label{lem:tightness}
   We say that a subset \(G \subseteq M \times M\) is \emph{\polV_tight} if for
   every \bV_pair \((m, n)\) of \(M\) with \(m^2 = m\) and for every \((m, m'), (m, m'') \in
@@ -1755,7 +1753,7 @@ itself:
 \section{Application to Concatenation Hierarchies}\label{sec:cor}
 \def\ch{\mathsf{ch}}
 \def\bool{\ensuremath{\mathrm{Bool}}\xspace}
-\def\dual{\ensuremath{\mathrm{dual}}\xspace}
+\def\co{\mathrm{co}\text{-}}
 \let\tilde=\widetilde
 \def\tow{\text{Tower}}
 
@@ -1778,7 +1776,7 @@ itself:
   \(\cV := \cG\), the variety of \emph{group languages}, that is, languages
   recognized by groups.  We note that separability for \cV, in both cases, can
   be decided in polynomial time: this is trivial for \(\cV = \{\emptyset, A^*\}\) and proved
-  by XXX~\cite{...} in the case of \(\cV = \cG\).
+  by Place and Zeitoun~\cite{PlaceZ23} in the case of \(\cV = \cG\).
 \end{remark}
 
 \begin{theorem}\label{thm:ch}
@@ -1789,33 +1787,39 @@ itself:
 \end{theorem}
 \begin{proof}
   We first note that \Cref{thm:sigmapi} is an example of a more general
-  property~\cite{pz}: for any \cV, \(\pol(\bool(\cV))\) is equal to the polynomial
-  closure of the \emph{dual} of \cV, that is, the set \(\dual(\cV)\) of
+  property, easily shown using De Morgan's laws~\cite[Lemma~33]{PlaceZ19}: for
+  any positive variety \cV, \(\pol(\bool(\cV))\) is equal to the polynomial
+  closure of the \emph{dual} of \cV, that is, the set \(\co\cV\) of
   complements of languages in \cV.  Hence:
-  \[\ch_{i+{1\over 2}}(\cV) = \pol(\dual(\ch_{i-{1 \over 2}}(\cV))).\]
+  \[\ch_{i+{1\over 2}}(\cV) = \pol(\co\ch_{i-{1 \over 2}}(\cV)).\]
   Consequently, if we inductively assume that we can decide separation for
   \(\ch_{i-{1 \over 2}}(\cV)\), we simply need to show that we can decide
-  separation for \(\dual(\ch_{i-{1 \over 2}}(\cV))\) with the same time complexity
+  separation for \(\co\ch_{i-{1 \over 2}}(\cV)\) with the same time complexity
   in order to be able to apply \Cref{thm:cpx} and complete the proof.  The time complexity bound
   given in the statement holds inductively.
 
   On the algebraic side, the ordered version of Eilenberg shows that the variety
-  of ordered monoids that corresponds to \(\dual(\cV)\), for any positive variety
+  of ordered monoids that corresponds to \(\co\cV\), for any positive variety
   of regular languages \(\cV\), is the  set
-  \(\dual(\bV)\) of ordered monoids of \(\bV\) in which the partial order is
+  \(\co\bV\) of ordered monoids of \(\bV\) in which the partial order is
   reversed.  This implies that for any profinite words \(u, v\), we have that
-  \(u \leq_\bV v\) if, and only if, \(v \leq_{\dual(\bV)} u\).  Hence for any monoid
-  \(M\), \((m, m')\) is a \(\dual(\bV)\)_pair of \(M\) if, and only if,
-  \((m', m)\) is a \bV_pair of \(M\), so that computing \(\dual(\bV)\)_pairs is as
+  \(u \leq_\bV v\) if, and only if, \(v \leq_{\co\bV} u\).  Hence for any monoid
+  \(M\), \((m, m')\) is a \(\co\bV\)_pair of \(M\) if, and only if,
+  \((m', m)\) is a \bV_pair of \(M\), so that computing \(\co\bV\)_pairs is as
   easy as computing \bV_pairs.  By \Cref{sep-is-pairs}, this means we can decide
-  \(\dual(\cV)\)_separation, and we are done.
+  \(\co\cV\)_separation, and we are done.
 \end{proof}
 
 \begin{corollary}
-  Assume \Cref{conj:tight} holds.  Let \cV be a positive variety of regular languages
-  and assume \cV_separation is decidable in time \(c_\cV(n)\).  For any
+  Assume \Cref{conj:tight} holds.  Let \cV be a positive variety of regular
+  languages and assume \cV_separation is decidable in time \(c_\cV(n)\).  For any
   \(i \geq 0\), \(\ch_{i+{1 \over 2}}(\cV)\)_separation is decidable in time polynomial
-  in \(c_\cV(n)\).  Further, so is \(\ch(\cV)\)_separation.
+  in \(c_\cV(n)\).  Further, so is \(\ch(\cV)\)_separation.\footnote{With
+    \(\cV = \{\emptyset, A^*\}\), the class \(\ch(\cV)\) is equal to the class
+    \(\mathcal{SF}\) of star-free languages.  It is known that
+    \(\mathbf{SF}\)_pairs are computable in exponential time, hence, by
+    \Cref{sep-is-pairs}, \(\mathcal{SF}\)_separation is also decidable in
+    exponential time.}
 \end{corollary}
 \begin{proof}
   The first part is immediate.  As for \(\ch(\cV)\)_separability, note that
@@ -1833,9 +1837,7 @@ itself:
   \(\ch(\cV)\)_separation in polynomial time.
 \end{proof}
 
-\section{Conclusion and perspectives}\label{sec:conc}
-
-\mcnote{Write recap.}  We finish with some open questions.
+\section{Perspectives and Open Questions}\label{sec:conc}
 
 \mypar{Boolean closures}
 
@@ -1851,27 +1853,25 @@ asked about the latter.  However, we conjecture:
 \mypar{FO with other predicates}
 
 Common extensions of FO revolve around equipping first-order logic with
-additional predicates on positions to define more languages.  The logic
-FO[arb], for instance, allows \emph{any} predicate (e.g., \(x = y \times z\)), while
-FO[<, +1, mod] only enriches FO[<] with predicates \(x = y + 1\) and
-\(x = 0 \mod p\), for any constant \(p\).  A striking fact, conjectured by
-McNaughton in the 1960s~\cite{mcnaughton1960} and showed by Barrington, \emph{et. al.}~\cite{barrington-compton-straubing-therien92}, is that
-the regular languages of FO[arb] are precisely the languages expressible in
-FO[<, +1, mod].  Techniques of \cite{...} translate the decidability of
-membership to the alternation hierarchy \(\Sigma_i[<]\) to the alternation hierarchy
+additional predicates on positions to define more languages.  The logic FO[arb],
+for instance, allows \emph{any} predicate (e.g., \(x = y \times z\)), while FO[<, +1,
+mod] only enriches FO[<] with predicates \(x = y + 1\) and \(x = 0 \mod p\), for any
+constant \(p\).  A striking fact, conjectured by McNaughton in the
+1960s~\cite{mcnaughton1960} and showed by Barrington,
+\emph{et. al.}~\cite{barrington-compton-straubing-therien92}, is that the
+regular languages of FO[arb] are precisely the languages expressible in FO[<,
++1, mod].  Techniques of \cite{...} translate the decidability of membership to
+the alternation hierarchy \(\Sigma_i[<]\) to the alternation hierarchy
 \(\Sigma_i[<, +1]\) and \(\Sigma_i[<, +1, \text{mod}]\), but leaves open the decidability for
 \(\Sigma_i[\text{mod}]\).  If the requirement of ``variety'' were relaxed to
-``quotienting algebra'' in our main result, then a result of Place and
-Zeitoun~\cite{Separation and covering for group based concatenation hierarchies}
-would entail:
+``quotienting algebra'' in our main result, then a result of
+van~Rooijen~\cite{VanRooijen14}, appearing in~\cite{PlaceZ19}, would entail:
 \begin{conjecture}
   Separation for \(\Sigma_i[\text{mod}]\) is decidable.
 \end{conjecture}
 
 \printbibliography
 
-
-\appendix
 
 \label{toc}
 \setcounter{tocdepth}{5}
@@ -1898,6 +1898,7 @@ would entail:
 
 \cleardoublepage
 
+\appendix
 
 \subsection{Proof of \Cref{prolimits}}
 
