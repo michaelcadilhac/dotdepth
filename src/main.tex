@@ -229,8 +229,9 @@ two more ingredients:
 
 Since \(\Sigma_0[<]\)_separation is trivially decidable and the decidability of
 \(\Pi_i[<]\)_separation is equivalent to that of \(\Sigma_i[<]\)_separation, this readily
-implies the decidability of separation and membership for each level of the
-alternation hierarchy of first-order logic.
+implies the decidability of separation and membership for each level
+\(\Sigma_i[<]\) and \(\Pi_i[<]\) of the alternation hierarchy of first-order logic, and
+their intersections \(\Delta_i[<]\).
 
 \subsection*{Other applications and complexity}
 
@@ -265,7 +266,8 @@ sometimes at the cost of spelling out arguments that would have been more
 elegantly proved using more powerful topological or algebraic tools.
 \Cref[range]{sec:mainthm,sec:algo} present the proof of our main theorem,
 starting with an overview.  In \Cref{sec:cor}, we provide some corollaries to
-our main theorem.  In \Cref{sec:conc}, we close with some open questions.
+our main theorem.  In \Cref{sec:conc}, we close with some open questions.  All
+missing proofs appear in the appendix.
 
 \section{Preliminaries}\label{sec:prelims}
 
@@ -986,14 +988,14 @@ Taking the image under \(\hatpi_M\) on both sides, we do find that
 \((m, \alpha m' \beta)\) is a \bV_pair.  Here lies the crux of the difficulty: We cannot
 assume, in general, that \(u^\omega = u_\alpha = u_\beta\).  We have no information within this
 relational expansion about how the computed \polV_pairs can be witnessed.  We
-thus need to build relational expansions that embed enough information to help
-us ``lift'' pre-computed \polV_pairs in a simultaneous way.
+will thus build relational expansions that embed some information to help us
+``lift'' pre-computed \polV_pairs in a simultaneous way.
 
 Let us stress that we do not know whether the relational expansion we just
-constructed \emph{is} \polV_correct.  We simply do not know how to show that it
-is.  We will come back to this point in \Cref{rem:tightness}, where we present a
-property of our more complex expansions that would entail that this construction
-is indeed correct.
+constructed \emph{is} \polV_correct.  As far as we know, it might be, but we
+simply do not know how to show it.  We will come back to this point in
+\Cref{rem:tightness}, where we present a property of our more complex expansions
+that would entail that this construction is indeed correct.
 
 
 \subsection{Construction}
@@ -1059,6 +1061,17 @@ We construct a sequence \(M_0, M_1, M_2, \ldots\) of subsemigroups of
   = \tl_i(K_i^+)\).
 \end{compactitem}
 
+We note these two simple properties about that construction:
+\begin{fact}\label{pipreceq}
+  For any \(i \geq 0\) and \(u \in \hat{M_i^+}\), \(\hatpi(u) \preceq \hattl_i(u)\).
+\end{fact}
+
+\begin{fact}\label{xinx}
+  For any \(i \geq 0\) and any \(u \in \hat{M_i^+}\), \(\hatpil(u) \in \hatpir(u)\); this
+  shows that every \(M_i\) is indeed a semigroup that is a relational expansion of \(M\).
+\end{fact}
+
+
 \mypar{The situation}%
 The state of affairs is depicted in \Cref{fig:cd1} as a commutative diagram of
 semigroups to which we will be adding more edges in \Cref{sec:burstlift}.
@@ -1097,17 +1110,6 @@ semigroups to which we will be adding more edges in \Cref{sec:burstlift}.
     \(K_1^+\) to \(M\), the diagram expresses that \(\pil \circ \tl_1 = \pil \circ \pi\). }
   \label{fig:cd1}
 \end{figure*}
-
-\subsection{Properties (proofs in appendix)}
-
-\begin{fact}\label{pipreceq}
-  For any \(i \geq 0\) and \(u \in \hat{M_i^+}\), \(\hatpi(u) \preceq \hattl_i(u)\).
-\end{fact}
-
-\begin{fact}\label{xinx}
-  For any \(i \geq 0\) and any \(u \in \hat{M_i^+}\), \(\hatpil(u) \in \hatpir(u)\); this
-  shows that every \(M_i\) is indeed a semigroup that is a relational expansion of \(M\).
-\end{fact}
 
 \section{The sequence eventually reaches a monoid \(M_\infty\) that is a \polV_stable
   relational expansion}\label{sec:stability}
@@ -1374,10 +1376,10 @@ We are now ready to prove the correctness lemma:
   show it holds at level \(i\).   We consider two cases:
 
   \proofcase{Inductive step: Case \(m \in \pir(x)\)} Let
-  \(u = \lift_{i-1}(\burst_i(x)) \in \hat{K_{i-1}^+}\).  \Cref{tllift=pi}
-  implies that \(\hattl_{i-1}(u) = \pi(x)\), and we can thus apply the induction
-  hypothesis on \(u\) and \(m \in \pir(\hattl_{i-1}(u))\), giving us a profinite word
-  \(u_m \in \hat{M_0^+}\) such that \(\hatpil(u_m) = m\) and
+  \(u \in \hat{K_{i-1}^+}\) be defined as \(u = \lift_{i-1}(\burst_i(x))\).
+  \Cref{tllift=pi} implies that \(\hattl_{i-1}(u) = \pi(x)\), and we can thus apply
+  the induction hypothesis on \(u\) and \(m \in \pir(\hattl_{i-1}(u))\), giving us a
+  profinite word \(u_m \in \hat{M_0^+}\) such that \(\hatpil(u_m) = m\) and
   \(\tau_{i-1}(u) \leq_\polV u_m\).  But \(\tau_{i-1}(u) = \tau_i(x)\), so we obtain
   \(\tau_i(x) \leq_\polV u_m\) and we are done.
   
@@ -1601,9 +1603,12 @@ itself, which can be tested in polynomial time:
   \(\ch_{i+{1 \over 2}}(\cV)\) is \(\Sigma_i[<]\).  The other one is defined by setting
   \(\cV := \cG\), the variety of \emph{group languages}, that is, languages
   recognized by groups.  We note that separability for \cV, in both cases, can
-  be decided in polynomial time: this is trivial for \(\cV = \{\emptyset, A^*\}\) and proved
-  by Place and Zeitoun~\cite{PlaceZ23} in the case of \(\cV = \cG\).
+  be decided in polynomial time: this is trivial for
+  \(\cV = \{\emptyset, A^*\}\) and proved by van~Rooijen~\cite{VanRooijen14}, and
+  appearing in~\cite{PlaceZ23}, in the case of \(\cV = \cG\).
 \end{remark}
+
+\newpage %% balancing columns on last page 
 
 \begin{theorem}\label{thm:ch}
   Let \cV be a positive variety of regular languages and assume \cV_separation
@@ -1667,10 +1672,10 @@ regular languages of FO[arb] are precisely the languages expressible in FO[<,
 the alternation hierarchy \(\Sigma_i[<]\) to the alternation hierarchy
 \(\Sigma_i[<, +1]\) and \(\Sigma_i[<, +1, \text{mod}]\), but leaves open the decidability for
 \(\Sigma_i[\text{mod}]\).  If the requirement of ``variety'' were relaxed to
-``quotienting algebra'' in our main result, then a result of
-van~Rooijen~\cite{VanRooijen14}, appearing in~\cite{PlaceZ19}, would entail:
+``quotienting algebra'' in our main result, then a result of~\cite{PlaceZ19}
+would entail:
 \begin{conjecture}
-  Separation for \(\Sigma_i[\text{mod}]\) is decidable.
+  Separation for \(\Sigma_i[\text{\normalfont mod}]\) is decidable.
 \end{conjecture}
 
 \clearpage
