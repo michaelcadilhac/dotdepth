@@ -1248,7 +1248,8 @@ word \emph{\scalebox{1}[1.05]{\(\tau\)}\kern-1.8pt émoin}.)  Combining \Cref{pi
 
 \mypar{The situation}%
 The current state of affairs is depicted as a commutative diagram of semigroups
-in \Cref{fig:cd2}.
+in \Cref{fig:cd2}.  To include \(\burst_i, \lift_i,\) and \(\tau_i\) in this diagram,
+the top row is a sequence of \emph{profinite} semigroups.
 % \tikzcdset{
 % tilt/.initial=-3em, colsep/.initial=6em,
 % my tilted diagram/.style={
@@ -1263,7 +1264,7 @@ in \Cref{fig:cd2}.
     % https://tikzcd.yichuanshen.de/#N4Igdg9gJgpgziAXAbVABwnAlgFyxMJZABgBpiBdUkANwEMAbAVxiRAB12ALOnYAWQD6xAHoAqAL4gJpdJlz5CKAIzkqtRizacefANLDxUmXOx4CRAExrq9Zq0QduvAYOVHpskBjOKiAZhsNe21nfTcPE295cyVkABYguy1HHRchS0ivHwULFABWJM0HJ11gA0zJT1NcuOtldWSSoWVq6N88hNIG22K2DLac2KIyHuCUkCFiQZi-FAB2IpDHGY64gDYlidXaok2xprZpdRgoAHN4IlAAMwAnCABbJDIQHAgkAA5e5dLeNCwQNQGHQAEYwBgABVmeRAWDA2FggJAXBgdCgbBwAHcICi0QgondHkhVK93ogviBgWDIdClLD4VhEd8JmkcP82oSnogSW8kJtxiVWTgGMIkVTwVC1mw4QjWNRcejHFicaioPivJykNZSXzmYKwuygaCJbTpQymcjVRjsQr1Td7lzAjrEPzDqkDQCjdTJbtHDLGawCQ6kE7eYhFgLQrphW4xcaaVK-ea5Za0daVXiOcHEIlnRG3b82Z7KfGfcMk7KkQr07as0TEIU83qo38AUH6zyyS8C5wQUxbnAcKKvSbEyBblgzlwcHWudqwySe+wGFhrkPpiOE77x5Pp7OQ9Qw9ql32B0PWpuy3Md1OZ+2ubmw06lyu17HL6bHBPb-uG4eybmJ79oOgiWHG3qfjee73gezovGCYCKgAtP43Z9O6OB0EwsYwX+cHUAhyGoc2GFYaBv4AJz-s8JFOJh2H+EihFIChLwrmAJRQHQcAouiuHKC8YaNuxnHcbxv6NguJIiWwXE8acxwSEAA
     \begin{tikzcd}[row sep=3em, column sep=4em,
       execute at end picture={
-        \coordinate[yshift=0.5cm] (t) at (current bounding box.north);
+        \coordinate[yshift=1cm] (t) at (current bounding box.north);
         \coordinate (b) at (current bounding box.south east);
         \pgfresetboundingbox
         \clip[use as bounding box] (tikz@f@2-1-1.north west |- t) rectangle
@@ -1338,7 +1339,7 @@ We are now ready to prove the correctness lemma:
 
   \proofcase{Base case: \(i = 0\)} By definition of \(M_0\), we have that \(x = (t,
   \{t\})\) for some \(t \in M\).  We distinguish several cases:
-  \begin{compactitem}
+  \begin{itemize}
   \item If \(x^2 \neq x\), then \(\tau_0(x) = \burst_0(x) = x\), and
     \(\tl_0(x) = x\).  Since \(m \in \pir(\tl_0(x))=\pir(x)\), we have that
     \(m = t\).  Consequently, setting \(u_m := x\) satisfies the claim.
@@ -1367,7 +1368,7 @@ We are now ready to prove the correctness lemma:
     \(m = t = ttt\) can be expressed as \(\alpha \pil(y) \beta\) for
     \(\alpha, \beta \in \pir (x)\) and \((x, y)\) a \bV_pair of \(M_0\), and this is thus covered
     by the previous case.
-  \end{compactitem}
+  \end{itemize}
 
   \proofcase{Inductive step} We assume the claim to be true at level \(i - 1\) and
   show it holds at level \(i\).   We consider two cases:
@@ -1436,18 +1437,24 @@ reach \(K_{i-1} = K_i\), we have that \(M_i^1 = M_\infty\) (\Cref{stabilization}
 \(M_\infty\) is \polV_stable (\Cref{minfisstable}) --- hence \polV_complete
 (\Cref{lem:completeness}) --- and \polV_correct (\Cref{thm:correctness}), its
 graph is exactly the set of \polV_pairs of \(M\).  As an algorithm, we obtain the
-following pseudocode, in which  \(Exp\) takes the role of the successive expansions
-\(M_0^1, M_1^1, \ldots\) and \(MaxElts\) is used for \(K_0, K_1, \ldots\)
+pseudocode of Algorithm~1, in which \(Exp\) takes the role of the successive
+expansions \(M_0^1, M_1^1, \ldots\) and \(MaxElts\) is used for
+\(K_0, K_1, \ldots\) An analysis of this algorithm shows that:
 
-\makeatletter
-\def\fs@unrule{\def\@fs@cfont{\bfseries}\let\@fs@capt\floatc@ruled
-  \def\@fs@pre{\hrule height.8pt depth0pt \kern2pt}% 
-  % \def\@fs@post{\kern2pt\hrule\relax}% <----removed
-  \def\@fs@post{}
-  \def\@fs@mid{\kern2pt\hrule\kern2pt}%
-  \let\@fs@iftopcapt\iftrue}
-\renewcommand\fst@algorithm{\fs@unrule}
-\makeatother
+\begin{theorem}\label{thm:cpx}
+  If \bV_pairs are computable in time \(c_\bV(n)\) with \(c_\bV(n) \geq n\), then
+  \polV_pairs are computable in time \(O(c_\bV(2^{O(n)}))\).
+\end{theorem}
+
+% \makeatletter
+% \def\fs@unrule{\def\@fs@cfont{\bfseries}\let\@fs@capt\floatc@ruled
+%   \def\@fs@pre{\hrule height.8pt depth0pt \kern2pt}% 
+%   % \def\@fs@post{\kern2pt\hrule\relax}% <----removed
+%   \def\@fs@post{}
+%   \def\@fs@mid{\kern2pt\hrule\kern2pt}%
+%   \let\@fs@iftopcapt\iftrue}
+% \renewcommand\fst@algorithm{\fs@unrule}
+% \makeatother
 
 \begin{algorithm}
   \caption{
@@ -1459,25 +1466,25 @@ following pseudocode, in which  \(Exp\) takes the role of the successive expansi
     \Procedure{PolVPairs}{$M$}\Comment{$M$ a finite monoid}
     \State $Exp \gets \{ (m, \{m\}) \mid m \in M\}$ \Comment{\(Exp = M_0 = M_0^1\)}
     \State $MaxElts \gets Exp$ \Comment{\(MaxElts = K_0\)}
-    \algstore{thealgo}
-  \end{algorithmic}
-\end{algorithm}
+%     \algstore{thealgo}
+%   \end{algorithmic}
+% \end{algorithm}
 
-\pagebreak
+% \pagebreak
 
-\makeatletter
-\def\fs@unrule{\def\@fs@cfont{\bfseries}\let\@fs@capt\floatc@ruled
-  %\def\@fs@pre{\hrule height.8pt depth0pt \kern2pt}% <----removed
-  \def\@fs@pre{}%
-  \def\@fs@post{\kern2pt\hrule\relax}%
-  \def\@fs@mid{\kern2pt\hrule\kern2pt}%
-  \let\@fs@iftopcapt\iftrue}
-\renewcommand\fst@algorithm{\fs@unrule}
-\makeatother
+% \makeatletter
+% \def\fs@unrule{\def\@fs@cfont{\bfseries}\let\@fs@capt\floatc@ruled
+%   %\def\@fs@pre{\hrule height.8pt depth0pt \kern2pt}% <----removed
+%   \def\@fs@pre{}%
+%   \def\@fs@post{\kern2pt\hrule\relax}%
+%   \def\@fs@mid{\kern2pt\hrule\kern2pt}%
+%   \let\@fs@iftopcapt\iftrue}
+% \renewcommand\fst@algorithm{\fs@unrule}
+% \makeatother
 
-\begin{algorithm}
-  \begin{algorithmic}[1]
-    \algrestore{thealgo}
+% \begin{algorithm}
+%   \begin{algorithmic}[1]
+%     \algrestore{thealgo}
     \Repeat
     \State $NewExp \leftarrow \{ (m, E) \in Exp \mid m^2 \neq m\}$\label{ln:nonidem}
     \ForAll{$(m, E) \in Exp$ with \(m^2 = m\)}
@@ -1499,10 +1506,6 @@ following pseudocode, in which  \(Exp\) takes the role of the successive expansi
   \end{algorithmic}
 \end{algorithm}
 
-\begin{theorem}\label{thm:cpx}
-  If \bV_pairs are computable in time \(c_\bV(n)\) with \(c_\bV(n) \geq n\), then
-  \polV_pairs are computable in time \(O(c_\bV(2^{O(n)}))\).
-\end{theorem}
 
 \subsection{Tightness: Early exit and a conjecture}
 
@@ -1514,14 +1517,17 @@ is taken.  Rather than testing whether \(M_i\) is \polV_stable, we can test
 whether \(M_i\)'s graph induces a \polV_stable relational expansion (with \(M\) as
 base monoid).  This latter property can be worded as a property of the graph
 itself, which can be tested in polynomial time:
+
+\pagebreak
+
 \begin{lemma}\label{lem:tightness}
   We say that a subset \(G \subseteq M \times M\) is \emph{\polV_tight} if for
   every \bV_pair \((m, n)\) of \(M\) with \(m^2 = m\) and for every \((m, m'), (m, m'') \in
   G\), we have that \((m, m'nm'') \in G\).
 
   Consider the sequence of relational expansions \(M_0, M_1, \ldots\) of \(M\) defined
-  earlier.  If there is an \(i \geq 0\) such that the graph \(G\) of \(M_i\) is \polV_tight,
-  then \(G\) is the set of \polV_pairs of \(M\).
+  earlier.  If there is \(i \geq 0\) such that the graph \(G\) of \(M_i\) is \polV_tight,
+  then \(G\) is the set of \polV_pairs of~\(M\).
 \end{lemma}
 \begin{proof}
   By \Cref{thm:correctness}, \(G\) contains only \polV_pairs of \(M\).
@@ -1666,6 +1672,8 @@ van~Rooijen~\cite{VanRooijen14}, appearing in~\cite{PlaceZ19}, would entail:
 \begin{conjecture}
   Separation for \(\Sigma_i[\text{mod}]\) is decidable.
 \end{conjecture}
+
+\clearpage
 
 \printbibliography
 
