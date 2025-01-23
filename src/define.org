@@ -37,16 +37,18 @@ This ought to be set by some other mechanism:
 Use the =draftwatermark= package to write the revision.
 #+BEGIN_SRC latex
   %% babel redefines today.
-  \usepackage{draftwatermark}
+  \ifdraft {
+    \usepackage{draftwatermark}
 
-  \SetWatermarkAngle{0}
-  \SetWatermarkLightness{0.7}
-  \SetWatermarkFontSize{0.7cm}
-  % \SetWatermarkHorCenter
-  \SetWatermarkVerCenter{1cm}
-  \usepackage{datetime2}
-  \SetWatermarkText{\normalfont DRAFT (rev: \therevision, comp. on: 
-    \DTMsetstyle{ddmmyy}\DTMtoday, \DTMcurrenttime)}
+    \SetWatermarkAngle{0}
+    \SetWatermarkLightness{0.7}
+    \SetWatermarkFontSize{0.7cm}
+    % \SetWatermarkHorCenter
+    \SetWatermarkVerCenter{1cm}
+    \usepackage{datetime2}
+    \SetWatermarkText{\normalfont DRAFT (rev: \therevision, comp. on: 
+      \DTMsetstyle{ddmmyy}\DTMtoday, \DTMcurrenttime)}}%
+  {}
 #+END_SRC
 
 Rough sketches are not typeset in LaTeX:
@@ -86,15 +88,6 @@ If lineno is used, patch amsmath.
       \patchBothAmsMathEnvironmentsForLineno{multline}%
     }
   }
-#+END_SRC
-
-Always use lineno in draft mode.
-#+BEGIN_SRC latex
-  \usepackage{ifdraft}
-  \ifdraft{
-    \usepackage[mathlines]{lineno}
-    \linenumbers
-  }{}
 #+END_SRC
 
 * Macros related to document processing
@@ -396,21 +389,18 @@ versions of the letter X.
 
 I want to nest statements neatly.
 #+begin_src latex
-  \usepackage{ifdraft}
   \usepackage{tikz}
   \usetikzlibrary{calc}
-  %\usepackage[framemethod=tikz]{mdframed}
-  \usepackage{lineno}
 
-  \ifdraft{
-  \newenvironment{nest}
-    {\vspace{-\topsep}\internallinenumbers}
-    {}
-  }{
-  \newenvironment{nest}
-    {\vspace{-\topsep}}
-    {}
-  }
+  \ifLineNumbers
+    \newenvironment{nest}
+      {\vspace{-\topsep}\internallinenumbers}
+      {}
+  \else
+    \newenvironment{nest}
+      {\vspace{-\topsep}}
+      {}
+  \fi
 
   \usepackage[most]{tcolorbox}
 

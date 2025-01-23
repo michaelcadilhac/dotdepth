@@ -24,16 +24,18 @@
     \gdef\therevision{{\color{red}REVISION NOT SET}}
   \fi
   %% babel redefines today.
-  \usepackage{draftwatermark}
+  \ifdraft {
+    \usepackage{draftwatermark}
 
-  \SetWatermarkAngle{0}
-  \SetWatermarkLightness{0.7}
-  \SetWatermarkFontSize{0.7cm}
-  % \SetWatermarkHorCenter
-  \SetWatermarkVerCenter{1cm}
-  \usepackage{datetime2}
-  \SetWatermarkText{\normalfont DRAFT (rev: \therevision, comp. on: 
-    \DTMsetstyle{ddmmyy}\DTMtoday, \DTMcurrenttime)}
+    \SetWatermarkAngle{0}
+    \SetWatermarkLightness{0.7}
+    \SetWatermarkFontSize{0.7cm}
+    % \SetWatermarkHorCenter
+    \SetWatermarkVerCenter{1cm}
+    \usepackage{datetime2}
+    \SetWatermarkText{\normalfont DRAFT (rev: \therevision, comp. on: 
+      \DTMsetstyle{ddmmyy}\DTMtoday, \DTMcurrenttime)}}%
+  {}
   \usepackage[most]{tcolorbox}
   \tcbuselibrary{listings}
 
@@ -63,11 +65,6 @@
       \patchBothAmsMathEnvironmentsForLineno{multline}%
     }
   }
-  \usepackage{ifdraft}
-  \ifdraft{
-    \usepackage[mathlines]{lineno}
-    \linenumbers
-  }{}
   \newcommand{\blankpage}{\newpage\hbox{}\thispagestyle{empty}\newpage}
   \let\subscr=_
   \catcode`_=\active
@@ -311,21 +308,18 @@
   \def\lim{\@ifnextchar_\my@limu\my@lim}
   \def\ie{i.e.}  % Italic is bad style---it draws the attention.
   \def\resp{resp.\ }
-  \usepackage{ifdraft}
   \usepackage{tikz}
   \usetikzlibrary{calc}
-  %\usepackage[framemethod=tikz]{mdframed}
-  \usepackage{lineno}
 
-  \ifdraft{
-  \newenvironment{nest}
-    {\vspace{-\topsep}\internallinenumbers}
-    {}
-  }{
-  \newenvironment{nest}
-    {\vspace{-\topsep}}
-    {}
-  }
+  \ifLineNumbers
+    \newenvironment{nest}
+      {\vspace{-\topsep}\internallinenumbers}
+      {}
+  \else
+    \newenvironment{nest}
+      {\vspace{-\topsep}}
+      {}
+  \fi
 
   \usepackage[most]{tcolorbox}
 
