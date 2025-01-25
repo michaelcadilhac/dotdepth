@@ -1,0 +1,2447 @@
+\ifdefined\pdfoutput\pdfoutput=1\fi
+\RequirePackage[T1]{fontenc}
+\documentclass[conference]{IEEEtran}
+\usepackage{hyperref}
+\usepackage[]{ifdraft}
+\usepackage[mathlines]{lineno}
+
+\newif\ifreview
+\reviewfalse
+
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm,algpseudocode}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{orcidlink}
+\usepackage[normalem]{ulem}
+\usepackage{contour}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+% \newcommand\hl{\bgroup\markoverwith
+% {\textcolor{black!80}{\rule[-.5ex]{.1pt}{2.5ex}}}\ULon}
+
+\usepackage{stmaryrd}
+\usepackage{tikz}
+\usetikzlibrary{calc,automata,arrows,chains,matrix,positioning,scopes,matrix,cd}
+
+\usepackage{amsmath,amsthm}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{datetime}
+
+\usepackage[textwidth=1.5cm]{todonotes}
+\usepackage{verbatimbox}
+\setlength{\marginparwidth}{1.2cm}
+
+\ifreview
+\linenumbers
+\fi
+
+\newcommand{\mcnote}[2][]{\todo[color=red!20, #1]{MC: #2}}
+\newcommand{\cpnote}[2][]{\todo[color=yellow!20, #1]{CP: #2}}
+\newcommand{\hsnote}[2][]{\todo[color=green!20, #1]{HS: #2}}
+\newcommand{\cbnote}[2][]{\todo[color=blue!20, #1]{CB: #2}}
+
+\usepackage{zref-clever,zref-vario}
+\zcsetup{cap}
+\let\Cref=\zcref
+
+\NewExpandableDocumentCommand{\myautoref}{O{}m}{\autoref{#2}}
+\pdfstringdefDisableCommands{%
+  \let\Cref\myautoref
+}
+
+\usepackage{paralist}
+\usepackage{soul}
+
+%%% Please use define.org for macros.
+\input{define.orgtex}
+
+\makeatletter
+\newcommand{\mypar}[2][.]{\par\vspace{.5em}\noindent\myuline{\em #2#1}\mbox{~~}\@ifnextchar\par\@gobble\relax}
+\makeatother
+
+\usepackage[backend=biber,bibencoding=utf8,texencoding=ascii,style=numeric,maxcitenames=99,maxbibnames=99]{biblatex}
+
+\DeclareSourcemap{
+  \maps[datatype = bibtex]{
+    \map{
+      \step[fieldsource = doi, final]
+      \step[fieldset = url, null]
+    }
+  }
+}
+
+
+\bibliography{bib}
+
+\begin{document}
+
+\title{The Alternation Hierarchy of First-Order Logic on Words is Decidable
+  %\thanks{Identify applicable funding agency here. If none, delete this.}
+}
+
+\ifreview
+  \author{Anonymous}
+\else
+\author{\IEEEauthorblockN{Corentin Barloy\orcidlink{0000-0001-5420-876}}
+  \IEEEauthorblockA{\emph{Ruhr-Universität Bochum} \\
+    Bochum, Germany}
+  \and
+  \IEEEauthorblockN{Micha\"el Cadilhac\orcidlink{https://orcid.org/0000-0001-9828-9129}}
+  \IEEEauthorblockA{\emph{DePaul University} \\
+    Chicago, USA}
+  \and
+  \IEEEauthorblockN{Charles Paperman\orcidlink{https://orcid.org/0000-0002-6658-5238}}
+  \IEEEauthorblockA{\emph{Universit\'e de Lille} \\
+    Lille, France}
+  \and
+  \IEEEauthorblockN{Howard Straubing\orcidlink{https://orcid.org/0000-0002-2939-2410}}
+  \IEEEauthorblockA{\emph{Boston College} \\
+    Boston, USA}
+  \and[\vspace{-1cm}]% This is to have the same alignment as draft
+}
+\fi
+
+\maketitle
+
+
+\begin{abstract}
+  We show that for any \(i > 0\), it is decidable, given a regular language,
+  whether it is expressible in the \(\Sigma_i[<]\) fragment of first-order logic
+  \FO[<].  This settles a question open since 1971.
+
+  Our main technical result relies on the  notion of \emph{polynomial
+    closure} of a class of languages \cV, that is, the set of languages
+  \(L_0a_1L_1\cdots a_nL_n\) where each \(a_i\) is a letter and each \(L_i\) a language of
+  \cV.  We show that if a class \cV of regular languages with some closure
+  properties (namely, a positive variety) has a decidable separation problem,
+  then so does its polynomial closure \polcV.  The resulting algorithm for
+  \polcV has time complexity that is exponential in the time complexity for \cV
+  and we propose a natural conjecture that would lead to a polynomial time
+  blowup instead.
+
+  Corollaries include the decidability of half levels of the dot-depth
+  hierarchy and the group-based concatenation hierarchy.
+\end{abstract}
+
+\begin{IEEEkeywords}
+  regular languages, first-order logic, alternation hierarchy, concatenation
+  hierarchy, profinite theory
+\end{IEEEkeywords}
+
+\section{Introduction}
+\def\la{\mathbf{a}}
+\def\lb{\mathbf{b}}
+\def\lc{\mathbf{c}}
+
+First-order formulas can be used to express properties of strings.  In this
+setting, one quantifies over positions in a word ($\exists x, \forall y$), can test whether
+a position appears before another ($x < y$), and whether a position contains a
+given letter (e.g., $\la(x)$ or \(\lb(x)\)).  For instance, over the alphabet
+\(A = \{a, b, c\}\), the following sentence says that there is a position with an
+\(a\), such that after it, every position with a \(b\) is eventually followed by a
+position with a \(c\):
+\begin{align*}
+  (\exists x)\Bigl[\la(x) \land (\forall y)\bigl[(y > x \land \lb(y)) \rightarrow (\exists z)[z > y \land \lc(z)]\bigr]\Bigr].
+\end{align*}
+As a regular expression, the \emph{language} defined by this sentence --- that is,
+the set of strings having the stated property --- can be written as
+\(A^*a(a+c+bA^*c)^*\).  A key measure of the complexity of such a formula is the
+number of times it alternates between existential and universal quantifications.
+In this example, the sentence is logically equivalent to the following sentence
+in prefix form:
+\begin{align*}
+  (\exists x)(\forall y)(\exists z)\Bigl[\la(x) \land \bigl[(y > x \land \lb(y)) \rightarrow [z > y \land \lc(z)]\bigr]\Bigr].
+\end{align*}
+% \((\exists x)[\cdots (\forall y)[\cdots (\exists z)[\cdots]]]\), and we say that the formula (and, by metonymy, its
+% language) is in \(\Sigma_3\): \(\Sigma\) means that it starts with \(\exists\) and
+% \(3\) is the number of alternations plus one. 
+The resulting sentence consists of three blocks of alternating existential and
+universal quantifiers --- in this instance the `blocks' each consist of a single
+quantifier --- beginning with an existential quantifier. So the language is
+defined by a $\Sigma_3[<]$ sentence: \(\Sigma\) to indicate that it starts with an
+existential quantifier block, \(3\) for the number of quantifier blocks, \(<\) as
+this is the only predicate on positions used beside the letter predicates.  We
+will also say that the language itself is in $\Sigma_3[<].$
+
+Can our previous formula be ``improved'' under that metric?  The astute reader
+may have realized that the language defined can be reworded as ``the string
+contains an \(a\) and ends either with \(a\) or \(c\);'' this can be written as:
+\begin{align*}
+  (\exists x)(\exists y)(\forall z)\biggl[\la(x) \; \land \; \bigl[(\la(y) \lor \lc(y)) \land [\neg(y < z)]\bigr]\biggr].
+\end{align*}
+The prefix contains only two blocks of alternating quantifiers, beginning with
+an existential quantifier: thus the language is in \(\Sigma_2[<]\).  We note that this
+complexity measure is conjectured to be closely related to the minimal depth of
+an equivalent Boolean circuit and that depth is tied to the speed at which the
+circuit can be evaluated~\cite{straubing94} --- this conjecture is known to hold
+up to \(\Sigma_2[<]\)~\cite{BarloyCPZ22}.  It is thus of crucial importance to find
+\emph{what is the minimal number of alternations required to define a given
+  language}.
+
+Such an investigation ought to start with a simpler question: What are the
+languages that \emph{can} be defined by first-order sentences?  This was
+answered by Sch\"utzenberger~\cite{schutzenberger65} and McNaughton and
+Papert~\cite{mcnaughton-papert71} in the 1960's: they are the so-called
+\emph{star-free languages}, and one can decide, given a regular language, if it
+is star-free.  This left open the finer-grained question: can the minimal number
+of alternations be computed?  We provide a positive answer to that question.
+
+To state our main technical theorem, we will work with an equivalent formulation
+of the languages in each \(\Sigma_i[<]\), that is, the languages definable by a sentence
+in prefix form starting with \(\exists\) and alternating between quantifier types at
+most \(i-1\) times. The only quantifier-free sentences are equivalent to $\top$
+(always true) and $\bot$ (always false), hence \(\Sigma_0[<]\) consists of the two languages
+\(\emptyset\) and \(A^*\).  To go higher in the hierarchy, it turns out that a simple
+operation suffices: the \emph{polynomial closure}. For \cV a class of languages,
+let \(\pol(\cV)\) be the set of languages that are finite unions of languages of
+the form \(L_0a_1L_1 \cdots a_nL_n\), where each \(a_i\) is a letter of \(A\) and each
+\(L_i\) a language of \cV.  We write \(\Pi_i[<]\) for the \emph{dual} of
+\(\Sigma_i[<]\), that is, the set of complements of languages in \(\Sigma_i[<]\). Pin and
+Weil~\cite{piwe97}, building on Perrin and Pin~\cite{perrin-pin86},  showed that:
+\begin{theorem}\zlabel{thm:sigmapi}
+  For any \(i > 0\), \(\Sigma_i[<] = \pol(\Pi_{i-1}[<]).\)
+\end{theorem}
+
+Our previous example language can be seen to be in \(\Sigma_2[<]\) using this
+language-theoretic construction as follows.  First, \(\{\eps\}\), the language
+that only contains the empty word, is the complement of
+\(A^*aA^* \cup A^*bA^* \cup A^*cA^*\), so it is in \(\Pi_1[<]\).  Second, the language of words
+that contain an \(a\) and end either in \(a\) or \(c\) is
+\(A^*a\{\eps\} \cup A^*aA^*c\{\eps\}\), hence it is in \(\Sigma_2[<]\).
+
+Beside polynomial closure, the precise statement of our main theorem requires
+two more ingredients:
+\begin{compactitem}
+\item Some closure properties of the classes of regular languages that we study: they
+  have to be ``positive varieties of languages'' (formally defined in
+  \Cref{sec:prelims}), which entails closure under union and intersection, but
+  not complement; notably, these closure properties are preserved by taking the
+  dual or the polynomial closure of a class;
+\item The problem of \cV_separation for a class of regular languages \cV: it
+  asks, given a pair \((L, L')\) of regular languages, whether there is a language
+  \(K \in \cV\) with \(L \subseteq K\) and \(L' \cap K = \emptyset\).  Note that this relation is not
+  symmetric. Naturally, a language \(L\) is in \cV if, and only if, \(L\) is
+  \cV_separable from its complement; thus if we can decide the separation
+  problem for a class of regular languages, we can decide whether a given
+  regular language is a member of the class.
+\end{compactitem}
+% 
+%We show:
+\begin{theorem}[Main theorem]\zlabel{thm:main}
+  Let \(\cV\) be a positive variety of regular languages.  If \cV_separation is
+  decidable, then so is \(\pol(\cV)\)_separation.
+\end{theorem}
+
+Since \(\Sigma_0[<]\)_separation is trivially decidable and the decidability of
+\(\Pi_i[<]\)_separation is equivalent to that of \(\Sigma_i[<]\)_separation,
+\Cref{thm:sigmapi} and \Cref{thm:main} readily imply the decidability of
+separation and membership for each level \(\Sigma_i[<]\) and \(\Pi_i[<]\) of the
+alternation hierarchy of first-order logic, and for their intersections
+\(\Delta_i[<]\).
+
+\subsection*{Other applications and complexity}
+
+\begin{itemize}
+\item If \(\cV\) is a class of regular languages with a decidable separation
+  problem, then we show that separation is decidable for the levels of the
+  hierarchy built by starting with \(\cV\) and applying Boolean then polynomial
+  closure.  These hierarchies are called \emph{concatenation hierarchies}, the
+  most prominent of which we just saw.  Another well-studied example is the
+  \emph{group concatenation hierarchy} (see, e.g.,
+  \cite{pin98,place2019separation,place2022characterizing}) which starts from
+  group languages.
+
+\item For time complexity, we consider that the input regular languages are
+  provided as morphisms --- this can be exponentially larger than the equivalent
+  automaton.  In that setting, we obtain that if \cV_separation is decidable in
+  time \(c(n)\), then \polcV_separation is decidable in time \(O(c(2^{O(n)}))\).
+  This implies that \mbox{\(\Sigma_i[<]\)}_separation can be decided in a tower of
+  exponentials of height \(i\).  We propose a conjecture that would entail that
+  our algorithm only adds a polynomial blow-up and, consequently, that
+  \(\Sigma_i[<]\)_separation and \FO[<]_separation are both in PTIME.
+\end{itemize}
+\subsection*{Historical background}
+
+\input{historicalbackground.tex}
+
+\subsection*{Organization of the paper}
+
+In \Cref{sec:prelims}, we introduce all the concepts required to go through our
+proof.  We strive to keep the mathematical objects as simple as possible,
+sometimes at the cost of spelling out arguments that would have been more
+elegantly proved using more powerful topological or algebraic tools.
+\Cref[range]{sec:mainthm,sec:algo} present the proof of our main theorem,
+starting with an overview.  In \Cref{sec:cor}, we provide some corollaries to
+our main theorem.  In \Cref{sec:conc}, we close with some open questions.  All
+missing proofs appear in the appendix.
+
+\section{Preliminaries}\zlabel{sec:prelims}
+
+We assume familiarity with basic automata theory, including the definitions of
+alphabet, word, language, and regular language.  Every statement singled out as
+a Lemma, Theorem, or Corollary in this section has an elementary proof that is
+provided in appendix.
+
+\subsection{Sets, languages} 
+
+We will manipulate partially ordered sets \((M, \leq)\) and, with
+\(E \subseteq M\), we will write \(\upset E\) for the \emph{upset}
+\(\{y \mid (\exists x \in E)[x \leq y]\}\), and \(\downset E\) for the \emph{downset}
+\(\{y \mid (\exists x \in E)[y \leq x]\}\).
+
+We use \(A, B\) for finite alphabets and write \(A^*\) for the set of words over \(A\).  We
+write \(\eps\) for the empty word and \(A^+\) for \(A^* \setminus \{\eps\}\).  Classes of
+regular languages are usually written \(\cV\) or \(\cW\).
+
+A language \(K\) \emph{separates} a language \(L\) from another language \(L'\) if
+\(L \subseteq K\) and \(L' \cap K = \emptyset\).  With \(\cV\) a class of regular languages, a language
+\(L\) is \emph{\cV_separable} from \(L'\) if there is \(K \in \cV\) that separates
+\(L\) from \(L'\).  We say that \cV_separation is decidable if there is an algorithm
+that decides, given two regular languages \(L, L'\), whether \(L\) is \cV_separable
+from \(L'\).
+
+For \cV a class of regular languages, a \cV_polynomial is a finite union of
+languages of the form \(L_0a_1L_1 \cdots a_nL_n\), where each \(a_i\) is a letter of
+\(A\) and each \(L_i\) a language of \cV.  The polynomial closure of \cV, written
+\(\pol(\cV)\), is the set of all \cV_polynomials.
+
+\subsection{Algebraic structures}
+
+In the algebraic approach to regular languages, languages live alongside
+algebraic objects.  Monoids and semigroups describe equivalence classes of words
+within a language, similarly to the way in which an automaton considers 
+two words to be equivalent if they induce the same map from states to states.
+
+\mypar{Semigroups, monoids, morphisms} A \emph{semigroup} is a set equipped with
+an associative product.  For a subset \(E \subseteq M\), we write
+\(\langle E \rangle\) for the subsemigroup of \(M\) generated by \(E\), i.e., the closure of
+\(E\) under the product of \(M\).  A \emph{monoid} is a semigroup that has a neutral
+element; for a monoid \(M\), we write that element \(1_M\).
+
+A semigroup element \(e\) is \emph{idempotent} if \(e^2 = e\).  If \(M\) is a finite
+semigroup, for any \(m \in M\) there is a value \(r > 0\) such that \(m^r\) is
+idempotent, and this is the unique idempotent among the positive powers of $m$
+(this is reminiscent of the notion of \emph{order} in finite groups). We write
+\(m^\omega\) for the idempotent power of \(m\).
+
+\emph{Throughout this article, all semigroups and monoids are finite, with the
+  exceptions of the free monoid \(A^*\) over a finite alphabet \(A\) and the monoid
+  \(\hat{A^*}\), which will be defined in \Cref{sec:prof}.}
+
+A \emph{semigroup morphism} is a function \(\mu \colon M \to N\) with \(M, N\)
+semigroups such that \(\mu(mm') = \mu(m)\mu(m')\) for every \(m, m' \in M\).  It is a
+\emph{monoid morphism} if additionally \(M, N\) are monoids and
+\(\mu(1_M) = 1_N\).
+
+A language \(L \subseteq A^*\) is \emph{recognized} by a monoid \(M\) if there is a morphism
+\(\mu \colon A^* \to M\) and a subset \(E \subseteq M\) such that
+\(L = \mu^{-1}(E)\).  A language is regular if, and only if, it is recognized by
+some finite monoid.  This is effective: Given a finite automaton, one can
+compute a morphism \(\mu\colon A^* \to M\) and a set \(E\) such that
+\(\mu^{-1}(E)\) is the language of the automaton.  However, the monoid \(M\) may be
+exponentially larger than the automaton: we stress that all our complexity
+results assume that the morphism (and hence the monoid) is provided as input.
+
+We will often view a monoid \(M\) as an alphabet and consider words in \(M^*\).  As a
+prime example, we will rely on the surjective morphism
+\(\pi_M \colon M^* \to M\), for any monoid \(M\) (or \(\pi_M \colon M^+ \to M\) when
+\(M\) is a semigroup): this is the \emph{canonical morphism} of \(M\), which simply
+evaluates the product in \(M\).  For instance, if \(m_1m_2\) is a 2-letter word in
+\(M^*\) and the product of \(m_1\) and \(m_2\) in \(M\) is \(m\), then \(\pi_M(m_1m_2) = m\).
+
+An \emph{ordered semigroup} is a semigroup \(M\) equipped with a partial order
+\(\leq\) that is compatible with the product: for every \(m, m', n \in M\) such that
+\(m \leq m'\), we have that \(mn \leq m'n\) and \(nm \leq nm'\).  An \emph{ordered monoid} is an
+ordered semigroup that is a monoid. A morphism \( \mu\colon M\to N \) of ordered
+semigroups or monoids is a morphism in the sense defined above, with the
+additional property \(m \leq m'\) implies \(\mu(m) \leq \mu(m')\) for every \(m, m' \in M\).
+
+We say that an ordered monoid \(M\) \emph{recognizes} a language
+\( L\subseteq A^*\) if there is a morphism \(\mu \colon A^* \to M\) and a subset
+\(E \subseteq M\) such that \(L = \mu^{-1}(\upset E)\).
+
+\begin{remark}[Recognition by ordered vs.\ unordered monoids]
+  Note that this notion of recognition is a stronger requirement than in the
+  unordered case: For example, if \(A = \{a,b\}\) and \(M\) is the ordered monoid
+  \( \{0,1\} \) with the ordering \( 0 \leq 1\), then \(M\) recognizes
+  \(A^*aA^*\) in the unordered sense by the morphism mapping \(a\) to \(0\) and
+  \(b\) to \(1\), and taking \(E = \{0\}\).  However \(E\) is not upwardly closed, so
+  this \(M\) does not recognize this language in the ordered sense. Observe that
+  the monoid \(\{0,1\}\) does recognize \(A^*aA^*\) in the ordered sense if we
+  change the order to \( 1\leq 0\), or to the trivial order in which 0 and 1 are
+  incomparable.  Note additionally that every finite monoid can be seen as an
+  ordered monoid with the trivial order \(m \leq m'\) if, and only if, \(m\) and
+  \(m'\) are equal.  This shows that a language is regular if, and only if, it is
+  recognized by some ordered monoid.
+\end{remark}
+
+Finally, we introduce a  generalization of morphisms (due to Tilson, in Chapter XII of Eilenberg~\cite{eilenberg76}).  A
+\emph{relational morphism} \(\tau \colon M \relto N\) between two semigroups
+\(M, N\) is a function from \(M\) to \(2^N\) that satisfies, for every
+\(m, m' \in M\), \(\tau(m) \neq \emptyset\) and
+\(\tau(m)\tau(m') \subseteq \tau(mm')\) --- the product of two elements
+\(E, F \in 2^N\) is defined as \(\{ef \mid e \in E \land f \in F\}\).  For monoids, we
+require additionally that \(1_N \in \tau(1_M)\).
+
+\mypar{Varieties}
+
+A class of regular languages is a \emph{positive variety}%
+\footnote{%
+  Formally, a variety maps alphabets to sets of languages over that alphabet.  As is
+  standard, we elect to sidestep the resulting notational burden by considering
+  varieties themselves to be sets of languages.  This has no impact on our
+  results and their proofs.}  %
+if it is closed under union, intersection, inverse morphisms (from morphisms
+\(\mu\colon A^* \to B^*\)), and quotient (the operation that maps a language
+\(L\) and a word \(u\) to \(\{v \mid uv \in L\}\), and symmetrically, the operation that
+maps to \(\{v \mid vu \in L\}\)).  We note that if \cV is a positive variety, then so
+are its dual \(\{\overline{L} \mid L \in \cV\}\) and its polynomial closure
+\(\pol(\cV)\)~\cite{pin13}.
+
+A class of ordered finite monoids is a \emph{variety (of ordered monoids)} if it is
+closed under taking ordered submonoids (i.e., subsets of a monoid closed under
+the product), quotients (i.e., images of ordered morphisms) and finite direct
+products.
+
+We denote varieties of ordered monoids in boldface (\bV) and the set of
+languages they recognize in calligraphic style (\cV).  The correspondence
+\(\bV \to \cV\) is a bijective correspondence between varieties of ordered monoids
+and positive varieties of regular languages; this theorem is due to Eilenberg~\cite{eilenberg76}
+in the unordered case and to Pin~\cite{pin1995} for varieties of ordered monoids.
+Accordingly, we will write \polV for the variety of ordered monoids that
+corresponds to \polcV.  We will recall in \Cref{thm:eqs} how \polV can be
+defined directly from \bV; for this, we require the formalism of profinite words
+and inequalities.
+
+\subsection{Profinite words and inequalities}\zlabel{sec:prof}
+
+Profinite words allow us to speak, in a succinct way, about infinite sequences
+of words that are ultimately indistinguishable by any fixed monoid.  Here we
+give a self-contained sketch of the theory that does not require any background
+in topology, and that is sufficient for our purposes in this paper.  For a more
+thorough introduction, see the survey by Pin~\cite{pin2009}.
+
+\mypar{Convergence}
+
+We say that an infinite sequence \((m_i)_{i >0}\) of elements of a finite monoid
+\(M\) is \emph{convergent} if the sequence is ultimately constant; that is, there
+is some \(m\in M\) such that \(m_i=m\) for all sufficiently large \(i\). We write
+\(m=\lim_i m_i\). The termwise product \( (m_in_i)_{i>0} \) of two convergent
+sequences \((m_i)_{i >0}\) and \((n_i)_{i >0}\) is itself convergent, and clearly
+\( \lim_i m_in_i = (\lim_i m_i)(\lim_i n_i).\)
+% 
+
+We say that an infinite sequence \(u=(w_i)_{i>0}\) of words in \(A^*\) is \emph{convergent} if for every
+morphism \(\mu\colon A^*\to M\), where \(M\) is a finite monoid, the sequence \( (\mu(w_i))_{i>0}\) is convergent. Convergent sequences embody the idea of ``a
+sequence of words ultimately indistinguishable by finite monoids.''
+
+An obvious example of a convergent sequence of words is any ultimately constant
+sequence. A more interesting (and important) example is the sequence
+\(\{w^{i!}\}_{i>0},\) where \(w\in A^*\).  If \( \mu\colon A^*\to M \) is any morphism into
+a finite monoid, and \(i > 0\) is large enough, then
+\(\mu(w^{i!}) = \mu(w)^{i!} = \mu(w)^\omega\), the unique idempotent power of \(\mu(w)\), hence
+\(\lim_i \mu(w^{i!}) = \mu(w)^{\omega}.\)
+
+We say that two convergent sequences \(u = (u_1, u_2, \ldots)\) and
+\(u' = (u'_1, u'_2, \ldots)\) are \emph{equivalent} if
+\( \lim_i \mu(u_i) = \lim_i \mu(u'_i) \) for all morphisms \(\mu\) from \(A^*\) into a
+finite monoid.
+
+\mypar{The free profinite monoid}
+
+What does a convergent sequence of words converge \emph{to}?  Let us equip the
+set of infinite sequences of words with an internal operation: termwise
+concatenation, i.e., with \(u = (u_1, u_2, \ldots)\) and
+\(v = (v_1, v_2, \ldots)\), the concatenation \(uv\) is
+\((u_1v_1, u_2v_2, \ldots)\).  Clearly, \(uv\) is convergent if \(u\) and \(v\) are.  This
+turns the set of convergent sequences into a monoid \( \tilde{A^*} \). If
+\( \mu\colon A^*\to M \) is a morphism into a finite monoid, then setting, for every
+\(u \in \tilde{A^*}\),
+\(\tilde{\mu}(u) = \lim_i \mu(u_i) \)
+gives a morphism from \( \tilde{A^*} \) into \(M\).
+
+Equivalence of convergent sequences is a \emph{congruence} on  \( \tilde{A^*} \).  The quotient of  \( \tilde{A^*} \) by
+the equivalence relation is called the \emph{free profinite monoid} of \(A\) and is
+denoted \(\hat{A^*}\).  Its elements, that is, the equivalence classes of
+convergent sequences, are called  \emph{profinite words}. If \( \mu\colon A^*\to M \) is a 
+morphism into a finite monoid, then the morphism \(\tilde{\mu}\)
+maps equivalent words to the same value, and thus we obtain a morphism 
+\(\hat \mu\colon \hat{A^*}\to M.\)
+
+Thus if \(u = (u_1, u_2, \ldots)\) is a convergent sequence of words, we can define
+\( \lim_i u_i\) to be the equivalence class of \( u \).  This gives us the following
+\emph{continuity} property: For every morphism \(\mu\colon A^*\to M,\) where
+\(M \) is finite, \( \hat \mu(\lim_i u_i) = \lim_i \hat \mu(u_i).\)
+
+
+% Consider a morphism \(\mu\colon A^* \to M\) with \(M\) a finite monoid and \(u\) a
+% profinite word.  Let \(v = (v_1, v_2, \ldots)\) be a representative of the equivalence
+% class \(u\).  By definition, \(\mu\) has a limit on \(v\), and further, that limit does
+% not depend on the choice of \(v\).  We write \(\hat{\mu}(u)\) for that limit.
+% Strikingly, \(\hat{\mu}\) can be shown to be a monoid morphism from \(\hat{A^*}\) to
+% \(M\)~\cite{pin}.
+
+Everything that we do with profinite words will depend on these morphisms
+\( \hat \mu \).  This allows us to blur the distinction between convergent sequences
+and their equivalence classes.  In particular, we will often say that a
+convergent sequence of words \emph{is} a profinite word.
+
+\mypar{Some profinite words}
+
+The monoid \(A^*\) embeds in \(\hat{A^*}\) by mapping each \(w\in A^*\) to the sequence
+\( (w,w,\ldots)\). (For any two distinct words \(w,w'\), there is a morphism into a
+finite monoid that maps \(w\) and \(w'\) to different elements, so this map is
+indeed injective.) As we discussed above, if \(u\in A^*\) and
+\( \mu\colon A^*\to M\) is a morphism into a finite monoid, then the sequence
+\( v = (u^{i!})_{i>0} \) is convergent, and maps under \(\hat \mu\) to
+\(\mu(u)^{\omega}\). We thus denote \( v\) by \(u^{\omega}\), which gives us the equation
+\( \hat \mu(u^{\omega}) = \mu(u)^{\omega}. \) This implies that
+\(u^\omega\) itself is idempotent: \(u^\omega = u^\omega u^\omega\).  Abusing notation, we write
+\(u^{\omega + 1}\) for \(uu^\omega\).
+
+\mypar{Convergent sequences of profinite words}
+The existence of \(\hat{\mu}\) for a morphism \(\mu\) naturally leads to extending the
+notion of convergence to infinite sequences of \emph{profinite words}. We do not need to
+introduce new elements into our algebra to capture the limits of such sequences;  
+any convergent sequence of profinite words behaves the same, with respect to
+morphisms, as a single profinite word.  Let us make this more precise.  A sequence
+\((u_i)_{i > 0}\) of profinite words is \emph{convergent} if for every morphism
+\(\mu\colon A^* \to M\), with \(M\) a finite monoid, \((\hat{\mu}(u_i))_{i > 0}\) is
+ultimately constant. We then have 
+\begin{lemma} \zlabel{prolimits}
+  For every convergent sequence \((u_i)_{i > 0}\) of profinite words over \(A\), there
+  exists a unique \( w \in \hat{A^*}\) such that  for every morphism \(\mu\colon A^*\to M\) with \(M\) finite, 
+  we have \(\hat \mu(w) = \lim_i \hat \mu(u_i).\)
+\end{lemma}
+
+We can then write \( v = \lim_i u_i\). In particular, we can extend the definition of \(u^{\omega}\) given above to the case where \(u\) is a profinite
+word.
+%
+We will repeatedly rely on two additional properties of convergence in
+\(\hat{A^*}\), given in the next two lemmas.  The first allows us to extend
+morphisms from \(A^*\) into a free profinite monoid (over a possibly different
+alphabet) to continuous morphisms on \(\hat{A^*}\):
+
+\begin{lemma} \zlabel{liftpro} Let \(A,B\) be finite alphabets, and let
+  \(\mu\colon A^*\to \hat{B}^*\) be a morphism.  There is a unique morphism
+  \(\hat{\mu}\colon \hat{A^*} \to \hat{B^*}\) such that
+  \(\hat{\mu}(w) = \mu(w) \) for every \( w \in A^*\), and such that
+  \(\hat{\mu}\) is continuous; that is, if \((u_i)_{i > 0}\) is a convergent sequence
+  of profinite words over \(A\), then \((\hat{\mu}(u_i))_{i > 0}\) is convergent, and
+  \( \lim_i \hat{\mu}(u_i) = \hat{\mu}(\lim_i u_i).\)
+\end{lemma}
+
+The second is a sequential compactness property for sequences of profinite words:
+
+\begin{lemma} \zlabel{lem:compact}
+  Every sequence of elements of \(\hat{A^*}\) has a convergent subsequence. 
+\end{lemma}
+
+\mypar{Inequalities}
+
+An ordered monoid \(M\) satisfies the \emph{profinite inequality} \(u \leq v\), for
+profinite words \(u, v\), if for each morphism \(\mu\colon A^* \to M\), one has
+\(\hat{\mu}(u) \leq \hat{\mu}(v)\).  In particular, if a monoid satisfies a given
+inequality, so do all of its quotients and submonoids.  For a set \(S\) of
+profinite inequalities, we write \(\llbracket S \rrbracket\) for the set of
+ordered monoids that satisfy all the inequalities of \(S\).
+
+Reiterman's theorem (in the ordered setting) asserts that a class \bV of ordered
+monoids is a variety if, and only if, it can be defined by a set of profinite
+inequalities~\cite{pin-weil96b}.  This latter set is precisely the set of
+profinite inequalities that are satisfied by \emph{all} the monoids in \bV.  Let
+us write \(u \leq_\bV v\) to indicate that every monoid of \bV satisfies
+\(u \leq v\).  Another way of wording Reiterman's theorem is thus to say that
+\(M \in \bV\) if, and only if, for every inequality \(u \leq_\bV v\) and every morphism
+\(\mu\colon A^* \to M\), one has \(\hat{\mu}(u) \leq \hat{\mu}(v)\).  Note that
+\(\leq_\bV\) is transitive, since the order of any ordered monoid is.
+
+We make use of a few simple properties of the relation $\leq_{\bf V}$:
+
+\begin{lemma} \zlabel{lem:inequalities}
+  Let \bV be a variety of ordered monoids, and let \(A,B\) be finite alphabets.
+  \begin{enumerate}[(a)]
+  \item \emph{(Multiplicativity)} If \(u_1,u_2,v_1,v_2 \in \hat{A}^*,\) with
+    \(u_i\leq_\bV v_i\) for \(i=1,2,\) then \(u_1u_2\leq_\bV v_1v_2.\)
+  \item \emph{(Continuity)} If \((u_i)_{i>0}\), \((v_i)_{i>0}\) are convergent
+    sequences of profinite words in \(\hat{A}^*,\) with \(u_i\leq_\bV v_i\) for all
+    \(i>0,\) then
+    \(\lim_i u_i \leq_\bV \lim_i v_i.\)
+  \item \emph{(Preservation under continuous morphisms)} If
+    \(\mu\colon A^*\to B^*\) is a morphism and \(u,v\in\hat{A^*}\) with
+    \(u\leq_\bV v,\) then \(\hat{\mu}(u)\leq\hat{\mu}(v).\)
+  \end{enumerate}
+\end{lemma} 
+
+We are now equipped to express the polynomial closure in purely algebraic terms.
+A self-contained proof is in appendix.
+\begin{theorem}[\cite{piwe97}]\zlabel{thm:eqs}
+  Let \bV be a variety of ordered monoids.  The following holds:
+  \[\polV = \llbracket u^{\omega + 1} \leq u^\omega v u^\omega, \quad\text{for any } u \leq_\bV v\rrbracket.\]
+\end{theorem}
+
+Finally, we note that if \(\bV \subseteq \bW\) are two varieties, then
+\(u \leq_\bW v\) implies \(u \leq_\bV v\): an inequality that holds in a variety holds in
+any subvariety.
+% Note that, given a variety \(\bV = \llbracket S \rrbracket\), we can have
+% \(u \leq_\bV v\) without \(u \leq v\) being an equation in \(S\).
+
+\subsection{\bV_pairs}
+Consider a variety of ordered monoids \bV and a finite monoid \(M\).  The set of
+\emph{\bV_pairs} of \(M\) is:
+\[\{(\hat{\pi_M}(u), \hat{\pi_M}(v)) \mid u, v \in \hat{M^*} \land u \leq_\bV v\}. \]
+
+Note that this set does not depend on whether \(M\) is ordered or what its order
+is.  Crucially, this set would be the same if we were to use, instead of
+\(\pi_M\), any other surjective morphism:
+\begin{lemma}\zlabel{lem:pairsurj}
+  For any surjective morphism \(\mu\colon A^* \to M\), the set
+  \begin{align*}
+    \{(\hat{\mu}(u), \hat{\mu}(v)) \mid u, v \in \hat{A^*} \land u \leq_\bV v\}\zlabel{eq:p}
+  \end{align*}
+  is the set
+  of \bV_pairs of \(M\).  If \(\mu\) is not surjective,  then it  is a \emph{subset} of all the \bV_pairs.
+\end{lemma}
+
+When considering a \bV_pair \((m, m')\), we will call \emph{witnesses} a pair of
+profinite words \(u \leq_\bV v\) with \(m = \hatpi_M(u)\) and
+\(m' = \hatpi_M(v)\).  Witnesses of \bV_pairs always exist.  A perhaps surprising
+fact about \bV_pairs is that, because they ``collapse'' infinite properties of
+profinite words into a finite monoid, they are \emph{not} transitive: if
+\((m, m')\) and \((m', m'')\) are \bV_pairs, it does \emph{not} imply that
+\((m, m'')\) is a \bV_pair.  Specifically, \((m, m')\) may be witnessed by
+\(u \leq_\bV v\), and \((m', m'')\) by \(u' \leq_\bV v'\), and there is no reason why
+\(v\) and \(u'\) would be equal, so we cannot deduce \(u \leq_\bV v'\), which would
+indeed imply that \((m, m'')\) is a \bV_pair.
+
+\subsection{The semantics of \bV_pairs: separation}
+
+When \(M\) is ordered, our last rewording of Reiterman's theorem provides a
+salient semantics for the compatibility of pairs and the order: \(M \in \bV\) if,
+and only if, for any \bV_pair \((m, n)\) of \(M\), \(m \leq n\).  In general, even when
+\(M\) is not ordered, \bV_pairs offer a fine-grained characterization of how
+\cV_languages can separate preimages of elements of \(M\).  We include an
+elementary proof both for completeness and as a warm up to profinite methods:
+\begin{lemma}[\cite{almeida99} for the unordered case]\zlabel{one-hot-sep-eq-pairs}
+  Let \(\bV\) be a variety of ordered monoids.  Let \(\mu\colon A^* \to M\) be a
+  surjective morphism and \(m, n \in M\), for a monoid \(M\).  The pair
+  \((m, m')\) is a \bV_pair of \(M\) if, and only if, \(L_m = \mu^{-1}(m)\) is
+  \emph{not} \cV_separable from \(L_{m'} = \mu^{-1}(m')\).
+\end{lemma}
+\begin{proof}
+  \mypar{Left-to-right direction}
+
+  Let \(u, v \in \hat{A^*}\) such that \(u \leq_\bV v\) and
+  \(\hat{\mu}(u) = m, \hat{\mu}(v) = m'\) --- they exist by \Cref{lem:pairsurj}.  Let
+  \(K \in \cV\) such that \(L_m \subseteq K\), we show that \(K\) contains a word of
+  \(L_{m'}\), so that no language of \(\cV\) separates \(L_m\) from \(L_{m'}\).
+
+  By hypothesis on \(K\), there is a surjective morphism \(\nu\colon A^* \to N\), with
+  \(N \in \bV\), and \(E \subseteq N\) such that \(K = \nu^{-1}(\upset E)\).  Let us write
+  \(u, v\) as convergent sequences \((u_i)_{i > 0}, (v_i)_{i > 0}\).  For any
+  \(n\) large enough, \(\mu(u_n) = m\), so that \(u_n \in L_m \subseteq K\).  This means that
+  \(\nu(u_n) \in \upset E\) and, ultimately, that \(\hat{\nu}(u) \in \upset E\).  Since
+  \(N \in \bV\), and \(u \leq_\bV v\), this entails that
+  \(\hat{\nu}(v) \in \upset E\).  However, for any \(n\) large enough, we have both that
+  \(\mu(v_n) = m'\), so that \(v_n \in L_{m'}\), and \(\hat{\nu}(v) = \nu(v_n)\), so that
+  \(v_n \in K \cap L_{m'}\).
+
+  \mypar{Right-to-left direction}
+
+  Assume \(L_m\) is not \cV_separable from \(L_{m'}\).  We need to show that there are
+  \(u, v \in \hat{A^*}\) such that \(\hat{\mu}(u) = m, \hat{\mu}(v) = m'\), and
+  \(u \leq_\bV v\).  To do so, we will look at all the possible ways a language that
+  contains \(L_m\) can be recognized by a monoid in \bV and use these to construct a
+  convergent sequence of words from \(L_m\) and a convergent sequence of words from
+  \(L_{m'}\). The limits of these two sequence will be the profinite words \(u,v\) that we require.
+  
+  Let \(\nu_1, \nu_2, \ldots\) be an enumeration of all morphisms from \(A^*\) to a monoid of
+  \(\bV\) and write \(\nu_i \colon A^* \to M_i\).  Construct a family
+  \((\mu_i)_{i > 0}\) of morphisms, with
+  \(\mu_i\colon A^* \to M_1 \times \cdots \times M_i\), by setting \(\mu_1 = \nu_1\) and, for
+  \(i > 1\), letting \(\mu_i(w) = (\mu_{i-1}(w), \nu_i(w))\) for any \(w \in A^*\).  Note
+  \(M_1 \times \cdots \times M_i \in \cV\) and that its order is the product of the orders on
+  \(M_i\), so that if \(\mu_i(w) \leq \mu_i(w')\), then for any \(j \leq i\),
+  \(\nu_j(w) \leq \nu_j(w')\).
+
+  Since \(L_m\) is not \cV_separable from \(L_{m'}\), for every \(i\) the set
+  \(\upset \mu_i(L_m) \cap \mu_i(L_{m'})\) is nonempty; let
+  \(u_i \in L_m, v_i \in L_{m'}\) be such that \(\mu_i(u_i) \leq \mu_i(v_i)\).  Let
+  \(u\) be a convergent subsequence of \((u_i)_{i > 0}\) and similarly \(v\) a
+  convergent subsequence of \((v_i)_{i>0}\), such that the indices taken in the
+  two sequences are the same for \(u\) and \(v\) (we are allowed to do that as a
+  consequence of compactness).  We clearly have that \(\hat{\mu}(u) = m\) and
+  \(\hat{\mu}(v) = m'\).
+
+  We now show that \(u \leq_\bV v\) by going back to the definition.  Consider any
+  morphism from \(A^*\) to a monoid in \bV: it is \(\nu_i\) for some \(i\).  There is a
+  \(j > i\) such that \(u_j\) appears in the sequence \(u\), \(v_j\) appears in the
+  sequence \(v\), and \(\hat{\nu_i}(u) = \nu_i(u_j)\) and
+  \(\hat{\nu_i}(v) = \nu_i(v_j)\).  Since \(\mu_j(u_j) \leq \mu_j(v_j)\) and \(i < j\), we have
+  that \(\nu_i(u_j) \leq \nu_i(v_j)\); consequently,
+  \(\hat{\nu_i}(u) \leq \hat{\nu_i}(v)\).  This concludes the proof.
+\end{proof}
+
+We say that \emph{\bV_pairs are computable} if there is an algorithm which,
+given an arbitrary monoid \(M\), computes its \(\bV\)_pairs.  The previous lemma
+implies:
+
+\begin{corollary}\zlabel{sep-is-pairs}
+  Let \(\bV\) be a variety of ordered monoids.  The problem of \(\cV\)_separation is
+  decidable if, and only if, \(\bV\)_pairs are computable.  Moreover, the two
+  problems are polytime-reducible to one another.
+\end{corollary}
+
+\begin{remark}
+  %Let us emphasize the fact that separation is qualitatively harder than
+  % membership in our context.
+  Recall that our main goal is to show that if \cV_separation is decidable, then
+  so is \polcV_separation.  A simpler property, already used by
+  \cite{place-zeitoun2019}, is the following: if \cV_separation is decidable,
+  then so is \polcV_\emph{membership}.  This is easily shown: \polV_membership
+  can be decided by testing that the inequalities of \Cref{thm:eqs} hold, that
+  is, for a monoid \(M\), testing
+  \(\hatpi_M(u^{\omega+1}) \leq \hatpi_M(u^\omega yx^\omega)\) for all
+  \(u \leq_\bV v\).  Equivalently, this means that
+  \(mm^\omega \leq m^\omega m' m^\omega\) for all \bV_pairs \((m, m')\) of
+  \(M\).  Since the decidability of \cV_separation implies that \bV_pairs are
+  computable, this last property can be tested.
+\end{remark}
+
+% Finally, 
+% \begin{proposition}
+%   Let \(\bV\) be a variety of ordered monoids.  If \bV_pairs are computable, or,
+%   equivalently, 
+% \end{proposition}
+% \begin{proof}
+%   \Cref{thm:eqs} asserts that a monoid \(M\) is in \polV if, and only if, it
+%   satisfies the inequalities \(u^{\omega + 1} \leq u^\omega v u^\omega\) for all
+%   \(u \leq_\bV v\).  Note that this is indeed sufficient: we need not check
+%   \emph{every} inequality that holds in \polV, as the generating ones suffice.
+%   Satisfying these inequalities means, by definition, that
+%   \(\hatpi_M(u^{\omega+1}) \leq \hatpi_M(u^\omega yx^\omega)\) for all
+%   \(u \leq_\bV v\).  Equivalently, this means that
+%   \(mm^\omega \leq m^\omega m' m^\omega\) for any \bV_pair \((m, m')\) of \(M\).  Provided that
+%   \bV_pairs are computable, this latter property can thus be tested.
+% \end{proof}
+
+\section{Main theorem and structure of the proof}\zlabel{sec:mainthm}
+
+In light of \Cref{sep-is-pairs}, our main theorem can be equivalently worded as
+the following, which is the statement we will prove:
+\begin{theorem}[Main theorem, reformulated]\zlabel{thm:pairs}
+  % This is worded using "algorithm that computes" rather than "polV pairs are computable"
+  % because the word "algorithm" is used over and over in the overview.
+  Let \(\bV\) be a variety of ordered monoids and assume that \bV_pairs are
+  computable.  There is an algorithm that computes the \polV_pairs of any given
+  monoid.
+\end{theorem}
+
+We now sketch the proof structure, which is split in several sections.  Let
+\(M\) be a monoid, \(\bV\) a variety of ordered monoids, and assume that
+\(\bV\)_pairs are computable; we provide an algorithm that computes the \polV_pairs
+of \(M\).
+
+\begin{itemize}
+\item In \Cref{sec:defs}, we introduce the notion of \emph{relational expansion}
+  of \(M\).  This is a finite semigroup that contains \(M\) and some extra
+  information.  We can extract from a relational expansion, by projection, a
+  subset of \(M \times M\) that we call the \emph{graph} of the expansion.
+\item In the same \Cref{sec:defs}, we introduce two types of relational
+  expansions: A relational expansion is \emph{\polV_correct} if its graph
+  contains only \polV_pairs of \(M\), \emph{\polV_complete} if it contains all
+  \polV_pairs of \(M\).  We also introduce  a property with a more
+  technical definition: a relational expansion is \emph{\polV_stable} if it satisfies a
+  closure condition related to the inequalities in \Cref{thm:eqs}.
+\item In \Cref{sec:completeness}, we show that if a relational expansion is
+  \polV_stable, then it is \polV_complete.  To compute \polV_pairs, it is thus
+  sufficient to construct a \polV_stable, \polV_correct relational expansion of
+  \(M\): its graph is \emph{exactly} the set of \polV_pairs of \(M\).  This is what
+  the algorithm for \Cref{thm:pairs} does.
+\item In \Cref{sec:construction}, we provide an infinite family of
+  relational expansions \(M_0, M_1, M_2, \ldots\) of \(M\).  These expansions are
+  computable provided that \bV_pairs are computable. The algorithm for
+  \Cref{thm:pairs} will compute each of these expansions, one by one.
+\item In \Cref{sec:stability}, we show that this sequence is eventually
+  constant.  We call \(M_\infty\) this final relational expansion and note that there
+  is a computable property that asserts that \(M_i\) is \(M_\infty\): the algorithm for
+  \Cref{thm:pairs} will then stop computing \(M_i\)'s.  We show in that section
+  that \(M_\infty\) is \polV_stable, implying that it is \polV_complete.
+\item In \Cref{sec:correctness}, we show that \(M_\infty\) is \polV_correct.  Its graph
+  is thus the set of \polV_pairs of \(M\), and the algorithm for \Cref{thm:pairs}
+  can return that set.
+\item In \Cref{sec:algo}, we recapitulate this process by explicitly providing
+  the algorithm for \Cref{thm:pairs}.
+\end{itemize}
+
+\section{Correct, complete, and stable relational expansions}\zlabel{sec:defs}
+
+\begin{definition}
+  Let \(M, N\) be finite monoids, \(\eta\colon N \to M\) be a morphism, and
+  \(\rho \colon N \relto M\) be a relational morphism.  The monoid \(N\) together with
+  the pair \((\eta, \rho)\) is \emph{relational expansion} of \(M\) if \(\eta\) is a surjective
+  morphism and for any \(x \in N\), \(\eta(x) \in \rho(x)\).  We usually say that
+  \(N\) itself is a relational expansion, with \((\eta, \rho)\) implicitly defined, and,
+  conversely, we may speak of the relational expansion induced by \((\eta, \rho)\).
+
+  % The \emph{graph} of \(N\) is the set \(\{(\eta(x), m) \mid x \in N \land m \in \rho(x)\}\).
+  The \emph{graph} of \(N\) is the subset of \(M \times M\) defined by:
+
+  % \(\bigcup_{x \in N} \{\eta(x)\} \times \rho(x)\), 
+  % \[\{(m, m') \mid (\exists x \in N)[m = \eta(x) \land m' \in \rho(x)]\}.\]
+  \[\bigcup_{x \in N} \{(\eta(x), m) \mid m \in \rho(x)\}.\]
+
+  Let \bV be a variety of ordered semigroups.  The relational expansion
+  \(N\) is:
+  \begin{itemize}
+  \item \emph{\polV_correct} if its graph contains only \polV_pairs of \(M\);
+  \item \emph{\polV_complete} if its graph contains all \polV_pairs of \(M\);
+  \item \emph{\polV_stable} if for any \bV_pair \((x, y)\) of \(N\) with
+    \(x^2 = x\) and any \(\alpha, \beta \in \rho(x)\), we have that \(\alpha\eta(y)\beta \in \rho(x)\).
+  \end{itemize}
+  We will also use these definitions for \emph{semigroup} relational expansions,
+  where the morphisms are adjusted to be semigroup morphisms.
+\end{definition}
+
+\begin{remark}[On the definition of \emph{stable}]\zlabel{rk:trans}
+  Our main goal is to construct, given a monoid \(M\), a \polV_correct and
+  \polV_complete relational expansion of \(M\).  We will show in the next section
+  that stability implies completeness; we first sketch the intuition behind the
+  definition of stability.
+
+  The definition of \polV_stable is designed to mimic the inequalities of
+  \Cref{thm:eqs}.  Let us make that more concrete.  Assume we wish to construct
+  a relational expansion of a monoid \(M\) such that its graph is exactly the set
+  of \polV_pairs.  \Cref{thm:eqs} provides a set of inequalities that generate
+  \polV, so we can build our relational expansion by including those.
+  Specifically, consider the relational expansion of \(M\) induced by letting
+  \(\eta\colon M \to M\) be the identity, and \(\rho\colon M \relto M\) be defined by
+  setting \(\rho(m)\) to \(\{m\}\) if \(m^2 \neq m\) and, otherwise, to:
+  \[\{mm'm \mid (m, m') \text{ a \bV_pair of } M\}.\]%
+  Disregarding the fact that \(\rho\) may not be a relational morphism, this
+  relational expansion \emph{is} \polV_correct thanks to \Cref{thm:eqs}.
+  Indeed, let \(u \leq_\bV v\) witness the \bV_pair \((m, m')\) with
+  \(m^2 = m\).  \Cref{thm:eqs} asserts that
+  \(u^{\omega+1} \leq_\polV u^\omega v u^\omega\), and projecting each side of this inequality with
+  \(\hatpi_M\), we conclude that \((m, mm'm)\) is a \polV_pair of \(M\).
+
+  So what are the \polV_pairs that are missing for this expansion to be
+  \polV_complete?  First, we may need some extra closure properties to ensure
+  that \(\rho\) is indeed a relational morphism (a property that is crucially needed
+  in the forthcoming \Cref{lem:completeness}) --- this is not hard to ensure.
+  Second, and much more importantly, the operation \(\llbracket S \rrbracket\), as
+  used in \Cref{thm:eqs}, induces a closure under transitivity: recall that
+  \(u \leq_\bW v\) and \(v \leq_\bW w\) implies \(u \leq_\bW w\).  Some profinite inequalities
+  induced by this closure do \emph{not} appear as
+  \(u^{\omega+1} \leq u^\omega v u^\omega\).  This is why the definition of stability is not simply
+  requiring that \(\eta(x)\eta(y)\eta(x) \in \rho(x)\), but
+  \(\alpha\eta(y)\beta \in \rho(x)\), for \(\alpha, \beta \in \rho(x)\).  If the graph of the relational expansion
+  is seen as ``the \polV_pairs already computed,'' then this simple modification
+  ensures that a step of transitivity is applied.  We encourage the reader to
+  keep this subtlety in mind while going through the proof that \polV_stability
+  entails \polV_completeness (\Cref{lem:completeness}).  We will further discuss
+  how \polV_stability and \polV_correctness conspire to make finding a
+  relational expansion with both properties difficult in \Cref{sec:difficulty}.
+\end{remark}
+
+\section{\polV_stable implies \polV_complete}\zlabel{sec:completeness}
+
+To show the claimed result, we will rely on the following lemma which appears in
+{\cite[Thm.~3.1 \& Cor.~3.2]{almeidaKK18}} (a self-contained proof is in the
+appendix):
+\begin{lemma}\zlabel{almeida}
+  Let \(\bW\) be a variety of ordered monoids such that \(\pol(\bW) = \bW\). Let
+  \(u,v \in \hat{A^*}\) with \(u\leq_\bW v\).  Suppose that there are
+  \(u',u'' \in \hat{A^*}\) and \(\ell \in A \cup \{\eps\}\) such that
+  \(u=u'\ell u''\).  Then there exist \(v',v'' \in \hat{A^*}\) such that
+  \(v=v'\ell v''\) with \(u'\leq_\bW v'\) and  \(u''\leq_\bW v''\).
+\end{lemma}
+
+We will also rely on a profinite version of the classical factorization forest
+theorem of Simon:
+\def\hatmu{\hat{\mu}}%
+\begin{theorem}\zlabel{forest}
+  Let \(\mu \colon A^* \to M\) be a morphism with \(M\) a finite monoid.  There is a
+  function \(d \colon \hat{A^*} \to \{0, 1, \ldots, 3|M|\}\) called the
+  \emph{decomposition depth} such that for any \(u \in \hat{A^*}\):
+  \begin{compactitem}
+  \item If \(d(u) = 0\), then \(u = \eps\) or \(u \in A\);
+  \item If \(d(u) > 0\), then there are words \(u_1, u_2 \in \hat{A^*}\) with \(d(u_1),
+    d(u_2) < d(u)\) such that one of the following holds:
+    \begin{compactitem}
+    \item \(u = u_1u_2\), in which case we say that
+      \(u\) has binary type;
+    \item \(u = u_1 u' u_2\) for some \(u' \in \hat{A^*}\) with
+      \(\hatmu(u_1) = \hatmu(u') = \hatmu(u_2) = \hatmu(u)\) an idempotent of \(M\), in
+      which case we say that \(u\) has idempotent type.
+    \end{compactitem}
+  \end{compactitem}
+\end{theorem}
+
+We are now ready to show the main result of this section:
+
+\begin{lemma}\zlabel{lem:completeness}
+  Any relational expansion that is \polV_stable is also \polV_complete.
+\end{lemma}
+\begin{proof}
+  Let \(N\) be a relational expansion of some monoid \(M\), and let
+  \((\eta, \rho)\) be the morphisms that induce \(N\).  Recall that \(\eta\) is a surjective
+  morphism from \(N\) to \(M\) and \(\rho\) is a relational morphism from \(N\) to
+  \(M\), such that for any \(x \in N\), \(\eta(x) \in \rho(x)\).
+
+  We show that for any \(u \leq_\polV v\) with \(u, v \in \hat{N^*}\), we have that
+  \((\hateta(u), \hateta(v))\) is in the graph of \(N\) (recall that \(\eta\) is
+  surjective, so that any \polV_pair of \(M\) can be obtained in that fashion).
+  To do so, we show that \(\hateta(v) \in \hatrho(u)\).  This is shown by induction
+  on the decomposition depth of \(u\) with respect to \(\pi_N\), as defined in
+  \Cref{forest}.
+
+  \proofcase{If \(u\) has decomposition depth 0} In that case, \(u\) is either the
+  empty word or a single letter.
+  \begin{compactitem}
+  \item If \(u = \eps\), then \(\hatpi_N(u) = 1_N\).  Since \(u \leq_\polV v\) implies that
+    \(u \leq_\bV v\), the pair \((1_N, \hatpi_N(v))\) is a \bV_pair of \(N\).  In
+    addition, since \(N\) is a relational expansion of \(M\), we get that
+    \(1_M \in \rho(1_N)\) and \polV_stability then assert that \(\rho(1_N)\) contains
+    \(1_M\hateta(v)1_M = \hateta(v)\).  Since \(\rho(1_N) = \hatrho(u)\), we are done.
+  \item If \(u = x \in N\), then \Cref{almeida}, seeing \(x\) as
+    \(\eps x \eps\), provides \(\eps \leq_\polV v_1, v_2\) with \(v = v_1 x v_2\).  The
+    previous case (\(u = \eps\)) shows that \(\hateta(v_b) \in \hatrho(\eps)\),
+    \(b = 1,2\).  Additionally, since \(N\) is a relational expansion of \(M\), we
+    have that \(\hateta(x) \in \hatrho(x)\), and thus:
+    \[\hateta(v) = \hateta(v_1)\hateta(x)\hateta(v_2) \in
+    \hatrho(\eps)\hatrho(x)\hatrho(\eps) \subseteq \hatrho(x).\]
+  \end{compactitem}
+
+  \proofcase{Inductive step: Case \(u\) has binary type} This implies that
+  \(u = u_1u_2\) with \(u_b\), \(b = 1,2\), of strictly smaller decomposition depth.
+  \Cref{almeida} provides us with a rewriting of \(v\) as \(v_1v_2\) with
+  \(u_b \leq_\polV v_b\), \(b = 1, 2\).  The induction hypothesis then asserts that
+  \(\hateta(v_b) \in \hatrho(u_b)\), for \(b = 1,2\).  We obtain, as desired:
+  \begin{align*}
+    & \hateta(v) = \hateta(v_1v_2) = \hateta(v_1)\hateta(v_2) \in\\
+    & \hspace{3cm} \hatrho(u_1)\hatrho(u_2) \subseteq \hatrho(u_1u_2) = \hatrho(u).
+  \end{align*}
+  
+  \proofcase{Inductive step: Case \(u\) has idempotent type} This implies that
+  \(u = u_1 u' u_2\) with \(u_1, u_2\) of strictly smaller decomposition depth and
+  \(\hatpi_N(u) = \hatpi_N(u_1) = \hatpi_N(u') = \hatpi_N(u_2) = x\) with
+  \(x \in N\) idempotent.  \Cref{almeida} shows that \(v = v_1v'v_2\) with
+  \(u_b \leq_\polV v_b\), \(b = 1,2\), and \(u' \leq_\polV v'\).  The induction hypothesis
+  asserts that \(\hateta(v_b) \in \hatrho(u_b)\), for \(b = 1,2\).  From
+  \(u' \leq_\polV v'\), we obtain that \(u' \leq_\bV v'\), implying that
+  \((\hatpi_N(u'), \hatpi_N(v')) = (x, \hatpi_N(v'))\) is a \bV_pair of \(N\).  From
+  \polV_stability and since \(\hatrho(u_b) = \rho(x)\) for \(b=1,2\):
+  \[\hateta(v) = \hateta(v_1v'v_2) = \hateta(v_1)\hateta(v')\hateta(v_2) \in
+  \rho(x) = \hatrho(u).\qedhere\]
+\end{proof}
+
+\section{A sequence \(M_0, M_1, M_2, \ldots\) of relational expansions}\zlabel{sec:construction}
+
+\subsection{The difficulty}\zlabel{sec:difficulty}
+
+Before going further, we identify the challenges presented when one tries to construct a 
+\polV_stable, \polV_correct relational expansion.
+
+It is fairly easy to construct a \polV_stable relational expansion of a monoid
+\(M\): the one induced by letting \(\eta\colon M \to M\) be the identity map and
+\(\rho\colon M \relto M\) be \(\rho(m) = M\), for any \(m \in M\), is \polV_stable, but since
+its graph is \(M \times M\), this does not give us any interesting information on
+\polV_pairs.  Similarly, we have seen in \Cref{rk:trans} that it is not hard to
+construct a \polV_correct relational expansion.  An even simpler \polV_correct
+relational expansion than the one of \Cref{rk:trans} is the one induced by
+setting \(\eta\colon M \to M\) to the identity and \(\rho\) to map any
+\(m \in M\) to \(\{m\}\).  This expansion is correct for any variety, since its graph
+is simply \(\{(m, m) \mid m \in M\}\).  Constructing a \polV_stable, \polV_correct
+relational expansion is thus a task where our two goals seem to pull in opposite
+directions.
+
+A natural strategy is to start with the trivial relational expansion, the one
+with \(\rho(m) = \{m\}\), and to \emph{add} elements to \(\rho(m)\), iteratively, so that
+we reach \polV_stability --- we simply need to ensure that if we add an element
+\(m'\) to \(\rho(m)\), we have that \((m, m')\) is a \polV_pair.
+
+The most natural inductive definition is as follows.  Let \(\eta\colon M\to M\) be the
+identity, and for every \(m \in M\), define \(\rho_0(m) = \{m\}\) and set
+\(\rho_i(m)\) to be \(\rho_{i-1}(m)\) if \(m^2 \neq m\), and, otherwise, set \(\rho_i(m)\) to:
+\begin{align*}\zlabel{eq:rho}
+  & \rho_{i-1}(m) \cup \mbox{} \\
+  & \qquad \{\alpha m' \beta \mid \alpha, \beta \in \rho_{i-1}(m) \land (m, m') \text{ a \bV_pair of } M\}.
+\end{align*}
+Since this follows closely the definition of \polV_stability, this certainly
+seems to converge to a \polV_stable relational expansion (we disregard the
+technicality that \(\rho_i\) may not be a relational morphism).  One would like to
+conclude that the relational expansion \(M\) induced by
+\((\eta, \lim_i \rho_i)\) is \polV_correct, by inductively proving that each relational
+expansion is \polV_correct.  Let us attempt to do so.
+
+Assume that the relational expansion at level \(i - 1\) is \polV_correct.  We want
+to show that the new elements added to the graph of the relational expansion at
+level \(i\) are indeed \polV_pairs.
+
+Consider \(m \in M\) such that \(m^2 = m\), a \bV_pair \((m, m')\), and
+\(\alpha, \beta \in \rho_{i-1}(m)\), we want to show that
+\((m, \alpha m'\beta)\) is a \polV_pair.  Since \((m, m')\) is a \bV_pair of
+\(M\), it is witnessed by profinite words \(u \leq_\bV v\).  Similarly, by hypothesis,
+we have that \((m, \alpha)\) is witnessed by \(u_\alpha \leq_\polV v_\alpha\) and
+\((m, \beta)\) is witnessed by \(u_\beta \leq_\polV v_\beta\).  Assume that
+\(u^\omega = u_\alpha = u_\beta\), then we can deduce:
+\begin{align*}
+  u^{\omega+1} &\leq_\polV u^\omega v u^\omega \tag{\Cref{thm:eqs}}\\
+               & \leq_\polV u_\alpha v u_\beta.
+\end{align*}
+Taking the image under \(\hatpi_M\) on both sides, we do find that
+\((m, \alpha m' \beta)\) is a \bV_pair.  Here lies the crux of the difficulty: We cannot
+assume, in general, that \(u^\omega = u_\alpha = u_\beta\).  We have no information within this
+relational expansion about how the computed \polV_pairs can be witnessed.  We
+will thus build relational expansions that embed some information to help us
+``lift'' pre-computed \polV_pairs in a simultaneous way.
+
+Let us stress that we do not know whether the relational expansion we just
+constructed \emph{is} \polV_correct.  As far as we know, it might be, but we
+simply do not know how to show it.  We will come back to this point in
+\Cref{rem:tightness}, where we present a property of our more complex expansions
+that would entail that this construction is indeed correct.
+
+
+\subsection{Construction}
+
+Let \(M\) be a finite monoid.  We construct a sequence of relational
+expansions of \(M\) with the specific aim of obtaining, in the limit, a 
+monoid that is a \polV_stable relational expansion of \(M\), that we will show is
+\polV_correct in \Cref{sec:correctness}.  Each expansion will be a
+\emph{subsemigroup} of \(M \times 2^M\) where the projection on the left will be
+surjective and the projection on the right will be a relational morphism
+(consistent with the definition of relational expansion).  In the limit, this
+expansion will have a neutral element and thus be a monoid.
+
+\mypar{Machinery on \(M \times 2^M\)}
+
+We write \(\pi\colon (M\times 2^M)^+ \to M \times 2^M\) for the canonical semigroup morphism of
+\(M \times 2^M\).  For any element \(x = (m, E) \in M \times 2^M\), we write
+\(\pil(x) = m\) and \(\pir(x) = E\) and extend \(\pil\) and \(\pir\) to morphisms from
+\((M \times 2^M)^+\) to, respectively, \(M\) and \(2^M\).  We have, in particular, that
+\(\pi(w) = (\pil(w), \pir(w))\), and that \(\pil \circ \pi = \pil\) and \(\pir \circ \pi = \pir\).
+
+We identify a partial order \(\preceq\) over \(M \times 2^M\) by
+\((m, E) \preceq (m', E') \Leftrightarrow (m = m' \land E \subseteq E')\).  For a set
+\(K \subseteq M \times 2^M\), we write \(\downset K\) for the set of elements in
+\(M \times 2^M\) that are \(\preceq\)-smaller than some element in \(K\).  It should be noted
+that although, strictly speaking, \(M \times 2^M\) is an ordered monoid with respect to
+this partial order, and the \(\downset\) operator has the same meaning as before,
+we will see \(M \times 2^M\) as an unordered monoid, and rely on \(\preceq\) as a tool in our
+construction.
+
+\mypar{The construction}
+
+We construct a sequence \(M_0, M_1, M_2, \ldots\) of subsemigroups of
+\(M \times 2^M\) as follows:
+\begin{compactitem}
+\item \(M_0 = \{ (m, \{m\}) \mid m \in M \}\);
+\item For any \(i\), we define a semigroup morphism
+  \(\tl_i\colon (M \times 2^M)^+ \to M \times 2^M\) as follows. Let
+  \(x = (m, E) \in M \times 2^M\). Let \(M_i^1\) be equal to \(M_i\) if \(M_i\) is a monoid,
+  and to \(M_i \cup \{1_{M_i}\}\) otherwise, with \(1_{M_i}\) a new neutral element.
+  We extend \(\pil\) to a monoid morphism by setting \(\pil(1_{M_i}) = 1_M\).  Now
+  let \(E':=E\) if \(x^2 \neq x,\) and
+  \[
+  E' := E \cup \{\alpha\pil(y)\beta \mid (x, y) \text{ a \bV_pair of } M_i^1 \land \alpha, \beta \in E\};
+  \]
+  otherwise.  Then we set \(\tl_i(x) = (m, E')\), and extend this to a
+   morphism on \((M \times 2^M)^+.\)
+
+  % as \(\tl_i(x) = x\) if \(x^2 \neq x\), and
+  % \(\tl_i(x) = (m, E')\) otherwise, with \(E'\) defined as follows.  Let
+  % \(M_i^1\) be equal to \(M_i\) if \(M_i\) is a monoid, and to
+  % \(M_i \cup \{1_{M_i}\}\) otherwise, with \(1_{M_i}\) a new neutral element.  For this
+  % next definition, we extend \(\pil\) to a monoid morphism by setting
+  % \(\pil(1_{M_i}) = 1_M\); \(E'\) is then defined as:
+  % \[
+  % E \cup \{\alpha\pil(y)\beta \mid (x, y) \text{ a \bV_pair of } M_i^1 \land \alpha, \beta \in E\};
+  % \]
+\item For any \(i\), the set \(K_i\) is the subset of maximal elements of \(M_i\)
+  under \(\preceq\), in other words, it is the smallest subset of \(M_i\) such that \(M_i \subseteq
+  \downset K_i\);
+\item For any \(i\), \(M_{i+1} = \langle \tl_i(K_i) \rangle\), that is, \(M_{i+1}\) is the
+  subsemigroup of \(M \times 2^M\) generated by \(\tl_i(K_i)\); in other words, \(M_{i+1}
+  = \tl_i(K_i^+)\).
+\end{compactitem}
+
+We note these two simple properties about that construction:
+\begin{fact}\zlabel{pipreceq}
+  For any \(i \geq 0\) and \(u \in \hat{M_i^+}\), \(\hatpi(u) \preceq \hattl_i(u)\).
+\end{fact}
+
+\begin{fact}\zlabel{xinx}
+  For any \(i \geq 0\) and any \(u \in \hat{M_i^+}\), \(\hatpil(u) \in \hatpir(u)\); this
+  shows that every \(M_i\) is indeed a semigroup that is a relational expansion of \(M\).
+\end{fact}
+
+
+\mypar{The situation}%
+The state of affairs is depicted in \Cref{fig:cd1} as a commutative diagram of
+semigroups to which we will be adding more edges in \Cref{sec:burstlift}.
+
+\begin{figure*}[htbp]
+  \begin{center}
+    \(
+    \begin{tikzcd}[row sep=3em, column sep=4em]
+      {M_0^+} \arrow[d, "\pi" description, two heads]
+      & {K_0^+} \arrow[ld, "\pi" description]
+      \arrow[rd, "\tl_0" description, two heads]
+      \arrow[l, phantom, "\supseteq"']
+      & {M_1^+} \arrow[d, "\pi" description, two heads]
+      &  {K_1^+} \arrow[ld, "\pi" description]
+      \arrow[rd, "\tl_1" description, two heads]
+      \arrow[l, phantom, "\supseteq"'] 
+      & {M_2^+} \arrow[d, "\pi" description, two heads]
+      & {K_2^+} \arrow[ld, "\pi" description]
+      \arrow[l, phantom, "\supseteq"']
+      &
+      {\cdots}
+      \\
+      M_0 \arrow[d, "\pil" description, two heads]
+      &
+      & M_1 \arrow[lld, "\pil" description, no head, bend left=15,end anchor=east]
+      &
+      & M_2 \arrow[lllld, "\pil" description, end anchor=east,two heads, bend left=10]
+      & & {\cdots} \arrow[lllllld, dashed, end anchor=east,no head, bend left=10]\\
+      M
+    \end{tikzcd}
+    \)
+  \end{center}
+  \caption{Commutative diagram of semigroups for the main construction.  It
+    indicates that some compositions of morphisms are equal, by following edges
+    from the same source and destination; for instance, following paths from
+    \(K_1^+\) to \(M\), the diagram expresses that \(\pil \circ \tl_1 = \pil \circ \pi\). }
+  \zlabel{fig:cd1}
+\end{figure*}
+
+\section{The sequence eventually reaches a monoid \(M_\infty\) that is a \polV_stable
+  relational expansion}\zlabel{sec:stability}
+
+\begin{lemma}\zlabel{stabilization}
+  There is a value \(i\) such that \(\tl_i\) is the identity over \(M_i\) and
+  \(M_i = M_{i+1} = \cdots\).  The value of \(i\) can be taken to be the first index such
+  that \(K_{i-1} = K_i\).
+\end{lemma}
+\begin{proof}
+  For any \(i\), by definition, \(\tl_i(x, E) = (x, F)\) for some
+  \(F \supseteq E\).  This implies that
+  \(\downset K_i \subseteq \downset \tl_i(K_i) \subseteq \downset K_{i+1}\).  There is thus a
+  value \(i\) such that:
+  \[\downset K_{i-1} = \downset \tl_{i-1}(K_{i-1}) = \downset K_i =
+  \downset \tl_i (K_i).\]
+  Since all the \(K_i\)'s only contain incomparable elements, \(K_{i-1} = K_i\).
+  
+  We now show that \(\tl_i\) is the identity over \(K_i\).  From
+  \(\downset K_i = \downset\tl_i(K_i)\), we deduce that these sets have the same
+  maximal elements \(K_i\), showing that \(K_i \subseteq \tl_i(K_i)\).  But
+  \(|\tl_i(K_i)| \leq |K_i|\), since \(\tl_i\) is a function, so
+  \(\tl_i(K_i) = K_i\).  Now for any \(x \in K_i\), \Cref{pipreceq} asserts that
+  \(x \preceq \tl_i(x)\), and since \(K_i\) contains only incomparable elements and both
+  \(x\) and \(\tl_i(x)\) are in \(K_i\), \(\tl_i(x) = x\).  The same argument shows that
+  \(\tl_{i-1}\) is the identity over \(K_{i-1} = K_i\), and so:
+  \[M_{i+1} = \langle \tl_i(K_i) \rangle = \langle \tl_{i-1}(K_{i-1}) \rangle = M_i.\]
+
+  We now show that \(\tl_i\) is the identity over \(M_i\).  For any
+  \(x \in M_{i+1}\), we have that \(x = \tl_i(x_1\cdots x_n)\) for some
+  \(x_j \in K_i\), and so:
+  \begin{align*}
+    \tl_i(x) & = \tl_i(\tl_i(x_1\cdots x_n)) \\
+             & = \tl_i(\tl_i(x_1)\cdots\tl_i(x_n)) \\
+             & = \tl_i(x_1\cdots x_n) = x.
+  \end{align*}
+  Since \(M_i = M_{i+1}\), we are done.
+
+  Finally, since \(M_i = M_{i+1}\), we have that \(\tl_i = \tl_{i+1}\) and
+  \(K_i = K_{i+1}\), showing that
+  \(M_{i+2} = \langle\tl_{i+1}(K_{i+1})\rangle\) is the same as
+  \(\langle \tl_i(K_i)\rangle = M_{i+1}\).  Iterating this argument shows that
+  \(M_i = M_{i+1} = \cdots\).
+\end{proof}
+
+We write \(M_\infty, K_\infty, \tl_\infty, \ldots\) for the objects at level
+\(i\) given by the previous lemma.  An immediate consequence of the previous lemma
+is the following:
+
+\begin{corollary}\zlabel{minfisstable}
+  \(M_\infty\) is a monoid that is a \polV_stable relational expansion of \(M\).
+\end{corollary}
+\begin{proof}
+  That \(M_\infty\) is a monoid is proved in appendix.  We argue that
+  \(M_\infty\) is \polV_stable.  Let \((x, y)\) be a \bV_pair of \(M_\infty\) with
+  \(x^2 = x\) and \(\alpha, \beta \in \pir(x)\); we need to show that
+  \(\alpha\pil(y)\beta \in \pir(x)\).  By construction, \(\pir(\tl_\infty(x))\) contains
+  \(\alpha\pil(y)\beta\), but since \(\tl_\infty(x) = x\),
+  \(\pir(\tl_\infty(x)) = \pir(x)\) and we are done.
+\end{proof}
+
+
+\section{\(M_\infty\) is \polV_correct}\zlabel{sec:correctness}
+The goal of this section is to show:
+
+\begin{theorem}\zlabel{thm:correctness}
+  \(M_\infty\) is a \polV_correct relational expansion of \(M\).
+\end{theorem}
+\begin{proof}
+  In the next section, in \Cref{correctness}, we will show that for every \(i\),
+  and \(x \in M_i\), we can find a profinite word \(\tau_i(x)\) whose image under  \(\hatpil\) is the same as \(x\).  Furthermore, for every \(m \in \pir(x)\), there is
+  a profinite word \(u_m\) that maps to \(m\) through \(\hatpil\), with
+  \(\tau_i(x) \leq_\polV u_m\).  This immediately entails that \((\pil(x), m)\) is a
+  \polV_pair of \(M\), by \Cref{lem:pairsurj}.
+  
+  Thus for  every
+  \(w \in K_i^+\), and every \(m \in \pir(\tl_i(w))\), the pair \((\pil(w), m)\) is a
+  \polV_pair of \(M\).  Since \(M_\infty = \langle K_\infty \rangle\) and
+  \(\tl_\infty\) is the identity map over \(M_\infty\), this implies in particular that for
+  every \(x \in M_\infty\) and every \(m \in \pir(x)\), the pair
+  \((\pil(x), m)\) is a \polV_pair of \(M\).
+\end{proof}
+
+% The main statement of the forthcoming \Cref{correctness} is that for every
+% \(x \in M_i\), we can find a profinite word \(\tau_i(x)\) whose image through
+% \(\hatpil\) is the same as \(x\), such that for every \(m \in \pir(x)\), there is a
+% profinite word \(u_m\) that maps to \(m\) through \(\hatpil\), and
+% \(\tau_i(x) \leq_\polV u_m\).  This immediately entails that \((\pil(x), m)\) is a
+% \polV_pair of \(M\), by \Cref{lem:pairsurj}.
+
+\subsection{Burst and Lift}\zlabel{sec:burstlift}
+
+\mypar{Burst}%
+
+Let \(i \geq 0\).  Let us fix a pair of witnesses for each \bV_pair of \(M_i\);
+specifically, for \((x, y)\) a \bV_pair of \(M_i\), let
+\(u_{xy} \leq_\bV v_{xy}\) be profinite words in \(\hat{M_i^+}\) such that
+\(\hatpi(u_{xy}) = x\) and \(\hatpi(v_{xy}) = y\).
+
+Let the continuous morphism \(\burst_i \colon \hat{K_i^+} \to \hat{M_i^+}\) be
+defined, for any \(x \in K_i\), by \(\burst_i(x) = x\) if \(x^2 \neq x\), and otherwise:
+\[\burst_i(x) = \prod_{%
+  \substack{(x, y) \text{ a \bV_pair}\\\text{of } M_i}%
+} {\hspace{-.4cm}} u_{xy}^{\omega+1}.
+\]
+Note that the order in which the product of the \(u_{xy}^{\omega+1}\) is taken is not
+important and that \(\burst_i\) is indeed a continuous morphism (by
+\Cref{liftpro}).  We note the following elementary fact:
+
+\begin{fact}\zlabel{piburst=pi}
+  For any \(i\) and \(u \in \hat{K_i^+}\), \(\hatpi(\burst_i(u)) = \hatpi(u)\).
+\end{fact}
+
+\mypar{Lift}%
+Let \(i \geq 0\).  We write \(\lift_i\colon \hat{M_{i+1}^+} \to \hat{K_i^+}\) for the
+continuous morphism defined by setting, for any \(x \in M_{i+1}\),
+\(\lift_i(x)\) to be an arbitrary element \(w \in K_i^+\) such that
+\(\tl_i(w) = x\).  Note that it is a morphism of \emph{words} extended to the
+respective profinite semigroups; in particular, if \(x, y \in M_{i+1}\) and
+\(z = xy\) is their product in \(M_{i+1}\), it is not true that
+\(\lift_i(z) = \lift_i(x)\lift_i(y)\).  However,
+\(\tl_i(\lift_i(z)) = \tl_i(\lift_i(x)\lift_i(y))\) and, more generally:
+\begin{fact}\zlabel{tllift=pi}
+  For any \(i \geq 0\) and any \(u \in \hat{M_{i+1}^+}\), we have 
+  \(\hattl_i(\lift_i(u)) = \hatpi(u)\).
+\end{fact}
+
+\mypar{Burst and lift}%
+Define inductively \(\tau_i \colon \hat{K_i^+} \to \hat{M_0^+}\) by setting
+\(\tau_0 = \burst_0\) and
+\(\tau_i = \tau_{i-1} \circ \lift_{i-1} \circ \burst_i\).  (Here, \(\tau\) is short for the French
+word \emph{\scalebox{1}[1.05]{\(\tau\)}\kern-1.8pt émoin}.)  Combining \Cref{piburst=pi} and \Cref{tllift=pi}:
+\begin{fact}\zlabel{projl}
+  For any \(i \geq 0\) and any \(u \in \hat{K_i^+}\), we have that \(\hatpil(u)
+  = \hatpil(\tau_i(u))\).
+\end{fact}
+
+\mypar{The situation}%
+The current state of affairs is depicted as a commutative diagram of semigroups
+in \Cref{fig:cd2}.  To include \(\burst_i, \lift_i,\) and \(\tau_i\) in this diagram,
+the top row is a sequence of \emph{profinite} semigroups.
+% \tikzcdset{
+% tilt/.initial=-3em, colsep/.initial=6em,
+% my tilted diagram/.style={
+% column sep={\pgfkeysvalueof{/tikz/commutative diagrams/colsep},between origins},
+% /tikz/every odd row/.append style={,xshift=\pgfkeysvalueof{/tikz/commutative
+% diagrams/tilt}}},
+% down/.style={pos=0.3}}
+
+\begin{figure*}[htbp]
+  \begin{center}
+    \(
+    % https://tikzcd.yichuanshen.de/#N4Igdg9gJgpgziAXAbVABwnAlgFyxMJZABgBpiBdUkANwEMAbAVxiRAB12ALOnYAWQD6xAHoAqAL4gJpdJlz5CKAIzkqtRizacefANLDxUmXOx4CRAExrq9Zq0QduvAYOVHpskBjOKiAZhsNe21nfTcPE295cyVkABYguy1HHRchS0ivHwULFABWJM0HJ11gA0zJT1NcuOtldWSSoWVq6N88hNIG22K2DLac2KIyHuCUkCFiQZi-FAB2IpDHGY64gDYlidXaok2xprZpdRgoAHN4IlAAMwAnCABbJDIQHAgkAA5e5dLeNCwQNQGHQAEYwBgABVmeRAWDA2FggJAXBgdCgbBwAHcICi0QgondHkhVK93ogviBgWDIdClLD4VhEd8JmkcP82oSnogSW8kJtxiVWTgGMIkVTwVC1mw4QjWNRcejHFicaioPivJykNZSXzmYKwuygaCJbTpQymcjVRjsQr1Td7lzAjrEPzDqkDQCjdTJbtHDLGawCQ6kE7eYhFgLQrphW4xcaaVK-ea5Za0daVXiOcHEIlnRG3b82Z7KfGfcMk7KkQr07as0TEIU83qo38AUH6zyyS8C5wQUxbnAcKKvSbEyBblgzlwcHWudqwySe+wGFhrkPpiOE77x5Pp7OQ9Qw9ql32B0PWpuy3Md1OZ+2ubmw06lyu17HL6bHBPb-uG4eybmJ79oOgiWHG3qfjee73gezovGCYCKgAtP43Z9O6OB0EwsYwX+cHUAhyGoc2GFYaBv4AJz-s8JFOJh2H+EihFIChLwrmAJRQHQcAouiuHKC8YaNuxnHcbxv6NguJIiWwXE8acxwSEAA
+    \begin{tikzcd}[row sep=3em, column sep=4em,
+      execute at end picture={
+        \coordinate[yshift=1cm] (t) at (current bounding box.north);
+        \coordinate (b) at (current bounding box.south east);
+        \pgfresetboundingbox
+        \clip[use as bounding box] (tikz@f@2-1-1.north west |- t) rectangle
+        (tikz@f@2-1-7 |- b);
+        \path[commutative diagrams/.cd, every arrow, every label, shift right=4,
+        end anchor={[yshift=-.5mm]north east},no head,dashed, bend right=20] (tikz@f@2-1-8) edge (tikz@f@2-1-1);}]
+      \hat{M_0^+} \arrow[d, "\hatpi" description, two heads] & \hat{K_0^+} \arrow[ld,
+      "\hatpi" description] \arrow[rd, "\hattl_0" description, two heads] \arrow[l,
+      "=" description, "\tau_0",
+      "\burst_0"'] & \hat{M_1^+} \arrow[d, "\hatpi" description, two heads] \arrow[l,
+      "\lift_0"'] & \hat{K_1^+} \arrow[ld, "\hatpi" description] \arrow[rd, "\hattl_1"
+      description, two heads] \arrow[l, "\burst_1"'] \arrow[lll, no head,start
+      anchor=north west,end
+      anchor=north east,"\tau_1" description, bend
+      right=15] & \hat{M_2^+} \arrow[d, "\hatpi" description, two heads]
+      \arrow[l, "\lift_1"'] & \hat{K_2^+} \arrow[ld, "\hatpi" description] \arrow[l, "\burst_2"']
+      \arrow[lllll, "\tau_2" description, bend right=17,start anchor=north west,end anchor=north east] \arrow[rd, dashed] & {\cdots} \arrow[l,
+      dashed] & {\phantom{\hat{K_3^+}}}  \\
+      M_0 \arrow[d, "\pil" description, two heads]
+      &
+      & M_1 \arrow[lld, "\pil" description, no head, bend left=15,end anchor=east]
+      &
+      & M_2 \arrow[lllld, "\pil" description, end anchor=east,two heads, bend left=10]
+      & & {\cdots} \arrow[lllllld, dashed, end anchor=east,no head, bend left=10]\\
+      M
+    \end{tikzcd}
+    \)
+  \end{center}
+  \caption{Commutative diagram of semigroups for the main construction, with
+    additional morphisms.}
+  \zlabel{fig:cd2}
+\end{figure*}
+\subsection{Correctness lemma}
+
+We are now ready to prove the correctness lemma:
+
+\begin{lemma}\zlabel{correctness}
+  For any \(i \geq 0\), any \(u \in \hat{K_i^+}\), and any
+  \(m \in \pir(\hattl_i(u))\), there is a profinite word
+  \(u_m \in \hat{M_0^+}\), such that \(\hatpil(u_m) = m\) and
+  \(\tau_i(u) \leq_\polV u_m\).
+  % \mcnote[inline]{This used to have this part, but it's a repeat of what is said
+  %   at the beginning of the section, and is distracting here:
+  %   Applying \(\hatpil\) on both sides of the latter
+  %   inequality and relying on \Cref{lem:pairsurj}, this shows that for any
+  %   \(u \in \hat{K_i^+}\) and any \(m \in \pir(\hattl_i(u))\), \((\hatpil(u), m)\) is a
+  %   \polV_pair of \(M\).}
+\end{lemma}
+\begin{proof}
+  First, we note that it is enough to prove the claim for the case where \(u\) is
+  a single-letter word:
+
+  \begin{nest}
+    \begin{fact}\zlabel{oneletter}
+      If the claim holds for any \(u \in K_i\), then it holds for any
+      \(u \in \hat{K_i^+}\).
+    \end{fact}
+    \begin{proof}
+      The full proof is in appendix.  It proceeds by showing that the statement
+      is closed under concatenation over finite words, in the sense that if the
+      claim is satisfied for two finite words \(u:= w_1\) and \(u:= w_2\) then it
+      will also be satisfied for \(u := w_1w_2\).  Then, it is argued that the
+      claim over finite words implies that it holds over profinite words, using
+      elementary techniques.
+    \end{proof}
+  \end{nest}
+
+  Equipped with the previous fact, we need only show the claim for \(u\) an
+  element of \(K_i\) that we will write \(x\).  We proceed by induction on
+  \(i\).  Let \(m \in \pir(\tl_i(x))\). We construct the word
+  \(u_m \in \hat{M^+}\) of the claim as follows.
+
+  \proofcase{Base case: \(i = 0\)} By definition of \(M_0\), we have that \(x = (t,
+  \{t\})\) for some \(t \in M\).  We distinguish several cases:
+  \begin{itemize}
+  \item If \(x^2 \neq x\), then \(\tau_0(x) = \burst_0(x) = x\), and
+    \(\tl_0(x) = x\).  Since \(m \in \pir(\tl_0(x))=\pir(x)\), we have that
+    \(m = t\).  Consequently, setting \(u_m := x\) satisfies the claim.
+  \item Assume now that \(x^2 = x\) and that \(m\) can be written as
+    \(\alpha\pil(y)\beta\) for a \bV_pair \((x, y)\) of \(M_0\) and
+    \(\alpha, \beta \in \pir(x)\).  Since \(\pir(x) = \{t\}\), it must hold that
+    \(\alpha = \beta = t\).  We thus have that \(m = t\pil(y)t\).  Let
+    \(u_{xy} \leq_\bV v_{xy}\) be the witnesses in \(\hat{M_0^+}\) of the \bV_pair
+    \((x, y)\).  We have that:
+    \[u_{xy}^{\omega+1} \le_\polV u_{xy}^\omega v_{xy} u_{xy}^\omega.\]
+    Since there are profinite words \(p, s \in \hat{M_0^+}\) with \(\hatpi(p) =
+    \hatpi(s) = x\) such that \(\burst_0(x) = pu_{xy}^{\omega+1} s\), we have:
+    \begin{align*}
+      \tau_0(x) = \burst_0(x) = pu_{xy}^{\omega+1} s
+      & \leq_\polV pu_{xy}^\omega v_{xy} u_{xy}^\omega s
+    \end{align*}
+    As \(x\) is idempotent, \(u_m := pu_{xy}^\omega v_{xy} u_{xy}^\omega s\) is such that
+    \begin{align*}
+      \hatpil(u_m) & = \pil(\hatpi(pu_{xy}^\omega)\hatpi(v_{xy})\hatpi(u_{xy}^\omega
+                     s)) \\
+                   & = \pil(xyx) = t\pil(y)t = m,
+    \end{align*}
+    so that \(u_m\) satisfies the claim.
+  \item The only case left is if \(x^2 = x\) and \(m \in \pir(x)\).  This entails that
+    \(m = t\).  However, since \((x, x)\) is a \bV_pair of \(M_0\), this means that
+    \(m = t = ttt\) can be expressed as \(\alpha \pil(y) \beta\) for
+    \(\alpha, \beta \in \pir (x)\) and \((x, y)\) a \bV_pair of \(M_0\), and this is thus covered
+    by the previous case.
+  \end{itemize}
+
+  \proofcase{Inductive step} We assume the claim to be true at level \(i - 1\) and
+  show it holds at level \(i\).   We consider two cases:
+
+  \proofcase{Inductive step: Case \(m \in \pir(x)\)} Let
+  \(u \in \hat{K_{i-1}^+}\) be defined as \(u = \lift_{i-1}(\burst_i(x))\).
+  \Cref{tllift=pi} implies that \(\hattl_{i-1}(u) = \pi(x)\), and we can thus apply
+  the induction hypothesis on \(u\) and \(m \in \pir(\hattl_{i-1}(u))\), giving us a
+  profinite word \(u_m \in \hat{M_0^+}\) such that \(\hatpil(u_m) = m\) and
+  \(\tau_{i-1}(u) \leq_\polV u_m\).  But \(\tau_{i-1}(u) = \tau_i(x)\), so we obtain
+  \(\tau_i(x) \leq_\polV u_m\) and we are done.
+  
+  \proofcase{Inductive step: Case \(m \notin \pir(x)\)} We have \(x^2 = x\), by
+  construction, and so \(m = \alpha\pil(y) \beta\) for some \bV_pair \((x, y)\) of
+  \(M_i\), and \(\alpha, \beta \in \pir(x)\).  Consider the pair of profinite words
+  \(u_{xy} \leq_\bV v_{xy}\) of \(\hat{M_i^+}\) that witness the \bV_pair
+  \((x, y)\).  We can write \(\burst_i(x)\) as \(pu_{xy}^{\omega+1} s\) for some profinite
+  words \(p, s\) that both map to \(x\) through \(\hatpi\).  Since
+  \(u_{xy} \leq_\bV v_{xy}\), we have that
+  \(u_{xy}^{\omega+1} \leq_\polV u_{xy}^\omega v_{xy} u_{xy}^\omega\), and so:
+  \[\burst_i(x) = pu_{xy}^{\omega+1} s \leq_\polV pu_{xy}^\omega v_{xy} u_{xy}^\omega s.\]
+
+  In order to use our induction hypothesis, let
+  \(u_{pxy} = \lift_{i-1}(pu_{xy}^\omega)\) and
+  \(u_{xys} = \lift_{i-1}(u_{xy}^\omega s)\), two profinite words in
+  \(\hat{K_{i-1}^+}\).  By \Cref{tllift=pi}, and since
+  \(\hatpi(pu_{xy}^\omega) = \hatpi(u_{xy}^\omega s) = x\), we have that
+  \(\hattl_{i-1}(u_{pxy}) = \hattl_{i-1}(u_{xys}) = x\).  This shows that
+  \(\alpha, \beta \in \pir(x) = \pir(\hattl_{i-1}(u_{pxy})) = \pir(\hattl_{i-1}(u_{xys}))\).
+
+  We can thus apply the induction hypothesis at level \(i - 1\) twice, setting
+  first \(u := u_{pxy}\) and \(m := \alpha\) then \(u := u_{xys}\) and
+  \(m := \beta\), to obtain profinite words
+  \(u_\alpha, u_\beta \in \hat{M_0^+}\) such that
+  \(\hatpil(u_\alpha) = \alpha\), \(\hatpil(u_\beta) = \beta\),
+  \(\tau_{i-1}(u_{pxy}) \leq_\polV u_\alpha\), and \(\tau_{i-1}(u_{xys}) \leq_\polV u_\beta\).
+
+  We thus obtain, via several applications of \Cref{lem:inequalities}, the
+  following chain, where \(\leq\) is \(\leq_\polV\):
+  \begin{align*}
+    \tau_i(x) & = \tau_{i-1}(\lift_{i-1}(\burst_i(x))) \\
+              & {\ooalign{\hfill\(=\)\hfill\crcr\phantom{\(\mbox{} \leq \mbox{}\)}}}
+                \tau_{i-1}(\lift_{i-1}(pu_{xy}^{\omega+1} s))\\
+              & \leq \tau_{i-1}(\lift_{i-1}(pu_{xy}^\omega v_{xy} u_{xy}^\omega s))\\
+              & \leq \tau_{i-1}(\lift_{i-1}(pu_{xy}^\omega)) \cdot \tau_{i-1}(\lift_{i-1}(v_{xy})) \cdot \mbox
+                {}\\
+              & \hspace{5cm} \tau_{i-1}(\lift_{i-1}(u_{xy}^\omega s))\\
+              & \leq \tau_{i-1}(u_{pxy}) \cdot \tau_{i-1}(\lift_{i-1}(v_{xy})) \cdot
+                \tau_{i-1}(u_{xys})\\
+              & \leq u_\alpha \cdot  \tau_{i-1}(\lift_{i-1}(v_{xy})) \cdot u_\beta.
+  \end{align*}
+  We can now set
+  \(u_m := u_\alpha \cdot \tau_{i-1}(\lift_{i-1}(v_{xy})) \cdot u_\beta\), and we obtain
+  \(\hatpil(u_m) = \alpha \pil(y) \beta = m\).
+\end{proof}
+
+\section{Wrapping up: The algorithm}\zlabel{sec:algo}
+
+\subsection{The algorithm}
+
+To compute the \polV_pairs of a monoid \(M\), we can compute each relational
+expansion \(M_i^1\) one after the other (recall that \(M_i^1\) is \(M_i\) with
+possibly a neutral element added to ensure it is a monoid).  These relational
+expansions can be computed provided that \bV_pairs are computable.  Once we
+reach \(K_{i-1} = K_i\), we have that \(M_i^1 = M_\infty\) (\Cref{stabilization}).  Since
+\(M_\infty\) is \polV_stable (\Cref{minfisstable}) --- hence \polV_complete
+(\Cref{lem:completeness}) --- and \polV_correct (\Cref{thm:correctness}), its
+graph is exactly the set of \polV_pairs of \(M\).  As an algorithm, we obtain the
+pseudocode of Algorithm~1, in which \(Exp\) takes the role of the successive
+expansions \(M_0^1, M_1^1, \ldots\) and \(MaxElts\) is used for
+\(K_0, K_1, \ldots\) An analysis of this algorithm shows that:
+
+\begin{theorem}\zlabel{thm:cpx}
+  If \bV_pairs are computable in time \(c_\bV(n)\) with \(c_\bV(n) \geq n\), then
+  \polV_pairs are computable in time \(O(c_\bV(2^{O(n)}))\).
+\end{theorem}
+
+% \makeatletter
+% \def\fs@unrule{\def\@fs@cfont{\bfseries}\let\@fs@capt\floatc@ruled
+%   \def\@fs@pre{\hrule height.8pt depth0pt \kern2pt}% 
+%   % \def\@fs@post{\kern2pt\hrule\relax}% <----removed
+%   \def\@fs@post{}
+%   \def\@fs@mid{\kern2pt\hrule\kern2pt}%
+%   \let\@fs@iftopcapt\iftrue}
+% \renewcommand\fst@algorithm{\fs@unrule}
+% \makeatother
+
+\begin{algorithm}
+  \caption{
+    \begin{tabularx}{7.15cm}[t]{@{\hspace{.1cm}}|@{\hspace{.1cm}}X}
+      Compute \polV_pair of a monoid, assuming \bV_pairs are computable
+    \end{tabularx}
+  }
+  \begin{algorithmic}[1]
+    \Procedure{PolVPairs}{$M$}\Comment{$M$ a finite monoid}
+    \State $Exp \gets \{ (m, \{m\}) \mid m \in M\}$ \Comment{\(Exp = M_0 = M_0^1\)}
+    \State $MaxElts \gets Exp$ \Comment{\(MaxElts = K_0\)}
+%     \algstore{thealgo}
+%   \end{algorithmic}
+% \end{algorithm}
+
+% \pagebreak
+
+% \makeatletter
+% \def\fs@unrule{\def\@fs@cfont{\bfseries}\let\@fs@capt\floatc@ruled
+%   %\def\@fs@pre{\hrule height.8pt depth0pt \kern2pt}% <----removed
+%   \def\@fs@pre{}%
+%   \def\@fs@post{\kern2pt\hrule\relax}%
+%   \def\@fs@mid{\kern2pt\hrule\kern2pt}%
+%   \let\@fs@iftopcapt\iftrue}
+% \renewcommand\fst@algorithm{\fs@unrule}
+% \makeatother
+
+% \begin{algorithm}
+%   \begin{algorithmic}[1]
+%     \algrestore{thealgo}
+    \Repeat
+    \State $NewExp \leftarrow \{ (m, E) \in Exp \mid m^2 \neq m\}$\zlabel{ln:nonidem}
+    \ForAll{$(m, E) \in Exp$ with \(m^2 = m\)}
+    \State $E' \gets E$
+    \ForAll{$((m, E), (m', F))$ \bV_pair of $Exp$}\zlabel{ln:iterV}
+    \ForAll{$\alpha, \beta \in E$}\zlabel{ln:iterE}
+    \State $E' \gets E' \cup \{\alpha m' \beta\}$
+    \EndFor
+    \EndFor
+    \State $NewExp \gets NewExp \cup \{(m, E')\}$
+    \EndFor
+    \State $OldMaxElts \gets MaxElts$
+    \State $Exp \gets \langle NewExp \rangle^1$
+    \State $MaxElts \gets \{ (m, T) \in Exp \mid \mbox{}$
+    \State \qquad\quad $(\forall T' \neq T)[(m, T') \in Exp \Rightarrow T \not\subseteq T']\}$
+    \Until{$OldMaxElts = MaxElts$}\zlabel{ln:endloop}
+    \State \textbf{return} $\{(m, m') \mid (\exists E)[(m, E) \in Exp \land m' \in E]\}$
+    \EndProcedure
+  \end{algorithmic}
+\end{algorithm}
+
+
+\subsection{Tightness: Early exit and a conjecture}
+
+The halting condition of the previous algorithm is the one provided by
+\Cref{stabilization}.  A different condition is to test whether \(Exp\) itself is
+\polV_stable; however, if \(M_i\) is \polV_stable, then \(M_i = M_{i+1}\), hence
+this condition would not reduce significantly the number of times the main loop
+is taken.  Rather than testing whether \(M_i\) is \polV_stable, we can test
+whether \(M_i\)'s graph induces a \polV_stable relational expansion (with \(M\) as
+base monoid).  This latter property can be worded as a property of the graph
+itself, which can be tested in polynomial time:
+
+\pagebreak
+
+\begin{lemma}\zlabel{lem:tightness}
+  We say that a subset \(G \subseteq M \times M\) is \emph{\polV_tight} if for
+  every \bV_pair \((m, n)\) of \(M\) with \(m^2 = m\) and for every \((m, m'), (m, m'') \in
+  G\), we have that \((m, m'nm'') \in G\).
+
+  Consider the sequence of relational expansions \(M_0, M_1, \ldots\) of \(M\) defined
+  earlier.  If there is \(i \geq 0\) such that the graph \(G\) of \(M_i\) is \polV_tight,
+  then \(G\) is the set of \polV_pairs of~\(M\).
+\end{lemma}
+\begin{proof}
+  By \Cref{thm:correctness}, \(G\) contains only \polV_pairs of \(M\).
+
+  Note that \(G\) is a submonoid of \(M \times M\): if
+  \((m, m'), (n, n') \in G\), then there are \(x, y \in M_i\) such that
+  \(m = \pil(x), n = \pil(y)\), and \(m' \in \pir(x), n' \in \pir(y)\).  Consequently,
+  \(mn = \pil(xy)\) and \(m'n' \in \pir(x)\pir(y) \subseteq \pir(xy)\).  Hence
+  \((mn, m'n') \in G\).
+
+  Consider now the relational expansion of \(M\) induced by letting
+  \(\eta\colon M \to M\) be the identity and letting
+  \(\rho(m) = \{m' \mid (m, m') \in G\}\) for any \(m \in M\).  Note that
+  \(\rho\) is indeed a relational morphism, since \(G\) is a submonoid of
+  \(M \times M\), and that, by construction, the graph of this expansion is \(G\).
+
+  The hypothesis on \(G\) immediately implies that this expansion is \polV_stable.
+  By \Cref{lem:completeness}, \(G\) thus contains all the \polV_pairs of \(M\).
+\end{proof}
+
+\begin{remark}\zlabel{rem:tightness}
+  If any relational expansion \(M_i\) has a \polV_tight graph \(G\), then \(G\) is the
+  smallest submonoid \(P\) of \(M \times M\) that is \polV_tight.  To show this, first
+  note that \(P \subseteq G\) by definition.  Next, the argument of the previous lemma
+  showing that \(G\) contains \emph{all} \polV_pairs of \(M\) can be repeated for
+  \(P\), hence \(G \subseteq P\), since \(G\) is the set of all \polV_pairs.
+
+  This set \(P\) is also the graph of the construction presented in
+  \Cref{sec:difficulty} and it is computable in polynomial time given the monoid
+  \(M\), provided that \bV_pairs are also computable in polynomial time.  We
+  conjecture:
+
+  \begin{conjecture}\zlabel{conj:tight}
+    For any variety of ordered monoid \bV and any monoid \(M\), one of the
+    expansions \(M_0, M_1, \ldots\) has a \polV_tight graph.  Consequently, if
+    \bV_pairs are computable in polynomial time, so are \polV_pairs.
+  \end{conjecture}
+  % This conjecture is supported by experimentation on XXX randomly created monoids,
+  % using \(\bV = \Sigma_0, \Sigma_1, \Sigma_2, \ldots\), until the computation of pairs at
+  % \(\Sigma_n\) results in the same pairs at \(\Sigma_{n+1}\).  We note that for XXX\% of these
+  % monoids, \(M_1\) itself has a \polV_tight graph.  In only YY examples was it
+  % required to compute \(M_2\) in order to obtain a \polV_tight graph.  Since
+  % computing the graph of \(M_1\) is doable in polynomial time, provided \bV_pairs
+  % are computable in polynomial time, this means that in XXX\% of our tests, one
+  % can check the conjecture in polynomial time, and thus return the set of
+  % \polV_pairs in polynomial time.
+\end{remark}
+
+\section{Application to Concatenation Hierarchies}\zlabel{sec:cor}
+\def\ch{\mathsf{ch}}
+\def\bool{\ensuremath{\mathrm{Bool}}\xspace}
+\def\co{\mathrm{co}\text{-}}
+\let\tilde=\widetilde
+\def\tow{\text{Tower}}
+
+\begin{definition}
+  The \emph{concatenation hierarchy} over a positive variety of regular languages
+  \(\cV\) is defined by setting \(\ch_0(\cV) = \cV\) and, for any \(i \geq 0\),
+  \(\ch_{i+{1\over 2}}(\cV) = \pol(\ch_i(\cV))\) and
+  \(\ch_{i+1}(\cV) = \bool(\ch_{i+{1\over 2}}(\cV))\), where \bool denotes the
+  Boolean closure of a class.  We write \(\ch(\cV)\) for
+  \(\bigcup_i\ch_i(\cV)\).  We write \(\ch_i(\bV)\) and \(\ch(\bV)\) for the algebraic
+  counterparts of these varieties, as provided by the ordered version of
+  Eilenberg theorem.
+\end{definition}
+
+\begin{remark}
+  Two concatenation hierarchies are extensively studied in the literature.  The
+  first one was mentioned in the introduction: it is defined by setting
+  \(\cV := \{\emptyset, A^*\}\), and it turns out that
+  \(\ch_{i+{1 \over 2}}(\cV)\) is \(\Sigma_i[<]\).  The other one is defined by setting
+  \(\cV := \cG\), the variety of \emph{group languages}, that is, languages
+  recognized by groups.  We note that separability for \cV, in both cases, can
+  be decided in polynomial time: this is trivial for
+  \(\cV = \{\emptyset, A^*\}\) and proved by van~Rooijen~\cite{VanRooijen14}, and
+  appearing in~\cite{PlaceZ23}, in the case of \(\cV = \cG\).
+\end{remark}
+
+\newpage %% balancing columns on last page 
+
+\begin{theorem}\zlabel{thm:ch}
+  Let \cV be a positive variety of regular languages and assume \cV_separation
+  is decidable in time \(c_\cV(n)\).  Let \(\tow(n, i)\) be defined by
+  \(\tow(n, 0) = n\) and \(\tow(n, i) = 2^{\tow(n, i-1)}\).  For any
+  \(i \geq 0\), \(\ch_{i+{1\over 2}}(\cV)\)_separation is decidable in time
+  \(\tow(O(c_\cV(n)), i)\).
+\end{theorem}
+
+\begin{corollary}
+  Assume \Cref{conj:tight} holds.  Let \cV be a positive variety of regular
+  languages and assume \cV_separation is decidable in time \(c_\cV(n)\).  For any
+  \(i \geq 0\), \(\ch_{i+{1 \over 2}}(\cV)\)_separation is decidable in time polynomial
+  in \(c_\cV(n)\).  Further, so is \(\ch(\cV)\)_separation.\footnote{With
+    \(\cV = \{\emptyset, A^*\}\), the class \(\ch(\cV)\) is equal to the class
+    \(\mathcal{SF}\) of star-free languages.  It is known that
+    \(\mathbf{SF}\)_pairs are computable in exponential time, hence, by
+    \Cref{sep-is-pairs}, \(\mathcal{SF}\)_separation is also decidable in
+    exponential time.}
+\end{corollary}
+\begin{proof}
+  The first part is immediate.  As for \(\ch(\cV)\)_separability, note that
+  \Cref{conj:tight} implies that there is a function that takes a set of pairs
+  \(E\) of a monoid \(M\), and produces another set of pairs \(E'\), such that for any
+  variety \bW, if \(E\) were the \bW_pairs of \(M\), then \(E'\) is the
+  \(\pol(\bW)\)_pairs of \(M\).  In particular, this means that for any
+  \(i \geq 0\), if the \(\ch_{i-{1 \over 2}}(\bV)\)_pairs of \(M\) are the same as the
+  \(\ch_{i+{1 \over 2}}(\bV)\)_pairs, then the set of pairs is the same for any
+  \(\ch_{j+{1\over 2}}(\bV)\), \(j \geq i\).  Since the sets of pairs only shrink in
+  size from \(\ch_{i-{1\over 2}}(\bV)\) to \(\ch_{i+{1\over 2}}(\bV)\), this means
+  that the \(\ch(\bV)\)_pairs of \(M\) are the same as its
+  \(\ch_{|M|^2+{1 \over 2}}(\bV)\)_pairs.  We can thus compute the
+  \(\ch(\bV)\)_pairs in polynomial time and, by \Cref{sep-is-pairs}, decide
+  \(\ch(\cV)\)_separation in polynomial time.
+\end{proof}
+
+\section{Perspectives and Open Questions}\zlabel{sec:conc}
+
+\mypar{Boolean closures}
+
+We leave open whether membership is decidable for the Boolean closure of
+\(\Sigma_i[<]\).  Even though the literature has long been focused on a solution for
+both \(\Sigma_i[<]\) and its Boolean closure, the historical ``dot-depth'' question was
+asked about the latter.  However, we conjecture:
+\begin{conjecture}
+  For any positive variety \cV of regular languages, if \cV_separation is
+  decidable, then membership in the Boolean closure of \cV is decidable.
+\end{conjecture}
+
+\mypar{FO with other predicates}
+
+Common extensions of \FO revolve around equipping first-order logic with
+additional predicates on the numerical value of positions to define more
+languages.  The logic \FO[\arb], for instance, allows \emph{any} predicate
+(e.g., \(x = y \times z\)), while \FO[<, +1, \pmod] only enriches \FO[<] with
+predicates \(x = y + 1\) and \(x = 0 \mod p\), for any constant \(p\).  A striking
+fact, conjectured by McNaughton in the 1960s~\cite{mcnaughton1960} and showed by
+Barrington, \emph{et al.}~\cite{barrington-compton-straubing-therien92}, is
+that the regular languages of \FO[\arb] are precisely the languages expressible
+in \FO[<, +1, \pmod].  Techniques of \cite{pin2002wreath} translate the
+decidability of membership to the alternation hierarchy \(\Sigma_i[<]\) to the
+alternation hierarchy \(\Sigma_i[<, +1]\), while an ordered-monoid version
+of~\cite{DartoisP15} would show the same for \(\Sigma_i[<, +1, \text{mod}]\).  This
+leaves open the decidability for \(\Sigma_i[\text{mod}]\).  If the requirement of
+``variety'' were relaxed to ``quotienting algebra'' in our main result, then a
+result of~\cite{PlaceZ19} would entail:
+\begin{conjecture}
+  Separation for \(\Sigma_i[\text{\normalfont mod}]\) is decidable.
+\end{conjecture}
+
+\clearpage
+
+\printbibliography
+
+
+\zlabel{toc}
+\setcounter{tocdepth}{5}
+\tableofcontents
+
+\cleardoublepage
+
+\appendix
+
+\subsection{Proof of \Cref{prolimits}}
+
+Let $(u_i)_{i>0}$ be a convergent sequence of profinite words over $A.$
+We will show how to construct a profinite word $w$ such that
+$$\hat \mu (w) = \lim_i\hat\mu(u_i).$$
+We enumerate all the morphisms
+$$\phi_i\colon A^*\to M_i, i>0 $$
+into finite monoids.  This can be done because there are only countably many such
+morphisms.  We then form direct products of these, giving a morphism
+$$\psi_i=\phi_1\times\cdots\phi_i \colon A^*\to M_1\times\cdots\times M_i, i>0.$$
+
+Let 
+$$m_i =\lim_k \hat{\phi_i}(u_k) \in M_i.$$
+We then have 
+$$\lim_k\hat{\psi_i}(u_k)=(m_1,\ldots,m_i).$$
+
+We claim that there is a convergent sequence $(w_i)_{i>0}$ of finite words over $A$ such that for each $j>0,$
+$$\lim_k \psi_j(w_k) = (m_1,\ldots,m_j).$$
+Assuming the claim for the moment, we complete the proof as follows:  If $\mu\colon A^*\to M$
+is a morphism with $M$ finite, then $\mu=\phi_j$ and $M=M_j$ for some $j.$ Since $\phi_j$ is the composition
+of $\psi_j$ with projection onto the $j^{th}$ component, our claim shows that
+$$\lim_k \mu(w_k) = m_j = \lim_k\hat{\mu}(u_k).$$
+Letting $w$ denote the profinite word represented by the sequence $(w_i)_{i\geq 0}$ gives the desired result. 
+
+
+To prove the claim, for each $p>0,$ we choose $k_p$ large enough so that 
+$$\hat{\psi_p}(u_{k}) = \lim_k\hat{\psi_p}(u_k)=(m_1,\ldots,m_p)$$
+for all $k\geq k_p.$ We let $v_{p,1},v_{p,2},\ldots$ be a sequence of finite words representing $u_{k_p}.$
+Since
+$$\lim_r\psi_p(v_{p,r}) = \hat{\psi_p}(u_{k_p})=(m_1,\ldots,m_p),$$
+we can choose $r_p$ large enough so that $\psi_p(v_{p,r_p})=(m_1,\ldots,m_p).$ Set $w_p=v_{p,r_p}.$ 
+
+Let $j>0.$ If $k\geq j$ then $\psi_j(w_k)$ is the projection of $\psi_k(w_k)$ onto the first $j$ components; that is
+$$\psi_j(w_k) = (m_1,\ldots,m_j)$$
+for $k\geq j,$ which proves the claim.  
+
+Observe that by definition, all sequences of finite words representing the sequence $(u_i)_{i>0}$ in this sense are
+equivalent, so the profinite word $w$ is unique.
+
+
+
+\subsection{Proof of \Cref{liftpro}}
+
+Let $\mu\colon A^*\to \hat{B^*}$ as in the statement of the lemma. Let 
+$$u=(u_i)_{i\geq 0}$$
+be a convergent sequence of finite words over $A.$ The sequence $(\mu(u_i))_{i\geq 0}$ of profinite words over $B$ is also convergent, since if $\nu\colon B^*\to M$ is a morphism into a finite monoid, the sequence $(\hat\nu(\mu(u_i)))_{i>0}$ is ultimately constant. It is immediate that if
+$u'=(u'_i)_{i\geq 0}$ is another convergent sequence equivalent to u, then the sequences $(\mu(u_i))_{i\geq 0}, (\mu(u'_i))_{i\geq 0}$ are
+also equivalent, in the sense that they have the same limit under any morphism into a finite monoid. By \Cref{prolimits}, $(\mu(u_i))_{i\geq 0}$
+is represented by a unique profinite word $w$ over $B.$ We thus get a well-defined map $\hat\mu\colon  u\mapsto w$ from $\hat{A^*}$ to $\hat{B^*}.$ 
+
+It is clear that if $\hat\mu(u),\hat\mu(u')\in \hat{A^*}$ are represented by $w,w'$ in this way, then $ww'$ represents $\hat\mu(uu'),$ and thus $\hat\mu$ is a morphism. We are also able to conclude, again by composing $\hat\mu$ with a morphism $\nu\colon B^*\to M$  with $M$ finite, that if $(u_i)_{i>0}$ is a convergent sequence of profinite words over $A,$ then
+$$\lim_i\hat\mu(u_i)=\hat\mu(\lim_i u_i).$$
+Thus $\hat\mu$ is continuous.
+
+\subsection{Proof of \Cref{lem:compact}}
+(Many readers will recognize this as an application of the K\"onig infinity lemma; however we will spell out the
+argument in detail.)
+Let $u=(u_i)_{i\geq 0}$ be a sequence of profinite words. We will show how to extract a convergent subsequence.
+As in the proof of \Cref{prolimits}, we consider an enumeration $\phi_i\colon A^*\to M_i$ of the morphisms from $A^*$ into finite monoids, and the products
+$$\psi_i=\phi_1\times\cdots\phi_i \colon A^*\to M_1\times\cdots\times M_i$$
+of these morphisms. Since $M_1$ is finite, there is some $m_1\in M_1$ such that $\phi_1(u_i)=m_1$ for infinitely many values of $i.$ We thus extract the subsequence consisting of these $i.$ We denote this subsequence by $(u_{1,i})_{i\geq 0}$ as well.
+
+We next look at the elements $\psi_2(u_{1,k})$ of $M_1\times M_2$ for $k\geq 2.$ The first component of all these elements is $m_1$. Again, since $M_1\times M_2$ is finite there is some $m_2\in M_2$ that appears infinitely many times among these elements.  We extract the subsequence of these elements, and label the  resulting terms 
+$u_{2,2},u_{2,3},\ldots.$
+
+We continue in this fashion. After the $j^{th}$ step we have a subsequence 
+$$u_{1,1} ,u_{2,2}\ldots,u_{j,j},u_{j,j+1},u_{j,j+2}$$
+such that if $i\leq k\leq j,$
+$\psi_i(u_{k,k})=(m_1,\ldots,m_i).$ The result is an infinite subsequence $(u_{k,k})_{k>0}$ such that for each $i,$
+the sequence $(\psi_i(u_{k,k}))_{k>0}$ is ultimately constant.  Thus the sequence $(\phi_i(u_{k,k}))_{k>0}$ is ultimately constant as well. Since every morphism from $A^*$ into a finite monoid is one of the $\phi_i,$ we conclude that the subsequence $(u_{k,k})_{k>0}$ is convergent.
+
+\subsection{Proof of \Cref{lem:inequalities}}
+
+\noindent (a) Let $u_i\leq_\bV v_i,$ for $i=1,2,$ and let $M\in\bV.$ Let
+$\mu\colon A^*\to M$ be a morphism and let $m_i=\hat\mu(u_i), n_i=\hat\mu(v_i).$ We then have,
+by multiplicativity of the partial order on $M,$
+$$\hat\mu(u_1u_2) = m_1m_2 \leq n_1n_2=\hat\mu(v_1v_2),$$
+so $u_1u_2\leq_\bV v_1v_2.$
+
+\vspace{0.1in}
+
+\noindent (b) let $\mu\colon A^*\to M$ be a morphism, with $M\in{\bf V}.$ Let $u=(u_i)_{i>0}, v=(v_i)_{i>0},$ be convergent sequences of profinite words over $A.$ For $i$ sufficiently large, we have 
+$$\hat\mu(u)=\mu(u_i)\leq \mu(v_i) = \hat\mu(v).$$
+So $u\leq_\bV v.$ 
+
+\vspace{0.1in}
+
+\noindent (c) Let $\mu\colon A^*\to B^*$ be a morphism with $u,v\in\hat{A^*},$ $u\leq_\bV v.$ Let $\nu\colon B^*\to M,$ where $M\in{\bf V}.$ From $u\leq_\bV v$ we have 
+$$\hat{\nu}(\hat{\mu}(u))\leq \hat{\nu}(\hat{\mu}(v)),$$
+and thus $\hat{\mu}(u) \leq_\bV \hat{\mu}(v).$
+
+\subsection{Proof of \Cref{thm:eqs}}
+
+We start with some routine lemmas on profinite words.
+
+\if0
+  \begin{lemma}\zlabel{concat+1}
+    Assume that \(px^{\omega+1} q = u_1 \cdots u_n\) for some profinite words
+    \(p, x, q, u_1, \ldots, u_n\).  There are \(i \geq 1\) and profinite words
+    \(\alpha, \beta\) such that:
+    \begin{compactenum}
+    \item \(px^\omega = u_1\cdots u_{i-1} \alpha\),
+    \item \(\alpha x^{\omega+1} \beta = u_i\),
+    \item \(x^\omega q = \beta u_{i+1} \cdots u_n\).
+    \end{compactenum}
+  \end{lemma}
+  \begin{proof}
+    This is shown by induction on \(n\).
+
+    If \(n = 1\), then \(px^{\omega+1} q = u_1\).  We let \(i := 1\),
+    \(\alpha:=px^\omega\), \(\beta := x^\omega q\), and we indeed have that
+    \(\alpha x^{\omega+1} \beta = px^\omega \cdot x^{\omega+1} \cdot x^\omega q = px^{\omega+1} q = u_1\).
+
+    For \(n > 1\), we have \(px^{\omega+1} q = u_1\cdots u_n\).  Writing
+    \(u'_{n-1} = u_{n-1}u_n\) and applying the induction hypothesis on the
+    decomposition
+    \((px)x^{\omega+1} (x^{\omega-1} q) = u_1\cdots u_{n-2}u_{n-1}'\), we obtain
+    \(i', \alpha', \beta'\) with the properties of the lemma.  If \(i' < n - 1\) then we set
+    \(i := i'\), \(\alpha := \alpha' x^{\omega-1}\), and \(\beta := x \beta'\) and we indeed get:
+    \begin{compactenum}
+    \item \(px^\omega = (px)x^\omega x^{\omega-1} = u_1\cdots u_{i-1} \alpha' x^{\omega-1} = u_1\cdots u_{i-1} \alpha\),
+    \item \(\alpha x^{\omega+1} \beta = u_i = \alpha' x^{\omega-1} x^{\omega + 1} x \beta' = \alpha' x^{\omega+1} \beta' = u_i\),
+    \item \(x^\omega q = x x^\omega (x^{\omega-1} q) = x \beta' u_{i+1} \cdots u_n = \beta u_{i+1} \cdots u_n\).
+    \end{compactenum}
+
+    If \(i' = n - 1\), then we have:
+    \[\alpha' x^{\omega+1} \beta' = u_{n-1}' = u_{n-1} u_n,\]
+    and so in particular \(u_{n-1}u_n = (\alpha' x^\omega)(x^{\omega+1}\beta')\).  By equidivisibility,
+    we get that either:
+    \begin{compactitem}
+    \item \(u_{n-1} = \alpha'x^\omega \beta\) for some profinite word
+      \(\beta\) such that \(\beta u_n = x^{\omega+1} \beta'\).  In this case, we set
+      \(i := n - 1\) and \(\alpha := \alpha'x^{\omega-1}\).  We have then:
+      \begin{compactenum}
+      \item \(px^\omega = (px)x^\omega x^{\omega-1} = u_1\cdots u_{n-2}\alpha' x^{\omega - 1} = u_1\cdots u_{n-2} \alpha\),
+      \item \(\alpha x^{\omega+1} \beta = \alpha'x^{\omega-1}x^{\omega+1}\beta = \alpha'x^\omega\beta = u_{n-1}\),
+      \item \(x^\omega q = x^{\omega+1}x^\omega (x^{\omega-1} q) = x^{\omega+1} \beta' = \beta u_n\).
+      \end{compactenum}
+    \item \(u_n = \alpha'' x^{\omega+1}\beta'\) for some profinite word \(\alpha''\) such that \(u_{n-1}\alpha'' =
+      \alpha'x^\omega\).  Write \(u_n = \alpha x^{\omega+1}\beta\) by setting \(\alpha := a'' x^{\omega-1}\) and \(\beta :=
+      x^{\omega+1}\beta'\).  We have then:
+      \begin{compactenum}
+      \item \(px^\omega = (px)x^\omega x^\omega x^{\omega-1} = u_1\cdots u_{n-2}\alpha' x^\omega x^{\omega - 1} = u_1\cdots
+        u_{n-2} u_{n-1} \alpha'' x^{\omega-1} = u_1\cdots u_{n-1} \alpha\),
+      \item \(\alpha x^{\omega+1} \beta = a'' x^{\omega-1} x^{\omega+1} x^{\omega+1} \beta' = \alpha'' x^{\omega+1}\beta' = u_n\),
+      \item \(x^\omega q = x^{\omega+1}x^\omega(x^{\omega-1}q) = x^{\omega+1} \beta' = \beta\).
+      \end{compactenum}
+    \end{compactitem}
+  \end{proof}
+
+\fi
+
+\begin{lemma}\zlabel{concatno+1}
+  Assume that \(px^\omega q = u_1 \cdots u_n\) for some profinite words
+  \(p, x, q, u_1, \ldots, u_n\).  There are \(i \geq 1\) and profinite words
+  \(\alpha, \beta\) such that:
+  \begin{compactenum}
+  \item \(px^\omega = u_1\cdots u_{i-1} \alpha\),
+  \item \(\alpha x^\omega \beta = u_i\),
+  \item \(x^\omega q = \beta u_{i+1} \cdots u_n\).
+  \end{compactenum}
+\end{lemma}
+\begin{proof}
+  This is shown by induction on \(n\).
+
+  If \(n = 1\), then \(px^\omega q = u_1\).  We let \(i := 1\),
+  \(\alpha:=px^\omega\), \(\beta := x^\omega q\), and we indeed have that
+  \(\alpha x^\omega \beta = px^\omega \cdot x^\omega \cdot x^\omega q = px^\omega q = u_1\).
+
+  For \(n > 1\), assume \(px^\omega q\) can be decomposed as \(u_1\cdots u_n\).  Writing
+  \(u'_{n-1} = u_{n-1}u_n\) and applying the induction hypothesis on the
+  decomposition \(px^\omega q = u_1\cdots u_{n-2}u_{n-1}'\), we obtain
+  \(i', \alpha', \beta'\) with the properties of the lemma.  If \(i' < n - 1\) then we are done,
+  since the same \(i', \alpha', \beta'\) also satisfy the properties for the original
+  decomposition.  If \(i' = n - 1\), then we have:
+  \[\alpha' x^\omega \beta' = u_{n-1}' = u_{n-1} u_n,\]
+  and so in particular \(u_{n-1}u_n = (\alpha' x^\omega)(x^\omega\beta')\).  By equidivisibility,
+  we get that either:
+  \begin{compactitem}
+  \item \(u_{n-1} = \alpha' x^\omega \beta\) for some profinite word \(\beta\), in which case we set
+    \(i := n - 1\), \(\alpha := \alpha'\), and we are done;
+  \item \(u_{n} = \alpha x^\omega \beta'\) for some profinite word \(\alpha\), in which case we set \(i
+    := n\), \(\beta := \beta'\), and we are done.\qedhere
+  \end{compactitem}
+\end{proof}
+
+\begin{lemma}\zlabel{concat+1}
+  Assume that \(px^{\omega+1} q = u_1 \cdots u_n\) for some profinite words
+  \(p, x, q, u_1, \ldots, u_n\).  There are \(i \geq 1\) and profinite words
+  \(\alpha, \beta\) such that:
+  \begin{compactenum}
+  \item \(px^\omega = u_1\cdots u_{i-1} \alpha\),
+  \item \(\alpha x^{\omega+1} \beta = u_i\),
+  \item \(x^\omega q = \beta u_{i+1} \cdots u_n\).
+  \end{compactenum}
+\end{lemma}
+\begin{proof}
+  We apply \Cref{concatno+1} on \((px)\cdot x^\omega \cdot q\), that is, by setting \(p := px\),
+  and obtain \(i', \alpha', \beta'\) such that:
+  \begin{inparaenum}
+  \item \((px)x^\omega = u_1\cdots u_{i'-1} \alpha'\),
+  \item \(\alpha' x^\omega \beta' = u_{i'}\),
+  \item \(x^\omega q = \beta' u_{i'+1} \cdots u_n\).
+  \end{inparaenum}
+  By multiplying the first equation by \(x^{\omega-1}\) on the right, we obtain:
+  \[px^\omega = (px)x^\omega x^{\omega-1} = u_1\cdots u_{i'-1}\alpha'x^{\omega - 1}.\]
+  Let \(i := i'\), \(\alpha := \alpha' x^{\omega - 1}\), and \(\beta := \beta'\).  We obtain, as required:
+  \begin{compactenum}
+  \item \(px^\omega = u_1\cdots u_{i-1} \alpha\),
+  \item \(\alpha x^{\omega +1} \beta = \alpha' x^{\omega-1} x^{\omega+1} \beta' = \alpha' x^\omega \beta' = u_{i'} = u_i\),
+  \item \(x^\omega q = \beta' u_{i'+1}\cdots u_n = \beta u_{i+1} \cdots u_n\).\qedhere
+  \end{compactenum}
+\end{proof}
+
+The main statement is now proved as follows:
+
+\begin{theorem}\zlabel{thm:equations}
+  Let \bV be a variety of ordered monoids.  The following holds:
+  \[\polV = \llbracket x^{\omega + 1} \leq x^\omega y x^\omega, \quad\text{for any } x \leq_\bV y\rrbracket.\]
+\end{theorem}
+\begin{proof}
+  \proofcase{Left to right inclusion} Let \(L \in \polcV\), we show that it
+  satisfies the inequalities.  By definition, \(L = L_0 a_1 L_1 \cdots a_n L_n\) for
+  languages \(L_i\) in \(\bV\).  By continuity of concatenation, we also have that:
+  \[\bar{L} = \bar{L_0}a_1\bar{L_1}\cdots a_n \bar{L_n}.\]
+
+  Let \(x \leq_\bV y\) and \(p, q \in \hat{A^*}\).  We need to show that
+  \(p x^{\omega+1} q \in \bar{L}\) implies
+  \(px^\omega y x^\omega q \in \bar{L}\) in order to conclude this proof direction.  From
+  \(p x^{\omega+1}q \in \bar{L}\) we get that
+  \[p x^{\omega+1} q = v_0 a_1 v_1 \cdots a_n v_n, \quad \text{with, for all } i, v_i \in
+  \bar{L_i}. \]
+
+  If \(x = \eps\), we need to show that \(pyq \in \bar{L}\).  In that case, let
+  \(i, \alpha, \beta\) be such that \(p = v_0a_1v_1\cdots a_i\alpha\),
+  \(v_i = \alpha\beta\), and \(q = \beta a_{i+1} v_{i+1} \cdots a_n v_n\).  Since
+  \(v_i \in \bar{L_i}\) and \(L_i \in \bV\), and since \(\eps \leq_\bV y\) by hypothesis,
+  \(\alpha y \beta \in \bar{L_i}\), and thus \(pyq \in \bar{L}\).
+
+  If \(x \neq \eps\), we apply \Cref{concat+1} and since no letter \(a_i\) can be
+  written as \(\alpha x^{\omega+1}\beta\), we have \(i, \alpha, \beta\) such that:
+  \begin{compactenum}
+  \item \(p x^\omega = v_0a_1v_1 \cdots a_i\alpha\),
+  \item \(\alpha x^{\omega+1} \beta = v_i\),
+  \item \(x^\omega q = \beta a_{i+1}v_{i+1} \cdots a_n v_n\).
+  \end{compactenum}
+  Since \(v_i \in \bar{L_i}\) and \(L_i \in \bV\), since \(x \leq_\bV y\), and since \(\alpha
+  x^{\omega+1}\beta = \alpha x^\omega x x^\omega \beta\), we get that \(v_i' := \alpha x^\omega y x^\omega \beta \in \bar{L_i}\).  Finally,
+  we have, as required, that:
+  \begin{align*}
+    (px^\omega) \cdot y \cdot (x^\omega q) & = (px^\omega) \cdot (x^\omega y x^\omega) \cdot (x^\omega q) \\
+                                           & = (v_0a_1v_1\cdots a_i \alpha) ( x^\omega y x^\omega) (\beta a_{i+1}v_{i+1}\cdots a_n
+                                             v_n)\\
+                                           & = v_0a_1v_1\cdots a_i (\alpha x^\omega y x^\omega \beta) a_{i+1}v_{i+1} \cdots a_nv_n\\
+                                           & = v_0a_1v_1\cdots a_i v_i' a_{i+1}v_{i+1} \cdots a_n v_n \in \bar{L}.
+  \end{align*}
+  
+  \proofcase{Right to left inclusion} Let \(L\) be a language recognized by a
+  morphism \(\eta\colon A^* \to (M, \leq)\) such that \(M\) satisfies the inequalities of
+  the statement.  We show that \(L \in \polcV\).
+
+  We may assume that \(\eta\) is surjective by restraining its range to its image,
+  which would be a quotient of \(M\), hence still satisfy the inequalities of the
+  statement.
+  
+  Fix, for all \(m \in M\), a language \(L_m \in \bV\) with
+  \(\eta^{-1}(m) \subseteq L_m\) and such that
+  \(\eta^{-1}(m') \cap L_m \neq \emptyset\) if, and only if, \((m, m')\) is a \bV_pair of
+  \(M\).  Such languages exist by \Cref{one-hot-sep-eq-pairs}.
+
+  For any word \(w \in A^*\), we build a language \(K_w\) by induction on the
+  factorization forest for \(w\):
+  \begin{compactitem}
+  \item If \(w\) is a single letter or the empty word, then \(K_w = L_{1_M}\{w\}L_{1_M}\),
+  \item In the binary case, with \(w = w_1 w_2\), we set \(K_w = K_{w_1}K_{w_2}\),
+  \item In the idempotent case, with \(w = w_1 \cdots w_n\) and \(\eta(w) = \eta(w_1) = \cdots =
+    \eta(w_n) = m\) an idempotent of \(M\), we set \(K_w = K_{w_1}L_mK_{w_n}\).
+  \end{compactitem}
+
+  Clearly, for any \(w\), \(K_w \in \polV\).  Moreover, there are only finitely
+  many different \(K_w\) since factorization forests are of bounded depth.  To
+  conclude, we show that \(L = \bigcup_{w \in L} K_w\).
+
+  \begin{nest}
+    \begin{fact}
+      For any \(w \in A^*\), \(w \in K_w\).
+    \end{fact}
+    \begin{proof}
+      This is shown by induction on the forest factorization of \(w \in A^*\).  This
+      is true if \(w\) is a single letter, since \(\eps \in L_{1_M}\).  The binary
+      case is immediate from the induction hypothesis.  In the idempotent case,
+      using the notations of the construction, it is enough to note that
+      \(w_1 \in K_{w_1}, w_n \in K_{w_n}\) by induction hypothesis and
+      \(w_2\cdots w_{n-1} \in \eta^{-1}(m) \subseteq L_m\).
+    \end{proof}
+  \end{nest}
+
+  \begin{nest}
+    \begin{fact}
+      For any \(w \in A^*\) and any \(w' \in K_w\), \(\eta(w) \leq \eta(w')\).
+    \end{fact}
+    \begin{proof}
+      This is shown by induction on the forest factorization of \(w \in A^*\).  If
+      \(w\) is a letter, then \(w' = w_1' w w_2'\) with
+      \(\eta(w_1') = \eta(w_2') = 1_M\).  This implies that \(\eta(w) = \eta(w')\).
+
+      In the binary case, \(w\) is factorized as \(w_1w_2\), and thus
+      \(w' = w'_1w'_2\) with \(w'_1 \in K_{w_1}\), \(w'_2 \in K_{w_2}\).  By induction
+      hypothesis, we have that \(\eta(w_1) \leq \eta(w'_1)\) and
+      \(\eta(w_2) \leq \eta(w'_2)\), and so \(\eta(w) = \eta(w_1)\eta(w_2) \leq \eta(w'_1)\eta(w'_2) = \eta(w')\).
+
+      In the idempotent case, \(w = w_1w_2\cdots w_n\) with \(\eta(w_i) = m\) an idempotent
+      of \(M\) for every \(i\).  By construction, \(w' = w'_1 w'_2 w'_3\) with
+      \(w'_1 \in K_{w_1}, w'_2 \in L_m, w'_3 \in K_{w_n}\).  From
+      \(w'_2 \in L_m\), we deduce that \((m, \eta(w_2'))\) is a \bV_pair of
+      \(M\), that is, there are profinite words \(u \leq_\bV v\) such that
+      \(\hateta(u) = m, \hateta(v) = \eta(w_2')\).  Since \(L\) satisfies the inequality
+      \(u^{\omega+1} \leq u^\omega v u^\omega\), and since \(m\) is idempotent, we get that
+      \(m \leq m \eta(w_2') m\).  The induction hypothesis asserts that
+      \(m \leq \eta(w'_1), \eta(w'_3)\), and so we obtain
+      \(\eta(w) = m \leq \eta(w'_1)\eta(w'_2)\eta(w'_3) = \eta(w')\) and we are done.
+    \end{proof}
+  \end{nest}
+
+  The first fact shows that \(L \subseteq \bigcup_{w \in L} K_w\).  For the converse direction,
+  let \(E \subseteq M\) such that \(L = \eta^{-1}(\upset E)\).  Let \(w \in L\) and
+  \(w' \in K_w\).  The second fact shows that \(\eta(w) \leq \eta(w')\) and since
+  \(\eta(w) \in \upset E\), we have that \(\eta(w') \in \upset E\), implying that \(w' \in L\).
+\end{proof}
+
+% \section{Technical (but simple) profinite lemmas}
+% 
+% \begin{lemma}\zlabel{liftpro}
+%   Every morphism \(\mu \colon A^* \to \hat{B^*}\) can be extended in a unique way to a
+%   uniformly continuous morphism \(\hat{\mu} \colon \hat{A^*} \to \hat{B^*}\).
+% \end{lemma}
+% \begin{proof}
+%   We first show that \(\mu\) is uniformly continuous and appeal to a standard result
+%   in metric space theory to conclude that \(\mu\) can be uniquely extended to a
+%   uniformly continuous function \(\hat{\mu}\colon \hat{A^*} \to \hat{B^*}\).
+%   
+%   We rely on the definition of the profinite monoid as a metric space, see,
+%   e.g., \cite{mpri}.  Let us call \(d\) the profinite distance.  We show that
+%   \(\mu\) is a \emph{metric map}, implying that it is uniform continuous, i.e., we
+%   show that for every \(u,v\in A^*\):
+%   \[ d(\mu(u), \mu(v)) \leq d(u,v). \]
+%   
+%   We start by proving this assuming that the image of \(\mu\) is in \(B^*\).  For any
+%   monoid \(M\), if \(\rho\colon B^* \to M\) separates \(\mu(u)\) and \(\mu(v)\) then
+%   \(\rho\circ \mu\) separates \(u\) and \(v\).  Consequently, any monoid that separates
+%   \(\mu(u)\) and \(\mu(v)\) separates \(u\) and \(v\), and since this is true of the
+%   smallest such monoid, we have \(d(\mu(u), \mu(v)) \leq d(u, v)\).
+%   
+%   
+%   We now prove that \(\mu\) is a metric map in full generality, by exploding \(\mu\)
+%   into an infinite sequence of maps into \(B^*\).  Write
+%   \(\mu(a) = (a_i)_{i\geq0} \in \hat{B^*}\) for any \(a \in A\) and define the morphisms
+%   \(\mu_i\colon A^* \to B^*\) by setting \(\mu_i(a) = a_i\) for all \(a \in A\), implying that
+%   \((\mu_i(a))_{i\geq0}\) tends to \(\mu(a)\) for any \(a \in A\).  Since \(\mu_i\) and
+%   \(\mu\) are morphisms and since concatenation is uniformly continuous
+%   (see, e.g., \cite[Prop.~X.2.9]{pin}), \((\mu_i(w))_{i\geq0}\) tends to \(\mu(w)\) for any word
+%   \(w \in A^*\).
+%   
+%   Consider now two words \(u \neq v\in A^*\), so that \(d(u,v) >0\).  Since
+%   \(d(\mu(w), \mu_i(w))\) tends to \(0\) for any \(w \in A^*\), there is an
+%   \(i \geq 0\) such that \(d(\mu(u), \mu_i(u)) \leq d(u,v)\) and
+%   \(d(\mu(v), \mu_i(v)) \leq d(u,v)\).  Additionally, since \(\mu_i\) is a metric map, we
+%   have that \(d(\mu_i(u), \mu_i(v))\leq d(u,v)\).  Relying on the ultrametric triangular
+%   inequality of \(d\), we obtain:
+%   \begin{align*}
+    %     d(\mu(u), \mu(v)) & \leq \max\{ d(\mu(u), \mu_i(u)), \, d(\mu_i(u), \mu_i(v)),\\ & \hspace{1.5cm} d(\mu_i(v), \mu(v)) \}\\
+%                  & \leq d(u,v).
+%  \end{align*}
+%
+%  Finally, we show that \(\hat{\mu}\) is indeed morphism.  Let
+%  \(u,v \in \hat{A^*}\), with \(u = (u_i)_{i\geq 0}\) and
+%  \(v = (v_i)_{i\geq 0}\).  Since \(\mu\) is a morphism on finite words,
+%  \(\mu(u_iv_i) = \mu(u_i)\mu(v_i)\) for every \(i\geq 0\).  The continuity of \(\mu\) and of the
+%  concatenation entails that \(\mu(uv)=\mu(u)\mu(v)\).
+%\end{proof}
+
+% \begin{lemma}\zlabel{promow}
+%   Let \(\mu\colon \hat{A^*} \to \hat{B^*}\) be a continuous morphism and
+%   \(u \leq_\bV v\) an inequality.  Then \(\mu(u) \leq_\bV \mu(v)\).
+% \end{lemma}
+% \begin{proof}
+%   Let \(\rho\colon \hat{B^*} \rightarrow M\) be a morphism into a finite ordered monoid
+%   \((M, \leq)\) in \(\bV\).  We have that \(\rho \circ \mu\) is a morphism from
+%   \(A^*\) to \(M\).  By definition of a \bV_pair,
+%   \(\rho(\mu(u)) \leq \rho(\mu(v))\).  This is true for any morphism \(\rho\), and so
+%   \(\mu(u) \leq_\bV \mu(v)\) by definition.
+% \end{proof}
+
+
+\subsection{Proof of \Cref{lem:pairsurj}}
+
+Let $u,v\in \hat{A^*}$ with $u\leq_\bV v,$ and $\mu\colon A^*\to M$ a morphism into a
+finite monoid. We first show that $(\hat\mu(u),\hat\mu(v))$ is a $\bV$-pair of $M.$
+If we consider $M$ as a finite alphabet, then the map $\mu|_A\colon A\to M$ extends
+to a morphism $\theta\colon A^*\to M^*$ such that $\pi_M\theta = \mu.$ We have $\hat\theta(u)\leq_\bV\hat\theta(v)$ by \Cref{lem:inequalities}. Thus
+$$(\hat\mu(u),\hat\mu(v))=(\widehat{\pi_M\theta}(u),\widehat{\pi_M\theta}(v))=(\hat{\pi_M}(\hat\theta(u)),\hat{\pi_M}(\hat\theta(v)))$$
+is a $\bV$-pair of $M.$    
+
+Conversely, suppose that $(m_1,m_2)$ is a $\bV$-pair of $M,$ and that $\mu$ is surjective.  We will show that
+$(m_1,m_2)=(\hat\mu(u),\hat\mu(v))$ for some $u,v\in\hat{A^*}$ with $u\leq_\bV v.$ There
+exist $x,y\in M^*$ such that $x\leq_\bV y$ and $u=\hat{\pi_M}(x),v=\hat{\pi_M}(y).$
+Viewing $M$ as a finite monoid, we map $\theta\colon M\to A^*$ by setting $\theta(m)=w,$ where $\mu(w)=m.$ (Surjectivity guarantees that such a word $w$ exists.) Let $u=\hat\theta(x),$ $v=\hat\theta(y).$ By \Cref{lem:inequalities}, $u\leq_V v.$ Since $\hat\mu(u) = m_1, \hat\mu(v) = m_2,$ $(m_1m_2)$ is a $\bV$-pair.
+
+\subsection{Proof of \Cref{sep-is-pairs}}
+
+The left-to-right direction is an immediate consequence of
+\Cref{one-hot-sep-eq-pairs}.
+
+For the other direction, consider \(L, L' \subseteq A^*\) two regular languages.  First,
+we note that we can assume that \(L\) and \(L'\) are recognized by the same
+surjective morphism.  Indeed, let
+\(\mu\colon A^* \to M, \mu' \colon A^* \to M'\) be surjective morphisms such that there
+are sets \(E, E'\) with \(L = \mu^{-1}(\upset E)\) and
+\(L' = \mu'^{-1}(\upset E')\).  We can construct the surjective morphism
+\(\theta\colon A^* \to M \times M'\) by letting
+\(\theta(a) = (\mu(a), \mu'(a))\) for any \(a \in A\), and then
+\(L = \theta^{-1}(\upset E \times M')\) and
+\(L' = \theta^{-1}(M \times \upset E')\) --- note that these are indeed inverse images of
+upsets.
+
+Thus, we assume that \(L, L'\) are recognized by the surjective morphism
+\(\mu\colon A^* \to M\), so that \(L = \mu^{-1}(\upset E)\) and
+\(L' = \mu^{-1}(\upset E')\).  We show that \(L\) is \cV_separable from \(L'\) if, and
+only if, for every \(m \in \upset E\) and \(m' \in \upset E'\), the language
+\(\mu^{-1}(m)\) is \cV_separable from \(\mu^{-1}(m')\).  This, together with
+\Cref{one-hot-sep-eq-pairs}, entails that \cV_separation is decidable if
+\bV_pairs are computable.
+
+Assume \(K \in \cV\) separates \(L\) from \(L'\), then certainly, for every
+\(m \in \upset E\) and \(m' \in \upset E'\), \(K\) separates \(\mu^{-1}(m)\) from
+\(\mu^{-1}(m')\).  Conversely, if for any \(m \in \upset E\) and
+\(m' \in \upset E'\) there is a language \(K_{m,m'} \in \cV\) that separates
+\(\mu^{-1}(m)\) from \(\mu^{-1}(m')\), then
+\(K = \bigcup_{m\in \upset E} \bigcap_{m' \in \upset E'} K_{m, m'}\) separates
+\(L\) from \(L'\); indeed, \(\bigcap_{m' \in \upset E'} K_{m, m'}\) separates
+\(\mu^{-1}(m)\) from every \(\mu^{-1}(m')\), \(m' \in \upset E'\), which means that it
+separates \(\mu^{-1}(m)\) from \(\bigcup_{m' \in \upset E'}\mu^{-1}(m') = L'\).  Consequently,
+\(K\) separates \(L\) from \(L'\).  Additionally, \(K\) is a finite union of finite
+intersections of languages in \cV, and since \cV is a positive variety,
+\(K \in \cV\).
+
+
+
+\subsection{Proof of \Cref{almeida}}
+
+Let $\bW$ be a variety of ordered monoids such that $\mathsf{Pol}(\bW) =\bW.$ Let $u,v\in \hat{A^*}$ with $u\leq_\bW v.$ Suppose that there are $u',u''\in \hat{A^*}$ and $a\in A$ such that $u=u'au''$. We will show that there exist $v,v'\in \hat{A^*}$ with $u'\leq_\bW v',$ $u''\leq_\bW v''$ and $v=v'av''.$
+
+As in previous proofs, we can enumerate all the morphisms from $A^*$ into members of $\bW$ and, for each $j,$ form the direct product of the first $j$ of these.  The result is a sequence of morphisms
+$$\psi_i\colon  A^*\to M_i,$$
+where each $M_i\in\bW,$ with the following property:  If $\phi\colon A^*\to M\in \bW$ is any morphism, then $\phi$ factors through $\psi_i$ for all sufficiently large $i.$ (Note that we are using the fact that $\bW$ is closed under finite direct products.) 
+
+Since $u\in \widehat {A^*},$ $u= \lim u_i$ for some convergent sequence of finite words $u_i.$  Likewise, there are finite words $v_i, u_i', u_i''$ with
+$$v=\lim v_i, u' = \lim u_i', u'' = \lim u_i''.$$
+
+Let $k>0.$  There is some $j_0,$ depending on $k,$ such that if $j\geq j_0,$ then the values 
+$$\psi_k(u_j),\psi_k(u'_j),\psi_k(u''_j),\psi_k(v_j)$$
+are all constant independent of $j$.  Now we define languages
+$$L'_k=\psi_k^{-1}(\uparrow\psi_k(u'_{j_0}))$$
+$$L''_k=\psi_k^{-1}(\uparrow\psi_k(u''_{j_0}))$$
+Since these languages are pre-images of up-sets in $M_k,$ they belong to
+$\bW$. Let $L_k=L'_kaL''_k.$ Since $\mathsf{Pol}(\bW)=\bW,$  $L_k\in{\bf W}.$ Let
+$\mu_k\colon A^*\to N_k\in\bW$ be a morphism that recognizes $L_k.$
+
+We have $u'_jau''_j\in  L'_kaL''_k$ for  $j\geq j_0.$  There is thus some $j_k>j_0$ such that if $j\geq j_k$ 
+then $\mu_k(v_j)$ is constant independent of $j$, and 
+$$\mu_k(u'_jau''_j)=\widehat{\mu_k(u)}\leq \widehat{\mu_k(v)} = \mu_k(v_j).$$
+This implies that $v_j\in L_k,$ and thus $v_j= v'_jav''_j$ for some $v'_j\in L'_k,$ $v''_j\in L''_k.$ We thus have (by the definitions of $L'_k$ and $L''_k$)
+$$\psi_k(u'_j)\leq \psi_k(v'_j),\psi_k(u''_j)\leq \psi_k(v''_j)$$
+whenever $j\geq j_k.$ In this manner we obtain sequences 
+$$(u'_{j_k})_{k>0},(u''_{j_k})_{k>0},(v'_{j_k})_{k>0},(v''_{j_k})_{k>0}$$
+of finite words.  By sequential compactness, we can extract parallel convergent subsequences from $v'_{j_k}$ and $v''_{j_k}$ converging to limits $v',v''$ respectively.  Let's label the terms of these subsequences $V'_i, V''_i.$From \Cref{lem:inequalities} we have $u'\leq_{\bW} v',u''\leq_{\bW} v''.$
+
+We also have, by \Cref{lem:inequalities}
+$$u=u'au'' \leq_{\bW} v'av'',$$
+and from continuity of multiplication,
+$$v'av''= (\lim_iV'_i) a (\lim_iV''_i)= \lim_i V'_iaV''_i.$$ 
+Each $V'_i$ and $V''_i$ has the form $v'_j, v''_j$ for some sequence of indices $j$ that increases with $i.$ Since $v'_jav''_j = v_j,$
+we get
+$$v'av''=\lim_jv_j=v.$$
+This completes the proof of the lemma in the case where  $\ell$ is a letter of $A.$ We now consider the case $\ell=\epsilon,$ so
+that $u=u'u''.$
+
+
+We have $u'=\lim u'_i$ for some sequence  of finite words $u'_i$. If $u''=1$ then we take $v''=v,$ so we can assume that $u''$ is the limit of a sequence  $(u''_i)$ of nonempty finite words.   Since the alphabet $A$ is finite, there is some letter $a\in A$ such that infinitely many terms of the sequence have the form $aw''_i,$ where $w''_i\in A^*.$ By sequential compactness, the sequence $(w''_i)$ has a convergent subsequence $(w''_{i_j})$converging to some $w\in \widehat{A^*}.$  So 
+
+$$u= u'u'' = (\lim_j u'_{i_j})a(\lim_j w''_{i_j}) = u'aw. $$
+
+By the previous case  $v=v'ax$ for some profinite words $v'$ and $x$
+with $u'\leq_{\bf W} v'$ and $w\leq_{\bf W} x.$ Set $v''=ax.$ By \Cref{lem:inequalities}, we get
+$$u'' = aw \leq_{\bf W} a x = v''.$$
+
+
+
+% To prove the claim, we construct the required sequence by induction. For the base case, we choose $k_1$ large enough so that
+% $$\hat{\phi_1}(u_{k}) = m_1$$
+% for all $k\geq k_1.$ Let $v_{1,1},v_{1,2},\ldots$ be a sequence of finite words representing the profinite word $u_{k_1}.$ Since $\lim_r\phi_1(v_{1,r})=m_1,$
+% we can choose $r_1$ large enough so that $\phi_1(v_{1,r_1}) = m_1.$ Set $w_1=v_{1,r_1}.$ For the inductive case, we
+% assume that $p>1$ and that $w_1,\ldots,w_{p-1}$ have already been constructed. We choose $k_p$ large enough so that so that
+% $$\hat{\psi_p}(u_{k}) = \lim_k\hat{\psi_p}(u_k)=(m_1,\ldots,m_p).$$
+% for all $k\geq k_p.$ As above, let $v_{p,1},v_{p,2},\ldots$ be a sequence of finite words representing $u_{k_p}.$ Since 
+% $$\lim_r\psi_p(v_{p,r}) = \hat{\psi_p}(u_{k_p})=(m_1,\ldots,m_p),$$
+% we can choose $r_p$ large enough so that $\psi_p(v_{p,r_p})=(m_1,\ldots,m_p).$ Setting $w_p=v_{p,r_p}$ gives the desired result.
+
+% There is a positive integer $k_1$ such that if $N\geq k_1,$ $\psi_1(u_N) = \lim_i \psi(u_i).$  We 
+% denote this value by $m_1.$
+% The profinite word $u_{k_1}$ is represented by a convergent sequence $(v_{1,i})_{i>0}$
+% of finite words.  If $j$ is sufficiently large, then $\psi_1(v_{1,j}) = \psi_1(u_{k_1})=m_1.$ Set $w_1=v_{1,j}.$
+% 
+% We continue to construct finite words $w_p$ in this fashion: There is $k_p>k_{p-1}$ such that if $N\geq k_p,$
+% then 
+% $$\psi_p(u_N) = \lim_i \psi_p(u_i) = (m_1,\ldots,m_p).$$
+% We let $(v_{p,i})_{i>0}$ be a sequence of finite words representing $u_{k_p},$ and set $w_p=v_{p,j}$ where $j$ is
+% chosen large enough to ensure $\psi_p(v_{p,j})=\psi_p(u_{k_p})=(m_1,\ldots,m_p).$ Observe that if $q\geq p,$ then the 
+% first $p$ components of $\psi_q(w_q)$ are identical to $\psi_p(w_p).$
+% 
+% We claim that the words $w_p$ form a convergent sequence of finite words.  To see this, let $\mu\colon A^*\to M$ be any morphism into a
+% finite monoid.  Then there is some $i$ such that $\mu=\phi_i, M=M_i.$ The morphism $\phi_i$ factors through $\psi_i,$ 
+% and thus $\phi_i(w_p)$ is constant for $p\geq i.$ We write $w$ for the profinite word represented by the sequence $(w_i)_{i>0}.$ 
+% We thus have
+% $$\hat\mu(w)=\phi_i(w_i)=m_i=\lim\mu(u_i)$$
+% as required.
+
+\subsection{Proof of \Cref{forest}}
+
+\proofcase{Finite word case} The existence of a decomposition depth
+\(\delta\colon A^* \rightarrow \{0,1, \ldots, D\}\) for finite words is known as Simon's factorization
+forest theorem~\cite{simon90} (see also Colcombet's
+survey~\cite[Chap.~18]{DBLP:books/ems/21/Colcombet21}).  In Simon's theorem,
+words \(u\) with idempotent type can be further written \(u=u_1 \cdots u_n\) with
+\(\mu(u) = \mu(u_1) = \cdots = \mu(u_n)\) an idempotent of \(M\).  To recover the types listed
+in the present theorem, we simply see the case \(n=2\) as a binary type, and when
+\(n>2\), we set \(u' := u_2\cdots u_{n-1}\), since
+\(\mu(u') = \mu(u_2)\cdots \mu(u_{n-1}) = \mu(u) \) by idempotency.
+
+\proofcase{General case} We extend the aforementioned function \(\delta\) into a
+function \(d\) for profinite words.  For any \(u \in \hat{A^*}\) we set \(d(u)\) to be
+the minimal value \(k\) such that there is a sequence \((u_i)_{i \geq 0}\) of finite
+words that converges to \(u\) with \(\delta(u_i) \leq k\) for any \(i\). (The existence of
+such a sequence is ensured by the fact that $d$ has finite range.) Note that the
+number of \(u_i\)'s with \(\delta(u_i) < k\) has to be finite, otherwise the sequence of
+these \(u_i\)'s would converge to \(u\), contradicting the minimality of
+\(d(u)\).  We can thus assume that all the \(u_i\)'s are such that \(\delta(u_i) = k\).
+
+Let \(u = (u_i)_{i \geq 0} \in \hat{A^*}\) with \(\delta(u_i) = d(u)\) for any
+\(i\).  We show the theorem by induction on \(d(u)\).  If \(d(u) = 0\) then every
+\(u_i\) is either a letter or the empty word, hence so is \(u\).  If \(d(u)=k\), we
+address two cases depending of the type of the \(u_i\)'s (note that these two
+cases overlap, and when this happens, either case can be followed):
+  \begin{compactitem}
+  \item \emph{There are infinitely many \(u_i\)'s with binary type.} By extraction
+    of a subsequence, we can assume that all \(u_i\)'s are of binary type.  For
+    every \(i\) we can thus write \(u_i = u_{i,1}u_{i,2}\) with \(\delta(u_{i,1}),
+    \delta(u_{i,2}) <k\).  By two applications of Lemma~\ref{lem:compact} we can
+    extract a further subsequence of the \(u_i\) so that we can assume that both
+    \((u_{i,1})_{i \geq 0}\) and \((u_{i,2})_{i \geq 0}\) are convergent.  We write \(u_1\)
+    and \(u_2\) for their respective limits.  This concludes the case since
+    \(d(u_1), d(u_2) <k\) and \(u=u_1u_2\) by continuity of the product.
+  \item \emph{There are infinitely many \(u_i\)'s with idempotent type.} By
+    extraction of a subsequence, we can assume that all \(u_i\)'s are of
+    idempotent type and that their images in \(M\) are equal to the same
+    idempotent \(e\in M\).  For every \(i\), we can write \(u_i = u_{i,1}u'_iu_{i,2}\)
+    with \(\delta(u_{i,1}), \delta(u_{i,2}) <k\), and \(\mu(u_{i,1}) = \mu(u'_i) = \mu(u_{i,2}) =
+    e\). Again, by \Cref{lem:compact} we can assume that \((u_{i,1})_{i \geq 0}\),
+    \((u_i')_{i \geq 0}\), and \((u_{i,2})_{i\geq 0}\) are all convergent, and we write
+    \(u_1\), \(u'\), and \(u_2\) for their respective limits. This concludes the case
+    since \(d(u_1), d(u_2) <k\) and \(u=u_1u'u_2\) by continuity of the product.  By
+    continuity of \(\mu\), we also have \(\hatmu(u_1) = \hatmu(u') = \hatmu(u_2) =
+    \hatmu(u) = e\).\qedhere
+  \end{compactitem}
+
+\subsection{Proof of \Cref{pipreceq}}
+
+Since \(\hatpi\) and \(\hattl_i\) are continuous morphisms, we need only show the
+claim for \(u = x \in M_i\), that is, we need to show \(x \preceq \tl_i(x)\).  This is clear
+by construction, since \(\pil(x) = \pil(\tl_i(x))\) and
+\(\pir(x) \subseteq \pir(\tl_i(x))\).
+
+\subsection{Proof of \Cref{xinx}}
+
+Since \(\hatpil\) and \(\hatpir\) are continuous morphisms, we need only show the
+claim for \(u = x \in M_i\).
+
+The claim holds for \(M_0\) by construction.  Let \(i \geq 0\) and assume the claim
+holds for \(i\).  Let \(x \in M_{i+1}\) and let \(w \in K_i^+\) be such that
+\(\tl_i(w) = x\).  The claim at level \(i\) with \(u := w\) asserts that
+\(\pil(w) \in \pir(w)\).  \Cref{pipreceq} then asserts that
+\(\pi(w) \preceq \tl_i(w)\), and so
+\(\pil(x) = \pil(w) \in \pir(w) \subseteq \pir(\tl_i(w)) = \pir(x)\).
+
+\subsection{Proof of the first part of \Cref{minfisstable}}
+
+We show that \(M_\infty\) is a monoid.  There is an element
+\(e = (1_M, E) \in K_\infty\), by construction.  Take any other element
+\(x = (m, F) \in K_\infty\).  Their product \(ex\) is \((m, EF)\), and since
+\(1_M \in E\) by \Cref{xinx}, \((m, F) \preceq (m, EF)\).  However,
+\(ex \in M_\infty\) since \(\tl_\infty\) is the identity map, and so there is an element
+\((m, F')\) in \(K_\infty\) such that \((m, EF) \preceq (m, F')\).  As
+\(K_\infty\) contains only incomparable elements, \(F = EF = F'\), and so
+\(ex = x\).  Similarly, \(xe = x\), and thus \(e\) is a neutral element for
+\(\langle K_\infty \rangle\).  Note that \(\pil\) is a \emph{monoid} morphism, since
+\(\pil(e) = 1_M\), and that \(\pir\) is a relational morphism \emph{of monoids,}
+since \(1_M \in \pir(e) = E\).
+
+\subsection{Proof of \Cref{piburst=pi}}
+
+Since \(\hatpi\) and \(\burst_i\) are continuous morphisms, we need only show this
+over letters, so let us assume that \(u = x \in K_i\).  By definition of
+\(\burst_i(x)\), if \(x\) is not an idempotent then the property holds.  Otherwise,
+\(\burst_i(x)\) is the concatenation of profinite words that all map to
+\(x^{\omega+1} = x\) via \(\hatpi\), and so \(\hatpi(\burst_i(x)) = x\).
+
+\subsection{Proof of \Cref{tllift=pi}}
+
+Since \(\hattl_i \circ \lift_i\) and \(\hatpi\) are continuous morphisms, we need only
+show this over letters, so let us assume that \(u = x \in M_{i+1}\).  This is then
+immediate since \(\tl_i(\lift_i(x)) = x\) by construction.
+
+\subsection{Proof of \Cref{projl}}
+
+We have that \(\hatpil(\lift_{i-1}(\burst_i(u))) = \hatpil(\lift_{i-1}(u))\) by
+\Cref{piburst=pi}.  Applying \(\hatpil\) on both sides of the equation given by
+\Cref{tllift=pi}, we get that
+\(\pil(\hattl_{i-1}(\lift_{i-1}(u))) = \hatpil(u)\), and by construction of
+\(\tl_{i-1}\), \(\pil(\hattl_{i-1}(\lift_{i-1}(u))) = \hatpil(\lift_{i-1}(u))\).
+This entails that \(\hatpil(u) = \hatpil(\lift_{i-1}(\burst_i(u)))\), and in turn,
+iterating the argument, that \(\hatpil(u) = \hatpil(\tau_i(u))\).
+
+\subsection{Proof of \Cref{oneletter}}
+
+First, we show that the statement is closed under concatenation over
+finite words, in the sense that if the claim is satisfied for two finite
+words \(u:= w_1\) and \(u:= w_2\) then it will also be satisfied for
+\(u := w_1w_2\).  Let \(m \in \pir(\tl_i(w_1w_2))\).  Since
+\(\pir \circ \tl_i\) is a morphism,
+\(\pir(\tl_i(w_1w_2)) = \pir(\tl_i(w_1))\pir(\tl_i(w_2))\), and so
+\(m = m_1m_2\) with, for \(b=1,2\), \(m_b \in \pir(\tl_i(w_b))\).  By hypothesis,
+there are two words \(u_{m_1}, u_{m_2} \in \hat{M^+}\) such that, for
+\(b = 1,2\), \(\hatpil(u_{m_b}) = m_b\) and
+\(\tau_i(w_b) \leq_\polV u_{m_b}\).  This implies that
+\(\hatpil(u_{m_1}u_{m_2}) = m_1m_2 = m\) and:
+\[\tau_i(u) = \tau_i(w_1w_2)=\tau_i(w_1)\tau_i(w_2) \leq_\polV
+u_{m_1}u_{m_2},\]%
+so that \(u_m := u_{m_1}u_{m_2}\), which is not \(\eps\) by hypothesis,
+satisfies the conclusion of the claim.
+
+Next, we argue that showing the claim over finite words implies that it
+holds over profinite words.  Let \(u = (w_j)_{j \geq 0} \in \hat{K_0^+}\) and
+\(m \in \pir(\hattl_i(u))\).  Since \(\pir \circ \tl_i\) is a morphism into a finite
+semigroup, it is eventually constant over \((w_j)_{j \geq 0}\); we can thus assume
+that \(m \in \pir(\tl_i(w_j))\) for any \(j \geq 0\) (taking a subsequence of
+\((w_j)_{j \geq 0}\) as needed).  For any \(j \geq 0\), applying the lemma with
+\(u := w_j\) and \(m\) provides a profinite word \(v_j\) such that
+\(\hatpil(v_j) = m\) and \(\tau_i(w_j) \leq_\polV v_j\).
+
+The sequence \((v_j)_{j \geq 0}\) has a convergent subsequence, by compactness;
+let \(u_m\) be its limit.  By continuity of \(\hatpil\), we have that
+\(\hatpil(u_m) = m\).  Since \(\tau_i\) is continuous, \((\tau_i(w_j))_{j \geq 0}\)
+converges to \(\tau_i(u)\).
+
+We are thus considering two sequences, \((\tau_i(w_j))_{j \geq 0}\) and
+\((v_j)_{j \geq 0}\), with \(\tau_i(w_j) \leq_\polV v_j\) for any
+\(j \geq 0\), such that the former sequence converges to \(\tau_i(u)\) and the latter
+to \(u_m\).  By \Cref{lem:inequalities},  \(\tau_i(u) \leq_\polV u_m\).
+
+% We need to conclude that \(\tau_i(u) \leq_\polV u_m\).  This is a
+% consequence of a general property:\def\qedsymbol{}\qedhere
+% \begin{nest}
+%   \begin{fact}
+%     Let \bW be any variety.  Assume there are words
+%     \(\alpha_i, \beta_i \in \hat{B^+}\) such that
+%     \(\alpha_i \leq_\bW \beta_i\) for any \(i \geq 0\), and that the sequence
+%     \((\alpha_i)_{i\geq0}\) (\resp \((\beta_i)_{i\geq0}\)) converges to a profinite word
+%     \(\alpha\) (\resp \(\beta\)).  Then \(\alpha \leq_\bW \beta\).
+%   \end{fact}
+%   \begin{proof}
+%     We go back to the definition of \(\leq_\bW\): let
+%     \(f\colon \hat{B^+} \to (N, \leq)\) be a continuous morphism into a finite
+%     ordered semigroup in \(\bW\).  There is a \(i \geq 0\) such that
+%     \(f(\alpha_i) = f(\alpha)\) and \(f(\beta_i) = f(\beta)\). Since
+%     \(f(\alpha_i) \leq f(\beta_i)\), we have that \(f(\alpha) \leq f(\beta)\).  This is true for any
+%     continuous morphism into a semigroup in \(\bW\), thus \(\alpha \leq_\bW \beta\).
+%          %     
+%     \def\qedsymbol{\textcolor{darkgray}{\ensuremath{\blacktriangleleft\hspace{-.3em}\blacktriangleleft}}}
+%   \end{proof}
+% \end{nest}
+
+\subsection{Proof of \Cref{thm:cpx}}
+
+Consider one pass through the main loop of Algorithm~1.  Note that
+\(|Exp| \in O(2^n)\).  The internal loop at line~\ref{ln:iterE} takes time
+\(n^2\), while the loop at line~\ref{ln:iterV} is executed \(n^2\times 2^{2n}\) times,
+each time requiring to call the algorithm for \bV_pairs.  All in all,
+lines~\ref{ln:nonidem} to~\ref{ln:endloop} take time \(O(c_\cV(2^{O(n)}))\), since
+\(c_\bV\) is at least linear.  As was shown in the proof of \Cref{stabilization},
+the set \(\downset MaxElts\) always grows, hence the main loop will be executed at
+most \(O(2^n)\), showing the claim.
+
+\subsection{Proof of \Cref{thm:ch}}
+
+We first note that \Cref{thm:sigmapi} is an example of a more general property,
+easily shown using De Morgan's laws~\cite[Lemma~33]{PlaceZ19}: for any positive
+variety \cV, \(\pol(\bool(\cV))\) is equal to the polynomial closure of the
+\emph{dual} of \cV, that is, the set \(\co\cV\) of complements of languages in
+\cV.  Hence:
+\[\ch_{i+{1\over 2}}(\cV) = \pol(\co\ch_{i-{1 \over 2}}(\cV)).\]
+Consequently, if we inductively assume that we can decide separation for
+\(\ch_{i-{1 \over 2}}(\cV)\), we simply need to show that we can decide
+separation for \(\co\ch_{i-{1 \over 2}}(\cV)\) with the same time complexity
+in order to be able to apply \Cref{thm:cpx} and complete the proof.  The time complexity bound
+given in the statement holds inductively.
+
+On the algebraic side, the ordered version of Eilenberg shows that the variety
+of ordered monoids that corresponds to \(\co\cV\), for any positive variety
+of regular languages \(\cV\), is the  set
+\(\co\bV\) of ordered monoids of \(\bV\) in which the partial order is
+reversed.  This implies that for any profinite words \(u, v\), we have that
+\(u \leq_\bV v\) if, and only if, \(v \leq_{\co\bV} u\).  Hence for any monoid
+\(M\), \((m, m')\) is a \(\co\bV\)_pair of \(M\) if, and only if,
+\((m', m)\) is a \bV_pair of \(M\), so that computing \(\co\bV\)_pairs is as
+easy as computing \bV_pairs.  By \Cref{sep-is-pairs}, this means we can decide
+\(\co\cV\)_separation, and we are done.
+
+
+
+\end{document}
+
+%%% Local Variables:
+%%% ispell-local-dictionary: "en_US"
+%%% TeX-master: t
+%%% End:
+
+% LocalWords:  idempotents monoid surjective morphism Profinite xinx profinite
+% LocalWords:  morphisms semigroup pipreceq liftpro monoids piburst tllift arb
+% LocalWords:  subsequence limlim promow Almeida's concat computable FO
+% LocalWords:  Barrington
+
