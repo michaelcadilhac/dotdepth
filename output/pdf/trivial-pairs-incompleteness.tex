@@ -1,0 +1,185 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,enumitem}
+\usepackage[hidelinks,pdftitle={The trivial-pair computation is incomplete}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\SL}{\mathbf{SL}}
+\newcommand{\Pol}{\operatorname{Pol}}
+\newcommand{\ct}{\operatorname{alph}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\undefinedstate}{\bot}
+\newcommand{\lepol}{\mathrel{\leq_{\Pol(\SL)}}}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries The trivial-pair computation is incomplete}\\[5pt]
+{\normalsize A 43-element aperiodic counterexample for $\mathbf V=\SL$}
+\end{center}
+
+Let $T$ be the least submonoid of $M\times M$ containing the diagonal and
+all pairs
+\[
+  (x^\omega,x^\omega yx^\omega),\qquad (x,y)\text{ an }\SL\text{-pair}.
+\]
+This is precisely the elementary-pair computation followed by closure
+under product. It is sound on aperiodic monoids. The example below proves
+that it need not be complete:
+\[
+  \boxed{\ (b^2,cbd)\text{ is a }\Pol(\SL)\text{-pair, but }(b^2,cbd)\notin T.\ }
+\]
+
+\textbf{The monoid.}
+Use the six states $0<1<q<0'<1'<q'$ and the four partial transformations
+in the following table. Products act from left to right; a dash denotes
+an undefined value. Let $M$ be the monoid they generate and
+$\alpha:\{a,b,c,d\}^*\to M$ the generating morphism.
+\begin{center}
+\setlength{\tabcolsep}{18pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{c c c c c}
+\toprule
+State & $a$ & $b$ & $c$ & $d$\\
+\midrule
+$0$  & -- & $1$  & $0'$ & --\\
+$1$  & $0$ & -- & $1'$ & --\\
+$q$  & -- & $q$  & $q'$ & --\\
+$0'$ & $0'$ & -- & -- & $0$\\
+$1'$ & $1'$ & -- & -- & $1$\\
+$q'$ & $q'$ & $1'$ & -- & $q$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every generator is an increasing partial injection, and so is every element
+of $M$. Such a transformation has no cycle of length greater than one;
+hence $M$ is aperiodic. Finite enumeration gives $|M|=43$ and, more
+specifically, $x^2=x^3$ for all $x\in M$.
+
+The two elements of interest are
+\[
+ e=\alpha(b^2)=\id_{\{q\}},\qquad
+ g=\alpha(cbd):q\mapsto1,
+\]
+with both transformations undefined at every other state.
+
+\textbf{A genuine $\Pol(\SL)$-pair.}
+We use the defining inequalities
+\[
+ u^{\omega+1}\lepol u^\omega v u^\omega
+ \quad\text{whenever }\ct(u)=\ct(v),
+\]
+and multiplicativity, continuity, and transitivity of $\lepol$.
+Define the following profinite words:
+\[
+ E=(cad)^\omega,\qquad F=EaE,\qquad
+ U=(EbE)^\omega,\qquad V=(FbE)^\omega,\qquad W=cabd.
+\]
+The words $E,F$ have the same content, and $E$ is idempotent. Thus
+$E\lepol EFE=F$. Taking products and $\omega$-powers gives $U\lepol V$.
+Moreover, $U$ and $W$ both have full content $\{a,b,c,d\}$, and $U$ is
+idempotent. Therefore
+\[
+ U\ \lepol\ U W U\ \lepol\ U W V. \tag{1}
+\]
+The second inequality uses $U\lepol V$ in the rightmost factor.
+Direct evaluation of these terms in $M$ gives
+\[
+ \widehat\alpha(E)=\id_{\{0,1,q\}},\quad
+ \widehat\alpha(F):(1\mapsto0),\quad
+ \widehat\alpha(U)=e,\quad
+ \widehat\alpha(V)=\id_{\{1\}},\quad
+ \alpha(W)=g.
+\]
+Here the displayed one-arrow transformation is undefined elsewhere.
+Consequently $\widehat\alpha(UWV)=g$, and (1) witnesses the claimed
+$\Pol(\SL)$-pair $(e,g)$.
+
+\newpage
+\textbf{Why the product closure misses it.}
+Write $H=\{q,q'\}$ and $D=\{0,1,0',1'\}$, and use right actions on states.
+Every generator preserves $D$ wherever defined: a run that leaves $H$
+cannot return to $H$. Consider the relation
+\[
+ \mathcal R=\bigl\{(s,t)\in M^2:\;
+  \text{for every }r\in H,\quad
+  rs\in H\ \Longrightarrow\ rt\in\{rs,\undefinedstate\}\bigr\}.
+ \tag{2}
+\]
+We show that all generators of $T$ belong to $\mathcal R$ and that
+$\mathcal R$ is closed under product.
+
+\emph{Diagonal and products.}
+Every diagonal pair satisfies (2). Suppose $(s_1,t_1),(s_2,t_2)\in\mathcal R$
+and $rs_1s_2\in H$. Since $D$ is invariant, $rs_1\in H$.
+Hence $rt_1$ is either undefined or $rs_1$; in the latter case,
+$rt_1t_2$ is either undefined or $rs_1s_2$.
+This proves closure under componentwise multiplication.
+
+\emph{Two observations about words.}
+Every nonempty word sends at most one state of $H$ into $H$.
+This holds for each generator, and follows for products because $D$ is
+invariant. Also, if a word contains $b$ and fixes some $r\in H$, then
+its $\omega$-power is exactly $\id_{\{r\}}$.
+
+For the latter assertion, follow the run fixing $r$. Every $a$ on that run
+must act in the primed copy, and every $b$ in the unprimed copy; otherwise
+the run is killed or leaves $H$. Along this same sequence of copies,
+$a$ acts identically on the other two indices, while each $b$ acts as
+$0\mapsto1\mapsto\undefinedstate$. Thus neither of those two indices is fixed.
+If $c$ or $d$ occurs, the word has domain contained in one copy, so there
+are no further fixed points. If neither occurs, a word containing $b$
+can fix a state of $H$ only when it is a power of $b$, and again its
+$\omega$-power is $\id_{\{q\}}$.
+An aperiodic partial injection has an $\omega$-power equal to the partial
+identity on its fixed points, proving the observation.
+
+\emph{Elementary generators.}
+Let $(x,y)$ be an $\SL$-pair and set $f=x^\omega$. There are finite words
+$u,v$ of equal content with $\alpha(u)=x$ and $\alpha(v)=y$; this is the
+usual content characterization of $\SL$-pairs.
+It suffices to consider $r\in H$ fixed by $f$, since $f$ is a partial identity.
+Such a state is also fixed by $x$.
+\begin{itemize}[leftmargin=16pt,itemsep=4pt,topsep=2pt]
+\item If $u$ contains $b$, the preceding observation gives
+  $f=\id_{\{r\}}$. Thus $rfyf$ is either $r$ or undefined.
+\item If $u$ is nonempty and contains no $b$, neither does $v$.
+  Without $b$, a run starting in $H$ stays in $H$ or becomes undefined.
+  Moreover, $f$ fixes at most one state of $H$, namely $r$.
+  The final factor $f$ therefore makes $rfyf$ either $r$ or undefined.
+\item If $u$ is empty, so is $v$, and the elementary pair is diagonal.
+\end{itemize}
+In all cases, $(f,fyf)\in\mathcal R$. It follows that $T\subseteq\mathcal R$.
+But $qe=q\in H$ and $qg=1\notin\{q,\undefinedstate\}$. Hence $(e,g)\notin T$.
+Together with (1), this proves incompleteness.
+
+\textbf{Reproducible finite checks.}
+The accompanying standard-library Python verifier enumerates $M$, computes
+the $\SL$-pairs from reachable image/content pairs, and computes the precise
+product closure by traversing its generators. It checks the invariant
+and all images in (1). The results are
+\[
+ |M|=43,\qquad |\text{$\SL$-pairs}|=1197,\qquad |T|=159.
+\]
+As an additional check, pointed-imprint saturation gives 167
+$\Pol(\SL)$-pairs, so exactly eight pairs are missing from $T$.
+This last count uses the saturation of Place--Zeitoun,
+\href{https://www.labri.fr/perso/zeitoun/research/pdf/boolpol-full.pdf}{\emph{Separation for dot-depth two}, Theorem~7.2}.
+Run \texttt{python3 experiments/trivial\_pairs\_incompleteness.py
+--full-saturation} from the repository root.
+
+\textbf{An infinite family.}
+For any finite aperiodic monoid $N$, the monoid $M\times N$ is another
+counterexample, with the pair $((e,1_N),(g,1_N))$.
+The embedding $m\mapsto(m,1_N)$ transports the profinite witnesses (1),
+so this is a genuine $\Pol(\SL)$-pair. Conversely, projection onto $M$
+sends every $\SL$-pair to an $\SL$-pair and preserves the elementary
+generators and their products. If the product computation produced the
+displayed pair in $M\times N$, it would therefore produce $(e,g)$ in $M$,
+contradicting the invariant. Taking $N$ to be an $n$-element chain
+semilattice gives examples of size $43n$ for every $n\ge1$.
+
+\end{document}

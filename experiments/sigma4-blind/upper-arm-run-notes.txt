@@ -1,0 +1,94 @@
+Blind upper-arm lane comparison
+
+From the outer workspace, run the following command for queries 01 and
+02, replacing the fixture number as needed.
+
+  PYTHONDONTWRITEBYTECODE=1 python3 experiments/sigma4-blind/search.py experiments/sigma4-blind/fixtures/query-01.json --word-length 3 --period-length 5 --seconds 25
+
+Run the following command for the fresh 68-state holdout query 04, then
+rerun with --legacy-alignment for the same-budget control.
+
+  PYTHONDONTWRITEBYTECODE=1 python3 experiments/sigma4-blind/search.py experiments/sigma4-blind/fixtures/query-04.json --seconds 15
+
+Every run used at most two local constructors, 150,000 terms, 60,000
+proofs, and 200 MiB of peak process memory. All four completed the raw,
+period and path queues at their declared bounds. Search reports record
+resource_exhausted. Timing is wall-clock time from runs scheduled together.
+
+Query    Alignment   Raw word max  Period max  After-mask  Path cases  Seconds
+01       indexed          3            5         609900      160500     3.824
+02       indexed          3            5         609900      160500     4.850
+04       indexed          2            4          48906       19800     0.660
+04       reflexive        2            4          48906       19800     0.675
+
+All three indexed arm tables were empty. Independently re-evaluating the
+raw judgments counted 145, 56, and 14 level-two polynomial-sandwich
+judgments with different finite actions on 01, 02, and 04 respectively.
+All checked level-three and level-four raw judgments had equal actions,
+including the bounded FO power shifts. The diagnostics count by actual
+constructor and level is in upper-arm-diagnostics.json.
+
+The raw enumerator's consecutive polynomial sandwiches collapse from
+level three onward when no context is inserted between the lifts.
+Its FO power shifts are the only potential distinct-action upper arms
+under this schedule, and every checked shift had equal actions in these
+three runs. The named join cannot exercise a nontrivial arm with this
+input stream. These runs therefore measure the arm generator and its
+bounded scope as well as finite filtering. The fixture-free controls
+exercise the join with a generated FO shift and separately with a
+supplied aperiodic arm. The next synthesis change needed to test those
+joins on the blind data is to generate nontrivial upper arms, such as
+polynomial lifts interleaved with named common contexts.
+
+The directed endpoint vectors differ in 4 of 14, 2 of 30, and 54 of 68
+coordinates on 01, 02, and 04. Full-action filters found zero matching
+directed roots. No blind certificate reached proof replay. All 19
+test-suite cases passed, including synthetic complete endpoint replay,
+wrong-coordinate rejection, and a successful persisted-certificate round
+trip. The three directed queries remain inconclusive.
+
+For 01 and 02, scratch projection reduced interned terms from 121,924
+in the historical expanded runs to 11,695 with the same word, period
+and local bounds. Query 03 is queued. Its 12 letters give 313 raw
+parameters at word length two and 97,969 ordered raw parameter pairs
+before screening, with 2,144 coordinates per finite action. The run
+budget was reserved for the smaller queries and the holdout.
+
+Matched context ablation
+
+The follow-up keeps the above word, period, local-constructor, time and
+memory limits. All runs use the indexed join. Compare the flags
+--arm-prefix-length and --arm-suffix-length, respectively, at (0,0),
+(1,0), and (1,1). Each stage has a 40,000-trial and 512-proof cap.
+
+Query   Prefix/Suffix   Distinct Σ3   Distinct Σ4   Seconds
+01             0/0              0             0       3.852
+01             1/0             78             0       3.990
+01             1/1            400             0       5.032
+02             0/0              0             0       4.855
+02             1/0              0             0       4.961
+02             1/1             28             0       5.033
+04             0/0              0             0       0.668
+04             1/0              0             0       0.650
+04             1/1             14             0       0.742
+
+Counts are checked judgments with different full transformation vectors,
+not distinct scalar pairs. Each run completed its declared bounds. None
+created a distinct-action level-four arm or proposed a directed endpoint
+match for certificate replay. The three queries remain inconclusive.
+Query 03 remains queued. Exact reports are query-*-context-0.json,
+query-*-context-1.json and query-*-context-11.json in this directory.
+
+Shared-source fork smoke test
+
+Keep the (1,1) context and earlier raw bounds, and add --fork-trials 256
+--fork-releases 16. The generator tries shared-source forks first.
+
+Query   Source trials   Fork trial cap reached   Distinct Σ4   Seconds
+01                256                      yes             0     5.188
+02                256                      yes             0     5.036
+04                180                       no             0     0.778
+
+None released a new fork certificate or proposed a directed match. All
+three queries remain inconclusive. The two locally capped fork searches
+continued with the other queues. See query-*-fork-256.json for full counts.

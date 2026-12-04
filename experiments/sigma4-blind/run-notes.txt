@@ -1,0 +1,167 @@
+Blind ordered Sigma_4 transformation queries
+
+Run from the outer workspace root.
+
+Tests
+  PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s experiments/sigma4-blind -p 'test_*.py'
+
+Default synthesis
+  PYTHONDONTWRITEBYTECODE=1 python3 experiments/sigma4-blind/search.py experiments/sigma4-blind/fixtures/query-01.json
+
+Expanded synthesis, run separately on queries 01 and 02
+  PYTHONDONTWRITEBYTECODE=1 python3 experiments/sigma4-blind/search.py experiments/sigma4-blind/fixtures/query-01.json --word-length 3 --period-length 5 --seconds 35
+
+Replay a certificate object or a successful search report
+  PYTHONDONTWRITEBYTECODE=1 python3 experiments/sigma4-blind/certificate_io.py FIXTURE.json CERTIFICATE.json
+
+The versioned proof checker takes directed endpoint transformations and
+named omega-term judgments. It checks exact Sigma_1 scattered-subword
+inclusion, congruence, weakening, exact-middle transitivity, FO power
+shift, polynomial sandwich, raw substitution, fixed periods, and
+aligned paths. The period check uses a separately evaluated phase DFA.
+Only a level-four judgment with both full endpoint actions can be accepted.
+
+The executed search starts from all words up to the declared word length
+and the omega-powers of nonempty words in that set. It tests ordered
+Sigma_1 downset pairs and repeated polynomial sandwiches, adds both FO
+power shifts, and tries ordinary finite-word reflexive contexts of the
+same word-length bound. Seed comparisons at level two each supply one
+directed replacement between two tokens, with both reflexive edges.
+The local-term bounds count product and omega constructors above one-letter
+terms and always include the standalone empty term. Each phase period
+surviving the residue masks and support inclusion is combined with an
+outer sandwich and finite contexts. The path queue tries the same two
+tokens, with a proof on each of the three permitted edges. It selects
+path terms displaying an outer omega constructor and uses reflexive
+bridges at both projections. Both alignment queues filter by the finite
+endpoint actions before constructing the named proof. A match would
+be replayed with a fresh verifier on its reachable certificate DAG.
+
+This search portion leaves the common-BSigma_2 transfer backend,
+nontrivial joins of named upper arms, larger token scopes, and
+nonreflexive path bridges for later enumeration. The verifier accepts
+nonreflexive path bridges when actual premise proofs are supplied.
+Input is limited to transformation presentations in this version.
+
+Both default runs completed the raw, period and path queues through
+length-two raw words and length-four periods. Each tested 625 scattered
+pairs, 198 replacement seeds, 48,906 periods after masks, and 19,800
+path-term cases. Query 01 took 1.655 seconds and query 02 took 2.469
+seconds under a 25-second cap.
+
+Both expanded runs completed all three queues through length-three raw
+words and length-five periods. Each tested 6,241 scattered pairs,
+1,605 replacement seeds, 609,900 periods after masks, and 160,500
+path-term cases. Query 01 took 8.989 seconds and query 02 took 10.045
+seconds under a 35-second cap. Both passes used at most two local
+constructors, a 150,000-term cap, a 60,000-proof cap, and a 200-MiB cap
+on peak process memory.
+
+All four search reports record resource_exhausted after the declared
+bounds. The two directed queries remain inconclusive. Query 03 passed
+the fixture loader, ordered endpoint-vector checks, and a generator
+replay smoke test. Queries 03 and 04 are queued for a subsequent
+synthesis strategy.
+
+Follow-up on the historical queues
+
+The two old alignment queues tested the same final scalar expression.
+Write z for the idempotent period or path action, H=zvz and e=H^omega.
+Then zH=Hz=H, hence ze=ez=e, and eze=e. Their final candidate was
+always (e,e). Shared finite contexts preserve the diagonal. This proves
+a limitation of those two particular final calculations for every input,
+independently of the recorded bounds. The raw queue was separate. Its
+consecutive polynomial lifts also lose information: if its first lift
+gives f -> H=f y f with f idempotent, the next lift gives
+H^omega -> H^omega f H^omega, a diagonal. Subsequent identical lifts
+stay diagonal. Raw FO power shifts can give distinct endpoint actions
+on a periodic observer. The four historical runs and counters above
+are unchanged.
+
+The default alignment strategy now indexes checked level-four upper
+arms by exact raw source term ID and by the entire target transformation.
+For a period/path source v, it tests separate powered, padded arms on
+the left and right flanks. It computes full candidate endpoint actions
+in scratch before constructing proof terms. A successful join expands
+to ordinary product, power and term-matched transitivity followed by
+independent certificate replay. --legacy-alignment selects the bounded
+reflexive-arm strategy for comparison.
+
+Fixture-free regression controls
+
+A synthetic four-state presentation with actions (0,1,3,3) and
+(2,0,0,1) has the query (0,2,2,2) -> (2,2,2,2). At word length two,
+period length two and one local constructor, the previous bounded raw,
+period and path queues all complete without a proof. The new strategy
+returns a replayed nonreflexive upper-arm proof. This observer has group
+behavior; the local arm used is an FO power shift. The experiment tests
+the join and its endpoint filter.
+
+A separate seven-state synthetic uses eight proof steps to build a
+level-four arm with distinct scalar values in a 37-element aperiodic
+transition monoid. Prefix both endpoints with a common letter between
+polynomial lifts. Supplied as a named proof to the index, the arm gives
+a replayed aligned root with no FO power shift. A distinct term with
+the same action fails the source-ID lookup. The raw queue alone
+does not enumerate these intermediate common contexts.
+Both controls are in test_search.py. They supply no blind-query result.
+
+Bounded intermediate contexts
+
+The next pass lifts existing checked level-two and level-three judgments.
+It applies a common finite prefix and suffix before each polynomial
+sandwich. Scratch evaluation rejects a candidate whose two final actions
+coincide. The current defaults allow one prefix letter, zero suffix
+letters, 40,000 scratch trials per level and 512 released proofs per
+level. The ordinary raw word and local alignment bounds are independent.
+Each stage records trials, released sandwich judgments, and any local
+cap hit. Distinct-action counters at levels 2/3/4 include the checked
+contextual products as well as the sandwich outputs. A local cap passes
+control to the next queue with proofs already released.
+
+For a matched blind rerun, use the same raw bounds, local bounds, and
+time budget as its previous run. For the earlier expanded settings:
+  PYTHONDONTWRITEBYTECODE=1 python3 experiments/sigma4-blind/search.py FIXTURE.json --word-length 3 --period-length 5 --seconds 35 --arm-prefix-length 1 --arm-suffix-length 0 --arm-trials-per-level 40000 --arm-proofs-per-level 512
+To compare the same query with named arms but without intermediate
+contexts set both arm lengths to 0. To reproduce the reflexive-only
+legacy strategy add --legacy-alignment. Store new reports separately
+from historical runs. Optional suffix-only controls can set prefix
+length 0 and suffix length 1 at the same allowance.
+
+From only the four raw generators of the seven-state synthetic, the
+one-prefix pass now synthesizes a checked eight-step level-four proof
+without a power shift. At raw word length two, local-constructor bound
+zero and period length one, the disabled-context control finds no strict
+level-four arm. The one-prefix run releases 14 strictly action-changing
+level-three sandwich proofs in 56 trials and reaches its queried
+level-four edge after 43 more trials. This independent control does not
+establish success on any blind input.
+
+Two separately switchable structural passes
+
+Keep all previous query budgets fixed. A first profile-fork comparison
+can add --fork-trials 256 --fork-releases 16; the baseline has zero
+fork trials. Fork trial counts cover ordered pairs of checked named
+level-two comparisons. Source groups currently precede target groups.
+An 18-state aperiodic example in test_search.py is missed by the
+context engine at matched bounds and certified by the first source fork.
+It tests attainable members of the original product-closed local graph.
+
+The independently switchable --unabsorbed-trials 256 pass matches a
+checked level-three predecessor with level-four arms at its exact raw
+subject. It retains the actual predecessor between the two powered
+flanks. The original alignment join always absorbs its middle. The new
+inference can leave the proven local-graph ceiling; the existing public
+flagged-clock proof supplies one specific witness. Its terms are not
+searched by name or used as search seeds. The default for this pass
+is zero trials. Use zero as the matched ablation. A positive result
+must replay the entire proof against the ordered vectors.
+
+One four-state synthetic with supplied judgments exercises the new
+join end to end. For a check of automatic availability of premises,
+use the 18-state synthetic search settings (256 forks, 16 releases,
+256 unabsorbed trials) and an unreachable cross-component target to
+allow all stages to run. It retained 236 distinct named upper sources
+but found zero with a stored lower predecessor at the same term ID.
+This diagnoses missing term-level joins. It says nothing about the
+existence of further Σ₃ predecessors or about any blind edge.

@@ -1,0 +1,38 @@
+% Requires tikz and \usetikzlibrary{automata,arrows.meta}.
+% Complete DFA: every unshown transition leads to the rejecting sink.
+\begin{tikzpicture}[
+  >={Stealth[length=2.3mm,width=1.7mm]},
+  semithick,
+  every state/.style={minimum size=10mm,inner sep=1pt,font=\large},
+  every edge/.style={draw,->},
+  every loop/.style={looseness=7},
+  initial text={},
+  initial distance=12mm
+]
+  \node[state,accepting] (zero) at (0,2.5) {$0$};
+  \node[state] (one) at (3.4,2.5) {$1$};
+  \node[state,initial right] (q) at (6.8,2.5) {$q$};
+  \node[state] (zerop) at (0,0) {$0'$};
+  \node[state] (onep) at (3.4,0) {$1'$};
+  \node[state] (qp) at (6.8,0) {$q'$};
+  \node[state] (sink) at (3.4,-2.0) {$\bot$};
+
+  \path
+    (zero) edge[bend left=18] node[above] {$b$} (one)
+    (one) edge[bend left=18] node[below] {$a$} (zero)
+    (q) edge[loop above] node {$b$} (q)
+    (zero) edge[bend right=18] node[left] {$c$} (zerop)
+    (zerop) edge[bend right=18] node[right] {$d$} (zero)
+    (one) edge[bend right=18] node[left] {$c$} (onep)
+    (onep) edge[bend right=18] node[right] {$d$} (one)
+    (q) edge[bend right=18] node[left] {$c$} (qp)
+    (qp) edge[bend right=18] node[right] {$d$} (q)
+    (zerop) edge[loop below] node {$a$} (zerop)
+    (onep) edge[loop below] node {$a$} (onep)
+    (qp) edge[loop below] node {$a$} (qp)
+    (qp) edge node[above] {$b$} (onep)
+    (sink) edge[loop right] node[right] {$a,b,c,d$} (sink);
+
+  \node[font=\small,align=center] at (3.4,-2.95)
+    {Every unshown transition leads to the rejecting sink $\bot$.};
+\end{tikzpicture}

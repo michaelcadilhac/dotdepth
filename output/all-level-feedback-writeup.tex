@@ -1,0 +1,882 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.05in,top=1.02in,bottom=1.01in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath,microtype}
+\usepackage[scaled=.95]{sourcesanspro}
+\usepackage{xcolor,fancyhdr,titlesec,enumitem,algpseudocode,needspace}
+\definecolor{ink}{HTML}{16364B}
+\definecolor{teal}{HTML}{00665F}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={Finite feedback for separation and covering at every alternation level}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Finite feedback for separation and covering}
+\fancyhead[R]{\sffamily\small\color{teal}First-order logic on words}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus .4ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .4ex minus .2ex}{.5ex}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt plus .5pt}
+\setlist{nosep,leftmargin=1.6em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\newtheoremstyle{result}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{result}\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\W}{\widehat{A^*}}
+\newcommand{\B}{\mathrm{B}\Sigma}
+\newcommand{\FO}{\mathrm{FO}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\co}{\operatorname{cont}}
+\newcommand{\act}{\operatorname{act}}
+\newcommand{\Dec}{\mathsf{Decorate}}
+\newcommand{\Hull}{\mathsf{Hull}}
+\newcommand{\Fresh}{\mathsf{Fresh}}
+\newcommand{\Full}{\mathsf{Full}}
+\newcommand{\Lit}{\mathsf{Literals}}
+\newcommand{\Dom}{\mathcal D}
+\newcommand{\Req}{\mathcal B}
+\newcommand{\strutlabel}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{teal}#1}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}RESEARCH NOTE\quad / \quad LOGIC ON FINITE WORDS}\par
+\vspace{5pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{23}{25}\selectfont
+Finite feedback for separation and covering\\at every alternation level\par}
+\medskip
+\noindent
+A finite monoid may record which actions are possible at the two ends of a logical
+comparison. For covering we need more information. Several target actions must be
+reachable from \emph{one and the same source}. We give a finite procedure for these
+simultaneous comparisons and prove its completeness by a compact product argument.
+The procedure never queries a set of profinite words.
+
+\section{The decision problem}
+Fix a finite alphabet $A$. Words have positions ordered by $<$ and one unary predicate
+for each letter. We use the pure-order hierarchy on $A^*$, including the empty word
+$\eps$, with the direction of separation in \cite{local}. Write $\Sigma_j$ for
+$\Sigma_j[<]$, $\Pi_j$ for its dual and $\B_j$ for its Boolean closure.
+There are at most $j$ alternating quantifier blocks beginning existentially, with
+empty blocks allowed. We use the lattice convention, closing under finite conjunction
+and disjunction and including both truth constants. Thus $\Sigma_0=\{\emptyset,A^*\}$.
+This convention handles the empty structure without moving quantifiers across a
+Boolean connective there. Section~\ref{logic} gives the equivalent language convention.
+
+For $x,y$ in the free profinite monoid $\W$, put
+\[
+ x\le_j y\quad\Longleftrightarrow\quad
+ \text{for every }K\in\Sigma_j,\quad x\in\ol K\ \Longrightarrow\ y\in\ol K .
+\]
+Here $\ol K$ denotes the clopen extension of a regular language. A finite observer
+$\alpha:A^*\to S$ is a monoid morphism, also evaluated on $\W$. Its values are called
+\emph{actions}. For $F\subseteq S$ define a pointed star by
+\[
+ (s,F)\in\mathcal P_j(\alpha)\quad\Longleftrightarrow\quad
+ \exists x\in\W\ \bigl[\alpha x=s\ \land\
+    \forall t\in F\ \exists y_t\in\W\ (\alpha y_t=t\ \land\ x\le_j y_t)\bigr].
+\]
+\begin{theorem}[Finite computation of pointed stars]\label{main}
+Given $j\ge1$, the multiplication table of a finite monoid and the images of the
+letters, one can compute the entire table $\mathcal P_j(\alpha)$. Every entry has
+simultaneous witnesses given by ground $\omega$-terms, with finite derivations of
+the comparisons. At level one finite words suffice. No aperiodicity of $S$ is required.
+\end{theorem}
+A ground $\omega$-term is built from letters and $\eps$ by product and idempotent
+power. The theorem permits the choice of representatives within the specified
+fibers. It imposes no equations between different target witnesses.
+
+\subsection{From a table to separation and covering}
+Let $K,L_1,\ldots,L_m$ be regular, recognized by a common observer with accepting sets
+$C,B_1,\ldots,B_m$. Such an observer is obtained by taking the product of transition
+monoids. A cover is a finite family of $\Sigma_j$ languages whose union contains $K$
+and each of whose members misses at least one $L_i$. A separator of $K$ from $L_1$
+is a single such language for $m=1$.
+
+\begin{corollary}\label{cover}
+A cover fails to exist exactly when there is $(s,F)\in\mathcal P_j(\alpha)$
+with $s\in C$ and $F\cap B_i\ne\emptyset$ for every $i$. Hence directed separation,
+covering and membership are decidable at each of these positive levels.
+\end{corollary}
+\begin{proof}
+For such a star any cover member containing $x$ in its closure meets every $L_i$,
+by transfer and clopenness. A finite cover of $K$ must contain $x$ in some member's
+closure. Conversely, in the absence of an obstructing star, each $x\in\ol K$ has
+some $i$ with no $y\in\ol{L_i}$ above $x$. For each such $y$ a positive test holds
+at $x$ and fails at $y$. Compactness of $\ol{L_i}$ gives a finite intersection
+missing all of $\ol{L_i}$. Compactness of $\ol K$ gives finitely many of these
+neighborhoods. For $m=1$ take their union. Membership of $K$ is separation from
+$A^*\setminus K$. The empty cover and empty intersections have their usual meanings.
+\end{proof}
+In particular $(s,\{t\})$ records failure of directed separation of the $s$-fiber
+from the $t$-fiber. Complementation exchanges the two directions for dual separation.
+We may replace $S$ by the reachable image and refine $\alpha$ by
+$\co(w)\subseteq A$, the set of letters in $w$, multiplied by union. To recover
+the original table, project the source and target actions of each computed entry
+and take subsets of the projected target set. Conversely any original star lifts
+using its actual witnesses. The refined source must be common to all targets.
+Henceforth $\alpha$ records content.
+
+\section{Logical and topological facts}\label{logic}
+Realize $\W$ as the closure of the diagonal images of words in the product of all
+finite monoid observations, one representative of each finite table and letter map.
+This is a compact metrizable monoid by countability and coordinatewise multiplication.
+Words embed since singleton languages are regular. A regular language is recognized
+by a finite monoid, so its closure is the inverse image of its accepting set by
+density. Such clopens form a basis and the extension preserves Boolean operations.
+For regular $U,V$,
+\[
+ \ol{UV}=\ol U\,\ol V.
+\]
+Indeed $UV$ is regular, and the right side is compact with $UV$ dense in it.
+These arguments also apply to any fixed finite number of factors.
+
+\strutlabel{Common refinement.}
+Two given finite factorizations of the same point have a common ordered refinement,
+allowing empty factors. Choose shrinking basic neighborhoods of all factors.
+The intersection of the two products of neighborhoods is clopen and contains the
+point, hence contains a finite word with both factorizations in the specified
+neighborhoods. Sort their cut positions, retaining ties. Along a subsequence the
+order is fixed and each refined piece converges. Continuity recovers both prescribed
+factorizations. In particular a binary cut can be placed inside one factor of a
+given product, possibly at its boundary. A letter can only split into itself and
+$\eps$, as follows by finite approximation or singleton isolation.
+
+\subsection{Products, quotients and comparison}
+A marked product is $K_0a_1K_1\cdots a_mK_m$ with $a_i\in A$, allowing $m=0$.
+We use the following normal form, giving the argument to fix the polarity of its
+gaps. For background on the hierarchy see \cite{pw,local}.
+\begin{lemma}\label{normal}
+For $i\ge1$, $\Sigma_i$ consists of finite unions of marked products with
+$\Pi_{i-1}$ gaps. Each level is closed under fixed left and right word quotients
+and marked products of its own languages. For $i\ge2$ it is also closed under
+unmarked concatenation and contains every singleton.
+\end{lemma}
+\begin{proof}
+For a concatenation of a fixed number of components, assign each free variable to
+one component. A formula at a given polarity and block bound decomposes as a finite
+disjunction of conjunctions of component formulas at that same bound and polarity.
+For atomic formulas, comparisons between components are fixed and the remaining
+atoms are local. For a leading existential block, distribute its variables among
+components and distribute over the disjuncts for the residual formula. Existentially
+quantify the assigned variables in their respective components. This step is valid
+also in empty components, keeping an existential requirement when a variable is
+unused. Complementation and Boolean distribution give the universal step, and
+finite positive Boolean operations preserve the decomposition. Fixing a component
+to a word proves the quotient assertion.
+
+Now order the leading existential variables, specify coincidences and letters,
+and use the decomposition for the residual $\Pi_{i-1}$ formula on the intervening
+intervals and named singleton components. Evaluating on the singletons leaves the
+stated gaps. Finite intersections of such products have the same form by merging
+the lists of marks. In each old gap use the decomposition again on the finer
+components and evaluate the new singleton marks. In the opposite direction name
+the marks existentially and relativize the gap tests to their intervals. Relativization
+guards quantifiers by quantifier-free order conditions and preserves their blocks.
+The same construction with $\Sigma_i$ gap tests proves marked-product closure at
+level $i$. These arguments allow zero marks and empty intervals throughout.
+
+For $i\ge2$, $\{\eps\}\in\Pi_1\subseteq\Sigma_i$ and marks with empty gaps give
+all singletons. Split $UV$ into the term $U$ if $\eps\in V$ and the products
+$Ua(a^{-1}V)$ for $a\in A$, where $a^{-1}V=\{w:aw\in V\}$.
+\end{proof}
+Thus all tests are regular and effectively enumerable. The preorder $\le_i$ is
+closed, being the intersection of clopen implications. It is compatible with
+multiplication. Indeed for a fixed test each section with the other factor fixed
+is a word quotient, even for a profinite factor, since a finite recognizing monoid
+allows a finite word of the same image. Apply transfer one factor at a time.
+Write $x\equiv_i y$ for agreement on $\B_i$, equivalently the two comparisons
+at $i$. Since $\B_{i-1}\subseteq\Sigma_i$, comparison at $i$ gives equivalence
+at every lower level. At level one the normal form says precisely that every
+finite scattered subword test true at the source must hold at the target.
+
+\begin{lemma}[Transfer of a source cut]\label{cut}
+If $uv\le_i y$ and $i\ge2$, there is a cut $y=u'v'$ with
+$u\le_i u'$ and $v\le_i v'$.
+\end{lemma}
+\begin{proof}
+Take finite intersections of positive tests true at $u$ and at $v$, respectively.
+Their concatenation transfers to $y$, giving a cut satisfying both finite lists.
+The space of cuts of $y$ is closed in $\W^2$, hence compact. The clopen conditions
+on its factors have the finite intersection property, giving the required cut.
+\end{proof}
+
+\subsection{Idempotent powers and insertion}
+Let $x^\omega=\lim_{n\to\infty}x^{n!}$. In each finite monoid the powers are
+eventually periodic, so the indicated subsequence stabilizes at an idempotent.
+Thus $(x^\omega)^2=x^\omega$ \emph{literally} in $\W$. Comparisons are preserved
+by $\omega$-power by multiplication and closedness. We also use
+\begin{equation}\label{shift}
+ x^a(x^d)^\omega x^c\equiv_{\FO}x^\omega
+ \qquad(a,c\ge0,\ d>0).
+\end{equation}
+Here $\equiv_{\FO}$ means agreement on all first-order tests. The
+McNaughton--Papert and Sch\"utzenberger theorems \cite{mp,sch} say that a language
+of finite words is first-order definable with order and letter predicates exactly
+when it is recognized by a finite aperiodic monoid. In such a monoid every
+element has eventually constant powers, proving \eqref{shift}. In a group observed
+by $\alpha$, the two sides may have different actions. We use FO agreement only
+to change a term in a logical comparison, always evaluating actions separately.
+
+\begin{lemma}[Insertion]\label{insert}
+For $i\ge2$, $z\le_{i-1}h$ implies $h^\omega\le_i h^\omega z h^\omega$.
+\end{lemma}
+\begin{proof}
+If $h=\eps$, scattered letter tests force $z=\eps$ (the empty-content fiber is
+$\{\eps\}$). Otherwise fix a marked product from Lemma~\ref{normal} true at
+$h^\omega$, with $m$ marks. By \eqref{shift} it holds at
+$h^\omega h^{m+1}h^\omega$. Refine this factorization against the marked one.
+Each marked letter belongs to just one factor, so some middle copy of $h$ lies
+wholly in a gap. Since $z\le_{i-1}h$, every $\Pi_{i-1}$ test at $h$ holds at $z$.
+The same holds in the surrounding gap context by compatibility and duality.
+Replace this copy by $z$. The two remaining flanks agree on FO tests with
+$h^\omega$ by \eqref{shift}, so the product holds at $h^\omega z h^\omega$.
+\end{proof}
+At level one, $\co(z)\subseteq\co(h)$ gives $z\le_1 h^\omega$. Every finite
+pattern over $\co(h)$ occurs using one letter per copy in sufficiently many copies
+of $h$, and its clopen test persists at the limit.
+
+\strutlabel{Finite derivations.}
+For ground terms we may record reflexivity, transitivity through the same term,
+multiplication, powering, passage to either lower direction, the content rule just
+proved, finite scattered inclusion, insertion and the FO shifts \eqref{shift} in
+comparisons. We allow monoid laws, $(u^\omega)^2=u^\omega$ and $(u^\omega)^\omega=u^\omega$.
+Each instance is finitely checkable. Throughout, a ground realization includes
+such derivations for its comparisons. No procedure deciding arbitrary inequalities
+between specified terms is assumed.
+
+\section{Finite labels and compact families}\label{labels}
+We need to retain several comparisons at one source while multiplying witnesses.
+A \emph{finite ordered monoid} has a partial order preserved by multiplication
+on either side. For such an $M$, let $\dn X=\{m:\exists x\in X,\ m\le x\}$ and
+write $\dn r=\dn\{r\}$. A downset satisfies $X=\dn X$. The downsets, including
+$\emptyset$, form the ordered monoid $\Dom(M)$ under inclusion with
+\[
+ EF=\dn\{ef:e\in E,\ f\in F\},\qquad 1_{\Dom(M)}=\dn 1_M.
+\]
+Taking downward closure before a further product gives the same final downset
+by monotonicity. This proves associativity and the unit law.
+
+\strutlabel{Types and truth.}
+Start with $S$ under equality, where $s$ holds at $x$ exactly if $\alpha x=s$.
+From two already constructed types $L,M$ and any $i\ge2$ form the type
+$L\times\Dom(M)$ with coordinatewise operations, recording $i$ in the type.
+A label $(l,F)$ holds at $x$ if $l$ holds there and for each $f\in F$ there is
+$y_f$ with $x\le_i y_f$ and $f$ true at $y_f$. These additional witnesses,
+called arms, are private to their own requirement. All arms share the indicated
+root. A ground realization uses ground terms and proofs of all edge comparisons.
+The action $\act(l)$ is the leftmost base coordinate, which also specifies
+$\co(l)$. Write $L[B]$ for adding one such coordinate per entry of a finite
+list $B$ of levels and target types, all at the same root. The empty list leaves
+$L$ unchanged. Formal labels need not be realizable.
+
+Truth is closed in $\W$ for each label by induction, finite intersection and
+compact projection of the closed comparison relation. It is downward closed
+in the label. Products of true labels hold at products of their roots, since one
+may choose the two upper witnesses independently for each required product
+and then decrease the resulting label. The unit holds at $\eps$ by induction.
+All these constructions preserve ground proofs. At any finite word $w$, each
+upper in the definition has to equal $w$ by singleton isolation. Thus truth
+there is computed by checking every constituent at $w$, using reflexivity.
+
+\begin{lemma}[Powering a label]\label{power}
+If $l$ holds at $x$, then $l^\omega$ holds at $x^\omega$. Ground realizations
+yield ground realizations at this same powered root.
+\end{lemma}
+\begin{proof}
+For the action type use the definition of power. For $(l,F)$ use induction on
+$l$ and fix $f\in F^\omega$. Choose a factorial $N>|M|$ with $F^N=F^\omega$
+and $m_1,\ldots,m_N\in F$ whose product dominates $f$. Two prefix products
+coincide. Write the whole product as $pbc$ with $b$ the nonempty intervening
+block and $pb=p$. Then $pb^\omega c=pbc$. Multiply the corresponding upper
+points, raising the product for the block to $\omega$. By induction on the
+strictly smaller target type $M$ this realizes a label dominating $f$.
+Multiplication and powering start the resulting comparison at
+$x^a(x^d)^\omega x^e$, where $d>0$ is the block length. Use \eqref{shift}
+to start it at $x^\omega$. Repeat independently for every $f$, keeping
+$l^\omega$ at that one root. This proof also covers empty downsets.
+\end{proof}
+
+\subsection{Cuts and closed products}
+A family on $L$ is a compact set of pairs $(x,l)\in\W\times L$ with $l$ true
+at $x$. It is \emph{hereditary} if for every such pair and every cut $x=uv$
+there are $(u,l_1),(v,l_2)$ in the family with $l\le l_1l_2$. Its closed
+product hull $[P]$ is the closure of all finite products from $P$, including
+the empty product $(\eps,1)$. This is a compact submonoid of true pairs.
+We require the unit in every family used as a target and in hereditary
+generating families below. Auxiliary sets of new pairs may omit it.
+
+\Needspace{5\baselineskip}
+\begin{lemma}\label{hered}
+If $P$ is hereditary and contains the unit, then $[P]$ is hereditary.
+\end{lemma}
+\begin{proof}
+For a cut of a finite product, common refinement locates the cut in one
+factor. Split its label by heredity and multiply the labels to either side.
+The empty product has only the empty cut. For $(x,l)$ in the closure and
+$x=uv$, take shrinking basic neighborhoods $U_n,V_n$ of $u,v$. Their product
+is a clopen neighborhood of $x$. Choose a finite product there with label $l$,
+and cut it into points of $U_n,V_n$. Pass to a subsequence with the two
+resulting labels constant. Both limiting pairs belong to $[P]$ and the label
+inequality persists.
+\end{proof}
+
+For a compact hereditary submonoid $R$ on $M$, $i\ge2$, and a regular $K$, put
+\[
+ D_i^R(x)=\dn\{m:(y,m)\in R,\ x\le_i y\},\qquad
+ \gamma^R(K)=\dn\{m:(y,m)\in R,\ y\in\ol K\}.
+\]
+Membership of a fixed $m$ in $D_i^R(x)$ is closed by compact projection.
+The value depends only on the $\B_i$ type of $x$. Continuity of $D_i^R$
+is never needed.
+
+\begin{lemma}\label{ratings}
+We have $D_i^R(uv)=D_i^R(u)D_i^R(v)$ and
+$\gamma^R(UV)=\gamma^R(U)\gamma^R(V)$. For $K\in\Sigma_i$ with $x\in\ol K$,
+$D_i^R(x)\subseteq\gamma^R(K)$. One can choose such a $K$ giving equality
+simultaneously for any fixed finite list of $R$ at level $i$.
+\end{lemma}
+\begin{proof}
+For the first inclusion from left to right transfer the source cut by
+Lemma~\ref{cut}, then split the upper label by heredity of $R$.
+For the second product equality use $\ol{UV}=\ol U\,\ol V$ to obtain the cut.
+The reverse inclusions use products in $R$. Positive tests transfer to all
+uppers, giving the neighborhood inclusion. For each excluded $m$ the compact
+set of $y$ carrying in $R$ some label above $m$ has no upper of $x$. Separate it
+from $x$ by a finite intersection of positive tests as in Corollary~\ref{cover}.
+Intersect over all excluded labels and all requested families.
+\end{proof}
+
+\section{The compact product theorem}\label{compact}
+Call a true pair $(x,l)$ \emph{1-ample} if $l$ has a ground realization.
+For $j\ge2$ call it \emph{$j$-ample} if for every finite list
+$B=((i_a,M_a,R_a))_a$ with $2\le i_a\le j$ and each $R_a$ a compact hereditary
+submonoid of $(i_a-1)$-ample pairs on $M_a$, the label
+\[
+  \bigl(l,D_B(x)\bigr)\in L[B],\qquad
+  D_B(x)=\bigl(D_{i_a}^{R_a}(x)\bigr)_a
+\]
+has a ground realization. Here $L[B]$ reads just the levels and types.
+The same level may occur repeatedly. The ground root may change with the list
+and the new witnesses need not lie in the supplied families. A family is ample
+at an index if all its pairs are. Smaller indices follow by restricting lists.
+Finite products preserve ampleness by Lemma~\ref{ratings}. A true pair at a
+finite word is ample at every index by isolation and recursive evaluation there.
+
+\begin{theorem}[Closed products]\label{prod}
+For every $j\ge1$, if $P$ is compact, hereditary, contains the unit and is
+$j$-ample, then $[P]$ is $j$-ample.
+\end{theorem}
+We prove this by induction on $j$. At $j=1$ each label occurring in the closure
+already occurs on a finite product, by discreteness. Multiply its ground
+realizations. Assume the result at $j-1$. Split a prescribed list into its
+level-$j$ entries $U=((j,M_a,R_a))_{a=1}^q$ and the lower entries $C$.
+If $U$ is empty the preceding index suffices. Otherwise put
+\[
+ N=L[U],\qquad t=(l,F_1,\ldots,F_q)\in N.
+\]
+We construct a compact hereditary submonoid $Q$ on $N$, ample at $j-1$, such
+that for every $(x,l)\in[P]$ some $(H,t)\in Q$ satisfies
+\begin{equation}\label{goal}
+ t\ge(l,D_U(x)),\qquad H\equiv_{j-1}x.
+\end{equation}
+Indeed $D_C(H)=D_C(x)$, so applying $(j-1)$-ampleness to $(H,t)$ with list
+$C$ and decreasing the label proves the assertion. The essential point is to
+construct $Q$ independently of the lower tests used to arrange the equivalence.
+
+\subsection{Decorations and actual feedback}\label{actual}
+The \emph{decoration} of $P$ by an admissible list $B$ consists of
+all $(x,(l,F))$ with $(x,l)\in P$ and $F\subseteq D_B(x)$ coordinatewise,
+each coordinate a downset. These are true pairs and compact by closed membership.
+Heredity is preserved by using the full $D_B$ values on the two cut pieces.
+Multiplicative closure is preserved by Lemma~\ref{ratings}, and the unit by the
+target units. If $P$ is $k$-ample and the list is admissible through $k$, the
+decoration is $k$-ample as well, by appending any further list to $B$.
+
+Let $Q_0$ be the closed product hull of the decoration of $P$ by $U$.
+By the lower induction hypothesis it is $(j-1)$-ample. Given $Q_n$, define
+a set $W_n$ of new pairs, called \emph{actual feedback}, using all choices
+\begin{equation}\label{feedback}
+ (H,t)\in Q_n,\quad H^2=H,\quad t^2=t,\quad
+ (Z,r)\in R_a,\quad Z\le_{j-1} H .
+\end{equation}
+Include $(H,G(t,a,r))$, where $G(t,a,r)$ keeps all other coordinates and replaces
+\[
+ F_a\quad\text{by}\quad F_a\cup F_a(\dn r)F_a.
+\]
+The hypotheses are closed on compact domains, so $W_n$ is compact. The new
+label $g=G(t,a,r)$ holds at $H$. Indeed insertion at the literally idempotent
+$H$ gives $H\le_j HZH$. Replace the flanks independently by old uppers for
+$F_a$ using multiplication and transitivity, and decrease labels as needed.
+The old arms remain. Since $F_a^2=F_a$, we have $tg=gt=g$ and $g\ge t$.
+
+\begin{lemma}\label{fresh}
+If $Q_n$ is a compact hereditary $(j-1)$-ample submonoid, every pair in $W_n$
+is $(j-1)$-ample.
+\end{lemma}
+\begin{proof}
+For $j=2$ take independent ground realizations $h,z$ of $t,r$ from the two
+families. The actual comparison gives $\co(z)\subseteq\co(h)$, since actions
+record content. Thus $z\le_1 h^\omega$. Power the old label to keep $t$ at
+$h^\omega$ and insert at $h^\omega$, using $(h^\omega)^\omega=h^\omega$.
+The flank argument above gives $g$ at this ground root.
+
+Suppose $j\ge3$. Fix additional requests through $j-1$ at $H$, splitting them
+as $E$ at $j-1$ and $D$ at levels at most $j-2$. Decorate $Q_n$ by $E$ to get
+a compact hereditary submonoid $V$ on $N[E]$, ample at $j-2$. In the
+$(j-1)$-ampleness of $(Z,r)$ request $(j-1,N[E],V)$ together with $D$.
+By \eqref{feedback} its first downset contains $(t,D_E(H))$. We obtain a
+\emph{single} ground $z$ carrying $r$ and the $D_D(Z)$ arms and a ground
+$h$ carrying $(t,D_E(H))$ with $z\le_{j-1}h$.
+
+For each level $i$ in $D$ we have $Z\equiv_i H$ and $h\le_i z$. Thus
+$D_D(Z)=D_D(H)$, and transitivity through that same $z$ moves every one of
+these arms to $h$. The combined label $(t,D_E(H),D_D(H))$ is idempotent
+by $H^2=H$ and Lemma~\ref{ratings}. Power it at $h^\omega$ by
+Lemma~\ref{power}. Insertion from $z\le_{j-1}h$ gives
+$h^\omega\le_j h^\omega z h^\omega$. Replace the flanks using the powered
+old arms. This adds all new products with $r$ while retaining every requested
+lower arm at $h^\omega$.
+\end{proof}
+Here $(h^\omega)^\omega=h^\omega$ follows directly from literal idempotence.
+For example $(ab)^\omega\le_2(ab)^\omega a(ab)^\omega$ by insertion.
+The latter point satisfies the level-two test for adjacent $aa$ and the former
+does not. Adjacency is expressed by excluding an intervening position.
+
+\begin{lemma}\label{generation}
+The family $P_n=Q_n\cup Q_nW_nQ_n$ is compact, hereditary and $(j-1)$-ample.
+Consequently $Q_{n+1}=[P_n]$ has all the properties assumed of $Q_n$,
+and contains $Q_n$ and $W_n$.
+\end{lemma}
+\begin{proof}
+Compactness and ampleness follow by finite unions and products. For a cut in
+a product with a new middle factor $(H,g)$, common refinement places the cut
+in one factor. In an exterior factor use heredity of $Q_n$ and combine adjacent
+old pieces in $Q_n$. In the middle factor refine its cut against the literal
+factorization $H=HH$. Leave one copy intact with label $g$ and split the other
+using $(H,t)\in Q_n$. If the first copy splits with $t\le t_1t_2$, the new
+labels dominate $t_1t_2g\ge tg=g$ in total. If the second splits use
+$gt_1t_2\ge gt=g$. Exactly one side needs a new factor, and both sides belong
+to $P_n$ by the unit and product laws of $Q_n$. This works also at a boundary.
+The lower induction hypothesis and Lemma~\ref{hered} now apply. The units
+in the two exterior slots include $W_n$ itself.
+\end{proof}
+
+\section{A finite bound for the compact construction}\label{bound}
+We now prove \eqref{goal}. Two orders on $N$ play different roles. The label
+order $\le$ measures which requirements are included. Green's preorder
+$g\le_{\mathcal J}t$ means $g\in NtN$, equivalently $NgN\subseteq NtN$.
+Write $d(t)$ for the greatest number of strict inclusions in a descending
+chain of principal two-sided ideals ending at $NtN$, and $b=\max_{t\in N}d(t)$.
+Then $d(tu)\ge\max(d(t),d(u))$. All of these numbers can be computed on the
+entire finite monoid, including unrealized labels.
+
+\begin{lemma}[Strict descent]\label{depth}
+If $t^2=t$, $tg=gt=g$ and $g>t$ in the label order, then $d(g)>d(t)$.
+\end{lemma}
+\begin{proof}
+We have $NgN\subseteq NtN$. If $t=ugv$, then $tN\subseteq ugN$ and
+$gN\subseteq tN$. Cardinalities force $gN=tN$, and dually $Ng=Nt$.
+Hence $g$ has right and left inverses in the local monoid $tNt$ with identity
+$t$, by multiplying the inverse multipliers on both sides by $t$. It is a unit
+there, so a positive power is $t$. But $g^2\ge gt=g>t$ and monotonicity
+gives $g^k\ge g$ for all $k\ge1$, a contradiction.
+\end{proof}
+This applies to simultaneous formal enlargements replacing each $F_a$ by
+$F_a\cup F_a B_a F_a$ for arbitrary downsets $B_a$. They satisfy both
+absorption identities. A nonempty product of individual enlargements of $t$
+dominates every factor, by decreasing all other factors to $t$ and using those
+identities. The exact product satisfies the identities as well.
+
+\subsection{Refinement of lower-level quotients}\label{refine}
+Choose an arbitrary finite morphism $\eta_0$ refining content whose fibers
+are in $\B_{j-1}$. Any finite list of $\B_{j-1}$ tests can be included in such
+a quotient. Indeed the syntactic congruence of a regular test identifies words
+agreeing in all two-sided word contexts. There are finitely many different
+two-sided quotients by finite recognition, so its classes are finite Boolean
+combinations of those quotients. Use Lemma~\ref{normal} and take a product
+of the syntactic morphisms and the content map.
+
+Construct successive refinements $\eta_1,\ldots,\eta_b$ of the same kind.
+For $0\le k<b$, $0\le n\le b$, $t\in N$, $a$ and $r\in M_a$, require
+\begin{align}
+ &(H,t)\in Q_n,\quad H^2=H,\quad (Y,r)\in R_a,\quad
+     \eta_{k+1}(H)=\eta_{k+1}(Y) \notag\\
+ &\quad\Longrightarrow\quad
+ \exists (H',t)\in Q_n,\ (Z,r)\in R_a\quad
+ (H')^2=H',\quad \eta_k(H')=\eta_k(H),\quad Z\le_{j-1}H'.\label{ref}
+\end{align}
+To see existence, fix the indices and a cell of $\eta_k$. Let $I$ consist
+of the idempotent points in that cell paired with $t$ in $Q_n$, and $J$
+of the points carrying $r$ in $R_a$. Both sets are compact. If no $Z\in J$
+is below any $H'\in I$ at level $j-1$, each $Z\in J$ has a positive neighborhood
+avoiding $I$ by finite intersection. Finitely many cover $J$. Include their
+tests for every failed case in the refinement. Equality in the refined quotient
+now rules out failure. Crucially, $H'$ may vary within the coarser cell.
+All $Q_n$ were defined before choosing $\eta_0$. This argument requires
+no effective test on $I$ or $J$.
+
+\subsection{Finite covers of products}\label{forest}
+Consider a nonempty sequence of atoms $(x,l)\in P$ with values
+$(l,\eta_b(x))$ in the finite monoid $L\times\operatorname{im}\eta_b$.
+Simon's factorization forest theorem \cite{simon} gives a height bound depending
+only on this finite monoid. Each sequence has an ordered rooted tree with the
+sequence as leaves, in order, and with each internal node either binary or
+having at least three children whose products have the same idempotent value.
+Apply the theorem to the finite alphabet of values and lift the tree to the
+atoms. No finiteness of $P$ is required.
+
+For each height bound and fixed image $(l,p)$, we claim a finite cover of
+all corresponding products by clopen extensions of $\Sigma_j$ languages $K$.
+Each piece comes with a label $t=(l,F_1,\ldots,F_q)$ and a witness satisfying
+\begin{equation}\label{inv}
+ (H,t)\in Q_{d(t)},\qquad \gamma^{R_a}(K)\subseteq F_a\quad(1\le a\le q),
+ \qquad \eta_{b-d(t)}(H)=p_{b-d(t)},
+\end{equation}
+where $p_k$ is the projection of $p$ to $\eta_k$. The pieces need only cover
+the indicated points. They can include other points.
+
+\strutlabel{Leaves and binary nodes.}
+For each atom of that image use Lemma~\ref{ratings} to choose one neighborhood
+with exact values for all $R_a$. Its full decoration is in $Q_0$. Compactness
+of the atoms in the image gives a finite subcover. The unit atom also covers
+the empty product. At a binary node take products of pieces over all possible
+child images. They are positive by Lemma~\ref{normal}. Multiply the labels and
+witnesses. Exact multiplication of $\gamma$, nesting of the $Q_n$, and
+$d(tu)\ge\max(d(t),d(u))$ give \eqref{inv} after projection. This argument
+works for any fixed nonempty finite product of pieces.
+
+\strutlabel{Reducing a long list of children.}
+At a node of higher arity all children have a common idempotent image $(l,p)$.
+Select a covering piece for each child. There is a fixed $m$ such that every
+sequence of $m$ labels in $N$ has a nonempty interval of idempotent product.
+Indeed color pairs of boundaries by the intervening product. A monochromatic
+triangle gives $e^2=e$. To see the finite bound directly with $c=|N|$ colors,
+start with enough ordered vertices to select $c+1$ successive least vertices,
+each time retaining only a largest class of later neighbors of a single color,
+and still have one vertex left. This is possible by iterating $u\mapsto cu+1$
+from $1$. Two selected vertices with the same retained color and the last
+vertex form the triangle.
+
+While at least $m$ children remain, choose such a block in the first $m$,
+of product $t$. Keep its short prefix and the block. If there is a disjoint
+later block of length at most $m$ with product $t$, choose one ending last,
+keep it and replace the intervening stretch by a single gap. Continue after
+the last kept block. The remaining suffix has no short block of product $t$,
+so at most $|N|$ rounds occur. Keep a final suffix of length less than $m$.
+Each retained nonempty block has image $(l,p)$ and satisfies \eqref{inv}
+by the binary argument. Empty gaps require only ordinary multiplication.
+There are boundedly many retained children and gaps, hence finitely many
+expressions from the finite child covers.
+
+\strutlabel{Filling a nonempty gap.}
+Its actual product lies in the clopen extension of $V=\eta_b^{-1}(p)$,
+a $\B_{j-1}$ language and hence in $\Sigma_j$. Use the language $K_1VK_2$,
+where the two retained flanks have the same idempotent label $t=(l,(F_a)_a)$.
+Its ratings are bounded by $F_a\gamma^{R_a}(V)F_a$. If these are all subsets
+of $F_a$, keep $t$ and the first witness. Otherwise the formal enlargement by
+these sandwiches is strict. Lemma~\ref{depth} gives $k=b-d(t)\ge1$ before
+any new witness is chosen.
+
+Power the first witness to $H^\omega$. It remains paired with $t$ in
+$Q_{d(t)}$ since this is a closed submonoid and $t^2=t$. Its $\eta_k$ value
+is still $p_k$ by idempotence of $p$. For every $a$ and every $r$ actually
+occurring with some $Y$ in $R_a$ over $p$ at $\eta_b$, apply \eqref{ref}
+from $k$ to $k-1$ to this powered witness and $Y$. We get an idempotent
+$H'$ of value $p_{k-1}$ and a $Z$ with $Z\le_{j-1}H'$ carrying $r$.
+Thus \eqref{feedback} gives an actual pair with label $G(t,a,r)$ in
+$Q_{d(t)+1}$ at that projection.
+
+Multiply these finitely many pairs in any order. The list is nonempty by
+strictness. The product retains $p_{k-1}$ and its exact label $g$ dominates
+each individual enlargement. Since $\gamma^{R_a}(V)$ is the downward closure
+of the actual labels used for $a$, $g$ dominates the formal enlargement.
+We have $g>t$ and $tg=gt=g$, so $d(g)\ge d(t)+1$. Projecting further if
+necessary gives \eqref{inv} for $g$. We retain this exact label even when
+the piece needs fewer arms. Multiplication of the bounded expression finishes
+the height induction.
+
+\subsection{Returning to the closed hull}
+By the uniform tree bound the finite cover exists for all finite products of
+each image. For $(x,l)\in[P]$ take the image $(l,\eta_b(x))$. Its products
+approximate this pair by discreteness of the image. The finite cover has clopen
+union, hence a piece $K$ contains $x$ in its closure. By Lemma~\ref{ratings}
+and \eqref{inv} its witness in $Q_b$ dominates $(l,D_U(x))$ and agrees with
+$x$ at $\eta_0$.
+
+The fixed compact family $Q_b$ is independent of $\eta_0$. Agreement on any
+given finite list of $\B_{j-1}$ tests can be enforced by the initial quotient.
+These are closed conditions, as is domination of the required label. Compactness
+gives simultaneous agreement on all tests in this one family. This is
+\eqref{goal} with $Q=Q_b$ and completes the induction for
+Theorem~\ref{prod}.\hfill$\square$
+
+\strutlabel{Consequence for witnesses.}
+The family of $(w,\alpha w)$ for $w\in A\cup\{\eps\}$ is compact, hereditary
+and ample at every index. Its closed product hull is
+$S_{\rm all}=\{(x,\alpha x):x\in\W\}$ by density. For $j\ge2$ apply
+Theorem~\ref{prod} with the one request $(j,S,S_{\rm all})$, using that
+the target is ample at $j-1$. This supplies simultaneous ground proofs for
+every pointed star. The next sections turn this existence argument into a
+direct finite computation.
+
+\section{The finite evaluator}\label{eval}
+A \emph{presenter of order $k$ on $L$} is a procedure. Its input is a supplied
+finite list $B$ of triples $(i,M,R)$ with $2\le i\le k$, $M$ a finite label
+type and $R$ a presenter of order $i-1$ on $M$. Its output is a downward
+closed finite table in $L[B]$. At order one the only input is the empty list
+$()$. A procedure is total if it terminates on every such list of total
+arguments, an inductive definition on order. Restriction to smaller order
+just limits the allowable lists. A presenter need only answer the list
+supplied to it. No enumeration of procedures is involved.
+
+Two separate specifications relate these computations to the proof.
+\begin{itemize}
+\item \emph{Soundness} means that for sound arguments, every output label
+has a simultaneous ground realization, including all added arms.
+\item \emph{Coverage of $P$} means that whenever the arguments cover compact
+hereditary submonoids $R_a^{\rm sem}$ ample at the indicated orders $i_a-1$,
+the output contains $(l,D_B(x))$ for every $(x,l)\in P$. Here $D_B$ uses
+those semantic families. This property is also defined inductively on order.
+\end{itemize}
+These are proof obligations. Neither is tested by the algorithm. A presenter
+can return additional sound labels whose ground roots lie outside $P$.
+
+\subsection{Elementary procedures}
+Every table operation takes downward closure in its finite type. In particular
+a table product is the downward closure of all products of one entry from each
+factor. Unions and products of presenters of the same type and order act
+pointwise on the same input list. They preserve soundness by the private-arm
+product construction, and cover the corresponding unions and products by
+Lemma~\ref{ratings}.
+
+For an order-$k$ presenter $A_0$ on $L$ and a fixed admissible list $U$,
+$\Dec_t(A_0,U)$, $t\le k$, is the order-$t$ presenter on $L[U]$ given by
+\[
+ \Dec_t(A_0,U)(C)= A_0(U\mathbin{\|} C),
+\]
+where $\|$ concatenates lists and the first added coordinates are now part
+of the base label. This preserves soundness for sound stored arguments, and
+covers the semantic decoration for covering arguments by downward closure.
+For $\Lit_k$ on $S$, run through $w\in A\cup\{\eps\}$. Output $\alpha w$
+together with, in each requested coordinate, the set of all labels of its
+target type true at $w$. Compute this recursively at the same word as in
+Section~\ref{labels}. This is sound and covers the literal family, independently
+of the supplied procedures.
+
+\subsection{Pseudocode for the hull and feedback procedures}
+The following routines define presenters by giving their values on a list.
+In the displays, $A_0|_t$ restricts the order, $U$ consists of indexed entries
+$(j,M_a,R_a)$, and $N=L[U]$. All list splits are stable. Restore the original
+coordinate order on return, including repeated levels. A loop binding captures
+the previous procedures \emph{by value}. Thus no call refers to a future
+iteration.
+
+\begingroup\small\setlength{\baselineskip}{11.6pt}
+\strutlabel{Algorithm 1. Closed product hull.}
+The input presenter $A_0$ has order $j$ on $L$.
+\begin{algorithmic}[1]
+\Function{$\Hull_j$}{$A_0$} \Comment{returns a procedure on $B$}
+\State \textbf{on input} $B$ \textbf{do}
+\If{$j=1$}
+  \State \Return $\dn\langle A_0(())\rangle$ \Comment{generated submonoid, including $1_L$}
+\EndIf
+\State Split $B$ into $U$ at level $j$ and $C$ at smaller levels
+\If{$U=()$}
+  \State \Return $\Hull_{j-1}(A_0|_{j-1})(C)$
+\EndIf
+\State $N\gets L[U]$, \quad $b\gets\max_{t\in N}d(t)$
+\State $Q[0]\gets\Hull_{j-1}(\Dec_{j-1}(A_0,U))$
+\For{$n=0,\ldots,b-1$}
+  \State $W[n]\gets\Fresh_j(Q[n],U)$
+  \State $A[n]\gets Q[n]\cup\bigl(Q[n]\cdot W[n]\cdot Q[n]\bigr)$
+  \State $Q[n+1]\gets\Hull_{j-1}(A[n])$
+\EndFor
+\State \Return $Q[b](C)$ in the order of $B$
+\EndFunction
+\end{algorithmic}
+
+\medskip
+\strutlabel{Algorithm 2. Finite feedback.}
+The input $Q$ has order $j-1$ on $N$.
+\begin{algorithmic}[1]
+\Function{$\Fresh_j$}{$Q,U$} \Comment{returns a procedure on $C$}
+\State \textbf{on input} $C$ \textbf{do}
+\State $Y\gets\emptyset$
+\For{each indexed entry $a=(j,M_a,R_a)$ of $U$}
+  \If{$j=2$}
+    \For{$t\in Q(())$, $r\in R_a(())$}
+      \If{$t^2=t$ and $\co(r)\subseteq\co(t)$}
+        \State Add $G(t,a,r)$ to $Y$
+      \EndIf
+    \EndFor
+  \Else
+    \State Split $C$ into $E$ at level $j-1$ and $D$ at smaller levels
+    \State $V\gets\Dec_{j-2}(Q,E)$
+    \State $B'\gets ((j-1,N[E],V))\mathbin{\|}D$
+    \For{$(r,X,L_D)\in R_a(B')$}
+      \For{$(t,L_E)\in X$}
+        \If{$t^2=t$ and $L_E^2=L_E$ and $L_D^2=L_D$}
+          \State Add $(G(t,a,r),L_E,L_D)$ to $Y$ in the order of $C$
+        \EndIf
+      \EndFor
+    \EndFor
+  \EndIf
+\EndFor
+\State \Return $\dn Y$
+\EndFunction
+\end{algorithmic}
+\endgroup
+Use $G$ from Section~\ref{actual}. The tuples $L_E,L_D$ multiply coordinatewise, also when empty.
+Here $X$ is a downset of $N[E]$. All idempotence tests are on finite labels.
+
+\section{Termination, soundness and completeness}\label{correct}
+\begin{theorem}\label{evaluator}
+The hull constructor preserves totality and soundness. If $A_0$ covers a compact
+hereditary $j$-ample family $P$ containing the unit, then $\Hull_j(A_0)$ covers
+$[P]$.
+\end{theorem}
+\begin{proof}
+\emph{Termination.}
+The elementary procedures preserve totality. In Algorithm 2, $V$ is total on
+all admissible lists because $Q$ is already total and the stored arguments are
+total. Consequently $R_a(B')$ terminates by the definition of totality, even
+if earlier computations involved $R_a$. All remaining loops are finite.
+For Algorithm 1 induct on $j$. At order one saturate a finite monoid by
+products and the identity. At higher orders the new hull calls have smaller
+order. The finite number $b$ is computed before the loop by enumerating the
+ideals $NtN$ and longest strictly descending chains. Each $Q[n]$ is already
+total when used to construct $W[n]$ and $Q[n+1]$. This proves termination
+without a fixed point test on procedures.
+
+\emph{Soundness.}
+The order-one monoid closure uses finite products and the unit at $\eps$.
+For the induction step it suffices, by the elementary operations and the
+lower hull theorem, to check Algorithm 2 on any sound inputs. At $j=2$ take
+the separate ground proofs for $t,r$. The content check gives
+$z\le_1 h^\omega$ for their roots $z,h$ respectively carrying $r,t$.
+Power the old label and insert at $h^\omega$ as in Lemma~\ref{fresh}.
+
+For $j\ge3$, soundness of $V$ and the supplied arguments makes
+$(r,X,L_D)$ realizable at one ground $z$. The selected entry of $X$ supplies
+a ground $h$ with $z\le_{j-1}h$ carrying $(t,L_E)$. At every level in $D$,
+$h$ compares back to $z$, so the $L_D$ arms transfer to $h$ through this
+same $z$. The three idempotence checks preserve the whole label when $h$ is
+powered. Insert $z$ at level $j$ between the two $h^\omega$ flanks, then
+replace each flank by a powered old arm independently. This realizes the
+output, including $L_E,L_D$, at $h^\omega$. This reasoning uses only the
+ground proofs in the tables, so additional entries outside a covered family
+cause no problem.
+
+\emph{Coverage.}
+Again induct on $j$. For $j=1$ each label in the closure occurs in a finite
+product. For $j>1$ fix a supplied list and compact target families as in the
+coverage specification. If $U$ is empty restrict to the lower order and apply
+induction. Otherwise use the semantic families of Section~\ref{actual}
+for these targets. The initial $Q[0]$ covers $Q_0$ by decoration and the
+lower-order theorem. Suppose $Q[n]$ covers $Q_n$. We show that $W[n]$
+covers $W_n$ for every additional lower list $C$ with its covered families.
+
+Take an actual pair from \eqref{feedback}. At $j=2$, $t$ and $r$ occur
+in the two tables by coverage, and content containment follows from
+$Z\le_1 H$. For $j\ge3$ the computed $V$ covers the decoration of $Q_n$
+by $E$. This semantic family is a compact hereditary submonoid ample at
+$j-2$, so coverage of $R_a$ applies to $B'$. Its table contains
+\[
+ (r,X,D_D(Z)),\qquad
+ X=D_{j-1}^{\,\text{decoration of }Q_n\text{ by }E}(Z)
+ \ \ni\ (t,D_E(H)).
+\]
+Indeed $(H,t)\in Q_n$ and $Z\le_{j-1}H$. Also $D_D(Z)=D_D(H)$ by lower
+equivalence. Since $H^2=H$ literally, both full tuples at $H$ are idempotent
+by Lemma~\ref{ratings}. Together with $t^2=t$ they pass all the checks.
+The resulting output covers the pair with all its requested coordinates.
+
+It follows that $A[n]$ covers $P_n$ by union and product. Lemma~\ref{generation}
+verifies the hypotheses for the lower hull theorem, so $Q[n+1]$ covers
+$Q_{n+1}$. Finally \eqref{goal} supplies $(H,t)\in Q_b$ dominating the required
+top label with $D_C(H)=D_C(x)$. Coverage of $Q[b]$ on $C$ and downward closure
+supply the exact requested entry for $(x,l)\in[P]$.
+\end{proof}
+
+\subsection{Top-level computation and the first level}
+For $k\ge1$ set $\Full_k=\Hull_k(\Lit_k)$. For $j\ge2$ the answer is
+\[
+ \boxed{\displaystyle \mathcal P_j(\alpha)=
+ \Full_j\bigl(((j,S,\Full_{j-1}))\bigr).}
+\]
+The argument is a one-entry list. The literal hull is $S_{\rm all}$ at both
+orders. Coverage therefore gives the full set of actions above each source,
+and downward closure includes all requested subsets. Soundness gives the
+converse and the ground proofs. Witnesses can be retained by saving the first
+successful constructor choices for each entry.
+
+At $j=1$ enumerate all words $w$ of length less than $|S|$. For each, compute
+$F_w=\alpha(A^*w_1A^*\cdots w_m A^*)$ for $w=w_1\cdots w_m$ by finite
+automaton reachability with the observer, using $A^*$ for $m=0$. Return
+$(\alpha w,F)$ for every $F\subseteq F_w$. These entries have finite witnesses.
+Conversely approximate a given profinite source by words of its action.
+In each approximant erase intervals between equal prefix actions until all
+prefix actions are distinct. This preserves its action and leaves a scattered
+subword of length less than $|S|$. Fix one such $w$ on a subsequence.
+Its scattered occurrence is clopen, so it holds at the source and transfers
+to every target. In each target fiber some finite word has this occurrence by
+density. This proves completeness and finishes Theorem~\ref{main}.
+
+For clarity, given two regular languages recognized by a common surjective
+morphism, inspect every pair of an accepting source action and an accepting
+target action. If no singleton star occurs for these pairs, choose a separator
+for each pair of fibers by Corollary~\ref{cover}. For each source fiber
+intersect over the target fibers, then take the union over source fibers.
+This separates the given languages. A positive decision can be turned into
+formulas by enumerating the normal forms of Lemma~\ref{normal} and checking
+regular inclusions. The direct table computation itself requires no formula
+search. Alternatively one may dovetail enumeration of separating formulas
+or finite covers with enumeration of finite ground proofs of obstructing
+stars. Theorem~\ref{main} and Corollary~\ref{cover} ensure termination.
+
+\subsection{Scope of the construction}
+The same evaluator decides finite trees directed away from the root with
+one prescribed action per vertex and comparison levels at least two on all
+edges. To see this, let $S_L$ be all true pairs of type $L$. By structural
+induction this is a compact hereditary submonoid, ample and presented at
+every order. For the action type use $\Full_k$. For a type obtained from
+$L,M$ at level $i$, the full family is exactly the decoration of $S_L$ by
+$(i,M,S_M)$ by downward truth. At desired order $k$ take the presenter for
+$S_L$ at $\max(k,i)$ and decorate it at order $k$ using the presenter for
+$S_M$ at $i-1$. Both recursive calls concern strictly smaller types.
+Encode each child by its own principal downset generated by the label of
+its subtree. By induction the resulting label is true exactly when the
+tree has joint witnesses. Query its full presenter at order one on $()$.
+
+This construction gives no rule identifying two independently chosen children
+or binding a later edge to a previously selected vertex. The result concerns
+the stated pure-order levels and freely chosen representatives. The finiteness
+proof gives no practical running-time estimate.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{local}
+C.~Barloy, M.~Cadilhac, C.~Paperman and H.~Straubing.
+\emph{The Alternation Hierarchy of First-Order Logic on Words is Decidable}.
+Local manuscript, \texttt{src/main.tex}, introduction and preliminaries.
+Used for the hierarchy and separation conventions.
+\bibitem{mp}
+R.~McNaughton and S.~Papert. \emph{Counter-Free Automata}.
+MIT Press, 1971.
+\bibitem{pw}
+J.-\'E.~Pin and P.~Weil.
+\href{https://www.irif.fr/~jep/PDF/PolV.pdf}{Polynomial closure and unambiguous product}.
+\emph{Theory of Computing Systems} \textbf{30} (1997), 383--422, Sect.~10.
+\bibitem{sch}
+M.-P.~Sch\"utzenberger. On finite monoids having only trivial subgroups.
+\emph{Information and Control} \textbf{8} (1965), 190--194.
+\bibitem{simon}
+I.~Simon. \href{https://doi.org/10.1016/0304-3975(90)90047-L}{Factorization forests of finite height}.
+\emph{Theoretical Computer Science} \textbf{72} (1990), 65--94.
+\end{thebibliography}
+\end{document}

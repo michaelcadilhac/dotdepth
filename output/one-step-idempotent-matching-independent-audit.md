@@ -1,0 +1,29 @@
+# Independent audit of idempotent matching
+
+**Verdict.** The [matching proposal](one-step-idempotent-matching.md) gives sufficient hypotheses for the same one-step construction, strictly extending the earlier finite guard. The final example rules out this particular form of matching for some quotienting lattices. It gives no undecidability conclusion.
+
+## Propagation and canonical normalization
+
+Only three uses of matching are needed. At $\varepsilon$ the sandwich is just the middle, so matching its identity value is exact. At the first insertion a shared idempotent value gives permitted witnesses $h,z$. Powering $h$ to $x=h^\omega$ preserves that value and the selected idempotent label. Matching gives $x\le_{\mathcal C}xzx$, sufficient for the unmarked replacement. Every required semantic move still satisfies $H\le_{\mathcal C}Z$, so it passes matching by multiplicativity and equality of the coordinate values.
+
+Later, match the **joint** answer with itself. Given $z\le_{P_{j-1}}h$, set $p=h^{\omega-1}$ and $y=pzx$. Both flanks $p,x$ retain the entire selected idempotent label. We have $xp=p$, $ph=x$, $xyx=y$ and $y\le_{P_{j-1}}x$. At round two, $x\le_{\mathcal C}xzx$ makes the test at $(e,s,sts)$ true for the middle $xzx$. The same data occur for $y$, giving $x\le_{\mathcal C}xyx=y$. At higher rounds lower Boolean agreement gives the gap comparison directly. The two unmarked replacements give $x\le_{P_{j-1}}y$ and then $x\le_{P_j}y$. The class of allowed descriptions must use the new syntax throughout unless the older operations are also provided.
+
+The canonical set of passing realizable idempotents is closed by compact projection. For $s^2=s$, every shared idempotent in $\Pi_s\cap\Pi_t$ is realizable by powering just its first representative. For $s^2\ne s$ there are none. Thus the nested matching expression cuts the raw operation down to exactly the canonical one. Regular expressions for the finite fibres give $\Pi_s,\Pi_t$ by continuous products and closed star. No test on an individual profinite point is required.
+
+Here the raw operation still denotes intersection with a fixed **subset of idempotents**. Only its answers on unrealizable idempotent tuples may be arbitrary. If nonidempotents were admitted too, the formula would fail already for a nontrivial finite group projection, trivial $\gamma$ and a raw operation returning ordinary intersection. The proposal's initial definition excludes this interpretation.
+
+## Strictness and effective closed star
+
+The maximum-run operations commute with truncation, and bounded triples are realized by $a^pba^mba^s$. Quotients of $L_n$ with a $c$ in the contexts are empty. Otherwise intersect $L_n$ with the truncation-$n+1$ test of the word including its contexts. At equal idempotent projections the only possible loss is a test $L_n$ at finite maximum when the middle introduces a $c$. This gives precisely the specified closed sets.
+
+Every admissible coordinate erases $c$, since each of its fibres is preserved by deleting a final $c$. For $H_n=(a^n b)^\omega$ the recorded triple is $(n,n,0)$. The middle $H_nc$ fails the sandwich by $L_n$, whereas at a subsequential limit the maximum is infinite and the sandwich passes. Every finite observer is eventually constant at its limiting images. This excludes every earlier finite guard, even if the projection is changed.
+
+For the unary part of a definable set, a least positive finite length and the least represented lengths in its residue classes generate all finite sums. If there is no positive finite length, only zero is needed. An infinite sum value in a finite product requires an infinite summand. For $k\ge1$ factors $B(p_i,m_i,s_i)$ separated and surrounded by unary totals $t_0,\dots,t_k$, the prefix and suffix are $t_0+p_1,s_k+t_k$. The maximum is the largest of these two values, all $m_i$, and all $s_i+t_i+p_{i+1}$.
+
+Protect the two end factors and one term attaining the maximum, including its gap if relevant. This protects at most four factors. Replacing the rest by dominated minimal triples and setting free gaps to zero increases no term. Between protected factors, deleting from just after the first of two equal minima through the second preserves the outgoing boundary of the second. No maximizing witness is lost, even at infinity. There are at most three stretches and at most $|P|$ remaining minima in each. Dickson's lemma gives finiteness of $P$ by splitting the infinity patterns. Its defining formula and a test for any still unlisted solution make enumeration effective. Thus $4+3|P|$ suffices, and agreement at every finite truncation defines closure in Presburger arithmetic. This proves decidability under arbitrary nesting of the proposed operations.
+
+## Scope of the obstruction
+
+A rule between the necessary and sufficient comparisons must give the exact sandwich when queried on $Y=HzH$, since $HYH=Y$ and the data change to $(e,s,sts)$. This reduction preserves the stipulated expression operations.
+
+For the last lattice, deleting a $c$ cannot create a violation of any generating quotient. Every admissible coordinate therefore erases $c$. The proposed $Z_n$ erases to $H$ and its internal $c$ violates $K_n$. For fixed $k<n$ take $m!>n$, $w_m=ba^{m!}$, $H_m=w_m^{m!}$ and $Z_{n,m}=ba^nc a^{m!-n}w_m^{m!-1}$. The erased blocks in the two context tests are $H_m$ and $H_m^3$. They need not be equal, but both end in at least $k+1$ letters $a$, giving the same relevant suffix at every $c$ of the right context. The new $c$ sees $ba^n$ and passes $K_k$. Passing first to the limit in $m$ and then along a convergent subsequence in $n$ proves agreement on every fixed generating quotient. The projected value never changes and the finite images eventually agree with the limit. This excludes even a noneffective rule on the specified triple, without excluding algorithms that retain other information.

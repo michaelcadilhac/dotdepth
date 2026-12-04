@@ -1,0 +1,227 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{algorithm,algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Staged comparison certificates for Sigma j},
+            pdfsubject={Algorithm and verifier for directed monoid-fiber comparison}}
+
+\newcommand{\Cut}{\operatorname{Cut}}
+\newcommand{\Pairs}{\operatorname{Pairs}}
+\newcommand{\Verify}{\textsc{Verify}}
+\newcommand{\cell}{\mathcal C}
+
+\begin{document}
+\begin{center}
+  \Large\bfseries Staged comparison certificates for \(\Sigma_j[<]\)
+\end{center}
+
+Let \(j\geq 1\) and let \(\alpha:A^*\twoheadrightarrow M\) be a morphism
+onto a finite monoid, given by its multiplication table and the images of
+the letters. Write \(u\leq_i v\) if every \(\Sigma_i[<]\) language whose
+clopen extension contains the profinite word \(u\) also contains \(v\).
+The directed graph sought is
+\[
+  P_j=\Pairs_j(\alpha)=\{(s,t)\in M^2:
+    \text{no \(\Sigma_j[<]\) language separates \(\alpha^{-1}(s)\)
+    from \(\alpha^{-1}(t)\)}\}.
+\]
+A separator contains the entire first fiber and is disjoint from the second.
+Equivalently, \((s,t)\in P_j\) if a pair \(u\leq_j v\) realizes the two
+specified images. This equivalence follows by compactness and closure under
+finite unions and intersections.
+
+\begin{algorithm}[H]
+\caption{Search for the directed \(\Sigma_j[<]\) pair graph}\label{alg:search}
+\begin{algorithmic}[1]
+\Require \(j\geq 1\) and a finite monoid presentation \(\alpha:A^*\twoheadrightarrow M\)
+\Ensure If the search returns, the result is \(\Pairs_j(\alpha)\)
+\Procedure{FindPairs}{$j,\alpha$}
+  \State \(L\gets\{(s,s):s\in M\}\), \quad \(U\gets M^2\)
+  \For{\(n=0,1,2,\ldots\)}
+    \ForAll{certificate descriptions \(D\) of encoding length \(n\)}
+      \If{\(\Call{Verify}{j,\alpha,D}\) accepts}
+        \State Add to \(L\) the image pair of every verified level-\(j\) comparison in \(D\)
+      \EndIf
+    \EndFor
+    \ForAll{\(\Sigma_j[<]\) sentences \(\varphi\) of encoding length \(n\)}
+      \State Construct the finite automaton for \(K=L(\varphi)\)
+      \ForAll{\((s,t)\in U\)}
+        \If{\(\alpha^{-1}(s)\subseteq K\) and \(K\cap\alpha^{-1}(t)=\varnothing\)}
+          \State \(U\gets U\setminus\{(s,t)\}\)
+        \EndIf
+      \EndFor
+    \EndFor
+    \If{\(L=U\)} \State \Return \(L\) \EndIf
+  \EndFor
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Certificate descriptions.}
+A description is a finite derivation of facts about named words. It records
+their \(\alpha\)-images, the equations used to construct them, and directed
+comparisons. \(\Verify\) checks each derivation step. It checks fresh staged
+tuples by Algorithm~\ref{alg:tape}, checks finite ground derivations by the
+\href{sigma4-exact-equation-register-kernel.md}{named-word rules}, and computes
+the images of products and powers in \(M\). The comparison rules include
+reflexivity, weakening, transitivity through the same named word, preservation
+by product and \(\omega\)-power, and polynomial insertion
+\(w\leq_i u\Rightarrow u^\omega\leq_{i+1}u^\omega w u^\omega\).
+Literal equation steps and agreements on first-order tests are checked as
+different facts. Independent bindings have disjoint names. A name reused in
+several comparisons always denotes the same word.
+
+\paragraph{Instantiation at \(j=4\).}
+Enumerate \(\Sigma_4[<]\) separators and read level-four conclusions. The
+insertion at this level uses \(w\leq_3 u\). If a certificate also gives
+\(u\leq_4 v_1\) and \(u\leq_4 v_2\) at that same \(u\), its level-four
+conclusion is \(u^\omega\leq_4 v_1^\omega w v_2^\omega\), by product and
+transitivity. All three premises must be verified on one assignment.
+
+\clearpage
+\section*{Verifying a staged tuple}
+
+A staged tuple starts from one nonempty finite tape. Each automatic address
+map reads its input tape and a fixed tuple of digit tracks of equal length.
+It emits one letter or no letter per address. The output order compares whole
+tracks in priority order, then digits from left to right within each track.
+The output can itself be the next tape. A finite acyclic circuit of these
+maps can be written as a chain by carrying a tagged record of prior outputs.
+Regular guards describe the admissible tapes and each comparison's valid
+interval annotations. The output claims name the words and images used in
+the surrounding derivation.
+
+For costs \(f,g\) on a regular guarded domain, write \(f\preceq g\) if
+\(f\leq\rho\circ g\) there for some nondecreasing correction \(\rho\) that is
+finite on finite values and takes \(\infty\) to \(\infty\). Thus divergence
+of \(f\) on the domain implies divergence of \(g\). Write \(f\approx g\)
+for mutual domination, which preserves boundedness and divergence.
+Here \(c_i(I,J)\) credits the ordered comparison of intervals \(I,J\) at
+level \(i\). For an emitting position \(p\) in \(I\), write \(I_{<p},I_{>p}\)
+for the two strict residual intervals, and use the same notation in \(J\).
+The cost of a cut and response is aggregated as
+\[
+  \Cut_i(I,J)=\inf_{p\in I}\ \sup_{\substack{q\in J\\\ell(p)=\ell(q)}}
+  \min\bigl(c_i(I_{<p},J_{<q}),c_i(I_{>p},J_{>q})\bigr).
+\]
+The extrema range over emitting positions. Use \(\inf\varnothing=\infty\)
+and \(\sup\varnothing=0\). A missing response or residual comparison outside
+the admitted domain has cost zero.
+
+\begin{algorithm}[H]
+\caption{Verification of one staged tuple}\label{alg:tape}
+\begin{algorithmic}[1]
+\Require A staged circuit, named roles and images, guards, and regular costs for the credits
+\Ensure Accept only if all root comparisons have one simultaneous realization
+\Procedure{VerifyTape}{$j,\alpha,D$}
+  \State Check the circuit, address domains and named roles for well-formedness
+  \ForAll{stages and levels \(1\leq i\leq j\)}
+    \State Verify \(c_i(I,J)\preceq\Cut_i(I,J)\) on the stage's guarded domain
+    \If{\(i>1\)}
+      \State Verify \(c_i(I,J)\preceq c_{i-1}(J,I)\) on the same domain
+    \EndIf
+    \State Record each claimed whole-word comparison's root credit at its stage
+  \EndFor
+  \State Build the regular cells for all guards and specified finite images
+  \ForAll{boundaries \(y=F(x)\), in reverse stage order}
+    \State Pull the downstream cells back along \(F\) and intersect the local cells
+    \ForAll{outstanding costs \(c\) on \(y\)}
+      \State Replace \(c\) by \(\Call{PullCost}{F,c}\) on \(x\)
+    \EndFor
+  \EndFor
+  \State In the joint base cell \(\cell\), test unboundedness of the minimum of all costs
+  \State \Return acceptance exactly when the joint test and every check succeed
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+Each domination check is a regular-cost decision on the indicated tape,
+using the
+\href{https://lmcs.episciences.org/1221}{regular-cost decision procedures}.
+It is checked on the whole stage guard, including tapes outside the
+range of the preceding map.
+Regular cells pull back by finite observer computation in address order.
+If the tuple has no comparison obligations, the final check is nonemptiness
+of the joint cell. In terminal outputs that emit blocks from a verified
+library, a matching event instead uses an already verified comparison of
+its two actual blocks at level \(i\). An internal cut uses that block's game,
+with its two residuals composed with the matching exterior intervals. The
+library's joint binding and its reuse constraints are checked in the derivation.
+
+\clearpage
+\section*{Pulling back regular costs}
+
+For a fixed automatic address map \(F\) and any regular output cost \(c\), the
+\href{sigma4-staged-regular-pullback.md}{pullback theorem} constructs a regular
+cost \(g\) with \(g(w)\approx c(F(w))\), including synchronous parameters.
+Uniform corrections preserve divergence of the finite minimum of root costs
+when the pullback is iterated through the circuit.
+
+\begin{algorithm}[H]
+\caption{Effective pullback of a regular cost}\label{alg:pull}
+\begin{algorithmic}[1]
+\Require A track-major automatic address map \(F\) and a regular cost \(c\) on its outputs
+\Ensure A regular cost on input tapes equivalent to \(c\circ F\) under \(\approx\)
+\Procedure{PullCost}{$F,c$}
+  \State Convert \(c\) to an equivalent simple \(B\)-automaton
+  \If{\(F\) has no digit tracks} \State \Return the cost of its finite observation \EndIf
+  \State Build first-track node summaries for runs of the automaton
+  \ForAll{summaries \(s\)}
+    \State Pull back the local run cost restricted to \(s\), using the remaining tracks
+  \EndFor
+  \State Build the finite tape game that checks summary composition and leaf costs
+  \State Take the maximum of the leaf cost and the greatest branching cost of a reset segment
+  \State Convert the play cost to a history-deterministic hierarchical \(B\)-monitor
+  \State \Return the infimum over positional tables of the supremum over consistent plays
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Summary game.}
+Each summary records run boundary states and, for each counter, whether it
+resets and whether its first and last segments contain increments. At the
+root the states must be initial and accepting. The minimizing player
+announces all child summaries before the maximizing player selects a
+child. Adjacent children join their boundary segments at
+the seam. At a leaf, the selected outer digit word is a synchronous
+parameter in the recursive call. If its restricted run does not exist, the
+leaf cost is \(\infty\). Failed checks also cost \(\infty\).
+
+The payoff is the maximum of the leaf cost and the branching count, measured
+after play by following one counter segment across the joined boundaries.
+For a consistent tree of degree at most \(d\), let \(L\) be the worst local
+cost and \(B\) the worst branching count. The run assembled by choosing the
+least-cost local completions has cost \(M\) with
+\(\max(L,B)\leq M\leq Ld^B\). This gives uniform corrections for the two
+costs. The \href{sigma4-staged-pullback-independent-audit.md}{finite-game proof}
+shows that positional tables for the monitored game suffice up to uniform
+correction. Min resolves the monitor transitions. The final line builds a
+cost-MSO formula over these tables and the consistent plays. Rejected plays
+cost \(\infty\). Accepted plays are measured by the maximum number of
+increments in a reset-free segment. The formula yields an effective regular
+cost for further pullback.
+
+\paragraph{Soundness and stopping.}
+Unboundedness of the joint minimum gives one sequence of base tapes along
+which every root credit diverges. The cut and switch checks imply transfer
+of each fixed-rank test, by the interval game induction. A joint profinite
+limit realizes the comparisons and finite actions together. The derivation
+rules preserve these facts. Thus throughout Algorithm~\ref{alg:search},
+\[
+                         L\subseteq P_j\subseteq U.
+\]
+Every separable pair eventually leaves \(U\), and equality \(L=U\)
+certifies the answer. Termination for a given input is equivalent to every
+pair in \(P_j\) having a certificate in the search. The general existence
+of such certificates remains open for the \(\Sigma_4[<]\) target and for
+the proposed extension through the hierarchy.
+
+\paragraph{Further detail.}
+The \href{sigma4-staged-address-search.md}{staged address construction}
+gives the full certificate examples and the extraction question. The
+\href{sigma4-scalar-interface-compression.md}{scalar interface reductions}
+can reduce the number of shared premises under their loop hypotheses.
+The verifier still permits two upper comparisons at a common word.
+
+\end{document}

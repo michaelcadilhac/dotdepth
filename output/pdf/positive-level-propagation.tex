@@ -1,0 +1,810 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.02in,headheight=15pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,newtxtext,newtxmath,microtype}
+\usepackage[scaled=.95]{sourcesanspro}
+\usepackage{xcolor,fancyhdr,titlesec,enumitem}
+\definecolor{ink}{HTML}{16364B}
+\definecolor{teal}{HTML}{00665F}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={One step of polynomial closure}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}One step of polynomial closure}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{1.75ex plus .4ex}{.8ex}
+\linespread{1.055}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\parindent}{1.25em}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[R]{\sffamily\small\color{ink}\thepage}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\sffamily\bfseries\color{ink}#1.}\enspace}
+\newcommand{\cost}{\operatorname{cost}}
+\setlist{leftmargin=1.6em,itemsep=2pt,topsep=4pt}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\newtheoremstyle{result}{8pt}{6pt}{}{}{\sffamily\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathcal C}
+\newcommand{\G}{\mathcal G}
+\newcommand{\W}{\widehat{A^*}}
+\newcommand{\Pol}{\operatorname{Pol}}
+\newcommand{\Bool}{\operatorname{Bool}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Wi}{\mathcal W}
+\newcommand{\LL}{\operatorname{Lim}}
+\newcommand{\ch}{\mathsf{ch}}
+\newcommand{\dm}{\widehat\mu}
+\newcommand{\dg}{\widehat\gamma}
+\newcommand{\tr}[1]{\pi(\LL(#1))}
+
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{25}{28}\selectfont
+One step of polynomial closure\par}
+\medskip
+\noindent
+We want to decide separation for $\Wi=\Pol(\V)$ and repeat the step
+at $\Bool(\Wi)$, the closure of $\Wi$ under finite unions, finite
+intersections and complement. We keep track of \emph{which comparisons have the same first
+profinite word}. Sections~1--9 treat the case where each comparison
+preserves the recorded tuple. Sections~10--12 explain how to recover
+the information needed when a comparison can change that tuple.
+
+\section{Two comparisons with the same first word}
+Fix a finite alphabet $A$. As in the manuscript, $\W$ is the monoid of
+profinite words and $\dm$ extends a morphism $\mu:A^*\to M$ into a finite
+monoid. Write $\LL(X)$ for the limits of all convergent sequences in $X$.
+A set is \emph{closed} if it contains these limits.
+
+For every $X\subseteq\W$, $\LL(X)$ is closed. Indeed, list the morphisms
+from $A^*$ to finite monoids up to renaming elements. There are countably
+many, each specified by finite tables and the images of the letters.
+If $x_n\in\LL(X)$ tends to $x$, choose $y_n\in X$ agreeing with $x_n$
+under the first $n$ morphisms. Such a $y_n$ exists by convergence to
+$x_n$. Then $y_n$ tends to $x$, proving $x\in\LL(X)$.
+
+\lead{Membership at a limit}
+If $K=\mu^{-1}(F)$ is a regular language and $u\in\W$, then
+\[
+ u\in\LL(K)\quad\Longleftrightarrow\quad\dm(u)\in F.
+\]
+Indeed, along any sequence of finite words converging to $u$, the images
+are eventually $\dm(u)$. If a sequence in $K$ converges to $u$, this
+image lies in $F$. Conversely, if it lies in $F$, every sequence of
+finite words converging to $u$ is eventually in $K$.
+
+For any class $\D$ of regular languages and $u,v\in\W$, put
+\[
+ u\le_\D v \quad\Longleftrightarrow\quad
+ \forall K\in\D\ \bigl(u\in\LL(K)\ \Rightarrow\ v\in\LL(K)\bigr).
+\]
+\lead{Recording several comparisons}
+We call $\V$ a \emph{quotienting lattice} if it contains $\emptyset,A^*$
+and is closed under finite unions, finite intersections and left and right
+quotients by words. Let $\V$ be such a class of regular languages.
+
+Fix $\mu:A^*\to M$ with $M$ finite. Given $s,r\in M$, we may seek $u,v\in\W$ with
+$\dm(u)=s$, $u\le_{\Wi}v$ and $\dm(v)=r$. Doing this a second time
+with $r'$ in place of $r$ might give a different first word.
+Instead, for $F\subseteq M$ use the record $(s,F)$ at $u$ to require
+\[
+ \dm(u)=s,\qquad
+ \forall r\in F\ \exists v_r\in\W\
+     \bigl(u\le_{\Wi}v_r\ \land\ \dm(v_r)=r\bigr).
+\]
+The words $v_r$ may differ. All the comparisons start at the same $u$.
+Thus $(s,F)\le(t,G)$ means $s=t$ and $F\subseteq G$, with the stronger
+requirement on the right.
+
+\lead{Replacing a factor}
+For any class $\D$ closed under quotients by words, $u\le_\D v$ implies
+$xuy\le_\D xvy$ for $x,y\in\W$. Indeed, given $K\in\D$ recognized by
+$\alpha$, choose finite words $p,q$ having the images of $x,y$ under
+$\widehat\alpha$. Such words occur in sequences converging to $x,y$.
+Then $xuy\in\LL(K)$ means $u\in\LL(\{t\in A^*:ptq\in K\})$.
+Indeed the membership of $ptq$ in $K$ depends only on $\alpha(t)$,
+and $\widehat\alpha(xuy)=\alpha(p)\widehat\alpha(u)\alpha(q)$. This quotient
+belongs to $\D$, so the same holds with $v$ in place of $u$.
+Hence $xvy\in\LL(K)$.
+
+\newpage
+\section{Inserting a word between two copies}
+Suppose $H,z\in\W$, $H^2=H$ and $H\le_\V HzH$. We show that
+\[
+                       H\le_{\Pol(\V)} HzH.
+\]
+In other words, for each $K\in\Pol(\V)$ with $H\in\LL(K)$ we must prove
+$HzH\in\LL(K)$. By definition $K$ is a finite union of languages
+\[
+       L=K_0 a_1 K_1\cdots a_m K_m,\qquad
+       K_i\in\V,\quad a_i\in A,\quad m\ge0.
+\]
+Here $x\in L$ means $x=x_0a_1x_1\cdots a_mx_m$ with $x_i\in K_i$.
+Choose one such $L$ with $H\in\LL(L)$. Such an $L$ exists since a sequence in $K$
+converging to $H$ has infinitely many terms in one member of the union.
+If $H=\eps$, then $\eps\in L$ by Section~1, so $m=0$ and $H\le_\V HzH$ already gives
+$HzH\in\LL(L)$.
+
+\lead{Working with finite words}
+Take a single morphism $\alpha$ into a finite monoid recognizing $L$,
+all the $K_i$ and $\{\eps\}$, by taking the product of their recognizing
+morphisms. Choose finite words $h,w$ with
+$\alpha(h)=\widehat\alpha(H)$ and $\alpha(w)=\widehat\alpha(z)$.
+Such words occur in sequences converging to $H,z$. Since $H\ne\eps$,
+we have $h\ne\eps$. Also $\alpha(h)$ is idempotent, so $h^{m+3}$ has
+the same image as $H$ and belongs to $L$. Choose a factorization
+\[
+               h^{m+3}=x_0 a_1 x_1\cdots a_m x_m,\qquad x_i\in K_i.
+\]
+At most $m$ copies of $h$ contain one of the $m$ displayed occurrences
+of letters. Of the $m+1$ copies strictly between the first and last,
+at least one therefore lies entirely in a single $x_j$. Write
+$x_j=p h q$ at that copy.
+
+The language $T=\{t\in A^*:ptq\in K_j\}$ belongs to $\V$ by quotient
+closure. It is recognized by $\alpha$, since $\alpha(ptq)$ is determined
+by $\alpha(t)$. Thus $h\in T$ implies $H\in\LL(T)$, and $H\le_\V HzH$
+gives $HzH\in\LL(T)$. As $\alpha(hwh)=\widehat\alpha(HzH)$, we get
+$phwhq\in K_j$. Replacing the chosen copy of $h$ by $hwh$ therefore
+leaves the word in $L$. If the chosen copy was number $i$, the
+result is $h^i w h^{m+4-i}$. Its image is
+$\alpha(h)\alpha(w)\alpha(h)=\widehat\alpha(HzH)$ by idempotence.
+This proves $HzH\in\LL(L)\subseteq\LL(K)$.
+
+\lead{Using both comparisons}
+If $H$ satisfies $(s,\{r,r'\})$ with witnesses $v_r,v_{r'}$, then
+\[
+ H\le_{\Wi}HzH\le_{\Wi}v_r z v_{r'}.
+\]
+For the second inequality use Section~1 twice. Indeed $\Wi$ is closed
+under quotients. To remove an initial letter from a product $L$ as above,
+either remove it from $K_0$ by a quotient or, if $\eps\in K_0$ and
+$m\ge1$ and the letter is $a_1$, keep the suffix starting at $K_1$
+(just $K_1$ if $m=1$). Take the union of the applicable
+cases. The right end is symmetric and one iterates for longer words.
+Thus we have obtained the image $r\,\dm(z)\,r'$ from that same $H$.
+
+\newpage
+\section{Starting with the first positive class}
+Let $\C$ be a quotienting lattice of regular languages, and put
+$P=\Pol(\C)$. In particular $\C\subseteq P$, using products with
+no displayed letters. By Section~2, for $H^2=H$ we have
+\[
+         H\le_\C HzH\quad\Longleftrightarrow\quad H\le_P HzH.
+\]
+The forward direction uses Section~2 with $\V=\C$, and the reverse
+uses $\C\subseteq P$. Moreover $\Pol(P)=P$. Expanding each factor
+from $P$ into a finite union of products over $\C$ and distributing
+concatenation over the unions gives products over $\C$ again. Hence we
+may start at $P$ itself and obtain the same first and later positive
+classes. This lets us use languages in $P$ to distinguish words from
+the outset.
+
+\lead{Closure properties of $P$}
+It is a quotienting lattice. Section~2 gives closure under quotients,
+and only intersection needs explanation. To intersect two products,
+consider the possible relative orders of their two lists of displayed
+letters, allowing occurrences from opposite lists to coincide when the
+letters agree. There are finitely many orders. In a word witnessing one
+order, the combined list cuts the word into factors, possibly empty.
+
+Replace each such factor $u$ by any word satisfying all the conditions
+\[
+             xuy\in K\ \Longrightarrow\ xvy\in K
+             \qquad(x,y\in A^*)
+\]
+on the replacement $v$, for each language $K$ occurring between or
+outside the displayed letters of either original product. This is a
+finite intersection of quotients of these languages, since for each $K$
+only the two context images under a recognizing morphism matter. It
+belongs to $\C$ and contains $u$. Each replacement preserves both
+factorizations, even after the other replacements, since all contexts
+were allowed. We get a product over $\C$ contained in the intersection.
+Only finitely many such products arise, by the finite choices of orders
+and of sets of quotients. Their union covers the intersection. Distribute
+over finite unions to finish.
+
+\lead{Which values of the first word are possible?}
+Choose morphisms $\nu:A^*\to N_\nu$ into finite
+monoids such that each fibre $\nu^{-1}(n)=\{w:\nu(w)=n\}$ belongs to $P$.
+In addition to the image in $M$ keep the tuple
+\[
+ \pi(u)=(\widehat\nu(u))_\nu,\qquad Q=\{\pi(u):u\in\W\}.
+\]
+The monoid $Q$ may be infinite. Multiply tuples coordinatewise. A sequence
+converges if every coordinate is eventually constant, and its limit
+consists of these eventual values. Indeed, choose a profinite word for
+each tuple and take a convergent subsequence of the words, as in the
+manuscript. Its limit realizes the limiting tuple. The proof in Section~1 that
+$\LL(X)$ is closed applies also to sets of tuples, using just the chosen
+coordinates. Since all the fibres
+belong to $P$, $u\le_P v$ implies $\pi(u)=\pi(v)$.
+
+\lead{Products along paths}
+For a regular language $K$ write $[K]_\pi=\{\pi(u):u\in\LL(K)\}$.
+For example the possible tuples at image $s$ are $[\mu^{-1}(s)]_\pi$.
+To obtain $[K]_\pi$ put $\{\pi(a)\}$ on each edge reading $a$ in an
+automaton for $K$. Take products along accepting paths and then limits.
+Every sequence of words in $K$ converging to $u$ gives products converging
+to $\pi(u)$. Conversely, if the products converge, take a convergent
+subsequence of the corresponding words of $K$. Its limit has that tuple.
+
+Use the same operation on a finite directed graph whose edges carry
+previously constructed subsets of $Q$. An accepting path goes from a
+designated initial vertex to a designated final vertex. On each traversal
+of an edge choose a value independently from its set and multiply the
+values in order. An empty path at a vertex both initial and final gives
+$1_Q$. Take all limits of these products over finite accepting paths.
+Constant sequences include the finite products themselves. For instance,
+at a single initial and final vertex with a loop carrying $X$, one gets
+all limits of products of any finite number of elements of $X$.
+
+\newpage
+\section{Which middle words can we insert?}
+Let $X,Y$ be closed subsets of $Q$. Think of $X$ as possible values of
+the first word $H$ and $Y$ as possible values of the middle word $w$.
+We keep two kinds of information about a word. Besides its tuple in $Q$
+we use a morphism $\gamma:A^*\to S$ into a finite monoid. The tuple
+need not determine the finite image, or conversely.
+
+\lead{What has to survive}
+Fix $s,t\in S$ with $s^2=s$. Consider pairs $H,w\in\W$ with
+\[
+ H^2=H,\qquad \dg(H)=s,\quad\dg(w)=t,\qquad
+ e=\pi(H)\in X,\quad q=\pi(w)\in Y.
+\]
+If $H\le_P w$, we can use $w$ in the middle, since
+$H=HHH\le_P HwH$ by Section~1. For the construction of Section~2
+the last comparison alone suffices. It may hold even when the first
+fails. For example, take $\C=\{\emptyset,A^*\}$, $H=a^\omega$
+and $w=\eps$. Then $HwH=H$, but $A^*aA^*\in P$ distinguishes $H$
+from $\eps$.
+
+\lead{Matching two sets of values}
+Require an operation returning a closed subset of $X$ with these two
+guarantees.
+\begin{enumerate}
+\item \emph{Keep necessary insertions.} Include $e$ for every pair
+above with $H\le_P w$.
+\item \emph{Allow only safe insertions.} Each returned $e$ is idempotent.
+There must be a $q\in Y$ such that \emph{every} pair above with these
+values $e,q$ satisfies $H\le_P HwH$.
+\end{enumerate}
+The second guarantee lets us use representatives that already meet
+other requirements. The operation returns only first values. It need
+not exhibit the words or the choices of $q$.
+
+In the first guarantee $e=q$ by Section~3. In the second, for a pair
+that actually occurs, $H\le_P HwH$ gives $e=eqe$,
+which need not force $e=q$. The middle has finite image $t$ but the
+word compared with $H$ has image $sts$.
+
+\lead{When the middle is already chosen}
+Require the same operation also with $Y=X$ and $q=e$ imposed in
+\emph{both} guarantees. Call this the shared-value case. For instance,
+an earlier comparison $z\le_P h$ gives $\pi(z)=\pi(h)$ by Section~3.
+The two words may already carry other requirements. We cannot replace
+$z$ by a new partner of some other value. In the independent case
+we may choose $q$ freely, even if the input sets happen to coincide.
+
+Both versions must satisfy the guarantees for arbitrary closed inputs.
+A value in an input set need not occur at the prescribed finite image.
+In the second guarantee the universal assertion then concerns only the
+pairs that actually exist. In particular, when the sets come from words
+of the indicated images we can use those very words.
+
+\lead{Effective matching}
+Represent $\{\pi(w)\}$ by $w\in A^*$. Require finite descriptions of
+closed sets of tuples on which we can perform the graph operation of
+Section~3 and both versions of matching, and decide emptiness. A graph
+with no accepting path gives $\emptyset$. Parallel edges give finite
+unions and consecutive edges give products, since a limit of products
+of two closed sets is a product of limits by taking subsequences.
+We call this \emph{effective matching} for $P$. It does not require
+enumerating $Q$. If $A$ varies, require $\gamma$ computable from $A$
+and the algorithms uniform in $A$.
+
+\newpage
+\section{What a single computation must preserve}
+\lead{Records and products}
+Fix any $\mu:A^*\to M$ into a finite monoid with $\gamma$ as a
+coordinate, recognizing $\{\eps\}$ and every $\{a\}$ for $a\in A$.
+One can take the product of $\gamma$, morphisms recognizing these
+singletons and any further morphisms of interest. Keep this $\mu$
+throughout each computation.
+For the records of Section~1 use the product
+\[
+ (s,F)(t,G)=(st,FG),\quad FG=\{fg:f\in F,g\in G\}.
+\]
+The unit is $(1_M,\{1_M\})$. Indeed, if two words satisfy these records,
+their product satisfies $(st,FG)$. For each $fg$ concatenate the witnesses
+for $f,g$ and apply the replacement rule of Section~1 twice.
+
+If we need an earlier comparison from $z$ to a word satisfying $(s,F)$,
+the requirement at $z$ is
+\[
+ \exists u\in\W\ \bigl(z\le_{\mathcal D}u\ \land\
+                 \text{$u$ satisfies $(s,F)$}\bigr).
+\]
+Here $\mathcal D$ is the class used for that comparison. Thus an image
+in a target set can itself be replaced by a whole record. When the targets
+are ordered, we include with each target $r$ all weaker ones $r'\le r$.
+For example, a word satisfying $(s,F)$ satisfies $(s,F')$ for every
+$F'\subseteq F$.
+To multiply such sets take all pairwise products and include everything
+below them.
+
+\lead{Rows of witnesses}
+The operation will work for any finite ordered monoid $L$ of records
+with a morphism $d:L\to M$ such that $p\le q$ implies $d(p)=d(q)$.
+In the example $d(s,F)=s$. A system of rows $B=(B_t)_{t\in L}$
+consists of closed sets $B_t\subseteq\dm^{-1}(d(t))$ of profinite words,
+with $\eps\in B_{1_L}$. The row says which first words have been obtained
+for that record. For sets of words write $XY=\{xy:x\in X,y\in Y\}$.
+We say that $B$
+\begin{itemize}
+\item \emph{admits cuts} if $vw\in B_t$ implies there exist $p,q\in L$
+with $t\le pq$, $v\in B_p$ and $w\in B_q$,
+\item is \emph{closed under products} if $B_pB_q\subseteq B_{pq}$,
+and \emph{under weakening} if $p\le q$ implies $B_q\subseteq B_p$.
+\end{itemize}
+These conditions are imposed only where stated. If a system is closed
+under products and $h\in B_t$ with $t^2=t$, then $h^\omega\in B_t$ by
+taking limits of powers. This matters because $\pi(h)^2=\pi(h)$ need
+not imply $h^2=h$. Powering in this situation keeps both the record
+and the projected value. Thus, in a system closed under products, a row
+at an idempotent record that supplies $h$ of idempotent value also
+supplies an actual idempotent word $H$ as used in Section~4.
+
+\newpage
+\section{One step of polynomial closure}
+Start with $\V=P$. Step $i$, numbered from $1$, introduces
+$\mathcal P_i=\Pol(\V)$ and makes $\Bool(\mathcal P_i)$ the next $\V$.
+Thus $\mathcal P_1=P$ and $\mathcal P_2=\Pol(\Bool(P))$.
+
+\lead{The input and output of a program after $k$ steps}
+For two systems of rows $B,U$ over $L$ write $B\subseteq U$ if
+$B_t\subseteq U_t$ for every $t$. A program \emph{describes $B$ within $U$} if $B\subseteq U$ and it meets the guarantee below on every allowed input. Require $U$ to be closed under
+products and weakening. The program takes a record $t\in L$ and a list
+of $m\ge0$ additional comparisons from one word. For each $a=1,\ldots,m$
+supply
+\begin{itemize}
+\item an index $1\le i_a\le k$, a finite ordered monoid $N_a$ with a morphism
+$d_a:N_a\to M$ as in Section~5, and a target record $r_a\in N_a$,
+\item a program after $i_a-1$ steps describing $R_a$ within $S_a$
+on $N_a$. Thus $R_a\subseteq S_a$ and $S_a$ is closed under products
+and weakening. Require $R_a$ to admit cuts and be closed under products.
+\end{itemize}
+All systems of rows satisfy the definition in Section~5.
+This recursion starts at $k=0$, where the list must be empty. The earlier
+step number limits the comparisons that the target program must accept
+as inputs. Comparisons already recorded in $r_a$ can be from later steps.
+
+For these fixed inputs write $\mathbf R=(R_1,\ldots,R_m)$ and set
+\[
+ R_{a,\ge r}=\bigcup_{p\ge r}(R_a)_p,\qquad
+ T(B,\mathbf R)=\{\pi(u):u\in B_t,\ \
+   \forall a\ \exists v_a\in R_{a,\ge r_a}\ (u\le_{\mathcal P_{i_a}}v_a)\}.
+\]
+The program must terminate and return a finite construction of Sections~3 and~4
+for a set $X$ satisfying, with $\mathbf S=(S_1,\ldots,S_m)$,
+\[
+          \boxed{T(B,\mathbf R)\subseteq X\subseteq T(U,\mathbf S).}
+\]
+Thus every required value occurs, and each returned value has a single
+permitted first witness for the entire list. The rows specify the guarantee.
+Only finite data and programs are inputs.
+
+\lead{Forming closed products}
+Given such a program with $B$ admitting cuts, construct code for a program
+at the same step describing $[B]$ within $U$, where
+\[
+ [B]_t=\LL\Bigl(\bigcup_{n\ge0}\ \
+ \bigcup_{\substack{t_1,\ldots,t_n\in L\\t_1\cdots t_n=t}}
+ B_{t_1}\cdots B_{t_n}\Bigr).
+\]
+The empty product contributes $\{\eps\}$ at $1_L$. We have $[B]_t\subseteq U_t$
+since $B\subseteq U$ and $U$ is closed under products and limits.
+This operation must
+work uniformly for all $\mu,L,d$ of Section~5.
+
+\lead{Covering}
+Given regular $K,L_1,\ldots,L_m$ with $m\ge1$, $\Wi$-covering asks whether there are
+finitely many $C_j\in\Wi$ with $K\subseteq\bigcup_j C_j$ and, for each
+$j$, some $i$ with $C_j\cap L_i=\emptyset$. For $m=1$ this is separation
+since $\Wi$ is closed under finite unions.
+
+\begin{theorem}[One-step propagation]\label{thm:propagation}
+Suppose $P$ admits effective matching. After $k$ steps let $\V$ be
+the current class and $\Wi=\Pol(\V)$. Given the effective matching data
+of Section~4, $k$ and the operation of forming closed products after $k$
+steps, one can construct the same operation after $k+1$ steps,
+decide $\Wi$-covering and separation, and compute the sets in
+\eqref{eq:exact} below. The class $\Wi$ is a quotienting lattice.
+\end{theorem}
+
+\newpage
+\section{From the computed values to covering}
+For each $\mu$ as in Section~5, $s\in M$ and $F\subseteq M$, the sets
+in Theorem~\ref{thm:propagation} are given by finite constructions of
+Sections~3 and~4 and have the exact values
+\begin{equation}\label{eq:exact}
+ \{\pi(u):\dm(u)=s,\quad
+   \forall r\in F\ \exists v_r\in\W\
+   (u\le_{\Wi}v_r\ \land\ \dm(v_r)=r)\}.
+\end{equation}
+To interpret this formula take $M$ with the trivial order and $d$ the
+identity. Take both source rows at $s$ to be $\dm^{-1}(s)$, and both
+target rows at each $r$ to be $\dm^{-1}(r)$. With one comparison at
+step $k+1$ for each $r\in F$, the two bounds of Section~6 coincide.
+No program for these rows is assumed as input.
+
+\lead{Why the formula decides covering}
+Choose $\mu$ also recognizing $K=\mu^{-1}(E)$ and $L_i=\mu^{-1}(E_i)$.
+Covering fails exactly when \eqref{eq:exact} is nonempty for some $s\in E$
+and $F=\{r_1,\ldots,r_m\}$ with $r_i\in E_i$. Equivalently, there is a
+$u\in\LL(K)$ with a $v_i\in\LL(L_i)$ satisfying $u\le_\Wi v_i$ for each
+$i$. Repeated images can use the same witness. In any proposed cover
+some $\LL(C_j)$ contains $u$, hence every $v_i$. This contradicts the
+required disjointness. Here $\LL$ preserves finite unions, intersections
+and complements of regular languages by recognition with a common finite
+morphism.
+
+Conversely, if there is no such $u$, then for each $u\in\LL(K)$ some
+$\LL(L_i)$ has no $v$ with $u\le_\Wi v$. It is therefore covered by the
+complements of $\LL(C)$ over all $C\in\Wi$ with $u\in\LL(C)$.
+Take finitely many and intersect their $C$'s to obtain one language in
+$\Wi$ disjoint from $L_i$ whose limits contain $u$. Finitely many of these
+languages cover $K$. Both finite selections use the same fact. If countably
+many sets $\LL(J_n)$ for regular $J_n$ cover $\LL(L)$ for regular $L$
+but no finite initial list suffices, choose $x_n\in\LL(L)$ outside the
+first $n$ sets. A convergent subsequence has its limit in $\LL(L)$ and
+outside every $\LL(J_n)$, a contradiction. Regular languages are countable
+since finite automata have finite descriptions.
+
+\lead{Starting the operation}
+At $k=0$ the answer $X_\ell$ at $\ell\in L$ satisfies
+$\pi(B_\ell)\subseteq X_\ell\subseteq\pi(U_\ell)$. Use the graph on
+$L$ with initial vertex $1_L$, final vertex $t$ and an edge $p\to p\ell$
+carrying $X_\ell$ for every $p,\ell\in L$. A path to $t$ chooses
+$\ell_1\cdots\ell_n=t$. Products of words in $B_{\ell_j}$ and their
+limits give all required values of $[B]_t$. Conversely, realize each
+chosen edge value by a word in $U_{\ell_j}$. Their product belongs to
+$U_t$. For a convergent sequence of path products take a convergent
+subsequence of these words of $U_t$ and use closedness of $U_t$.
+This constructs the initial operation.
+
+\newpage
+\section{Iterating the step}
+Use the manuscript's concatenation hierarchy also for quotienting lattices,
+\[
+ \ch_0(\C)=\C,\quad
+ \ch_{k+1/2}(\C)=\Pol(\ch_k(\C)),\quad
+ \ch_{k+1}(\C)=\Bool(\ch_{k+1/2}(\C)).
+\]
+Here membership for a class $\D$ asks whether a given regular language
+$K$ belongs to $\D$.
+
+\begin{corollary}[Positive half levels]\label{cor:general}
+If $P=\Pol(\C)$ admits effective matching, separation, covering and membership
+are decidable for $\ch_{k+1/2}(\C)$ uniformly in $k\ge0$.
+\end{corollary}
+\begin{proof}
+Section~7 supplies the operation at $k=0$, when $\V=P$.
+Theorem~\ref{thm:propagation} first decides covering and separation for
+$\Pol(P)=P=\ch_{1/2}(\C)$ and constructs the operation for $k=1$,
+which now accepts comparisons in $P$. The next class $\V$ is
+$\Bool(P)=\ch_1(\C)$. At each $k\ge1$ the same theorem at $\V=\ch_k(\C)$
+decides covering and separation for $\ch_{k+1/2}(\C)$ and supplies
+the operation for $k+1$, using the same matching data. Boolean closure preserves closure under quotients,
+since quotients distribute over all Boolean operations. We need no
+separation algorithm for the Boolean closure. Finally $K\in\D$ iff
+some language of $\D$ separates $K$ from $A^*\setminus K$.
+\end{proof}
+
+\begin{corollary}[Pure order]
+Separation, covering and membership are decidable for $\Sigma_i[<]$,
+uniformly in $i\ge1$.
+\end{corollary}
+\begin{proof}
+For $\C=\{\emptyset,A^*\}$ take $Q,S$ to be one-element monoids. The
+comparison $H\le_\C HzH$ always holds, hence so does $H\le_P HzH$
+for idempotent $H$ by Section~3. Taking $H=z=\eps$ witnesses the unique value.
+Thus both versions keep the unique value exactly when both inputs contain it. For the
+path operation delete edges whose sets are empty and check whether an
+accepting path remains. Hence matching is effective.
+
+Recall from the manuscript that $\Pi_i[<]$ consists of the complements
+of languages in $\Sigma_i[<]$, and the Pin--Weil characterization gives
+$\Sigma_{i+1}[<]=\Pol(\Pi_i[<])$. In particular $\Sigma_1[<]=\Pol(\C)$
+as $\Pi_0[<]=\Sigma_0[<]=\C$. For $i\ge1$, $\Sigma_{i+1}[<]$ contains
+$\Pi_i[<]$ by using a product with no displayed letters. It also contains
+$\Sigma_i[<]$ by the bound on quantifier alternations. These classes
+are positive varieties by induction, since taking complements of all
+languages in a positive variety and taking polynomial closure both
+preserve that property. Thus $\Sigma_{i+1}[<]$ contains all finite unions
+and intersections of languages from $\Sigma_i[<]$ and $\Pi_i[<]$, hence
+$\Bool(\Sigma_i[<])$ by De Morgan's laws. By the expansion in Section~3,
+$\Pol(\Pol(\D))=\Pol(\D)$. We conclude
+$\Pol(\Bool(\Sigma_i[<]))=\Sigma_{i+1}[<]$ and so
+$\ch_{i-1/2}(\C)=\Sigma_i[<]$. Apply Corollary~\ref{cor:general}.
+\end{proof}
+
+\lead{Finite bases}
+For a finite quotienting lattice given by regular languages $K_j$, take
+$Q$ trivial. Let $\gamma$ be the product of their recognizing morphisms
+with image $S$ and write $K_j=\gamma^{-1}(E_j)$. For $s^2=s$ implement both versions by keeping the unique value exactly when both inputs contain it and $s\in E_j$ implies $sts\in E_j$
+for every $j$. This tests $H\le_\C HzH$, equivalently $H\le_P HzH$
+by Section~3. The test is necessary if $H\le_P z$ and sufficient for inserting $z$. The same path calculation as above applies.
+
+\newpage
+\section{Application to group languages}
+A group is a monoid in which each element has an inverse, that is, for each $x$ some $y$ satisfies $xy=yx=1$. A group language
+is recognized by a finite group. Let $\G$ be a quotienting lattice of group
+languages closed under complement. Write
+$\G^+$ for the Boolean closure of $\G\cup\{\{\eps\}\}$.
+
+\begin{corollary}[Group bases]\label{cor:groups}
+Suppose one can decide whether $\{\eps\}$ is $\G$-separable from a given
+regular language. Then separation, covering and membership are decidable
+at every half level $k+\tfrac12$ over $\G$ and $\G^+$, uniformly in $k\ge0$.
+The same holds over the class obtained by closing $\G$ and any given finite
+quotienting lattice together under finite unions and intersections.
+In particular the result applies to the class of all group languages.
+\end{corollary}
+\begin{proof}
+For each $K\in\G$ identify finite words $u,v$ when $xuy\in K$ iff
+$xvy\in K$ for all words $x,y$. This respects concatenation since any
+extra factors can be absorbed into the contexts $x,y$. Words with the
+same image under a morphism recognizing $K$ in a finite group are
+identified. The image is a group since each inverse is a positive power,
+so its quotient by this identification is also a finite group. Only the
+two context images matter, so there are finitely many distinct languages
+$\{w:xwy\in K\}$. Each class specifies membership or nonmembership in
+each of them and hence belongs to $\G$. Use the maps to these finite
+groups as the coordinates of $\pi$. Thus $\pi(u)=\pi(v)$ iff
+$u\in\LL(K)\Leftrightarrow v\in\LL(K)$ for every $K\in\G$, since each
+map recognizes its $K$ and each fibre belongs to $\G$.
+
+Each coordinate has only the identity as idempotent. Indeed, multiply $x^2=x$ on the left by the inverse of $x$.
+Hence $\pi(H)=\pi(z)$ and $H^2=H$ imply
+$\pi(H)=\pi(z)=\pi(HzH)=1_Q$. At these equal values, for $\C=\G$ the comparison
+$H\le_\C HzH$ always holds and we take $S$ trivial. If we adjoin a
+finite lattice, use its $\gamma$ from Section~8. The comparison holds
+exactly when $s\in E_j$ implies $sts\in E_j$ for every $j$.
+Indeed the implication defining the comparison passes to unions and
+intersections. Quotients distribute over these operations, so the
+resulting lattice is quotienting. Adjoining the four languages
+$\emptyset,\{\eps\},A^*\setminus\{\eps\},A^*$ gives $\G^+$ by De Morgan's laws.
+
+Thus the fibres belong to $\C\subseteq P$, and Section~3 gives
+the same comparison in $P$. Since $1_Q q1_Q=1_Q$ forces $q=1_Q$,
+we can use the same calculation in both versions of matching. Represent each constructed set as $[K]_\pi$ for regular $K$, starting
+with singletons. For a graph replace each edge by an automaton for its
+language, connecting its entry and exit to the endpoints by transitions
+reading no letter. The resulting language consists of concatenations
+along accepting paths. Each such word gives a path product. Conversely,
+a product of chosen edge values is a limit of values of these words,
+by approximating each factor along that path. Since taking limits twice
+gives the same set as taking them once (Section~3), the graph gives
+exactly $[K]_\pi$ for the resulting language $K$.
+
+For matching at $s,t$ with $s^2=s$ return $[\{\eps\}]_\pi$ if $1_Q\in X$,
+$1_Q\in Y$ and every $E_j$ containing $s$ contains $sts$
+(no such tests for $\G$ alone). Otherwise return $\emptyset$. Indeed $H\le_P w$ forces both values
+to equal $1_Q$ and implies $H\le_P HwH$, hence the finite tests.
+Conversely choose $q=1_Q$. Every pair at these values passes all the
+tests for $H\le_P HwH$ when the algorithm keeps $1_Q$.
+
+Emptiness of $[K]_\pi$ is emptiness of $K$. Also $1_Q\in[K]_\pi$ iff
+$\{\eps\}$ is not $\G$-separable from $K$. For a separator $J$, every $u$ with $\pi(u)=1_Q$ belongs to $\LL(J)$
+because $\eps\in J$. Thus none belongs to $\LL(K)$.
+Without a separator, list the languages in $\G$ containing $\eps$, repeating
+if finite. For each $n$ choose a word of $K$ in the first $n$ by
+intersection closure. A convergent subsequence yields a limit agreeing
+with $\eps$ on these languages and hence on all of $\G$ by complement
+closure. This proves effectiveness. Apply Corollary~\ref{cor:general}.
+For all group languages the hypothesis follows from Place and Zeitoun's
+\href{https://www.labri.fr/perso/tplace/Files/groups.pdf}{\emph{Group Separation Strikes Back}}
+(LICS 2023).
+\end{proof}
+
+\newpage
+\section{When a comparison can change the tuple}
+We now extend Theorem~\ref{thm:propagation}. Keep the graph operation
+and both matching guarantees. Allow the fibres of each
+coordinate to belong to $\Bool(P)$. Write $u\equiv_P v$ when
+$u\le_P v$ and $v\le_P u$. Then $u\equiv_P v$ gives $\pi(u)=\pi(v)$,
+since agreement on $P$ implies agreement on its Boolean combinations.
+One direction no longer suffices.
+
+For example, take $\C=\{\emptyset,A^*\}$ over $\{a\}$. The tuple
+may record whether $a$ occurs, since $A^*aA^*\in P$ and its complement
+belongs to $\Bool(P)$. We have $\eps\le_P a$, as every product over
+$\C$ containing $\eps$ is $A^*$. Yet $\eps$ and $a$ have different tuples,
+even after taking their idempotent powers.
+
+\lead{The particular word we need}
+Consider the comparison $z\le_P h$ of Section~5 where $h$ must
+satisfy a given record. Section~6 returns possible values $e=\pi(z)$.
+For a later insertion we want to use $h^\omega$ at value $e$ when
+$e^2=e$. Choosing a different word with the desired value could lose
+the requirements already attached to $h$. We will therefore allow a
+condition on \emph{that same $h$} in the comparison itself.
+
+\lead{A condition on the upper word}
+Here and below an upper word of $z$ means a word $h$ with $z\le_P h$.
+For example, over $\{a,b\}$ put $I(k)=\{a^i:0\le i\le k\}$. The condition
+\[
+                    h\in\LL(A^*b\,I(k)\,bA^*)
+\]
+asks, on finite words, for two consecutive occurrences of $b$ with at
+most $k$ letters between them. This bounds the shortest such gap. It
+does not prescribe an exact distance.
+
+In general fix a finite list of shapes
+\[
+                       I_0 a_1 I_1\cdots a_d I_d,\qquad d\ge0.
+\]
+Each $a_i$ is a letter. Each interval $I_i$ is free ($A^*$) or has its
+own nonnegative integer bound $k$. In the latter case fix costs in
+$\mathbb N\cup\{\infty\}$ for the letters, allowing zero. The interval
+consists of words whose total cost is at most $k$, with $\infty$ absorbing
+for addition. In the example $a$ costs one and $b$ costs infinity.
+At a fixed bound this language is regular, by counting up to $k$ and
+using one further state for overflow. On profinite words interpret
+membership by $\LL$, including at bound zero.
+
+Include all fragments $I_i a_{i+1}\cdots a_j I_j$ with
+$0\le i\le j\le d$, including a single interval. Keep both end
+intervals when $i<j$. A \emph{pattern} $D$ is a shape with numerical
+bounds supplied. It denotes a regular language. We also allow the free
+interval on its own.
+
+\lead{The extra program input}
+In Section~6 we may designate at most one comparison with $i_a=1$,
+supply a shape or fragment with its bounds left variable, and require $v_a\in\LL(D)$ in \emph{both} bounds on the answer.
+All other comparisons still start at the same $u$. The program returns
+one description with the bounds of this shape as variables. At step
+zero the list is empty, so there is no change.
+
+\newpage
+\section{Two uses of the extra condition}
+\lead{Recovering the power of the chosen word}
+For $e=\pi(u)$ write $e^\omega=\pi(u^\omega)$, the tuple of
+idempotent powers in each finite coordinate, independent of $u$.
+For $s,t\in S$ with $s^2=s$ and $e\in Q$, specify a finite list
+$T_{s,t}(e)$ of patterns. This list may be empty and the bounds may
+depend on $e$. For $h,z\in\W$ at $\dg(h)=s$, $\dg(z)=t$, $e=\pi(z)$
+require the following.
+\begin{align*}
+ h^2=h,\quad h\equiv_P z
+   &\ \Longrightarrow\quad h\in\LL(D)\text{ for some }D\in T_{s,t}(e),\\
+ z\le_P h,\quad h\in\LL(D)\text{ for some }D\in T_{s,t}(e)
+   &\ \Longrightarrow\quad \pi(h^\omega)=e^\omega .
+\end{align*}
+The first implication keeps a comparison already known in both directions
+at an idempotent word. The second uses just the direction supplied by
+the program. For idempotent $e$ it gives the desired value for $h^\omega$.
+It need not give $\pi(h)=e$. The program tests the pattern on $h$,
+even though the tuple used to select the pattern comes from $z$.
+
+\lead{Inserting a middle that must fit a pattern}
+Keep both unrestricted operations of Section~4. Additionally, when a
+pattern has at least one displayed letter, allow the independent middle
+word to be supplied in pieces. For each such shape choose once where
+to cut the list of intervals and letters into consecutive blocks.
+For example, one choice is
+\[
+               [\,I_0\,]\ [\,aI_1b\,]\ [\,I_2\,].
+\]
+This choice precedes the bounds, the input sets and all the witnesses.
+We can use a single block, or separate all intervals and letters.
+A required word can be cut at the chosen boundaries, giving one target
+record per block. Conversely we must be able to concatenate the
+particular words supplied by those rows.
+
+Write $L_1,\ldots,L_r$ for the languages of its blocks at given bounds.
+Supply closed sets $X,Y_1,\ldots,Y_r\subseteq Q$, an image $s^2=s$
+under $\gamma$ and block images $m_i$ under $\mu$ of Section~5.
+Each value in $Y_i$ must occur at image $m_i$. Consider
+\[
+ H^2=H,\quad \dg(H)=s,\quad \pi(H)=e\in X,\qquad
+ w=w_1\cdots w_r,\quad \dm(w_i)=m_i,\quad \pi(w_i)=q_i\in Y_i .
+\]
+Return a closed subset of $X$ by the two guarantees of Section~4,
+now as follows.
+\begin{enumerate}
+\item Include $e$ whenever $H\le_P w$, each $w_i\in\LL(L_i)$ and
+$H$ costs zero in both outer intervals of the pattern. A free interval
+charges zero.
+\item Each returned $e$ is idempotent. There must be one choice of
+the $q_i\in Y_i$ for which \emph{every} realization above at $e,q_1,\ldots,q_r$
+satisfies $w_i\in\LL(L_i)$ for all $i$ and $H\le_P HwH$.
+\end{enumerate}
+Why zero cost? If a letter $a$ of positive cost occurs in $H$, meaning
+$H\in\LL(A^*aA^*)$, finite words approaching $H$ eventually contain it.
+Repeating each word $k+1$ times still gives a sequence tending to
+$H=H^{k+1}$. Thus $H$ passes the test $A^*aA^*\cdots aA^*\in P$
+for at least $k+1$ occurrences, as does every upper of $H$. No such
+upper fits that exterior interval of bound $k$.
+
+\newpage
+\section{Computing with the bounds}
+Keep the operations of Section~4 on fixed descriptions. In addition
+allow a finite description of a family $X_{\mathbf k}\subseteq Q$,
+one closed set for each tuple $\mathbf k$ of nonnegative bounds.
+The fixed descriptions produced here may be used throughout Sections~6 and~7.
+Call the set at fixed bounds a \emph{section}. An algorithm on families
+must return one finite description valid for all the bounds.
+
+\lead{One bounded interval}
+At prescribed $\gamma$-images require that the two tuples
+$\pi(z),\pi(h)$ determine the truth of
+\[
+                     z\le_P h\quad\text{and}\quad h\in\LL(I(k)).
+\]
+From fixed described sets $X,Y$ of values realizable at the respective
+images, compute the family of $e\in X$ with some $q\in Y$ passing
+this test at $e,q$. Thus the result works for any representative at
+$e$ and its prescribed image, including one with other requirements.
+
+\lead{The two calculations of Section~11}
+Compute the insertion there on fixed described inputs as a family in
+the bounds. For selection, given an answer family for each shape,
+write $X_D$ for the section for pattern $D$. Compute the fixed description
+\[
+        \LL\bigl(\{e\in Q:\exists D\in T_{s,t}(e),\ e\in X_D\}\bigr).
+\]
+The patterns can vary along a convergent sequence of answers.
+Take a convergent subsequence of the joint witnesses. The equation
+$\pi(h^\omega)=e^\omega$ persists, since powers are taken coordinatewise.
+At step two use this set in the shared-value operation at $(s,sts)$.
+Selection uses $s,t$. The insertion has a factor of image $s$ on
+each side of the middle of image $t$.
+
+\lead{Combining answers}
+Allow constant families, finite unions and taking limits section by
+section. Use ordinary products for a cut in a free interval.
+For a cut in an interval of bound $k$, multiply
+the answers for the two pieces and take the union over
+$i,j\ge0$ with $i+j\le k$ as bounds on the two parts. Leave all
+uncut bounds unchanged. Require this operation with the resulting
+bounds still variable. Also test whether a given letter fits a pattern
+as a function of its bounds, giving its singleton value or the empty
+set. Only fixed sets require the graph operation and an emptiness test.
+
+\lead{Zero cost at the ends}
+The simplest convention is to include the tests for cost zero in
+$\mu$, so the finite image of each outside word tells us whether it
+costs zero. To keep the original range of $\mu$ one can instead use
+the following convention for any bounded end lacking this test.
+In the insertion of Section~11 only, allow the first set $X$ to be
+restricted by the single-interval calculation above at bound zero with
+a supplied fixed partner set and image. Both inputs to that calculation
+must be realizable at their images. Use it successively if both
+ends need it. Both insertion guarantees use the restricted $X$.
+These tests may be supplied as part of this call. We need no general
+procedure turning a section into a fixed description.
+
+\begin{theorem}[One step with a condition on one upper word]
+Given the data and algorithms of Sections~10--12, including the finite
+shapes and their cuts, the conclusions of Theorem~\ref{thm:propagation}
+hold for the programs of Section~10 at every step, including in the
+supplied operation. Require uniformity for all $\mu$ of Section~5
+allowed by the chosen zero-cost convention.
+\end{theorem}
+The initialization of Section~7 is unchanged. Hence the induction of
+Corollary~\ref{cor:general} gives the same decisions at every positive
+half level. With the fibres of Section~3 choose just the free interval
+everywhere. Both implications in Section~11 then hold by equality of
+tuples under $\le_P$. There are no bounded intervals or displayed
+letters to handle and selection simply returns the original closed set.
+\end{document}

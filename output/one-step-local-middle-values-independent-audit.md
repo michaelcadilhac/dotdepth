@@ -1,0 +1,33 @@
+# Independent audit of local middle values
+
+**Verdict.** The [proposed relaxation](one-step-local-middle-values.md) suffices for the one-step theorem and its iteration. The two examples establish different strictness results. Neither proves that more positive hierarchies are decidable when both the starting class and the projection may be changed. The final obstruction holds for every projection allowed in the proposal.
+
+## Why the construction works
+
+Take $P=\operatorname{Pol}(\mathcal C)$. Expanding marked products gives $\operatorname{Pol}(P)=P$. Starting at $P$ therefore gives precisely the same first and subsequent positive classes. For $H^2=H$, assume $H\le_{\mathcal C}HzH$. In a test with $m$ marks at $H$, approximate $H$ by words and take their $(m+1)$st powers. Some copy is unmarked. Pass to a subsequence fixing the copy and gap, and take limits of the surrounding factors. Quotient closure makes the comparison stable in contexts, so replacing this copy by $HzH$ preserves the gap test. The new product is $HzH$. For $H=\varepsilon$ only unmarked tests matter. This proves $H\le_P HzH$, with the converse immediate.
+
+Coordinate fibres in $P$ give $\pi(x)=\pi(xzx)$ whenever $x\le_P xzx$. Thus $eqe=e$ is necessary for that comparison at values $e,q$. For coverage retain the old first-round semantic move $H\le_P Z$. It gives $\pi(H)=\pi(Z)=e$, and the passing common-value pair $H,HZH$ places $e$ in $D_{s,sts}$ for $s=\widehat\gamma(H)$ and $t=\widehat\gamma(Z)$. The lower matching bound suffices.
+
+For soundness the upper bound provides a source $h$ at $e$ and a middle $z$ at some $q$ with $eqe=e$. The selected source label and $e$ are idempotent, so $x=h^\omega$ retains them. The **whole** middle $y=xzx$ has value $e$ and finite image $sts$. Constancy at $(e,s,sts)$ now gives $x\le_P xyx=y$. This allows the old flank witnesses to be used independently. Testing $(e,s,t)$ here would in general refer to different data.
+
+For the identity literal the upper bound forces $q=1_Q$ and the lower bound supplies every genuine match. For the later joint answers the two bounds agree at $M_{s,t}(Y,Y)=Y\cap D_{s,t}$. In particular the same $h$ carries all selected requirements. With $z\le_{P_{j-1}}h$, set $p=h^{\omega-1}$, $x=h^\omega$, $y=pzx$. Both flanks retain the entire idempotent label, $xyx=y$, and $y\le_{P_{j-1}}x$ since $ph=x$. At round two, $xzx$ and $y$ have the same projected and finite values. The guard transfers the comparison from the former to the latter. Later rounds use lower Boolean agreement. The two unmarked replacements in the [previous audit](one-step-idempotent-matching-independent-audit.md) then apply.
+
+The semantic moves, cut arguments and finite approximations remain unchanged over base $P$. The bounds are used separately for coverage and soundness. Intermediate operations need closed outputs and the promised emptiness algorithm for their full nested syntax. No monotonicity or computation of arbitrary individual projected points is used. The two extreme sets are compact by projection. The same path calculation, simultaneous generation of questions, and closed product operation therefore apply.
+
+## What the examples separate
+
+**Fixed starting lattice.** Inserting $a$ into a nonempty word cannot gain an upper-bound run test in any fixed context, nor change presence of $b$ or emptiness. A coordinate whose fibres are in $\mathcal C$ therefore identifies all $a^n b$ for $n\ge1$. At $H_n=(a^n b)^\omega$ the self-middle passes, while $H_m$ for $m>n$ violates the longest-run bound $n$. Two such idempotents have equal images under any given finite observer. This defeats every old projection on $\mathcal C$.
+
+The missing lower bounds on runs are expressible in $P$ by consecutive marked letters with empty intermediate gaps and the relevant empty end gaps. Thus all truncation fibres belong to $P$. The original tests and their quotients factor through these truncations, giving the common-value sandwich. The earlier Presburger proof for closed star applies to the same run monoid, and $I$ adds only the definable equations $e^2=e$ and $eqe=e$ with one quantified partner. Exact matching also works on this enlarged projection. Starting the earlier theorem at $P$ already handles this hierarchy.
+
+**Fixed projection.** In the prefix example an infinite-length value is a left zero in every coordinate, including the two-sided syntactic contexts. Only it and length zero can be idempotent. Zero, positive finite and infinite length flags suffice for every operation with $M=I$. A finite length is isolated among lengths. Positive finite input gives an infinite limit of powers, and no other new length category can appear in closed star.
+
+For $n\notin T$ the difference between $ba^n b x a^k$ and $ba^n b y a^k$ can affect a prefix test $K_m$ in a context only at its prescribed $x$. The left context $u$ must then satisfy $u b a^n b=b a^m b$. Nonempty $u$ would start with $b$ and give at least three occurrences of $b$. Hence $u=\varepsilon$ and $m=n$, excluded here. Equal projected values of unbounded length yield a common idempotent limit. For $n\in T$ the $K_n$ coordinate separates the two closures. Exact matching would therefore decide the complement of $T$ from uniformly constructed regular expressions.
+
+A coarser projection **does** suffice for the same class. Retain just the zero versus positive length flag and take trivial $\gamma$. A nonempty actual idempotent has infinite length, so its prefix and length coordinates are unchanged by any sandwich. At $\varepsilon$ equal flags force the middle to be $\varepsilon$. Exact matching on this finite projection is decidable. The strictness in this example is only for the prescribed projection.
+
+## Barrier for all admissible projections
+
+In the last lattice every generating quotient containing $\varepsilon$ contains $a^k$ for $k>n$ for its own forbidden length $n$. A violating $b$ in the right context would already be there without the insertion, and one in the left context is too far away. Hence $\varepsilon\le_{\mathcal C}a^\omega$ and $\varepsilon\le_P a^\omega$, since no marked term contains $\varepsilon$. Every admissible projection therefore sends $a^\omega$ to the identity.
+
+For each finite $\gamma$, all sufficiently large $n$ give the same finite images for $a^{\omega+n}$ and $a^n$. For every such $n$ and every admissible projection, $H_n$ and $Z_n$ have equal projected and finite images. At that same idempotent source $H_n$ the self-middle passes and $Z_n$ fails by $F_n$. The obstruction is to constancy on the prescribed data, even without effectivity. It gives no undecidability result for this lattice.

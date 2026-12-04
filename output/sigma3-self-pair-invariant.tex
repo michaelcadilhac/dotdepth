@@ -1,0 +1,107 @@
+% Conditional research lemmas. These do not prove completeness.
+\documentclass[10pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+\newcommand{\pl}{\pi_l}
+\begin{document}
+\title{A candidate invariant for the modified expansion}
+\author{}\date{30 November 2026}\maketitle
+
+Let $E\subseteq M\times2^M$ be a finite expansion, with $s\in F$ for
+every $(s,F)\in E$. Write
+\[
+ P_E(x)=\{\pl(y):(x,y)\text{ is a }\Pi_2\text{-pair of }E\}.
+\]
+The candidate invariant is
+\[
+       F\subseteq P_E(s,F)\qquad ((s,F)\in E).             \tag{I}
+\]
+This is stronger than knowing that each $(s,t)$ with $t\in F$ is a
+$\Pi_2$-pair of $M$: its witnesses must evaluate in the expansion $E$.
+The first-round proof is recorded in
+\texttt{sigma3-power-before-pair-lemma.tex}. Preservation at all later
+rounds is false: a second expansion over a 347-element input has
+256 elements violating (I). The conditional lemmas below remain valid.
+
+\begin{lemma}[Updates preserve full idempotence, conditionally]
+Assume (I). If $x=(e,F)$ is fully idempotent, then
+$X=F\cup FP_E(x)F$ satisfies $X^2=X$.
+\end{lemma}
+\begin{proof}
+Put $P=P_E(x)$. Multiplication of pairs and $x^2=x$ give $PP\subseteq P$.
+Since $F\subseteq P$ and $F^2=F$, multiplying the two summands defining
+$X$ gives $X^2\subseteq X$. Conversely, $F=F^2\subseteq X^2$ and
+$FPF=F(FPF)\subseteq X^2$.
+\end{proof}
+
+\begin{lemma}[The ordinary update covers the stronger rule, conditionally]
+Assume (I) and assume that $E$ is aperiodic. For $x=(s,F)\in E$ put
+$q=x^\omega=(e,G)$. The ordinary update at $q$ contains the whole rating
+\[
+                  G\cup G P_E(x)G.                       \tag{1}
+\]
+\end{lemma}
+\begin{proof}
+Fix $r\in P_E(x)$ and $a,b\in G$. By (I), there are $\Pi_2$-pairs
+$(q,y_a)$ and $(q,y_b)$ whose second first-coordinates are $a,b$.
+Choose also $(x,y)$ with $\pl(y)=r$. Multiplying these three pairs gives
+\[
+                  (qxq,y_a y y_b).
+\]
+Aperiodicity gives $qxq=x^{2\omega+1}=q$. Hence $arb\in P_E(q)$, and
+$G r G\subseteq P_E(q)$. Since $G^2=G$,
+\[
+ G r G=G(G r G)G\subseteq G P_E(q)G.
+\]
+Taking the union over $r$ proves (1).
+\end{proof}
+
+\begin{lemma}[First-round generators remain unchanged]
+For each idempotent $e\in M$ put
+$X_e=\{e\}\cup eP_M(e)e$. In any later expansion containing
+$(e,X_e)$, its ordinary update leaves it unchanged.
+Consequently the first expansion is contained in every later expansion.
+\end{lemma}
+\begin{proof}
+Put $P=P_M(e)$. Then $e\in P$ and $PP\subseteq P$.
+Thus $X_e\subseteq ePe$, $X_e^2=X_e$, and $X_e P X_e\subseteq X_e$.
+Every $\Pi_2$-pair from $(e,X_e)$ in a later expansion projects to a
+$\Pi_2$-pair from $e$ in $M$. All middle images in its update therefore
+belong to $P$, which proves the first assertion. The other first-round
+generators are diagonal elements with nonidempotent first coordinate,
+and are left unchanged by definition. These generators continue to
+generate the entire first expansion.
+\end{proof}
+
+\paragraph{Evidence and limitations.}
+A scan of 91 saved exact base-oracle computations found (I) in all
+62,601 element records, including 37,090 nonsingleton ratings.
+These counts include related examples and repeated stages. A subsequent
+computation on the 347-element input refutes the unrestricted invariant:
+the expansions have sizes $347,1355,1611,1611$, and all 256 elements
+newly appearing at the second round violate (I), while the older elements
+retain it. The exact projected relation on $E_{1611}$ was independently
+checked by both positive derivations and an upper certificate, including
+108,805,761 product checks. This is a failed proof invariant, not a
+completeness counterexample.
+Separately, all 192 steps in 128 saved runs had increasing expansions,
+but only retention of the first expansion is proved above.
+The stronger-rule absorption still holds in this example. Initially,
+restricting (I) to $\omega$-powers of nonidempotent elements appeared
+possible. It is now refuted by taking the increasing 347-element
+trajectory times $C=\{1,a,0\}$ with $a^2=0$: an idempotent self-pair
+failure $q$ becomes the power of the nonidempotent $(q,a)$, with the
+same failure at $(q,0)$. The product proof and verified input data are
+recorded in \texttt{sigma3-power-before-pair-lemma.tex} and
+\texttt{sigma3-product-weaker-invariant-refutation.json}.
+Even requiring (I) only at a cofinal choice of stable idempotent upper
+ratings is too strong: 68 of the 184 full idempotents of $E_{1611}$
+have no stable idempotent upper rating satisfying (I).
+
+Aperiodicity of actual algorithm expansions remains open here.
+Aperiodicity of all sound expansions, or of their downward closures,
+is false: a sound subrating of the 157-element example generates a
+group of order two. Stronger-rule closure would still require an
+independent finite-cover argument to obtain completeness.
+\end{document}

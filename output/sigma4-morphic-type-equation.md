@@ -1,0 +1,23 @@
+# A lower-type equation with no nonempty ω-term solution
+
+Let `τ(a)=ab`, `τ(b)=ba`. The equation
+
+    X ≡_{BΣ₂} τ²(X),        X ≠ ε
+
+has a solution in the free profinite monoid on `{a,b}`. Its finite images are computable. No nonempty ground ω-term satisfies the equation. This is a restriction on a specified shared profile equation. It does not give a scalar pair without ω witnesses after that equation is dropped.
+
+## A morphic solution
+
+Put `u_n=τ^(2n)(a)` and take the profinite limit of `u_(n!)`. For a finite morphism the vector of the two letter images after one iterate updates deterministically by two finite products. It is eventually periodic, so its factorial-index subsequence stabilizes. This proves existence of X and exact evaluation in any observer. Applying `τ²` replaces `u_(n!)` by `u_(n!+1)` in the limit.
+
+The first and last bounded windows of `u_n` stabilize: both the first and the last letter of `τ²(a)` are a. All factors belong to the usual right-infinite Thue–Morse word, and every fixed finite factor of that word occurs with uniformly bounded gaps on all sufficiently late `u_n`, away from the finite ends. In detail, a factor occurring in `u_m` appears in `τ^(2m+2)(a)` and `τ^(2m+2)(b)` because both `τ²` images contain a. Every sufficiently long interval in `u_n` contains one complete such fixed-length block. Thus the recurrence bound is explicit for each factor. The fixed word contains all four binary bigrams, already visible in its prefix `abbabaab`.
+
+Fix a Σ₂ test and express it as a finite union of marked products with alphabet-testable gaps. Fix a bound R beyond which any interval of a late `u_n` contains both letters, using the preceding recurrence observation for individual letters. For a successful marked product, group its selected marked letters into literal clusters across gaps of length less than R. Include a short exterior prefix or suffix in the corresponding cluster if its exterior gap was short. Both the number of clusters and each literal cluster length are bounded in terms of the given test and R. Any cluster attached to an end can be replayed there using stabilized prefix or suffix windows. Each other cluster appears uniformly recurrently, by taking the maximum recurrence bound over the finitely many possible literal words of the bounded lengths. In every sufficiently late `u_k`, pick occurrences of these clusters in order, separated from one another and from unpinned ends by at least R letters. All the short gaps are then the same words. All the formerly long gaps contain both letters, as required by their alphabet tests. The same argument covers a product without marks by the whole-word alphabet test. Thus any successful product on a sufficiently late `u_n` succeeds on every sufficiently late `u_k`. This yields eventual agreement on each Σ₂ and BΣ₂ test, and hence the claimed equation for X by clopenness.
+
+## Why an ω assignment fails
+
+The Thue–Morse word has no cube `vvv` with v nonempty. Here is a direct proof. Its letters satisfy `t(2n)=t(n)` and `t(2n+1)=1−t(n)` with 0/1 values. An adjacent equal pair can therefore start only at an odd position. If the period length of a cube is odd, any equal adjacent letters in the cyclic period would be repeated at starts of opposite parity. A binary cyclic word of odd length cannot alternate at every adjacency, so this is impossible. If the period length is even, sample the even positions of the cube. The defining equality on even positions gives a cube with half the period length. Repetition reduces to the impossible odd case.
+
+Agreement on BΣ₂ is preserved by ordinary word substitutions. A solution T therefore has the same finite factors as `τ^(2m)(T)` for every m, since existence of a fixed literal factor is a Σ₂ test. For any prescribed factor length choose m with a `τ^(2m)` block at least that long. Every factor of this length in the substituted point lies inside one full block or crosses at most one seam. This follows in finite approximants and then by clopenness. It is consequently a factor of the image of a letter or binary bigram. All those bigrams occur in the fixed Thue–Morse word, so every factor of T is cube-free.
+
+A nonempty finite word is isolated by its BΣ₁ singleton test and has different length from its `τ²` image. An infinite ground ω-term has a powered subexpression with finite nonempty body w, obtained by choosing an innermost power after removing empty powers. Its value contains the literal cube `www`, as does every sufficiently large factorial approximant. Thus neither kind of ground ω-term can be a nonempty solution.

@@ -1,0 +1,50 @@
+# Strict depth of permanent-token proof substitution
+
+For every d≥0 there is a finite aperiodic pair of regular domains separated from **all** rank programs of permanent-proof depth d as defined below, but having a genuine Σ₄ comparison certified at depth d+1. The depth counts nesting of proof calls supplying comparisons of matched tokens. The program at each depth can itself use arbitrarily many registers, obligations, expansion levels and rank offsets. The example for d=1 also excludes permanent edges supplied by arbitrary exact-middle chains of bare certificates.
+
+## The contract
+
+Use the [ranked token binder](sigma4-ranked-token-matching.md), with its finite-expansion rules, products, contextual derivations and actual factorial limit outputs. Projecting one level-four comparison gives a pair of *words*, not just their finite actions.
+
+* At depth 0 require identical matches at level four and no extra level-four axioms. Lower levels can use any sound checks of the stated form. Any number of finite products of independent outputs and arbitrary diagonal pairs are allowed.
+* At depth d≥1, the permanent level-four relation is a preorder on the token alphabet. For each pair i T j require a certificate of depth at most d−1 for the **actual** seed pair (σ(i),σ(j)). It suffices to supply a reflexive proof for equal values. The h compatibility requires the prescribed product and transitivity derivations over T. In particular h maps related tokens to pointwise T-related words, since all those generating edges are single-letter edges of equal length. Every pair in the preorder has to be justified at the indicated earlier depth. For d=1 one may instead justify its edges by any finite chain of exact-middle compositions and products of depth-zero proofs.
+
+A seed used in another certificate may be the actual limit of a previously verified certificate with its finite-observer evaluation procedure. Independent finite products can equally be combined by taking disjoint copies and multiplying the expressions. Permit arbitrary finite repetitions of proofs, and scalar idempotent powers implemented by sufficiently high finite repetitions for the input monoid. No unrestricted fresh level-four comparisons are allowed. In particular a call to an independent stronger lower system producing arbitrary top-level premises changes this contract. An unrestricted transitive closure between different top-level programs of depth ≥1 is a further operation; the theorem here uses transitivity on their token derivations and the stated proof contract for permanent edges.
+
+By [offset elimination](sigma4-ranked-token-matching.md#eliminating-the-finite-rank-offsets), assume zero offsets. At depth zero, transitive closure of identity matches is still identity. At higher depths the permanent preorder is already transitive. For each derived level-four pair P→Q, **each letter occurrence** i of h(P) has some occurrence j of h(Q) with i T j. This follows by the listed check and composition of the occurrence selections through transitivity and products, including the permanent edges themselves by h compatibility. The matches need not be injective. At any finite expansion n≥1, the block σh^(n−1)(i) therefore has a matching block σh^(n−1)(j) on the right. At positive depth these two blocks form a genuine level-four comparison produced by a finite product of earlier-depth proofs, since h^(n−1)(i),h^(n−1)(j) are pointwise T-related. At depth zero they are identical.
+
+## The recursive domains
+
+Use the strict [gate](sigma4-infinite-cut-obstruction.md) as E₀,F₀, the complement of the gate language and the gate language. They are disjoint and FO. A bare [gate rank lift](sigma4-cyclic-rank-lift.md) on their aperiodic observer yields a comparison in their closures. For each j≥1 use a fresh copy Bⱼ of the gate alphabet, disjoint from all earlier symbols, and fresh markers #ⱼ and $ⱼ. Let Dⱼ₋₁ be the entire alphabet used at earlier levels. A level-j token is
+
+    #ⱼ b v $ⱼ,    b∈Bⱼ,   v∈Dⱼ₋₁*.
+
+It is good when v∈Eⱼ₋₁ and bad when v∈Fⱼ₋₁. Denote the regular language of one good token by Gⱼ. Let Eⱼ consist of nonempty token streams all of whose tokens are good and whose Bⱼ skeleton belongs to the copy of E₀. Let Fⱼ use only bad tokens and the copy of F₀. The languages are disjoint and FO by induction, using the literal boundaries to restrict the previous FO tests. Their joint syntactic observations are finite and aperiodic.
+
+For each j≥1 any genuine W comparison between points of the two closures forces **unboundedly many pairwise disjoint Gⱼ factors** on the left. Otherwise its skeleton length would be bounded, so the literal skeleton would be a fixed finite word. A fixed finite skeleton and its complement are BΣ₁ tests. Both sides would then have this same skeleton, contradicting their disjoint skeleton constraints. The token-stream grammar and the packing tests are regular, so the implication holds in the profinite closures.
+
+Call a word clean through j when every complete level-i token factor, for 1≤i≤j, is bad at that level. This is a finite list of regular avoidance tests. It is inherited by factors and also makes sense on larger alphabets. Every point in cl(Fⱼ) is clean through j, by freshness of all the symbols and induction on j. The conditions do not require an isolated factor to start or end at a token boundary.
+
+## A packing invariant through the depth
+
+For every d≥0, a depth-d output (u,v) whose right word is clean through d+1 has a **finite bound** on the number of disjoint G_{d+1} factors in u. The bound can depend on the run.
+
+At depth zero the ordinary packing proof works for every regular language K of nonempty factors. Unbounded K packing on the left implies unbounded K packing on the right. Indeed each of the finitely many blocks indexed by h(P) is copied inside h(Q) at every finite expansion. At most |h(P)|−1 disjoint occurrences straddle their seams. A bounded packing number on the right on a factorial tail therefore gives a bound on the left. Empty products are harmless. The same statement holds for profinite blocks by evaluating the regular counting tests on simultaneous finite representatives. It survives finite products (at most one lost occurrence per seam) and exact-middle transitivity. Taking K=G₁ proves the base case, including the extra permitted chains for use at the next depth.
+
+Suppose d≥1 and use factorial expansions large enough that the right word is clean through d+1. Consider one left block and a matching right block as in the contract. The right block is clean through d+1. The induction hypothesis applied to this *particular finite product* of earlier-depth proofs shows the left block has bounded G_d packing. The bound can grow with the expansion index.
+
+If the left block contains even **one** complete G_{d+1} factor, its payload x is in cl(E_d). For each positive W neighborhood K of x on D_d, the whole left block has a factor in
+
+    #_{d+1} b (K ∩ D_d*) $_{d+1}.
+
+The corresponding occurrence test is in W by marked products and the alphabet guard (extend K by inverse erasure). Therefore the right block has such a factor. Its payload must be in cl(F_d) by cleanliness. This argument applies to every finite intersection of neighborhoods. Compactness of cl(F_d) gives y there with x ≤W y. Full-factor cuts in the profinite blocks are justified by compactness of the factorization of a regular product. The pair x,y now forces **unbounded** G_d packing already in this one left block by the disjoint skeleton argument. This contradicts the earlier finite bound. No bound uniform in the expansion index is needed.
+
+All G_{d+1} factors must consequently straddle the fixed outer block seams. At most |h(P)|−1 can be pairwise disjoint. This constant passes to the factorial limit. For a product of independent runs each right factor inherits cleanliness and the additional seams are finite. This proves the invariant for every program in the stated contract.
+
+Applying it to E_{d+1},F_{d+1} contradicts the required unbounded packing on any genuine pair between them. The exclusion concerns all representatives of all accepted scalar fibers. It also handles erasing tokens and reducible endomorphisms.
+
+## A certificate one depth higher
+
+Inductively take an actual depth-j comparison x,y between Eⱼ and Fⱼ. Use the bare gate rank certificate on the next skeleton, evaluating its finite skeleton seeds in the product of the two actions induced by b ↦ #_{j+1} b x $_{j+1} and b ↦ #_{j+1} b y $_{j+1}. Include the skeleton gate observer to keep its two skeleton tests. These are finite aperiodic observations; they can be evaluated directly from the preceding certificate. Duplicate the skeleton library on a left and a right copy. At each old seed word use its x substitution on the left and y substitution on the right. The permanent relations required at level four consist just of identities and each left token going to its right copy. They already form a preorder. Each edge has a depth-j certificate by a finite product of the comparison x,y with the literal diagonal factors. Both copies of h act pointwise on corresponding letters. The left skeleton proof passes unchanged, including any full-support checks, since equal literal supports have equal images under a common substitution. Its right endpoint on the left copy then goes to the corresponding word of the right copy by permanent edges. This is a depth-(j+1) comparison with all payloads and both skeletons as required. No ambiguity of the earlier-depth witnesses arises, because the same chosen x,y are used throughout.
+
+The initial gate is depth zero. Hence each recursive pair has a positive finite proof at the next stated depth. In the product syntactic morphism of E_{d+1},F_{d+1}, use the full images of those two limit words as an ordered query; their actions are effectively determined by finite iteration. The hierarchy rules out a universal fixed nesting depth for this binder. It does not rule out a fair search growing the permanent-proof depth with the input.

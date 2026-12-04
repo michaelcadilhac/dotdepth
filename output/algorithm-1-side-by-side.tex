@@ -1,0 +1,135 @@
+\documentclass[10pt,a4paper,landscape]{article}
+\usepackage[margin=16mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{algpseudocode}
+
+\newcommand{\Exp}{\mathit{Exp}}
+\newcommand{\NewExp}{\mathit{NewExp}}
+\newcommand{\MaxElts}{\mathit{MaxElts}}
+\newcommand{\OldMaxElts}{\mathit{OldMaxElts}}
+\newcommand{\bV}{\mathbf V}
+\algrenewcommand\algorithmicindent{1em}
+
+\begin{document}
+\pagestyle{empty}
+
+{\Large\bfseries Algorithm 1 and the full-rating correction}
+
+\medskip
+\noindent
+The two columns use the manuscript's notation for relational expansions.
+For an element \((m,E)\), the first coordinate is \(m\) and its rating
+is \(E\). Multiplication is \((m,E)(m',F)=(mm',EF)\), with \(EF\)
+the setwise product. A \(\bV\)-pair of \(\Exp\) is computed on its
+full alphabet. For the correction studied here, \(\bV\) corresponds to
+\(\Pi_2\) and the target \(\mathrm{Pol}(\bV)\) to \(\Sigma_3\).
+
+\bigskip
+\noindent
+\begin{minipage}[t]{0.483\linewidth}
+\raggedright
+\textbf{Algorithm 1 as written}
+
+\smallskip
+\hrule
+\smallskip
+\small
+\begin{algorithmic}[1]
+\Procedure{PolVPairs}{$M$} \Comment{$M$ a finite monoid}
+\State $\Exp \gets \{(m,\{m\})\mid m\in M\}$
+  \Comment{$\Exp=M_0=M_0^1$}
+\State $\MaxElts \gets \Exp$ \Comment{$\MaxElts=K_0$}
+\Repeat
+  \State $\NewExp \leftarrow \{(m,E)\in\Exp\mid m^2\ne m\}$
+  \ForAll{$(m,E)\in\Exp$ with $m^2=m$}
+    \State $E' \gets E$
+    \ForAll{$((m,E),(m',F))$ a $\bV$-pair of $\Exp$}
+      \ForAll{$\alpha,\beta\in E$}
+        \State $E' \gets E'\cup\{\alpha m'\beta\}$
+      \EndFor
+    \EndFor
+    \State $\NewExp \gets \NewExp\cup\{(m,E')\}$
+  \EndFor
+  \State $\OldMaxElts \gets \MaxElts$
+  \State $\Exp \gets \langle\NewExp\rangle^1$
+  \State $\MaxElts \gets \{(m,T)\in\Exp\mid {}$
+  \Statex \hspace{\algorithmicindent}%
+    \(\qquad(\forall T'\ne T)[(m,T')\in\Exp\Rightarrow T\not\subseteq T']\}\)
+\Until{$\OldMaxElts=\MaxElts$}
+\State \textbf{return} $\{(m,m')\mid(\exists E)[(m,E)\in\Exp\land m'\in E]\}$
+\EndProcedure
+\end{algorithmic}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.483\linewidth}
+\raggedright
+\textbf{Proof exploration agent's full-rating correction}
+
+\smallskip
+\hrule
+\smallskip
+\small
+\begin{algorithmic}[1]
+\Procedure{PolVPairs}{$M$} \Comment{$M$ finite aperiodic}
+\State $\Exp \gets \{(m,\{m\})\mid m\in M\}$
+  \Comment{$\Exp=M_0=M_0^1$}
+\State $\MaxElts \gets \Exp$ \Comment{$\MaxElts=K_0$}
+\Repeat
+  \State $\NewExp \leftarrow \{(m,E)\in\Exp\mid \mathbf{m^2\ne m\ \text{or}\ E^2\ne E}\}$
+  \ForAll{$(m,E)\in\Exp$ with $\mathbf{m^2=m\ \text{and}\ E^2=E}$}
+    \State $E' \gets E$
+    \ForAll{$((m,E),(m',F))$ a $\bV$-pair of $\Exp$}
+      \ForAll{$\alpha,\beta\in E$}
+        \State $E' \gets E'\cup\mathbf{\alpha F\beta}$
+      \EndFor
+    \EndFor
+    \State $\NewExp \gets \NewExp\cup\{(m,E')\}$
+  \EndFor
+  \State $\OldMaxElts \gets \MaxElts$
+  \State $\Exp \gets \langle\NewExp\rangle^1$
+  \State $\MaxElts \gets \{(m,T)\in\Exp\mid {}$
+  \Statex \hspace{\algorithmicindent}%
+    \(\qquad(\forall T'\ne T)[(m,T')\in\Exp\Rightarrow T\not\subseteq T']\}\)
+\Until{$\OldMaxElts=\MaxElts$}
+\State \textbf{return} $\{(m,m')\mid(\exists E)[(m,E)\in\Exp\land m'\in E]\}$
+\EndProcedure
+\end{algorithmic}
+\end{minipage}
+
+\bigskip
+\noindent
+\textbf{Lines 5--6.} The right column updates idempotents of the
+relational expansion, so the first coordinate \emph{and} the rating
+must square to themselves.
+\quad
+\textbf{Line 10.} Here
+\(\alpha F\beta=\{\alpha f\beta:f\in F\}\).
+The right column takes every member of the partner's rating as a
+middle. The left column uses the partner's first coordinate \(m'\).
+
+\medskip
+\noindent
+\textbf{Status.} With \(\bV\) corresponding to \(\Pi_2\), the right-hand
+procedure is sound and terminates. It recovers the missed pair
+\((154,2129)\) on the strict selector after three updates from the
+diagonal. Its general completeness is open.
+
+\medskip
+\noindent
+\textbf{The agent's content-coded refinement.}
+The same right-hand pseudocode also specifies a second proposal with
+a different input and pair query. Start with the image of
+\((\alpha,\operatorname{alph})\) in \(M\times 2^A\), where
+\(\alpha:A^*\twoheadrightarrow M\) is the original presentation and
+\(\operatorname{alph}\) records alphabet content. Encode each current
+letter \(x\) by \(\#\,01\,\mathrm{id}(x)\,B_x\,\$\), with four fresh
+symbols, a unique binary identifier, and the copied letters of its
+content \(B_x\) in a fixed order. Let \(L_x\) consist of all valid
+concatenations of blocks evaluating to \(x\) in \(\Exp\).
+In line 8 test whether \(L_{(m,E)}\) is \(\Pi_2\)-separable from
+\(L_{(m',F)}\), taking the partner when separation fails.
+The output forgets the content coordinate. The proof agent has
+drafted a completeness proof for this refinement. Its general
+completeness claim awaits independent audit.
+
+\end{document}

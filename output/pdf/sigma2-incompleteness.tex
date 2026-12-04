@@ -1,0 +1,171 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks,pdftitle={Genuine incompleteness at the Sigma2 to Sigma3 step}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Pol}{\operatorname{Pol}}
+\newcommand{\PBPol}{\operatorname{PBPol}}
+\newcommand{\content}{\operatorname{alph}}
+\newcommand{\AT}{\mathrm{AT}}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Genuine incompleteness at the
+$\Sigma_2\!\longrightarrow\!\Sigma_3$ step}\\[5pt]
+{\normalsize A 211-element aperiodic monoid, with an independently checked finite certificate}
+\end{center}
+
+\textbf{Convention and result.}
+Use $\Sigma_i[<]$ and the convention of the tightness paper:
+if $E_2$ is the set of $\Sigma_2$-pairs, then
+\[
+ K(E_2)=\left\langle\{(s,s):s\in N\}\ \cup\
+ \{(x^\omega,x^\omega yx^\omega):(y,x)\in E_2\}\right\rangle.
+ \tag{1}
+\]
+The brackets mean componentwise product closure, with no other rule.
+Equivalently, the elementary rule uses $(x,y)$ a $\Pi_2$-pair, and its
+target is $\Pol(\Pi_2)=\Sigma_3$.
+For the monoid below, the certificate proves
+\[
+ \boxed{\ (\alpha(bbhk),\alpha(cbdhk))\text{ is a genuine }\Sigma_3
+ \text{-pair outside }K(E_2).\ } \tag{2}
+\]
+Thus this is a failure of completeness, beyond merely failing tightness.
+
+\textbf{The monoid.}
+Start with $Q=\{0,1,q,0',1',q'\}$ and the following partial transformations.
+Products act from left to right; a dash denotes an undefined value.
+\begin{center}
+\setlength{\tabcolsep}{18pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{ccccc}
+\toprule
+State & $a$ & $b$ & $c$ & $d$\\
+\midrule
+$0$  & -- & $1$  & $0'$ & --\\
+$1$  & $0$ & -- & $1'$ & --\\
+$q$  & -- & $q$  & $q'$ & --\\
+$0'$ & $0'$ & -- & -- & $0$\\
+$1'$ & $1'$ & -- & -- & $1$\\
+$q'$ & $q'$ & $1'$ & -- & $q$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Adjoin a second copy $\widehat Q$. Extend each of $a,b,c,d$ by the identity
+on $\widehat Q$, and add two generators
+\[
+ h:r\mapsto\widehat r\quad(r\in Q),\qquad
+ k:\widehat r\mapsto r\quad(r\in Q),
+\]
+each undefined outside its displayed domain. Let $N$ be the monoid generated
+on these twelve states, and $\alpha:\{a,b,c,d,h,k\}^*\to N$ the generating morphism.
+
+In the order
+$0<1<q<0'<1'<q'<\widehat0<\widehat1<\widehat q<
+\widehat{0'}<\widehat{1'}<\widehat{q'}$,
+all generators are increasing partial injections. Their products have the
+same property, so $N$ is aperiodic. Enumeration gives
+\[
+ |N|=211,\qquad x^2=x^3\quad\text{for every }x\in N.
+\]
+Writing $e=\alpha(bbhk)$ and $g=\alpha(cbdhk)$, direct evaluation gives
+\[
+ e=\id_{\{q\}},\qquad g:q\mapsto1,
+\]
+both undefined at every other state.
+
+\textbf{Certificate status.}
+The proof below is computer-assisted: a finite certificate supplies the
+base-pair upper bound and a positive derivation. A separate, standard-library
+Python checker rebuilds the multiplication table and verifies every claimed
+closure and inference. It imports none of the search code. The verification
+does not assume that the base-pair search was complete, and does not require
+computing all $\Sigma_3$-pairs.
+
+\newpage
+\textbf{Why the elementary computation misses $(e,g)$.}
+Let $H=\{q,q',\widehat q,\widehat{q'}\}$. Its complement is preserved by
+every generator wherever defined. Define
+\[
+ \mathcal R=\{(s,t)\in N^2:
+    \text{for every }r\in H,\quad
+    rs\in H\Longrightarrow rt\in\{rs,\bot\}\}. \tag{3}
+\]
+This relation contains the diagonal and is closed under componentwise
+product. Indeed, if $rs_1s_2\in H$, invariance of the complement forces
+$rs_1\in H$. The first pair then makes $rt_1$ either undefined or $rs_1$;
+the second pair gives the desired conclusion for $rt_1t_2$.
+
+The certificate provides a relation $E_2^+$ with $E_2\subseteq E_2^+$ and
+$|E_2^+|=5967$. The checker verifies (3) for every elementary pair from
+the \emph{reversed} relation $E_2^+$. Thus
+\[
+ K(E_2)\subseteq K(E_2^+)\subseteq\mathcal R,
+ \qquad |K(E_2^+)|=699.
+\]
+But $qe=q$ while $qg=1$, so $(e,g)\notin\mathcal R$.
+
+Here is how the upper bound itself is certified. Enrich the morphism to
+$\alpha'(w)=(\alpha(w),\content(w))$ and use the powerset image rating.
+The certificate lists 1183 maximal ratings $(s,B,F)$ over 1153 reachable
+image/content states. Its downward closure contains all trivial ratings
+and is closed under products. For every listed row with $s^2=s$, the checker
+also verifies that
+\[
+ (s,B,F^\omega\,\alpha(\{w:\content(w)=B\})\,F^\omega)
+ \quad\text{is covered by a listed rating.} \tag{4}
+\]
+Products and powers here are setwise. If $G\subseteq F$ is idempotent,
+then $G=G^j\subseteq F^j$ for every positive $j$; hence (4) checks the closure
+required for \emph{every} idempotent subrating, including hidden ones.
+By Place's Theorem~6.5, this is a certified upper bound on
+$\Pol(\AT)=\Sigma_2$ pointed imprints. Singleton projection gives $E_2^+$.
+
+\textbf{Why $(e,g)$ is a genuine $\Sigma_3$-pair.}
+For this part both the morphism and the image rating retain content;
+the common content of each stored row is suppressed in its set notation.
+The positive certificate contains 549 topologically ordered steps of the
+$\PBPol(\AT)=\Sigma_3$ saturation in Place's Theorem~7.11.
+There are 474 initial steps, 35 auxiliary products, 15 nested closures,
+and 25 $\PBPol$ closures. The checker verifies their premises, content
+compatibility, set products, containments, and all required idempotences.
+
+For clarity, its final inference can be written using partial maps.
+Put
+\[
+ e'=\id_{\{q'\}},\quad f'=\id_{\{1'\}},\quad
+ t':0'\mapsto1',\quad r':q'\mapsto1',\quad
+ F=\{0_N,f',e',t'\}.
+\]
+All one-arrow maps are undefined elsewhere; $0_N$ is the empty map.
+The preceding certified auxiliary entry has outer image $r'$, full content,
+and contains $(e',F)$. Since $e'^2=e'$ and $F^2=F$, the $\PBPol$ rule yields
+\[
+ (e',F\{1_N,r'\}F)=(e',F\cup\{r'\})
+\]
+as a $\Sigma_3$ pointed imprint. Hence $(e',r')$ is a $\Sigma_3$-pair.
+Multiplying by the diagonal pairs for $c$ and $d$ gives
+$(ce'd,cr'd)=(e,g)$, proving (2).
+
+\textbf{Reproduction.}
+From the repository root run
+\begin{quote}\small\ttfamily
+python3 experiments/sigma2\_incompleteness.py
+\end{quote}
+It reads \nolinkurl{output/sigma2-incompleteness-certificate.json}.\\
+The saved report is \nolinkurl{output/sigma2-incompleteness-verification.json}.\\
+All checks passed; the independent verification took approximately four seconds.
+The finite derivation, rather than a closed-form profinite inequality,
+is the positive proof supplied here.
+
+{\small\textbf{Reference.} Thomas Place,
+\href{https://lmcs.episciences.org/4978/pdf}{\emph{Separating regular languages with two quantifier alternations}},
+LMCS 14(4:16), 2018, Theorems~3.8, 6.5 and~7.11.}
+\end{document}

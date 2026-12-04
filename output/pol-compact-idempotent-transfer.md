@@ -1,0 +1,48 @@
+# What the compact feedback proof gives for Pol(V)
+
+Let V be a quotienting lattice of regular languages on a finite alphabet, containing ∅ and A*. Let W=Pol(V), the finite unions of marked products with V gaps. Write p≤_V q for upward transfer of V tests. A positive variety also has inverse-morphism closure across alphabets. The argument here does not require this extra property. The standard polynomial-closure facts (quotienting lattice, closure under marked products) are available in [Place and Zeitoun, Theorem 4.3](https://www.labri.fr/perso/zeitoun/research/pdf/pzallunambiguous.pdf). Unmarked concatenation in W follows by splitting off the first letter of the right operand and treating its empty option separately. Consequently source cuts transfer at W. No unmarked concatenation in V is assumed.
+
+## A sufficient effective condition on idempotents
+
+For every regular K, suppose we can compute a finite morphism β_K and a set B_K of its values such that on **idempotent** profinite H one has
+
+    β_K(H) ∈ B_K   iff   some Z∈cl(K) satisfies H ≤_V Z.                 (I)
+
+No constraint is placed on nonidempotents. The recognizing fibers need not be in V or W. Then W-covering and W-separation are decidable. There is no aperiodicity, ground-witness or Boolean assumption.
+
+Fix an observation α:A*→M for the input. Take β to be the product of the finitely many β_K for K=α⁻¹(r), r∈M. Write B_r for the pulled back accepting sets and θ=(α,β). Store pairs (s,F) where s is a θ action of the **source only** and F⊆M is a set of target α-actions. Put E={r:β(ε)∈B_r}. Initialize at ε with E and at each letter a with E{α(a)}E. Close under shrinking F, componentwise products and the following finite rule.
+
+    (s,F),    s²=s,   F²=F,   β-component of s in B_r
+        ⇒ (s,F ∪ F{r}F).
+
+Indeed E is exactly the set of W upper actions at ε. No marked product with at least one mark is true there. For a literal a, every W-upper is a product u a v with ε≤_V u and ε≤_V v. Transfer the test K₁ a K₂ over finite intersections of V neighborhoods of ε, then use compactness of cuts. Conversely such a product is an upper by multiplication and ε≤_W u,v. Thus E can alternatively be computed by separate V-separation calls on {ε} and each α-fiber. The source is fixed, so these calls are simultaneous without a covering oracle.
+
+For soundness let x carry (s,F) and put H=x^ω. Then θH=s. Every f∈F is an action of a W upper of H by multiplying arbitrarily long factorial lists of old arms of product f and taking limits. Condition (I) gives H≤_V Z at action r. Since H²=H,
+
+    H ≤_W H Z H.
+
+To see this, factor H as many identical copies of H. In any marked-product test true there, keep a whole unmarked interior copy and replace it by Z, preserving its V gap by compatibility. Common refinements of the cuts follow from clopen products and compactness. Both remaining nonempty runs multiply to H. This works also at ε, using the zero-mark clause. Replace the outside H copies upwards using the powered arms. This proves the rule with one common source. No shift x^(ω+1)=x^ω in arbitrary observing monoids is needed.
+
+For completeness, a finite ordered auxiliary quotient η exists such that each principal upset pulls back to V and whenever H²=H,
+
+    η(H) ≤ η(Y),   α(Y)=r    imply    β(H)∈B_r.                         (1)
+
+Indeed for each r the compact set of idempotents with β-value outside B_r has no V comparison to the compact r-fiber. Separate each of its points by a finite intersection of positive V tests from that fiber, and take a finite subcover. Form the product of the syntactic observations of the finitely many tests with order preserving their acceptance in every two-sided context. Principal upsets in the image are finite intersections of quotients in V. This quotient is only used for existence of the cover proof.
+
+Use bounded-height factorization forests for (θ,η). For each fixed image (s,p) and height cover the finite words by finitely many W languages L with (s,α(L)) admitted. At a literal w or ε take a positive W neighborhood with α-image exactly its upper rating, by compact exclusion of each impossible action. Binary nodes use products. At an idempotent node the children have one common idempotent value (s,p). Apply the finite Ramsey bounded-block argument of [§5 of the compact proof](all-level-compact-feedback-proof.md) to the child ratings. Short products are admitted. Between two short equal idempotent ratings F swallow a nonempty middle by the language η⁻¹(↑p)∈V. There is an actual finite word w of value (s,p), hence H=w^ω has that value and is idempotent. Every r in the α-image of this middle language passes (1). The stated rule supplies F∪F{r}F for each r at s. Multiplying these entries covers their union by F²=F and F(F{r}F)=(F{r}F)F=F{r}F. This covers the swallowed expression and finishes the induction by bounded products. **No θ or β fiber is placed in a W expression.** These coordinates classify the finite inputs of the cover and are not tested on the targets.
+
+For any profinite source choose a piece of the appropriate fiber cover whose closure contains it. All W uppers stay in the piece. Thus the procedure computes the exact common-source ratings, which decide covering by the usual compactness criterion. Namely a finite W cover of a regular input avoiding at least one of finitely many regular obstacles per piece fails exactly when a source in the input closure has an upper in every obstacle closure. Use finite intersections of positive tests against a missed compact obstacle, then a finite subcover, for the converse. Binary separation is a special case.
+
+## Examples and boundary
+
+* If V(A) is finite for each input alphabet and V-separation is uniformly decidable, no cardinality bound or explicit list is needed. Query singleton pairs to decide u≤_V v, and both directions to identify word equivalence. Quotient closure makes it a two-sided congruence. Starting with ε enumerate right-letter successors by breadth-first search, identifying equivalent representatives and stopping when there are no new classes. The finite index ensures termination. Evaluate representatives to compute multiplication and query representatives to compute the order. Principal upsets are in V by finite intersections. Test whether the appropriate upset meets K. Boolean closure is unnecessary. An explicitly supplied finite ordered test quotient works as well.
+* If V consists of group languages, all idempotents have the V theory of ε. A decision for V-separation suffices via {ε} and K. The recognizing β_K can be trivial. More generally an effective finite classification of idempotents by V theory with a decision for the upper-fiber test at each class suffices.
+* For all regular languages use the recognizing morphism of K, since the order is equality. This example has infinitely many idempotent theories, showing the flexibility of (I).
+* Even decidable V-covering does not imply (I). Take V=Σ₂ or Boolean BΣ₂ on {a,b}, and K=((aa)*b)*. Both have decidable covering, for example by the finite-base results for Pol and BPol of the alphabet-testable base [Place and Zeitoun, §10](https://www.labri.fr/perso/zeitoun/research/pdf/boolpol-full.pdf). At each n≥2 the idempotent H_n=(a^{n!+1}b)^ω has a literal factor b a^{n!+1} b, a Σ₂ test impossible in K. But H_n converges to H=(a^{ω+1}b)^ω, which agrees on all FO tests with (a^ω b)^ω∈cl(K). Thus the right side of (I) is not relatively clopen on the idempotents. This disproves an implication to the sufficient condition only.
+
+The [generic membership theorem](https://www.labri.fr/perso/zeitoun/research/pdf/pzallunambiguous.pdf#page=34) transfers V-separation to **Pol(V)-membership** for positive prevarieties (quotienting lattices). Its conclusion by itself does not decide Pol(V)-separation. In the [all-level proof](all-level-compact-feedback-proof.md) the previous level can act on the whole decorated compact family of already constructed stars. The fresh step uses a common realization of that label and its comparison with a middle. For general V the relevant condition for the insertion above is the forward H≤_V Z. The ordinary V-separation oracle answers this on two regular domains, and covering permits several ordinary regular targets. Neither call in its definition takes an arbitrary compact domain of star-bearing H as its source. Inverse-morphism closure of a positive variety does allow substitution into a proved comparison, but does not by itself justify lifting an existing comparison through a prescribed decomposition of its source. (I) is one way to bypass that missing implication. This note does not infer impossibility of a different general transfer.
+
+
+## Why inverse morphisms do not supply the missing lift
+
+Take the positive variety V=Π₁ and the surjective morphism μ fixing b,c and sending a new d to bc. The order is reverse inclusion of scattered subwords, as seen by complementing positive scattered tests. This variety is closed under inverse morphisms by grouping any selected output positions according to their input letters. At the literal idempotent H=d^ω one has μ(H)=(bc)^ω≤_V b^ω. Nevertheless no point of cl(d⁺) is below any point of the full inverse image of cl(b⁺). Every possible target spelling contains b, whereas every constrained source spelling avoids b. Equivalently the Π₁ test for absence of b separates them. This disproves the unrestricted reflection rule even with all raw letters available as generators and a freely spelled target. It does not exclude finding other witnesses by a richer construction, and (I) itself holds for Π₁ since its idempotent types are determined by content.

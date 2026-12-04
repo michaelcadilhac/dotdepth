@@ -1,0 +1,869 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.02in,headheight=15pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,newtxtext,newtxmath,microtype}
+\usepackage[scaled=.95]{sourcesanspro}
+\usepackage{xcolor,fancyhdr,titlesec,enumitem}
+\definecolor{ink}{HTML}{16364B}
+\definecolor{teal}{HTML}{00665F}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={How much of an upper word must we keep?}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}How much of an upper word must we keep?}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{1.75ex plus .4ex}{.8ex}
+\linespread{1.055}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\parindent}{1.25em}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[R]{\sffamily\small\color{ink}\thepage}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\sffamily\bfseries\color{ink}#1.}\enspace}
+\newcommand{\match}[2]{\mathbin{\Join_{#1,#2}}}
+\setlist{leftmargin=1.6em,itemsep=2pt,topsep=4pt}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\newtheoremstyle{result}{8pt}{6pt}{}{}{\sffamily\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathcal C}
+\newcommand{\G}{\mathcal G}
+\newcommand{\W}{\widehat{A^*}}
+\newcommand{\Pol}{\operatorname{Pol}}
+\newcommand{\Bool}{\operatorname{Bool}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Wi}{\mathcal W}
+\newcommand{\LL}{\operatorname{Lim}}
+\newcommand{\ch}{\mathsf{ch}}
+\newcommand{\dm}{\widehat\mu}
+\newcommand{\dg}{\widehat\gamma}
+\newcommand{\tr}[1]{\pi(\LL(#1))}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\NN}{\overline{\mathbb N}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Sy}{\mathcal S}
+\newcommand{\Prop}{\emph{One step of polynomial closure}}
+\newcommand{\Core}{\emph{Moving a comparison through a product}}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont
+How much of an upper word must we keep?\par}
+\medskip
+\noindent
+Suppose a word $z$ has to be below a word $h$ that already satisfies
+several requirements. Knowing which $z$ can occur may leave a crucial
+fact about $h$ undecided. For one family of languages we will recover it
+by specifying at most four occurrences of the letter $b$ in that very $h$.
+This yields decidable separation, covering and membership at every
+positive half level over the shortest-gap lattice of Section~2.
+The exact-distance example in that section remains open here.
+
+\section{A restriction on the earlier method}
+We use the profinite words of the manuscript and the conventions of
+\Prop{} (the companion note). Write $\LL(K)$ for limits of sequences
+of words of $K$. For regular $K$ recognized by $\mu$ with accepting set
+$E$, membership of $x$ in $\LL(K)$ means $\dm(x)\in E$.
+For a class $\D$ of regular languages put
+\[
+ x\le_\D y\iff
+ \forall K\in\D\quad (x\in\LL(K)\ \Longrightarrow\ y\in\LL(K)).
+\]
+We call $y$ an \emph{upper word} of $x$ for this comparison. Throughout,
+$\C$ contains $\emptyset,A^*$ and is closed under finite union,
+intersection and quotients by words on either side. Set $P=\Pol(\C)$.
+By Sections 1--3 of the companion, comparisons are preserved in
+contexts, $P=\Pol(P)$, and for idempotent $H$ one has
+\begin{equation}\label{eq:insert}
+               H\le_\C HzH \iff H\le_P HzH.
+\end{equation}
+The matching operation of Section~4 of the companion allows
+$\rho(z)\ne\rho(H)$ when $\rho(HzH)=\rho(H)$. It still
+requires the following condition on pairs of equal value.
+
+\begin{definition}[Comparison from three values]\label{def:triple}
+Take any tuple $\rho$, possibly infinite, of morphisms to finite monoids, each with all
+fibres in $P$, and any morphism $\gamma$ to a single finite monoid.
+Use their extensions to $\W$. For pairs with $H^2=H$ and
+$\rho(H)=\rho(z)$, require the truth of $H\le_P HzH$ to be determined
+by $(\rho(H),\dg(H),\dg(z))$.
+\end{definition}
+
+Write $a^{\omega+n}=a^\omega a^n$, and likewise for finite monoid powers.
+\begin{lemma}\label{lem:barrier}
+Suppose $\eps\le_P a^\omega$ and, for every sufficiently large $n$,
+there is a finite word $w_n$ in which replacing a factor $a^n$ by
+$a^{\omega+n}$ gives the profinite word $w'_n$. Put $H_n=(w'_n)^\omega$, $Z_n=w_n^\omega$.
+If $H_n\not\le_P H_nZ_nH_n$ for these $n$, no choice in
+Definition~\ref{def:triple} works.
+\end{lemma}
+\begin{proof}
+Each coordinate sends $a^\omega$ to the identity by the fibre of $\eps$.
+Also $\gamma(a)^{\omega+n}=\gamma(a)^n$ for every sufficiently large
+$n$, since powers in a finite monoid eventually repeat with a period
+dividing $i!$ for all sufficiently large $i$.
+Thus $H_n$ and $Z_n$ agree under both maps. At the same source $H_n$
+the choice $z=H_n$ always passes, since $H_n^3=H_n$.
+\end{proof}
+
+\newpage
+\section{Exact distances and shortest distances}
+\begin{definition}[Two lattices]
+In each example take $\emptyset,A^*$ and all two-sided quotients of
+the specified languages, and close under finite unions and intersections.
+The resulting class is closed under quotients since they distribute over
+both operations.
+\begin{enumerate}
+\item On $\{a,b,c\}$, $F_n$ forbids any occurrence of $c$ whose preceding
+prefix, after erasing the earlier $c$'s, ends in $ba^n$, for $n\ge1$.
+\item On $\{a,b\}$, $K_n$ requires that every two successive occurrences
+of $b$ have more than $n$ letters $a$ between them, for $n\ge0$.
+Call this second lattice $\C_{\min}$.
+\end{enumerate}
+These languages are regular. For fixed $n$ an automaton need only count
+$a$'s since the last $b$ up to $n+1$, distinguish the absence of a
+preceding $b$, and remember a violation.
+\end{definition}
+
+\begin{proposition}
+Both lattices fail Definition~\ref{def:triple} for every possible pair
+of maps.
+\end{proposition}
+\begin{proof}
+For the first lattice, fix $u,v\in A^*$ and $uv\in F_n$. Then
+$ua^k v\in F_n$ for $k>n$. A violation in $u$ would already have been
+present. For one in $v$ the relevant $b$ must lie in $v$, since at least
+$k$ letters $a$ follow every $b$ in $u$ before $v$ begins. Again the
+violation would already have been present. Taking $k=i!$ and then
+limits shows that every generating quotient containing $\eps$ has
+$a^\omega$ in its limits. This implication survives both lattice
+operations, giving $\eps\le_\C a^\omega$. Apply \eqref{eq:insert} at $H=\eps$.
+
+Take $w_n=ba^n c$. In finite approximations of $H_n=(ba^{\omega+n}c)^\omega$
+each $c$ follows a $b$ and more than $n$ letters $a$. Thus $H_n$ belongs
+to $\LL(F_n)$, whereas $H_nZ_nH_n$ does not, due to the middle copies of
+$ba^n c$. For instance one may use exponent $i!$ simultaneously for
+both occurrences of $\omega$: each finite morphism eventually gives
+the required images. Lemma~\ref{lem:barrier} applies.
+
+For $\C_{\min}$ any insertion of an $a$ preserves every $K_n$, including
+in all contexts. Thus $\eps\le_{\C_{\min}} a^\omega$, and again
+$\eps\le_P a^\omega$. With $w_n=ba^n$ the word
+$H_n=(ba^{\omega+n})^\omega$ belongs to $\LL(K_n)$, whereas
+the finite approximations of $H_nZ_nH_n$ eventually contain
+$(ba^n)^2$ and hence fail $K_n$. Apply the same lemma.
+\end{proof}
+
+From here on $\C=\C_{\min}$ and $P=\Pol(\C)$. In this example all
+interior thresholds are decided by a single minimum. In the first example
+one may have to distinguish many different distances. We give no
+decision procedure here for the hierarchy over the $F_n$.
+
+\newpage
+\section{Three numbers and the presence of a letter}
+Here $\pi$ will denote a different observation from $\rho$ in
+Definition~\ref{def:triple}. It can separate two comparable words.
+For instance $\eps\le_P a$ by \eqref{eq:insert}, yet their profiles
+are $U(0)$ and $U(1)$. We use both positive and negative answers
+to membership tests in $P$ to determine a profile.
+
+\begin{definition}[Profile]
+Use $\NN=\mathbb N\cup\{\infty\}$, including zero, with $\infty$ largest and absorbing
+for addition. The profile $\pi(w)$ of a word without $b$ is $U(k)$,
+where $k$ is its length. Otherwise write $\pi(w)=B(p,m,s)$, where $m$
+is the least number of $a$'s between successive $b$'s, or $\infty$
+if there is only one $b$. The numbers $p,s$ are the lengths of the
+initial and final runs of $a$'s, each replaced by its minimum with $m$.
+For example $a^5 b a^2 b a$ has profile $B(2,2,1)$.
+Let $Q$ consist of all $U(k)$ and $B(p,m,s)$ over $\NN$ with
+$p,s\le m$. Truncation at $N$ keeps the type and replaces each
+number $j$ by $\min(j,N)$. A profinite word of type $U$ is called
+unary, and one of type $B$ is said to contain $b$.
+\end{definition}
+
+\begin{lemma}\label{lem:profile}
+Profiles form a monoid $Q$ and extend to profinite words by taking
+limits at every finite truncation. Membership in $\LL(K)$ for $K\in\C$ is determined
+by the profile. Every finite truncation is determined by finitely
+many tests in $P$.
+\end{lemma}
+\begin{proof}
+Multiply unary lengths by adding them. Multiplying $B(p,m,s)$ by
+$U(k)$ on the left adds $k$ to $p$ and caps again at $m$. On the
+right do the same to $s$. For $B(p,m,s)B(p',m',s')$ the result is
+$B(p'',m'',s'')$ with
+\[
+ m''=\min(m,m',s+p'),\quad
+ p''=\min(p,m''),\quad s''=\min(s',m'').
+\]
+Only one new gap crosses the join. A length already capped at $m$ or
+$m'$ cannot reduce the new minimum below that cap by adding another
+length. These formulas commute with truncating every number at $N$.
+Hence each truncation is a finite morphism. Every allowed tuple occurs
+by taking limits of $a^k$ or $a^p b a^m b a^s$, replacing infinities
+by $i!$ and taking a convergent subsequence. In particular the
+product laws are associative by realization at every truncation.
+
+Presence of $b$ is tested by $A^*bA^*\in P$. On words containing $b$,
+the tests $w\in K_n$, $bw\in K_n$, $wb\in K_n$ say respectively that
+$m,p,s$ exceed $n$. On unary words $bwb\in K_n$ tests $k>n$.
+Conversely multiplication gives the answer to every quotient test.
+\end{proof}
+
+\begin{lemma}\label{lem:order}
+If $z\le_P h$ and $z$ has type $B$, then $h$ has type $B$ and its
+three numbers are at least those of $z$. A unary word can have an
+upper word of type $B$ only with profile $B(\infty,\infty,\infty)$.
+Between unary words $\le_P$ is exactly length order.
+\end{lemma}
+\begin{proof}
+Use the tests just listed. On a unary word the tests on $w,bw,wb$ for membership in $K_n$ are always
+satisfied. For sufficiency on unary words, inserting an $a$ preserves
+$\C$ in all contexts, so $\eps\le_P a$ by \eqref{eq:insert}.
+Use repeated insertions and limits for increasing lengths. For two
+unary words of infinite length, each is a limit of arbitrarily long unary words.
+For every $P$-language containing one in its limits, some finite unary
+word belongs to it, hence every longer one does too.
+\end{proof}
+
+\newpage
+\section{Computing with sets of profiles}
+We describe sets by formulas in Presburger arithmetic, the first-order theory of natural numbers with addition and order,
+decidable by Presburger's theorem. Use
+finite cases for the type $U$ or $B$ and for each infinity. A set of
+profiles is closed if it contains all limits in the finite truncations.
+Every sequence has a convergent subsequence, by taking representatives
+in $\W$ and applying the subsequence lemma of the manuscript.
+
+\begin{lemma}\label{lem:effective}
+The comparison $x\le_\C y$ is decidable by a formula in the two profiles.
+Union, product, taking limits and taking the limits of all finite
+products of a closed set are effective on these formulas. For the
+last operation the input describes a fixed set without free bounds.
+\end{lemma}
+\begin{proof}
+Write $m(U(k))=\infty$ and $m(B(p,r,s))=r$. The comparison is
+\[
+ \forall L,R\in Q\quad m(L\pi(x)R)\le m(L\pi(y)R).
+\]
+Finite contexts give exactly the generating quotient tests. They suffice
+because failure at a profinite context is detected at a finite truncation
+and therefore also in finite contexts. Union and product follow directly
+from the formulas of Section~3. For closure require, for every finite
+$N$, a member agreeing at truncation $N$. Choosing one for each $N$
+gives a sequence converging to the desired point.
+
+For a closed set $X$, first find the set $L$ of lengths of limits of finite products
+of unary members of $X$, including $U(0)$ for the empty product. If positive finite lengths occur, take their least one
+$d$ and the least available finite length in each represented residue
+class modulo $d$. These finitely many numbers generate every finite sum:
+each summand is its chosen representative plus a nonnegative multiple
+of $d$. All selections are effective by Presburger decision. With no
+positive finite length, zero is the only finite sum. Include $\infty$
+exactly when a nonzero unary length occurs, using powers if necessary.
+
+Every type $B$ member of $X$ lies below some coordinatewise maximal
+one. Among the triples dominating it maximize the coordinates in turn.
+Each maximum exists by closedness and the subsequence property.
+There are finitely many maximal triples: any infinite sequence has a
+subsequence nondecreasing in the first coordinate, then in the second
+and then the third, since each coordinate is a natural number or
+infinity. This contradicts pairwise incomparability. Enumerate the list
+$T$ by its maximality formula, testing after each addition whether any
+further solution exists.
+
+In a finite product containing $B$ factors, combine the unary parts
+between and outside them. Keep the first and last $B$ factors, the two
+exterior unary parts and a witness to the minimum. This witness needs
+one internal minimum or two consecutive $B$ factors and their intervening
+unary part. Replace the remaining $B$ factors by dominating members of
+$T$, and other unary parts by the largest member of $L$, either zero or infinity. None of the expressions
+$s_i+k_i+p_{i+1}$ for a crossing of unary length $k_i$ decreases,
+and the retained witness and capped endpoints give the same profile.
+Between two consecutive retained factors, if a maximal triple repeats,
+delete everything after its first copy through its second. The next
+crossing has the same boundary as after the second copy. The chosen
+witness survives. There are at most four retained factors and three
+intervening stretches, each reducible to length $|T|$. Quantify at
+most $4+3|T|$ type $B$ factors from $X$ and all intervening and
+exterior lengths from $L$ using Section~3's formulas. Each resulting
+product is obtained by approximating its finitely many unary parts.
+Take the closure, including the unary case.
+\end{proof}
+
+\newpage
+\section{The new information about one upper word}
+For the step from $P$ to $\Pol(\Bool(P))$ we will need a word $h$
+satisfying requirements of its own, with
+\[
+             z\le_P h,\qquad \pi(z)=\pi(h).
+\]
+If $h\le_P z$ as well, equality would follow from Lemma~\ref{lem:profile}.
+The comparison in just the displayed direction gives the inequalities of Lemma~\ref{lem:order}.
+We explain how to recover equality using a bounded number of occurrences.
+
+\begin{definition}[Patterns]\label{def:pattern}
+Selecting $d\le4$ occurrences of $b$ means requiring a factorization
+$h=x_0 b x_1 b\cdots b x_d$ with $x_i\in E_i$. Each interval $E_i$ is
+either $\W$ or $\{a^j:0\le j\le k_i\}$ for a finite bound $k_i$. We call the latter interval counted. Start with any
+combination of the following requirements.
+\begin{itemize}
+\item Count the initial run up to the first $b$.
+\item Count the run between two successive $b$'s somewhere in the word.
+\item Count the final run after the last $b$.
+\end{itemize}
+Select just the indicated occurrences. Allow the first and last of
+the interior pair to coincide respectively with the initial and final
+selected occurrences. Without an interior pair the first and last
+occurrences may coincide. All other intervals are unrestricted.
+\end{definition}
+
+For example $a b a^5 b a^2 b a^5 b a$ has profile $B(1,2,1)$.
+To witness the two endpoint bounds $1$ and an interior distance at
+most $2$ (two intervening $a$'s) one must select all four $b$'s.
+
+We also allow contiguous fragments obtained by cutting between
+occurrences. A cut in a counted interval gives two counted intervals,
+even if one has length zero. Split its bound into nonnegative parts
+whose sum is at most the original bound. An unrestricted interval
+splits into unrestricted ones. Thus every selected $b$ touches a counted
+interval. A fragment with selected occurrences and both ends unrestricted
+can only ask for one interior pair. A fragment with no selected occurrence
+is either unrestricted or wholly counted.
+
+\begin{lemma}\label{lem:marks}
+Suppose $z\le_P h$, both words contain $b$, and $\pi(z)=B(p,m,s)$.
+Equality of profiles is equivalent to requiring the following conditions
+on the same $h$. If $m<\infty$, require an interior pair at distance
+at most $m$. If $p<m$ require an initial run of length at most $p$,
+and if $s<m$ a final run of length at most $s$.
+\end{lemma}
+\begin{proof}
+The coordinates at $h$ cannot decrease. The first condition therefore
+forces equality of minima, also when no condition is needed because
+$m=\infty$. At an endpoint already capped at $m$ this forces equality.
+Otherwise the corresponding bound gives the missing inequality. Finite
+bounds are regular factorization conditions: for instance the interior
+test is the finite union of $A^*ba^ibA^*$ over $i\le m$. Its limits
+have just those factorizations with profinite outside factors, by taking
+convergent subsequences. Conversely approximate the factors separately.
+To obtain one common selection in $h$, take finite approximants
+eventually satisfying all the required bounds. Choose the occurrences
+in each, pass to a subsequence fixing their coincidences and then take
+limits of all intervening factors simultaneously.
+\end{proof}
+
+\newpage
+\section{The operation to be passed to the next step}
+Write $P_1=P$ and $P_{j+1}=\Pol(\Bool(P_j))$. We recall the input and
+output of the operation in Sections 5--7 of the companion and specify
+what changes. All finite word observations $\mu:A^*\to M$ used below
+recognize $\{\eps\},\{a\},\{b\}$ and presence of $b$, by adjoining
+finite coordinates as necessary.
+
+\begin{definition}[Rows and comparisons]
+A finite ordered monoid $L$ has a morphism $d:L\to M$ constant on
+comparable elements. A row $B_t$ at record $t\in L$ is a closed set of
+words $x\in\W$ of image $\dm(x)=d(t)$. Require $\eps\in B_{1_L}$.
+We use three properties of a system of rows, when specified.
+\begin{itemize}
+\item It admits cuts if $xy\in B_t$ implies $x\in B_p,y\in B_q$ for
+some $t\le pq$.
+\item Closure under products means $B_p B_q\subseteq B_{pq}$.
+\item Closure under weakening means $B_q\subseteq B_p$ for $p\le q$.
+\end{itemize}
+Write $[B]_t$ for all limits of finite products of words from rows
+whose records multiply to $t$. Include the empty product at $1_L$.
+\end{definition}
+
+\begin{definition}[Program after $k$ steps]\label{def:program}
+A program describes $B$ within $U$, where $B_t\subseteq U_t$ and $U$ is
+closed under products and weakening. Given $t$ and a finite list of
+comparisons from one $x$, return a formula for possible values of $\pi(x)$.
+Each comparison asks, for $1\le i\le k$, for a $y$ with $x\le_{P_i}y$
+in a target row at some record $r'\ge r$, where $r$ is requested.
+Its own ordered monoid uses the same $\mu$. Supply a program after
+$i-1$ steps describing the target $R$ within $S$, where $R$ admits cuts
+and is closed under products. At $k=0$ the list is empty.
+At most one comparison, at $i=1$, may additionally prescribe a pattern
+or fragment from Section~5 on its own $y$.
+
+The answer is one Presburger formula with the finite bounds as free
+variables. For each choice of bounds it must contain all values from
+$x\in B_t$ with all targets in their required $R$ rows. Every returned
+value must have a simultaneous realization in $U_t$ with targets in
+the respective $S$ rows. Programs terminate for all these inputs. Rows
+specify the guarantees and are never supplied as infinite data.
+\end{definition}
+
+The operation at order $k$ takes such a program with $B$ admitting
+cuts and constructs one for $[B]$ within $U$. For any fixed bounds we
+may close an answer in $Q$: all permitted conditions are closed, so
+a convergent subsequence of the sequence of witness tuples supplies the
+limit. Lemma~\ref{lem:effective} takes this closure with the bounds held fixed.
+
+\newpage
+\section{The semantic fact used in the proof}
+The file \texttt{output/semantic-core-of-propagation.md} contains
+the note \Core{}. We use its sections
+\emph{The single identity to prove} and \emph{Why the actual construction
+stops}. They concern actual words before any choice of effective data.
+
+\begin{definition}[Attaching comparisons]
+Fix a nonempty list of comparisons without patterns, called ordinary,
+at one level $j$. For target $R^a$ on $L_a$, let $D_a(x)$ consist of
+the records $r$ for which some $y\in R^a_{r'}$ with $r'\ge r$ satisfies
+$x\le_{P_j}y$. We say $x$ supports these records. Put $D(x)=(D_a(x))_a$.
+Each set is closed downwards. Write $\dn F=\{p:\exists q\in F,\ p\le q\}$.
+Multiply two such sets by taking all pairwise products and closing
+downwards. The unit is $\dn\{1\}$. Write $A(B)$ for the rows consisting
+of $x\in B_l$ with record $(l,F)$, where $F\subseteq D(x)$ coordinatewise
+and every component of $F$ is closed downwards. Records multiply and
+are ordered coordinatewise, using inclusion for the new components.
+The image of $(l,F)$ is $d(l)$ and the unit is $(1_L,(\dn\{1_{L_a}\})_a)$.
+\end{definition}
+
+One has $D(xy)=D(x)D(y)$. Concatenating upper words proves one inclusion.
+For the other, transfer the cut $xy$ to the given upper word and split
+its record using the cut property. Indeed $P_j$ is closed under
+concatenation without a displayed letter: split off the first letter
+of the second factor by a quotient, and treat the empty word separately.
+Thus any finite lists of $P_j$-tests at $x,y$ can simultaneously be
+met on two factors of that same upper word. Intersect each list and
+use the concatenation. A sequence of such factorizations for increasing
+lists has a convergent subsequence, giving the desired cut.
+
+\begin{lemma}[Semantic saturation, from \Core{}]\label{lem:semantic}
+Suppose $B$ admits cuts and each $R^a$ admits cuts and is closed
+under products. Start with $W_0=[A(B)]$. From $W_n$ retain all old rows and perform
+the following additions, then take closed products to obtain $W_{n+1}$.
+At $H^2=H$ in an idempotent row $t=(l,F)$ of $W_n$, choose
+$Z\in R^a_r$ of one target $a$. Require $H\le_P Z$ at $j=1$. For $j>1$
+require $Z\le_{P_{j-1}}H$ and $H\le_P Z$. Add the same $H$ at record
+$g$ obtained by changing only
+\[
+                  F_a\ \longmapsto\ F_a\cup F_a(\dn\{r\})F_a.
+\]
+For $N$ the finite monoid of all records, $W_{|N|}$ lies in $A([B])$.
+For every $x\in[B]_l$ it contains a word $x'$ at some $(l,F)$ with
+$F\supseteq D(x)$ such that $x'$ agrees with $x$ on every language of
+$P$ at $j=1$, or $\Bool(P_{j-1})$ otherwise. Each $W_n$ admits cuts.
+\end{lemma}
+
+The agreement conclusion preserves $\pi$ by
+Lemma~\ref{lem:profile}, even at $j=1$.
+
+\newpage
+\section{Calculations without a distinguished comparison}
+At order zero use the graph with vertices $L$ and edges
+$p\to pt$ carrying the input set for row $t$. Take limits of products
+along finite paths from $1_L$ to the requested record. This includes
+every required product. For a limit of permitted values take a
+convergent subsequence of their product witnesses in the permitted
+row. To evaluate the graph eliminate possible intermediate vertices
+one at a time. On adding $r$ update all path sets simultaneously by
+\[
+ X_{uv}\ \longleftarrow\ X_{uv}\cup X_{ur}\,\LL\Bigl(\bigcup_{n\ge0}
+ X_{rr}^{\,n}\Bigr) X_{rv}.
+\]
+Start with edges and empty paths. Split a path at its visits to $r$.
+Passing to limits commutes with a fixed finite product by subsequence
+extraction in one direction and simultaneous approximation in the other.
+Taking limits twice adds nothing by the finite-truncation argument.
+Lemma~\ref{lem:effective} therefore applies. This is the only use of
+unbounded products of formulas. At order zero no pattern is allowed,
+so the sets here have no numerical parameters. Neither a modulus nor
+a bound on the number of factors is computed from a free variable.
+
+\begin{lemma}\label{lem:ordinaryone}
+At order one the ordinary operation is effective, without using any
+prescribed occurrences in upper words.
+\end{lemma}
+\begin{proof}
+Build the rows of Lemma~\ref{lem:semantic} with order-zero calls.
+For $A(B)$ ask the input program simultaneously for every record in
+each requested component. The permitted rows throughout are $A(U)$
+formed with the permitted targets. They are closed under products,
+limits and weakening by concatenation, subsequences and inclusion.
+
+For each addition at $t=(l,F)$ ask the old program for its profiles
+$e$ at $t$ and the target for profiles $q$ at $r$. Retain
+\[
+                e^2=e,\qquad e\le_\C eqe,
+\]
+where the second condition denotes the formula of
+Lemma~\ref{lem:effective}. The actual move of the semantic lemma passes
+because $H\le_P Z$ implies $H\le_\C HZH$. For a returned value choose
+witnesses $h,z$ independently. Put $H=h^\omega$. It retains $t$ in
+the permitted family by closed products and $t^2=t$, and its profile
+is $e$. Thus $H\le_\C HzH$ and $H\le_P HzH$ by \eqref{eq:insert}.
+For each $f,f'\in F_a$ substitute their upper words on the two sides
+of $z$. This gives an upper word at a record at least $frf'$.
+All these comparisons start at the same $H$. Put this value $e$
+at the enlarged record $g$.
+
+Take the union with the old rows and form closed products. If the
+order-zero operation requires generators admitting cuts, use an old
+factor on each side of each addition as explained next. After the
+bounded rounds the semantic lemma gives coverage. Take the union over all final records
+with the requested old row and containing all requested entries.
+\end{proof}
+
+\newpage
+\section{Cutting a pattern on the same upper word}
+We will distribute comparisons over products several times. For a
+fixed number of factors enumerate all products of old records equal
+to the requested record. For each comparison enumerate all products
+of target records at least the requested one. Make the resulting
+comparisons on the factors and multiply their possible profiles.
+For a required witness transfer the source cuts as in Section~7, then
+cut the target records. For permitted witnesses concatenate the chosen
+words. The product and weakening conditions on the permitted systems
+give soundness.
+
+\begin{lemma}\label{lem:cut}
+For a distinguished comparison the same rule works when we also
+distribute the selected occurrences and the bounds as in Section~5.
+\end{lemma}
+\begin{proof}
+Two finite factorizations of the same profinite word admit a common
+refinement, meaning a single factorization whose consecutive blocks
+give the prescribed factors in both lists. To see this, list the finite
+morphisms up to renaming. Around each prescribed factor take the
+language of finite words with its images under the first $n$ morphisms.
+The two concatenations of these languages are regular, and the given
+word belongs to the limits of both, by approximation. Their intersection
+therefore contains a finite word, by recognition with a common morphism.
+Refine its two cuts by ordering all boundaries. Along a subsequence the
+order including ties is fixed. Take limits of all pieces simultaneously.
+Each prescribed factor has the right image under every listed morphism,
+so the limits give the desired refinement. A displayed single letter
+cannot split nontrivially, as is seen by including its singleton test.
+Thus the cut transferred to the upper word distributes that very
+word's selected occurrences. Conversely concatenate the factors,
+adding the lengths of the parts of each counted interval.
+Only the assignments of occurrences to factors are enumerated.
+The split bounds are existentially quantified natural numbers with
+sum at most the original bound, all in one Presburger formula.
+\end{proof}
+
+\lead{Ensuring that the next generators admit cuts}
+For the rows $W=W_n$ in Lemma~\ref{lem:semantic} let $J$ denote
+the newly added pairs of word and record. Use the generators
+$W\cup WJW$, with products of pairs taken componentwise.
+They have the same closed products as $W\cup J$, since $W$ contains
+the unit. To cut a new $H$ of record $g$ write $H=HH$ and apply the
+common refinement argument. Cut one copy at its old record $t$ in
+$W$ and give the intact copy record $g$. The products of the resulting
+records dominate $g$, since $tg=gt=g$. This equality follows directly
+from $F^2=F$ and the displayed enlargement in Section~7. With the
+outside $W$ words the two pieces are again in $W$ or $WJW$ because
+$W$ is closed under products. Cuts in those outside words work by the
+same product closure. This proves the needed condition.
+
+\lead{No selected letter}
+An unrestricted interval keeps its comparison as an ordinary request. For a wholly counted
+interval make an ordinary call for the source with the other comparisons and
+require $U(i)$. Independently take the union of the target answers at
+all records $r'\ge r$ with no comparisons, and require $U(j)$ with
+$i\le j\le k$. Lemma~\ref{lem:order} proves both guarantees.
+
+\newpage
+\section{Computing a pattern at the first step}
+\begin{lemma}\label{lem:marked}
+Given the program on $B$ after one step, the operation on $[B]$ is
+effective also with a distinguished comparison.
+\end{lemma}
+\begin{proof}
+Use induction on the number $d$ of selected occurrences. Section~9
+settles $d=0$. For $d>0$ enumerate products of at most $2d+1$ pieces
+by the rule of Section~9. Each piece uses one of the following calls.
+\begin{enumerate}
+\item A piece without a selected occurrence uses the calculation for
+$d=0$ on the whole of $[B]$.
+\item A piece with selected occurrences can use the given program on
+one generator in $B$.
+\item A piece with strictly between $0$ and $d$ selected occurrences
+can use the operation on the whole of $[B]$ by induction.
+\item A piece containing all $d$ selected occurrences with unrestricted
+ends may use the insertion described below. Its only condition is
+an interior pair at distance at most $k$.
+\end{enumerate}
+
+\lead{The special insertion}
+We must be able to repeat the same first word without losing any
+ordinary comparison. We therefore look for sets of requirements
+unchanged by multiplication with themselves.
+Use Lemma~\ref{lem:ordinaryone} on the whole of $[B]$. Require an
+idempotent old record $l$, an idempotent profile $e$ and an idempotent
+tuple of downward closed sets of supported ordinary records. This
+tuple must include all ordinary requests on the piece. Also require
+an idempotent downward closed set of supported records of the
+distinguished target \emph{without} the pattern, including two records
+$f_L,f_R$. Enumerate these finite sets and ask for all their members
+in the same ordinary call.
+
+Independently use the distinguished target program with no comparisons
+at a record $r$ for a middle $Z$. Require its profile $q$ to satisfy
+\[
+                 m(q)\le k,\qquad e\le_\C eqe.
+\]
+The promised target record must be at most $f_L r f_R$. All choices
+use Presburger formulas or finite enumeration.
+
+The ordinary source can be raised to its $\omega$-power $H$ while
+keeping the selected records and $e$. Indeed all powers keep the
+requirements by their idempotence and the product rule. Then take
+limits in the permitted rows. As in Lemma~\ref{lem:ordinaryone},
+$H\le_P HZH$. Replacing the two outside copies by their upper words
+at $f_L,f_R$ preserves the interior pair in $Z$. This proves soundness.
+Conversely, at an actual idempotent $H$ the full sets of supported
+ordinary records and of unpatterned distinguished target records are
+idempotent by multiplicativity. Thus an actual insertion with such a
+middle and two such outside words passes this call.
+
+It remains to prove that these four kinds of pieces suffice. This is
+where the bound on selected occurrences matters.
+
+\newpage
+\section{Why the bounded list suffices}
+Fix the bounds temporarily, for this argument only. Refine the
+distinguished target records by the image of a finite morphism
+recognizing every fragment at every choice of smaller bounds. There
+are only finitely many such regular languages. Their images therefore
+determine membership in their limits, hence existence of the indicated
+factorizations. A refined row at $(r,c)$
+contains exactly the words of the old row $r$ with image $c$.
+Use equality order on this new coordinate. Products, cuts and the unit
+are preserved. Apply Lemma~\ref{lem:semantic} to the ordinary comparisons
+and this refined target. We need no algorithm for its rows.
+
+\lead{What we retain in the semantic construction}
+For an actual source $x$ at old record $l$ in the construction, take any
+refined target record \emph{listed} in the distinguished component
+of $F$ at $(l,F)$ whose image admits the specified pattern. Only
+listed records are considered, even if $x$ supports others. We show that
+$x$ itself factors into at most $2d+1$ pieces of the four kinds in
+Section~10. Here each piece uses actual required words. The pieces' old records
+multiply to $l$, and the target records multiply to at least the requested
+one. We need only the original target records and the indicated fragment
+on the pieces. The extra finite image is used to select the fragments.
+For rule 4 the semantic piece is an idempotent $H$ in its own row $[B]_{l'}$ with
+$(l')^2=l'$, two actual upper words and a middle $Z$ with $H\le_P Z$ and
+the required interior pair. Ordinary requests may always be distributed
+afterwards by $D(xy)=D(x)D(y)$.
+
+This assertion passes to limits. At fixed bounds there are finitely
+many choices of records, fragments and splits. Take simultaneous
+convergent subsequences of the finitely many witnesses. Each condition
+on them is closed, including comparison (an intersection of implications
+between regular tests), membership in a row, and idempotence. No equality
+to the full sets of available records is imposed at a limit.
+
+At a generator use rule 2. For a product choose the contributing listed target
+records and actual upper words realizing them. The finite images ensure that their
+product admits the required pattern. Split it as in Lemma~\ref{lem:cut}.
+If several factors have selected occurrences, each uses rule 3. If one
+has them all, use its previous decomposition. Merge consecutive pieces
+without a selected occurrence by concatenating their actual words,
+using rule 1. There are at most $d$ positive pieces and $d+1$ others.
+
+At an insertion an unchanged distinguished record keeps its decomposition,
+even if ordinary requests grew. A new one comes from two old upper
+words and the chosen $Z$. Split the pattern across those three words.
+They all lie above $H$, so use $H=HHH$ and $l^3=l$. Split occurrences
+or occurrences entirely in one old side are handled exactly as for
+products. If all occur in $Z$, the two ends must be unrestricted.
+Indeed $H$ contains $b$ by Lemma~\ref{lem:order}: a unary source can only have a type $B$ upper with all three numbers
+infinite. A counted interval touching a selected $b$ gives a finite
+boundary length or a finite interior gap.
+Both outside upper words therefore contain $b$ and cannot fit into
+counted intervals. This gives precisely rule 4.
+
+At the last round the semantic lemma retains the original profile
+and an accepting refined record. The retained word $x'$ may differ
+from the original source. Apply the decomposition to $x'$ and only now
+replace its pieces by computed answers. This proves coverage.
+\end{proof}
+
+\newpage
+\section{Making a higher insertion}
+Consider the construction of Lemma~\ref{lem:semantic} at $j\ge2$.
+The old program after $j-1$ steps describes $W_n$ within the permitted
+rows. We need a program for a particular addition from $t$ to $g$ with
+middle target $R$ at record $r$. We first treat an ordinary list of
+further comparisons through $j-1$.
+
+\begin{lemma}\label{lem:higher}
+The ordinary call for this addition can use the program for $R$ with
+one comparison at level $j-1$. Only at $j=2$ can it need a pattern.
+\end{lemma}
+\begin{proof}
+Attach the full list of further comparisons to the old rows, as in
+Section~7 but using the comparison level of each entry. This system
+admits cuts and products by multiplicativity of the supported sets.
+Its program takes an attached tuple by appending requests for its
+members to the old call. Use it as target after $j-2$ steps, restricting
+only the additional inputs. The attached requests stay in the record. Select an idempotent tuple at $t$
+containing every further request. Ask the program of $R$ for $z$ at
+$r$ with one comparison to this target, namely
+\[
+                      z\le_{P_{j-1}} h .
+\]
+The same $h$ must carry $t$ and the selected tuple. On the permitted
+side one can weaken a stronger record first. Require
+$\pi(z)=\pi(h)=e=e^2$. This is possible on every required semantic
+addition: $H$ and $Z$ agree on $P$ by its two premises, and the full
+tuple at $H$ is idempotent.
+
+For $j\ge3$ the comparison already gives agreement on $P$, because
+$P_{j-1}$ contains $\Bool(P)$. The answer gives only $\pi(z)$, never $\pi(h)$. For $j=2$
+require the same type $B$ or
+$U$ by the finite records. For type $B$ use Lemma~\ref{lem:marks} in
+that single comparison, substituting the finite coordinates of the
+returned source profile for the bounds in the formula. Take the union
+over the finite cases for $m<\infty$, $p<m$, $s<m$ and the possible
+coincidences of selected occurrences. For $U(0)$
+require $h=\eps$ by its finite record. For $U(\infty)$ the upper word
+is also of infinite length. There is no other idempotent unary length.
+
+For a permitted answer put
+\[
+ x=h^\omega,\qquad \ell=\lim_{i\to\infty}h^{i!-1},\qquad y=\ell z x.
+\]
+Eventual periodicity gives $\ell h=x$, $x\ell=\ell$ and $xyx=y$.
+Both $\ell,x$ retain the selected idempotent record and tuple, and
+$\pi(x)=\pi(y)=e$. We have $y\le_{P_{j-1}}x$ since $\ell h x=x$.
+For $j=2$, equality of profiles gives $x\le_\C y$. For $j>2$, $h,z$
+agree on $\Bool(P_{j-2})$, so $x=\ell h x$ and $y$ do also.
+Apply Section~2 of the companion with $\V=\C$ or
+$\V=\Bool(P_{j-2})$ respectively and $xyx=y$
+to get $x\le_{P_{j-1}}y$. Now $x,y$ agree on $\Bool(P_{j-1})$.
+A second application with $\V=\Bool(P_{j-1})$ gives $x\le_{P_j}y$. Substitute the old upper words
+on the left and right of $z$ using the records at $\ell,x$. Thus $x$
+supports $g$ and every further request, at the returned profile $e$.
+\end{proof}
+
+\newpage
+\section{Why one distinguished comparison suffices}
+\begin{lemma}\label{lem:one}
+An addition at any level $j\ge2$ can also answer a list with one
+distinguished comparison, using ordinary calls for the addition and
+the previous program for two outside factors.
+\end{lemma}
+\begin{proof}
+Section~9 handles the case of no selected occurrence. Otherwise let
+$H$ be an actual idempotent word of the addition from $t$ to $g$,
+with a distinguished upper word having $d>0$ selected occurrences.
+By Lemma~\ref{lem:order}, $H$ contains $b$. Factor $H=H^{d+3}$ and
+transfer these cuts to that very upper word. Every resulting factor
+contains $b$ since it lies above $H$ for $P$. At least one of the $d+1$
+interior copies has no selected occurrence in its upper factor. This
+factor must lie in an unrestricted interval, since it contains $b$.
+
+Combine the copies before that one and those after it. The resulting
+three source factors are each $H$. On the two outside factors use the
+old record $t$ and on the center use the new $g$. We have $tgt=g$.
+Enumerate the three-way splits of Section~9 with an unrestricted
+central interval. Use the old program on each side and the ordinary
+addition of Lemma~\ref{lem:higher} at the center, with the central
+fragment as an ordinary comparison. The actual decomposition just given
+proves coverage. For soundness the three returned witnesses may differ.
+Their product has record $g$ in the permitted system, and concatenating
+each set of three upper words proves the corresponding comparison.
+Each outside call has at most one distinguished comparison. Only the
+ordinary central call may introduce a new one internally.
+\end{proof}
+
+\begin{theorem}[Propagation for the shortest-gap lattice]\label{thm:step}
+For $\C_{\min}$, given the closed-product operation of Section~6
+after $k$ steps, one can construct it after $k+1$ steps.
+\end{theorem}
+\begin{proof}
+At $k=0$ use Lemmas~\ref{lem:ordinaryone} and~\ref{lem:marked}.
+Otherwise set $j=k+1$. If there is no comparison at $j$, restrict the
+program to order $k$ and use that operation. Otherwise attach all
+comparisons at $j$ as in Section~7. For a record $(l,F)$ of $A(B)$
+append all entries of $F$ at level $j$ to each lower list on $B_l$.
+Since $j>1$ none of these additions needs a pattern. Compute $W_0$ at order $k$, then
+each next closed product at that order using the old program, the
+two preceding lemmas and the generators of Section~9. Use the common
+permitted system $A(U)$ with the permitted targets. The old row,
+addition and product calculations preserve the two bounds.
+
+At the last round ask for the remaining comparisons, selecting tuples
+containing all level-$j$ requests. Agreement on $\Bool(P_{j-1})$
+retains every lower comparison to the same upper word, including its
+pattern, and retains the profile. Lemma~\ref{lem:semantic} gives coverage.
+Each round uses previously constructed programs and a smaller-order
+operation. The only recursion within the first order reduces the
+number of selected occurrences or calls a supplied program. The bounds
+are variables of formulas, never bounds on a search for a fixed point.
+\end{proof}
+
+\newpage
+\section{Starting the computation and deciding covering}
+\begin{theorem}
+Over the fixed alphabet $\{a,b\}$, covering, separation and membership
+are decidable for $P_i$ uniformly for $i\ge1$. These are the positive
+half levels $i-\tfrac12$ of the hierarchy over $\C_{\min}$.
+\end{theorem}
+\begin{proof}
+Section~8 starts the closed-product operation at order zero.
+Theorem~\ref{thm:step} supplies it at each subsequent order. To use it
+for decisions we construct programs for the full rows of words of
+each image under $\dm$, with record monoid $M$ ordered by equality.
+Use a generator for $\eps$ and for each letter, at their own images.
+It admits cuts and its closed products give the full rows. Take these
+full rows as the permitted system. We give the generator program at
+every order.
+
+For each comparison at a fixed generator $w$ we can test the target
+separately: the first word is fixed. At levels $i\ge2$ the only upper
+of $w$ is $w$, since $\Bool(P)$ contains its singleton. Indeed absence
+of a subsequence of length two and the presence or absence of each
+letter isolate all the generators. A length-two subsequence is
+detected by $\bigcup_{c,d\in A}A^*cA^*dA^*$. Enumerate actual target records
+$r'\ge r$ of image $\mu(w)$ and test their no-comparison formulas for
+nonemptiness. The image condition forces the witness to be $w$.
+
+At level one an upper of $\eps$ is characterized by $\eps\le_\C y$,
+by \eqref{eq:insert}. Use the union of answers over $r'\ge r$ and
+Lemma~\ref{lem:effective}. For a letter $c\in\{a,b\}$ the upper words
+are exactly $u c v$ with $\eps\le_P u,v$. Sufficiency follows by
+concatenation. For necessity take increasingly many languages of $P$
+containing $\eps$, intersect them into $J$, and use $JcJ\in P$.
+The upper word factors accordingly, by regular recognition and limits.
+A convergent subsequence of the two factors gives the claim.
+Split the target record across the three factors. The two outside
+conditions use the empty-word calculation, the letter its isolated
+finite image.
+
+With a pattern use Section~9 for zero occurrences. With a positive
+number the only possible generator is $b$. In $u b v$, either exterior
+factor is unary or has profile $B(\infty,\infty,\infty)$ by
+Lemma~\ref{lem:order}. No selected occurrence can lie there: a finite
+counted interval incident with it would give a finite interior distance
+or a finite boundary length in that factor, by common refinement.
+Thus exactly the central $b$ can be selected. Impose any counted
+bounds on $u,v$ by their unary profiles. This proves both guarantees.
+
+Build the full rows with the operation and use them also as targets at
+the preceding order. The two bounds now coincide for ordinary comparisons.
+Given regular $K,L_1,\ldots,L_m$, take $\mu$ recognizing them too.
+By Section~7 of the companion, covering fails exactly when some
+accepting image of $K$ has a common first word with an upper at one
+accepting image of each $L_i$. Enumerate these images and test the
+formulas for nonemptiness. Taking $m=1$ gives separation. Separation
+from a language's complement gives membership.
+\end{proof}
+\end{document}

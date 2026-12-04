@@ -1,0 +1,266 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdftitle={Modified expansion targeting Sigma 3: soundness and the completeness gap}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\Pol}{\operatorname{Pol}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\pl}{\pi_l}
+\newcommand{\pr}{\pi_r}
+\newcommand{\hA}{\widehat{A^*}}
+\newcommand{\hE}{\widehat{E^*}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\V}{\mathcal V}
+\begin{document}
+\begin{center}
+{\Large\bfseries Modified expansion targeting $\Sigma_3$}\\[5pt]
+{\normalsize Soundness and termination; completeness remains unresolved}
+\end{center}
+
+\textbf{Scope.}
+The algorithm considered here updates \emph{all fully idempotent expansion
+elements}, and stops when consecutive expansions have the same maximal
+elements. The results below prove that it terminates and returns only genuine
+$\Sigma_3$-pairs. They do \emph{not} establish that it returns all such pairs.
+The small example on page~3 refutes a possible lifting lemma, not the algorithm.
+
+\textbf{Definition.}
+Fix a finite aperiodic monoid $M$ and a surjective morphism
+$\alpha:A^*\to M$. Put $\V=\Pi_2$ and $\W=\Pol(\V)=\Sigma_3$.
+An expansion is a submonoid $E\subseteq M\times 2^M$, with multiplication
+$(s,F)(t,G)=(st,FG)$ and ambient identity $(1,\{1\})$.
+Write $\pl(s,F)=s$, $\pr(s,F)=F$, and
+\[
+ P_E(x)=\{\pl(y):(x,y)\text{ is a }\V\text{-pair of }E\}.
+\]
+The initial expansion is $E_0=\{(s,\{s\}):s\in M\}$. An iteration is
+\[
+ T_E(s,F)=
+ \begin{cases}
+ (s,F\cup F P_E(s,F)F),&s^2=s\text{ and }F^2=F,\\
+ (s,F),&\text{otherwise},
+ \end{cases}
+ \qquad E^+=\langle T_E(E)\rangle^1.                       \tag{1}
+\]
+The returned graph is $\{(s,t):t\in F\text{ for some }(s,F)\in E\}$.
+
+\textbf{The profinite fact used.}
+Only the soundness direction of the polynomial-closure inequalities is needed:
+\[
+ u\leq_{\V}v
+ \quad\Longrightarrow\quad
+ u^{\omega+1}\leq_{\W}u^\omega v u^\omega.                \tag{2}
+\]
+Profinite inequalities are closed under products, limits, and continuous
+substitutions of profinite words for letters. These are the standard facts
+also used in the manuscript's correctness argument. In particular, the proof
+below does not use its disputed stabilization argument.
+
+\textbf{The simultaneous-witness invariant.}
+For every $x=(s,F)\in E$, choose a profinite word $\tau(x)\in\hA$ such that
+\[
+ \widehat\alpha(\tau(x))=s,
+ \qquad
+ \forall t\in F\ \exists w_t\in\hA:
+       \tau(x)\leq_{\W}w_t,
+       \quad\widehat\alpha(w_t)=t.                       \tag{3}
+\]
+The same lower witness must serve \emph{every} member of $F$.
+Extend the letter assignment $\tau$ to the continuous morphism
+$\tau:\hE\to\hA$, and let $\ev_E:\hE\to E$ denote evaluation.
+Importantly, $\tau$ is a morphism on words over $E$; it is \emph{not}
+assumed to factor through $\ev_E$.
+
+The invariant extends to every $U\in\hE$:
+\[
+ t\in\pr(\ev_E(U))\quad\Longrightarrow\quad
+ \exists W_t\in\hA:
+ \tau(U)\leq_{\W}W_t,
+ \quad\widehat\alpha(W_t)=t.                            \tag{4}
+\]
+For finite $U$, factor $t$ according to the product of its rating sets
+and multiply the corresponding witnesses from (3). For profinite $U$,
+approximate it by finite words $U_n$ with $\ev_E(U_n)=\ev_E(U)$.
+Compactness gives a convergent subsequence of their witnesses; continuity
+of $\widehat\alpha$ and closedness of $\leq_{\W}$ give (4).
+Also $\widehat\alpha\tau=\pl\ev_E$ by agreement on letters.
+
+The invariant holds initially: for $(s,\{s\})$, choose any word of
+$\alpha$-image $s$ as both witnesses. The ambient identity can always use
+the empty word.
+
+\newpage
+\textbf{Preservation by an update.}
+Fix a full idempotent $x=(s,F)\in E$.
+For every $y$ such that $(x,y)$ is a $\V$-pair, choose witnesses
+\[
+ u_y\leq_{\V}v_y,\qquad
+ \ev_E(u_y)=x,\qquad\ev_E(v_y)=y.
+\]
+There are finitely many such $y$. Choose any order for them and form
+\[
+ B_x=x\left(\prod_y u_y^{\omega+1}\right)x\in\hE.        \tag{5}
+\]
+Every factor evaluates to $x$, so $\ev_E(B_x)=x$.
+We claim that $\tau(B_x)$ is a common lower witness for the whole updated
+rating $F\cup F P_E(x)F$.
+
+For an old member $t\in F$, this follows immediately from (4) applied
+to $B_x$. For a new member, write $t=a\pl(y)b$ with $a,b\in F$ and
+$(x,y)$ a $\V$-pair. In (5), isolate the factor belonging to $y$:
+\[
+ B_x=p u_y^{\omega+1}q,
+ \qquad \ev_E(p)=\ev_E(q)=x.
+\]
+The outer letters $x$ in (5) ensure these evaluations also for the first
+and last factors. By (2) and substitution,
+\[
+ \tau(B_x)
+ \leq_{\W}
+ \tau(pu_y^\omega)\,\tau(v_y)\,\tau(u_y^\omega q).       \tag{6}
+\]
+Full idempotence gives
+$\ev_E(pu_y^\omega)=\ev_E(u_y^\omega q)=x$.
+Applying (4) twice produces $W_a,W_b$ with
+\[
+ \tau(pu_y^\omega)\leq_{\W}W_a,\quad
+ \tau(u_y^\omega q)\leq_{\W}W_b,\quad
+ \widehat\alpha(W_a)=a,\quad\widehat\alpha(W_b)=b.
+\]
+Consequently,
+\[
+ \tau(B_x)\leq_{\W}W_a\tau(v_y)W_b,
+ \qquad
+ \widehat\alpha(W_a\tau(v_y)W_b)=a\pl(y)b=t.             \tag{7}
+\]
+Moreover $\widehat\alpha(\tau(B_x))=s$. This proves (3) for $T_E(x)$.
+For a nonidempotent element, retain its existing witnesses. Products of
+updated generators satisfy (3) by multiplying their common lower witnesses
+and their upper witnesses. For each element of $E^+$, choose one such
+factorization. Thus (3) holds at the next iteration.
+
+\textbf{Soundness.}
+Induction establishes (3) at every stage. If the output contains $(s,t)$,
+some $x=(s,F)$ has $t\in F$, and (3) supplies profinite witnesses of a
+$\W$-pair with images $s,t$. Hence every returned pair is a genuine
+$\Sigma_3$-pair. The proof actually works for any positive variety $\V$
+for which (2) holds, with target $\Pol(\V)$.
+
+\textbf{Termination.}
+Order expansion elements by $(s,F)\preceq(s,G)$ iff $F\subseteq G$,
+and put $D_i=\mathord\downarrow E_i$.
+Since $x\preceq T_{E_i}(x)$, we have $D_i\subseteq D_{i+1}$.
+These are subsets of the finite set $M\times2^M$; thus consecutive
+downsets eventually agree. Equality of downsets is equivalent to equality
+of their maximal elements, so the stated stopping test eventually succeeds.
+This argument does not assert that the expansions themselves form an
+increasing sequence, or that equality of consecutive downsets implies
+pointwise stability.
+
+\textbf{What remains for completeness.}
+The manuscript's independent completeness lemma applies to an expansion
+satisfying
+\[
+ F P_E(s,F)F\subseteq F
+ \quad\text{for every full idempotent }(s,F)\in E.        \tag{8}
+\]
+The stopping condition only gives $\downarrow E=\downarrow E^+$;
+it does not say that each individual update is unchanged as in (8).
+An alternative proof must show directly that the terminal downset covers
+all $\Sigma_3$-pairs. The earlier $\Pi_1\to\Sigma_2$ proof used scattered
+subwords, which remain available after taking an idempotent power.
+The corresponding general lifting assertion at $\Pi_2$ is false, as follows.
+
+\newpage
+\textbf{An obstruction to idempotent lifting.}
+The assertion in question is:
+\begin{quote}
+If $q:N\twoheadrightarrow M$ is a surjective morphism of finite aperiodic
+monoids and $(r,e)$ is a $\Sigma_2$-pair of $M$ with $e^2=e$, then it lifts
+to a $\Sigma_2$-pair $(r',e')$ of $N$ with $(e')^2=e'$.
+\end{quote}
+Here is a counterexample. Partial transformations act on the right, and
+``--'' means undefined. Let $M$ be generated on $\{0,1,2\}$ by
+\[
+\begin{array}{c|ccc}
+ &0&1&2\\\hline
+ a&0&2&\text{--}\\
+ b&0&\text{--}&1\\
+ c&1&\text{--}&\text{--}
+\end{array}
+\]
+Write $\alpha:\{a,b,c\}^*\twoheadrightarrow M$ for this morphism,
+$r=\alpha(c)$ and $z$ for the empty transformation.
+There are nine elements in $M$ and all satisfy $x^2=x^3$.
+The standard $\Sigma_2=\Pol(\mathrm{AT})$ inequality for equal alphabets,
+together with aperiodicity, gives
+\[
+ (ab)^\omega\leq_{\Sigma_2}(ab)^\omega(aab)(ab)^\omega.
+\]
+Multiplying by $c$ shows that $(r,z)$ is a $\Sigma_2$-pair, since
+\[
+ \widehat\alpha\bigl(c(ab)^\omega\bigr)=r,
+ \qquad
+ \widehat\alpha\bigl(c(ab)^\omega(aab)(ab)^\omega\bigr)=z.
+\]
+In particular, its second endpoint is idempotent.
+
+Let $C=\{0,1,2\}$ with multiplication $i\mathbin\oplus j=\min(2,i+j)$,
+and let $\nu(w)=\min(2,|w|_c)$. Define
+\[
+ N=\{(\alpha(w),\nu(w)):w\in\{a,b,c\}^*\}\subseteq M\times C,
+ \qquad q(m,k)=m.
+\]
+This is a ten-element aperiodic monoid, again satisfying $x^2=x^3$,
+and $q$ is surjective.
+Every word mapping to $r$ contains exactly one $c$: words without $c$
+fix $0$, while two occurrences of $c$ make the transformation empty.
+Also every word mapping to $z$ contains a $c$, because $a,b$ fix $0$.
+Thus
+\[
+ q^{-1}(r)=\{(r,1)\},\qquad
+ q^{-1}(z)=\{(z,1),(z,2)\}.
+\]
+Only $(z,2)$ is idempotent in the second fiber. But the language
+\[
+ \{w:|w|_c=1\}
+ = A^*cA^*\setminus A^*cA^*cA^*
+\]
+is Boolean piecewise testable, hence belongs to $\Sigma_2$.
+It contains the entire fiber of $(r,1)$ and avoids the fiber of $(z,2)$.
+Consequently $((r,1),(z,2))$ is not a $\Sigma_2$-pair of $N$.
+There is no lift with an idempotent second endpoint.
+
+Equivalently, the $\Pi_2$-pair $(z,r)$ does not lift with its first endpoint
+idempotent. This rules out the general strategy ``lift the pair and make
+the required endpoint idempotent.'' It does not rule out a more specific
+lifting result for expansions produced by (1), or another completeness
+argument for that algorithm.
+
+\textbf{Independent finite verification.}
+The script
+\begin{center}\small
+\nolinkurl{experiments/idempotent_pair_lifting.py}
+\end{center}
+checks the two multiplication tables, the quotient morphism, the identity
+$x^2=x^3$, and the relevant $\Sigma_2$-pairs with an independent saturation.
+The monoids have respectively 15 and 16 $\Sigma_2$-pairs. The unique lift
+of $(r,z)$ as a pair uses $(z,1)$, which is not idempotent.
+
+\textbf{Status.}
+Soundness and termination are proved above. Completeness for the stated
+$\Pi_2\to\Sigma_3$ algorithm remains unproved here; no counterexample to
+that algorithm is claimed.
+
+{\small\textbf{References.}
+For polynomial-closure inequalities, see the manuscript's theorem on
+profinite inequalities and its appendix; the soundness proof above uses
+only (2). For $\Pol(\mathrm{AT})=\Sigma_2$, $\mathrm{PBPol}(\mathrm{AT})=
+\Sigma_3$, and the independent saturation algorithms, see Thomas Place,
+\href{https://lmcs.episciences.org/4978/pdf}{\emph{Separating regular languages
+with two quantifier alternations}}, LMCS 14(4:16), 2018,
+Theorems 3.8, 6.5 and 7.11.}
+\end{document}
