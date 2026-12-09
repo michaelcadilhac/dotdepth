@@ -145,7 +145,7 @@
   hierarchy, profinite theory
 \end{IEEEkeywords}
 
-\noindent{\footnotesize\colorbox{LegacyGray}{Gray} marks material optional for the revised proof.}\par
+\noindent{\footnotesize Working manuscript. The construction by bursts is in \Cref{lem:sameword,lem:sourcelift} and Algorithm~\ref{alg:gen}. Algorithm~\ref{alg:finiteoutput} returns a finite stable expansion. \colorbox{LegacyGray}{Gray} marks optional material.}\par
 
 \section{Introduction}
 \def\la{\mathbf{a}}
@@ -359,7 +359,7 @@ idempotent, and this is the unique idempotent among the positive powers of $m$. 
 \emph{Throughout this article, all semigroups and monoids are finite, with the
   exceptions of the free monoid \(A^*\) over a finite alphabet \(A\),
   its semigroup of nonempty words, the monoids
-  \(\tilde{A^*}\) and \(\hat{A^*}\) defined in \Cref{sec:prof}, and the
+  \(\tilde{A^*}\) and \(\hat{A^*}\) defined in \Cref{sec:prof}, the compact monoid of spellings in \Cref{lem:sourcelift}, and the
   possibly infinite monoid of values \(Q\) in \Cref{sec:projections}.}
 
 A \emph{semigroup morphism} is a function \(\mu \colon M \to N\) with \(M, N\)
@@ -674,11 +674,14 @@ Consider a quotienting lattice \(\cV\) of regular languages over \(A\)
 and a morphism \(\mu\colon A^*\to M\). The set of \emph{\cV_pairs
 for \(\mu\)} is
 \[
+  \Pairs_{\cV}(\mu)=
   \{(\hat\mu(u),\hat\mu(v))\mid u,v\in\hat{A^*},\ u\leq_{\cV}v\}.
 \]
 By \Cref{lem:sep}, \((m,m')\) is a \cV_pair for \(\mu\) if and
 only if \(\mu^{-1}(m)\) is not \cV_separable from \(\mu^{-1}(m')\).
-The pairs depend on \(\mu\), which we omit when it is understood.
+When a finite monoid \(E\) itself is the alphabet, its canonical morphism is
+\(\mathrm{ev}_E:E^*\to E\), sending the letter named by \(x\) to \(x\).
+In this case \(\Pairs_{\cV}(\mathrm{ev}_E)\) uses \(\cV\) on the alphabet \(E\).
 
 When considering a \cV_pair \((m, m')\), we will call \emph{witnesses} a pair of
 profinite words \(u \leq_\cV v\) with \(m = \hat\mu(u)\) and
@@ -702,21 +705,104 @@ accepting for the second.
 \end{remark}
 \section{Main theorem and structure of the proof}\label{sec:mainthm}
 
-We now sketch the proof structure, which is split in several sections.
-Let \(\cV\) be a quotienting lattice of regular languages over \(A\)
-and \(\mu\colon A^*\to M\) a morphism. Our goal is to compute the
-\polcV_pairs for \(\mu\) under the hypothesis \(X_e(\cV)\), and to
-establish \(X(\polcV)\).
+Write \(\mathbf M\) for the pseudovariety of all finite monoids.
+The free profinite monoid on \(A\) is
+\(\overline{\Omega}_A\mathbf M=\widehat{A^*}\).
+For a positive variety of languages \(\mathcal C\) with corresponding
+pseudovariety of finite ordered monoids \(\mathbf C\), let
+\[
+ p_{\mathbf C}:\overline{\Omega}_A\mathbf M
+          \twoheadrightarrow\overline{\Omega}_A\mathbf C
+\]
+be the canonical projection. Our convention is
+\(z\le_{\mathcal C}h\) iff \(p_{\mathbf C}(z)\le p_{\mathbf C}(h)\).
+Thus, for \(\cV=\co\mathcal C\), the lower premise
+\(h\le_{\cV}z\) reads \(p_{\mathbf C}(z)\le p_{\mathbf C}(h)\).
+The fixed-alphabet version below uses the preorder of the given
+quotienting lattice directly.
 
-\begin{itemize}
-\item In \Cref{sec:construction} we record which \polcV_pairs for \(\mu\)
-  can be witnessed simultaneously with the same first word, and pass to
-  finite projections of relations on profinite words.
-\item In \Cref{sec:new,sec:sat,sec:burstlift}, we compute the two functions
-  in \(X(\polcV)\).
-\item In \Cref{sec:algo}, we recapitulate this process by explicitly
-  providing the algorithm for closed generation.
-\end{itemize}
+For a quotienting lattice \(\cV\), put \(\cW=\polcV\).
+Take a surjective morphism \(\mu:A^*\to M\)
+with continuous extension \(\hat\mu:\overline{\Omega}_A\mathbf M\to M\).
+For a profinite word \(u\) write
+\[
+ D(u)=\{\hat\mu(v):u\le_{\cW}v\}.
+\]
+The intended output consists of all \((s,F)\) for which some word
+\(u\) of image \(s\) satisfies \(F\subseteq D(u)\). A singleton
+\(F=\{j\}\) gives precisely a \(\cW\)-pair \((s,j)\).
+
+\emph{The local rule.} At round \(n\), let \(T_n\) be the submonoid
+of \(M\times 2^M\) consisting of the pairs \((s,F)\) obtained so far.
+The closed relational morphism
+\(\rho_n:T_n\relto\overline{\Omega}_A\mathbf M\) assigns to \((s,F)\)
+the words \(h\) at which \(F\) has been obtained. Its graph is the
+relation \(P_n\) of \Cref{sec:sat} with coordinates exchanged.
+Its soundness invariant is
+\[
+ h\in\rho_n(s,F)\ \Longrightarrow\
+       \hat\mu(h)=s,\quad F\subseteq D(h).
+\]
+For \(\cV=\co\mathcal C\), the completed object has an intrinsic
+description in the free pro-\(\mathbf C\) monoid. It is the least
+closed submonoid satisfying a single insertion rule, with middles
+read from the canonical relational morphism
+\(m\mapsto p_{\mathbf C}(\hat\mu^{-1}(m))\).
+\Cref{prop:proCclosure} gives this description without a round parameter.
+Start with the
+diagonal \(F=\{s\}\), allow subsets, and close under products and
+limits. Suppose \(h^2=h\), \(F^2=F\), and \(h\le_{\cV}z\) for
+some \(z\in\hat\mu^{-1}(j)\). Insertion gives \(h\le_{\cW}hzh\).
+Choosing upper witnesses for the two flanks at this same \(h\)
+therefore gives \(F\cup F\{j\}F\) at \(h\).
+
+\emph{Why the rounds stop.} If this enlargement is strict, the new
+record generates a strictly smaller two-sided ideal in the finite
+monoid of records. A product can only decrease this ideal further.
+For each derived support the induction in \Cref{thm:sat} provides,
+at the same word, a containing support obtained within the rank bound
+for its own ideal. Hence one bound works for every source word.
+
+\emph{Why stability suffices.} Section~V, Lemma~18 of the original
+version already proves completeness for a finite relational expansion
+assumed stable. Its induction places every upper image of a fixed
+source in the support of the state evaluating that source.
+For ordinary pairs and stars, the refinement criterion in
+Section~\ref{sec:refinementlimit} isolates the step needed to reserve
+the forest argument for that lemma. The cover proof of
+\Cref{prop:localglobal} is an alternative that already proves completeness.
+For the more general projections needed by the recurrence, the
+object to which we apply stability is a closed relation on profinite
+words and finite records. We must find a word in one of its rows
+carrying the required support. Fix finitely many lower tests and
+their quotients, and relax the insertion premise to these tests.
+In a factorization forest a binary node multiplies its two supports.
+At a node with a common idempotent image, the stability rule absorbs
+the product between two flanks, as proved in
+\Cref{lem:compactproducts}. This also handles limits of products of
+unbounded length. Refining the tests and using compactness produces,
+for every \(u\), a word \(h\) of the same image and the same
+\(\cV\)-type (it satisfies the same \(\cV\)-tests) at which the entire
+support \(D(u)\) has been obtained.
+
+\emph{What the algorithm computes.} For \(\cV=\co\mathcal C\),
+a lower comparison between two closed relational morphisms
+\(\rho:S\relto\overline{\Omega}_A\mathbf M\) and
+\(\sigma:T\relto\overline{\Omega}_A\mathbf M\) asks whether
+some element of \(p_{\mathbf C}(\rho(s))\) is below some element of
+\(p_{\mathbf C}(\sigma(t))\). In the ordinary polynomial round their
+fibres are \(\hat\mu^{-1}(j)\) and \(\rho_n(s,F)\), respectively.
+The inputs are given by the finite observations of \Cref{sec:projections}.
+The lower hypothesis
+\(X_e(\cV)\) supplies operations on finite observations of word
+relations. The independent lower comparisons may have different
+first words. The burst in \Cref{lem:sameword} combines these words
+into one idempotent source for the enlarged support. Lifting each
+chosen word through the preceding round preserves its observations
+in this product (\Cref{sec:burstlift}). These two steps compute the
+finite observations of each successive round. Carrying out the
+calculation also for the inputs of \Cref{def:X} gives the same
+operations at \(\cW\), as required to iterate the theorem.
 
 \section{Simultaneous witnesses and finite projections}\label{sec:construction}
 
@@ -817,17 +903,28 @@ monoid. The product on codes and the values at letters and \(\eps\) are computab
 This is an indexed family of mathematical relations. It need not decide membership at
 an arbitrary profinite word.
 
-For pure order take a single possible value. The projections and pair table are then
-the following finite relations.
+In the pair computation let \(B\subseteq K\times L\) and
+\(R\subseteq K\times T\) be two closed multiplicative relations as above,
+with \(L,T\) finite ordered monoids. The second input \(R\) specifies the
+condition on the second word: \(R_r=\{v\in K:(v,r)\in R\}\) for \(r\in T\).
+For ordinary pairs of \(\mu\), take \(T=M\) with the equality order and
+\(R=\{(v,\hat\mu(v)):v\in K\}\); then \(R_r=\hat\mu^{-1}(r)\).
+First consider tables whose entries record only existence. The projection and the
+pair table are the following finite relations.
 \begin{equation}
 \begin{aligned}
   \proj_D(B)&=\bigcup_{u\in K} B(u)\times D(u),\\
   \Pairs_{\cV}(B,R)&=\bigcup_{u\le v}B(u)\times R(v).
 \end{aligned} \label{eq:1}
 \end{equation}
-These are the ordinary relational compositions through the word coordinate. Using the
-graph of \(\hat\mu\) for both relations recovers the \cV_pairs for \(\mu\)
-of \Cref{sec:pairs}.
+An entry \((t,r)\) in the second table asks whether there exist \(u\in B_t\)
+and \(v\in R_r\) with \(u\le_{\cV}v\). For the graph \(G_\mu\) of
+\(\hat\mu\), this gives \(\Pairs_{\cV}(G_\mu,G_\mu)=\Pairs_{\cV}(\mu)\).
+More generally, since the two rows are compact, the same proof as in
+\Cref{lem:sep} shows that the entry is present exactly when no
+\(J\in\cV\) satisfies \(B_t\subseteq\Lim(J)\) and
+\(R_r\cap\Lim(J)=\emptyset\). The rows may be closed without being clopen.
+The hypothesis below specifies how their finite observations are supplied.
 
 For the more general form fix a tuple \(\pi\) of finite morphism coordinates with image
 \(Q\), invariant along \(\le\). At each entry of \eqref{eq:1} record the closed set of
@@ -895,6 +992,43 @@ Cuts transfer by using the whole \(D\)-value on each factor. Multiplicativity tr
 by concatenation as well. Thus any finite collection of simultaneous demands can be
 stored in the record.
 
+\begin{lemma}[One test for the induction hypothesis]\label{lem:oneinductiontest}
+Consider the case of \Cref{def:X} in which table entries record existence.
+For a fixed family of observations as above, \(X(\cV)\) is equivalent to
+a single uniform rule. Its inputs are two presented generator relations
+\(B,C\) admitting cuts, records \(s,t\) in their respective finite monoids,
+and two observation entries \(i\) of \(D\) and \(j\) of \(E\).
+Decide whether
+\[
+\begin{gathered}
+ \exists u,v\in K:\quad u\le_{\cV}v,\\
+ u\in\langle B\rangle_s,\quad i\in D(u),\qquad
+ v\in\langle C\rangle_t,\quad j\in E(v).
+\end{gathered}
+\]
+The constant one-element observation permits either observation to be omitted.
+\end{lemma}
+\begin{proof}
+Given \(X(\cV)\), compute the presentations of \(\langle B\rangle\) and
+\(\langle C\rangle\). Decorate the former by \(D\) and the latter by \(E\)
+as above. Both decorated relations are multiplicative. Their pair entry
+at \((s,\downset\{i\}),(t,\downset\{j\})\) is the displayed test.
+
+Conversely, to compute \(\proj_D(\langle B\rangle)_{s,i}\), use \(B,s\)
+on both sides and omit the right observation. A word passing the left
+conditions also supplies the right word, by reflexivity. To compute a
+pair entry between two multiplicative inputs, use those inputs as
+generators and omit both observations. They are already closed under
+products and limits, so generation leaves both unchanged. These two
+specializations give exactly the functions of \Cref{def:X}.
+\end{proof}
+Duality exchanges the two inputs, including their observations.
+At a polynomial step the output has to implement the same rule for
+the new observation family of \Cref{sec:new}. In particular it must
+accept conditions on a word obtained from earlier rounds.
+This reformulation introduces no assertion for arbitrary closed sets
+presented only by their images in finite quotients.
+
 \section{The new projections and pairs}\label{sec:new}
 
 Put \(\cW=\pol(\cV)\). For each multiplicative \(R\) with a computable old projection
@@ -941,7 +1075,9 @@ We first work on actual words. Fix \(B\) admitting cuts on \(L\). We continue to
 \(\le\) for \(\le_{\cV}\). The target index \(a\) is a label independent of the letters
 of the alphabet.
 
-Fix finitely many multiplicative targets \(R_a\) with monoids \(M_a\). Set
+For each target index \(a\), fix a closed multiplicative relation
+\(R_a\subseteq K\times M_a\), supplied by its projection function at the
+lower level. These targets remain fixed as the round number \(n\) varies. Set
 \[
  D_a=D_{R_a},\qquad
  G_a(x)=\{r:\exists y\in(R_a)_r,\ x\leq y\}.
@@ -961,34 +1097,156 @@ where the inclusion and all following tuple operations are componentwise. The de
 rows admit cuts, by using the full \(D\)-values at the two factors. Only weakened rows
 will be used.
 
-Start with \(P_0=\langle A(B)\rangle\). From \((h,t)\in P_n\), \(h^2=h\) and
-\(t=(l,F)=t^2\), choose any tuple \(J\subseteq G(h)\) of downsets and add \((h,g)\)
-with
-\begin{equation}
-g=t[J]=(l,F\cup FJF). \label{eq:S1}
-\end{equation}
-Skip unchanged additions. Let \(C\) be the added pairs and set
+Start with \(P_0=\langle A(B)\rangle\). The generators of the next round are
+obtained by applying the burst of Barloy, Cadilhac, Paperman and Straubing
+to words in the preceding round. For a morphism \(\mu:A^*\to M\), fix an
+idempotent record \(t=(s,F)\) and a set \(J\subseteq M\) of middle values.
+For each \(j\in J\), independently choose profinite words \(h_j,z_j\) with
 \[
-P_{n+1}=\langle\,\downset(P_n\cup P_n C P_n)\,\rangle .
+ (h_j,t)\in P_n,\qquad h_j\le_{\cV}z_j,\qquad z_j\in\hat\mu^{-1}(j).
 \]
-The padding does not affect the generated monoid since \(P_n\) contains the unit pair.
-It makes the generators admit cuts. With weakening, one can equivalently make the
-single largest update \(t[G(h)]\) at \(h\), since it dominates every eligible \(t[J]\)
-and is itself eligible. We use the finite choices \(J\) to prove compactness and to
-compute the projections. Closedness of the graph of a largest choice is not assumed.
+The new support requested at \(s\) is \(F\cup FJF\).
 
-\begin{theorem}[Saturation]\label{thm:sat}
+For the general inputs, fix an idempotent record \(t=(l,F)\) and a tuple \(J=(J_a)_a\) of
+downsets in the target monoids. Write
+\[
+ t[J]=(l,F\cup FJF),\qquad
+ \Lambda(J)=\{(a,j):j\in J_a\}.
+\]
+All operations on the tuple are componentwise. Use a choice only if
+\(g=t[J]>t\), so \(\Lambda(J)\) is nonempty. For each
+\(k=(a,j)\in\Lambda(J)\) independently take words
+\[
+    h_k\in (P_n)_t,\qquad h_k\le_{\cV}z_k,\qquad z_k\in(R_a)_j .
+\]
+Lift each \(h_k\) to a spelling by generators of the old row.
+There is an exact lift even when the row is closed under profinite
+limits (\Cref{lem:sourcelift}). Write \(\sigma\) for substitution of
+these old spellings for the finitely many slot letters \([k]\), and
+\(\tau_A\) for evaluation of their word coordinate. Thus
+\(\tau_A\sigma([k])=h_k\). In a fixed order form one source
+\begin{equation}
+ \begin{aligned}
+ c&=\tau_A\sigma\Big(\prod_{k\in\Lambda(J)}[k]^{\omega+1}\Big)
+    =\prod_{k\in\Lambda(J)}h_k^{\omega+1},\\
+ x&=c^\omega .
+ \end{aligned}
+ \label{eq:sourceburst}
+\end{equation}
+Add \((x,g)\). The inner word \(c\) is the original burst. The outer
+power makes the source itself idempotent, as required for further rounds.
+Let \(C\) be the set of all these additions, including all choices of
+\(t,J\), and set
+\[
+ P_{n+1}=\langle\downset(P_n\cup P_n C P_n)\rangle .
+\]
+The unit in \(P_n\) makes padding neutral for generation. Padding also
+allows each side of a cut to be assigned a record.
+
+\begin{lemma}[One round, at the same word]\label{lem:sameword}
+Assume \(P=P_n\) is closed, product-closed and sound, in the sense that
+\(P\subseteq A(\langle B\rangle)\). Fix \(t^2=t\) and \(g>t\). The
+sources added at \(g\) by \eqref{eq:sourceburst} from \(t\) are exactly
+\begin{equation}
+ \bigcup_{J:\ t[J]=g}
+ \{x\in P_t:x^2=x,\ J\subseteq G(x)\}.
+ \label{eq:S1}
+\end{equation}
+This equality holds in \(K\), before weakening, products or projection.
+\end{lemma}
+\begin{proof}
+For \(x\) on the right, take every \(h_k=x\) and choose a witness for
+each membership in \(G(x)\). The burst is exactly \(x\), since \(x^2=x\).
+
+Conversely fix a burst and a slot \(k=(a,j)\). Write
+\(c=u h_k^{\omega+1}v\). The identity
+\[
+ x=(c^{\omega-1}u h_k^\omega)\,h_k\,
+       (h_k^\omega v c^\omega)=u_k h_k v_k
+\]
+holds since \(c^{\omega-1} c c^\omega=c^\omega\).
+Here \(c^{\omega-1}=\lim_{n\to\infty}c^{n!-1}\).
+The words \(x,u_k,v_k\) all carry the old record \(t\), including
+at the first and last slots. Indeed each nonempty product of blocks
+carries \(t\), positive limiting powers carry it by closedness, and
+an empty prefix or suffix can simply be omitted. By soundness, for
+\(f,f'\in F_a\) the two flanks have \(\cW\)-uppers carrying \(f,f'\)
+in \(R_a\). Multiply those uppers with \(z_k\). The resulting word
+is a \(\cV\)-upper of \(x\) and carries \(f j f'\), by compatibility
+and \(\cV\subseteq\cW\). This holds for every slot and both choices
+of flank. Consequently \(J'=FJF\subseteq G(x)\), where setwise
+products of downsets include downward closure. Since \(F^2=F\),
+\[
+       t[J']=(l,F\cup F^2JF^2)=t[J]=g .
+\]
+Thus this very \(x\) belongs to the right-hand side. Different choices
+of middle entries can give the same output record. Taking the union
+at fixed output is used in this direction.
+\end{proof}
+
+\subsection{Stability at a common source}
+Call a closed submonoid \(S\subseteq K\times N\), downward closed in
+its finite record and containing \(A(B)\), \emph{stable} if it satisfies
+the following rule. Take \((h,t)\in S\) with \(h^2=h\) and
+\(t=(l,F)=t^2\). If \(h\le_{\cV}z\) and \(j\in R_a(z)\), the pair
+\((h,g_{a,j})\) must belong to \(S\), where \(g_{a,j}\) retains \(t\)
+except for the replacement
+\[
+        F_a\ \longmapsto\ F_a\cup F_a(\downset\{j\})F_a .
+\]
+The entire enlarged record must be available at the same word \(h\).
+For a morphism \(\mu\), each \(z\in\hat\mu^{-1}(j)\) with \(h\le_{\cV}z\)
+therefore requires \(F\cup F\{j\}F\) at the same \(h\).
+
+This one-middle rule gives exactly the round in \eqref{eq:S1} after
+closed generation and weakening. Indeed, for a given finite \(J\),
+all the elementary enlargements are available at the same idempotent
+\(h\). Each \(g_{a,j}\) dominates \(t\) and satisfies
+\(t g_{a,j}=g_{a,j}t=g_{a,j}\). Their ordered product therefore
+dominates each factor, by replacing the other factors by \(t\).
+Its source is still \(h\). Weakening gives \(t[J]\), since the latter
+is their coordinatewise union at the same first coordinate. A single
+middle is itself a choice of \(J\). The empty choice adds nothing.
+
+\paragraph{Maximal idempotent supports at a fixed source}
+For an ordinary morphism \(\mu\), fix \(h^2=h\), put \(s=\hat\mu(h)\),
+and let \(\mathcal F(h)=\{F:(h,(s,F))\in S\}\). Call \(j\) admissible
+at \(h\) if \(h\le_{\cV}z\) for some \(z\in\hat\mu^{-1}(j)\).
+The one-middle rule at \(h\) is equivalent to
+\[
+ I\{j\}I\subseteq I
+\]
+for every admissible \(j\) and every inclusion-maximal member \(I\) of
+\(\{F\in\mathcal F(h):F^2=F\}\). Indeed, assume the rule and put
+\(U=I\cup I\{j\}I\). Then \(U\in\mathcal F(h)\) and \(IU=U\).
+Since \(I\subseteq U\), this gives \(U\subseteq U^2\).
+The powers of \(U\) increase and stabilize at an idempotent support
+containing \(U\). All these powers belong to \(\mathcal F(h)\), since
+\(h^2=h\) and \(S\) is multiplicatively closed. Maximality forces
+\(U=I\). Conversely, any idempotent \(F\in\mathcal F(h)\) lies
+inside such an \(I\) by finiteness. Then \(F\cup F\{j\}F\subseteq I\),
+so weakening at the same \(h\) gives the required support. This
+equivalence uses the fibre over the specified word throughout.
+
+\begin{theorem}[Stability implies completeness]\label{thm:sat}
 Let \(\delta(t)=|N|-|NtN|\) and \(b=\max_{t\in N}\delta(t)\). The rounds are constant
-from \(b\) on, admit cuts, and lie in \(A(\langle B\rangle)\). For every \(x\in\langle
+from \(b\) on, admit cuts, and lie in \(A(\langle B\rangle)\).
+The terminal relation \(P_b\) is the least stable closed submonoid
+in the above sense. For every \(x\in\langle
 B\rangle_l\) there is an \(h\) with
 \begin{equation}
 h\equiv_{\cV}x,\qquad
                  (h,(l,D(x)))\in P_b. \label{eq:S2}
 \end{equation}
+Consequently every stable \(S\) has \eqref{eq:S2} with \(S\) in
+place of \(P_b\). If \(S\subseteq A(\langle B\rangle)\) as well,
+its projections on the old parameters give precisely the true demands.
 \end{theorem}
 
 In particular every old projection constant on \(\cV\)-equivalence classes can be read
-exactly from the last round.
+exactly from the last round. This is a semantic statement about a compact
+relation with a finite record coordinate. The lower hypothesis \(X_e(\cV)\)
+enters when computing its projections in \Cref{sec:burstlift}.
 
 We prove \Cref{thm:sat} in four steps.
 
@@ -1001,7 +1259,7 @@ is the same \(h\) throughout, \Cref{lem:ins} and multiplicativity give
  h\le_{\cW} hzh\le_{\cW}v_f z v_{f'}.
 \]
 The last word belongs to \((R_a)_{fjf'}\), whence \(FJF\subseteq D(h)\).
-The burst below will construct a common first word from separate witnesses.
+The opposite inclusion in \Cref{lem:sameword} constructs this common source from independent lower witnesses. At round zero soundness follows from products, weakening, and closedness of the target rows. This starts the induction justifying use of that lemma in every actual round.
 Closed products and weakening give soundness
 by induction. The generators from the finite choices of \(J\) are compact by projection
 of closed conditions and finite union. To cut a new \(h\), refine the cut against
@@ -1035,8 +1293,7 @@ multiply the chosen stronger records. At the rank of this product all its factor
 available. For limits fix the stronger product record on a subsequence. This proves
 \eqref{eq:S3}, including weakening, and gives stationarity by \(b\).
 
-No rank bound on an arbitrary weakening is asserted. The whole argument applies
-unchanged if comparison in \(G\) is replaced by \emph{any closed relation}. We need
+No rank bound on an arbitrary weakening is asserted. The rank argument for the right-hand side of \eqref{eq:S1} applies to any closed relation in place of comparison in \(G\). We need
 that uniformity only for the finite approximations below.
 
 \subsection{Approximate the premise, then take the intersection}
@@ -1052,7 +1309,7 @@ Write \(P_n^\eta\) for the relaxed rounds and
 \[
 G^\eta_a(p)=\{r:\exists y\in (R_a)_r,\ p\preceq\hateta(y)\}.
 \]
-Relaxed rounds need not be sound. They are compact, decrease under refinement, and are
+Define these relaxed rounds using the common-source side of \eqref{eq:S1}. Their possible lack of soundness prevents applying \Cref{lem:sameword} inside the approximation. They are compact, decrease under refinement, and are
 stationary at the same \(b\) by \eqref{eq:S3}.
 
 For arbitrary \(Z\subseteq K\times N\), write \(\langle Z\rangle\)
@@ -1081,6 +1338,246 @@ the actual premise. Equivalently, projection of decreasing compact sets commutes
 intersection. The same argument handles products and finite unions. Apply \eqref{eq:S4}
 to finish the induction. Using the common finite bound before taking \eqref{eq:S5}
 avoids any exchange of an unbounded iteration with a limit.
+
+\subsection{What cofinal refinement establishes}\label{sec:refinementlimit}
+Fix an ordinary input \(\mu:A^*\twoheadrightarrow M\) and a closed,
+multiplicative, weakened relation \(S\) containing the diagonal and
+locally stable at each idempotent source. Let \(T\) be its projection
+onto \(M\times 2^M\). For any finite refinement
+\(\lambda:A^*\twoheadrightarrow H\) with \(p\lambda=\mu\), take the
+least family \(F_x\subseteq M\) containing \(p(x)\) and closed under
+the original two inclusions
+\[
+ F_x F_y\subseteq F_{xy},\qquad F_e\{p(y)\}F_e\subseteq F_e
+\]
+for \(e^2=e\) and \((e,y)\in\Pairs_{\cV}(\mathrm{ev}_H)\) in the second
+inclusion. Write \(U_\lambda=\{(p(x),G):G\subseteq F_x\}\).
+Under a refinement \(H'\twoheadrightarrow H\), a canonical lower pair
+maps to a lower pair by letter substitution. Pulling back the family
+on \(H\) therefore bounds the least family on \(H'\), giving
+\(U_{\lambda'}\subseteq U_\lambda\). Enumerate all finite refinements
+and take their successive joint images with \(\mu\). This yields a
+cofinal chain: every finite refinement is a quotient of some term.
+Its readouts decrease in the finite set \(M\times 2^M\), so their
+intersection is attained at a finite index. Consequently
+\[
+ \exists\lambda\ (U_\lambda\subseteq T)
+ \quad\Longleftrightarrow\quad
+ \bigcap_\lambda U_\lambda\subseteq T .
+\]
+These facts give eventual stationarity. To derive the inclusion on
+the right from local stability using only compactness, one must also
+control the derivations that persist along refinements.
+
+For a fixed finite system of word equations, prescribed finite
+\(\mu\)-values, membership in prescribed compact source sets, and
+directed lower comparisons, this limit step is valid. In a finite
+refinement interpret a compact set by its image, an equation by
+equality there, and a comparison by the canonical \(\cV\)-pair test.
+If the system has solutions cofinally, it has a profinite solution.
+Indeed, take one profinite variable per unknown and two extra
+variables per comparison. Require the extra variables to be genuinely
+comparable and to match the corresponding unknowns in the current
+quotient. Such witnesses exist by substituting \(A\)-representatives
+for canonical letters. Compact-set requirements likewise use one
+representative in each specified set, matched in that quotient.
+These are nested, nonempty closed conditions in a fixed finite
+power of \(\widehat{A^*}\). A common point satisfies the equations
+and identifications exactly because the refinements separate words.
+Using only aperiodic refinements yields equality in the free
+pro-aperiodic monoid at this last step.
+
+\paragraph{Eliminating a fixed stability defect by refinement}
+Write \(S_{s,F}=\{h:(h,(s,F))\in S\}\). Fix a finite observation
+\(\lambda_0\), an idempotent \(e_0\) in its image over \(s\), an
+idempotent support \(F\), and a middle \(j\in M\). Put
+\(G=F\cup F\{j\}F\). Suppose the entire
+\(\hat\lambda_0\)-fibre of \(e_0\) misses \(S_{s,G}\).
+At later level \(i\), consider the idempotents \(e_i\) over \(e_0\)
+satisfying both premises
+\[
+\begin{aligned}
+ e_i &\in\hat\lambda_i(S_{s,F}),\\
+ &\exists u,z\quad \hat\lambda_i(u)=e_i,\quad
+        u\le_{\cV}z,\quad\hat\mu(z)=j .
+\end{aligned}
+\]
+Some finite level has none. Indeed projection preserves each premise,
+so surviving elements, with edges given by projection, form a finitely
+branching tree. If there are survivors at arbitrarily deep levels,
+König's infinity lemma gives a compatible branch. By compactness the
+branch represents a word \(h\) in \(S_{s,F}\), and also the first
+endpoint of a comparison \(h\le_{\cV}z\) with \(\hat\mu(z)=j\)
+(use the compact comparison relation). Since \(h^2\) and \(h\)
+have the same image on the entire cofinal chain, \(h^2=h\).
+Local stability puts \(h\) in \(S_{s,G}\) above \(e_0\), a contradiction.
+
+There is a simultaneous form that needs no assumption about the
+absence of an output. For each fixed finite quotient \(H\) there is a
+finite refinement \(r:K\to H\) with the following property. Suppose
+\(e^2=e\) in \(K\), \(F^2=F\), some word mapping to \(e\) carries
+\(F\), and for each \(j\) in a prescribed \(J\subseteq M\) there
+are \(u_j\le_{\cV}z_j\) with \(u_j\) mapping to \(e\) and
+\(\hat\mu(z_j)=j\). There is then one idempotent word \(h\) over
+\(r(e)\) in \(H\) carrying \(F\), with a genuine comparison
+\(h\le_{\cV}v_j\) and \(\hat\mu(v_j)=j\) for each \(j\in J\).
+In particular \(h\) carries \(F\cup FJF\) by local stability,
+products at \(h\), and weakening.
+
+Indeed, fix the coarse element, \(F\), and \(J\). If its premises
+survive arbitrarily fine stages of a cofinal chain, projection gives
+a finitely branching tree of surviving idempotents. On a branch the
+carriers and all first endpoints have the same limit \(h\), by
+compactness in a fixed finite product and cofinality. Closedness
+preserves the carrier and all comparisons, and \(h^2=h\).
+Thus each coarse triple having no such common source loses all its
+lifts at a finite stage. There are finitely many coarse triples, so
+one stage works for all of them. The conclusion places \(h\) in the
+prescribed coarse fibre; it does not place \(h\) in every finer fibre
+where the premises occur. This proves a one-triangle refinement
+directly by compactness, independently of the polynomial-cover lemma.
+
+The fixed coarse exclusion is essential to this pruning argument.
+A finer fibre can miss \(S_{s,G}\) even when its parent meets it.
+Also the absence of an entry from one chosen support at \(e_i\)
+allows a larger support in that very fibre. To deduce a single stable
+finite expansion by this route, successive failures must be organised
+so that arbitrarily late failures force a persistent defect on one
+branch. A bad vertex at each depth does not imply a branch of bad
+vertices: in the binary tree the vertices \(0^n1\) form an antichain.
+
+\paragraph{When the triangle must enrich the fibre}
+There is a converse obstruction to pruning. Fix a finite refinement
+\(\lambda:A^*\twoheadrightarrow H\), write \(p\lambda=\mu\), and take
+an idempotent \(e\in H\), with \(s=p(e)\). Suppose that its fibre
+contains \(x\) carrying an idempotent support \(F\) and also the first
+endpoint \(u\) of a comparison \(u\le_{\cV}z\), with \(\hat\mu(z)=j\).
+If \(Fs=sF=F\), this very fibre contains an idempotent source
+carrying \(F\cup F\{j\}F\). This only uses the diagonal, products,
+closedness, and local stability of \(S\).
+
+Indeed set \(c=xux\) and \(h=c^\omega\). The source \(c\) carries
+\(F\{s\}F=F\), so \(h\) carries \(F\) and \(\hat\lambda(h)=e\).
+In the identity
+\[
+ h=c^{\omega-1}x\,u\,x c^\omega
+\]
+replace \(u\) by \(z\). The resulting word is a \(\cV\)-upper of
+\(h\) of image \(sjs\). Local stability therefore gives
+\(F\cup F\{sjs\}F=F\cup F\{j\}F\) at \(h\).
+In particular this applies to every diagonal support \(F=\{s\}\).
+At such a row, in every refined fibre where the premise survives,
+the enlarged support has a witness. A failed absorption test on
+the chosen diagonal row cannot by itself justify pruning that fibre.
+In the matrix-unit example below one can take
+\(\cV=\Pi_1[<]\), \(h=(bc)^\omega\), \(z=bbcc\).
+Every scattered subword of \(z\) occurs in \(h\), hence
+\(h\le_{\Pi_1}z\). Every refinement preserves this comparison
+and maps \(h\) to an idempotent over \(e_{11}\).
+The small support \(\{e_{11}\}\) misses the required zero,
+whereas \(h\) carries \(\{e_{11},0\}\).
+The failure of closedness can be seen along this very branch.
+Put \(w_n=(bc)^{n!}\). For all sufficiently large \(n\),
+\(w_n\le_{\Pi_1}bbcc\), since \(bbcc\) is a scattered subword of
+\(w_n\). The \(\Sigma_2\)-language \(\{w_n\}\) isolates \(w_n\),
+so its only \(\Sigma_2\)-upper is itself, of image \(e_{11}\).
+Yet \(w_n\to h\) and insertion gives
+\(h\le_{\Sigma_2}h(bbcc)h\), of upper image zero. For any cofinal
+chain, choose \(n_i\) increasing with
+\(\hat\lambda_i(w_{n_i})=\hat\lambda_i(h)\). Each selected word then
+has idempotent image at its stage, carries the diagonal support,
+admits the same lower comparison, and lacks the enlarged support at
+that word. The limit is a genuine idempotent carrying the enlarged
+support. This refutes the passage to the limit for an existential
+failure in a fibre, even on nested fibres of idempotents.
+
+The order of quantifiers changes when the derivation is allowed to
+depend on the quotient. On the unary alphabet take the aperiodic
+quotients \(H_k=\{0,\ldots,k\}\), with truncated addition, for \(k\ge1\).
+They refine the fixed two-element quotient \(H_1\). The path of \(n\)
+letters \(a\), for \(n\ge1\), has idempotent product in \(H_k\)
+exactly when \(n\ge k\). Every finite monoid admits an idempotent
+positive power of its image of \(a\), so a path exists even at every
+arbitrary refinement. These paths are well-quasi-ordered by embedding,
+yet \(H_{n+1}\) rules out each fixed finite path of length \(n\).
+Here \(a^\omega\) supplies a common profinite
+expression. For general triangle derivations a corresponding compression
+must preserve the support and the comparison at the same source.
+
+\paragraph{Finite quotients with several supports per element}
+There is a general convergence statement if all the supports over an
+element are kept separately. We give it for the ordinary morphism
+\(\mu\), with record monoid \(N=M\times 2^M\). Choose a cofinal chain
+\(\lambda_i:A^*\twoheadrightarrow H_i\) refining \(\mu\), with
+\(\lambda_0=\mu\), and write \(p_i\lambda_i=\mu\).
+In \(H_i\times N\) start with
+\((x,(p_i(x),\{p_i(x)\}))\) at each \(x\), then take products and
+weakening. In each round retain all old records. From \((e,(s,F))\)
+with \(e^2=e\) and \(F^2=F\), add at \(e\) the support
+\(F\cup FJF\), for each subset \(J\) of
+\[
+ \{p_i(y):(e,y)\in\Pairs_{\cV}(\mathrm{ev}_{H_i})\}.
+\]
+Then take products and weakening. Denote the result after \(n\)
+rounds by \(B_{n,i}\). Let \(P_n\) denote the corresponding profinite
+rounds, with the diagonal seed, the same-source rule~\eqref{eq:S1}
+and closed generation. These definitions use only the scalar input
+morphism. No union of two arbitrary supports at one element is allowed.
+
+\begin{proposition}\label{prop:finitewitnessedrounds}
+At each round \(n\),
+\[
+ P_n=\bigcap_i(\hat\lambda_i\times\mathrm{id}_N)^{-1}(B_{n,i}).
+\]
+The terminal finite tables and the terminal profinite relation satisfy
+the same equality. On forgetting \(H_i\), the sets of terminal records
+decrease to the exact projection of the least locally stable profinite
+relation, and attain it at some finite index.
+\end{proposition}
+\begin{proof}
+Projection to a coarser quotient preserves every rule. A profinite
+derivation projects into each finite table, by induction and
+continuity. For the reverse inclusion first consider a single
+addition before product generation. Fix a coarse index \(k\) and a
+projected generator occurring above it at arbitrarily large indices.
+Pass to a subsequence on which the rule, the old record and the set
+\(J\) are fixed; the case of an old record alone is included.
+Choose a representative source in each fine fibre. For each
+\(j\in J\) choose a genuine profinite comparison whose first endpoint
+is in that same fibre and whose second endpoint has \(\mu\)-image
+\(j\); this follows by substituting input representatives for the
+canonical letters. Take a joint limit. Every fixed quotient eventually
+identifies each first endpoint with the source, so in the limit they
+are the same word \(h\). For an addition the same argument gives
+\(h^2=h\). Closedness of comparison and the inductive formula for the
+old record prove that this generator is represented by a genuine
+profinite generator above the prescribed coarse value.
+
+At fixed \(k\) the projected finite generator sets decrease in a
+finite monoid. They therefore eventually equal the image of the
+genuine generator set just identified. Projection of the generated
+tables to \(H_k\times N\) is finite submonoid generation and
+weakening on these images. The projected profinite closed hull is
+the very same finite hull. This proves equality at every fixed
+projection, hence equality of the closed relations. The diagonal seed
+has the asserted equality directly.
+
+The rank argument~\eqref{eq:S3} bounds the number of rounds by
+\(b=\max_{t\in N}(|N|-|NtN|)\) in every one of these systems:
+the rank is taken on the record \(t\), and the admissible middles
+at a fixed first coordinate are independent of that record. Thus one
+can apply the fixed-round equality at \(b\). Finally projection onto
+the finite set of records commutes with the intersection of the
+decreasing compact inverse images. A decreasing sequence of subsets
+of this finite set attains its intersection.
+\end{proof}
+Given ordinary lower pair queries, each finite table is computable.
+The argument gives neither a stopping index for the cofinal chain
+nor a choice of one support per element satisfying the original
+product and absorption inclusions. In particular equality of two
+successive projected tables does not certify the limiting table by
+this argument. The finite test in \Cref{sec:scalarseedtest} gives a
+case where a single support suffices.
 
 \subsection{Completeness by compact products}
 
@@ -1167,10 +1664,214 @@ These conditions define nonempty nested compact sets of \(h\) as \(\eta\) is ref
 common point agrees with \(x\) on \(\cV\) and belongs to the required row of \(P_b\) by
 \eqref{eq:S5}. This proves \eqref{eq:S2}.
 
-This completes the proof of \Cref{thm:sat}.
+For minimality, let \(S\) be any stable submonoid as defined above.
+It contains \(P_0\). If it contains \(P_n\), the common-source rule
+puts every generator in \eqref{eq:S1} in \(S\). Its closure properties
+give \(P_{n+1}\subseteq S\). Conversely \(P_{b+1}=P_b\) implies
+stability of \(P_b\), since every eligible scalar update is in the
+next round. This gives minimality and transfers \eqref{eq:S2} to \(S\).
+The forest used stability of the relaxed \(P_b^\eta\) at each
+idempotent node. The uniform bound and \eqref{eq:S5} return its
+conclusion to the actual \(P_b\).
+
+For ordinary stars one may start the semantic construction on the
+diagonal alone. To see this, take the base atoms to be the literals
+and use \(D(u)=\{\hat\mu(v):u\le_{\cW}v\}\). Let \(S\) be a closed
+submonoid containing the diagonal, closed under weakening and the
+scalar rule. It contains the full literal records used by \(A(B)\).
+Indeed insertion at the empty word gives
+\(\eps\le_{\cW}v\) iff \(\eps\le_{\cV}v\), and stability at the
+diagonal unit gives \(\{1,\hat\mu(v)\}\) there. Their product
+dominates \(D(\eps)\), so weakening gives that whole support at
+\(\eps\). At a letter \(a\), marked-cut transfer gives
+\(D(a)=D(\eps)\{\mu(a)\}D(\eps)\), realized by products. Conversely
+the literal records contain the diagonal literals, which generate
+the whole diagonal by closed products and weakening.
+This proves the same least-stable description with either set of seeds.
+
+\subsection{The stable object over the canonical \texorpdfstring{pro-\(\mathbf C\)}{pro-C} quotient}
+\label{sec:proCclosure}
+Fix a positive variety \(\mathcal C\) and put \(\cV=\co\mathcal C\),
+\(\cW=\polcV\), \(K=\overline{\Omega}_A\mathbf M\), and
+\(P=\overline{\Omega}_A\mathbf C\). Write \(\pi:K\twoheadrightarrow P\)
+for the canonical morphism. The given recognition \(\mu\) induces the
+closed relational morphism
+\[
+ \gamma:M\relto P,\qquad \gamma(s)=\pi(\hat\mu^{-1}(s)).
+\]
+Its graph is the image of \((\hat\mu,\pi)\); equivalently it is the
+closed submonoid generated by the pairs \((\mu(a),\pi(a))\), \(a\in A\).
+For \(p\in P\) put \(J(p)=\{j\in M:\gamma(j)\cap\downset\{p\}
+\ne\emptyset\}\).
+
+Let \(N=M\times 2^M\), with the product of \Cref{sec:construction}.
+Define \(S_\gamma\) as the least closed submonoid of \(P\times N\)
+which contains \((p,(s,\{s\}))\) for \(p\in\gamma(s)\), admits
+weakening of the support, and satisfies
+\[
+\begin{gathered}
+ (p,(s,F))\in S_\gamma,\quad p^2=p,\quad (s,F)^2=(s,F)
+ \\ \Longrightarrow\quad
+ (p,(s,F\cup FJ(p)F))\in S_\gamma .
+\end{gathered}
+\]
+Intersection gives this least submonoid. The rule is equivalent to
+applying the scalar rule separately for \(j\in J(p)\). Indeed the
+records \(g_j=(s,F\cup F\{j\}F)\) satisfy \(tg_j=g_jt=g_j\)
+for \(t=(s,F)\). Their product dominates every \(g_j\) and has
+the same first coordinate \(s\); all factors at \(p\) still give
+\(p\) since \(p^2=p\). Now weaken. The converse follows by weakening.
+
+\begin{proposition}\label{prop:proCclosure}
+Let \(S\) be the least closed submonoid on words containing the
+diagonal, admitting weakening and satisfying scalar stability at
+the same idempotent word. Then
+\[
+       S_\gamma=(\pi\times\mathrm{id}_N)(S).
+\]
+Moreover \((p,(s,F))\in S_\gamma\) if and only if there exists
+\(h\in K\) with \(\pi(h)=p,\ \hat\mu(h)=s\), and \(F\subseteq D(h)\).
+\end{proposition}
+\begin{proof}
+The image of \(S\) is compact, contains the indicated diagonal,
+and admits products and weakening. To check scalar stability there,
+take an idempotent \((p,t)\) in the image. Choose a lift \((h,t)\in S\).
+Its power \((h^\omega,t)\) still maps to \((p,t)\). For \(j\in J(p)\)
+choose \(z\) with \(\hat\mu(z)=j\) and \(\pi(z)\le p\).
+Then \(z\le_{\mathcal C}h^\omega\), exactly the word-level premise.
+Applying the rule in \(S\) and projecting shows that its image is stable.
+Conversely the inverse image of \(S_\gamma\) is closed, contains
+the diagonal, admits weakening and satisfies the word-level scalar
+rule: \(z\le_{\mathcal C}h\) gives \(\pi(z)\le\pi(h)\). Minimality
+on the two sides gives the equality. Soundness gives the forward
+implication of the second assertion. For the reverse implication,
+\Cref{thm:sat} and diagonal initialization give a word of the same
+image and the same \(\mathcal C\)-type carrying \(D(h)\) in \(S\).
+Project and weaken to \(F\).
+\end{proof}
+
+Thus a star is read by existential projection from \(S_\gamma\).
+At a fixed \(p\), each individual support \(F\) appearing in the
+relation has a common word witness. If \(P\) is finite and effectively
+given with its order and generators, compute \(\gamma\) by finite
+monoid generation and \(S_\gamma\) by the displayed closure in the
+finite monoid \(P\times N\). For general \(P\), the proposition
+identifies the object to be computed.
+
+\begin{corollary}\label{cor:proClimit}
+For finite ordered \(\mathbf C\)-quotients \(q:P\twoheadrightarrow Q\),
+form the finite closure \(S_{q\gamma}\) by the same rule with the
+order of \(Q\). Then
+\[
+ S_\gamma=\bigcap_q (q\times\mathrm{id}_N)^{-1}(S_{q\gamma}).
+\]
+After projection to \(N\), some finite quotient already gives the
+exact star table.
+\end{corollary}
+\begin{proof}
+Write \(\mathcal C_q\) for the lattice recognized by the upsets of
+\(Q\) via \(q\pi\), and \(\cW_q=\pol(\co\mathcal C_q)\).
+The proof of \Cref{prop:proCclosure} applies to this fixed-alphabet
+quotienting lattice: comparison and agreement are exactly order
+and equality in \(Q\). Thus membership of \((q(p),(s,F))\)
+in \(S_{q\gamma}\) means existence of \(h,(v_f)_{f\in F}\)
+with \(q\pi(h)=q(p)\), \(\hat\mu(h)=s\), \(\hat\mu(v_f)=f\),
+and \(h\le_{\cW_q}v_f\). These conditions are closed in
+\(K^{1+|F|}\) and strengthen under common refinement.
+Every \(\cW\)-language uses only finitely many lower languages and
+therefore belongs to some \(\cW_q\). The quotients \(q\) separate
+points of \(P\). Compactness now gives the claimed equality, using
+\Cref{prop:proCclosure}. The same argument omitting the prescribed
+\(p\) shows that the finite readouts decrease to the star table.
+There are finitely many excluded records, so a common refinement
+of one excluding quotient for each suffices.
+\end{proof}
+The limit formula supplies no effective stopping test in general.
+The upper-level effectivity argument uses the presentations of
+\Cref{def:X} and the bounded burst calculation in \Cref{sec:burstlift}.
+
+\paragraph{Relation to stability in the original finite expansion.}
+Consider the ordinary star problem and a positive variety \(\cV\).
+Let \(p:H\twoheadrightarrow M\) be a finite expansion with supports
+\(\rho(x)\subseteq M\) containing \(p(x)\) and satisfying
+\(\rho(x)\rho(y)\subseteq\rho(xy)\). Assume the original stability
+condition at every idempotent \(e\in H\):
+\(\rho(e)\{p(y)\}\rho(e)\subseteq\rho(e)\) for every
+\((e,y)\in\Pairs_{\cV}(\mathrm{ev}_H)\). Lift each letter
+of \(A\) along \(p\) to define \(\beta:A^*\to H\) with
+\(p\beta=\mu\). Pull the finite supports back to the words by putting
+\[
+ S_\beta=\{(u,(\hat\mu(u),F)):F\subseteq\rho(\hat\beta(u))\}.
+\]
+This closed submonoid contains the diagonal and admits weakening.
+To check its scalar rule, take \(u^2=u\) and \(u\le_{\cV}z\).
+Put \(e=\hat\beta(u)\) and \(y=\hat\beta(z)\). Then \(e^2=e\) and
+\((e,y)\in\Pairs_{\cV}(\mathrm{ev}_H)\). Indeed, the morphism sending
+each \(a\) to the letter naming \(\beta(a)\) preserves the comparison
+by inverse-morphism closure, and its composite with \(\mathrm{ev}_H\) is \(\beta\).
+For \(F\subseteq\rho(e)\), finite stability gives
+\(F\{\hat\mu(z)\}F\subseteq\rho(e)\). This proves stability
+at the specified word \(u\). By the diagonal case above, every
+true star occurs in the readout of the finite expansion. The
+transfer algorithm uses the least stable relation on words.
+The converse question concerns the actual word fibres. The
+obstruction in \Cref{prop:nonclopen} applies even to aperiodic inputs.
 
 \section{Burst and Lift}\label{sec:burstlift}
 
+\subsection{Lifting the source through the preceding round}
+A source in an old row has a spelling by generators of that round.
+Here the generators themselves can have profinite word values. The
+following spells out what is preserved when a word from an old row is
+used more than once in a burst.
+
+Let \(Z\subseteq K\times N\) be the compact set of old generators and
+let \(P=\langle Z\rangle\), including weakening of records. For each
+finite quotient \(\eta:A^*\twoheadrightarrow Q_\eta\), use the finite
+alphabet \(Z_\eta=(\hateta\times\mathrm{id})(Z)\). Refinement sends each
+letter to its image. A spelling is a compatible family
+\(w=(w_\eta)_\eta\) of profinite words over these alphabets.
+Compatibility means equality after the induced letter substitution.
+Evaluating letters in \(Q_\eta\times N\) gives compatible word coordinates
+and one record. Denote the resulting continuous morphism by \(\tau\),
+with values in \(K\times N\).
+
+\begin{lemma}[Lift of a specified source]\label{lem:sourcelift}
+For \(h\in K\) and a demand \(t\in N\),
+\[
+ h\in P_t\quad\Longleftrightarrow\quad
+ \exists w,\ s\ge t\quad \tau(w)=(h,s).
+\]
+Products and profinite powers of the chosen spellings evaluate to the
+corresponding products and powers of their word and record coordinates.
+\end{lemma}
+\begin{proof}
+The space of spellings is a closed subspace of a product of compact
+free profinite monoids. Every finite word over \(Z\) defines a spelling.
+These finite words are dense: finitely many conditions on spelling
+coordinates pull back to one common refinement. There a nonempty open
+set containing the given coordinate contains a finite word, each of
+whose letters lifts to a member of \(Z\). The argument includes the
+empty word. The compact image of \(\tau\) is therefore exactly the
+closed submonoid generated by \(Z\). Downward closure in the finite
+record gives the equivalence. Continuity and multiplicativity give the
+last assertion.
+\end{proof}
+
+In \eqref{eq:sourceburst} choose an old spelling of each specified
+\(h_k\) once. Substitute that spelling for slot \(k\) at every occurrence
+in the burst and in both flanks of its factorization. Evaluation gives
+the same old word \(h_k\) at all these occurrences. At a single finite
+observation, an exact value has a finite spelling, as in the original
+lift of a token to a generator word. For an entire row a spelling can
+be profinite and depends on the specified source. In the algorithm the
+old projection function implements this existential choice. In
+particular \(P[D_0]\) imposes an old demand \(I\) on the very word
+that enters the lower comparison. The comparison is taken on
+\(h_k,z_k\) over \(A\). A comparison between letters naming their
+records would require a separate lifting theorem.
+
+\subsection{Projection of the independent comparisons}
 Take an input \(B\) admitting cuts and presented on the new family \(\cF'\). In a
 requested projection factor the parameter into an old relation \(D_0\) and finitely
 many new relations \(D_{R_a}\). Use old generation directly if there are no new
@@ -1194,9 +1895,19 @@ Let \(D_0\) now be any old parameter on \(N_0\), and \(i\in N_0\). Enumerate dow
 \begin{equation}
 Y_{I,a,j}=E\left(\Pairs_{\cV}(P[D_0],R_a)_{(t,I),j}\right). \label{eq:6}
 \end{equation}
-These entries are supplied by \(X_e(\cV)\), since the two inputs are multiplicative and
-have old presentations. The first input uses \Cref{sec:elementary} to store the old
-parameter. Write \(\Lambda(J)=\{(a,j):j\in J_a\}\), which is nonempty by strictness.
+To compute a factor, its word-level condition before the value filter is
+\[
+ \begin{gathered}
+ \exists w,z,s\quad \tau(w)=(h,s),\quad s\ge t,\\
+ I\subseteq D_0(h),\quad h\le_{\cV}z,\quad j\in R_a(z),
+ \end{gathered}
+\]
+where \(h\) ranges over possible first words. By \Cref{lem:sourcelift}
+the first line is equivalent to \(h\in P_t\). The entire condition
+is therefore exactly the entry of the old pair table in \eqref{eq:6}.
+The finite entry decides existence of a spelling. Its meaning retains the word on which the old observations and the comparison must agree.
+The two inputs are multiplicative and have old presentations, as
+required by \(X_e(\cV)\). Write \(\Lambda(J)=\{(a,j):j\in J_a\}\), which is nonempty by strictness.
 
 \begin{lemma}[Burst]\label{lem:burst}
 With the product taken in any fixed order,
@@ -1214,35 +1925,16 @@ For the forward inclusion take \(I=D_0(h)\). This is idempotent by multiplicativ
 Each required middle contributes the same idempotent \(\pi(h)\) since \(\pi\) is
 invariant along \(\le\). Their nonempty product is still this value.
 
-Conversely select witnesses \(h_k\le z_k\) for each factor \(k=(a,j)\) of a successful
-term of \eqref{eq:7}, with \(h_k\) carrying \(t,I\) and \(z_k\in(R_a)_j\). The choices
-are independent. Form the burst
-\[
-c=\prod_{k\in\Lambda(J)}h_k^{\omega+1},
-                     \qquad x=c^\omega.
-\]
-Each block has the selected idempotent value by \eqref{eq:6}. The outer filter makes
-\(\pi(c)\) idempotent, so \(\pi(x)=\pi(c)\) is the requested value. The individual
-values can differ. Both \(x\) and all nonempty products of the blocks carry \(t,I\) by
-idempotence of these records, products and closedness.
-
-For a chosen \(k=(a,j)\) write \(c=u h_k^{\omega+1}v\) and split
-\begin{equation}
-x=(c^{\omega-1}u h_k^\omega)\,h_k\,(h_k^\omega v c^\omega)
-      =u_k h_k v_k. \label{eq:8}
-\end{equation}
-Indeed \(c^{\omega-1}cc^\omega=c^\omega\). Both flanks carry \(t,I\), including for an
-end block, since the powers used are limits of positive powers. By soundness
-\(P\subseteq A(\langle B\rangle)\). For \(f,f'\in F_a\) take \(\cW\)-upper words
-\(u'_f,v'_{f'}\) of the flanks at the indicated target records. Since \(\cW\)-comparison
-implies \(\cV\)-comparison, we have
-\[
-x\le u'_f z_k v'_{f'} .
-\]
-The right word carries \(fjf'\). Thus \emph{the same idempotent} \(x\) realizes every
-middle record in the tuple \(J'=FJF\) by weakening. Finally \(F\cup FJ'F=F\cup F^2 J
-F^2=F\cup FJF\). Hence \(x\) belongs to \eqref{eq:5} at exactly \(g\), possibly using a
-different tuple of middles, and \(i\in D_0(x)\). This proves \eqref{eq:7}.
+Conversely each successful factor supplies one comparison
+\(h_k\le_{\cV}z_k\) with \(t,I\) carried at its first word, and record
+\(j\) at its second. Apply \eqref{eq:sourceburst} to these witnesses.
+The lift in \Cref{lem:sourcelift} evaluates any old spelling at that very
+first word. The chosen values \(\pi(h_k)\) are idempotent, so
+\(\pi(c)\) is their ordered product. The outer filter gives
+\(\pi(c^\omega)=\pi(c)\). Multiplicativity and closedness preserve the
+demand \(I\) at \(c^\omega\), because \(I^2=I\). Hence \(i\in D_0(c^\omega)\).
+By \Cref{lem:sameword} this burst belongs to exactly the required
+output row. This proves \eqref{eq:7}.
 \end{proof}
 
 \section{Wrapping up: The algorithm}\label{sec:algo}
@@ -1253,7 +1945,7 @@ Given the old functions and an input presentation for \(B\), compute an entry of
 new generation function as follows.
 
 \begin{algorithm}[t]
-\caption{A projection of the closed generation of \(B\)}
+\caption{Closed generation by lifted bursts}
 \label{alg:gen}
 \begin{algorithmic}[1]
 \Require Old \(\genfun\), idempotent \(\pairfun\), new presentation of \(B\)
@@ -1267,7 +1959,7 @@ new generation function as follows.
 \For{\(n=0,\ldots,b-1\)}
   \State \(C\gets\emptyset\)
   \For{each \(t^2=t\) in \(N\) and \(g>t\)}
-    \State Compute the projection function of \(C_{t,g}\)
+    \State Compute the projection of all bursts from \(t\) to \(g\)
     \Statex
 \hspace{\algorithmicindent}\hspace{\algorithmicindent}\hspace{\algorithmicindent}by
 \eqref{eq:6} and \eqref{eq:7} using \(\pairfun\)
@@ -1301,6 +1993,447 @@ generation part of \(X(\polcV)\). Together with \eqref{eq:4} and the
 separation and duality arguments of \Cref{sec:elementary}, this completes
 the proof of \Cref{thm:main}.
 
+
+\subsection{Returning a finite stable relational expansion}\label{sec:finiteoutput}
+For a positive variety \(\cV\), the same calculation can return the finite
+object asked for in the original algorithm. Use a surjection
+\(\mu:A^*\twoheadrightarrow M\). A \emph{true star} \((s,F)\) is a
+record as in \Cref{sec:construction}. For a specified \((s,F)\), its truth is the nonemptiness of a
+common-word projection of \(G_\mu\) against one copy of \(D_{G_\mu}\)
+for each demand in \(F\). The projection is computed by the same
+burst algorithm. When the working observer has been refined to isolate
+literals, take the finite union over lifts of the source and of each arm.
+The following algorithm asks for one entire support of a finite expansion
+at a time.
+
+\begin{corollary}\label{cor:stableoutput}
+Under \(X_e(\cV)\), one can compute a finite monoid \(H\), a surjection
+\(p:H\to M\), and nonempty supports \(S_x\subseteq M\) with
+\(p(x)\in S_x\) and \(S_xS_z\subseteq S_{xz}\). Their readout
+\(\{(p(x),F):F\subseteq S_x\}\) is the exact star table. Every
+idempotent \(e\in H\) satisfies the original scalar stability condition
+\[
+ S_e\{p(y)\}S_e\subseteq S_e
+ \qquad ((e,y)\in\Pairs_{\cV}(\mathrm{ev}_H)).
+\]
+\end{corollary}
+\begin{algorithm}[t]
+\caption{A finite stable expansion from common-source queries}
+\label{alg:finiteoutput}
+\begin{algorithmic}[1]
+\State Start with the one-element test quotient \(q\).
+\Loop
+  \State Form \(H=(\mu,q)(A^*)\) and the supports \(S_x\) below.
+  \State Use Algorithm~\ref{alg:gen} on the maximal stars \((p(x),S_x)\) at each anchor.
+  \If{every requested star is true}
+    \State \Return \((H,p,S)\)
+  \EndIf
+  \State Choose one failed star and find the finite cover described below.
+  \State Refine \(q\) by the cover languages and their two-sided quotients.
+\EndLoop
+\end{algorithmic}
+\end{algorithm}
+\begin{proof}
+Start with the trivial ordered observation \(q\). In each round it
+records the truth of finitely many \(\cW\)-tests and all their two-sided
+word quotients. The truth vector gives an ordered finite monoid
+\(q:A^*\to Q\), ordered by inclusion of true tests. Closure under
+quotients makes its kernel a congruence and its order compatible with
+products. Form the accessible image \(H=(\mu,q)(A^*)\) with projections
+\(p,d\), and set
+\[
+               S_x=\{p(z):z\in H,\ d(x)\le d(z)\}.
+\]
+Each true star occurs in the readout for every \(q\): take the images
+of one common source and all its uppers.
+
+Ask the burst algorithm for the star \((p(x),S_x)\) of each state,
+recording successful answers. It suffices to ask for the maximal
+supports at each anchor since true stars are closed under subsets.
+If every requested star is true, return \((H,p,S)\). Otherwise choose
+one failed star \((s,F)\) and find a finite cover of \(\mu^{-1}(s)\)
+by \(\cW\)-languages, each disjoint from \(\mu^{-1}(f)\) for at
+least one \(f\in F\). Include these cover languages and their
+quotients in \(q\), then repeat.
+
+For the existence of this cover, fix a profinite source \(u\) of image
+\(s\). At least one arm \(f\) is impossible at \(u\), since otherwise
+the same \(u\) realizes \((s,F)\). For each point of the compact
+\(f\)-fibre choose a positive \(\cW\)-test true at \(u\) and false
+at that point. A finite conjunction of these tests avoids the entire
+fibre. A finite subcover of the compact source fibre gives the desired
+family. It can be found by enumeration of finite lists of automata:
+\(\cW\)-membership is decidable by separation from the complement
+using \Cref{thm:main}, and the cover and disjointness tests are regular
+language tests.
+
+Refinement only shrinks the projected readout. After adding this cover,
+every state over \(s\) satisfies some cover language. All states above
+it in the test order satisfy that language too, so its support misses
+the corresponding arm. Thus this particular false star disappears
+at every state over \(s\). Each failed round removes at least one
+element of \(M\times 2^M\) permanently. This proves termination.
+At return the certified full supports give soundness and the upper
+bound at every \(q\) gives completeness.
+
+The product law for supports follows by monotonicity of the order
+on \(Q\). For stability, take profinite witnesses over the canonical
+alphabet \(H\) of a lower pair \((e,y)\). Substitute for each letter
+a fixed finite \(A\)-word realizing it. A positive variety is closed
+under inverse morphisms, so the resulting words \(u,v\) still satisfy
+\(u\le_{\cV}v\), with images \(e,y\). Polynomial insertion gives
+\(u^{\omega+1}\le_{\cW}u^\omega v u^\omega\). Applying the finite
+tests and using \(e^2=e\) yields
+\[
+                  d(e)\le d(e)d(y)d(e).
+\]
+For any two prescribed scalars in \(S_e\), choose witnesses \(z_1,z_2\) projecting to them with \(d(e)\le d(z_i)\). The
+right side is at most \(d(z_1 y z_2)\). This proves the claimed inclusion
+at every idempotent.
+\end{proof}
+Each returned support has a common source of image \(p(x)\) in the
+input monoid, which is the coordinate read by a relational expansion.
+No test of a prescribed source fibre in the auxiliary monoid \(H\)
+is needed here. The product law for the returned supports is inclusion.
+
+\paragraph{Recognizing completeness from below for pairs.}
+Put \(P=\Pairs_{\cW}(\mu)\), where \(\cW=\polcV\), and suppose ordinary
+\(\cV\)-pairs are computable on finite monoids. Let \(D\subseteq P\) be
+any set of pairs already proved true. Then \(D=P\) if and only if there
+exist a finite refinement \(A^*\twoheadrightarrow H\xrightarrow{p}M\)
+of \(\mu\) and sets \(F_x\subseteq M\) satisfying the following conditions.
+For all \(x,z\in H\) require
+\[
+ p(x)\in F_x\subseteq\{t:(p(x),t)\in D\},\qquad F_xF_z\subseteq F_{xz}.
+\]
+For each idempotent \(e\in H\) and each
+\((e,y)\in\Pairs_{\cV}(\mathrm{ev}_H)\), require \(F_e\{p(y)\}F_e\subseteq F_e\).
+Here \(\mathrm{ev}_H:H^*\to H\) multiplies the letters. For sufficiency,
+the product and sandwich inclusions and \(p(x)\in F_x\) give a stable relational
+expansion. The forest lemma (version~1, Lemma~18) puts every pair in
+\(P\) in its graph, and the restriction on \(F_x\) puts that graph inside \(D\).
+For necessity, choose one \(\cW\)-separator for each pair outside \(P\).
+Use these finitely many tests and their quotients to form \(H,p,d\) and
+the supports \(S_x\) of the preceding proof. A separator for \((s,t)\)
+is true throughout the \(s\)-fibre and false throughout the \(t\)-fibre,
+so \(d(x)\le d(z)\) is impossible for \(p(x)=s,p(z)=t\).
+Thus every edge of these supports lies in \(P=D\). Their product and
+stability inclusions were proved above independently of the choice of tests.
+
+This gives a stopping test for an increasing lower approximation
+\(D_0\subseteq D_1\subseteq\cdots\subseteq P\). At stage \(i\) try the
+first \(i\) finite refinements in an effective enumeration, and on each
+try the finitely many families supported on \(D_i\) and containing \(p(x)\) at each \(x\).
+Discard a family that fails an inclusion. Return \(D_i\) when one passes.
+Every family tested uses only proved pairs. If the enumeration of true
+pairs is exhaustive, finiteness of \(P\) gives a stage with \(D_i=P\),
+and the finite refinement just proved to exist will eventually be tried.
+The test itself supplies no missing pair. Under \(X_e(\cV)\), the
+projections of the witnessed rounds in \Cref{thm:sat,alg:gen} supply the
+lower approximation. Certifying each edge in a support separately is
+sufficient here because the output sought is the pair graph. The star
+output of \Cref{cor:stableoutput} requires one source for the whole support.
+
+Algorithm~\ref{alg:finiteoutput} starts at \(H=M\) and refines only after a common-source check fails. The number of strict refinements is at most the number of false stars. The Green rank bound controls the separate computation of a requested star inside each such check. For first-order tests
+on an aperiodic input \(M\), \(H\) is also aperiodic: \(Q\) divides a
+product of the aperiodic syntactic monoids of the finitely many tests,
+and \(H\) is a submonoid of \(M\times Q\).
+
+\subsection{Comparison with the original construction}
+The idempotent sandwich, the product of the powered lower sources in a
+burst, the substitution through the preceding generators, and the
+factorization-forest argument all have explicit roles. The forest proof here establishes completeness of the witnessed
+rounds. For the finite output, completeness also follows directly by
+evaluating every true star in each quotient. The change in the lower
+query is at its first word. It must carry the old support
+and every old observation requested there. Rank bounds the number of
+witnessed rounds. Equality of maximal records alone gives no such
+bound on what an idempotent product can still require.
+For \(\cV=\co\mathcal C\), each constrained lower comparison reverses
+the two endpoints of a comparison for \(\mathcal C\). The recurrence
+propagates the operations of \Cref{def:X}. An implication from ordinary
+lower separation alone would require a further argument.
+
+For a concrete distinction take the matrix units \(e_{ij}\)
+(\(1\le i,j\le2\)), with zero and an adjoined identity. Their product
+is \(e_{ij}e_{k l}=e_{il}\) for \(j=k\), and zero otherwise. Send
+\(b,c\) to \(e_{12},e_{21}\), respectively, and take as lower variety
+the languages recognized by finite semilattices. Lower equivalence
+on this alphabet is equality of content. The words \(bc\) and \(bbcc\)
+have the same content and images \(e_{11},0\), so the lower comparison
+allows a zero middle. The spelling \(bc\) itself has no upper of image
+zero because \(\{bc\}=\{\eps\}b\{\eps\}c\{\eps\}\) is an upper-level
+test. The source \(h=(bc)^\omega\) has the same image and the same
+content, and insertion gives \(h\le_{\cW}h(bbcc)h\), of upper image
+zero. Thus replacing an old realization by a chosen word of its
+finite image can destroy precisely the arm being sought. The example
+already satisfies \(x^2=x^3\).
+
+\begin{proposition}\label{prop:nonclopen}
+Suppose \(\cW\) contains every finite-word singleton and a true
+star has a source image \(s\) and an arm \(r\ne s\). In any correct
+and complete witnessed expansion, the row for \((s,\{r\})\) cannot
+be the inverse image of a subset of a finite monoid under a
+continuous morphism from \(K\).
+\end{proposition}
+\begin{proof}
+Completeness and weakening make the row nonempty. It contains no
+finite word \(w\): the positive test \(\{w\}\) forces every
+\(\cW\)-upper of \(w\) to equal \(w\), and hence to have its image.
+Every nonempty clopen subset of \(K\) meets the dense set \(A^*\).
+The row therefore cannot be clopen, whereas every such finite
+inverse image is clopen. In the matrix-unit example all finite-word
+singletons are marked products with gaps \(\{\eps\}\), and the star
+with source image \(e_{11}\) and arm zero is true.
+\end{proof}
+This distinguishes a finite expansion that gives the exact answer
+after existential projection from a finite quotient that represents
+the whole stable relation separately at each source word.
+
+\begin{lemma}\label{lem:clopencone}
+Let \(\cW\) contain the complement of every finite-word singleton and let
+\(\mu:A^*\twoheadrightarrow M\). Then
+\(\uparrow_{\cW}\hat\mu^{-1}(s)\) is clopen if and only if every
+\(\cW\)-pair of \(\mu\) with first component \(s\) has second component
+\(s\). Dually, if \(\cW\) contains the singletons, the downward cone
+of a fibre is clopen if and only if no pair enters it from a different fibre.
+\end{lemma}
+\begin{proof}
+For finite \(w\), the complement of \(\{w\}\) forces
+\(v\le_{\cW}w\) to imply \(v=w\). The upward cone of the \(s\)-fibre
+thus has exactly \(\mu^{-1}(s)\) as its finite-word trace. Two clopens
+with the same trace agree by density. Hence this cone is clopen exactly
+when it equals \(\hat\mu^{-1}(s)\), giving the asserted pair criterion.
+The singleton test yields the reversed statement.
+\end{proof}
+
+\begin{proposition}[Clopen lower tests need not propagate]\label{prop:clopenstep}
+There is a concatenation-closed positive variety \(\mathcal C\) for which
+the \(\mathcal C\)-upward closure of every regular fibre in
+\(\overline{\Omega}_A\mathbf M\) is effectively clopen, but for
+\(\cW=\pol(\co\mathcal C)\) both of the following occur on the same
+finite monoid satisfying \(x^2=x^3\):
+\begin{enumerate}
+\item The first round from the clopen diagonal has a nonclopen fibre.
+\item The \(\cW\)-upward closure of a regular fibre is nonclopen.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Take \(\mathcal C=\pol(\{\emptyset,A^*\})\), the finite unions of
+languages specifying a scattered subword. Concatenating two such
+pattern languages concatenates the patterns. For a regular language
+\(L\) accepted by an \(m\)-state automaton, enumerate its accepted
+words of length less than \(m\). Every accepted word contains one
+of these as a scattered subword, by deleting loops from an accepting
+path. The union \(U\) of their pattern languages is therefore the
+least \(\mathcal C\)-language containing \(L\). Moreover
+\(\uparrow_{\mathcal C}\Lim(L)=\Lim(U)\): one inclusion follows
+from \(L\subseteq U\in\mathcal C\); for the other, any point of
+\(\Lim(U)\) lies above one of the enumerated words. This also covers
+the empty language.
+
+On \(A=\{b,c\}\) let \(\mu\) be the syntactic morphism of
+\(A^*bbA^*\). Words containing \(bb\) have a common absorbing
+image \(0\). For any other nonempty word, acceptance in a context
+depends only on its first and last letters. Its square and cube
+therefore have the same image, including when a boundary creates
+\(bb\). Put \(h=(bc)^\omega\), \(e=\hat\mu(h)\ne0\) and
+\(x=h(bb)h\). Then \(e^2=e\), \(\hat\mu(x)=0\), and
+\(bb\le_{\mathcal C}h\) since two scattered \(b\)'s occur in \(h\).
+Insertion gives \(h\le_{\cW}x\). In the very first round the
+diagonal fibre at \((e,\{e\})\) contains \(h\); the middle \(bb\)
+therefore puts \(h\) in \(\rho_1(e,\{e,0\})\).
+
+Since \(\{\eps\}\in\co\mathcal C\), marked products give all
+finite-word singletons in \(\cW\). The length thresholds also lie
+in \(\cW\), hence so do all cofinite languages. For a finite word
+\(w\), the singleton test forces every \(\cW\)-upper of \(w\) to
+equal \(w\); the complementary test similarly forces every
+\(\cW\)-lower of \(w\) to equal \(w\). Consequently the nonempty
+fibre \(\rho_1(e,\{e,0\})\) contains no finite word, by soundness.
+Likewise \(\uparrow_{\cW}\hat\mu^{-1}(e)\cap\hat\mu^{-1}(0)\)
+contains \(x\) and no finite word. Finite words are dense and the
+\(0\)-fibre is clopen. These facts give the two assertions, and the
+second also follows directly from \Cref{lem:clopencone} and the pair
+\((e,0)\).
+\end{proof}
+
+\subsection{Which lower computations does a single polynomial step use?}
+\label{sec:single-step-input}
+Consider only the stars of a given \(\mu:A^*\to M\), without an
+auxiliary value coordinate. Use the ordinary rounds starting from the
+weakened diagonal, as justified after \Cref{lem:compactproducts}.
+Here \(K=\hat{A^*}\), \(N=M\times 2^M\), and
+\(P_{n,t}=\{h:(h,t)\in P_n\}\). For each finite morphism
+\(\beta:A^*\to Q\), represent a round by its finite image under
+\(\hat\beta\times\mathrm{id}_N\). This choice of observations allows
+a weaker one-step statement.
+
+\begin{proposition}\label{prop:single-step-input}
+Suppose the languages of the quotienting lattice \(\cV\) can be
+enumerated by automata. It suffices to semidecide positive instances
+of the following question, uniformly in the finite data
+\(\mu,n,t,\beta,q,j\):
+\[
+ \exists h\in P_{n,t}\cap\hat\beta^{-1}(q)\
+ \exists z\in\hat\mu^{-1}(j)\quad h\le_{\cV}z .
+\]
+Only idempotent \(t,q\) and rounds below the rank bound are needed.
+Then all \(\polcV\)-stars of \(\mu\) are computable.
+\end{proposition}
+\begin{proof}
+For any set of generators \(Z\subseteq K\times N\), a continuous
+morphism to a finite monoid sends its closed generated submonoid
+onto the finite submonoid generated by the image of \(Z\). Indeed
+the image of any limit of products is already the image of a
+product, and each product of images lifts factor by factor.
+Weakening finite records commutes with this projection as well.
+This computes the projections of the initial diagonal from
+the reachable image of \((\mu,\beta)\).
+
+Suppose we can compute all finite images of \(P_n\).
+A negative answer to the displayed question is witnessed by
+\(L\in\cV\) whose clopen extension contains the specified source
+row and misses \(\hat\mu^{-1}(j)\), by the compact separation
+argument of \Cref{lem:sep}. We can test both conditions: refine
+\(\beta\) by a recognizing morphism of \(L\) for the first, and
+use a regular intersection test for the second. Enumerating
+separators and running the positive semidecision thus decides the
+question without a supplied program for the row.
+
+Fix a strict output \(g=t[J]\). Its new sources of \(\beta\)-image
+\(q\) exist exactly when \(q^2=q\) and there is a choice of \(J\)
+yielding \(g\) for which the displayed test succeeds for every
+\(j\in J\). Indeed an idempotent common source gives these tests
+by \Cref{lem:sameword}, allowing a different \(J\) for the same
+output. Conversely take one successful first word per \(j\). Their
+burst still has image \(q\), as every first word has image \(q\)
+and \(q^2=q\). It realizes \(g\) by that same lemma.
+Hence the finite image of every addition is known. The finite
+submonoid calculation above gives the whole image of \(P_{n+1}\).
+The induction builds a procedure for each requested quotient.
+At the uniform terminal round, the trivial quotient reads all stars
+by \Cref{thm:sat} and the diagonal initialization.
+\end{proof}
+
+With ordinary \(\cV\)-separation the remaining test has an equivalent
+form involving only ordinary pairs. For each finite refinement
+\(\alpha\) of \((\mu,\beta)\), take the images under \(\hat\alpha\)
+of the specified source row and the \(j\)-fibre. Ask whether
+\(\Pairs_{\cV}(\alpha)\) meets the product of those two finite sets.
+The displayed test in \Cref{prop:single-step-input} holds exactly
+when the answer is yes at \emph{every} refinement. Actual witnesses
+pass each test. Conversely a separator for a negative instance is
+recognized at some refinement, where it excludes every such pair.
+
+The extra input on one side of the comparison is a closed relational
+morphism \(\rho:T\relto K\), where \(T\) is finite and \(K=\hat{A^*}\).
+Its graph is a closed submonoid of \(T\times K\) projecting onto \(T\).
+In a presentation by continuous morphisms \(T\xleftarrow{b}S\xrightarrow{a}K\)
+from a profinite monoid \(S\), take \(T=b(S)\); any omitted fibre is empty.
+The graph is the compact image \((b,a)(S)\), and
+\(\rho(t)=a(b^{-1}(t))\). Conversely, the graph itself with its two
+projections gives such a presentation. Write \(Y=\rho(t)\). In the direction
+\(\cV=\co\mathcal C\), the query for \(\mu:A^*\twoheadrightarrow M\)
+and \(j\in M\) is
+\[
+ \exists z\in\hat\mu^{-1}(j)\ \exists h\in\rho(t)
+       \quad z\le_{\mathcal C}h.
+\]
+Taking \(S=K,\ a=\mathrm{id},\ b=\hat\mu\) recovers the ordinary
+\(\mathcal C\)-pair \((j,t)\). For the polynomial rounds take \(S=P_n\),
+\(a,b\) its two projections; a prescribed \(\beta\)-image is included
+by replacing \(b\) by \((b,\hat\beta a)\).
+For a finite refinement \(\alpha:A^*\twoheadrightarrow Q\) with
+\(\mu=p\alpha\), put \(Y_\alpha=(\hat\alpha a)(b^{-1}(t))\subseteq Q\).
+The query holds exactly when
+\(\Pairs_{\mathcal C}(\alpha)\cap(p^{-1}(j)\times Y_\alpha)\ne\emptyset\)
+at every refinement, by the separator argument above. This equivalence
+is semantic for any such diagram. The effective hypothesis concerns the
+diagrams presented by the construction. A second such diagram on the
+left gives the two-sided comparison.
+
+The fibre \(b^{-1}(t)\) is clopen in \(S\). Its image
+\(Y=a(b^{-1}(t))\) is closed in \(K\) and can fail to be open
+(\Cref{prop:nonclopen}). The clopen set tested by a finite
+\(\alpha\) is \(\hat\alpha^{-1}(\hat\alpha(Y))\), which contains \(Y\).
+Nevertheless, for a \emph{fixed finite list} of the comparisons above,
+one finite refinement suffices to decide them all by ordinary pair
+tests on these clopen sets. For each false comparison choose one
+separating \(\mathcal C\)-language. Refine the input morphisms by the
+product of the syntactic morphisms of the chosen separators. Every
+false comparison then fails in the quotient and every true one
+still has its original witnesses. The quotient only has to give the
+right comparison answers; it need not recognize \(Y\). When the
+finite images of the constraints and ordinary pair tables are
+computable, deciding the list and finding such a refinement are
+uniformly equivalent. Given the answers, enumerate refinements until
+their finite table agrees with every answer. A supplied sufficient
+refinement gives the answers directly.
+
+In the direction \(\cV=\co\mathcal C\), the displayed test asks for
+\(z\le_{\mathcal C}h\). Equivalently the specified source row must
+meet the intersection of the clopen extensions of all
+\(\mathcal C\)-languages containing \(\mu^{-1}(j)\). To verify the
+equivalence, if no \(z\) in the compact \(j\)-fibre is below \(h\),
+cover that fibre by finitely many \(\mathcal C\)-tests false at
+\(h\) and take their union. In particular an effectively given
+least \(\mathcal C\)-language containing each requested fibre makes
+this a finite-quotient test. Ordinary separation gives the
+enumeration used in the proposition, since membership is separation
+from the complement. It does not by this argument give the positive
+semidecision. The proposition computes stars at a single step.
+For iteration, the input capability must still be obtained at the
+next level. The generation operation in \Cref{def:X} also allows
+nonclopen observations. To see the distinction on a unary alphabet,
+use the ordered monoid \(\{1,0\}\) with equality order and
+absorbing zero. Give every word the observation \(1\), and every
+infinite profinite word the additional observation \(0\). The latter
+row is closed because finite words are isolated. The observation
+is multiplicative because a product is finite exactly when both
+factors are finite. Its \(0\)-entry is absent on all finite
+products of the letter but present at their limit \(a^\omega\).
+It is invariant under any lower equivalence that isolates finite
+words. Thus this observation cannot be evaluated after closed
+generation merely by multiplying the observations of the generators.
+
+\paragraph{Why the source promise matters.}
+There is no uniform algorithm for the positive semidecision above
+if the source is allowed to be an arbitrary compact singleton given
+by its exact images in finite quotients. This remains true with a
+fixed regular right fibre and \(\mathcal C\) aperiodic and closed
+under concatenation. Use the matrix-unit morphism on \(b,c\) above,
+and take \(\mathcal C\) to be the polynomial closure of the
+alphabet-testable languages. Put \(v=(bc)^\omega\),
+\(x=v(bbcc)v\), and \(x_k=(bc)^{k!}(bbcc)(bc)^{k!}\) for \(k\ge1\).
+The question is whether some \(z\in\hat\mu^{-1}(e_{11})\) satisfies
+\(z\le_{\mathcal C}x\). It holds with \(z=v\) by insertion at equal
+content. It fails with \(x_k\) in place of \(x\): the complement of
+\(\{x_k\}\) belongs to \(\mathcal C\), contains the whole
+\(e_{11}\)-fibre, and excludes \(x_k\). Indeed \(\mathcal C\)
+contains each singleton and each length threshold, hence every
+cofinite language.
+
+The same witnesses show exactly which cuts are transferred by
+concatenation closure. Cut \(x\) between the two displayed \(b\)'s.
+If this cut transferred backwards across \(v\le_{\mathcal C}x\),
+we could write \(v=v_1v_2\) with \(v_1\le_{\mathcal C}vb\) and
+\(v_2\le_{\mathcal C}bccv\). The complement of the words ending
+in \(b\) belongs to \(\mathcal C\), as does the complement of the
+words starting with \(b\). Thus \(v_1\) ends in \(b\) and \(v_2\)
+starts with \(b\), whereas \(v\) has no factor \(bb\).
+Closure under concatenation transfers a prescribed cut of the
+smaller word. In the dual query the current round constrains the
+larger word.
+
+Given a machine, present the singleton \(\{x_k\}\) if it halts at
+step \(k\ge1\), and \(\{x\}\) otherwise. Its exact finite images
+are uniformly computable. In a quotient \(Q\), the images of
+\(x_k\) and \(x\) coincide for all \(k\ge |Q|+1\), by the index
+and period of the image of \(bc\). Simulate only up to this bound.
+A positive semidecision on these presentations would semidecide
+nonhalting. The example applies to arbitrary singleton presentations;
+it does not exhibit such an encoding among the actual rows \(P_{n,t}\).
 
 \section{Application to Concatenation Hierarchies}\label{sec:cor}
 \def\ch{\mathsf{ch}}
@@ -1605,6 +2738,2186 @@ replace marked products by ordinary products and finite unions at each
 step, since singletons are available and polynomial closure is closed under
 concatenation.
 
+
+\subsection{A finite test for stability on the input monoid}
+\label{sec:scalarseedtest}
+Fix a surjection \(\mu:A^*\twoheadrightarrow M\) and a positive
+variety \(\cV\), and put \(\cW=\polcV\). In \(M\times M\) generate
+the submonoid \(D\) from the diagonal and the pairs
+\[
+ (e,eje)\qquad
+ (e^2=e,\ (e,j)\in\Pairs_{\cV}(\mu)).
+\]
+Write \(D_x=\{t:(x,t)\in D\}\). The pair sets of \(\mu\) and of
+the canonical evaluation on \(M\) agree: substitute a representative
+word for each canonical letter in one direction, and the letter for
+its image for each input letter in the other. Inverse morphisms
+preserve the language class.
+
+\begin{proposition}
+If \(ef=f=fe\) for each idempotent \(e\) and each \(f\in D_e\),
+then \((M,\mathrm{id},D)\) is a correct, stable expansion in the
+sense of version~1 and \(D=\Pairs_{\cW}(\mu)\).
+\end{proposition}
+\begin{proof}
+For each seed take profinite witnesses \(u\le_{\cV}v\) with images
+\(e,j\). Insertion gives \(u^{\omega+1}\le_{\cW}u^\omega v u^\omega\),
+of images \(e,eje\). Multiplying witnesses proves pair soundness
+throughout \(D\). For any \(f,g\in D_e\), multiplication of
+\((e,f),(e,eje),(e,g)\) gives \((e,f(eje)g)=(e,fjg)\).
+This is the original stability condition. Only now apply the
+stable-implies-complete lemma of version~1 (Lemma~18).
+\end{proof}
+Both generation and the sufficient test are finite given the lower
+pairs. For example, the test always passes if \(xM=Mx\) for all
+\(x\in M\), in particular when \(M\) is commutative. Every seed
+\((x,t)\) has \(t\in xM\), and this property survives products
+since \((xM)(yM)=xyM\). Thus every \(f\in D_e\) belongs to
+\(eM=Me\), giving \(ef=fe=f\).
+
+Another case gives common sources as well. Suppose \(M\) has zero
+and \(eje\in\{e,0\}\) for every seed, including those at the unit.
+Products then give \(D_x\subseteq\{x,0\}\). Every idempotent fixes
+both its possible values, giving stability. When \(0\in D_x\),
+take a source of the true pair \((x,0)\): the same source witnesses
+the arm \(x\) by reflexivity. Hence every subset of \(D_x\) is a
+true star, and pair completeness shows that these are all the stars.
+
+For a noncommutative aperiodic family, take finitely many disjoint
+systems of matrix units \(e^{(i)}_{ab}\), identify their zeros, set
+all cross-system products to zero, and adjoin a single identity.
+Within one system the product is \(e^{(i)}_{ad}\) when the two
+middle indices agree, and zero otherwise. Every nonunit idempotent
+\(e\) has \(eMe\subseteq\{e,0\}\). The unit fibre consists of words
+using only letters mapped to the unit. This language belongs to
+\(\Pi_1[<]\), so for any \(\cV\) containing \(\Pi_1[<]\) the only
+lower pair starting at the unit ends at the unit. This proves the
+seed condition. These monoids satisfy \(x^2=x^3\) and can have any
+positive number of nonzero nonunit regular \(\mathcal J\)-classes,
+one per system. For \(\Pi_2[<]\) this gives the \(\Sigma_3[<]\)
+pair and star tables on this family using only the ordinary lower
+pairs.
+
+\subsection{Finite stable expansions via polynomial covers}
+The cover constructed below already implies completeness of the projected
+table. Indeed the closures of the finitely many pieces cover the profinite
+source fibre. A piece containing a source contains every one of its
+\(\cW\)-uppers in its clopen extension, and all their images belong to
+its certified support. Thus this argument also proves completeness before
+one applies the finite stability lemma of version~1.
+\begin{proposition}\label{prop:localglobal}
+Let \(\cV\) be a positive variety, \(\cW=\polcV\), and
+\(\mu:A^*\twoheadrightarrow M\) finite. Suppose \(S\) is a closed
+multiplicative relation between profinite words and records \((s,F)\),
+closed under weakening, containing the diagonal and locally stable at
+every idempotent source in the sense above. Write \(T\) for its
+projection onto the records. There is a finite refinement
+\(A^*\twoheadrightarrow H\xrightarrow{p}M\) with supports \(F_x\)
+such that \(p(x)\in F_x\), \((p(x),F_x)\in T\), and
+\[
+\begin{aligned}
+ F_x F_y &\subseteq F_{xy},\\
+ F_e\{p(y)\}F_e &\subseteq F_e
+ \quad(e^2=e,\ (e,y)\in\Pairs_{\cV}(\mathrm{ev}_H)).
+\end{aligned}
+\]
+Thus the original finite stability lemma gives completeness of \(T\)
+for pairs and, by its common-source induction, for stars.
+\end{proposition}
+\begin{proof}
+Use the common-source rounds starting with the weakened diagonal,
+and their relaxations \(P_i^\eta\) by finite lists of lower tests.
+Local stability and closure imply \(P_i\subseteq S\) by induction.
+The rank bound \eqref{eq:S3} and the compact intersection \eqref{eq:S5}
+apply with this fixed diagonal seed: their proofs use the record
+monoid and closed generation and are independent of the forest
+completeness argument. Projections of the decreasing compact
+\(P_b^\eta\) onto the finite record set intersect in the projection
+of \(P_b\). Choose one \(\eta\) for which that projection is attained.
+Then every record of \(R=P_b^\eta\) belongs to \(T\), and \(R\)
+is stable for insertion with the finite comparison \(\le_\eta\).
+
+Put \(Q=(\mu,\eta)(A^*)\). For \(r\in\eta(A^*)\) let
+\(U_r=\{w:r\le\eta(w)\}\), a language of \(\cV\) by construction
+of the test order. A cover piece for \(q=(s,r)\in Q\) consists of
+a \(\cW\)-language \(L\) and a support \(F\supseteq\mu(L)\)
+carried in \(R\) by a profinite source of image \(q\). Membership in \(L\)
+may extend outside the \(q\)-fibre. Pieces multiply, since \(R\)
+is multiplicative and \(\cW\) is closed under ordinary concatenation.
+For the latter fact, \(KL\) is the union of the marked products
+\(K a(a^{-1}L)\) over letters \(a\), together with \(K\) when
+\(\varepsilon\in L\).
+
+We construct finitely many pieces covering each \(q\)-fibre by induction
+on the height of a Simon forest for the morphism to \(Q\).
+At the empty word, relaxed insertion into the diagonal unit gives the
+support \(\mu(U_1)\) at \(\varepsilon\): all its middles are admissible
+there and \(1_M\in\mu(U_1)\). A letter \(a\) is covered by
+\(U_1 a U_1\), using products with its diagonal record. Binary nodes
+use products of pieces. At each height we also retain all earlier pieces.
+
+Consider a node whose children have the same idempotent image
+\(q=(s,r)\). Index the finite list of available child pieces.
+Choose \(m\) such that any \(m\) consecutive supports have a nonempty
+interval with idempotent product. This follows by applying the finite
+Ramsey theorem to pairs of boundaries, coloured by the intervening
+product in \(2^M\): a monochromatic triangle gives \(F^2=F\).
+In a list of children, make disjoint groups of \(m\), with a final
+remainder of length less than \(m\). Mark such an interval in each
+full group and colour the group by the list of piece indices in its
+mark. There are finitely many colours. For a given colour let \(D\)
+be the product language of its mark and \(F\) the corresponding
+idempotent support. Its product witness \(h\) has image \(q\) and
+carries \(F\). So does \(h^\omega\), as both \(q\) and \(F\) are
+idempotent. Every middle in \(\mu(U_r)\) is admissible at \(h^\omega\)
+in the relaxed comparison. Hence \(D U_r D\) is a piece with support
+\(F\cup F\mu(U_r)F\); for adjacent marks use the piece \(DD\).
+
+Process the first remaining full group together with the last group of
+its colour. If these coincide, keep its \(m\) child pieces. Otherwise
+replace the span between and including the two marks by the indicated
+piece: a nonempty gap of actual children has image \(q\), hence belongs
+to \(U_r\). Keep the unmarked prefix and suffix of the two boundary
+groups. The unprocessed suffix has lost that colour. This uses at
+most \(2m+1\) pieces per colour and fewer than \(m\) for the remainder.
+All pieces still have witnesses of image \(q\). Taking all products
+up to this bound yields a finite family. The finite forest height
+bound now supplies covers of every fibre, including arbitrarily long words.
+
+Take the joint ordered test morphism \(d_0\) for all these cover
+languages and their two-sided quotients. Put \(H=(\mu,d_0)(A^*)\),
+with projections \(p,d\), and set
+\[
+ F_x=\{p(z):z\in H,\ d(x)\le d(z)\}.
+\]
+Choose a representative of \(x\) and a piece \(L\) covering it
+at its \(Q\)-image. Every \(z\) in the display satisfies the same
+positive test \(L\). Thus \(F_x\subseteq\mu(L)\), and weakening the
+support of this piece gives \((p(x),F_x)\in T\). Reflexivity and
+multiplicativity of the order give the diagonal and product conditions.
+For a canonical \(\cV\)-pair \((e,y)\), substitute finite \(A\)-word
+representatives for the letters of \(H\) in its witnesses. Polynomial
+insertion at \(e^2=e\) gives \(d(e)\le d(e)d(y)d(e)\), since all tests
+of \(d_0\) belong to \(\cW\). Replacing either outer coordinate by a
+larger one proves the scalar stability inclusion.
+\end{proof}
+The proof uses no prior decision of \(\cW\)-pairs or assumption that
+the projected table is complete. Its choice of \(\eta\) is existential.
+Given computable ordinary \(\cV\)-pairs and a positive enumeration of
+\(T\), one can instead enumerate finite refinements and support families
+and return the first stable family all of whose records have appeared.
+If \(M\) and \(\cV\) are aperiodic, all the cover languages are
+star-free, so the resulting expansion in the proof is aperiodic.
+
+\subsection{Alternating the two refinements}
+\label{sec:alternatingrefinements}
+Fix \(\mu:A^*\twoheadrightarrow M\). For a finite refinement
+\(\lambda:A^*\twoheadrightarrow H\), write \(p\lambda=\mu\).
+Let \(\mathcal B_H(x)\) be the family of supports retained separately
+at \(x\) by the terminal finite rounds of
+\Cref{prop:finitewitnessedrounds}. Let \(U^H_x\subseteq M\) be the
+single least support at \(x\) satisfying the diagonal, product and
+original stability inclusions of \Cref{sec:refinementlimit} as a
+family over \(H\). By induction on the separate-support rounds,
+\(\mathcal B_H(x)\subseteq 2^{U^H_x}\).
+
+\begin{corollary}\label{cor:alternatingrefinement}
+For each such \(H\) there is a finite refinement
+\(r:K\twoheadrightarrow H\) for which
+\[
+                  U^K_z\in\mathcal B_H(r(z))
+                  \qquad(z\in K).
+\]
+One can find \(K\) by enumeration given ordinary lower pair queries.
+\end{corollary}
+\begin{proof}
+Apply \Cref{prop:localglobal} with the input morphism \(\lambda\)
+and supports in \(H\). For a profinite word \(u\) and a support
+\(E\subseteq H\), allow the record \((\hat\lambda(u),E)\) at \(u\)
+exactly when \(p(E)\in\mathcal B_H(\hat\lambda(u))\). This relation
+is clopen, contains the diagonal, and is closed under products and
+weakening. For its local rule take \(u^2=u\), \(E^2=E\), and
+\(u\le_{\cV}v\). The pair
+\((\hat\lambda(u),\hat\lambda(v))\) is a canonical lower pair of
+\(H\); substitute the canonical letter of \(\lambda(a)\) for each
+letter \(a\). Also \(p(E)^2=p(E)\). The terminal rule at
+\(\hat\lambda(u)\) therefore supplies exactly the projection of
+\(E\cup E\{\hat\lambda(v)\}E\). This verifies local stability.
+
+The proposition gives \(r:K\twoheadrightarrow H\) and stable
+supports \(D_z\subseteq H\), with \(p(D_z)\in\mathcal B_H(r(z))\).
+Here the record coordinate in \(H\) forces the coarse element to
+be \(r(z)\), even though the witnessing word need not be prescribed.
+Project the supports by \(p\). They satisfy the diagonal, product
+and original stability inclusions on \(K\), so
+\(U^K_z\subseteq p(D_z)\). Weakening gives the conclusion.
+Every candidate test is finite and its success is guaranteed by
+this existence proof. A further refinement also succeeds: pull
+back the stable family and use minimality.
+\end{proof}
+
+Thus a round can first compute the local table on \(H_i\), then
+find a stable refinement \(H_{i+1}\) as in the corollary, and then
+recompute the local table on \(H_{i+1}\). Include the next quotient
+of a cofinal enumeration by joint refinement. With
+\(x_i=\hat\lambda_i(h)\) for any profinite word \(h\) the inclusions
+are
+\[
+ \mathcal B_{H_{i+1}}(x_{i+1})
+ \ \subseteq\ 2^{U^{H_{i+1}}_{x_{i+1}}}
+ \ \subseteq\ \mathcal B_{H_i}(x_i)
+ \ \subseteq\ 2^{U^{H_i}_{x_i}} .
+\]
+In particular the two inverse images have the same intersection.
+By \Cref{prop:finitewitnessedrounds} this intersection is the least
+locally stable witnessed relation. Its supports at \(h\) are
+exactly the subsets of \(\bigcap_i U^{H_i}_{x_i}\).
+The image on the finite record monoid is attained at a finite stage:
+projection commutes with the decreasing intersection of these
+compact sets. This proves eventual exactness of the projected
+stable tables. The inclusions give no test recognizing that stage
+from two consecutive finite tables. A positive enumeration covering
+all records of the least witnessed relation and listing only those
+records suffices: retain a stable table once every one of its full
+projected supports has appeared. The inclusion of the limiting
+relation in every stable table and weakening prove equality at that
+stopping time; dovetail the tests so that an earlier candidate
+cannot block the search.
+
+The relative refinement corollary uses the polynomial-cover proof
+of \Cref{prop:localglobal}, which uses Simon forests. A proof of
+this corollary directly from finite local tables, without that
+cover, would put the forests back solely in the final completeness
+argument.
+
+\paragraph{Finite data for a direct proof}
+At a prescribed local stage \(H\) the lower preorder can be replaced
+by one finite ordered observation for the purpose of this corollary.
+For each missing lower pair \((x,y)\) of \(\lambda:A^*\to H\)
+choose a language in \(\cV\) separating its two fibres. Take the
+joint truth-vector morphism \(\eta:A^*\to Q\) for these finitely
+many tests and their two-sided quotients, ordered by inclusion of
+true tests. A pair \((x,y)\) belongs to \(\Pairs_{\cV}(\lambda)\)
+exactly when there are \(u,v\in A^*\) with
+\[
+ \lambda(u)=x,\qquad \lambda(v)=y,\qquad \eta(u)\le\eta(v).
+\]
+Indeed a genuine comparison preserves all the tests, and finite
+representatives preserve its two joint finite images. A separator
+for a missing pair excludes the displayed comparison. With ordinary
+pair queries available on finite morphisms, the separators can be
+found by enumerating regular languages. Membership of a candidate
+in \(\cV\) is checked on a recognizing morphism: every accepting
+fibre must be separable from every rejecting fibre. Taking finite
+intersections for a fixed accepting fibre, then their union, proves
+that this test suffices.
+
+Work over the joint image \(H'=(\lambda,\eta)(A^*)\). On a
+refinement \(K\to H'\), let \(d:K\to Q\) be its projection. For
+the stability test on \(K\) it suffices to impose all sandwiches
+with \(d(e)\le d(y)\): every genuine lower pair on \(K\) satisfies
+this inequality. Conversely every such comparison projects to a
+genuine lower pair on the \emph{original} \(H\), by the display.
+Thus the given local table, pulled back from \(H\), accepts its
+local insertion rules under this stronger finite premise. A direct
+refinement theorem for this purely finite ordered problem would
+therefore prove \Cref{cor:alternatingrefinement}. Equality of the
+two comparison relations is used only after projection onto \(H\).
+
+One can also work with one forbidden support at a time. At each
+\(x\in H\) take the inclusion-minimal subsets \(D\subseteq M\)
+outside \(\mathcal B_H(x)\). A refinement succeeds exactly when no
+such \(D\) is contained in the stable support of any element over
+\(x\). If a separate refinement can exclude each prescribed
+\((x,D)\), their joint image excludes them all: the least stable
+supports shrink under refinement. This reduction uses finiteness
+of \(H\) and \(M\).
+For the pair graph alone the desired local bound may be weakened to
+\(U^K_z\subseteq\bigcup\mathcal B_H(r(z))\). In this version the
+forbidden demands are single scalars. Products of individually
+allowed scalars are already allowed by the local product rule,
+whereas the two flanks of a sandwich at \(e\) may come from
+different supports in \(\mathcal B_H(e)\).
+
+At one idempotent the enlargement needed for all its middle
+elements has an explicit least value. Take \(F\in\mathcal B_H(e)\)
+with \(e^2=e\), \(F^2=F\), and let \(J\subseteq M\) consist of all
+admissible middle values there. Put \(T=F\cup FJF\), and let
+\(C=\bigcup_{n\ge1}T^n\). The local rule gives \(T\) at \(e\).
+Since \(FT=TF=T\), the powers of \(T\) increase and eventually
+equal \(C\), so the product rule gives \(C\) at \(e\).
+Moreover \(C^2=C\), \(CF=FC=C\), and
+\[
+ CJC=(CF)J(FC)=C(FJF)C\subseteq C.
+\]
+Any product- and sandwich-closed support containing \(F\) contains
+\(T\) and all its powers. Hence \(C\) is the least such support.
+This handles absorption for a prescribed idempotent row. Products
+of rows over other elements can still impose incompatible supports
+at the same element of \(H\); the required refinement must handle
+those simultaneous demands.
+
+\subsection{The first forbidden sandwich on a refinement branch}
+\label{sec:firstforbiddensandwich}
+Fix \(\mu=p\lambda\) with \(\lambda:A^*\twoheadrightarrow H\) and
+\(p:H\twoheadrightarrow M\). This section concerns pairs. Fix a
+table \(C_x\subseteq M\), for \(x\in H\), such that
+\(p(x)\in C_x\) and \(C_xC_y\subseteq C_{xy}\).
+For example one may take \(C_x=\bigcup\mathcal B_H(x)\) in
+\Cref{sec:alternatingrefinements}. Put \(\cW=\polcV\) and, for
+\(h\in\hat{A^*}\), write
+\[
+ D(h)=\{\hat\mu(v):h\le_{\cW}v\},\qquad
+ J(h)=\{\hat\mu(z):h\le_{\cV}z\}.
+\]
+For a refinement \(r:K\twoheadrightarrow H\), let \(U^K_z\)
+be the least single supports containing the diagonal and satisfying
+the product and original scalar stability inclusions. Say that the
+refinement respects \(C\) if \(U^K_z\subseteq C_{r(z)}\) for every \(z\).
+
+\begin{proposition}\label{prop:firstforbiddensandwich}
+A finite refinement respecting \(C\) exists if the following condition
+holds at every \(h^2=h\), with \(e=\hat\lambda(h)\):
+\[
+   (C_e\cap D(h))\,J(h)\,(C_e\cap D(h))\subseteq C_e .
+\]
+This implication uses compactness, K\"onig's lemma, and polynomial
+insertion. It uses no factorization forest, polynomial cover or
+assumption that \(C\) is complete.
+\end{proposition}
+\begin{proof}
+Choose a cofinal chain \(\lambda_i:A^*\twoheadrightarrow K_i\)
+refining \(\lambda\), with projections \(r_i:K_i\to H\) and
+\(p_i=pr_i\). Compute a restricted table \(A_i\) by the same rules
+as \(U^{K_i}\), admitting a sandwich at \(a\in K_i\) only if its
+output belongs to \(C_{r_i(a)}\). Products cannot leave this bound.
+Consequently \(A_i(a)\subseteq C_{r_i(a)}\) at every \(a\). Moreover
+a failure of \(U^{K_i}\) to respect \(C\) is equivalent to the
+existence of a tuple \((a,y,f,g)\) with
+\[
+ \begin{gathered}
+ a^2=a,\quad(a,y)\in\Pairs_{\cV}(\mathrm{ev}_{K_i}),\quad
+ f,g\in A_i(a),\\
+ f\,p_i(y)\,g\notin C_{r_i(a)} .
+ \end{gathered}
+\]
+Indeed, without such a tuple \(A_i\) already satisfies every
+unrestricted rule. With such a tuple \(U^{K_i}\) contains its
+forbidden output. All the derivations of the two premises inside
+\(A_i\) use only permitted intermediate values.
+
+Projection takes a tuple at a finer stage to one at the preceding
+stage. For the premises, project their restricted derivations; their
+guards are tested in the fixed \(H\). Lower pairs also project.
+For the negative conclusion the coarse element and the forbidden
+scalar are exactly the same. If all stages fail, these finite sets
+of tuples thus form a tree with a branch by K\"onig's lemma.
+Write the branch \((a_i,y_i,f,g)\). Compactness of the lower comparison
+gives \(h\le_{\cV}z\) projecting to \(a_i,y_i\) throughout.
+Here one can substitute input representatives for the canonical
+letters to obtain the comparisons at each stage. Cofinality gives
+\(h^2=h\). Put \(e=\hat\lambda(h)\), \(j=\hat\mu(z)\).
+Then \(f,g\in C_e\) and \(fjg\notin C_e\).
+
+We verify that both \(f\) and \(g\) belong to \(D(h)\), even if the
+depths of their finite derivations grow unboundedly. Take any finite
+list of languages of \(\cW\) and their joint ordered syntactic
+morphism \(q\), with accepting sets upward closed. At a stage
+factoring \(q=d\lambda_i\), put
+\[
+ T_a=\{p_i(b): b\in K_i,\ d(a)\le d(b)\}.
+\]
+This family contains the diagonal and respects products. For an
+idempotent \(a\) and a lower pair \((a,y)\), polynomial insertion
+gives \(d(a)\le d(a)d(y)d(a)\): apply insertion to input
+representatives of the lower comparison and evaluate in \(q\).
+If \(d(a)\le d(b),d(c)\), then \(d(a)\le d(byc)\).
+Thus \(T\) is stable, and \(A_i(a)\subseteq U^{K_i}_a\subseteq T_a\).
+At \(a=a_i\), each of the fibres of \(f,g\) therefore has a word
+passing all tests in the list passed by \(h\).
+Compactness of the product of those two fibres supplies \(v_f,v_g\)
+such that \(h\le_{\cW}v_f,v_g\) with images \(f,g\).
+No procedure for deciding upper pairs is used. We have obtained a
+violation of the displayed condition. In fact insertion at \(h\)
+gives \(h\le_{\cW}hzh\le_{\cW} v_fzv_g\), a genuine omitted arm of
+image \(fjg\).
+\end{proof}
+Only the elementary direction of polynomial insertion is needed
+here. For a marked product \(L=L_0a_1L_1\cdots a_kL_k\), take finite
+representatives \(w,w'\) of the two lower-comparable words in the
+joint syntactic monoids of \(L,L_0,\ldots,L_k\). In the ordered
+syntactic monoid of each gap \(L_i\), the value of \(w\) is at most
+that of \(w'\), since the two-sided quotients are lower tests.
+Choose \(r>0\) with the \(r\)-th power of the value of \(w\)
+idempotent in the syntactic monoid of \(L\). In any accepting
+factorization with a block \(w^{(k+2)r+1}\) between two contexts,
+consider its copies of \(w\) at positions \(1+tr\), \(1\le t\le k+1\).
+One of these copies contains no marked letter and can be replaced
+by \(w'\) in its gap. Both remaining flanks of the block have
+positive lengths in copies divisible by \(r\). For \(w=\varepsilon\)
+use a gap at the cut between the contexts. Evaluating proves the
+insertion inequality for \(L\); finite unions give the assertion.
+
+If \(H,M\) and the languages of \(\cV\) are aperiodic, a chain
+cofinal among aperiodic quotients suffices. All the upper test
+morphisms in the proof are then also aperiodic. Compactness gives
+a lower comparison \(u\le_{\cV}z\) above the branch. Every finite
+aperiodic image of \(u\) is idempotent, so \(h=u^\omega\) has all
+the same aperiodic images as \(u\), in particular the same lower
+tests. This yields an idempotent in the full free profinite monoid.
+
+Conversely, if a refinement respects \(C\), the common-source
+induction in the stable-implies-complete lemma of version~1 gives
+\(D(h)\subseteq U^K_{\hat\lambda_K(h)}\) for each \(h\), where
+\(\lambda_K\) is the map from \(A^*\) to the refinement.
+Stability then proves the displayed condition. Only this converse
+uses the forest lemma. When the displayed condition is independently
+established and ordinary lower pairs are computable, enumeration of
+finite refinements with the stated finite test finds a respecting one.
+
+\begin{corollary}\label{cor:idempotentsourcepairs}
+The monoid of \(\cW\)-pairs of \(\mu\) is generated in \(M\times M\)
+by the diagonal and the pairs having a genuinely idempotent
+profinite source, namely
+\[
+ \{(\hat\mu(h),t):h^2=h,\ t\in D(h)\}.
+\]
+\end{corollary}
+\begin{proof}
+Take \(H=M\) and let \(C\) be the submonoid so generated. Its pairs
+are true by multiplicativity of comparison. At an idempotent source
+\(h\), for \(f,g\in D(h)\) and \(j\in J(h)\), insertion and
+multiplication give \(fjg\in D(h)\). This arm already belongs to
+\(C_{\hat\mu(h)}\) by the choice of generators.
+\Cref{prop:firstforbiddensandwich} provides a stable refinement
+respecting \(C\); the stable-implies-complete lemma gives the reverse
+inclusion. This is a generation statement and does not compute the
+idempotent-source generators.
+\end{proof}
+In particular a sound, exhaustive positive enumeration of these
+generators suffices, together with ordinary lower pair queries, to
+compute the whole pair graph. At each finite prefix generate \(C\)
+with the diagonal, and dovetail over prefixes and finite refinements
+the test \(U^K_z\subseteq C_{r(z)}\). Any successful test gives
+completeness by the forest lemma and soundness by the generators.
+Some prefix contains every generator since \(M^2\) is finite; the
+proposition guarantees success for that prefix. No detection of the
+last new generator is required.
+
+For the finite local table \(C_x=\bigcup\mathcal B_H(x)\), the
+proposition isolates a further proof obligation. The two flanks
+obtained on the branch have genuine upper witnesses at the very
+same \(h\), and each is allowed at \(e\). The local triangle on
+\(\mathcal B_H(e)\) applies to an allowed idempotent support.
+Separate membership of the two scalars at \(e\) does not by itself
+exhibit such a support containing both. The proposition proves a
+refinement for the pair graph under its stated condition; prescribing
+one common source for an entire finite support additionally requires
+control of unions.
+
+\subsection{One local support for all upper images}
+\label{sec:onecommonsupport}
+Let \(\cV\) be a positive variety, \(\cW=\polcV\), and
+\(\mu=p\lambda\) as above. Write
+\[
+ J_e=\{p(y):(e,y)\in\Pairs_{\cV}(\mathrm{ev}_H)\}.
+\]
+The same pairs are obtained using \(\lambda:A^*\to H\). In one
+direction substitute the letter named by \(\lambda(a)\) for \(a\).
+In the other substitute a word representing \(x\) for the letter
+named by \(x\in H\). Comparisons survive both substitutions by
+closure under inverse morphisms.
+
+\begin{lemma}\label{lem:omegacommonsupport}
+For an \(\omega\)-term \(\tau\) over \(A\) one can construct a
+support \(F_\tau\in\mathcal B_H(\hat\lambda(\tau))\) containing
+every value of \(D(\tau)\), using only the lower pairs on \(H\).
+\end{lemma}
+\begin{proof}
+For the empty word use \(F_\eps=\{1_M\}\cup J_{1_H}\), obtained
+by the local rule from the diagonal unit. It contains \(D(\eps)\)
+since every upper comparison is a lower comparison. For a letter
+\(a\) take \(F_\eps\{\mu(a)\}F_\eps\). Transfer the marked cut
+\(\eps a\eps\) by \Cref{lem:transfer}. At a product take the
+product of the two supports and transfer its unmarked cut. Unmarked
+concatenation is available in polynomial closure: split a nonempty
+second factor according to its first letter and use the left
+quotients, treating the empty second factor separately.
+
+At \(\tau=u^\omega\), choose the same positive exponent \(n\)
+making \(e=\hat\lambda(u)^n\) and \(I=F_u^n\) idempotent. Products
+give \(I\) at \(e\). Take \(F_\tau=I\cup I J_e I\) by the local
+rule. In the free profinite monoid there is a factorization
+\[
+             u^\omega=u^n\,u^{\omega-2n}\,u^n ,
+\]
+where the middle is the limit of \(u^{k!-2n}\) for large \(k\).
+Its image in \(H\) is \(e\), since \(k!-2n\) is eventually a
+positive multiple of \(n\). Transfer both cuts to any word above
+\(\tau\). Both outer values lie in \(I\), by the product case, and
+the middle value lies in \(J_e\), by the lower comparison with
+\(u^{\omega-2n}\). The same \(I\) works for every upper word.
+\end{proof}
+
+\begin{proposition}\label{prop:onecommonsupport}
+For every profinite word \(h\) one has
+\[
+                D(h)\in\mathcal B_H(\hat\lambda(h)).
+\]
+If \(h^2=h\), this support is idempotent.
+\end{proposition}
+\begin{proof}
+For each absent lower pair of \(\lambda\), choose a language in
+\(\cV(A)\) separating the two fibres in the indicated direction.
+Let \(Q\) be the product of their ordered syntactic monoids, with
+the trivial monoid for an empty product. The positive variety
+\(\cV_0\) corresponding to the pseudovariety generated by \(Q\)
+is contained in \(\cV\) and contains all the chosen separators.
+It therefore gives exactly the same lower pairs on \(H\), and
+exactly the same table \(\mathcal B_H\). It is locally finite:
+on \(k\) generators, evaluating all assignments in \(Q\) gives
+a submonoid of the finite power \(Q^{Q^k}\), and identities of
+\(Q\) persist under products, submonoids and quotients.
+
+Put \(\cW_0=\pol(\cV_0)\), and let
+\(Y=\{\hat\lambda(v):h\le_{\cW}v\}\). The comparisons from \(h\)
+realize all of \(Y\) simultaneously for \(\cW_0\), since
+\(\cW_0\subseteq\cW\). Apply
+\href{https://doi.org/10.1007/s00233-026-10611-z}{Barto\v{n}ov\'a,
+Theorem~4.17} to the locally finite lower pseudovariety and the
+finite monoid \(H\). Its simultaneous \(\omega\)-reducibility
+statement gives an \(\omega\)-term \(\tau\) with
+\(\hat\lambda(\tau)=\hat\lambda(h)\) and, for every \(y\in Y\),
+an upper \(\omega\)-term of image \(y\) for the comparison in
+\(\cW_0\), all with source \(\tau\).
+\Cref{lem:omegacommonsupport}, applied to \(\cV_0\), supplies
+one support in the unchanged table containing \(p(Y)=D(h)\).
+Weaken it to \(D(h)\). Finally, transfer of cuts and multiplication
+give \(D(uv)=D(u)D(v)\); hence \(D(h)^2=D(h)\) when \(h^2=h\).
+\end{proof}
+
+In particular, at the obstruction of
+\Cref{prop:firstforbiddensandwich} both flanks lie in the one
+idempotent support \(D(h)\), and the actual middle belongs to
+\(J_{\hat\lambda(h)}\). The local triangle therefore includes its
+output. The proposition concerns the upper bounds maintained at
+a fixed finite observer. Its converse, that every retained support
+has a common witness there, does not follow.
+
+The same argument yields a refinement for all supports at once.
+For each \(x\in H\) and \(S\subseteq M\) with
+\(S\notin\mathcal B_H(x)\), the proposition excludes a tuple
+\((u,(v_s)_{s\in S})\) satisfying simultaneously
+\(\hat\lambda(u)=x\), \(\hat\mu(v_s)=s\), and \(u\le_{\cW}v_s\)
+for all \(s\). The fibre constraints specify a compact set of
+tuples. Each language test on one arm imposes a clopen constraint,
+so finitely many tests already exclude all such tuples. Combine
+the ordered syntactic morphisms of these tests over all forbidden
+\((x,S)\) into \(q\), and take the joint image \(K\) of
+\((\lambda,q)\). Write \(r:K\to H\) and \(d:K\to q(A^*)\) for the
+induced maps (using the product codomain for \(q\)). The supports
+\[
+          T_a=\{p(r(b)): b\in K,\ d(a)\le d(b)\}
+\]
+satisfy the original scalar stability inclusions by the insertion
+argument of \Cref{prop:firstforbiddensandwich}. Each \(T_a\) is
+itself allowed at \(r(a)\). Otherwise take \(S=T_a\), one finite
+representative of \(a\), and, for each \(s\in S\), a representative
+of a corresponding \(b\). They pass all the chosen tests at once,
+contradicting their choice. Thus \(U^K_a\subseteq T_a\) gives
+\Cref{cor:alternatingrefinement} by weakening. With ordinary lower
+pair queries the refinement can be found by the finite test of that
+corollary. In the aperiodic setting the ordered syntactic monoids
+used to form \(q\) are aperiodic as well.
+
+The term induction and the extraction of the finite refinement use
+no factorization forest. The published proof of the simultaneous
+reducibility input uses Simon's theorem in passing from
+Theorem~4.18 to Theorem~4.17. This argument therefore establishes
+the relative refinement with that dependency. It supplies neither
+a forest-free proof of common-support membership for arbitrary
+sources nor a stopping test for exactness of an outer sequence of
+refinements.
+
+\subsection{Encoding arbitrary stars at one class of idempotents}
+\label{sec:resetstars}
+Fix a finite surjection \(\mu:A^*\twoheadrightarrow M\). Adjoin a
+fresh letter \(c\), put \(B=A\sqcup\{c\}\), and take the disjoint
+union \(M'=M\sqcup\bar M\), with one marked copy \(\bar s\) of each
+\(s\in M\). Keep the old product and put
+\[
+ m\bar n=\bar n,\qquad
+ \bar m n=\overline{mn},\qquad \bar m\bar n=\bar n
+ \qquad(m,n\in M).
+\]
+Extend \(\mu\) by \(c\mapsto\bar 1\) to a surjection
+\(\nu:B^*\twoheadrightarrow M'\). A word containing \(c\) maps to
+the marked image of the suffix after its last \(c\), and a word
+over \(A\) keeps its old image. These two observations respect
+concatenation and realize every element, proving associativity.
+The marked copy is a single minimal ideal. Every element in it
+is idempotent, and the product of two elements in it is the second.
+Thus \(M'\) is aperiodic if \(M\) is, and satisfies \(x^2=x^3\)
+if \(M\) does.
+
+\begin{proposition}\label{prop:resetstars}
+Let \(\cW\) be a positive variety closed under marked
+concatenation, and suppose \(A^*\), viewed as the language of words
+over \(B\) omitting \(c\), belongs to \(\cW(B)\). For \(F\subseteq M\)
+write \(\bar F=\{\bar t:t\in F\}\). The following are equivalent:
+\begin{enumerate}
+\item \((s,F)\) is a genuine \(\cW\)-star for \(\mu\);
+\item \((\bar s,\bar F)\) is a genuine \(\cW\)-star for \(\nu\);
+\item the star in the second assertion has witnesses which are all
+idempotent in the free profinite monoid.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Given a common source \(u\) and upper witnesses \(v_t\) for the
+first assertion, use the words \((cu)^\omega\) and \((cv_t)^\omega\).
+Inclusion of alphabets preserves comparison by inverse morphisms,
+and comparison is multiplicative and closed. The finite images
+are \(\bar s\) and \(\bar t\). This proves the third assertion,
+which implies the second.
+
+Conversely let \(\sigma(w)\) be the suffix after the last \(c\),
+or \(w\) if there is no \(c\). This map extends continuously from
+\(B^*\) to the free profinite monoid with values in \(\hat{A^*}\):
+each finite observation of \(\sigma(w)\) is read by the disjoint
+union construction above applied to that observation. For each
+\(L\in\cW(A)\), the copy of \(L\) inside \(B^*\) belongs to
+\(\cW(B)\): intersect the inverse image of \(L\) under erasure of
+\(c\) with the language omitting \(c\). Hence \(B^*cL\) belongs
+to \(\cW(B)\). On the clopen set of words with marked image,
+including its profinite points, this test is exactly the test
+\(\sigma(w)\in\Lim(L)\), by continuous extension of the
+finite-word identity. Applying \(\sigma\) to the common source
+and to every upper witness in the second assertion proves the first.
+\end{proof}
+
+In fact the whole star table of \(\nu\) consists of the original
+table and its marked copy. Upper comparisons preserve both the
+presence and the absence of \(c\); on words omitting \(c\) one
+uses the inclusion and erasure morphisms. The same proof applies
+to all the edges of a witness tree simultaneously. The hypotheses
+hold for \(\Sigma_i[<]\), \(i\ge2\): the language omitting \(c\)
+has a universal one-variable definition.
+
+At any anchor with marked image, every genuine support lies in
+\(\bar M\), and for any nonempty such support \(P\) and every
+\(j\in M'\) one has \(P\{j\}P=P\). Indeed \(f j g=g\) for
+\(f,g\in\bar M\). Thus the original triangle at that anchor
+adds no scalar, even if all possible middles are admitted. This
+remains true after projecting the supports of any finite refinement
+to \(M'\). For the diagonal-seeded constructions considered here,
+supports over a marked anchor stay in \(\bar M\): this invariant
+follows from the ideal property for products, and from the displayed
+identity for triangles. The full information about the old stars
+is nevertheless required at those anchors by \Cref{prop:resetstars}.
+For records, multiplication by the reset diagonal explains how the
+information can enter:
+\[
+    (\bar 1,\{\bar 1\})(s,F)=(\bar s,\bar F).
+\]
+
+There is a corresponding equality for the finite rounds taken to
+closure. Suppose the lower class \(\cV(B)\) contains the language
+omitting \(c\). For an observation \(H\) of \(\mu\) extend it to
+\(H'=H\sqcup\bar H\) in the same way, with \(H'\to M'\) induced
+by \(p:H\to M\). The families \(\mathcal B\) and the least scalar
+supports \(U\) of \Cref{sec:alternatingrefinements} on \(H'\)
+are each obtained by taking their values on \(H\) and copying them
+to the marked part. Indeed a lower pair with unmarked first image
+has unmarked second image, since omission of \(c\) is a lower test.
+The lower pairs with both images unmarked are the old pairs by
+inclusion and erasure of alphabets. Canonical and input-morphism
+pairs agree by substitution of representatives. The copied
+families therefore satisfy all rules on the unmarked part. On the
+marked part triangles leave every support unchanged; products
+obey the three displayed multiplication laws, with an empty
+factor giving the empty set. These families bound the least
+closures. Conversely every old derivation still works, and its
+marked copy is obtained by left multiplication by the diagonal at
+\(\bar 1\). This proves equality.
+
+Consequently, a proof based on following a missing arm through
+refinements needs to account for its product premises. Even an
+entire class of genuine idempotent sources on which every local
+triangle already satisfies equality can carry the full original
+decision problem. This does not exclude a proof tracing both kinds
+of premises.
+
+\paragraph{Eliminating reset letters by products}
+More generally, let \(B=A\sqcup D\), let
+\(\alpha:B^*\twoheadrightarrow N\), and assume that each \(c\in D\)
+has image \(r_c\) satisfying \(x r_c=r_c\) for every \(x\in N\).
+Assume the same hypotheses on \(\cW\) as in
+\Cref{prop:resetstars}, with \(A^*\) now the language omitting all
+letters in \(D\). Let \(T\) be the true star table for the
+restriction to \(A^*\), with codomain \(\alpha(A^*)\subseteq N\).
+Then the entire true star table for \(\alpha\) is
+\[
+        T\ \cup\!
+        \bigcup_{c\in D}\{(r_cs,r_c F):(s,F)\in T\}.
+\]
+Indeed \(A^*\) and the languages \(B^*cA^*\), \(c\in D\), are
+disjoint tests in \(\cW(B)\) covering \(B^*\). Their clopen
+extensions partition the profinite words, so all arms lie in the
+same piece as the source. In the first piece, inclusion and
+erasure transfer the comparison. In the piece for \(c\), the
+suffix after the last reset preserves comparison by the tests
+\(B^*cL\) used above. Its finite image \(t\) determines the
+whole image \(r_ct\), since the prefix is absorbed by \(r_c\).
+Selecting one suffix witness for each arm expresses the given
+star as the displayed image of a star in \(T\). Conversely, prefixing
+every witness of a star in \(T\) by the same \(c\) realizes its
+displayed image; unprefixed witnesses realize the first summand.
+Thus, on this class, following the product out of the idempotent
+ideal yields an effective reduction at the same language level to
+one smaller alphabet.
+
+\subsection{Following products back to idempotent sources}
+\label{sec:relativeidem}
+We work with existence-valued entries, in particular with pure order.
+The source input \(B\), the old observation \(O\), and the finitely
+many multiplicative target relations \(R_a\) have the presentations
+of \Cref{sec:projections,sec:new}. Write \(G=\langle B\rangle\) and
+\[
+        P(u)=\bigl(O(u),(D_{R_a}(u))_a\bigr).
+\]
+All coordinates are downsets in finite ordered monoids, with
+downward-closed setwise product. By transfer of cuts,
+\(P(uv)=P(u)P(v)\); each condition \(F\subseteq P(u)\) is closed.
+For \(Z=B\) or \(Z=G\), write \(T(Z)\) for the finite table of
+\((l,F)\) with \(l\in Z(u)\) and \(F\subseteq P(u)\) at some common
+word \(u\); inclusion of tuples is coordinatewise. The input
+presentation of \(B\) on the new family gives \(T(B)\) by finite
+products of observations on the same word. The object to compute
+is \(T(G)\).
+
+\begin{proposition}\label{prop:idemgenerators}
+\(T(G)\) is generated, under products and weakening, by \(T(B)\)
+and the full profiles \((l,P(h))\) for which \(h^2=h\) and
+\(l^2=l\) and \(l\in G(h)\). In particular one may equivalently use \(T(B)\)
+and the idempotents of the finite monoid \(T(G)\).
+\end{proposition}
+\begin{proof}
+In \(K\times L\), \(K=\hat{A^*}\), let \(Y\) be the ordinary closed
+submonoid generated by the compact graph of \(B\). Weakening the
+last coordinate gives the graph of \(G\). For any finite word
+quotient \(\beta\), map \((u,l)\in Y\) to \(q(u,l)=(\hat\beta(u),l)\).
+List the finite records \((l,F)\) with \(F\subseteq P(u)\) for some
+\((u,l)\in Y\) having idempotent \(q\)-image. Along a cofinal chain
+these lists decrease. A record surviving the chain has a witness
+in the intersection of nested compact sets; at this witness
+\(u^2=u\) and \(l^2=l\). Finitely many records are at issue, so one
+\(\beta\) already gives exactly the list for genuinely idempotent
+sources. The proof uses this quotient only for existence.
+
+For this fixed \(q\), every element of \(Y\) is a product of a
+bounded number of factors, each either a generator or an element
+of \(Y\) having idempotent \(q\)-image. Indeed, divide a finite
+word of generators into as few blocks of these kinds as possible.
+Colour pairs of block boundaries by the intervening product in
+the finite image of \(q\). In a monochromatic triangle the colour
+equals its square. The span from the first boundary to the third
+could therefore be merged into one block, contradicting minimality.
+Finite Ramsey gives a uniform bound. The bounded union of products
+of these two compact sets of factors is compact, so it contains
+the limits of all finite products as well. The empty product is
+the unit.
+
+Take such a factorization. On a generator its full profile is in
+\(T(B)\). On any other factor \((u_i,l_i)\), the list just computed
+places the record \((l_i,P(u_i))\) at some genuine idempotent
+\((h_i,l_i)\) of \(Y\), with \(P(u_i)\subseteq P(h_i)\). The latter
+full profile is idempotent by multiplicativity. Multiply, then
+weaken the finite record. Exact multiplication of \(P\) gives the
+desired profile of the original word, including its old observation.
+Conversely all generators are true, and products and weakenings
+preserve truth. This also proves the equivalent finite-monoid
+formulation. No polynomial cover or factorization forest is used.
+\end{proof}
+
+\paragraph{A finite stability test at idempotents}
+Fix \(\mu:A^*\twoheadrightarrow M\) and \(\cW=\polcV\), where
+\(\cV\) is a positive variety. Consider the property
+\begin{equation}
+ h^2=h,\ h\le_{\cW}v,\ e=\hat\mu(h),\ t=\hat\mu(v)
+       \quad\Longrightarrow\quad ete=t .             \label{eq:idframe}
+\end{equation}
+For a refinement \(\lambda:A^*\to H\) with \(p\lambda=\mu\), let
+\(C^H\subseteq H\times M\) be generated by the diagonal lifts
+\((a,p(a))\) and by
+\[
+   (a,e\,p(y)\,e),\quad a^2=a,\ e=p(a),\
+                        (a,y)\in\Pairs_{\cV}(\lambda).
+\]
+Write \(C^H_a\) for its section at \(a\).
+
+\begin{proposition}\label{prop:framecheck}
+Property \eqref{eq:idframe} is equivalent to the existence of a
+finite refinement passing the test
+\[
+             C^H_a\subseteq eMe\qquad(a^2=a,\ e=p(a)).
+\]
+On success \(C^H\) is pair-sound over the specified \(H\)-fibres
+and satisfies the original scalar stability inclusions. Ordinary
+lower pair queries suffice to find a passing refinement whenever
+the property holds.
+\end{proposition}
+\begin{proof}
+Each seed is sound by polynomial insertion from actual lower
+witnesses at \(a,y\), and products preserve soundness. Refinement
+projects the generated pairs into the coarser generated pairs.
+Suppose that every stage of a cofinal chain fails. Defects
+\((a,t)\) with \(a^2=a,\ t\in C^H_a,\ ete\ne t\) project to
+defects: the forbidden equation is tested in the fixed \(M\).
+K\"onig's lemma gives coherent \(a_i\), with fixed \(e,t\).
+For each \(i\) soundness gives a genuine comparison with first
+image \(a_i\) and second \(\mu\)-image \(t\). These constraints
+are nested and compact. At a common solution \(h,v\), cofinality
+gives \(h^2=h\). This contradicts \eqref{eq:idframe}. This
+direction uses only soundness of the elementary seeds.
+
+Conversely, in a passing table every \(f,g\in C^H_a\) satisfies
+\(fe=f\) and \(eg=g\). For an admissible middle \(j=p(y)\),
+multiply the three entries \(f,eje,g\) at \(a\) to get \(fjg\)
+there. The table is therefore stable. The original
+stable-implies-complete lemma gives \(\hat\mu(v)\in C^H_a\) for
+\(h\le_{\cW}v,\ a=\hat\lambda(h)\); applying the test at an
+idempotent \(h\) proves \eqref{eq:idframe}. All finite tests are
+effective. In the aperiodic setting a chain cofinal in aperiodic
+quotients suffices in the first direction: the limit source has
+idempotent image in each such quotient, and replacing it by its
+\(\omega\)-power preserves all the \(\cW\)-tests and its image in
+\(M\).
+\end{proof}
+
+\paragraph{A less restrictive product test for scalar pairs}
+At an idempotent anchor the required output \(fjg\) is already
+available if it belongs to the subsemigroup of \(M\) generated
+by \(e,f,g,eje\): these four entries occur at that anchor, so
+every nonempty product of them occurs there too. This gives
+another finite test on \(C^H\), considering \(f,g\in C^H_a\) and
+\(j=p(y)\) for every lower pair \((a,y)\), \(a^2=a\).
+In particular a passing refinement exists whenever, for every
+genuine \(h^2=h\), with \(e=\hat\mu(h)\), the implication
+\[
+ f,g\in D(h),\ j\in J(h)
+ \ \Longrightarrow\
+ fjg\in\langle e,f,g,eje\rangle_+
+\]
+holds, with \(D,J\) as in \Cref{sec:firstforbiddensandwich}.
+Indeed, failure of membership in this particular finite
+subsemigroup is preserved by projection since its four generators
+are fixed scalars in \(M\). On a branch, compactness of the
+two sound comparisons and the one lower comparison gives the
+same idempotent source for all three and contradicts the implication.
+Any passing table is sound and stable by the product argument.
+This test admits \(fjg=g\) on the marked ideal of
+\Cref{sec:resetstars}, where the test \(ete=t\) can fail. The
+conclusion here concerns scalar pairs; it does not merge their
+individual witnesses into a single star.
+
+\paragraph{Computing constrained projections from the lower level}
+Here is a class where the idempotent profiles in
+\Cref{prop:idemgenerators} can actually be supplied. The source
+and the old observation \(O\) remain arbitrary admissible inputs.
+For each target assume that its records are in \(M\times T_a\),
+that the first coordinate always equals \(\hat\mu(u)\), and that
+\begin{equation}
+                  (\hat\mu(u),1_{T_a})\in R_a(u)
+                     \qquad(u\in K).                 \label{eq:neutraltag}
+\end{equation}
+Use equality order on \(M\). The target is otherwise an old
+presented closed multiplicative relation as above. An ordinary
+target morphism is the case \(T_a=\{1\}\). The second coordinate
+can express a nonclopen condition: take \(T_a=\{1,0\}\) with
+zero, allow \(1\) everywhere and allow \(0\) exactly on infinite
+profinite words. This is a closed multiplicative relation:
+a product is infinite precisely when at least one factor is
+infinite. In the algorithm the old presentations of the chosen
+targets are inputs.
+
+\begin{theorem}\label{thm:neutralrelative}
+Under \(X_e(\cV)\) in the existence-valued setting, if \(\mu\)
+satisfies \eqref{eq:idframe}, then \(T(G)\) for the above inputs is
+effectively computed by one family of lower bursts and finite
+products. Its completeness uses the original finite stability
+lemma and \Cref{prop:idemgenerators}, with no relative
+polynomial-cover theorem.
+\end{theorem}
+\begin{proof}
+Find \(H,C^H\) by \Cref{prop:framecheck}. Start the output with
+\(T(B)\). Compute the old presentation of \(G\) by lower
+generation on the restricted presentation of \(B\). For each
+idempotent \(l\in L\) and idempotent downset \(I\) of the monoid of
+\(O\), use the old comparisons to compute
+\[
+\begin{aligned}
+ J_a=\{j:\ &\exists w,z,\ l\in G(w),\ I\subseteq O(w),\\
+           &w\le_{\cV}z,\ j\in R_a(z)\}.
+\end{aligned}
+\]
+These are ordinary entries of the lower constrained comparison
+between \(G[O]\) and \(R_a\). The value filter in \(X_e\) is
+vacuous for existence bits. Write \(e=d(l)\), where \(d\) is the
+given anchor map to \(M\), and \(k_a=(e,1_{T_a})\). When there
+is at least one slot \((a,j)\), add the record with source entry
+\(l\), old demand \(I\), and target supports
+\(\downset(k_a J_a k_a)\). Take products and weakening of the
+resulting finite table. With no target coordinates use old
+generation alone. With targets, a nonempty source row always
+has a slot by reflexivity and \eqref{eq:neutraltag}.
+
+For soundness choose the lower witnesses \(w_j,z_j\) independently
+for all slots (with the target index implicit). Form
+\(c=\prod_j w_j^{\omega+1}\) and \(x=c^\omega\).
+The word \(x\) still carries \(l,I\), since both are idempotent.
+For a fixed slot write \(c=u w_j^{\omega+1}v\). In
+\(x=c^{\omega-1} c c^\omega\) use polynomial insertion in that
+slot to obtain an upper with middle \(z_j\) and flanks
+\(c^{\omega-1}u w_j^\omega\) and \(w_j^\omega v c^\omega\).
+Each flank has \(\mu\)-image \(e\), so each carries \(k_a\) by
+\eqref{eq:neutraltag}. Multiplicativity gives \(k_a j k_a\)
+in the corresponding target. The same \(x\) works in every slot.
+
+For completeness take a genuine idempotent \((h,l)\) as in
+\Cref{prop:idemgenerators} and put \(I=O(h)\), an idempotent
+downset. Every \(j=(t,b)\in D_{R_a}(h)\) belongs to \(J_a\)
+because \(\cV\subseteq\cW\). The finite stable table, evaluated
+at \(\hat\lambda(h)\), gives \(ete=t\) for this arm. Thus
+\(k_a j k_a=j\); the one burst at \(l,I\) covers all the demands
+of \(h\) together. The same argument includes the old demand
+even if it holds only on infinite words. The generator proposition
+finishes the proof by products.
+\end{proof}
+
+For example, the aperiodic family \(M_k\) of the companion note
+\emph{Arbres profinis} (section on genuine \(\Sigma_3\) transitions)
+satisfies \eqref{eq:idframe} at \(\cW=\Sigma_3[<]\). Only the
+exclusion part of that example is needed: the zero fibre belongs
+to \(\Sigma_3\), and distinct nonzero images are separated, in
+both directions, by unions of the finite Boolean
+\(\Sigma_2\)-profiles of the prefix and suffix described there.
+Thus any upper of an idempotent image \(e\) has image \(e\) or
+zero, both fixed by \(t\mapsto ete\). The known strict comparison
+to zero shows that the condition permits nondiagonal pairs.
+The property for all morphisms into a monoid is preserved by finite
+products, submonoids and quotients. For a quotient lift each
+letter to a representative and project the identity; for a product
+apply it to every coordinate of the same comparison. For \(M_k\),
+the given surjection suffices for arbitrary alphabets by substitution
+of representatives and inverse-morphism closure.
+
+There are two distinct limitations. An arbitrary admissible \(R_a\)
+can lack the record in \eqref{eq:neutraltag}. Even for a morphism,
+\eqref{eq:idframe} can fail: the marked copy in
+\Cref{prop:resetstars} has \(ete=e\) for distinct marked \(e,t\),
+including copies of a genuine nondiagonal pair with idempotent
+source. In that case the projected defect persists through all
+refinements. The generator proposition is unrestricted; computing
+its idempotent profiles for those inputs remains open in this
+stability argument.
+
+\subsection{Mixed flanks at one profinite idempotent}
+\label{sec:mixedcorners}
+Fix a positive variety \(\cV\), put \(\cW=\polcV\), and let
+\(\mu:A^*\twoheadrightarrow M\) be finite. A support \(F\) at \(h\)
+means that for every \(f\in F\) there is a \(v\) with
+\(h\le_{\cW}v\) and \(\hat\mu(v)=f\). Consider the proposed
+implication at a single idempotent word \(h\). Suppose a family
+\(\mathcal I\) of true supports there contains the diagonal, admits
+weakening and products, and contains
+\(F\cup FJF\) whenever \(F\in\mathcal I\) is idempotent and \(J\)
+is a set of lower middle images at \(h\). Must its union \(C\)
+satisfy \(CJC\subseteq C\)?
+
+\begin{proposition}\label{prop:mixedcorners}
+The implication fails for the trivial variety on an input satisfying
+\(x^2=x^3\). It also fails for \(\cV=\Pi_2[<]\) on an aperiodic
+input satisfying \(x^3=x^4\), even when the words giving both flanks
+and the middle agree with \(h\) on every Boolean combination of
+\(\Sigma_3[<]\)-tests.
+\end{proposition}
+\begin{proof}
+Use partial transformations, read left to right. Write \(e_{ij}\)
+for the map with sole defined value \(i\mapsto j\), and \(0\) for
+the everywhere undefined map. Put \(f=e_{11}\), \(g=e_{22}\),
+\(j=e_{12}\). In any monoid of partial transformations containing
+these elements,
+\[
+ \begin{gathered}
+ fMf\subseteq\{0,f\},\qquad gMg\subseteq\{0,g\},\\
+ fg=gf=0,\qquad fjg=j.
+ \end{gathered}
+\]
+Consequently \(\mathcal I=2^{\{0,f\}}\cup 2^{\{0,g\}}\) is closed
+under products, weakening, and \(F\mapsto F\cup FJF\) for
+\emph{every} \(J\subseteq M\), even without an idempotence guard.
+Its union omits \(j\). It remains to realize these data at one \(h\).
+
+For the trivial base, take the six-element monoid of two-by-two
+matrix units with zero and identity. Map \(a,b\) to \(e_{12},e_{21}\).
+The word \(h=a^\omega\) has image \(0\). The three words
+\((ab)^\omega,(ba)^\omega,(ab)^\omega a\) have images \(f,g,j\).
+They are all above \(h\) for \(\Sigma_1[<]\): each contains every
+finite power of \(a\) as a scattered subword. Every word is a
+lower middle for the trivial base. The multiplication of the six
+elements gives \(x^2=x^3\).
+
+Here is a way to realize the same four images at higher levels.
+It applies whenever the Boolean closure of \(\cW\) is properly
+contained in the aperiodic languages and is closed under quotients
+and inverse morphisms. Choose an aperiodic recognition
+\(\alpha:A^*\to S\) of a language outside that Boolean closure.
+There exist \(u,v\in\hat{A^*}\) agreeing on the whole closure with
+\(\hat\alpha(u)=s\ne t=\hat\alpha(v)\). Otherwise each point of
+the compact product of the accepting and rejecting regions is
+distinguished by a Boolean test. Finitely many such tests cover
+the product, and their truth vectors recognize the language.
+
+Let a deterministic automaton with state set \(D\), initial state
+\(q_0\) and final set \(T\) distinguish \(u\) (accepted) and
+\(v\) (rejected). One can take the action of \(S\) on itself,
+with final set \(\{s\}\). Add two fresh letters \(\#,\$\).
+Define partial transformations on the disjoint union of \(\{1,2\}\)
+and \(\{1,2\}\times D\). The letter \(\#\) sends \(i\) to \((i,q_0)\).
+A letter \(a\in A\) sends \((i,r)\) to \((i,r\cdot a)\).
+The letter \(\$\) sends \((1,r)\) to \(2\) when \(r\in T\),
+and \((2,r)\) to \(1\) when \(r\notin T\).
+All unspecified actions are undefined. Let \(M\) be the generated
+transition monoid. It is aperiodic if the automaton on \(D\) is
+aperiodic. A nonempty word over \(A\) acts on the interior through
+that automaton. A word using \(\$\)
+but no \(\#\) has zero square. For any word \(xy\) containing
+\(\#\), rotate it to \(yx\) starting at \(\#\). This rotation
+starts only at a boundary state \(1,2\). If it ends in the
+interior its square is zero. If it returns to the boundary, its
+action is a product of the two matrix units or zero. Its powers
+therefore stabilize, as do those of \(xy\) by
+\((xy)^{n+1}=x(yx)^ny\).
+
+Put \(P=\#u\$\), \(Q=\#v\$\). They act as \(e_{12},e_{21}\) on
+the full state set. They agree in the syntactic monoid of each
+\(\cW\)-test over the new alphabet: restricting to the original
+alphabet preserves equivalence, and taking contexts preserves it
+by quotient closure. In each such aperiodic monoid their common
+image \(d\) satisfies \(d^\omega d=d^\omega\). Hence
+\[
+ h=P^\omega,\qquad (PQ)^\omega,\qquad
+ (QP)^\omega,\qquad z=(PQ)^\omega P
+\]
+agree on all those tests, with respective transition images
+\(0,f,g,j\). In particular \(h\le_{\cV}z\), since \(\cV\subseteq\cW\).
+The following explicit choice for \(\Sigma_3[<]\) also proves the
+claimed bound on the exponent.
+
+Start with \(A_1=\{a\},\ u_1=\eps,\ v_1=a\). At step \(i\) add a
+fresh letter \(c_i\), write \(p=v_i c_i,\ q=u_i c_i\), and set
+\[
+ u_{i+1}=p^{\omega+1},\qquad v_{i+1}=p^\omega q p^\omega .
+\]
+Inductively \(u_i\le_{\Sigma_i}v_i\), starting with scattered
+subwords. Indeed \(p\le_{\Pi_i}q\), so polynomial insertion gives
+the next comparison in \(\pol(\Pi_i)=\Sigma_{i+1}\). Also
+\(q\le_{\Sigma_i}p\) gives \(v_{i+1}\le_{\Sigma_i}u_{i+1}\).
+Thus \(u_{i+1},v_{i+1}\) agree on all \(\mathrm B\Sigma_i\)-tests.
+
+Define ordinary word languages \(D_1=\{\eps\}\) and
+\[
+ D_{i+1}=A_{i+1}^*\setminus A_{i+1}^*c_iD_i c_i A_{i+1}^* .
+\]
+Then \(u_i\) is accepted by \(D_i\) and \(v_i\) rejected. In a long
+product of \(p\)'s all gaps between successive \(c_i\)'s have
+value \(v_i\). In the second term there is one gap with value
+\(u_i\). Finite representatives in the recognizing monoid and
+limits justify the same evaluations for the profinite powers.
+An automaton for \(D_{i+1}\) has two more states than one for \(D_i\).
+Before the first \(c_i\) it waits. Thereafter it runs the old
+automaton on the current gap. At \(c_i\) an accepting gap sends it
+to a permanent rejecting state, and any other gap restarts the
+old automaton. Every state except the permanent rejection is final.
+If the old transition monoid satisfies \(x^2=x^3\), so does the
+new one: a word without \(c_i\) acts by the old transformations
+or fixes a waiting or permanent state. After one copy of a word
+containing \(c_i\), every surviving run is in the state determined
+by the suffix after its last \(c_i\). One more copy either keeps
+this state or sends it permanently to rejection.
+
+For level three take \(u=u_4,\ v=v_4\) and the eight-state automaton
+for \(D_4\), starting with two states for \(D_1\). The construction
+above gives partial transformations on eighteen states. Over the old
+alphabet their powers satisfy \(x^2=x^3\). A rotation starting at
+\(\#\) satisfies this same identity, so the rotation formula gives
+\(x^3=x^4\) for every word with \(\#\). The case with only \(\$\)
+as a new letter has zero square. This particular monoid does fail
+\(x^2=x^3\): for any accepted old word \(r\), iterate \(\$\#r\)
+starting at \((2,q_-)\) for a rejecting \(q_-\). The first two
+images are \((1,q_0\cdot r),(2,q_0\cdot r)\); the third is undefined.
+The six letter actions generate 288 partial transformations, as
+checked by \path{future/continuations/verify-mixed-corners.py}.
+Using \(D_{i+1}\) in the same construction gives the mixed-support
+obstruction for \(\cW=\Sigma_i\) at every \(i\ge2\).
+\end{proof}
+
+In every refinement \(\lambda\), the \emph{same} word \(h\) supplies
+the idempotent \(\hat\lambda(h)\), witnesses for both prescribed
+supports, and the left endpoint of the lower comparison. Thus a
+coherent branch with these properties is consistent with all
+the local rules on the individual supports. This example concerns
+the inference at one fibre. There is even a repair by a product
+at the coarse quotient: multiply the scalar entry \((0,f)\) by the
+diagonal \((j,j)\) to obtain \((0,j)\). That calculation uses
+another fibre and need not retain the idempotent word \(h\).
+
+\paragraph{A scalar refinement theorem for finite bands}
+For a band \(M\), meaning \(m^2=m\) for all \(m\), the implication
+at the start of this section does hold. There is also a finite
+refinement consequence. Both results use the fact that the middle
+may change between two applications of the ordinary local rule.
+
+\begin{proposition}\label{prop:bandmixed}
+Suppose \(M\) is a finite band. Let \(C_x=\bigcup\mathcal B_H(x)\)
+be the scalar projection of the terminal separate-support rounds on
+any finite observer \(H\) refining \(\mu\), as in
+\Cref{sec:alternatingrefinements}. There is a finite refinement
+\(r:K\twoheadrightarrow H\) for which the least supports stable
+under the original scalar rules satisfy
+\(U^K_b\subseteq C_{r(b)}\) for every \(b\in K\). It can be found
+using ordinary lower pair queries. For aperiodic \(H,\cV\) one
+can restrict the search to aperiodic refinements.
+\end{proposition}
+\begin{proof}
+Fix \(h^2=h\), \(a=\hat\lambda(h)\), \(f,g\in C_a\cap D(h)\)
+and \(j\in J(h)\), in the notation of \Cref{prop:firstforbiddensandwich}.
+Take upper witnesses \(v_f,v_g\) and a lower witness \(z\) for \(j\)
+at \(h\). Since upper comparisons preserve lower tests,
+\[
+          h=hh\le_{\cV}zv_g,\qquad h\le_{\cV}v_fz .
+\]
+Thus \(jg\) and \(fj\) are both lower middle images at \(h\),
+and project from actual lower pairs starting at \(a\).
+Weakening provides the two singleton supports separately at \(a\).
+Each singleton is idempotent. Local insertion on \(\{f\}\)
+with middle \(jg\) yields \(f(jg)f\); insertion on \(\{g\}\)
+with middle \(fj\) yields \(g(fj)g\). If keeping the diagonal in
+every support is required, first take a positive idempotent power
+of each full support: it still contains the corresponding
+idempotent scalar and its diagonal. Products stay over \(a\).
+Writing \(x=fjg\), their product is \(xfgx=x\).
+For this identity use the Clifford--McLean decomposition of a
+band as a semilattice of rectangular bands (Howie, \emph{Fundamentals
+of Semigroup Theory}, Theorem 4.4.1). In the semilattice quotient
+\(x\) and \(xfg\) have the same image. Inside their rectangular
+band \(x(xfg)x=x\), as claimed. This also proves the local
+implication for a family of true supports at the specified \(h\),
+using the same two insertions there.
+
+We have verified the hypothesis of \Cref{prop:firstforbiddensandwich}
+for every \(h\). Its forward direction gives the refinement using
+compactness, without a forest argument. Enumerate refinements,
+compute the finite \(U^K\) by ordinary lower pairs, and test the
+displayed inclusions. The aperiodic assertion follows from the
+aperiodic form of the same proposition.
+\end{proof}
+The conclusion bounds each scalar separately. Even in a band the
+local hypotheses need not produce a joint support. Adjoin an identity
+to the three-element left-zero semigroup \(\{e,f,g\}\), where
+\(xy=x\). Map \(a,b,c\) to \(e,f,g\) and take the trivial lower
+variety. At \(h=a^\omega\), the \(\Sigma_1\)-upper words \(bh,ch\)
+give the two scalar arms. Each member of
+\(2^{\{e,f\}}\cup 2^{\{e,g\}}\) is a true support at \(h\).
+In a product of nonempty supports the left one is retained,
+and any sandwich stays in its left support. This family therefore
+satisfies every local rule and omits the true joint support
+\(\{f,g\}\).
+
+\paragraph{A lower test that separates or supplies a burst}
+There is a positive result when the two flanks can be obtained from
+a single idempotent product of earlier supports. Fix a finite
+observer \(\lambda\) refining \(\mu\), an idempotent \(a\) in its
+image, and nonempty compact rows \(U_1,\ldots,U_k\) all lying over
+\(a\). Each \(U_i\) is given as a specified row of a multiplicative
+input of \Cref{def:X}; every \(u\in U_i\) is assumed already to
+carry the support \(F_i\). Choose a nonempty finite sequence
+\(i_1,\ldots,i_d\) such that \(I=F_{i_1}\cdots F_{i_d}\) satisfies
+\(I^2=I\). Put \(U=U_{i_1}\cdots U_{i_d}\) and
+\[
+ J=\{j\in M:\exists w\in U,\ z\in\hat\mu^{-1}(j),\
+                                    w\le_{\cV}z\}.
+\]
+\begin{proposition}\label{prop:blockseparator}
+Under the existence-valued hypothesis \(X_e(\cV)\), \(J\) is
+computable. One idempotent word over \(a\) carries \(I\cup IJI\).
+A finite refinement can be computed with the following property.
+If an idempotent fibre meets each of the indicated \(U_{i_r}\),
+every lower comparison starting in that fibre has middle image in
+\(J\). The property persists under all further refinements.
+\end{proposition}
+\begin{proof}
+For clarity, a product of specified rows can be queried with the old
+operations. Give the \(d\) positions distinct phase letters and
+use the syntactic monoid of the word language \(1^+2^+\cdots d^+\).
+Each letter acts idempotently. Take one copy of each input record
+monoid in a direct product, together with the phase and the common
+\(\mu\)-coordinate. For each phase put in all generators from its
+input relation, using its letter as phase and identities in the
+inactive coordinates. Add the unit over the empty word and weaken
+in the ordered record coordinates. This finite union has computable
+old projections. It admits cuts since each input does and the
+phase letter is idempotent. Apply old generation. In an accepting
+phase the row with the prescribed record demands is exactly \(U\)
+(take the finite union over accepting phase values). Indeed, in a
+finite product the phases split into the indicated nonempty runs.
+Each run multiplies in its own input. Weakening inactive identities
+can only decrease a record; replacing them by the identities still
+satisfies every demand. For limits, compactness of the \(d\) runs
+and closedness of their rows preserve the split. Conversely one
+factor from each row realizes its product. A lower pair query on
+these generated rows gives \(J\).
+
+For each \(j\in J\) choose a comparison \(w_j\le_{\cV}z_j\)
+as in the definition. Each \(w_j\) carries all of \(I\) by
+multiplication. Hence so do its positive powers and its
+\(\omega,\omega+1,\omega-1\) powers, by \(I^2=I\) and closedness.
+Take \(c=\prod_{j\in J}w_j^{\omega+1}\) in any fixed order and
+\(h=c^\omega\). At the position for \(j\), write \(c=xw_j^{\omega+1}y\)
+and use insertion in \(h=c^{\omega-1}cc^\omega\).
+The left flank \(c^{\omega-1}xw_j^\omega\) and the right flank
+\(w_j^\omega yc^\omega\) both carry \(I\). Monotonicity then
+supplies every arm of \(I\{j\}I\) above this same \(h\).
+The old \(I\) is also carried by \(h\), whose observer image is \(a\).
+If \(J\) is empty use the \(\omega\)-power of any word of \(U\).
+
+For each \(j\notin J\), compact separation gives \(L_j\in\cV\)
+containing \(U\) in its closure and missing \(\hat\mu^{-1}(j)\).
+These separators can be found by enumeration: \(\cV\)-membership
+of a regular candidate is decidable by ordinary lower separation.
+For \(L\in\cV\), an intersection of \(U\) with the closure of its
+complement is nonempty exactly when a lower comparison goes from
+\(U\) to that closure, since the latter is downward closed.
+It is a finite union of rows of a regular morphism, presented by
+generation on literals. Disjointness from the \(j\)-fibre is a
+regular emptiness test. Adjoin the syntactic morphisms of all the
+separators to \(\lambda\). If a finer idempotent fibre meets each
+\(U_{i_r}\), multiplying one word from each meeting stays in that
+fibre and belongs to \(U\). Every word in the fibre therefore
+passes every \(L_j\) for \(j\notin J\), excluding any lower
+comparison to its \(j\)-fibre. Aperiodic lower languages yield
+aperiodic separating coordinates.
+\end{proof}
+
+There are finitely many idempotent products \(I\) in the power
+semigroup of \(M\); a single representative sequence per product
+suffices to apply the proposition to a fibre meeting \emph{all}
+the listed rows. Products can supply additional flanks outside
+the resulting burst. In \Cref{prop:mixedcorners} every nonempty
+product of the two prescribed supports, every burst on such a
+product, and all their subsequent products remain in \(\mathcal I\).
+Thus even allowing all lower middles and arbitrarily many rounds
+at that fibre does not prove the missing mixed inclusion. To
+deduce general stability by this route one still needs to control
+products across different fibres while retaining the source
+constraints required by the next induction step.
+
+\paragraph{Refining the elementary scalar computation}
+For the table \(C^H\) of \Cref{prop:framecheck}, every refinement
+\(r:K\twoheadrightarrow H\) satisfies
+\((r\times\mathrm{id}_M)(C^K)=C^H\).
+Projection gives one inclusion. For the other, diagonals lift.
+For an elementary seed \((a,eje)\) use witnesses \(u\le_{\cV}v\)
+with coarse images \(a,y\), where \(a^2=a\), \(p(a)=e,p(y)=j\).
+Choose \(n\ge2\) making the fine image of \(u^n\) idempotent.
+The comparison \(u^n\le_{\cV}u^{n-1}v\) yields a fine seed over
+\(a\) with output \(e(ej)e=eje\). Products of lifted seeds suffice.
+On the aperiodic input M411 the certified elementary graph, even
+allowing powers of nonidempotent left premises, omits the genuine
+\(\Sigma_3\)-pair \((333,365)\). Thus no finite refinement can
+supply that pair by elementary scalar seeds and products alone.
+The second ratings update supplies it with support
+\(\{23,239,291,333\}\) and middle \(147\), since
+\(333\cdot147\cdot239=365\). The input, both lower-level checks
+and the 42-node witness for the second update are documented in
+\path{output/sigma3-elementary-failure411.md}.
+
+\subsection{Computing all upper arms at a prescribed power}
+\label{sec:prescribedpower}
+Let \(K=\hat{A^*}\), \(\cW=\polcV\), and let \(R\) be a closed
+multiplicative target with values in the downsets of a finite ordered
+monoid \(T\). For an ordinary morphism one takes its graph. Write
+\[
+ D(u)=\bigcup_{u\le_{\cW}v}R(v),\qquad
+ J(u)=\bigcup_{u\le_{\cV}z}R(z).
+\]
+Products of downsets include weakening in the record. The cut lemma
+gives \(D(uv)=D(u)D(v)\), and each record of \(D\) has a closed
+source fibre, by compact projection. We first give a criterion for
+using factors from different fibres while keeping the prescribed word.
+
+\begin{lemma}\label{lem:middlefactor}
+Let \(r^{\omega+1}=r\), put \(e=r^\omega\), and suppose a known
+support \(I\subseteq D(e)\) satisfies
+\[
+ D(a)\subseteq D(a)I,\qquad D(b)\subseteq I D(b).
+\]
+Then \(D(arb)=D(a)J(r)D(b)\). In particular, for arbitrary \(u\)
+and any \(n\ge1\) such that \(I=D(u)^n=D(u)^\omega\),
+\[
+ D(u^\omega)= I\,J(u^{\omega-2n})\,I .
+\]
+If all lower languages are aperiodic this reads simply
+\[
+              D(u^\omega)= I\,J(u^\omega)\,I.       \tag{*}
+\]
+\end{lemma}
+\begin{proof}
+The forward inclusion in the first assertion uses the two cuts and
+\(D(r)\subseteq J(r)\). Conversely, \(r\le_{\cV}z\) gives
+\(r\le_{\cW}eze\) by insertion. Hence \(D(r)\) contains
+\(I R(z) I\): multiply upper witnesses on both copies of \(e\),
+keep \(z\) in the middle, and use multiplicativity of \(R\).
+Multiplication by the outside factors and the two assumed
+inclusions give the reverse inclusion at the word \(arb\) itself.
+
+For the second assertion take \(a=b=u^n\) and
+\(r=\lim_{k\to\infty}u^{k!-2n}\). In every finite quotient this
+middle lies in the cyclic group of the eventual powers, with
+\(r^\omega=u^\omega,\ r^{\omega+1}=r\) and \(u^n r u^n=u^\omega\).
+Closedness gives \(I\subseteq D(u^\omega)\) from the powers
+\(u^{k!}\); the two assumed inclusions now follow from \(I^2=I\).
+All aperiodic morphisms identify \(r\) and \(u^\omega\), giving
+the last assertion. For each of these equalities every output arm
+has the same, originally prescribed, source.
+\end{proof}
+
+For the eighteen-state example, one can repair the mixed sandwich
+at the exact word \(h=P^\omega\). Its two blocks \(P,Q\) agree on
+all \(\Sigma_3\)-tests by the preceding explicit inequalities.
+Thus \(P\) carries \(B=\{e_{12},e_{21}\}\). Its idempotent power
+in the power monoid is \(B^\omega=\{0,e_{11},e_{22}\}\). Taking
+limits of products gives this whole support at \(P^\omega\).
+The ordinary triangle at that word with middle \(z=(PQ)^\omega P\)
+now supplies \(e_{12}\), and \((QP)^\omega Q\) supplies \(e_{21}\).
+In fact \(D(P)=B\): the single-block language \(\#A^*\$\) is a
+\(\mathrm B\Sigma_2\)-test (first and last letter and unique
+occurrences of the delimiters), and every such block acts as one of
+these two units. Here \(A\) denotes the interior alphabet. Thus
+every finite positive even power of \(P\) has exactly
+\(\{0,e_{11},e_{22}\}\) as its upper images. By (*) the upper
+images of \(P^\omega\) are exactly the zero and all four matrix
+units: sandwiching an arbitrary partial transformation between
+two singleton partial identities on the boundary can yield
+nothing else. This derivation starts one factor earlier than the
+two separate rows of \Cref{prop:mixedcorners}.
+
+\paragraph{A lower comparison with one prescribed term}
+An \(\omega\)-term here is built from letters and \(\eps\) by product
+and idempotent power. Work with the existence-valued lower pair
+operation of \Cref{def:X}, an aperiodic anchor morphism \(\mu\), and
+aperiodic lower languages. Assume also that the old observations
+\(O\) can be evaluated at any supplied \(\omega\)-term. The
+following construction explains why a lower query at a term makes
+sense under this interface even though a profinite singleton
+need not be a permissible input row.
+
+\begin{lemma}\label{lem:termcomparisonrow}
+From a term \(\tau\) one can present a closed multiplicative input
+with a specified row containing \(\tau\) and consisting of words
+agreeing with \(\tau\) in every finite aperiodic quotient.
+Consequently one can compute \(J(\tau)\) for any presented
+multiplicative \(R\), and can equally use the term on the right
+of a directed lower comparison.
+\end{lemma}
+\begin{proof}
+For \(n\ge1\) associate a nonempty regular language \(L_n(t)\)
+to a term. Use singleton languages for literals, concatenation
+for products, and \(L_n(t^\omega)=L_n(t)^{\ge n}\), where the
+exponent permits any number of factors at least \(n\). These
+languages decrease with \(n\). In any fixed aperiodic quotient
+every word of \(L_n(t)\) has image \(t\) for all sufficiently large
+\(n\), by structural induction. The closures of these languages in
+\(K\) all contain \(t\), by taking factorial powers and approximating
+products. Related repetition approximations for aperiodic terms are
+studied by Almeida, Costa and Zeitoun in
+\href{https://doi.org/10.1112/S1461157014000448}{\emph{McCammond's
+normal forms for free aperiodic semigroups revisited}}.
+
+Construct a finite directed graph, with distinct entry and exit, for
+each occurrence of a term. A literal is one edge. For a product join
+the disjoint graphs in series by empty edges, with fresh entry and
+exit. For \(t^\omega\) introduce hubs \(p,q\) and an edge \(p\to q\)
+labelled \(L_n(t)^{\ge n}\). At each hub attach a disjoint copy of
+the graph for \(t\) as a loop, with empty connecting edges from and
+back to the hub. Use \(p,q\) as entry and exit. At threshold \(n\)
+the language of all entry-to-exit paths is exactly \(L_n\) of the
+term, including at a power, where the optional loops add complete
+copies. For vertices \(i,j\) of the full graph let \(P_{ij}\) be
+the intersection over \(n\) of the closures of the path languages
+from \(i\) to \(j\), allowing the empty path at a vertex.
+
+These compact sets compose along paths and admit exact cuts:
+\[
+ xy\in P_{ij}\quad\Longleftrightarrow\quad
+       \exists k\ (x\in P_{ik},\,y\in P_{kj}).
+\]
+For the forward implication approximate the given cut by cuts of
+finite accepted paths, using that products of recognizable clopen
+neighbourhoods are clopen. A cut inside a power edge can be moved
+to a vertex as follows. A path at threshold \(2m+2\) traversing
+that edge supplies at least \(2m+2\) complete blocks. Keep at least
+\(m\) complete blocks on one side of the cut on the obligatory
+edge. Route the remaining blocks through the optional loop on the
+other side, including any block cut in two. If the cut is on a
+block boundary it is now at a hub. Otherwise it lies inside the
+graph for a strict subterm. Use this operation recursively, starting
+at the threshold obtained by iterating \(m\mapsto2m+2\) once per
+power nesting, to finish at threshold \(n\). Empty blocks can be
+assigned to either side at a tied boundary. Compactness and a
+subsequence with constant cut vertex prove the assertion.
+
+Here are details on computing the projections of \emph{all} these
+rows. Use ordinary path state elimination, adding fresh endpoints
+to request the path language between two specified vertices.
+Eliminate strict subterm graphs before their containing graph.
+The only nonempty return labels needing a Kleene star are complete
+trips around a power hub, with language \(L_n(t)\) for its attached
+subterm \(t\). Indeed, each such copy is entered from, and returns
+to, its own hub. The power edge has no return edge. In a product
+the connections go forward, and a return through a containing
+graph would have to visit its still uneliminated hub. Fresh query
+endpoints do not belong to any cycle.
+
+Track the joint values \(w\mapsto(\hat\mu(w),O(w))\).
+For decreasing languages, taking the intersection of closures
+commutes with binary union and product by compactness. Compute
+the sets of joint values at these two operations by finite union
+and setwise product. A power edge has just the joint value at
+\(t^\omega\). For \(L_n(t)^*\) the joint values are exactly
+those at \(t^k\) for \(k\ge0\), together with the value at
+\(t^\omega\). For a convergent sequence of representatives the
+number of blocks is either constant on a subsequence or tends to
+infinity. In every finite aperiodic quotient the two resulting
+values are respectively those of \(t^k\) and \(t^\omega\).
+Observations agree on words identified by all such quotients,
+since they are invariant under lower equivalence. All the indicated
+cases are attained. Positive finite powers are calculated in the
+finite monoid of joint values; for \(k=0\) use the supplied value
+at \(\eps\). The assumed evaluation of old observations supplies the
+values at the displayed infinite terms.
+
+Encode paths by matrix units on the vertices: at \(w\) allow
+\(e_{ij}\) if \(w\in P_{ij}\), always allow zero, and allow the
+adjoined identity exactly at \(\eps\). Pair each record with
+\(\hat\mu(w)\), using equality order on the record monoid.
+The cut formula proves exact multiplicativity. For the zero
+record the unrestricted old projections are obtained by old
+generation on the literals. All other projections were computed
+above. This presents an input as required. Its entry-to-exit row,
+at anchor \(\hat\mu(\tau)\), has the asserted properties. Within a
+lower comparison one can replace any member of that row by
+\(\tau\), in either position, by equality of lower types.
+\end{proof}
+
+\begin{corollary}\label{cor:exacttermobservations}
+Under the hypotheses of \Cref{lem:termcomparisonrow}, every new
+observation \(D_R\) can be evaluated exactly at every input
+\(\omega\)-term. This evaluation property persists under products
+of observations and reversal of the lower comparison.
+\end{corollary}
+\begin{proof}
+At \(\eps\), insertion with unit flanks gives \(D(\eps)=J(\eps)\).
+At a letter \(a\), marked cut transfer gives
+\(D(a)=D(\eps)R(a)D(\eps)\). The literal anchor isolates \(a\)
+and supplies \(R(a)\). At a product use multiplicativity, at a
+power use (*) and \Cref{lem:termcomparisonrow}. For lower class
+\(\operatorname{co}\cC\), query \(\cC\) with the two rows reversed.
+No target-level separation test enters the recursion.
+\end{proof}
+For ordinary morphisms this supplies a positive enumeration of
+every star realized at a term source. To use the stopping test by
+stable refinements it would suffice that each genuine star admit
+such a source at its prescribed finite image. The upper words
+for its arms need not themselves be terms.
+
+\paragraph{A presented source condition escaping all these terms}
+There is a limitation even if one allows any source with the same
+aperiodic type as an \(\omega\)-term. On \(\{a,b\}\), let
+\(\theta(a)=ab,\ \theta(b)=ba,\ t_n=\theta^n(a)\), and set
+\[
+ E=\bigcap_{n\ge0}\Lim(A^*t_n A^*).
+\]
+This nonempty compact set is a two-sided ideal, and
+\(xy\in E\) if and only if \(x\in E\) or \(y\in E\).
+Indeed \(t_{n+2}\) starts and ends with disjoint copies of \(t_n\).
+A cut through an occurrence of \(t_{n+2}\) leaves a whole copy
+of \(t_n\) on one side. This implication for finite words extends
+by the clopen factor tests. The tests are nested, so if both
+factors failed some test their product would fail one.
+
+No \(\omega\)-term belongs to \(E\). Literals and products are
+handled by the preceding property. If \(u\) is finite and nonempty,
+all factors of \(u^\omega\) occur in a fixed periodic word. Such
+a word cannot contain every \(t_n\): finitely many starting
+residues would force the infinite limiting prefix to be periodic.
+That prefix is the Thue--Morse word. In its binary encoding
+\(b_{2k}=b_k,\ b_{2k+1}=1-b_k\); an even period can be halved,
+and an odd period \(2d+1\) would give
+\(b_{k+d}=b_{k+d+1}=1-b_k\) for every \(k\), contradicting
+nonconstancy. The empty word is immediate. If \(u\) is infinite
+and misses the \(t_n\)-test, approximate it by finite words missing
+\(t_n\) and longer than \(|t_{n+2}|\). In every power of such a word
+an occurrence of \(t_{n+2}\) would meet at most two copies, hence
+put an entire \(t_n\) inside one. Taking limits gives
+\(u^\omega\notin E\). All the factor tests are aperiodic, indeed
+they are \(\Sigma_2[<]\) (quantify a consecutive list of positions).
+Thus \(E\) also misses every \(\mathrm B\Sigma_2\)-type of an
+\(\omega\)-term.
+
+The condition is available in the actual lower interface. Use the
+two-element monoid \(\{1,0\}\) with equality order; allow \(1\)
+everywhere and \(0\) exactly on \(E\), adjoining the common anchor
+coordinate. The ideal and cut properties prove multiplicativity.
+For each old observation \(O\), compute the unrestricted set \(U\)
+of attainable pairs \((\hat\mu(w),i)\), \(i\in O(w)\), by old
+generation on literals. For the \(n\)-th factor test the attainable
+pairs form \(U V_n U\), where
+\(V_n=\{(\mu(t_n),i):i\in O(t_n)\}\), by exact multiplication.
+These sets decrease, and their intersection is the projection
+on \(E\) by compactness and closedness of each record fibre.
+The ordered pair of finite joint values at \(\theta^n(a),\theta^n(b)\)
+updates by \((s,t)\mapsto(st,ts)\). Once this pair repeats, the
+decreasing sets have reached their intersection. This computes
+all required projections, including for nonclopen observations.
+Finally \(E\) contains an idempotent: take an accumulation point
+of \(t_n\) and raise it to its \(\omega\)-power. Thus even a
+realizable idempotent source record in the relative induction can
+have no representative of an \(\omega\)-term type. This concerns
+arbitrary presented sources. It makes no claim of failure for
+ordinary morphism fibres, or for a procedure retaining the
+original generators in addition to term certificates.
+
+\paragraph{Unbounded products of compact blocks with equal upper profiles}
+Let \(X\ne\emptyset\) be compact and put
+\(Y=\overline{\bigcup_{k\ge1}X^k}\) in \(K\). For any compact
+\(Z\) write \(J(Z)=\bigcup_{w\in Z}J(w)\), and let
+\(\mathcal T(Z)=\{S:\exists w\in Z,\ S\subseteq D(w)\}\).
+Here supports may be weakened by inclusion. The following gives
+an exact finite construction on a class of unbounded products.
+The blocks can themselves contain arbitrary profinite words.
+
+\begin{theorem}\label{thm:homogeneouscompactpower}
+Suppose \(D(x)=F\) for every \(x\in X\), with \(F\) given.
+If \(F^2=F\), then
+\[
+        \mathcal T(Y)=2^{\,F\cup FJ(Y)F}.
+\]
+One idempotent \(h\in\bigcap_m\overline{\bigcup_{k\ge m}X^k}\)
+realizes the whole displayed support simultaneously. If an
+idempotent source record is present on every \(x\in X\) in a
+closed product-closed source system, it is present at this \(h\).
+These statements hold coordinatewise for finitely many target
+relations, with one common \(h\) for all coordinates.
+\end{theorem}
+\begin{proof}
+Finite nonempty products carry exactly \(F\); every point of
+\(Y\) carries at least \(F\) by closedness. A limit of products
+of bounded length belongs to one of the compact \(X^k\). For
+unbounded lengths, keep the first block, the nonempty middle
+product and the last block and take a joint limit \(x r y\),
+with \(x,y\in X,\ r\in Y\). Exact cut transfer gives
+\(D(xry)=F D(r) F\subseteq FJ(Y)F\). This proves the upper bound.
+
+For each coordinate and each \(j\in J(Y)\) in that coordinate
+choose \(w_j\in Y\) and \(z_j\) with \(w_j\le_{\cV}z_j\)
+and record \(j\) in the target. Each \(w_j\) carries the prescribed
+\(F\) in every coordinate. As in \Cref{prop:blockseparator},
+the single word \(h=(\prod_jw_j^{\omega+1})^\omega\) carries
+the whole claimed support: for the slot \(j\), insert \(z_j\)
+and use \(F\) on both sides. If there are no slots use \(x^\omega\)
+for any \(x\in X\). For every \(m\), powers with at least \(m\)
+factors from \(Y\) lie in the closure of products with at least
+\(m\) factors from \(X\). This proves the assertion about \(h\).
+The same argument with products and limits preserves each common
+idempotent source record.
+\end{proof}
+
+For arbitrary \(F\) choose a common positive exponent \(n\)
+making \(I=F^n\) idempotent in all target coordinates. Put
+\(Z=\overline{(X^n)^+}\) and \(S=I\cup I J(Z) I\).
+The exact table for \(Y\) consists of all weakenings of the
+following profiles:
+\[
+ \begin{gathered}
+     F^r\quad(1\le r<n),\qquad S,\\
+     F^r S\quad(1\le r<n).
+ \end{gathered}
+\]
+Indeed split the product length modulo \(n\). The compact pieces
+are \(X^r,\ Z,\ X^r Z\) with these ranges. On each \(X^r Z\)
+exact multiplication gives the upper bound, attained by prefixing
+an actual maximizing source in \(Z\) by any \(r\) blocks. For the
+Kleene star include also the profile at \(\eps\).
+
+If \(X\) is a specified row of an old presented multiplicative
+input, all required lower queries, including \(J(Z)\), are effective
+under the existence-valued \(X_e(\cV)\). Here is a construction
+which uses no evaluation of observations at infinite terms. For
+a multiplicative input \(P\) on records \(L\), realize its row of
+demand \(s\) by a graph on \(L\), starting at \(1_L\), accepting
+at \(l\ge s\). Include an edge \(l\to l'\) labelled by the compact
+set \(P_m\) whenever \(l'\le lm\). Thus a nonempty run recognizes
+exactly the row: compositions follow from products and any word
+carrying \(s\) supplies a one-edge run. If \(s\le1_L\), allowing
+the empty run just adds \(\eps\), which already carries \(s\).
+Wire disjoint copies with empty edges in series for \(n\) blocks,
+and from the end back to the start for positive iteration. Use
+fresh entry and exit, with no bypass for a zero-block iteration.
+In finite paths each traversed copy recognizes \(X\); the closure
+of the resulting path language is \(Z\).
+
+To supply the whole path relation to the lower oracle, use matrix
+units of vertices and take each edge as a generator with its compact
+label, alongside the unit at \(\eps\) and zero at all words; adjoin
+the common finite anchor. Projections are finite unions of old
+projections. This generator relation admits cuts. For a cut of a
+word on an edge of demand \(m\), use \(m\le m_1m_2\) from the
+input cut and the intermediate vertex \(lm_1\) in the same copy.
+An empty connector can be cut using the unit. The constantly
+present zero can be cut into two zeros. Old generation now gives
+the closed path relation (a noncomposable product has value zero).
+Take the finite union over possible anchors of its entry-to-exit
+row in a lower comparison. This construction also presents finite
+unions and products of specified rows by the corresponding graph
+wiring. If the record monoids and the anchor are aperiodic, the
+new record monoid, a product of the anchor with matrix units with
+identity, is aperiodic. The proof of the profile formula itself
+does not require aperiodicity of \(\cV\).
+
+For a concrete non-term example at \(\Sigma_3\), take the block
+\(P,Q\) of \Cref{prop:mixedcorners} and add two fresh letters
+acting as the identity of the eighteen-state morphism.
+Use \(E\) from the preceding paragraph on those fresh letters
+only. This restriction is clopen apart from the stated \(E\)
+condition and has the same presentation proof, with unrestricted
+words there taken over the two-letter subalphabet. Let \(X\) be
+the product of the term row for \(P\) and this restricted \(E\).
+Every upper of a word on the fresh letters still uses only those
+letters, by the \(\Sigma_3\) alphabet tests, so its only possible
+image is the identity. Consequently \(X\) is homogeneous with
+profile \(D(P)\), computable by \Cref{cor:exacttermobservations}
+under its hypotheses. Every source in \(Y\) passes all the fresh
+factor tests \(A^*t_nA^*\), hence has no \(\omega\)-term type.
+Nevertheless the theorem computes the full support table of \(Y\).
+For instance take \(x=P d,\ y=Q d\) for \(d\) in the restricted
+\(E\). Their \(\Sigma_3\)-types agree. The source \(x^\omega\)
+still passes every fresh factor test, and the words
+\((xy)^\omega,(yx)^\omega,(xy)^\omega x\) witness the three
+arms \(e_{11},e_{22},e_{12}\) there. This uses the same fixed
+source for both the extra condition and all three arms.
+
+\paragraph{A finite sufficient test for unequal block profiles}
+Let \(\mathcal F\) be the given maximal profiles attained on \(X\);
+maximality is under inclusion, coordinatewise for several targets.
+Assume that every block carries a specified \(I=I^2\). This is
+a separate hypothesis, not a consequence of the list of maxima.
+For example, the singleton diagonal is available on an idempotent
+fibre for an ordinary target. Compute \(J=J(Y)\) and
+\(S=I\cup IJI\). Form the finite list
+\[
+ \mathcal L=\mathcal F
+       \ \cup\ \{FG:F,G\in\mathcal F\}
+       \ \cup\ \{FSG:F,G\in\mathcal F\}.
+\]
+If for every \(F,G\in\mathcal F\) the profile \(FJG\) is contained
+in some member of \(\mathcal L\), then
+\(\mathcal T(Y)=\downset\mathcal L\), where the downset uses
+inclusion of supports. In particular the test succeeds when
+\(F\subseteq FI\) and \(F\subseteq IF\) for every \(F\in\mathcal F\).
+
+Indeed, all of \(Y\) carries \(I\) by products and closedness. The
+multi-slot insertion constructs \(S\) at one word of \(Y\) as
+in \Cref{thm:homogeneouscompactpower}. Thus each listed profile
+is attainable at a word of \(Y\), by independent concatenation
+of its factors. Conversely the compact decomposition
+\[
+                         Y=X\cup X^2\cup X Y X
+\]
+follows by keeping the two outside blocks in products of length
+at least three. In the last piece cut transfer bounds the full
+profile by \(FJG\) for some two attainable maxima. The finite
+test gives the claimed equality. Under the two absorption
+inclusions \(FJG\subseteq FIJIG\subseteq FSG\).
+
+This also gives a sufficient criterion for a regular expression
+over presented compact rows, interpreted using closed positive
+iteration. At unions take the union of the profile tables; at
+products take their setwise products and weaken. At each iteration
+apply the homogeneous formula or the finite test above. The graph
+construction supplies the required lower presentations. When each
+iteration meets its stated hypotheses, induction computes the
+exact joint profile table of the expression. For a general input
+we have no proof that an expression or refinement with this
+property always exists. Splitting blocks by their exact profiles
+does not directly supply compact inputs: presence of an arm is
+closed, and its absence can fail at a limit. For instance
+\(P^{(2k)!}\) in the eighteen-state example has the exact
+three-element profile \(B^2\) for each \(k\ge1\). Its limit
+\(P^\omega\) has the five-element profile calculated above.
+
+\subsection{Which lower pairs already have a common upper source?}
+\label{sec:regularcorner}
+Let \(\mu:A^*\twoheadrightarrow M\) be an ordinary finite morphism.
+Write \(P_{\mathcal U}(s)=\{\hat\mu(z):\exists h\in\hat\mu^{-1}(s),
+\ h\le_{\mathcal U}z\}\). The source in this definition may depend
+on the image of \(z\). Put \(\cW=\polcV\). We use only monotonicity,
+the inclusion \(\cV\subseteq\cW\), and the elementary insertion
+inequality of \Cref{sec:insertion}.
+
+\begin{theorem}\label{thm:regularcorner}
+Suppose \(s\in M\) is regular. Choose \(t\in M\) with
+\(sts=s,\ tst=t\), and put \(e=ts\). Then
+\[
+\begin{split}
+ P_{\cV}(s)\cap sM\cap Ms
+ &=P_{\cW}(s)\cap sM\cap Ms\\
+ &=sP_{\cV}(e)e .
+\end{split}
+\]
+One word of image \(s\) witnesses all the upper images in this set
+simultaneously. If \(s\) is idempotent, that word can be chosen
+idempotent. No aperiodicity assumption is needed.
+\end{theorem}
+\begin{proof}
+For each \(j\in P_{\cV}(e)\), choose \(u_j\le_{\cV}z_j\) of images
+\(e,j\). At \(u_j^{\omega+1}\), insertion gives an upper
+\(u_j^\omega z_j u_j^\omega\) of image \(eje\). Concatenate the
+sources \(u_j^{\omega+1}\) in a fixed order to obtain \(c\).
+Changing only the factor indexed by \(j\) gives an upper of \(c\)
+of image \(eje\), since all unchanged factors have image \(e\).
+The word \(h_e=c^\omega\) retains every such upper image: replace
+one copy of \(c\) in \(c^{\omega-1}c\) and use \(e(eje)=eje\).
+Prefix \(h_e\) with a word of image \(s\). This gives all of
+\(sP_{\cV}(e)e\) at one source, since \(se=s\). For \(s^2=s\)
+take \(t=s\) and use \(h_e\) itself.
+
+Conversely let \(m\in P_{\cV}(s)\cap sM\cap Ms\). Prefix a lower
+comparison for \((s,m)\) with a word of image \(t\). This gives
+\(tm\in P_{\cV}(e)\). Writing \(m=sx=ys\) gives
+\((st)m=m=m(ts)\), whence \(m=s(tm)e\). Every element of
+\(sP_{\cV}(e)e\) belongs to \(sM\cap Ms\), since \(e=ts\).
+Finally \(P_{\cW}(s)\subseteq P_{\cV}(s)\).
+\end{proof}
+
+Here is a finite sufficient test for the formula to give the entire
+row. Assume the prefix languages \(uA^*\) and the suffix languages
+\(A^*u\) belong to \(\cW\) for finite \(u\), as they do at
+\(\Sigma_2[<]\) and above. Suppose each word of image \(s\) has a
+prefix of uniformly bounded length and image \(a\) with \(aM=sM\),
+and a suffix of uniformly bounded length and image \(b\) with
+\(Mb=Ms\). The union of the corresponding finitely many prefix
+languages contains the fibre of \(s\) and is contained in the
+fibres over \(sM\). The suffix languages do the same for \(Ms\).
+Hence every upper image of a source over \(s\) is in \(sM\cap Ms\);
+\Cref{thm:regularcorner} computes the entire simultaneous table
+there by one ordinary lower row. To decide the prefix hypothesis,
+follow the right multiplication graph from \(1\), retaining states
+that can still reach \(s\) and have not yet reached a state with
+right ideal \(sM\). Unbounded delay is equivalent to a reachable
+cycle in this subgraph. Along a path ending at \(s\), the right
+ideals decrease to \(sM\), so there is no return to the subgraph
+after a first entry into that ideal class. The left multiplication
+graph on reversed words gives the suffix test. Independently of
+these boundedness tests, \(P_{\cV}(s)\subseteq sM\cap Ms\) also
+suffices for a complete row.
+
+\paragraph{Products of compact blocks with different profiles}
+The same calculation gives a complete row for certain products of
+heterogeneous blocks. Use the multiplicative target and notation
+\(D,J\) of \Cref{sec:prescribedpower}. Let \(X_i\) be finitely
+many nonempty compact sets, with a given exact profile
+\(D(x)=a_i\) throughout \(X_i\). Let \(S\) be the finite semigroup
+generated by the \(a_i\) under profile multiplication. For
+\(q\in S\), let \(Y_q\) be the closure of the union of products
+\(X_{i_1}\cdots X_{i_k}\) with \(k\ge1\) and
+\(a_{i_1}\cdots a_{i_k}=q\). We have \(Y_pY_q\subseteq Y_{pq}\);
+every point of \(Y_q\) carries \(q\), by closedness.
+
+\begin{proposition}\label{prop:regularblockends}
+For \(s,t\in S\) with \(sts=s,\ tst=t\) put \(e=ts\).
+Suppose every tag word of length at least three and product \(s\)
+starts with a profile \(a\) satisfying \(st a=a\) and ends with a
+profile \(b\) satisfying \(b e=b\). Then
+\[
+                   \mathcal T(Y_s)=2^{\,sJ(Y_e)e}.
+\]
+For several targets take coordinatewise weakenings of the displayed
+profile. The endpoint assumptions are decidable in \(S\).
+\end{proposition}
+\begin{proof}
+Each \(w\in Y_e\) carries \(e\) and \(Y_e\) is a closed semigroup.
+Collecting the finitely many lower comparisons for \(J(Y_e)\) as
+in \Cref{prop:blockseparator} gives a single \(h_e\in Y_e\)
+carrying \(eJ(Y_e)e\). Prefix it with any finite product of blocks
+of tag \(s\) to realize \(sJ(Y_e)e\) in \(Y_s\). This profile
+contains \(s\), since \(e\subseteq J(Y_e)\) and \(se=s\).
+
+A limit of products of length at most two and tag \(s\) has exact
+profile \(s\), by compactness of the finitely many pieces and exact
+multiplication. Every other source under consideration has a
+decomposition \(x r y\), where \(x\in X_i,\ y\in X_j,\ r\in Y_c\)
+and \(a c b=s\) for \(a=a_i,b=a_j\): fix the two endpoint tags
+and the middle tag along a subnet, then take joint limits.
+Choose finite products of blocks of tags \(ta\) and \(b\).
+Appending and prepending these in the order \((ta),r,b\) gives a
+source in \(Y_e\), since \((ta)cb=e\). Monotonicity and
+multiplicativity on target records give
+\((ta)J(r)b\subseteq J(Y_e)\): for the two outside products use
+their upper witnesses, which also give lower comparisons. Thus
+\[
+ D(xry)\subseteq aJ(r)b=s\big((ta)J(r)b\big)e
+              \subseteq sJ(Y_e)e .
+\]
+One can check the hypothesis by enumerating the two endpoint tags
+and the possible nonempty middle products in \(S\). For compact
+blocks supplied as presented rows, the finite automaton tracking
+the tag product presents \(Y_e\) by the path construction following
+\Cref{thm:homogeneouscompactpower}; that construction gives the
+stated lower query under its original hypotheses.
+\end{proof}
+
+For example, map \(a,b\) to the matrix units \(e_{12},e_{21}\)
+and take \(\cV=\Pi_1[<],\ \cW=\Sigma_2[<]\).
+At \(s=e_{11}\) every word in the fibre starts with \(a\) and
+ends with \(b\). Their images generate the required right and left
+ideals. The word \(w=(ab)^\omega\) contains every finite scattered
+subword over this alphabet. Thus \(w\le_{\Pi_1}a\), by the
+scattered-subword description of \(\Sigma_1\), and insertion gives
+\(w\le_{\Sigma_2}waw\). The images are \(e_{11}\) and \(0\).
+Since \(e_{11}M\cap Me_{11}=\{e_{11},0\}\), the exact row is
+\(\{e_{11},0\}\) at that very word. The same lower comparison
+to \(a\) gives upper candidate \(e_{12}\), excluded at
+\(\Sigma_2\) by the language of words ending in \(b\).
+In the block formulation, the two literal blocks have disjoint
+singleton profiles. Every nonzero tag product remembers the row
+of its first unit and the column of its last unit, so the endpoint
+test applies to all four nonzero matrix units.
+
+\paragraph{A transfer for whole trees}
+For this paragraph a tree belongs to \(\mathcal T_{\mathcal U}(\mu)\)
+if its vertices admit profinite witnesses of the indicated images,
+with a \(\mathcal U\)-comparison from parent to child on every edge.
+Define a language \(H\) of \(M\)-labelled trees by two conditions.
+On an edge with labels \(s,m\) require \(m\in sM\cap Ms\).
+On the same shape require the existence of an auxiliary
+\(\mathcal V\)-tree with labels \(t_x\) satisfying
+\(m_xt_xm_x=m_x\) at every vertex \(x\). The choices of witnesses
+for this auxiliary tree may be independent of those for the input.
+
+\begin{theorem}\label{thm:regulartree}
+For arbitrary finite \(M\) and positive \(\cV\),
+\[
+   \mathcal T_{\cW}(\mu)\cap H=\mathcal T_{\cV}(\mu)\cap H .
+\]
+An automaton for the right side is effective from the lower tree
+automaton. For trees with idempotent labels the auxiliary condition
+is automatic. It is also automatic on all lower trees over a
+finite inverse monoid if \(\cV\) is closed under word reversal.
+\end{theorem}
+\begin{proof}
+First observe that for any regular profinite word \(g\), any
+\(d\) with \(gdg=g\), and any \(g\le_{\cV}z\), one has
+\[
+                  g\le_{\cW} (gd)z(dg).
+\]
+Indeed \(dg\) is idempotent, and \(dg\le_{\cV}dz\).
+Insertion at \(dg\) gives \(dg\le_{\cW}(dg)(dz)(dg)\).
+Left multiplication by \(g\) gives the formula.
+
+Take lower witnesses \(u_x\) and auxiliary witnesses \(v_x\).
+Set \(g_x=(u_xv_x)^\omega u_x\) and
+\(d_x=v_x(u_xv_x)^{\omega-1}\). Then \(g_xd_xg_x=g_x\);
+indeed \(g_xd_x=(u_xv_x)^\omega\). The \(g_x\) form a lower
+tree by monotonicity of product and power. Their images are
+\(m_x\), since \((m_xt_x)^2=m_xt_x\).
+Start at the root with \(g_x\). If the upper witness constructed
+at a parent \(x\) is \(l g_x r\), assign to its child \(y\) the
+witness \(l(g_xd_x)g_y(d_xg_x)r\). The inequality just proved
+gives the upper comparison on this edge. To check the labels, any
+descendant image \(m_y\) lies in \(m_xM\cap Mm_x\) for each
+ancestor \(x\), by transitivity of both ideal inclusions.
+Consequently \(\hat\mu(g_xd_x)m_y=m_y=m_y\hat\mu(d_xg_x)\),
+using \(g_xd_xg_x=g_x\). All ancestor factors can therefore
+be removed from the image, starting with the innermost ones.
+The converse follows from \(\cV\subseteq\cW\).
+
+For effectivity, guess \(t_x\) at each vertex, check the two
+finite multiplication conditions on vertices and edges, and run
+one copy of the lower tree automaton on each labelling. Project
+away the guesses. If every \(m_x\) is idempotent, take the
+constant auxiliary witness \(\eps\). In an inverse monoid every
+element \(m\) has an inverse \(m^{-1}\), with
+\((mn)^{-1}=n^{-1}m^{-1}\). Choose a finite representative of
+\(\mu(a)^{-1}\) for each letter \(a\). Reverse a witness \(u_x\)
+and substitute these representatives for its letters, extending
+both operations continuously. Its image is \(m_x^{-1}\);
+inverse-morphism and reversal closure preserve every directed
+lower comparison between the transformed witnesses. They supply
+the auxiliary tree.
+\end{proof}
+
+In particular there is a complete transfer for every finite meet
+semilattice with identity. Every label is idempotent, and every
+upper comparison preserves the occurrence of each letter: the
+language \(A^*aA^*\) belongs to \(\cW\). The finite image of a
+word is the meet of the images of its occurring letters, also for
+profinite words by continuity. Hence each child label is below
+its parent in the semilattice order, precisely the edge condition
+of the theorem. On any finite inverse monoid, including aperiodic
+ones with nonidempotent matrix units, the theorem gives the exact
+restriction to that two-sided ideal condition for reversal-closed
+lower levels, in particular for \(\Pi_2[<]\).
+For a finite group the transfer is complete for every positive
+\(\cV\): the two ideals are the whole group, and one may use
+\(v_x=u_x^{n-1}\), where \(n\ge2\) is a common multiple of the
+element orders. This choice preserves every lower comparison and
+has image \(m_x^{-1}\), without a reversal hypothesis.
+
+\paragraph{The scope of the common-source conclusion}
+For a morphism of finite monoids \(p:N\to M\),
+\(p(nN\cap Nn)\subseteq p(n)M\cap Mp(n)\). At a zero of \(M\)
+these projected images can only be zero, even after arbitrary finite
+refinements. \Cref{prop:mixedcorners} exhibits a genuine
+\(\Sigma_3\)-pair \((0,j)\) with \(j\ne0\).
+There can even be arbitrarily many pairwise incompatible upper
+images over the same zero at this level. Take \(k\) disjoint copies
+of that example, identify their zeros, multiply different copies
+to zero, and adjoin a new global identity. Map the letters of the
+\(i\)-th alphabet to the corresponding copy. This is a finite
+aperiodic monoid (one may restrict to the generated submonoid).
+Relabelling the original comparison gives the genuine pair
+\((0,j_i)\) in each copy. Every finite word of image \(j_i\) is
+nonempty and uses only the \(i\)-th alphabet. This language
+condition and its complement are alphabet tests. A common source
+for \(j_i,j_l\), \(i\ne l\), would therefore lie in two disjoint
+clopen sets. Thus the compatible subsets at zero have at least
+\(k\) distinct maxima. This rules out pooling a whole regular row
+into one star in general. It leaves intact constructions that keep
+several supports over the same finite image.
+
+\subsection{Leaving zero: one successor versus two}
+\label{sec:zerobranching}
+Let \(\cW=\polcV\), let \(\mu:A^*\twoheadrightarrow M\) be
+finite and write \(D(u)=\{\hat\mu(v):u\le_{\cW}v\}\).
+For \(I\subseteq M\) put \(P_{\cW}(I)=\bigcup_{q\in I}P_{\cW}(q)\),
+using the ordinary rows of \Cref{sec:regularcorner}.
+
+\begin{proposition}\label{prop:firstentrancerow}
+For any proper right ideal \(I\) of \(M\),
+\[
+ P_{\cW}(I)=
+ \bigcup_{\substack{q\notin I,\ a\in A\\q\mu(a)\in I}}
+                  P_{\cW}(q)D(a)M .
+\]
+In particular, at \(\Sigma_2[<]\) and above the whole scalar row at
+an absorbing zero is determined by the nonzero rows and the letter
+images. If there are several elements in \(I\), the formula gives
+their union.
+\end{proposition}
+\begin{proof}
+In a finite word reaching \(I\), mark the first letter that enters
+\(I\) in the right multiplication graph. This gives
+\(\mu^{-1}(I)=\bigcup\mu^{-1}(q)aA^*\) over the displayed
+indices. The union is finite and products of the profinite closures
+of these regular factors are the closures of their products.
+Any source over \(I\) therefore has such a cut. Propagating the
+cut to an upper witness gives the displayed upper bound.
+Conversely choose a comparison from the \(q\)-fibre, a comparison
+from the literal \(a\), and the same arbitrary suffix on both
+sides. The source remains in \(I\), by the right ideal property.
+This proves equality. If \(\{a\}\in\cW\), then
+\(D(a)=\{\mu(a)\}\). More generally,
+\(D(a)=D(\eps)\{\mu(a)\}D(\eps)\): lift the marked position
+of \(a\) by intersecting the finitely many requested lower tests
+on its two empty gaps and using compactness. Every lower upper
+of \(\eps\) is also a \(\cW\)-upper of \(\eps\), since a
+polynomial containing \(\eps\) contains a term with no mark.
+Multiplication proves the reverse inclusion.
+\end{proof}
+
+There is an arbitrary-depth version for paths. Assume every
+letter singleton lies in \(\cW\). Let \(L\) be the language of
+true \(\cW\)-chains rooted at a nonzero image. The full chain
+language equals the union of \(L\), its third synchronized power,
+and the constant zero chains. In particular its automaton is
+effective from that for \(L\).
+Indeed, take a chain starting at zero with a first nonzero label.
+All initial zeros can use the original root witness \(h\) by
+transitivity. Cut \(h=xay\) at the first entrance,
+\(\hat\mu(x)=q\ne0,\ q\mu(a)=0\), and lift both cuts along
+the chain. At the first nonzero vertex the factors are \(x',a,y'\)
+and all have nonzero image. For the three factor chains use
+\(x,a,y'\) on all initial vertices. This still gives comparisons
+to \(x',a,y'\) and the original product of labels, including zero
+at every initial vertex. All three new roots are nonzero. The
+reverse inclusion is multiplication. The same proof works on a
+tree if the connected component of zeros containing the root has
+just one outgoing edge: reuse the three factors throughout this
+component, then lift the cuts independently below the exit.
+
+\begin{theorem}\label{thm:zerotwoarms}
+At \(\cW=\Sigma_3[<]\) there is a finite aperiodic monoid with
+zero and two elements \(f,j\ne0\) with the following properties.
+Let
+\[
+ U_{\ne0}=\bigcup_{\hat\mu(r)\ne0}D(r)\times D(r)\ \subseteq M^2 .
+\]
+The two targets \(f,j\) occur above one idempotent word of image
+zero, yet \((f,j)\notin\langle U_{\ne0}\rangle\) in \(M^2\).
+Thus even arbitrarily many synchronized products of all true
+stars with nonzero source image cannot supply this two-successor
+star. The input satisfies \(x^3=x^4\).
+\end{theorem}
+\begin{proof}
+Use the two terms \(u=u_3, v=v_3\) and the language
+\(K=A_3^*\setminus D_3\) of \Cref{prop:mixedcorners}.
+We need \(u\le_{\Sigma_3}v\), \(u\notin\overline K\),
+\(v\in\overline K\), and \(K\in\Sigma_3\). For the last fact,
+\(D_1=\{\eps\}\in\Pi_1\), and the complement of \(D_{i+1}\)
+tests a factor \(c_i D_i c_i\), with the gap restricted to the
+old alphabet. Thus \(D_{i+1}\in\Pi_{i+1}\) by induction.
+
+Use disjoint copies \(A_1',A_2'\) of the alphabet of these terms.
+A block is \(\#x\mid y\$\), with its two fields in the respective
+alphabets. Call a field marked if it belongs to its copy of \(K\).
+The decoder has two channels, numbered 1 and 2, each with
+boundary phases 0 and 1. A neutral block (no marked field) acts
+as \(0\to1\) in each channel. A block marked in just field \(i\)
+acts only as \(1\to0\) in channel \(i\). A doubly marked block
+has empty action. Implement this by a partial deterministic
+automaton. The letter \(\#\) starts a block only at a boundary.
+Retain channel and starting phase in the interior, run the
+six-state field automaton in each field, and check its required
+mark bit at \(\mid\) and \(\$\), respectively. A successful
+\(\$\) returns to the opposite phase. All other transitions are
+undefined. Take the generated partial transformation monoid.
+
+This monoid satisfies \(x^3=x^4\). Without \(\#\), a word
+containing \(\mid\) or \(\$\) has zero square; other nonempty
+words act inside a field, where \(x^2=x^3\), or have empty
+action. Rotate a word containing \(\#\) to start at \(\#\).
+Its action is empty, goes from boundaries to interior states and
+has zero square, or consists of complete blocks. In the last
+case each channel has a partial map of rank at most one on two
+phases, whose square equals its cube. Rotating back gives
+\(x^3=x^4\) by \((ab)^{n+1}=a(ba)^nb\).
+
+Let \(P\) have fields \((u,u)\), and let \(Q_1,Q_2\) have
+fields \((v,u),(u,v)\), respectively, with the appropriate copies
+of the words. Thus \(P\le_{\cW}Q_i\). Write \(h=P^\omega\).
+Then \(\hat\mu(h)=0\). The words
+\[
+                 (PQ_1)^\omega,\qquad (PQ_2)^\omega P
+\]
+are both above \(h\). For the first comparison raise
+\(P^2\le_{\cW}PQ_1\) to \(\omega\). For the second do the
+same with \(Q_2\) and append \(P\), using that all \(\cW\)-tests
+identify \(P^\omega P\) with \(P^\omega\) by aperiodicity.
+The images are the single boundary maps \(f:0\to0\) in channel
+1 and \(j:0\to1\) in channel 2. Individually the pairs also
+follow directly from the finite products of blocks
+\(P^2\le_{\cW}PQ_1\) and \(P^3\le_{\cW}PQ_2P\).
+
+For \(i=1,2\), let \(E_i\) assert the occurrence anywhere of a
+complete block marked in field \(i\). Each is a two-sided ideal
+language in \(\Sigma_3\), by concatenation and the alphabet
+restrictions on the fields. No word of image \(f\) contains an
+\(E_2\)-block: its boundary run in channel 1 has a unique parsing
+at the delimiters. Likewise no word of image \(j\) contains an
+\(E_1\)-block. These regular restrictions also hold in the
+profinite completion.
+
+Suppose a product of pairs in \(U_{\ne0}\) had value \((f,j)\).
+For each factor choose witnesses \(r_l\le_{\cW}x_l,y_l\)
+with \(\hat\mu(r_l)\ne0\), and multiply the two upper columns.
+Every \(x_l\) avoids \(E_2\), since the first product avoids it
+and it is an ideal. Every \(y_l\) avoids \(E_1\). Positivity
+therefore forces every \(r_l\) to avoid both tests. A word with
+nonempty action avoiding both has at most two occurrences of
+\(\#\): three starts on a surviving run would contain at least
+two consecutive complete neutral blocks. Their product is zero.
+This bound carries over to profinite words by clopenness.
+The exact counts 0, 1, 2 of \(\#\) are Boolean combinations
+of scattered-subword tests, hence belong to \(\cW\). Therefore
+\(x_l,y_l\) have the same finite count as \(r_l\).
+The two upper products have the same finite total count. A word
+of image \(f\) and finite count must have even count, while one
+of image \(j\) and finite count must have odd count, since every
+block changes phase. For each fixed finite count this follows
+also for profinite words by intersecting the corresponding clopen
+sets. This contradiction proves the assertion. The empty product
+cannot yield \((f,j)\) either.
+\end{proof}
+
+The finite verification in
+\path{future/continuations/verify-zero-branching.py} gives 52
+states and 956 transformations and checks that \(x^2=x^3\) fails
+on this input. The same proof works at every fixed \(\Sigma_i\),
+\(i\ge2\), replacing \(u_3,v_3,D_3\) by \(u_i,v_i,D_i\).
+
+\paragraph{What supplies the missing support at zero}
+In an aperiodic positive variety \(\cW\), a finite support
+\(F\subseteq D(w)\) yields at the single source \(w^\omega\)
+the support
+\[
+              F_{\infty}=\bigcap_{k\ge1}\bigcup_{n\ge k}F^n .
+\]
+Compute it by union over the eventual cycle of setwise powers.
+For each \(m\in F_{\infty}\), choose indices tending to infinity
+and upper products of that image at the corresponding powers of
+\(w\). Take a convergent subsequence of both words. In each
+finite aperiodic test the source powers eventually have the
+value of \(w^\omega\). Closedness of the order gives an upper
+of image \(m\) at \(w^\omega\). This proves simultaneity despite
+the possibly different subsequences.
+
+Consequently one can add the finite rule
+\((s,F)\mapsto(s^\omega,F_{\infty})\) to a common-source
+calculation. Its output is idempotent even under the full
+idempotence guard. Indeed a product of two elements recurring
+in arbitrarily high powers recurs in arbitrarily high powers.
+Conversely split a sufficiently long product witnessing a
+recurring element into two halves, both beyond the preperiod of
+the powers. Both halves belong to \(F_{\infty}\).
+The rule also preserves a prescribed old source record: if
+\(l\in R(w)\) in a closed multiplicative relation, then
+\(l^\omega\in R(w^\omega)\) by taking factorial powers of the
+original word. This argument uses the one prescribed source for
+the record, even if the upper arms use different subsequences.
+The same proof allows closed multiplicative target records and
+finitely many target coordinates.
+
+Here take \(F=\{\hat\mu(P),\hat\mu(Q_1),\hat\mu(Q_2)\}\).
+Its even powers from 2 onwards contain zero and the four
+single-channel diagonal units; its odd powers from 3 onwards
+contain zero and the four off-diagonal units. This gives the entire
+upper profile at \(P^\omega\). Indeed every upper starts with
+\(\#\), ends with \(\$\) and has at least two block starts, by
+\(\Sigma_2\)-tests. Any surviving finite action under those
+constraints uses at least two complete blocks, with at least one
+singly marked block, leaving at most one boundary unit.
+
+The original polynomial insertion also supplies the two arms
+once the four diagonal flanks have been located at \(h\). For
+the middle use \(z=(PQ_2)^\omega P\). Already
+\(P\le_{\cV}Q_2\) and aperiodicity give \(h\le_{\cV}z\).
+Insertion and multiplication of upper witnesses for the two
+diagonal units in channel 2 produce \(j\) at \(h\); \(f\)
+is an existing diagonal arm there. Thus the obstruction concerns
+generation from nonzero sources by finite products. A complete
+unrestricted induction still needs to justify which supports can
+be brought together at a zero source.
 
 \end{document}
 

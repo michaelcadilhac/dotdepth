@@ -1,0 +1,264 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Théorème}
+\newtheorem{lem}[thm]{Lemme}
+\newtheorem{cor}[thm]{Corollaire}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\Pol}{\operatorname{Pol}}
+\newcommand{\co}{\operatorname{co}}
+\title{La table à partenaires ordinaires ne porte pas la stabilité}
+\author{}\date{}
+\begin{document}
+\maketitle
+\noindent Pour la saturation finie décrite dans \cite[§1]{table}, le
+passage de $\Pi_3[<]$ à $\Sigma_4[<]$ échoue sur un monoïde apériodique
+explicite. Une paire manque même au point fixe. Le résultat utilise
+l'exclusion à tous les tours déjà établie dans \cite{decodeur}.
+Nous donnons l'implication entre les deux règles, qui ne coïncident pas.
+
+\section{La table et le contre-exemple}
+On écrit $u\le_i v$ si chaque langage de $\Sigma_i[<]$ dont
+l'adhérence contient le mot profini $u$ contient également $v$ dans
+son adhérence. Pour un morphisme surjectif $\alpha:A^*\to M$ vers
+un monoïde fini, une vraie paire de niveau $i$ est
+$(\alpha(u),\alpha(v))$ avec $u\le_i v$. On prolonge chaque
+morphisme par continuité aux mots profinis.
+
+Au niveau $j$, on initialise $C_0$ avec $(s,F)$ pour $F\subseteq\{s\}$
+et $s\in M$. Le produit des lignes est $(s,F)(t,G)=(st,FG)$, où
+$FG$ est le produit ensembliste. À chaque tour on garde les anciennes
+lignes. Pour $x=(e,F)=x^2$ et $y=(r,G)$ de $E=C_n$, la requête
+inférieure porte sur l'alphabet ayant une lettre par ligne de $E$.
+Si deux mots profinis $z,h$ sur cet alphabet vérifient
+\[
+    z\le_{j-1}h,\qquad \ev_E(z)=y,\qquad \ev_E(h)=x,
+\]
+on ajoute $(e,F\cup FGF)$. C'est la $\Pi_{j-1}$-paire orientée de
+$x$ vers $y$. On ferme par produits et affaiblissements
+$(s,F)\mapsto(s,F')$ pour $F'\subseteq F$. La suite croît dans un
+ensemble fini. Soit $C_\infty$ son point fixe et
+$\Out(C_\infty)=\{(s,t):\exists(s,F)\in C_\infty,\ t\in F\}$.
+Une ligne est \emph{correcte} si tous ses membres $f$ ont des témoins
+$v_f$ au-dessus d'un même $u$ d'image $s$, avec $\alpha(v_f)=f$.
+
+\begin{thm}
+Pour $j=4$, il existe un morphisme vers un monoïde apériodique de
+$8\,953$ éléments et une vraie paire $(X,Y)$ telle que
+$(X,Y)\notin\Out(C_\infty)$. Pour $j=3$, la même règle manque
+déjà une paire sur un monoïde apériodique de $777$ éléments.
+\end{thm}
+
+\begin{proof}
+Au niveau quatre, utilisons comme majorant le calcul fini de
+\cite{macro}, avec pour seules graines les diagonales. Notons $S$
+sa table finale de lignes et $U$ sa table auxiliaire. Nous prouvons
+$C_n\subseteq S$ pour tout $n$. Les graines, les produits et les
+affaiblissements sont admis dans $S$. Considérons une insertion
+avec $E=C_n\subseteq S$. Pour chaque lettre $a\in E$, le calcul
+auxiliaire admet l'entrée $U(a,\downarrow\{a\})$ par réflexivité.
+Ici $\downarrow$ autorise tous les affaiblissements. Soit $\beta$
+le morphisme qui évalue un mot sur ces entrées par produit, en
+conservant la ligne extérieure et la famille des lignes intérieures.
+La ligne extérieure de $\beta(w)$ est exactement $\ev_E(w)$.
+Pour l'unité, les deux évaluations ont la ligne $(1,\{1\})$.
+Ces identités valent aussi sur les mots profinis puisque les
+évaluations sont finies.
+
+Dans la requête de \cite{macro}, prenons pour source $\beta(z)$ et
+pour seule cible $\beta(h)$. Elle est positive par $z\le_3 h$.
+Sa conclusion est une entrée $U(y,\mathcal X)$ dont la famille
+$\mathcal X$ contient la ligne extérieure de la cible, donc $x$.
+La règle de retour donne dans $S$ la ligne
+\[
+       (e,F\cup F(\{r\}\cup G)F).
+\]
+Par affaiblissement on obtient exactement $(e,F\cup FGF)$.
+Cette preuve couvre même le cas $r\notin G$. L'induction est close
+et $\Out(C_\infty)\subseteq\Out(S)$.
+
+Le contre-exemple de \cite{decodeur} donne une vraie paire
+$(X,Y)\notin\Out(S)$. Précisons l'entrée. Le monoïde initial
+$M_0$ est celui des transformations partielles de \cite{ancien},
+avec les neuf générateurs $a,b,c,u,v,p,q,h,o$. Les symboles
+bruts sont $\#$ et $c_i$ pour $i$ parmi ces générateurs ou pour
+un symbole muet. Un bit mémorise si le symbole précédent est $\#$.
+Chaque $c_i$ remet le bit à zéro et émet $i$ si le bit valait un
+et si $i$ est un générateur. Le symbole $\#$ met le bit à un et
+n'émet rien. Un mot agit donc par un triplet
+$(\delta,s_0,s_1)$ donnant l'action sur le bit et les deux produits
+émis dans $M_0$. Avec $d_0$ l'application constante de valeur zéro,
+les deux triplets sont
+\[
+        X=(d_0,72,72),\qquad Y=(d_0,385,385).
+\]
+Les numéros renvoient à l'énumération des générateurs de \cite{ancien}.
+La preuve de \cite{decodeur} donne des témoins explicites de la
+comparaison de niveau quatre. Pour l'exclusion, elle montre que chaque
+ligne de $S$ lue depuis le bit zéro est dominée, à première composante
+fixée, par une ligne du calcul de niveau trois de \cite{ancien}.
+L'invariant de chemins de \cite{ancien,audit} y interdit $(72,385)$
+à tous les tours. Le test séparateur de cette induction explique le
+rôle de l'alphabet. Après un remplacement des lettres par les mots
+fixés dans \cite{ancien}, le passage requis sur le chemin cible
+force un facteur $h\,S_n^*\,o$, où $h,o$ sont deux lettres précises
+et $S_n$ est l'ensemble des lettres à support singleton au tour $n$.
+Sur les deux chemins que doit conserver la source, un tel facteur
+imposerait au même mot deux conditions disjointes. L'existence du
+facteur est un test de $\Sigma_2$ sur l'alphabet des lignes. Il exclut
+donc la comparaison inférieure qui permettrait le premier passage.
+
+Pour le niveau trois lui-même, notons $D_n$ les tables descendantes
+de \cite{ancien,partenaire} restreintes aux lignes $(s,F)$ avec $s\in F$,
+et $R_n$ la version correspondante de $C_n$.
+Les $D_n$ sont croissantes et fermées par produits. Si $R_n\subseteq D_n$,
+l'inclusion des alphabets transporte les comparaisons inférieures en
+conservant les évaluations. La règle sur $D_n$ prend en une fois l'union
+de tous les partenaires, donc domine chaque insertion séparée de $R_n$.
+Par descente et produit on obtient $R_{n+1}\subseteq D_{n+1}$, en
+partant de la même diagonale. Le théorème~2 de \cite[§5]{table},
+dont la preuve utilise uniquement le relèvement d'une comparaison et
+l'idempotence de $F$, donne $C_n=\downarrow R_n$ également avec
+$\Pi_2$ comme classe inférieure. L'exclusion de $(72,385)$ passe ainsi
+à la règle avec tous les affaiblissements.
+\end{proof}
+
+\begin{cor}
+Enrichir le morphisme d'entrée par une information finie quelconque,
+puis appliquer cette même règle et projeter le résultat, laisse la paire
+manquante. Cela vaut aux deux niveaux ci-dessus.
+\end{cor}
+\begin{proof}
+Soit $p:M'\twoheadrightarrow M$. L'application
+$p_\#(s,F)=(p(s),p(F))$ conserve les produits, l'idempotence
+et l'inclusion à première composante fixée. Par induction,
+$p_\#(C_n(M'))\subseteq C_n(M)$. En effet, au tour $n$ on peut
+remplacer chaque lettre de $C_n(M')$ par la lettre image de $C_n(M)$.
+Cette substitution préserve les comparaisons inférieures et projette
+exactement le support ajouté, puisque $p(FGF)=p(F)p(G)p(F)$.
+C'est le sens direct de \cite[th.~2]{foret}. Prenons maintenant
+$M'=(\alpha,\eta)(A^*)$ pour un morphisme fini arbitraire $\eta$,
+et $p$ la première projection. Les mêmes témoins profinis donnent
+une vraie paire dans $M'$ projetée sur la paire manquante. Aucune
+ligne de la table enrichie ne peut la produire, même après projection.
+Une modification des \emph{tests sur les mots de lignes} peut changer
+la situation, car elle change l'hypothèse de la récurrence.
+\end{proof}
+
+\section{Conséquence exacte pour la preuve par stabilité}
+Soient $N$ un monoïde fini, $\pi:N\twoheadrightarrow M$, et
+$\rho(n)\subseteq M$ le support de $n$. La construction de
+\cite[§6]{table} satisfait
+\[
+ \pi(n)\in\rho(n),\qquad (\pi(n),\rho(n))\in C_\infty,\qquad
+ \rho(n)\rho(m)\subseteq\rho(nm).
+ \tag{1}
+\]
+La stabilité du papier demande que, pour toute $\Pi_3$-paire $(n,m)$
+de $N$ dont $n$ est idempotent,
+\[
+              \rho(n)\{\pi(m)\}\rho(n)\subseteq\rho(n).
+ \tag{2}
+\]
+
+\begin{cor}
+Sur l'entrée à $8\,953$ éléments, toute expansion satisfaisant
+\textup{(1)} viole \textup{(2)}. Cela vaut en particulier pour le
+flot construit sur toutes les lignes contenant leur première composante
+dans \cite[formule (30)]{table}.
+\end{cor}
+\begin{proof}
+Si (2) tenait, la proposition C1 de \cite[partie II]{foret} donnerait
+$\alpha(v)\in\rho(\lambda(u))$ chaque fois que $u\le_4 v$,
+où $\lambda$ relève $\alpha$ dans $N$. Rappelons l'argument.
+Les coupes du témoin inférieur se transfèrent au témoin supérieur.
+À un nœud binaire d'une forêt de factorisation on multiplie les
+deux inclusions par (1). À un nœud idempotent les deux flancs,
+de hauteur moindre, donnent des valeurs dans $\rho(n)$.
+Le milieu supérieur a pour valeur un $m$ qui forme une $\Pi_3$-paire
+avec $n$. La condition (2) absorbe ce milieu. Le mot vide utilise
+(2) à l'unité, et une lettre utilise sa coupe marquée et ce cas vide.
+Ainsi les témoins de $(X,Y)$ imposeraient une ligne $(X,\rho(\lambda(u)))$
+contenant $Y$. Avec (1) elle serait dans $C_\infty$, ce qui contredit
+le théorème. Cette implication utilise uniquement la stabilité prise
+comme hypothèse, indépendamment de tout argument censé la construire.
+\end{proof}
+
+\paragraph{Ce qui reste constructible.}
+La différence entre (1) et la simple correction des supports est
+essentielle. Rappelons le résultat par compacité de \cite{existence}.
+Pour une famille finie de tests de $\Sigma_4$, prenons le produit
+$\gamma:A^*\to Q$ de leurs morphismes syntaxiques ordonnés et posons
+\[
+ N_\gamma=(\alpha,\gamma)(A^*),\qquad
+ \rho_\gamma(s,q)=\{t:\exists(t,r)\in N_\gamma,\ q\le r\}.
+\]
+L'ordre est orienté vers les parties acceptantes. Tous les vrais
+profils sont dominés par ces lignes. Le produit est compatible par
+monotonie. Chaque expansion ainsi obtenue est stable, même pour le
+milieu entier. En effet, pour une $\Pi_3$-paire $((e,q),(t,r))$ à
+gauche idempotente, substituons un représentant sur $A$ à chaque
+lettre canonique de $N_\gamma$. L'inégalité d'insertion de la
+clôture polynomiale donne $q\le qrq$. Les trois facteurs choisis
+dans les supports ont des profils respectivement au-dessus de
+$q,r,q$. Leur produit est donc au-dessus de $q$. Pour l'inégalité
+d'insertion aux niveaux positifs, voir \cite[prop.~2.2]{omega}.
+
+Certaines familles finies de tests rendent en outre toutes les lignes
+correctes. En effet, pour chaque ligne incorrecte $(s,F)$, le produit
+compact des fibres prescrites pour $u$ et les $v_f$ n'admet aucun
+tuple satisfaisant tous les tests. Un nombre fini de tests exclut
+déjà cette ligne. Réunissons ces tests sur les finitement nombreuses
+lignes incorrectes. Si $M$ est apériodique, $N_\gamma$ l'est aussi
+car les monoïdes syntaxiques des tests de $\Sigma_4$ le sont.
+
+On obtient un critère effectif à sens unique. Étant donnée une table
+descendante $T$ dont la correction est établie, énumérer les familles
+finies de formules de $\Sigma_4$, calculer chaque $N_\gamma$ et tester
+si toutes ses lignes appartiennent à $T$. La recherche réussit
+exactement lorsque $T$ est complète. L'inclusion des vrais profils
+donne le sens direct, la compacité donne la réciproque. Avec la table exacte déjà
+disponible, cette recherche construit donc une expansion stable.
+Avec $T=C_\infty$ sur le contre-exemple, elle ne peut jamais réussir.
+L'obstacle algorithmique est de produire suffisamment de lignes
+correctes avec les seules informations du niveau inférieur.
+
+\paragraph{Vérifications et portée.}
+Le vérificateur de géométrie de \cite{ancien} retrouve les
+$22$ fibres rigides et les $1\,972$ paires locales de signature commune,
+toutes avec des contextes communs. Celui de \cite{decodeur} retrouve
+$8\,953$ triplets apériodiques et les indices $403,3054$ de $X,Y$.
+Le calcul de congruence de \cite{burnside} identifie $X$ et $Y$
+dans le plus grand quotient vérifiant $x^2=x^3$ (63 éléments).
+Cet exemple ne décide donc pas si la même règle est complète dans
+cette sous-variété. La réfutation porte sur les requêtes ordinaires
+sur l'alphabet des lignes, avec la diagonale pour seule initialisation.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{10}
+\bibitem{table}\nolinkurl{future/fourth-level-expansion-test.md}, §§1, 5--6.
+\bibitem{foret}\nolinkurl{future/finite-expansion-continuation.md}, partie II.
+\bibitem{macro}\nolinkurl{output/sigma4-joint-macro-lower-fixed-point.md},
+règles 1--4, sans graines auxiliaires.
+\bibitem{decodeur}\nolinkurl{output/sigma4-terminal-counterexample-lift.md}
+et \nolinkurl{output/check_sigma4_terminal_lift.py}.
+\bibitem{ancien}\nolinkurl{output/sigma3-uncoded-rated-partner-counterexample777.md}
+et \nolinkurl{experiments/verify_sigma3_rated_idle_geometry.py}.
+\bibitem{audit}\nolinkurl{output/sigma3-m777-terminal-audit.md}.
+\bibitem{partenaire}\nolinkurl{output/sigma3-rated-partner-correction.md}.
+\bibitem{existence}\emph{Stabilité, produit exact et témoin gauche commun},
+§3, fichier \nolinkurl{stabilite-et-produit.tex} du dossier de recherche parent.
+\bibitem{omega} J.~Almeida, O.~Klíma et M.~Kunc,
+\emph{The $\omega$-inequality problem for concatenation hierarchies
+of star-free languages}, \href{https://arxiv.org/abs/1601.08237}{arXiv:1601.08237}.
+\bibitem{burnside}\nolinkurl{output/sigma4-index-two-screen.md}
+et \nolinkurl{output/check_sigma4_index_two.py}.
+\end{thebibliography}
+\endgroup
+\end{document}

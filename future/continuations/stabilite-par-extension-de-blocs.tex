@@ -1,0 +1,494 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{thm}{Théorème}
+\newtheorem{cor}[thm]{Corollaire}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\V}{\mathcal V}
+\newcommand{\W}{\mathcal W}
+\newcommand{\B}{\mathsf B}
+\newcommand{\Pairs}{\operatorname{Pairs}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\src}{\eta}
+\newcommand{\supp}{\rho}
+\newcommand{\oui}{\mathsf{v}}
+\newcommand{\non}{\mathsf{f}}
+\title{Stabilité de la saturation finie par adjonction d'une couche de blocs}
+\author{}\date{}
+\begin{document}
+\maketitle
+\noindent Fixons $i\ge2$, $\V=\Pi_i[<]$ et
+$\W=\Sigma_{i+1}[<]=\operatorname{Pol}(\V)$. Le cas principal est
+$i=3$. Nous construisons une expansion stable après adjonction à un
+monoïde d'une couche dont la multiplication dépend de la valeur d'un
+intervalle entre deux délimiteurs. En particulier, si $M=\langle T,a\rangle$
+est apériodique et si $ata$, pour $t\in T$, prend au plus une valeur
+autre que $a$, une expansion stable de $T$ donne effectivement une
+expansion stable de $M$. Un seul test d'appartenance à $\Pi_i$ pour
+un langage reconnu par $T$ suffit à cette étape. La construction
+traite aussi des idéaux réguliers. Un contre-exemple final exclut
+le remplacement des paires dans l'expansion par les paires entre
+leurs images, même à une frontière idempotente non nulle sous
+$x^2=x^3$. La stabilité établie porte sur l'expansion explicite.
+
+\section{Hypothèses et table finie}
+Pour un monoïde fini $T$, les mots sont pris sur l'alphabet canonique
+$T$, avec le morphisme d'évaluation. Une $\V$-paire $(g,b)$ est
+l'image d'une comparaison profinie $u\le_{\V}v$; le préordre signifie
+que tout test de $\V$ vrai de $u$ est vrai de $v$. Cette relation est
+compatible avec les produits et les substitutions de lettres par des mots.
+Nous utilisons le test des $\V$-paires de monoïdes finis. Nous utilisons
+aussi que $\Sigma_i$ est fermée par produit marqué et par union et intersection
+finies, que $\Pi_1\subseteq\Pi_i,\Sigma_i$, et que
+$\Sigma_i,\Pi_i\subseteq\W$ \cite{pw,propagation}.
+
+On note $R(T)$ la table terminale du dossier \cite{flow}. Ses lignes
+$(t,F)$ ont $t\in F\subseteq T$. On part des diagonales, on conserve
+les anciennes lignes, on ferme par produits et sous-ensembles contenant
+la source. À chaque paire inférieure de lignes $(e,F),(b,G)$ dont la
+première est idempotente, on ajoute $(e,F\cup FGF)$. La table se
+calcule avec le seul oracle inférieur. Deux faits de \cite{flow} sont
+utilisés. Chaque ligne est correcte: un même mot d'image $t$ a des
+majorants pour $\W$ de toutes les images de $F$. Un morphisme de
+monoïdes envoie une ligne calculée sur une ligne calculée; cela suit
+par induction, en appliquant le morphisme aux témoins de chaque paire
+inférieure. En particulier, la surjectivité n'est pas nécessaire pour
+cette inclusion.
+
+Une expansion stable de $T$ dans sa table est une surjection $\lambda:P\to T$
+munie de supports $\sigma(p)$ tels que
+\begin{equation}
+ \begin{gathered}
+ (\lambda(p),\sigma(p))\in R(T),\qquad
+ \sigma(p)\sigma(q)\subseteq\sigma(pq),\\
+ p^2=p,\ (p,q)\in\Pairs_{\V}(P)
+ \ \Longrightarrow\ \sigma(p)\{\lambda(q)\}\sigma(p)\subseteq\sigma(p).
+ \end{gathered}\tag{S}
+\end{equation}
+Le critère par forêts de factorisation de \cite{critere} déduit de (S)
+la complétude de $R(T)$ pour les supports simultanés. La construction
+ci-dessous établit (S) directement.
+
+\section{Un prédicat quelconque sur les intervalles}
+Soit $G\subseteq T$. Formons le monoïde
+$M=\B(T,G)=T\sqcup(T\times T)\sqcup\{z\}$. Le nouveau $z$ est
+absorbant, même lorsque $T$ a déjà un zéro. Les lettres de $T$ agissent
+par multiplication sur l'extrémité adjacente d'un bloc. Le produit des
+blocs est
+\[
+ (a,b)(c,d)=
+ \begin{cases}(a,d)&bc\in G,\\z&bc\notin G.\end{cases}
+\]
+Sur des mots composés de lettres de $T$ et d'un délimiteur
+$\#=(1,1)$, on retient le produit ordinaire en l'absence de $\#$.
+Sinon, on retient les produits du préfixe et du suffixe si tous les
+intervalles entre délimiteurs consécutifs ont produit dans $G$;
+un intervalle défaillant donne $z$. Un symbole supplémentaire pour $z$
+permet de représenter tous les éléments, même pour $G=T$. Cette
+description vérifie l'associativité, y compris pour les intervalles vides.
+
+\begin{thm}
+Étant donnés $G$ et une expansion stable $P\to T$ dans $R(T)$, on
+construit une expansion stable de $\B(T,G)$ dans $R(\B(T,G))$.
+Elle a $|P|+2|P|^2$ éléments. Un seul test d'appartenance à
+$\Pi_i$ pour un langage reconnu par $T$ suffit, en plus de la lecture
+des supports donnés. Si $P$ est apériodique, elle l'est
+aussi. Si $P\models x^2=x^3$, elle vérifie cette identité.
+\end{thm}
+
+\paragraph{Deux tests finis.}
+Calculons les valeurs logiques
+\begin{align*}
+ A&:\quad \exists g\in G,\ b\notin G,\quad
+                      (g,b)\in\Pairs_{\V}(T),\\
+ D&:\quad \exists p\in P,\quad \lambda(p)\notin G,\quad
+                                  \sigma(p)\cap G\ne\varnothing .
+\end{align*}
+Si $D$ est vrai, la correction donne $u\le_\W v$ d'images $b$ et
+$g\in G$, où $b=\lambda(p)\notin G$. Comme $\operatorname{co}\V=\Sigma_i\subseteq\W$,
+on a $v\le_\V u$, donc $A$ est vrai. Si $A$ est faux, alors
+$K=\ev_T^{-1}(G)\in\V$. En effet, pour chaque couple $g,b$,
+l'absence de paire fournit un séparateur dans $\V$ des deux fibres
+(par compacité du produit des fibres). Pour chaque $g$ on intersecte
+les séparateurs sur $b$, puis on réunit sur $g$. Réciproquement,
+$K\in\V$ exclut chaque paire de $G$ vers son complément.
+Ainsi $A$ équivaut exactement à $K\notin\Pi_i$ et $D$ se lit dans
+la couverture donnée. Les cas $G=\varnothing,T$ sont immédiats.
+En particulier l'algorithme ne calcule aucun monoïde de parties.
+Si $T$ est apériodique, ou vérifie $x^2=x^3$, le monoïde syntaxique
+soumis à ce nouveau test a la même propriété car il divise $T$.
+
+\paragraph{La surjection et les supports.}
+On prend $N=P\sqcup(P\times\{\oui,\non\}\times P)$. L'état $\oui$
+signifie que tous les intervalles terminés sont valides. Au raccord de
+$(p,h,r)$ et $(s,j,t)$, les extrémités deviennent $p,t$ et le nouvel
+indicateur est vrai exactement si $h=j=\oui$ et $\lambda(rs)\in G$.
+Un facteur de $P$ agit sur l'extrémité adjacente et conserve l'indicateur.
+Ces règles sont associatives par regroupement des intervalles. La projection
+$\eta$ envoie $p$ sur $\lambda(p)$, $(p,\oui,r)$ sur
+$(\lambda(p),\lambda(r))$ et $(p,\non,r)$ sur $z$. Elle est surjective.
+Pour $p,r\in P$ écrivons $X_{p,r}=\sigma(p)\times\sigma(r)$, un
+ensemble de blocs de $M$. Sur $P$ on garde $\sigma$. Ailleurs:
+\[
+\begin{array}{c|c|c}
+(A,D)&\rho(p,\oui,r)&\rho(p,\non,r)\\ \hline
+(0,0)&X_{p,r}&\{z\}\\
+(1,0)&X_{p,r}\cup\{z\}&\{z\}\\
+(1,1)&X_{p,r}\cup\{z\}&X_{p,r}\cup\{z\}
+\end{array} \tag{1}
+\]
+Tous les supports contiennent leur source. Le carré d'un élément
+marqué conserve ses extrémités et fixe définitivement son indicateur;
+ainsi $x^2=x^3$ sur la partie marquée.
+
+\paragraph{Pourquoi ces lignes sont calculées.}
+La diagonale de $\#$ encadrée par les lignes de $p,r$ fournit le
+rectangle valide $X_{p,r}$. Lorsque $A$ est vrai, choisissons des
+témoins $u\le_\V v$ de valeurs $g\in G,b\notin G$. La comparaison
+$(\#u)^\omega\le_\V(\#v)^\omega$ donne dans $M$ la paire
+$((1,g),z)$, dont la première valeur est idempotente. En effet, le
+raccord dans une puissance teste respectivement $g$ et $b$. L'insertion
+diagonale ajoute $z$ au support de $(1,g)$. À droite, la diagonale de
+$\#$ en fait la ligne de source $\#$ et de support $\{\#,z\}$,
+car $g\in G$. Encadrer par les lignes de $p,r$ donne le rectangle
+valide avec $z$.
+
+Lorsque $D$ est vrai, le produit de la diagonale de $\#$, de la ligne
+$(b,F)=(\lambda(p),\sigma(p))$ du test $D$ transportée de $T$,
+puis de la diagonale de $\#$, a pour
+source $z$ et pour support $\{z,\#\}$. Les facteurs extérieurs de
+sources $\lambda(p),\lambda(r)$ donnent cette fois le rectangle à
+source $z$. Si $D$ est faux, la diagonale de $z$ suffit. Cela prouve
+l'appartenance de toutes les lignes de (1) à $R(M)$.
+
+\paragraph{Produits.}
+Au raccord de deux éléments marqués, toute contribution non nulle a
+la première extrémité du facteur gauche et la dernière du facteur
+droit. Le produit des valeurs alternatives aux extrémités intérieures
+appartient à $\sigma(rs)$, de source $\lambda(rs)$. Si $D$ est faux,
+un raccord défaillant ne peut donc devenir valide; un facteur déjà
+défaillant a alors le seul support $\{z\}$. Si $A$ est faux, un
+raccord valide ne peut devenir défaillant: sinon la correction
+de la ligne de $rs$ fournirait une $\W$-paire, donc une $\V$-paire,
+de $G$ vers son complément. Ces deux exclusions sont exactement celles
+qu'exige (1). Aux raccords avec un élément ordinaire, l'inclusion
+multiplicative vient de $\sigma$. D'où $\rho(n)\rho(m)\subseteq\rho(nm)$.
+
+\paragraph{Stabilité.}
+Pour un idempotent de $P$, le test d'absence de lettres marquées est
+dans $\Pi_1\subseteq\V$. Tout témoin de sa fibre est sur l'alphabet
+$P$, et le test impose la même restriction au second témoin. En effaçant
+les lettres extérieures, on obtient une $\V$-paire dans $P$. On applique
+la stabilité donnée.
+
+Sur la partie marquée, $\{z\}$ est stable et tout rectangle contenant
+$z$ absorbe un sandwich à milieu quelconque: un résultat non nul
+conserve les extrémités extérieures. Il reste exactement le cas du
+rectangle valide sans $z$, donc $A=0$. Ici le langage des mots de
+valeur différente de $z$ est dans $\V$. Pour le voir, sur l'alphabet
+$T\sqcup\{\#,\mathbf 0\}$ le langage de valeur $z$ est l'union
+de l'occurrence de $\mathbf 0$ et de
+\[
+  (T\sqcup\{\#,\mathbf0\})^*\,\#\,(T^*\setminus K)\,\#
+                 \,(T\sqcup\{\#,\mathbf0\})^* .
+\]
+Le langage $T^*\setminus K$ est dans $\Sigma_i$, aussi sur l'alphabet
+élargi: effacer les nouveaux symboles par image réciproque, puis
+imposer leur absence, un test de $\Pi_1\subseteq\Sigma_i$.
+La fermeture de $\Sigma_i$ par produit marqué conclut. La propriété
+se transporte sur l'alphabet $N$ par substitution de représentants
+de ses sources.
+
+Soient maintenant $n=(p,\oui,r)=n^2$ et $(n,m)$ une $\V$-paire.
+Encadrer ses deux témoins par la lettre $n$ donne la paire
+$(n,nmn)$; le test précédent impose $\eta(nmn)\ne z$.
+Le ou les raccords du sandwich aux extrémités réelles sont donc valides.
+Ils le restent si l'on remplace les extrémités externes au mot du
+milieu par les valeurs alternatives de leurs supports. Plus précisément,
+pour tous $a,b\in T$, le test $a\,\ev_T(w)\,b\in G$ est un
+quotient bilatère de $K\in\V$. Il est conservé par chaque
+$\W$-paire $(\lambda(r),r')$ ou $(\lambda(p),p')$ du support.
+Si le milieu est ordinaire, remplacer successivement les deux côtés
+du même raccord; si c'est un bloc, remplacer un côté de chacun des
+deux raccords. On obtient toujours un bloc de $X_{p,r}$. Ceci prouve
+(S) et termine la preuve du théorème. Pour lire la table complète
+sur l'alphabet canonique, on prend toutes les lignes $(\eta(n),F)$
+avec $\eta(n)\in F\subseteq\rho(n)$. En effet, pour une vraie ligne,
+fixer un relèvement des lettres de $M$ dans $N$. La formule (C3)
+de \cite{critere} place tous les majorants de son témoin commun dans
+le support d'un seul $n$, l'image de ce témoin. L'inclusion inverse
+est la correction des lignes construites.
+
+\section{Conséquences algébriques}
+\begin{cor}
+Soit $M$ un monoïde fini avec zéro engendré par un sous-monoïde
+unitaire $T$ et un élément $a\ne0$. Si $aTa\subseteq\{a,0\}$,
+une expansion stable de $T$ dans sa table donne effectivement
+une expansion stable de $M$ dans la sienne.
+\end{cor}
+\begin{proof}
+Prendre $G=\{t:ata=a\}$. L'application de $\B(T,G)$ sur $M$
+qui fixe $T$, envoie $(b,c)$ sur $bac$ et $z$ sur $0$ est un
+morphisme par la règle de raccord, et elle est surjective par génération.
+Pour toute surjection $\theta$, une expansion stable descend en
+composant sa projection avec $\theta$ et en prenant les images des
+supports. Les paires à vérifier dans le monoïde de l'expansion sont
+inchangées, et les lignes calculées se transportent par $\theta$.
+\end{proof}
+
+En particulier, supposons que $M=T\cup I$ et que $I$ soit un idéal
+complètement $0$-simple combinatoire, c'est-à-dire fait d'un zéro et
+d'une seule classe régulière non nulle, représentée par des unités de
+matrice avec matrice d'incidence, sans groupe local non trivial.
+Pour $a\in I\setminus\{0\}$ et $m\in M$, un $ama$ non nul
+a la même ligne et la même colonne que $a$, donc vaut $a$.
+En effet, choisir dans $I$ des idempotents $l,r$ avec $la=a=ar$.
+Alors $ama=l(ama)r$; la multiplication matricielle impose la ligne de
+$l$ (celle de $a$) et la colonne de $r$ (celle de $a$).
+On peut adjoindre successivement les éléments de $I$.
+Si nécessaire, adjoindre d'abord un zéro séparé à $T$: ajouter aux
+deux monoïdes un zéro de support singleton, le test d'absence des lettres
+hors du sommet remontant les paires au sommet. Si $I=\{0\}$, ce dernier
+argument suffit à lui seul.
+
+Pour voir que l'itération autorise arbitrairement beaucoup de classes
+régulières, partir de $T$ avec zéro $o\ne1$, et répéter
+$T\mapsto\B(T,\{o\})$. Tous les blocs forment une même classe
+$\mathcal J$ régulière: des multiplications à gauche et à droite par
+des blocs ayant $o$ aux raccords imposent arbitrairement les deux
+extrémités; le bloc $(o,o)$ est idempotent. Cette classe est strictement
+sous l'ancien zéro, puisque $(o,o)=o\,\#\,o$ et qu'un produit
+contenant un bloc ne revient jamais dans $T$. Un produit de blocs
+au raccord $1$ donne le nouveau zéro. Les anciennes classes de $T$
+restent distinctes pour la même raison d'idéal. Tous ces monoïdes
+vérifient $x^2=x^3$ si $T$ le vérifie.
+
+\section{Adjonction apériodique avec plusieurs échecs successifs}
+Un raccord défaillant peut laisser une valeur qui change encore aux
+raccords suivants. Fixons $d\ge1$ et remplaçons l'indicateur par
+un compteur dans $\{0,\ldots,d\}$, avec addition tronquée à $d$.
+Notons $C_d(T,G)$ le monoïde constitué de $T$ et des triples
+$(a,k,b)\in T\times\{0,\ldots,d\}\times T$. Le produit de deux
+triples est
+\[
+ (a,k,b)(c,l,f)=(a,\min(d,k+l+[bc\notin G]),f).
+\]
+Un élément ordinaire agit sur l'extrémité adjacente. Les triples sont
+des éléments à part entière, même si les deux extrémités et le
+compteur ne sont pas obtenus à partir du seul délimiteur
+$\#=(1,0,1)$. L'associativité suit de l'addition des contributions
+de chaque facteur et de chaque raccord.
+
+\begin{thm}
+Sous les hypothèses du théorème 1, $C_d(T,G)$ admet une expansion
+stable de taille $|P|+(d+1)|P|^2$ dans sa table. Le seul test logique
+supplémentaire est le même test $K\in\Pi_i$, indépendant de $d$.
+\end{thm}
+\begin{proof}
+Le monoïde de l'expansion a pour extrémités des éléments de $P$ et teste
+$\lambda(rs)\notin G$ à chaque raccord. La projection applique
+$\lambda$ aux extrémités et conserve le compteur. Le support d'un
+triple $(p,k,r)$ est l'ensemble des $(a,j,b)$ avec $a\in\sigma(p)$,
+$b\in\sigma(r)$ et
+\[
+ j\in J(k)=
+ \begin{cases}
+ \{k\},&(A,D)=(0,0),\\
+ [k,d]\cap\mathbb Z,&(A,D)=(1,0),\\
+ [0,d]\cap\mathbb Z,&(A,D)=(1,1).
+ \end{cases} \tag{2}
+\]
+Les éléments ordinaires conservent leurs supports.
+
+\emph{Réalisation simultanée de tout l'intervalle.} Dans le premier
+cas, encadrer la diagonale de $(1,k,1)$ par les supports des extrémités.
+Sinon, prendre $g,b$ et les témoins $u\le_\V v$ comme dans $A$, et
+poser $L_j=(1,j,g)$. Le raccord $g$ étant valide, $L_j L_h=
+L_{\min(d,j+h)}$. Le mot $H=(\#u)^\omega$ a pour valeur $L_0$.
+Il est inférieur pour $\V$ à
+\[
+       Y=(\#u)^{\omega-1}\,\#v\,(\#u)^\omega ,
+\]
+car remplacer $v$ par $u$ redonne $H$. Les deux puissances ont
+valeur $L_0$ et le seul raccord défaillant est celui qui suit $v$.
+Donc $Y$ a pour valeur $L_1$. L'insertion initiale à $L_0$
+donne la ligne de source $L_0$ et de support $\{L_0,L_1\}$.
+Sa puissance $d$ fournit simultanément tous les $L_j$, $0\le j\le d$,
+à cette même source. À gauche, la diagonale de $L_k$ décale le
+support vers $[k,d]$.
+
+Si $D$ est vrai, encadrer la ligne du test $D$ par les diagonales
+de $\#$ puis multiplier à droite par la diagonale de $g$. Le résultat
+a source $L_1$ et support $\{L_0,L_1\}$. Pour $k\ge1$, sa puissance
+$k$ donne $L_0,\ldots,L_k$ à la source $L_k$. La multiplier par la
+ligne de source $L_0$ portant tous les $L_j$ donne l'intervalle
+entier à $L_k$. Le cas $k=0$ est déjà obtenu. Enfin la diagonale de
+$\#$ à droite ramène l'extrémité $g$ à $1$ sans incrément. Encadrer
+par les lignes ordinaires donne exactement les lignes de (2).
+
+\emph{Multiplication et stabilité.} Dans le cas $(0,0)$, remplacer
+les extrémités intérieures par des membres de leurs supports conserve
+le statut d'un raccord dans les deux sens, par les exclusions de la
+preuve du théorème 1. Dans le cas $(1,0)$, le nombre de raccords
+défaillants ne peut que croître. Ces deux faits et la monotonie de
+l'addition tronquée donnent l'inclusion multiplicative de (2). Dans
+le dernier cas tous les compteurs sont permis.
+
+Si $J(k)$ est un intervalle final, un sandwich de deux triples de
+compteurs dans $J(k)$ par un milieu quelconque a encore son compteur
+dans $J(k)$ et conserve les extrémités extérieures. Dans le cas
+$J(k)=\{k\}$, un triple idempotent a soit $k=d$, soit $k=0$ avec
+un raccord valide: la formule du carré exclut les autres cas. Pour
+$k=d$ tout sandwich garde $d$. Pour $k=0$ on réutilise la preuve
+du théorème 1 avec le test «aucune contribution positive». Sur
+l'alphabet de l'expansion, il suffit d'exclure les lettres portant
+un compteur positif et de tester les intervalles en codant chaque
+triple $(p,j,r)$ par $\lambda(p)\#\lambda(r)$ et les autres lettres
+par leur source. C'est un test de $\Pi_i$ puisque $A=0$.
+La paire $(n,nmn)$ impose donc un compteur nul aux extrémités
+réelles; les quotients bilatères de $K$ conservent la validité après
+remplacement des extrémités. La partie ordinaire se traite par
+absence de lettres marquées comme avant.
+
+Enfin la puissance $h$ d'un triple $(p,k,r)$ a pour compteur
+$\min(d,hk+(h-1)[\lambda(rp)\notin G])$. Sur ces triples,
+$x^{d+1}=x^{d+2}$. La couverture reste apériodique si $P$ l'est.
+\end{proof}
+
+\begin{cor}
+Soit $M=\langle T,a\rangle$ fini apériodique. Si $aTa$ contient
+au plus une valeur distincte de $a$, on construit une expansion
+stable de $M$ dans sa table à partir de celle de $T$, avec un seul
+test d'appartenance à $\Pi_i$ pour un langage reconnu par $T$.
+L'hypothèse ne porte que sur $aTa$; $M$ peut ne pas avoir de zéro.
+\end{cor}
+\begin{proof}
+Posons $G=\{t\in T:ata=a\}$. Si l'autre valeur $b$ existe, choisir
+$s_0\in T$ avec $a s_0 a=b$, et poser $w_j=a(s_0a)^j$. Par
+apériodicité on calcule $d\ge1$ tel que $w_d=w_{d+1}$, et donc
+$w_{d+h}=w_d$ pour tout $h\ge0$. Pour $t\in T$ on a
+\[
+ w_j t a=(a s_0)^j(a t a)=w_{j+[t\notin G]} .
+\]
+Par suite la projection qui fixe $T$ et envoie $(p,j,r)$ sur
+$p w_j r$ est un morphisme de $C_d(T,G)$ sur $M$: chaque raccord
+ajoute exactement sa contribution, et $(1,0,1)$ a pour image $a$.
+Si $aTa=\{a\}$, prendre $G=T$, $d=1$ et tous les $w_j=a$.
+Appliquer le théorème et projeter les supports. Si $M\models x^2=x^3$,
+le choix $d=2$ suffit toujours, car $(s_0a)^2=(s_0a)^3$.
+Pour ce choix le monoïde marqué de la construction vérifie
+$x^3=x^4$ sur ses triples; l'identité plus forte $x^2=x^3$
+pour toute la couverture n'est établie ici que pour $d=1$ et une
+couverture de départ satisfaisant cette identité.
+\end{proof}
+
+Le seuil $2$ peut être nécessaire dans cette projection, même sous
+$x^2=x^3$. Prendre le monoïde syntaxique du langage des mots sur
+$\{a,t\}$ ayant $tat$ comme sous-mot dispersé, et $T=\langle t\rangle$.
+Les actions individuelles de $a$ et de $t$ sont idempotentes, car
+répéter une lettre consécutivement n'aide pas à lire le motif alternant.
+Si $x$ contient les deux lettres, alors $xx$ contient déjà $tat$:
+soit un $ta$ dans la première copie suivi d'un $t$, soit un $t$
+dans la première copie suivi d'un $at$ dans la seconde.
+Ainsi $x^2=x^3$ dans le monoïde syntaxique. Pourtant $w_1=ata$ ne
+contient pas $tat$ et $w_2=atata$ le contient. Le raccord $ata$
+est donc différent du zéro et sa deuxième occurrence change encore
+le résultat. Ici $T=\{1,t\}$ et $aTa=\{a,ata\}$. Le contexte gauche
+$t$ distingue les deux valeurs, car $t(ata)$ contient $tat$ et
+$ta$ ne le contient pas.
+
+\section{Un milieu réellement exclu par le relèvement}
+Voici un contrôle qui distingue la stabilité obtenue d'une absorption
+inconditionnelle. On se place à $i=3$. Prenons pour $T$ le monoïde
+de blocs de \cite{flow}, sections 2--3, de zéro $o$.
+Il possède une expansion stable sur lui-même avec support $\{o\}$
+en $o$ et support calculé $\sigma(e)=\{e,o\}$ pour un idempotent
+$e\ne o$. Il vérifie $x^2=x^3$: les blocs ont pour carré eux-mêmes
+ou $o$; sur les quinze transformations de sa partie supérieure, la
+composition donne $t^2=t^3$. Le calcul fini est reproductible avec
+\texttt{verifier-blocs.py}, joint à cette note.
+Dans $C=\B(T,\{o\})$, on est au cas $D=1$. Le bloc $b=(o,o)$
+est un idempotent non nul. La construction donne la ligne
+$(z,\{z,b\})$; dans l'expansion du théorème, l'élément
+$(o,\non,o)$ portant cette ligne est lui-même idempotent.
+
+Soit $Q=\{1,d\}$ avec $d^2=d$ et $d$ absorbant. Prenons le
+quotient $C'$ de $C\times Q$ qui identifie $(z,1)$ et $(z,d)$
+en un zéro $0'$. Écrivons $b_j$ pour l'image de $(b,j)$.
+Le monoïde $C'$ satisfait $x^2=x^3$. Il a une expansion stable:
+prendre le produit de l'expansion du théorème par $Q$, avec le support
+$\rho(n)\times\{j\}$ à $(n,j)$, puis projeter sur $C'$.
+Ces lignes s'obtiennent en multipliant une ligne transportée par
+$x\mapsto(x,1)$ et une diagonale. Dans une $\Pi_3$-paire du produit,
+les grades coïncident, puisque les deux fibres de $Q$ sont testables
+par occurrence ou absence. Ceci vérifie (S) avant quotient.
+
+En revanche, \emph{aucune} expansion stable correcte de $C'$ ne peut
+satisfaire (S) si l'on remplace «paire dans l'expansion» par «paire
+entre les deux images dans $C'$». Voici une preuve qui vaut pour
+toute telle expansion. La ligne $(z,\{z,b\})$ donne par inclusion et
+multiplication par le grade $j$ les deux lignes correctes
+$(0',\{0',b_j\})$ dans $C'$. Pour forcer le premier support
+dans toute expansion, reprenons la comparaison explicite
+$H\le_\V Z$ de \cite{flow}, formules (13)--(15), de valeurs
+$e,o$ dans $T$, avec $H^2=H$ comme mot profini.
+Substituons à chaque lettre un relèvement de son image de grade $1$
+dans l'expansion considérée. L'image de $H$ est idempotente;
+la présence des sources et (S) imposent à son support la valeur
+de grade $1$ de $eoe=o$. En multipliant à gauche et à droite par
+des relèvements de $o\#$ et $\#o$ de grade $1$, on obtient une
+source $0'$ (raccord $e\ne o$) portant $b_1$ (raccord $o$).
+La puissance idempotente donne une frontière $n$ portant encore
+$b_1$, par inclusion multiplicative et $b_1^2=b_1$.
+
+Un support correct ne peut contenir $b_1$ et $b_d$ simultanément.
+En effet, sur l'alphabet canonique, attribuer à chaque lettre non
+nulle son grade et un grade quelconque à $0'$. Un mot d'image non
+nulle a exactement le grade de sa valeur. L'occurrence du grade $d$
+et son absence sont toutes deux testables dans $\W$. Deux majorants
+d'un même mot s'accordent donc sur ce test. Or $(0',b_d)$ est une
+$\V$-paire par la deuxième ligne correcte, et
+\[
+ b_1\,b_d\,b_1=b_d\notin\rho(n).
+\]
+La paire entre images produirait un sandwich faux à cette frontière.
+Dans l'expansion construite, la projection sur $Q$ empêche précisément
+cette paire de se relever à la frontière de grade $1$.
+
+On obtient même l'échec à une source idempotente \emph{non nulle}.
+Plongeons $C'$ comme sommet de $\B(C',\{0'\})$. L'ancien $0'$
+est maintenant différent du nouveau zéro et agit sur les blocs:
+$0'\#0'$ est le bloc non nul $(0',0')$, où $\#$ désigne ici le
+nouveau délimiteur. Tous les témoins et calculs qui forcent $n$
+se transportent par l'inclusion du sommet. Un mot d'image $b_1$ ou
+$b_d$ ne contient aucune lettre extérieure au sommet, qui serait
+dans l'idéal des blocs et du nouveau zéro. Le même test de grade,
+prolongé arbitrairement sur cet idéal, sépare encore ces deux fibres.
+Le mauvais sandwich subsiste donc à la source $0'$ dans un monoïde
+vérifiant toujours $x^2=x^3$ et admettant l'expansion stable du théorème.
+
+\paragraph{Frontière du résultat.}
+Le compteur traite un seul type de raccord différent de $a$ et
+autorise plusieurs échecs successifs. Lorsque $aTa\setminus\{a\}$
+contient au moins deux valeurs, le produit des raccords peut
+dépendre de leur ordre. Le compteur de (2) ne représente pas cette
+information en général.
+La stabilité du flot canonique de \cite{flow} sur tout monoïde et la
+complétude générale de la saturation finie restent indémontrées ici.
+
+\begin{thebibliography}{4}
+\bibitem{flow} Dépôt \texttt{dotdepth}, révision \texttt{2a63af2},
+\texttt{future/fourth-level-expansion-test.md}, sections 1--3 et 5.
+\bibitem{critere} Même dépôt, \texttt{future/finite-expansion-continuation.md},
+partie II, proposition C1 et formule (C3).
+\bibitem{propagation} Même dépôt, \texttt{future/polynomial-closure-proof-proposal.md},
+sections 1--2, pour les préordres et les niveaux positifs.
+\bibitem{pw} J.-É. Pin et P. Weil, \emph{Polynomial closure and
+unambiguous product}, Theory Comput. Syst. 30 (1997), 383--422,
+\href{https://doi.org/10.1007/BF02679467}{doi:10.1007/BF02679467}.
+\end{thebibliography}
+\end{document}

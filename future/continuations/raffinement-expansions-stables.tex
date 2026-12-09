@@ -1,0 +1,316 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Théorème}
+\newtheorem{lem}[thm]{Lemme}
+\newcommand{\V}{\mathcal V}
+\newcommand{\W}{\mathcal W}
+\newcommand{\T}{\mathcal T}
+\title{Construire une expansion stable par raffinements stricts}
+\author{}\date{}
+\begin{document}
+\maketitle
+
+\noindent Fixons $j\ge2$, $\V=\Pi_{j-1}[<]$, $\W=\Sigma_j[<]=
+\operatorname{Pol}(\V)$ et un morphisme surjectif $\alpha:A^*\to M$
+vers un monoïde fini apériodique. Une \emph{ligne vraie} $(s,F)$,
+$F\subseteq M$, admet un mot profini $u$ d'image $s$ et, pour chaque
+$f\in F$, un mot profini $v_f$ d'image $f$ tel que $u\le_{\W}v_f$.
+Le préordre signifie la préservation des tests de $\W$ dans leurs
+adhérences. Notons $\T$ l'ensemble des lignes vraies. Les lignes avec
+$F=\{t\}$ donnent les paires, et les lignes arbitraires donnent le
+covering par un test de témoin commun.
+
+\paragraph{Lien avec la construction originale.}
+Le papier définit la correction de l'expansion sur son graphe de
+paires. Son lemme de correction établit déjà un témoin commun :
+pour un mot $w$ de l'étape $i$, chaque
+$m\in\pi_R(\triangle_i(w))$ admet un témoin supérieur $u_m$
+avec $\tau_i(w)\le_{\W}u_m$. La source $\tau_i(w)$ construite par
+\emph{burst} et \emph{lift} dépend de $w$ seul
+\cite[lemmes de la section de correction]{original}. Le mot
+\emph{étoile} désigne ici cette propriété sémantique d'une ligne.
+L'algorithme original forme le monoïde suivant à partir des lignes
+maximales enrichies par le triangle. Dans la présente construction,
+le monoïde de chaque saturation est fixé et un raffinement ultérieur
+peut scinder ses états. Le certificat utilisé pour l'arrêt doit
+exister pour toute ligne vraie, quelle que soit sa provenance.
+
+\begin{thm}\label{t}
+Supposons que l'on dispose d'un procédé qui énumère les lignes vraies
+de niveau $j$ et du calcul des paires ordinaires de niveau $j-1$ sur
+les monoïdes finis apériodiques. On peut construire une expansion
+relationnelle finie apériodique de $M$, stable au sens du papier
+original et dont la table est exactement $\T$. On part de $M$ et
+on effectue au plus $|M|2^{|M|}$ raffinements stricts de la table
+projetée. Pour la séparation seule, l'énumération des vraies paires
+suffit, avec au plus $|M|^2$ raffinements.
+\end{thm}
+
+\noindent Pour les niveaux positifs d'ordre pur, la preuve des témoins
+simultanés en termes $\omega$ du dossier fournit l'énumération requise.
+Nous identifions précisément cet appel à la fin de la note. La construction
+qui suit n'appelle aucun algorithme de covering au niveau $j$.
+
+\section{Le triangle sur un monoïde fixé}
+Un raffinement de l'entrée est un morphisme surjectif $\lambda:A^*\to N$
+muni de $p:N\twoheadrightarrow M$, avec $\alpha=p\lambda$. Pour chaque
+$n\in N$, initialiser le support $S_n$ à $\{p(n)\}$. Calculer la plus
+petite famille de supports fermée par les deux inclusions suivantes :
+\[
+\begin{aligned}
+ S_nS_m &\subseteq S_{nm} &&(n,m\in N),\\
+ S_e\{p(m)\}S_e &\subseteq S_e
+ &&(e^2=e,\ (e,m)\text{ une }\V\text{-paire de }N).
+\end{aligned}\tag{1}
+\]
+Les ensembles sont multipliés élément par élément. Les paires de $N$
+sont celles du morphisme d'évaluation $N^*\to N$, sur l'alphabet ayant
+une lettre par élément. Par dualité, on appelle l'algorithme de
+$\Sigma_{j-1}$ sur les deux fibres dans l'ordre inverse. Pendant ce
+calcul le monoïde $N$ et sa liste de paires sont fixes. On ajoute les
+éléments imposés jusqu'à ce qu'aucun ne manque. Il y a au plus
+$|N|(|M|-1)$ ajouts individuels. La garde de (1) est l'idempotence
+de l'état $e$ de l'expansion, comme dans la \emph{définition de
+stabilité} originale.
+
+La famille obtenue est notée $S^N$. Sa table est
+\[
+           U(N)=\{(p(n),F): n\in N,\ F\subseteq S^N_n\}.
+\]
+Des supports peuvent avoir une même première composante et des états
+différents. Le point fixe de (1) donne la stabilité de chaque état
+idempotent, y compris si son support s'est agrandi par produit.
+
+\begin{lem}\label{foret}
+Pour tout $u\le_\W v$ on a $\alpha(v)\in S^N_{\lambda(u)}$.
+En particulier $\T\subseteq U(N)$.
+\end{lem}
+\begin{proof}
+C'est la preuve par forêt de factorisation du papier
+\cite[lemme \emph{stable implies complete}]{original}. Pour en préciser
+les dépendances, on raisonne sur la profondeur de décomposition de
+$u$ relativement au morphisme fini $\lambda$. Le mot vide utilise
+la seconde inclusion de (1) à l'unité avec les deux flancs $1_M$.
+Une lettre utilise la coupe marquée de $v$ en deux mots au-dessus de
+$\varepsilon$ encadrant la même lettre. Un nœud binaire transfère la
+coupe de $u$ à $v$ et utilise la première inclusion de (1). À un
+nœud idempotent, $u=u_1u'u_2$, les trois images par $\lambda$ étant
+un même $e=e^2$, les deux flancs de profondeur moindre. On transfère
+ces coupes à $v=v_1v'v_2$. L'induction place $\alpha(v_1),\alpha(v_2)$
+dans $S^N_e$, et $(e,\lambda(v'))$ est une $\V$-paire puisque
+$u'\le_\W v'$ implique $u'\le_\V v'$. Le passage à l'alphabet $N$
+envoie chaque lettre sur la lettre de sa valeur par $\lambda$ et
+conserve la comparaison. La seconde inclusion de (1) conclut.
+Le même $\lambda(u)$ convient à tous les $v_f$ d'une ligne vraie.
+\end{proof}
+
+\section{Tout faux positif peut être éliminé par raffinement}
+Si $d:N'\twoheadrightarrow N$ respecte les morphismes depuis $A^*$,
+la famille $n'\mapsto S^N_{d(n')}$ satisfait (1) sur $N'$. En effet
+un morphisme envoie une paire ordinaire sur une paire ordinaire, par
+substitution sur les alphabets canoniques. La minimalité donne donc
+\[
+             S^{N'}_{n'}\subseteq S^N_{d(n')},
+             \qquad U(N')\subseteq U(N).                 \tag{2}
+\]
+
+\begin{lem}\label{ref}
+Si $(s,F)\in U(N)\setminus\T$, il existe un morphisme fini
+apériodique $\gamma$ sur $A^*$ tel que pour
+$N'=(\lambda,\gamma)(A^*)$ on ait $(s,F)\notin U(N')$.
+\end{lem}
+\begin{proof}
+Dans le produit compact des fibres profinies prescrites pour $u$ et
+les $v_f$, aucun tuple ne satisfait toutes les implications
+$u\in\overline L\Rightarrow v_f\in\overline L$, $L\in\W$,
+$f\in F$. Un nombre fini de tests $L$ suffit à rendre ces conditions
+incompatibles. Prenons pour $\gamma:A^*\to Q$ le produit accessible
+de leurs morphismes syntaxiques ordonnés. On oriente chaque ordre
+vers les parties acceptantes, si bien que $q\le r$ transmet tous les
+tests retenus. Les monoïdes syntaxiques sont apériodiques car ces
+langages sont du premier ordre. Sur $N'$ définissons
+\[
+ H_{(n,q)}=
+ \{t:\exists(n',q')\in N',\ p(n')=t,\ q\le q'\}.
+\]
+Ces supports contiennent l'image de leur état et sont compatibles au
+produit par monotonie. Ils satisfont aussi le triangle de (1).
+En effet, soient $x=(e,q)=x^2$ et $y=(m,r)$ une $\V$-paire de
+$N'$. En remplaçant chaque lettre de $N'$ par un mot la représentant
+sur $A$, on obtient des témoins $u\le_{\V}v$ aux bonnes images.
+L'insertion polynomiale donne
+$u^{\omega+1}\le_\W u^\omega v u^\omega$. Les quotients bilatères
+des tests retenus appartiennent à $\W$, donc la comparaison implique
+$q\le qrq$ dans l'ordre syntaxique. Si les deux flancs ont des
+profils $q_1,q_2\ge q$, le produit avec le milieu $y$ a profil
+$q_1rq_2\ge qrq\ge q$. Le triangle suit. Par minimalité,
+$S^{N'}_{(n,q)}\subseteq H_{(n,q)}$.
+
+Si une ligne au-dessus de $s$ contenait $F$, on choisirait une source
+de profil $q$ et pour chaque $f$ un représentant de profil $q_f\ge q$.
+Ces représentants satisferaient toutes les implications retenues,
+contradiction. Pour une seule paire fausse, un séparateur $L\in\W$
+des deux fibres suffit à lui seul.
+\end{proof}
+
+Les lemmes~\ref{foret} et~\ref{ref} donnent en particulier une
+formule ne faisant intervenir que l'oracle des paires du niveau inférieur :
+\[
+  \T=\bigcap_{\lambda:\, A^*\twoheadrightarrow N,\ \alpha=p\lambda,\
+                    N\text{ fini apériodique}} U(N).
+\]
+Un seul raffinement réalise cette intersection : pour chaque fausse
+ligne de $U(M)$, prendre le quotient qui l'élimine et synchroniser
+ces finitement nombreux quotients, en utilisant (2). Cette existence
+ne dit pas à quel instant arrêter une énumération des raffinements.
+
+\section{Algorithme et terminaison}
+Commencer avec $N=M$ et $\lambda=\alpha$. Après chaque calcul de
+$U(N)$, exécuter en parallèle les deux recherches suivantes.
+\begin{enumerate}
+\item Énumérer des certificats positifs et marquer les lignes de
+$U(N)$ ainsi certifiées. Lorsque toutes les lignes maximales à première
+composante fixée sont marquées, rendre $(N,p,S^N)$.
+\item Énumérer les morphismes de $A^*$ vers les monoïdes finis
+apériodiques, en énumérant tables finies et images des lettres.
+Pour chacun calculer $U((\lambda,\gamma)(A^*))$ par (1). Dès que
+l'inclusion (2) est stricte, prendre ce raffinement et recommencer.
+\end{enumerate}
+Les langages utilisés dans la preuve du lemme~\ref{ref} n'ont pas à
+être devinés correctement ou reconnus comme appartenant à $\W$ par
+la seconde recherche. Tout raffinement essayé satisfait (2).
+Si l'on dispose déjà du séparateur ou de la famille de tests qui
+réfute une ligne, on peut prendre directement son morphisme syntaxique.
+
+Si la table est inexacte, le lemme~\ref{ref} assure un raffinement
+strict. Si elle est exacte, la première recherche réussit par
+l'hypothèse d'énumération. Chaque redémarrage supprime définitivement
+au moins un des $|M|2^{|M|}$ couples possibles. Au retour, le
+lemme~\ref{foret} donne la complétude, et chaque ligne maximale a un
+certificat simultané de correction. La stabilité a déjà été établie
+par (1). Ceci prouve le théorème~\ref{t}. Pour la séparation seule,
+comparer les graphes de paires à chaque raffinement et certifier leurs
+arêtes individuellement. La preuve donne alors la borne $|M|^2$,
+avec la seule correction individuelle comme conclusion.
+
+\paragraph{L'apport de la preuve complète.}
+Le théorème sur les étoiles de \cite{compact,audit} dit qu'une ligne
+vraie au niveau $\Sigma_j[<]$ admet simultanément un terme $\omega$
+sans variable pour la source et un pour chacun de ses membres,
+avec les mêmes images dans $M$. Un tel terme est construit sur les
+lettres, l'unité, le produit et la puissance idempotente. On énumère
+les tuples et on vérifie les inégalités des termes donnés par
+\cite[cor.~8.6]{akk}. Cela réalise la première recherche. L'existence
+des termes est le résultat de recherche du dossier repris ici. Le
+test publié des inégalités porte sur des termes déjà donnés. La
+preuve de terminaison a besoin des deux faits. L'induction des
+appels de (1) descend strictement en $j$. Pour $\Sigma_1$, une fibre
+régulière $K$ est séparable d'une fibre $L$ si et seulement si la
+clôture de $K$ par insertion de lettres évite $L$. Cette clôture est
+régulière effective et appartient à $\Sigma_1$ par la base finie des
+mots minimaux pour l'ordre des sous-mots dispersés.
+
+Les témoins en termes peuvent déjà servir à décider le problème par
+double énumération. Ici ils servent à certifier les supports d'un
+monoïde fini. La sortie supplémentaire est ce monoïde muni de ses
+supports et de la stabilité vérifiable de (1). La construction borne
+les changements stricts de la table projetée. La taille des monoïdes
+essayés et le temps de recherche des certificats ne sont pas bornés
+par ce décompte. Les supports sont des sous-ensembles de $M$ utilisés
+dans (1) ; les monoïdes soumis à l'algorithme inférieur sont les
+produits accessibles apériodiques $N$. Les preuves n'assurent pas
+qu'ils puissent tous être choisis dans $x^2=x^3$.
+
+\paragraph{Portée pour une variété positive apériodique.}
+Soit $\mathcal C$ une variété positive de langages apériodiques sur
+les alphabets finis. Prenons directement $\V=\operatorname{co}\mathcal C$
+et $\W=\operatorname{Pol}(\V)$. Le lemme~\ref{foret} et le
+lemme~\ref{ref} restent valables. Le premier utilise le transfert des
+coupes pour $\W$. Le second utilise l'insertion polynomiale et le fait
+que tout test de $\W$ a un monoïde syntaxique apériodique : les langages
+apériodiques sont définissables au premier ordre, et cette classe est
+fermée par complément, union et produit marqué. La compacité fournit
+donc un raffinement fini apériodique dont les supports stables donnent
+exactement les lignes vraies. Avec l'oracle des $\mathcal C$-paires
+sur les monoïdes finis apériodiques, on calcule chaque majorant $U(N)$
+en inversant les paires dans (1). On peut ainsi éliminer toute fausse
+ligne, sans savoir à quel rang toutes l'ont été.
+
+Le calcul de l'expansion exacte termine dès qu'on dispose en plus
+d'une énumération uniforme des vraies $\W$-paires pour la séparation,
+ou des vraies lignes à source commune pour le covering. Pour
+$\mathcal C=\Sigma_i[<]$, c'est le rôle du théorème sur les témoins
+en termes $\omega$. Si $\mathcal C$ est fermée par concaténation
+ordinaire, une factorisation $u=u_1u_2$ se transfère le long de
+$u\le_{\mathcal C}v$ : on teste les produits de voisinages positifs des
+deux facteurs et on applique la compacité à l'ensemble des coupes de
+$v$. Cette propriété concerne une comparaison déjà donnée. Déduire
+des seules paires de $\mathcal C$ une énumération complète des témoins
+au niveau $\W$ demanderait un argument supplémentaire.
+
+\paragraph{Une seule initialisation pour une hiérarchie.}
+Une autre preuve du dossier, \cite{projections}, formule une hypothèse
+effective $X(\mathcal D)$ sur la classe de départ. Sur les projections
+finies de familles de mots profinis décrites dans cette note, on sait
+calculer les produits engendrés et leur adhérence, et tester les
+$\mathcal D$-comparaisons entre deux familles portant des conditions
+sur les mots comparés. La note transmet ces deux opérations à
+$\operatorname{co}\mathcal D$ puis à $\operatorname{Pol}(\operatorname{co}
+\mathcal D)$. Par récurrence, une preuve de $X(\mathcal C_1)$ à la
+base donne donc la séparation à tous les niveaux suivants et le covering
+à chaque étape polynomiale. Leurs tables exactes peuvent servir à
+certifier les supports ci-dessus. Pour l'ordre pur, on peut commencer
+à la classe triviale : le préordre y est universel, la comparaison
+revient à la non-vacuité des deux lignes et la génération au produit
+dans un monoïde fini. La première étape polynomiale donne $\Sigma_1$.
+Cette induction sur les opérations disponibles est distincte de
+l'extraction de témoins en termes $\omega$.
+
+\paragraph{Différence avec la table à partenaires ordinaires.}
+La construction réfutée dans \cite{brute} prenait les lignes produites
+comme alphabet de la prochaine comparaison et calculait un minorant.
+Dans (1), l'alphabet des comparaisons est le monoïde $N$ qui lit les
+mots d'entrée. Les supports calculés peuvent contenir des faux
+positifs. Raffiner $N$ sépare des états que (1) traitait auparavant
+ensemble.
+
+\paragraph{Un raffinement concret au niveau trois.}
+Sur le monoïde apériodique à $1\,250$ éléments de \cite{borne}, toute
+expansion stable portée par $M$ contient la fausse paire $(160,1194)$.
+Dans l'exemple les mots des deux fibres ont une décomposition unique
+en blocs. Deux tests de blocs $P,Q$ sont de niveau $\Sigma_3$.
+Dans la fibre $160$, chaque bloc vérifie exactement l'un des deux
+tests. Dans la fibre $1194$, il y a une plage initiale de blocs $P$,
+une plage non vide sans $P$ ni $Q$, puis une plage finale de blocs $Q$,
+les trois plages étant non vides. Le séparateur de \cite{borne} est
+la disjonction des trois cas « premier bloc $Q$ », « dernier bloc
+$P$ », « un bloc $P$ immédiatement suivi d'un bloc $Q$ ». La syntaxe
+des blocs délimités donne un langage $L$ de $\Sigma_3$. Sur $N=M$,
+(1) contient donc $(160,1194)$. Sur le produit accessible de $M$ avec
+le monoïde syntaxique de ce seul $L$, le lemme~\ref{ref} élimine cette
+paire. Le même exemple prouve que tout raffinement par un morphisme
+à fibres dans $\mathrm B\Sigma_2$ la laisse subsister.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{6}
+\bibitem{original} C.~Barloy, M.~Cadilhac, C.~Paperman et H.~Straubing,
+\nolinkurl{src/main.tex}, section \emph{stable implies complete}.
+\bibitem{compact}\nolinkurl{output/all-level-compact-feedback-proof.md},
+théorème de produit et application aux étoiles.
+\bibitem{audit}\nolinkurl{output/all-level-compact-feedback-independent-audit.md}.
+\bibitem{projections}\nolinkurl{output/computable-formulation-of-X.md},
+définition (2), sections 4--5.
+\bibitem{akk} J.~Almeida, O.~Klíma et M.~Kunc,
+\emph{The $\omega$-inequality problem for concatenation hierarchies of
+star-free languages}, \href{https://arxiv.org/abs/1601.08237}{arXiv:1601.08237}.
+\bibitem{brute}\nolinkurl{future/continuations/obstruction-stabilite-table-brute.tex}.
+\bibitem{borne}\nolinkurl{output/sigma3-lower-profile-stability-obstruction.md}.
+\end{thebibliography}
+\endgroup
+\end{document}
