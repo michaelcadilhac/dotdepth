@@ -224,10 +224,10 @@ A **literal table** $B$ gives downsets at $\varepsilon$ and the letters,
 includes the unit at $\varepsilon$, and is empty elsewhere. It denotes
 $\mathsf L(B)=[B]$.
 
-A **round** takes targets $Q,S$ and singles out one demand in the
+A **round** takes a relation $Q$ and a target $S$. It singles out one demand in the
 records $(l,F)\in L\times E$ of $Q$, grouping all other coordinates into $l$.
-Require $F\subseteq D_W^S(x)$ for each $(l,F)\in Q(x)$. Call this
-soundness. For $t=(l,F)=t^2$ write
+The demand is **sound** if $F\subseteq D_W^S(x)$ for every
+$(l,F)\in Q(x)$. For $t=(l,F)=t^2$ write
 $$
 t[J]=(l,F\cup FJF)\quad(J\in E),\qquad g_m(t)=t[\downarrow m].
 $$
@@ -239,7 +239,9 @@ $$
 Write $C_S(Q)$ for their weakenings and set
 $\Phi(Q,S)=[Q\cup C_S(Q)]$. Use $C_i,\Phi_i$ at $V_i,P_i$.
 The additions form a closed relation by compact projection over
-$z$ and finite choice of $t,m$. They are sound since (2) gives
+$z$ and finite choice of $t,m$. The formula for the round
+requires no cuts in $Q$. If the demand is sound in $Q$, it stays
+sound in the output. Indeed (2) gives
 $H\le_W HzH$. Replace the flanks by actual $W$-uppers carrying
 any prescribed labels in $F$ and multiply in $S$. Products,
 weakening and limits preserve soundness. Other demands are
@@ -252,7 +254,9 @@ as a middle at $H$, then $t[J]\in\Phi(Q,S)(H)$. Multiply the
 strict $g_m(t)$ at that same $H$ and weaken, retaining $t$ if
 there are none.
 
-**Cuts.** Both outputs are targets. For either output $R$, consider
+**Cuts.** A literal table generates a target. A round also gives a
+target when $Q$ is a target. Here we use cuts in $Q$ to split the
+old entries. For either output $R$, consider
 the entries $(x,r)$ splittable in $R$ at every cut of $x$. These form
 a closed weakened submonoid. Indeed for fixed $r$ the pairs $(y,z)$
 with $r\le st$ for some $s\in R(y),t\in R(z)$ form a closed set.
@@ -397,8 +401,11 @@ has $H\le_V z$ with $m\in S(z)$. A comparison would give the witness
 by addition, so one of the choices always holds. Apply compact
 separation once with the second group of labels forbidden. Every
 strict label in $\gamma(U_{t,c})$ then has a witness of the first kind.
-When the update is strict, multiply those witnesses in the same
-idempotent cell and weaken by absorption. Adjoin the languages
+When the update is strict, the witnesses may have different sources.
+Multiply their entries in $Q_{d+1}$. The product source remains in
+the prescribed cell since $c^2=c$. We use only the label inequality
+from combining updates. The product dominates each $g_m(t)$ in it
+and hence dominates $t[\gamma(U_{t,c})]$, so we may weaken. Adjoin the languages
 $U_{t,c}$ and their two-sided quotients to $\eta_{d+1}$ to form
 $\eta_d$.
 
@@ -529,14 +536,19 @@ For any stable expansion the relation
 $$
  R(u)=\{(\mu u,F):F\subseteq\rho(\lambda u)\}
 $$
-is a closed weakened submonoid containing $Q_0$. It admits each
-single addition $g_m(t)$. Indeed at $H^2=H$ with $H\le_V z$ and
+is a closed weakened submonoid containing $Q_0$. Assume $Q_n\subseteq R$
+and consider a new generator $g_m(t)$ of $Q_{n+1}$ at $H^2=H$.
+Since $t=(l,F)\in Q_n(H)$, we have $l=\mu H$ and
+$F\subseteq\rho(\lambda H)$. For the witness $H\le_V z$ with
 $m=\mu z$, (1) gives
 $$
  F\{m\}F\subseteq \rho(\lambda H)
  \qquad\text{whenever }F\subseteq\rho(\lambda H).
 $$
-Thus $Q_b\subseteq R$ by induction on rounds. By (3),
+Thus $g_m(t)\in R(H)$ and closure gives $Q_{n+1}\subseteq R$.
+We only check containment in $R$. We need neither cuts in $R$ nor
+witnesses at $H$ for all of $\rho(\lambda H)$. By induction
+$Q_b\subseteq R$ and hence, by (3),
 $u\le_W v$ implies $\mu v\in\rho(\lambda u)$, as claimed. $\square$
 
 **Why the full demand matters.** Take the trivial language base,
@@ -584,8 +596,14 @@ Indeed at $H^2=H$ the full new support is idempotent. Adjoin it to
 the old idempotent record and weaken after the update to any requested
 demand. Conversely forget this coordinate in the trigger. Strictness
 concerns only the old demand, and the extra coordinate is still
-supported at $H$. Thus the inner round on the right of (5) is exactly
-the fully decorated seed for $B=Q\cup C_i(Q,S)$. Apply (3) again.
+supported at $H$. For $B=Q\cup C_i(Q,S)$ the fully decorated seed is
+$$
+ [B^T]=[(Q\cup C_i(Q,S))^T]
+      =[Q^T\cup C_i(Q^T,S)]
+      =\Phi_i(Q^T,S).
+$$
+Applying (3) to this seed with target $T$ gives the second identity
+after $b(T)$ rounds.
 The old demand stays sound by projection and the new one by the
 unchanged coordinate of each old update. There is no restriction on
 $i,k$, even for repeated requests with the same target.
@@ -667,8 +685,10 @@ has a $V_j$-upper with a label in $D'$, since the group tests
 would force $\pi z=1$. Also $X_{t,c}\subseteq X'$. Thus compact
 separation gives one $U_{t,c}$ containing $X'$ and missing all
 the failed fibres. Use $K$ if none failed. Otherwise enumerate
-$V_j$-tests until one satisfies both conditions. Disjointness
-from the failed fibres is regular. For containment join a recognizer
+$V_j$-tests until one satisfies both conditions. Here $S$ is the graph of $\mu$, so
+the union of the failed fibres is the regular language $\mu^{-1}(D')$.
+We can therefore decide disjointness by testing emptiness of the
+intersection. For containment join a recognizer
 of the candidate to $\eta_{d+1}$ and compute the traces of $Q_d$.
 For every rejecting value over $c$ require absence of identity in
 the trace at $t$. This decides containment by (6), and compact
@@ -809,6 +829,12 @@ in the outer list of $P$. This defines the predicates in order of increasing
 $k$. Zero insertions are allowed. Lower indices follow by
 restriction, and permitted insertions preserve $E_k$ since two
 successive insertions are still an insertion of the same kind.
+
+The prefix $P$ has two roles. It can receive insertions up to
+level $k$. Also, when $i>1$, reversing the last round inserts
+$(i-1,P)$ into $S$, so $P$ must itself satisfy $E_{i-2}$.
+The uniform bound $\max(k,i-1)$ covers both roles and keeps
+the same allowance for the last round as $k$ decreases.
 
 **Lemma.** The empty list satisfies every $E_k$, and
 $$
