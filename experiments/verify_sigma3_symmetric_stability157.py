@@ -80,7 +80,7 @@ def verify(base_proof, pair_proof, derivation):
 
 
 if __name__ == '__main__':
-    output = Path(__file__).resolve().parents[1] / 'output'
+    output = Path(__file__).resolve().parents[1] / 'proof-search' / '_archive'
     with gzip.open(output / 'sigma3-157-target-base-positive.json.gz', 'rt') as source:
         base = json.load(source)
     proof = json.loads((output / 'sigma3-157-symmetric-stability-premises.json').read_text())

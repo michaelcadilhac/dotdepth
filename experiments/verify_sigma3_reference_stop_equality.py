@@ -44,7 +44,7 @@ if __name__ == '__main__':
     parser.add_argument('stop_report', type=Path)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--product-checker', type=Path,
-                        default=Path('output/research-cache/bin/verify-sigma3-upper-products'))
+                        default=Path('proof-search/_archive/research-cache/bin/verify-sigma3-upper-products'))
     args = parser.parse_args()
     report = json.dumps(check(args.reference_input, args.upper, args.stop_report,
                               args.product_checker), indent=2) + '\n'

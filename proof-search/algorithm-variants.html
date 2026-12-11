@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dot-depth algorithm variants and counterexamples</title>
+<style>
+:root { color-scheme: light; --paper:#f8f6f0; --surface:#fffefa; --text:#252923; --muted:#525951; --line:#d9dacf; --accent:#255a50; }
+* { box-sizing:border-box; }
+html { scroll-padding-top:1.5rem; }
+body { margin:0; background:var(--paper); color:var(--text); font:1rem/1.6 system-ui,sans-serif; }
+a { color:#1e5b50; text-underline-offset:.18em; }
+a:hover { color:#162c25; text-decoration-thickness:2px; }
+a:focus-visible { outline:2px solid #286f60; outline-offset:3px; }
+.wrap { max-width:76rem; margin:auto; padding-inline:clamp(1rem, 4vw, 3.5rem); }
+header { padding:clamp(2rem,7vw,5rem) 0 1.8rem; border-bottom:1px solid var(--line); background:#e9eee6; }
+h1,h2 { font-family:Georgia,serif; font-weight:normal; line-height:1.14; letter-spacing:-.025em; }
+h1 { font-size:clamp(2.5rem,6.6vw,5rem); margin:0 0 .65rem; max-width:19ch; }
+header p { max-width:66ch; margin:.4rem 0 1.25rem; }
+nav ul { display:flex; flex-wrap:wrap; gap:.4rem 1.15rem; list-style:none; margin:0; padding:0; }
+nav a { font-size:.92rem; font-weight:650; }
+main { padding-block:2rem 3.5rem; }
+.overview { border-left:3px solid var(--accent); padding:.15rem 0 .15rem 1.15rem; }
+.overview h2 { font:650 1.1rem/1.3 system-ui,sans-serif; margin:0 0 .4rem; letter-spacing:0; }
+.overview p { margin:.4rem 0; max-width:92ch; }
+section { margin-top:3rem; }
+section h2 { font-size:clamp(1.9rem,4vw,3rem); margin:0 0 .35rem; }
+.intro { color:var(--muted); margin:0 0 1rem; max-width:85ch; }
+article { border:1px solid var(--line); border-radius:.5rem; background:var(--surface); padding:1.05rem 1.15rem; margin:.55rem 0; scroll-margin-top:1rem; }
+.card-head { display:flex; align-items:baseline; flex-wrap:wrap; gap:.35rem 1rem; justify-content:space-between; }
+h3 { font:650 1.14rem/1.35 system-ui,sans-serif; margin:0; }
+.status { display:inline-block; font-size:.76rem; font-weight:700; padding:.1rem .5rem; border-radius:.28rem; white-space:nowrap; }
+.exact { color:#214b34; background:#e3efe1; } .miss { color:#702f25; background:#f7e6df; } .false { color:#752546; background:#f5e1eb; }
+.partial { color:#344861; background:#e6edf5; } .depth { color:#634818; background:#f5ecd4; }
+.rule { margin:.45rem 0 .75rem; }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem 1.4rem; margin:.7rem 0; }
+dt { font-size:.82rem; font-weight:700; } dd { margin:0; }
+.sources { display:flex; flex-wrap:wrap; gap:.25rem .95rem; list-style:none; padding:.55rem 0 0; margin:.65rem 0 0; border-top:1px solid var(--line); font-size:.88rem; }
+footer { border-top:1px solid var(--line); padding-block:1.2rem 2rem; color:var(--muted); }
+@media (max-width:42rem) { dl { grid-template-columns:minmax(0,1fr); } .card-head { justify-content:flex-start; } }
+@media print { :root, body, header, article { background:white; } article { break-inside:avoid; } .wrap { max-width:none; padding-inline:.2rem; } nav, footer { display:none; } }
+</style>
+</head>
+<body>
+<header id="top"><div class="wrap">
+<h1>Algorithm variants and counterexamples</h1>
+<p>Polynomial-closure pair computations from the original expansion through Σ₄[&lt;].</p>
+<nav aria-label="Sections"><ul><li><a href="#original">Original and Σ₂</a></li><li><a href="#sigma3">Σ₃</a></li><li><a href="#sigma4-feedback">Σ₄ feedback</a></li><li><a href="#sigma4-certificates">Σ₄ alternatives</a></li><li><a href="#sigma4-stopping">Σ₄ stopping</a></li></ul></nav>
+</div></header>
+<main class="wrap">
+<aside class="overview" aria-labelledby="conventions"><h2 id="conventions">Reading the results</h2>
+<p>A <strong>terminal omission</strong> is a genuine directed pair absent after the stated stopping test, or excluded at every stage by an invariant. An <strong>unsound</strong> rule can return a false pair. A <strong>resource bound</strong> example concerns a specified number of rounds, marks or cuts.</p>
+<p>A rating (s,F) records one source with scalar s and a separate upper witness for each member of F. Full idempotence means s²=s and F²=F under setwise product. Pair directions and numerical scalar indices follow the linked certificates.</p></aside>
+<section id="original" aria-labelledby="original-title">
+<h2 id="original-title">Original construction and the Σ₂ step</h2>
+<p class="intro">The elementary computation closes scalar pairs under products. The iterative variants instead update ratings and recompute lower-level comparisons in the resulting expansion.</p>
+<article id="original-1" aria-labelledby="original-1-title">
+<div class="card-head"><h3 id="original-1-title">Elementary sandwiches and products</h3><span class="status miss">Terminal omission</span></div>
+<p class="rule">Seed the diagonal and (x<sup>ω</sup>, x<sup>ω</sup> y x<sup>ω</sup>) for directed V-pairs (x,y). Close under componentwise product.</p>
+<dl><div><dt>Counterexamples</dt><dd>M43 over the semilattice variety misses the genuine pair (α(b²), α(cbd)). At Π₂ → Σ₃, M211 misses (α(bbhk), α(cbdhk)) and M411 misses (333,365).</dd></div><div><dt>What is proved</dt><dd>Sound on the aperiodic inputs studied. Ordinary iteration recovers the M211 and M411 omissions. M157 is nontight but its elementary graph is already exact.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="trivial-pairs-incompleteness.pdf">M43 proof</a></li><li><a href="sigma2-incompleteness.pdf">M211 proof</a></li><li><a href="sigma3-elementary-failure411.md">M411 proof</a></li><li><a href="_archive/sigma3-157-target-separator.md">M157 exactness</a></li></ul>
+</article>
+<article id="original-2" aria-labelledby="original-2-title">
+<div class="card-head"><h3 id="original-2-title">Scalar insertion with two previously found flanks</h3><span class="status false">Unsound</span></div>
+<p class="rule">At an idempotent e, insert a lower middle t between any two independently obtained target scalars r and s of e.</p>
+<dl><div><dt>Counterexample to soundness</dt><dd>M31 gives a false pair over the semilattice variety. This is the stronger insertion rule recorded in the early note.</dd></div><div><dt>What is proved</dt><dd>The elementary sandwich remains sound. The failure identifies the need for compatible witnesses for the two flanks.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="trivial-pairs-counterexample.pdf">M31 and its scope correction</a></li></ul>
+</article>
+<article id="original-3" aria-labelledby="original-3-title">
+<div class="card-head"><h3 id="original-3-title">Formal maximal-only construction</h3><span class="status miss">Terminal omission</span></div>
+<p class="rule">Update only maximal expansion elements that are fully idempotent.</p>
+<dl><div><dt>Counterexamples</dt><dd>On M138 it stops with 986 of the 1,050 true Σ₂ pairs. One omission is (α(bb), α(bbdbc)). The maximal sets are equal at the last two stages.</dd></div><div><dt>What is proved</dt><dd>The omitted update is at a nonmaximal idempotent. Fixing a maximal generator does not fix its square under the proposed update. Updating all full idempotents recovers the complete graph on this input.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="full-expansion-counterexample.pdf">M138 proof</a></li><li><a href="full-expansion-counterexample-verification.json">Finite verification</a></li><li><a href="_archive/unified-research-handoff-2026-12-01.md#5-genuine-counterexamples-to-earlier-variants">Construction and proof gap</a></li></ul>
+</article>
+<article id="original-4" aria-labelledby="original-4-title">
+<div class="card-head"><h3 id="original-4-title">Printed Algorithm 1</h3><span class="status false">Unsound</span></div>
+<p class="rule">Update all expansion elements whose scalar coordinate is idempotent, regardless of the square of the rating.</p>
+<dl><div><dt>Counterexample to soundness</dt><dd>At Π₁ → Σ₂, M60 returns 154 pairs, including eight false ones. Examples by word representatives are (bd, acd), (aba, ac) and (abc, ce).</dd></div><div><dt>What is proved</dt><dd>At this step the printed procedure contains every true Σ₂ pair on finite aperiodic inputs. The full-idempotence correction returns the exact 146 pairs on M60.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="full-expansion-search-status.json">M60 record</a></li><li><a href="_archive/pdf/printed-algorithm-pi1-completeness.pdf">Σ₂ no-omission proof</a></li><li><a href="_archive/algorithm-1-side-by-side.tex">Side-by-side TeX</a></li></ul>
+</article>
+<article id="original-5" aria-labelledby="original-5-title">
+<div class="card-head"><h3 id="original-5-title">All elements with full idempotence at Π₁ → Σ₂</h3><span class="status exact">Complete in scope</span></div>
+<p class="rule">Update each (e,F) satisfying e²=e and F²=F. Generate from the replacements and stop when the rating downset stabilizes.</p>
+<dl><div><dt>Completeness result</dt><dd>Completeness is proved on finite aperiodic inputs. This rule resolves both the M138 omission and the M60 false positives.</dd></div><div><dt>What is proved</dt><dd>The independent proof uses scattered subwords and a Simon factorization forest. The update preserves a single source for the whole rating, and the finite downsets increase.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="_archive/unified-research-handoff-2026-12-01.md">Independent Σ₂ proof</a></li><li><a href="_archive/pdf/modified-expansion-sigma3.pdf">Soundness and termination</a></li></ul>
+</article>
+</section>
+<section id="sigma3" aria-labelledby="sigma3-title">
+<h2 id="sigma3-title">Π₂ → Σ₃</h2>
+<p class="intro">At this step the choice of lower oracle alphabet and the information retained about the partner both affect the result.</p>
+<article id="sigma3-1" aria-labelledby="sigma3-1-title">
+<div class="card-head"><h3 id="sigma3-1-title">Ordinary full-idempotent expansion with scalar partners</h3><span class="status miss">Terminal omission</span></div>
+<p class="rule">Query Π₂ on the current expansion alphabet and use only the scalar of each partner in the sandwich.</p>
+<dl><div><dt>Counterexamples</dt><dd>Terminal omissions are M3201 (154,2129), M3078 (147,2122) and the 2,290-element quotient (152,1693). All-stage inductions exclude each listed pair.</dd></div><div><dt>What is proved</dt><dd>Sound and terminating. M3965’s (167,1925) first appears after exactly three updates, a separate depth result. M157 and M347 already have complete first graphs despite failing stronger stability tests.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="sigma3-ordinary-terminal-counterexamples.md">M3201 and M3078</a></li><li><a href="sigma3-3201-ordinary-counterexample-independent-audit.md">Independent M3201 audit</a></li><li><a href="_archive/sigma3-2290-observer-quotient.md">M2290 quotient</a></li><li><a href="sigma3-three-round-selector.md">Three-round proof</a></li><li><a href="_archive/sigma3-3965-third-update-proof-audit.md">Three-round audit</a></li><li><a href="_archive/sigma3-347-target-separators.md">M347 exactness</a></li></ul>
+</article>
+<article id="sigma3-2" aria-labelledby="sigma3-2-title">
+<div class="card-head"><h3 id="sigma3-2-title">Strong power-before-pair update</h3><span class="status partial">Partial result</span></div>
+<p class="rule">Query Π₂ at an arbitrary expansion element, then power the source and its rating before inserting each middle.</p>
+<dl><div><dt>Evidence and limits</dt><dd>The ordinary stopping condition alone need not imply strong closure. The saved obstructions concern that implication or missing joint ratings, with no established terminal pair omission for a saturation that separately enforces the strong rule.</dd></div><div><dt>What is proved</dt><dd>The strong rule is jointly sound even on periodic expansions. Strong closure gives the ordinary feedback on the whole downset. The first ordinary expansion already subsumes the applicable strong update at this stage.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="_archive/unified-research-handoff-2026-12-01.md#43-the-sound-power-before-pair-rule">Soundness and downset lemma</a></li><li><a href="_archive/sigma3-first-graph-and-strong-update-audit.md">First-expansion audit</a></li></ul>
+</article>
+<article id="sigma3-3" aria-labelledby="sigma3-3-title">
+<div class="card-head"><h3 id="sigma3-3-title">Uncoded expansion with the whole partner rating</h3><span class="status miss">Terminal omission</span></div>
+<p class="rule">Under the same Π₂ query, use every member of each partner’s rating in the middle.</p>
+<dl><div><dt>Counterexamples</dt><dd>M777 has a genuine pair (72,385) absent at every stage.</dd></div><div><dt>What is proved</dt><dd>Sound and terminating under the downset stopping test. The additional rating members recover the strict M3201 connector. The coded variant recovers the M777 pair in round two.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="sigma3-rated-partner-correction.md">Rule and M3201 repair</a></li><li><a href="sigma3-uncoded-rated-partner-counterexample777.md">M777 proof</a></li><li><a href="sigma3-m777-terminal-audit.md">M777 audit</a></li></ul>
+</article>
+<article id="sigma3-4" aria-labelledby="sigma3-4-title">
+<div class="card-head"><h3 id="sigma3-4-title">Content-coded expansion with the whole partner rating</h3><span class="status exact">Complete in scope</span></div>
+<p class="rule">Synchronize scalars with the original alphabet content. Query Π₂ on regular block encodings of expansion fibers and use the whole partner rating.</p>
+<dl><div><dt>Completeness result</dt><dd>Soundness, completeness and termination are proved and audited for finite aperiodic inputs.</dd></div><div><dt>What is proved</dt><dd>The terminal downset simulates both two-table feedback rules. Every typed common-source rating is dominated by a returned rating at its own anchor.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="sigma3-content-coded-rated-partner-correction.md">Algorithm and proof</a></li><li><a href="sigma3-content-coded-rated-partner-correction-audit.md">Independent audit</a></li><li><a href="_archive/sigma4-one-table-algorithm.tex">Pseudocode</a></li></ul>
+</article>
+<article id="sigma3-5" aria-labelledby="sigma3-5-title">
+<div class="card-head"><h3 id="sigma3-5-title">Two-table saturation over the alphabet-testable base</h3><span class="status exact">Complete in scope</span></div>
+<p class="rule">Store S ratings of common Σ₃ sources and U families with a common lower predecessor. Apply lower and upper feedback and use products and downsets.</p>
+<dl><div><dt>Completeness result</dt><dd>The audited finite procedure computes all directed Σ₃ pairs and common-source ratings.</dd></div><div><dt>What is proved</dt><dd>Independent finite-cover proof for this presentation. Diagonal seeds suffice. The alphabet-testable base is the finite profile used to coordinate the two tables.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="_archive/sigma3-nested-variant-profinite-proof.md">Two-table proof</a></li><li><a href="_archive/sigma3-nested-variant-audit.md">Independent audit</a></li></ul>
+</article>
+<article id="sigma3-6" aria-labelledby="sigma3-6-title">
+<div class="card-head"><h3 id="sigma3-6-title">First-graph upper tests and the common-source reduction</h3><span class="status partial">Partial result</span></div>
+<p class="rule">Use the elementary graph as a lower bound. Refine upper bounds by finite recognizers or use sufficient tests on elementary rows.</p>
+<dl><div><dt>Evidence and limits</dt><dd>The elementary omissions above prevent returning that graph universally. Taking its transitive closure can add false scalar pairs. M347 refutes a proposed self-pair invariant, rather than pair completeness of its graph.</dd></div><div><dt>What is proved</dt><dd>The elementary and true graphs have the same transitive closure. The first graph decides separation against Boolean Σ₃ targets and is exact under two finite promises. Any missing Σ₃ pair reduces to a sandwich with one common profinite source.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="_archive/sigma3-variant-completeness.md">Upper tests and refinement</a></li><li><a href="_archive/sigma3-first-graph-boolean-target-types.md">Boolean targets</a></li><li><a href="sigma3-common-source-reduction.md">Common-source proof</a></li><li><a href="_archive/sigma3-347-profile-obstruction.md">M347 stability obstruction</a></li><li><a href="_archive/unified-research-handoff-2026-12-01.md">Full benchmark archive</a></li></ul>
+</article>
+</section>
+<section id="sigma4-feedback" aria-labelledby="sigma4-feedback-title">
+<h2 id="sigma4-feedback-title">Π₃ → Σ₄ · feedback repairs</h2>
+<p class="intro">Here C is Σ₃ and W is Σ₄. A lower U entry links upper S ratings to a common C predecessor. The sequence below follows the information that each repair adds.</p>
+<article id="sigma4-feedback-1" aria-labelledby="sigma4-feedback-1-title">
+<div class="card-head"><h3 id="sigma4-feedback-1-title">Literal content-only lift of the Σ₃ tables</h3><span class="status false">Unsound</span></div>
+<p class="rule">Keep literal content as the profile and carry both feedback rules to Σ₄.</p>
+<dl><div><dt>Counterexample to soundness</dt><dd>A 33-element evaluation returns a false Σ₄ pair from diagonals. Replacing content by a joint BΣ₂ scalar-pointlikeness test also admits an invalid U entry. That second example certifies failure of the auxiliary invariant only.</dd></div><div><dt>What is proved</dt><dd>The false edge comes from using content as a substitute for the lower comparison. Guards on the actual witnesses yield sound lower rules.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="_archive/sigma4-two-table-literal-lift.md">Both counterexamples</a></li><li><a href="_archive/sigma4-two-table-lower-certificates.md">Witness-based guards</a></li></ul>
+</article>
+<article id="sigma4-feedback-2" aria-labelledby="sigma4-feedback-2-title">
+<div class="card-head"><h3 id="sigma4-feedback-2-title">Projected heterogeneous two-table fixed point</h3><span class="status miss">Terminal omission</span></div>
+<p class="rule">Seed diagonals and aggregate lower entries with ordinary Σ₃ covering over already certified coefficients, retaining the lower source’s rating. Return through full-idempotent upper feedback.</p>
+<dl><div><dt>Counterexamples</dt><dd>The one-bit decoder on 8,953 elements has a terminal omission 403→3054 in the checker’s enumeration. A different example is missed after one phase and recovered in phase two.</dd></div><div><dt>What is proved</dt><dd>Sound and finite. Lower aggregation between returns flattens to binary Σ₃ queries. Arbitrarily many upper returns can be necessary. The first phase already decides regular sources s with targets in sM ∩ Ms.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="sigma4-joint-macro-lower-fixed-point.md">Rules and flattening</a></li><li><a href="sigma4-terminal-counterexample-lift.md">8,953-element counterexample</a></li><li><a href="_archive/sigma4-token-boundary-certificates.md">One-versus-two phases</a></li><li><a href="_archive/sigma4-unbounded-lower-phases.md">Unbounded phase family</a></li><li><a href="_archive/sigma4-regular-local-pairs.md">Regular local theorem</a></li></ul>
+</article>
+<article id="sigma4-feedback-3" aria-labelledby="sigma4-feedback-3-title">
+<div class="card-head"><h3 id="sigma4-feedback-3-title">Neutral-padded scalar seeds and iterated upper-rating transfer</h3><span class="status miss">Terminal omission</span></div>
+<p class="rule">Pad a common piecewise-testable batch by an idempotent neutral. In the stronger version, repeat upper-rating returns from already certified items whose supports are contained in the neutral support.</p>
+<dl><div><dt>Counterexamples</dt><dd>Both versions miss 131115→106849 in the 214,770-element full-content visible-gate evaluation.</dd></div><div><dt>What is proved</dt><dd>The scalar repair is exact on the one-bit decoder family. The stronger rated rule gives sound joint upper ratings. The visible gates show why transferring upper ratings alone can leave a lower predecessor unavailable.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="sigma4-terminal-counterexample-lift.md">One-bit repair</a></li><li><a href="_archive/sigma4-repaired-terminal-counterexample.md">Visible-gate proof</a></li><li><a href="check_sigma4_visible_gate_lift.py">Endpoint checker</a></li></ul>
+</article>
+<article id="sigma4-feedback-4" aria-labelledby="sigma4-feedback-4-title">
+<div class="card-head"><h3 id="sigma4-feedback-4-title">Supported padded transfer of both local tables</h3><span class="status miss">Terminal omission</span></div>
+<p class="rule">Carry both upper ratings and lower predecessor entries out of the padded macro calculation.</p>
+<dl><div><dt>Counterexamples</dt><dd>The clocked construction still misses a genuine pair at the terminal fixed point. Its deleted-tail coordinates are 129→603, with old outputs 72→385.</dd></div><div><dt>What is proved</dt><dd>Recovers 131115→106849 by carrying the work predecessor through literal gates. Its finite fixed point is sound. A separate unpadded scalar seed recovers the clocked pair.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="_archive/sigma4-transferred-local-U-repair.md">Two-table transfer and repair</a></li><li><a href="_archive/sigma4-clocked-terminal-counterexample.md">Clocked counterexample</a></li><li><a href="check_sigma4_clocked_endpoints.py">Endpoint checker</a></li></ul>
+</article>
+<article id="sigma4-feedback-5" aria-labelledby="sigma4-feedback-5-title">
+<div class="card-head"><h3 id="sigma4-feedback-5-title">Initial unpadded common-type seeds added to the padded transfer</h3><span class="status miss">Terminal omission</span></div>
+<p class="rule">Seed both local tables on scalar BΣ₂-pointlike batches at dot-depth 1/2 and 3/2, then run the supported padded two-table fixed point.</p>
+<dl><div><dt>Counterexamples</dt><dd>The flagged-clock construction has a terminal scalar omission. Its flags separate the work-letter codes into different BΣ₂ types while preserving a common type at the periodic flank.</dd></div><div><dt>What is proved</dt><dd>Sound and recovers the preceding clocked example. A periodic-alignment certificate using directed letter replacements recovers the flagged example when its actual block witnesses are tracked. General completeness of that extension remains unproved.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="_archive/sigma4-unpadded-scalar-terminal-counterexample.md">Flagged-clock proof and alignment repair</a></li><li><a href="check_sigma4_unpadded_scalar_endpoints.py">Endpoint checker</a></li></ul>
+</article>
+<article id="sigma4-feedback-6" aria-labelledby="sigma4-feedback-6-title">
+<div class="card-head"><h3 id="sigma4-feedback-6-title">Witness-tagged and common-profile extensions</h3><span class="status partial">Partial result</span></div>
+<p class="rule">Keep a verified BΣ₂ profile for the source and use it to combine lower batches, lower sandwiches and upper macros.</p>
+<dl><div><dt>Evidence and limits</dt><dd>The token family requires arbitrarily many rating enlargements even with common-profile upper macros in the stated relaxation. This is a depth obstruction for those rules.</dd></div><div><dt>What is proved</dt><dd>Sound compatible-profile transfers, exact saturation inside a fixed lower-cover batch, and a sufficient exactness promise when a joint pointlike batch generates the monoid.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="_archive/sigma4-two-table-lower-certificates.md">Tagged two-table rules</a></li><li><a href="_archive/sigma4-common-macro-depth.md">Common-profile depth obstruction</a></li><li><a href="_archive/sigma4-pointlike-substitution.md">Pointlike substitution</a></li></ul>
+</article>
+</section>
+<section id="sigma4-certificates" aria-labelledby="sigma4-certificates-title">
+<h2 id="sigma4-certificates-title">Σ₄ · alternative certificates and decompositions</h2>
+<p class="intro">These routes use recursive witnesses, smaller alphabets, or smaller monoids. A depth lower bound applies only to the named resource.</p>
+<article id="sigma4-certificates-1" aria-labelledby="sigma4-certificates-1-title">
+<div class="card-head"><h3 id="sigma4-certificates-1-title">Bare cyclic certificates with identical-token matches</h3><span class="status miss">Terminal omission</span></div>
+<p class="rule">Build a shared expanding word library and validate the lower comparisons and the contextual matches under iteration.</p>
+<dl><div><dt>Counterexamples</dt><dd>A genuine pair of idempotents loses arbitrarily many disjoint good tokens. Every bare certificate preserves unbounded packing of any fixed regular factor, so the pair is omitted even with reducible expansions.</dd></div><div><dt>What is proved</dt><dd>Sound and productive at level four. Stable variables in a single Green J-class give only diagonal pairs at levels three and above. Nested substitution recovers the packing example.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="_archive/sigma4-cyclic-rank-certificates.md">Certificate rule</a></li><li><a href="_archive/sigma4-cyclic-rank-lift.md">Productive rank lift</a></li><li><a href="_archive/sigma4-cyclic-terminal-packing.md">Terminal packing proof</a></li><li><a href="_archive/sigma4-cyclic-single-j-obstruction.md">Single J-class result</a></li></ul>
+</article>
+<article id="sigma4-certificates-2" aria-labelledby="sigma4-certificates-2-title">
+<div class="card-head"><h3 id="sigma4-certificates-2-title">Repeated substitution of cyclic comparisons</h3><span class="status depth">Resource bound fails</span></div>
+<p class="rule">Substitute already certified pairs into a new cyclic comparison, with one common choice per letter on each side.</p>
+<dl><div><dt>Obstruction</dt><dd>Nested token wrappers give examples requiring arbitrarily many substitution depths. The construction enlarges the finite presentation at each layer.</dd></div><div><dt>What is proved</dt><dd>Sound at arbitrary finite depth. Boundary derivatives preserve depth and each wrapper adds one required level. Completeness of the unrestricted-depth rule remains open.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="_archive/sigma4-cyclic-macro-depth.md">Depth theorem and extraction</a></li><li><a href="_archive/sigma4-local-divisor-obstruction.md">Strict wrapper size decrease</a></li></ul>
+</article>
+<article id="sigma4-certificates-3" aria-labelledby="sigma4-certificates-3-title">
+<div class="card-head"><h3 id="sigma4-certificates-3-title">Fixed-arity scalar macro catalogue</h3><span class="status miss">Terminal omission</span></div>
+<p class="rule">From diagonals, apply any genuine Σ₄ comparison on at most k macroletters to already certified scalar pairs.</p>
+<dl><div><dt>Counterexamples</dt><dd>For every fixed k an aperiodic ordered syntactic monoid excludes a true pair at every stage. For k=2, the 1,157-element ternary example misses 326→46 even when every binary macro comparison is granted.</dd></div><div><dt>What is proved</dt><dd>Products, powers and projected transitivity preserve the excluding order. The proof covers all templates at the fixed arity. An input-dependent arity or an extra unbounded lower-oracle transfer is outside its hypotheses.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="_archive/sigma4-bounded-arity-macro-obstruction.md">Uniform obstruction</a></li><li><a href="_archive/sigma4-nonuniversal-proper-alphabets.md#all-binary-word-substitutions-into-the-same-ternary-example">Explicit ternary case</a></li><li><a href="check_sigma4_proper_alphabet.py">Finite checker</a></li></ul>
+</article>
+<article id="sigma4-certificates-4" aria-labelledby="sigma4-certificates-4-title">
+<div class="card-head"><h3 id="sigma4-certificates-4-title">Products of exact proper-subalphabet graphs</h3><span class="status miss">Terminal omission</span></div>
+<p class="rule">Compute the true graph on each proper subalphabet and close the union under products.</p>
+<dl><div><dt>Counterexamples</dt><dd>All proper-subalphabet graphs of the 1,157-element example are diagonal. The genuine 326→46 comparison has universal scattered-subword type and is missed.</dd></div><div><dt>What is proved</dt><dd>Exactly captures the pairs admitting a witness whose source omits a finite scattered pattern. The remaining universal-type sector already contains a reduction from the general problem.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="_archive/sigma4-nonuniversal-proper-alphabets.md">Factorization theorem and example</a></li><li><a href="_archive/sigma4-regular-local-pairs.md">Right-zero reduction</a></li></ul>
+</article>
+<article id="sigma4-certificates-5" aria-labelledby="sigma4-certificates-5-title">
+<div class="card-head"><h3 id="sigma4-certificates-5-title">Recursion through literal local divisors</h3><span class="status miss">Terminal omission</span></div>
+<p class="rule">Split at one literal letter, compute its exact same-level gap and local-divisor graphs, and reassemble with literal contexts.</p>
+<dl><div><dt>Counterexamples</dt><dd>On the one-bit decoder example all the smaller graphs used by this rule are diagonal, even when every possible split letter is tried. The raw graph has a genuine non-diagonal edge.</dd></div><div><dt>What is proved</dt><dd>Literal token wrappers give a strict size decrease and exact composition when their skeleton and payload constraints are visible. In the general split, the cost of reading a block label matters.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="_archive/sigma4-local-divisor-obstruction.md">All-splits counterexample and wrapper theorem</a></li></ul>
+</article>
+<article id="sigma4-certificates-6" aria-labelledby="sigma4-certificates-6-title">
+<div class="card-head"><h3 id="sigma4-certificates-6-title">Binary reduction by run capping</h3><span class="status exact">Complete in scope</span></div>
+<p class="rule">Cap constant-letter runs, encode bounded alternating run pairs as macroletters, and use dot-depth 5/2. Track long-run residues separately in general finite monoids.</p>
+<dl><div><dt>Completeness result</dt><dd>Exact for binary inputs, including arbitrary finite monoids. A ternary separator is lost under every morphism to a binary alphabet, so binary pullbacks alone cannot give a general procedure.</dd></div><div><dt>What is proved</dt><dd>Decides separation, covering and the exact mixed sandwich premise. This also applies to a finite monoid generated by two elements after changing presentations.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="sigma4-binary-arbitrary-monoid.md">Binary decision proof</a></li><li><a href="sigma4-binary-aperiodic-separation.md">Run cap and its scope</a></li><li><a href="_archive/sigma4-ternary-binary-image-obstruction.md">Ternary binary-image obstruction</a></li></ul>
+</article>
+</section>
+<section id="sigma4-stopping" aria-labelledby="sigma4-stopping-title">
+<h2 id="sigma4-stopping-title">Σ₄ · stopping criteria</h2>
+<p class="intro">These methods compare sound lower certificates with upper approximations, or characterize the joint premises that a complete pair graph must cover.</p>
+<article id="sigma4-stopping-1" aria-labelledby="sigma4-stopping-1-title">
+<div class="card-head"><h3 id="sigma4-stopping-1-title">Finite-base one-table refinements and explicit ω-witnesses</h3><span class="status partial">Partial result</span></div>
+<p class="rule">Exhaust BΣ₂ by finite quotient-closed bases and compute upper graphs. Enumerate and check explicit ω-term comparisons for a lower graph. Halt on equality.</p>
+<dl><div><dt>Evidence and limits</dt><dd>No fixed finite BΣ₂ base works uniformly, even over two letters. Early plateaus do not certify the graph. The notes establish no uniform bound on the refining stages.</dd></div><div><dt>What is proved</dt><dd>Each finite base is exact for its own polynomial closure. The upper graphs eventually stabilize at the true graph and equality certifies an exact result. General termination of this particular witness search is equivalent to directed-pair ω-reducibility at this level.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="_archive/sigma4-one-table-algorithm.tex">Algorithm listing</a></li><li><a href="_archive/sigma4-finite-base-profile-stopping.md">Stopping proof and gap</a></li><li><a href="_archive/sigma4-no-universal-finite-base.md">No fixed base</a></li></ul>
+</article>
+<article id="sigma4-stopping-2" aria-labelledby="sigma4-stopping-2-title">
+<div class="card-head"><h3 id="sigma4-stopping-2-title">Single-sandwich completeness test</h3><span class="status partial">Partial result</span></div>
+<p class="rule">For a sound reflexive multiplicative graph, ask whether one source has two specified W uppers and a C predecessor, then check the corresponding scalar sandwich.</p>
+<dl><div><dt>Evidence and limits</dt><dd>Even one exact auxiliary-table entry or missing-sandwich premise can encode general separation. A graph-safe cutoff is equivalent in computability to unrestricted Σ₄ separation.</dd></div><div><dt>What is proved</dt><dd>Exact graph criterion. A formulation with three idempotent scalars reduces the mixed premise to ordinary three-target W covering. Cutoffs are computable for binary inputs and when one regular carrier is bounded.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="_archive/sigma4-pair-completeness-sandwich-criterion.md">Pair criterion</a></li><li><a href="_archive/sigma4-sandwich-mixed-covering.md">Mixed covering and graph-safe cutoff</a></li><li><a href="_archive/sigma4-sandwich-bound-hardness.md">Hardness with certified flanks</a></li><li><a href="_archive/sigma4-auxiliary-entry-hardness.md">Exact U-entry hardness</a></li><li><a href="_archive/sigma4-bounded-carrier-cutoff.md">Bounded carriers</a></li></ul>
+</article>
+<article id="sigma4-stopping-3" aria-labelledby="sigma4-stopping-3-title">
+<div class="card-head"><h3 id="sigma4-stopping-3-title">Marked factorizations and nested-model cut certificates</h3><span class="status depth">Resource bound fails</span></div>
+<p class="rule">Use marks to test the gaps or model a comparison by nested induced word orders with controlled insertions.</p>
+<dl><div><dt>Obstruction</dt><dd>In a fixed aperiodic monoid, pointwise tests can require arbitrarily many marks. A capped-counter family of false graph pairs gives a linear degree lower bound in the full monoid size and rules out a bound based only on the idempotent-generated semigroup. A genuine idempotent pair forces insertions at infinitely many distinct source cuts.</dd></div><div><dt>What is proved</dt><dd>Exact reformulations of the comparisons remain available. The examples leave open an input-dependent graph-safe bound and finite descriptions of an infinite set of edits.</dd></div></dl>
+<ul class="sources" aria-label="Proofs and examples"><li><a href="_archive/sigma4-marked-cut-pointwise-obstruction.md">Marked cuts</a></li><li><a href="_archive/sigma4-nested-model-sandwich.md">Nested-model formulation</a></li><li><a href="_archive/sigma4-infinite-cut-obstruction.md">Infinite-cut proof</a></li></ul>
+</article>
+</section>
+</main>
+<footer><div class="wrap"><a href="#top">Back to top</a></div></footer>
+</body>
+</html>

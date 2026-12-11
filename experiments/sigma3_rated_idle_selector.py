@@ -5,7 +5,7 @@ from pathlib import Path
 import pickle
 
 ALPHABET = "abcuvpqho"
-OUT = Path("output/research-cache/rated-idle-selector")
+OUT = Path("proof-search/_archive/research-cache/rated-idle-selector")
 
 
 def build():

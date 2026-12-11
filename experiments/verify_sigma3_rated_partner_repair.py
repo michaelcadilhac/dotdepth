@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 def main():
-    folder = Path("output/research-cache/347-strict-guarded-selector")
+    folder = Path("proof-search/_archive/research-cache/347-strict-guarded-selector")
     data = pickle.loads((folder / "input.pkl").read_bytes())
     table, ids = data["table"], data["generator_indices"]
 

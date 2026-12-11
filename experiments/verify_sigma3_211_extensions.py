@@ -11,19 +11,19 @@ from verify_sigma3_joint_base import check_first
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('folder',nargs='?',type=Path,default=Path('output/research-cache/211-rank-two-extensions'))
+    parser.add_argument('folder',nargs='?',type=Path,default=Path('proof-search/_archive/research-cache/211-rank-two-extensions'))
     root=parser.parse_args().folder
-    history=pickle.loads(Path('output/research-cache/211-rank-two-extensions/old-211-stages.pkl').read_bytes())
+    history=pickle.loads(Path('proof-search/_archive/research-cache/211-rank-two-extensions/old-211-stages.pkl').read_bytes())
     old=history['input'];old_e1=history['expansions'][1]
     old_graph={(s,t) for s,f in history['expansions'][2] for t in range(211) if f>>t&1}
-    expected=pickle.loads(Path('output/sigma3-394-verification.pkl').read_bytes())['sigma3_211']
+    expected=pickle.loads(Path('proof-search/_archive/sigma3-394-verification.pkl').read_bytes())['sigma3_211']
     assert len(old_e1)==763 and old_graph==expected and len(old_graph)==731
     _,_,old_es,old_gens,old_trans=expansion(old,old['sigma2_pairs'])
     assert old_es==old_e1
     for case in sorted(root.glob('*/screen.json')):
         folder=case.parent
         data=pickle.loads((folder/'first.pkl').read_bytes())['input']
-        table,first,points,base=check_first(folder,Path('output/research-cache/bin/verify-projected-upper'))
+        table,first,points,base=check_first(folder,Path('proof-search/_archive/research-cache/bin/verify-projected-upper'))
         assert data['generators'][:-1]==tuple(old['generators'])
         new_index={v:i for i,v in enumerate(data['elements'])}
         embed=[new_index[v] for v in old['elements']]

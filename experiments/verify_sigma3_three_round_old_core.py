@@ -54,7 +54,7 @@ def exact_rows(folder, table, projection, root, cert):
             print(r, mask, len(images), *images, file=stream)
             for x in images:
                 rows[x] |= 1 << r
-    checker = Path('output/research-cache/bin/verify-projected-upper')
+    checker = Path('proof-search/_archive/research-cache/bin/verify-projected-upper')
     upper = json.loads(subprocess.check_output([checker, monoid, hom, cover]))
     assert upper['verified_upper']
     return rows, {'lower': positive, 'upper': upper}
@@ -83,7 +83,7 @@ def main():
     assert e0 == cache['expansions'][0]
     with TemporaryDirectory() as name:
         temp = Path(name)
-        base = load_proof(Path('output/sigma3-347-target-base-positive.json.gz'))
+        base = load_proof(Path('proof-search/_archive/sigma3-347-target-base-positive.json.gz'))
         assert base['generators'] == original_generators
         p0, info0 = exact_rows(temp, root, list(range(len(root))), root, base)
         # Also bind the exact old scalar rows used in the outer two-path check.

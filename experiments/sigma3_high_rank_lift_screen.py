@@ -120,7 +120,7 @@ if __name__ == '__main__':
     parser.add_argument('folders', type=Path, nargs='+')
     parser.add_argument('--max-assignments', type=int, default=128)
     args = parser.parse_args()
-    with Path('output/sigma3-394-verification.pkl').open('rb') as stream:
+    with Path('proof-search/_archive/sigma3-394-verification.pkl').open('rb') as stream:
         old_bundle = pickle.load(stream)
     for folder in args.folders:
         report = scan(folder, old_bundle, args.max_assignments)

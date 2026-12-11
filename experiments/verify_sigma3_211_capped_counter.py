@@ -54,7 +54,7 @@ def check(folder, upper_checker):
     data = first['input']
     assert data == second['input']
     assert data['cap'] == 4 and data['counter_letter'] == 1 and data['counter_location'] == 2
-    old = pickle.loads(Path('output/sigma3-394-verification.pkl').read_bytes())
+    old = pickle.loads(Path('proof-search/_archive/sigma3-394-verification.pkl').read_bytes())
     old_input = old['monoid211']
     width = data['cap'] + 1
     for letter, (original, decorated) in enumerate(zip(old_input['generators'], data['generators'], strict=True)):
@@ -151,7 +151,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', type=Path)
     parser.add_argument('--upper-checker', type=Path,
-                        default=Path('output/research-cache/bin/verify-projected-upper'))
+                        default=Path('proof-search/_archive/research-cache/bin/verify-projected-upper'))
     args = parser.parse_args()
     report = json.dumps(check(args.folder, args.upper_checker), indent=2) + '\n'
     (args.folder / 'ordinary-repair-verification.json').write_text(report)

@@ -10,7 +10,7 @@ from verify_sigma3_target_separator347 import matrices
 
 
 def main():
-    folder = Path('output')
+    folder = Path('proof-search/_archive')
     binding = json.loads((folder / 'sigma3-rigid-package347-verification.json').read_text())
     assert binding['verified'] and binding['strong_to_downset_checks'] == 1611
     assert binding['checked_upper']['verified_upper'] and binding['checked_base']['verified']

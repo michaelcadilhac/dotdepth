@@ -9,8 +9,8 @@ from verify_projected_sigma2_positive import read_tables, verify as verify_posit
 
 
 def main():
-    folder = Path('output/research-cache/211-capped-counter/cap4-411')
-    engine_path = Path('output/research-cache/bin/verify-projected-upper')
+    folder = Path('proof-search/_archive/research-cache/211-capped-counter/cap4-411')
+    engine_path = Path('proof-search/_archive/research-cache/bin/verify-projected-upper')
     table_path, pi_path = folder / 'base.in', folder / 'base.projection.txt'
     base, letters, pi, root = read_tables(table_path, pi_path)
     n = len(base)

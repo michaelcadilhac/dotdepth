@@ -4,9 +4,9 @@ from pathlib import Path
 import pickle
 from full_expansion_fast_search import monoid
 
-OUT = Path('output/research-cache/211-bilateral-trace')
-OLD = Path('output/research-cache/211-rank-two-extensions/old-211-stages.pkl')
-CAPPED = Path('output/research-cache/211-capped-counter/cap4-411/input.pkl')
+OUT = Path('proof-search/_archive/research-cache/211-bilateral-trace')
+OLD = Path('proof-search/_archive/research-cache/211-rank-two-extensions/old-211-stages.pkl')
+CAPPED = Path('proof-search/_archive/research-cache/211-capped-counter/cap4-411/input.pkl')
 
 
 def trim(original, filters):

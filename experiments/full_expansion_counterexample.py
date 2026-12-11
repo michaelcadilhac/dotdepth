@@ -318,7 +318,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--full-oracle', action='store_true')
     parser.add_argument('--output', type=Path,
-                        default=Path('output/full-expansion-counterexample-verification.json'))
+                        default=Path('proof-search/full-expansion-counterexample-verification.json'))
     args = parser.parse_args()
     result = verify(args.full_oracle)
     args.output.parent.mkdir(parents=True, exist_ok=True)

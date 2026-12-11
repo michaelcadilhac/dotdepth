@@ -28,9 +28,9 @@ def projection_file(path, table, elements):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--base', type=Path, default=Path('output/sigma3-394-verification.pkl'))
-    parser.add_argument('--output', type=Path, default=Path('output/research-cache/661-return'))
-    parser.add_argument('--engine', type=Path, default=Path('output/research-cache/bin/sigma2-projected'))
+    parser.add_argument('--base', type=Path, default=Path('proof-search/_archive/sigma3-394-verification.pkl'))
+    parser.add_argument('--output', type=Path, default=Path('proof-search/_archive/research-cache/661-return'))
+    parser.add_argument('--engine', type=Path, default=Path('proof-search/_archive/research-cache/bin/sigma2-projected'))
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     with args.base.open('rb') as stream:

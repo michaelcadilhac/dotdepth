@@ -5,7 +5,7 @@ import pickle
 from pathlib import Path
 
 
-OUT = Path("output/research-cache/347-strict-guarded-selector")
+OUT = Path("proof-search/_archive/research-cache/347-strict-guarded-selector")
 EMPTY = ("", "", False)
 
 

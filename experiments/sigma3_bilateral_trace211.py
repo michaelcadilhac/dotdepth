@@ -7,8 +7,8 @@ import pickle
 
 from full_expansion_fast_search import monoid
 
-BASE = Path('output/research-cache/211-rank-two-extensions/old-211-stages.pkl')
-OUT = Path('output/research-cache/211-bilateral-trace')
+BASE = Path('proof-search/_archive/research-cache/211-rank-two-extensions/old-211-stages.pkl')
+OUT = Path('proof-search/_archive/research-cache/211-bilateral-trace')
 LETTERS = 'abcdefzkj'
 DUAL = [6, 1, 3, 2, 5, 4, 0, 8, 7]
 POSITIONS = [2,14,24,25,26,41,53,63,64,65,80,92,102,103,104,119,131,141,142,143]

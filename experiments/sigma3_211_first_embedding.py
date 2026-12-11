@@ -50,9 +50,9 @@ def attempt(source,new,initial,ex,generators,trans,old,embed):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('folder',nargs='?',type=Path,default=Path('output/research-cache/211-rank-two-extensions'))
+    parser.add_argument('folder',nargs='?',type=Path,default=Path('proof-search/_archive/research-cache/211-rank-two-extensions'))
     args=parser.parse_args()
-    old=pickle.loads(Path('output/sigma3-394-verification.pkl').read_bytes())['monoid211']
+    old=pickle.loads(Path('proof-search/_archive/sigma3-394-verification.pkl').read_bytes())['monoid211']
     _,_,oldels,oldgens,oldtrans=expansion(old,old['sigma2_pairs'])
     for p in sorted(args.folder.glob('*/screen.json')):
         meta=json.loads(p.read_text());folder=p.parent

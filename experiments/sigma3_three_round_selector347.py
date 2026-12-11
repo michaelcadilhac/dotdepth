@@ -6,7 +6,7 @@ import pickle
 from full_expansion_fast_search import monoid
 from sigma3_late_selector347 import BASE
 
-OUT=Path('output/research-cache/347-three-round-selector')
+OUT=Path('proof-search/_archive/research-cache/347-three-round-selector')
 ALPHABET='abcdefuvpqho'
 
 

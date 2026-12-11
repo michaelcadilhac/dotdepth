@@ -47,9 +47,9 @@ def main():
     parser.add_argument('--mode',choices=('rank-two','source'),default='rank-two')
     parser.add_argument('--cases',type=int,default=30)
     args=parser.parse_args()
-    bundle=pickle.loads(Path('output/sigma3-394-verification.pkl').read_bytes())
+    bundle=pickle.loads(Path('proof-search/_archive/sigma3-394-verification.pkl').read_bytes())
     old=bundle['monoid211']; original=tuple(old['generators']);old_elements=set(old['elements'])
-    output=Path(f'output/research-cache/211-{args.mode}-extensions');output.mkdir(exist_ok=True)
+    output=Path(f'proof-search/_archive/research-cache/211-{args.mode}-extensions');output.mkdir(exist_ok=True)
     seen=set()
     for trial,g in enumerate(candidates() if args.mode=='rank-two' else source_extensions()):
         if g in old_elements:continue
@@ -60,13 +60,13 @@ def main():
         key=frozenset(elements)
         if key in seen:continue
         seen.add(key)
-        n=len(table);folder=output/f'trial{trial}-{n}';folder.mkdir(exist_ok=True)
+        n=len(table);folder=proof-search/_archive/f'trial{trial}-{n}';folder.mkdir(exist_ok=True)
         write_input(folder/'base.in',raw)
         with (folder/'base.projection.txt').open('w') as stream:
             print(n,file=stream);print(*range(n),file=stream)
             for row in table:print(*row,file=stream)
         with (folder/'base.jsonl').open('w') as out, (folder/'base.log').open('w') as err:
-            proc=subprocess.run(['output/research-cache/bin/sigma2-projected',
+            proc=subprocess.run(['proof-search/_archive/research-cache/bin/sigma2-projected',
                     folder/'base.in',folder/'base.projection.txt','1500000',
                     folder/'base-positive.json','75'],stdout=out,stderr=err)
         if proc.returncode:

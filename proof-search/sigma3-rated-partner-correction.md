@@ -1,0 +1,35 @@
+# Retaining the middle partner's rating repairs the strict connector
+
+Let W=Σ₃ and V=Π₂. For the finite original input α:A*→M, keep the ordinary state monoids E⊆M×P(M), their pointed ratings ρ(x), and their scalar projection π. Replace just the projected partner operation by
+
+    P⁺_E(x) = ⋃ { ρ(y) : (x,y) is a directed Π₂ pair over the full E alphabet }.
+
+At x=(e,F) fully idempotent, replace x by (e,F∪F P⁺_E(x) F). Retain every nonidempotent state unchanged. Generate the next monoid from all these replacements and the identity. Start at the diagonal and stop when two consecutive same-anchor rating downsets are equal. All tests are finite, and the only oracle is for the lower class Π₂. There is no change to the original source code. This note proves soundness, termination, permanence of stopping and repair of the M3201 pair from the diagonal. The subsequent [M777 all-stage counterexample](sigma3-uncoded-rated-partner-counterexample777.md) addresses general pair-completeness of this minimal rule.
+
+## Why rating members are sound lower middles
+
+Joint soundness means each x=(s,F) has a single original profinite word u_x with αu_x=s and, for every f∈F, some original u_{x,f}≥_W u_x of scalar f. These alternatives agree with u_x on BΣ₂. Choose such a package for every letter x∈E. Replacing x by u_x defines a continuous profinite substitution and preserves V comparisons. For a profinite E-word U, its substituted source has a W-upper witness for each member of ρ(eval U). To see this, approximate U by finite words with its E evaluation. Factor the selected member into choices from their letter ratings, multiply the corresponding upper witnesses, and take a convergent subsequence. The substituted source has the stated limit. The resulting upper witnesses agree with it on BΣ₂.
+
+For any internal comparison U≤_V Z, its substituted comparison persists when the target is switched to any of these original W-upper witnesses at eval Z. Thus one may select r∈ρ(eval Z) as a lower middle. Suppose eval U=(e,F) with e²=e and F²=F. If u is the substituted source, u^ω has a joint W-upper package containing F, by writing each f∈F as a product of arbitrarily many F members and taking limits. For a chosen middle witness z with u≤_V z, polynomial insertion gives u^(ω+1)≤_W u^ω z u^ω, and u^ω≡_W u^(ω+1). Replacing both flanks by their W-upper witnesses gives the entire package F∪F{r}F at the same source u^ω. Different r can use different starting internal comparisons. Multiply these finitely many original source packages to collect all the middles into one package: choosing F in all but one factor preserves F{r}F by F²=F. Choose F throughout to retain F. Products and the diagonal give the induction.
+
+## Domination and stopping
+
+Write E≼E′ when each state of E is dominated at its own scalar by a state of E′. Let Γ denote the new transformer. Then Γ(E)≼Γ(E′). Choose a dominating E′ letter for each E letter. Consider x=(e,F)∈E fully idempotent and any r∈ρ(y) for an internal comparison U≤_V Z at x,y. Under the letter substitution, let z,w∈E′ be the evaluations. They respectively dominate x,y. Set q=z^ω and a=z^(ω−1), using the positive inverse power in the finite cyclic semigroup. Then qza=q. The rating of every positive power of z contains F because F²=F⊆ρ(z); πz=e. In particular ρ(q),ρ(a) contain F.
+
+Use the diagonal comparisons at q,a on the two sides of the comparison at z,w. This gives an internal V pair of E′ with source q and target qwa. Its whole target rating contains F{r}F. Updating the full idempotent q on the next step supplies a rating at e containing F and ρ(q)·F{r}F·ρ(q), hence containing F{r}F. Take the product of those states over r, as in the soundness argument, to dominate the whole updated x. A nonfull retained x is dominated by the update (or retention) of its chosen dominating letter. Identity and products complete the proof.
+
+Each individual run has increasing downsets because replacement preserves old ratings under domination. Finite ascending chains stabilize. Since Γ is monotone under domination, equality of consecutive downsets forces equality at every subsequent formal stage. Also, the original scalar-only transformer Φ satisfies Φ(E)≼Γ(E), as y is pointed. Induction therefore gives Φⁱ(E₀)≼Γⁱ(E₀) at every fixed index, without assuming elementwise inclusion or an idempotent lift for each individual lower pair.
+
+## Explicit third-update repair on M3201
+
+The old-letter alphabet face of M3201 contains the old E₂ state 98, anchored at old 28 with rating {28,151,160}. After two revised updates there is a dominating state k with the same scalar. Its members are all old-letter values by joint soundness and the old-letter clopen test. The singleton nonidempotent original letters u,v,p,q,h,o persist throughout. On the revised E₂ alphabet put L=(uv)^ω and R=L u L, so L≤Σ₂R. Form the two words
+
+    D = (p R o)(h k o)(q R o),      B = (p L o)(h k o)(q L o).
+
+We have B≤Σ₂D, hence eval B is an internal Π₂ partner of eval D. The two exterior rejecting gates in D restrict its core to outer {0,1,2}. Every possible old work action permits neither loop, just the outer-1 loop, or just the outer-2 loop; no work word permits both. All three possibilities occur through 28,151,160. Thus eval D is (154,{154,59,1820}), precisely the three partial identities on {0}, {0,1} and {0,2}. Their set squares to itself, so this is a full idempotent on a single occurrence.
+
+B has both accepting gates. Its scalar is 19 and its whole rating is {19,2129}, with 2129 obtained by selecting old 160 in its central k. The [repair checker](../experiments/verify_sigma3_rated_partner_repair.py) verifies the two macro ratings even allowing all 347 old alternatives in k; every sandwich using 19 fails to give 2129. Γ uses the retained alternative and inserts 59·2129·1820=2129 at 154. This is a finite derivation from the diagonal. Permanence of plateaus implies this member also belongs to the graph actually returned. The [numeric report](_archive/research-cache/347-strict-guarded-selector/rated-partner-repair.json) records the data on the [certified strict-selector construction](_archive/sigma3-strict-guarded-selector.md).
+
+## The difference from the content-sensitive rule
+
+The general lower-level induction asks to insert a middle rating b with a given *original* content into two copies of a stabilized lower word z. In the unchanged internal alphabet, the desired comparison z^ω≤Σ₂ z^ω b z^ω can fail whenever the token b does not occur in z, even when b's original content agrees with that of z. The BΣ₁ language “the token b does not occur” already separates these two particular internal words. That observation alone only obstructs a proof step. The [M777 construction](sigma3-uncoded-rated-partner-counterexample777.md) exploits the same gap at all stages by forcing a middle word of singleton-rated tokens. The [content-sensitive lower query](sigma3-content-coded-rated-partner-correction.md) restricts unmarked gaps to original support and admits a general completeness proof.

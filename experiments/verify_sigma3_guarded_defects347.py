@@ -38,10 +38,10 @@ def audit(first, oracle, bound, old_report):
 
 
 if __name__=='__main__':
-    cache=Path('output/research-cache')
-    source=Path('output/sigma3-347-target-verification.json')
+    cache=Path('proof-search/_archive/research-cache')
+    source=Path('proof-search/_archive/sigma3-347-target-verification.json')
     for n,first,oracle in [
-        (1088,Path('output/sigma3-later-periodic-cycle12-first.pkl'),Path('/tmp/dotdepth-proof-cycle1088.jsonl')),
+        (1088,Path('proof-search/_archive/sigma3-later-periodic-cycle12-first.pkl'),Path('/tmp/dotdepth-proof-cycle1088.jsonl')),
         (1140,cache/'1140-gate/first.pkl',cache/'1140-gate/base.projected.jsonl')]:
         folder=cache/f'{n}-gate'
         result=audit(first,oracle,folder/'guarded-ideal-verification.json',source)

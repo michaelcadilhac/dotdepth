@@ -33,7 +33,7 @@ def verify_oracle(folder, name, table, generators, projection, root, temporary):
         print(len(points), file=stream)
         for source, mask, members in points:
             print(source, mask, len(members), *members, file=stream)
-    upper_checker = Path("output/research-cache/bin/verify-projected-upper")
+    upper_checker = Path("proof-search/_archive/research-cache/bin/verify-projected-upper")
     checked = json.loads(subprocess.check_output([upper_checker, nt, pt, upper]))
     assert checked["verified_upper"]
     return relation["projected_sigma2_pairs"], dict(lower=lower, upper=checked)

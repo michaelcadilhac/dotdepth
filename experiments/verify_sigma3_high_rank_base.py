@@ -81,9 +81,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folders', type=Path, nargs='+')
     parser.add_argument('--upper-checker', type=Path,
-                        default=Path('output/research-cache/bin/verify-projected-upper'))
+                        default=Path('proof-search/_archive/research-cache/bin/verify-projected-upper'))
     args = parser.parse_args()
-    ambient = pickle.loads(Path('output/research-cache/211-source-extensions/trial16-299/first.pkl')
+    ambient = pickle.loads(Path('proof-search/_archive/research-cache/211-source-extensions/trial16-299/first.pkl')
                            .read_bytes())['input']
     for folder in args.folders:
         result = check(folder, ambient, args.upper_checker)

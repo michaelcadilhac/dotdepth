@@ -89,6 +89,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('caps', nargs='*', type=int, default=[2, 3, 4, 5])
     args = parser.parse_args()
-    base = Path('output/research-cache/211-rank-two-extensions/old-211-stages.pkl')
+    base = Path('proof-search/_archive/research-cache/211-rank-two-extensions/old-211-stages.pkl')
     old = pickle.loads(base.read_bytes())['input']
     print(json.dumps([construct(old, cap) for cap in args.caps], indent=2))

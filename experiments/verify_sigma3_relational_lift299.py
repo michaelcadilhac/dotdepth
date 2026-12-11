@@ -9,11 +9,11 @@ from sigma3_joint_base_filter import joint_defects
 
 
 def main():
-    folder=Path('output/research-cache/211-source-extensions/trial16-299')
+    folder=Path('proof-search/_archive/research-cache/211-source-extensions/trial16-299')
     base=json.loads((folder/'no-first-hom-verification.json').read_text())
     assert base['verified']
     d=pickle.loads((folder/'first-full.pkl').read_bytes());new=d['elements'];data=d['input']
-    old_bundle=pickle.loads(Path('output/sigma3-394-verification.pkl').read_bytes())
+    old_bundle=pickle.loads(Path('proof-search/_archive/sigma3-394-verification.pkl').read_bytes())
     old=old_bundle['monoid211'];old_pairs=old_bundle['sigma3_211']
     ex,_,es,gs,ts=expansion(old,old['sigma2_pairs'])
     new_ex=Expansion(data['table'])

@@ -274,7 +274,7 @@ def main():
     root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('certificate', nargs='?', type=Path,
-                        default=root / 'output/sigma2-incompleteness-certificate.json')
+                        default=root / 'proof-search/sigma2-incompleteness-certificate.json')
     parser.add_argument('--report', type=Path)
     args = parser.parse_args()
     start = time.monotonic()

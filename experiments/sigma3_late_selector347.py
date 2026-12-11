@@ -4,8 +4,8 @@ from pathlib import Path
 import pickle
 from full_expansion_fast_search import monoid
 
-BASE = Path('output/sigma3-347-invariant-data.pkl')
-OUT = Path('output/research-cache/347-late-selector')
+BASE = Path('proof-search/_archive/sigma3-347-invariant-data.pkl')
+OUT = Path('proof-search/_archive/research-cache/347-late-selector')
 
 
 def predicate(old_generators, kind):

@@ -2,7 +2,7 @@
 """Verify an obstruction to lifting Sigma_2 pairs with an idempotent endpoint.
 
 This is NOT a counterexample to the modified expansion algorithm.
-The mathematical argument is in output/pdf/modified-expansion-sigma3.tex.
+The mathematical argument is in proof-search/_archive/pdf/modified-expansion-sigma3.tex.
 """
 import json
 

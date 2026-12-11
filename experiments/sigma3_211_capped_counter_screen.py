@@ -41,7 +41,7 @@ def run(folder, data, old_graph, oracle_seconds):
             print(*row, file=stream)
     oracle_path = folder / 'base.jsonl'
     with oracle_path.open('w') as out, (folder / 'base.log').open('w') as err:
-        proc = subprocess.run(['output/research-cache/bin/sigma2-projected',
+        proc = subprocess.run(['proof-search/_archive/research-cache/bin/sigma2-projected',
                                table_path, projection_path, '1500000',
                                folder / 'base-positive.json', str(oracle_seconds)], stdout=out, stderr=err)
     if proc.returncode:
@@ -77,7 +77,7 @@ if __name__ == '__main__':
     parser.add_argument('--location', type=int, default=2)
     parser.add_argument('--oracle-seconds', type=int, default=120)
     args = parser.parse_args()
-    with Path('output/sigma3-394-verification.pkl').open('rb') as stream:
+    with Path('proof-search/_archive/sigma3-394-verification.pkl').open('rb') as stream:
         old_bundle = pickle.load(stream)
     args.folder.mkdir(exist_ok=True, parents=True)
     result = run(args.folder, prepare(old_bundle['monoid211'], args.cap, args.letter, args.location),

@@ -6,11 +6,11 @@ from verify_sigma3_joint_base import check_first
 
 
 def main():
-    folder=Path('output/research-cache/211-zero-frame')
-    t,first,q,base=check_first(folder,Path('output/research-cache/bin/verify-projected-upper'))
+    folder=Path('proof-search/_archive/research-cache/211-zero-frame')
+    t,first,q,base=check_first(folder,Path('proof-search/_archive/research-cache/bin/verify-projected-upper'))
     data=pickle.loads((folder/'first.pkl').read_bytes())['input']
     note=json.loads((folder/'zero-first.json').read_text())
-    bundle=pickle.loads(Path('output/sigma3-394-verification.pkl').read_bytes())
+    bundle=pickle.loads(Path('proof-search/_archive/sigma3-394-verification.pkl').read_bytes())
     m=bundle['monoid211'];old=m['table'];emb=note['old_embedding'];n=len(old)
     s,h=data['generator_indices'][-2:];e,z=note['source_old_pair']
     source,accepted=note['zero_pair'];identity=tuple(range(n+3))

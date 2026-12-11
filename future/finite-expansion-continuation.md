@@ -802,7 +802,7 @@ The improvement worth seeking is now specific: establish (C2), first at the four
 ## References and dependencies
 
 1. Karsten Henckell and Samuel Herman, [*Product Expansions Redux*](https://arxiv.org/pdf/2110.11513), especially Definition 6.2 and Section 7. Used for the standard blowup terminology and the finite flow construction. Its subgroup upper-bound application is not used as a theorem about the lower-variety pairs considered here.
-2. The accompanying [fourth-level finite-target proof](sandbox:/workspace/scratch/5ae6428a543d/output/sigma4-finite-target-proof.md), Theorem 1, supplies second-level target invariance for Corollary R2. Its semantic-completion dependency is stated there.
+2. The accompanying [fourth-level finite-target proof](sigma4-finite-target-proof.md), Theorem 1, supplies second-level target invariance for Corollary R2. Its semantic-completion dependency is stated there.
 3. The old manuscript's polynomial insertion inequality, cut-transfer lemma, and profinite factorization forest are the language-theoretic ingredients of Proposition 1 and Proposition C1. The flawed stability argument for its proposed finite expansion is not used.
 
 The new algebra, the structural transition-preimage construction, and the actual-stage counterexample were checked independently. Later independent checks establish the fourth-level failure of (C2) for the particular tagged-fiber cover. They do not establish (C2) for the revised flow or a general finite stable-cover theorem.

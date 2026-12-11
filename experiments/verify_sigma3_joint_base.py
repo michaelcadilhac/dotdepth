@@ -55,7 +55,7 @@ def check(folder, binary):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folders',type=Path,nargs='+')
-    parser.add_argument('--binary',type=Path,default=Path('output/research-cache/bin/verify-projected-upper'))
+    parser.add_argument('--binary',type=Path,default=Path('proof-search/_archive/research-cache/bin/verify-projected-upper'))
     args = parser.parse_args()
     for folder in args.folders:
         report = check(folder,args.binary)

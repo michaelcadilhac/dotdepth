@@ -24,8 +24,8 @@ def upper(table,g,old,initial):
 
 
 def main():
-    bundle=pickle.loads(Path('output/sigma3-394-verification.pkl').read_bytes());old=bundle['monoid211']
-    for case in sorted(Path('output/research-cache/211-rank-two-extensions').glob('*/screen.json')):
+    bundle=pickle.loads(Path('proof-search/_archive/sigma3-394-verification.pkl').read_bytes());old=bundle['monoid211']
+    for case in sorted(Path('proof-search/_archive/research-cache/211-rank-two-extensions').glob('*/screen.json')):
         folder=case.parent;d=pickle.loads((folder/'first.pkl').read_bytes());a=d['input'];t=a['table']
         idx={g:i for i,g in enumerate(a['elements'])};embed=[idx[g] for g in old['elements']]
         known={(embed[s],embed[t]) for s,t in bundle['sigma3_211']}

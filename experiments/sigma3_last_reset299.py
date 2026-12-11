@@ -20,7 +20,7 @@ def base(folder,generators):
         print(len(t),file=stream);print(*range(len(t)),file=stream)
         for row in t:print(*row,file=stream)
     with (folder/'base.jsonl').open('w') as out,(folder/'base.log').open('w') as err:
-        proc=subprocess.run(['output/research-cache/bin/sigma2-projected',
+        proc=subprocess.run(['proof-search/_archive/research-cache/bin/sigma2-projected',
             folder/'base.in',folder/'base.projection.txt','1500000',folder/'base-positive.json','180'],
             stdout=out,stderr=err)
         if proc.returncode:raise ValueError(('base oracle',folder,proc.returncode))
@@ -32,12 +32,12 @@ def base(folder,generators):
 
 
 def main():
-    old_folder=Path('output/research-cache/211-source-extensions/trial16-299')
+    old_folder=Path('proof-search/_archive/research-cache/211-source-extensions/trial16-299')
     d=pickle.loads((old_folder/'first.pkl').read_bytes())['input']
     full=pickle.loads((old_folder/'second-lower-graph.pkl').read_bytes())
     original=tuple(d['generators']);idx={v:i for i,v in enumerate(d['elements'])}
     for l,r in [(4,5),(2,3),(0,1),(3,1),(4,6),(0,6),(1,6),(2,6),(3,6),(5,6)]:
-        path=Path(f'output/research-cache/299-last-reset/letters{l}{r}')
+        path=Path(f'proof-search/_archive/research-cache/299-last-reset/letters{l}{r}')
         free=tuple(g for i,g in enumerate(original) if i not in (l,r))
         b,old,oq=base(path/'free',free)
         remaining,_=joint_defects(b['table'],old,oq['maximal_pointed_ratings'])

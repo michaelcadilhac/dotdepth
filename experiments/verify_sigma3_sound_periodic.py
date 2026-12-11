@@ -14,7 +14,7 @@ from verify_sigma2_pair_certificate import verify
 
 
 def main():
-    output = Path(__file__).resolve().parents[1] / 'output'
+    output = Path(__file__).resolve().parents[1] / 'proof-search' / '_archive'
     with (output / 'sigma3-sound-periodic-subrating.pkl').open('rb') as src:
         data = pickle.load(src)
     table = data['input']['table']

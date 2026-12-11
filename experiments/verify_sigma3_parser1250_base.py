@@ -101,7 +101,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', type=Path)
     parser.add_argument('--upper-checker', type=Path,
-                        default=Path('output/research-cache/bin/verify-projected-upper'))
+                        default=Path('proof-search/_archive/research-cache/bin/verify-projected-upper'))
     args = parser.parse_args()
     report = json.dumps(verify(args.folder, args.upper_checker), indent=2) + '\n'
     (args.folder / 'base-verification.json').write_text(report)

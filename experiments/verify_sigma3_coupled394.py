@@ -39,7 +39,7 @@ def read_table(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--directory', type=Path, default=Path('/tmp/dotdepth-agent-coupled394'))
-    parser.add_argument('--output', type=Path, default=Path('output/sigma3-394-verification.json'))
+    parser.add_argument('--output', type=Path, default=Path('proof-search/_archive/sigma3-394-verification.json'))
     args = parser.parse_args(); folder = args.directory
     data = load(folder/'second-677upper.pkl')
     first = load(folder/'first.pkl')
@@ -152,7 +152,7 @@ def main():
         report = json.loads((folder/(name+'-verified.json')).read_text())
         assert report.get('verified', report.get('verified_upper', False))
         checks[name] = report
-    checks['component157-upper'] = json.loads(Path('output/sigma3-157-upper-verification.json').read_text())
+    checks['component157-upper'] = json.loads(Path('proof-search/_archive/sigma3-157-upper-verification.json').read_text())
     assert checks['component157-upper']['verified']
     graph_sizes = [len(ex.graph(E)) for E in [diagonal, E1, E2]]
     assert graph_sizes[0] < graph_sizes[1] < graph_sizes[2]

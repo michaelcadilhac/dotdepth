@@ -23,12 +23,12 @@ from trivial_pairs_corrected import contents
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=Path('output/research-cache/correlated138-157'))
-    parser.add_argument('--engine', type=Path, default=Path('output/research-cache/bin/sigma2-projected'))
+    parser.add_argument('--output', type=Path, default=Path('proof-search/_archive/research-cache/correlated138-157'))
+    parser.add_argument('--engine', type=Path, default=Path('proof-search/_archive/research-cache/bin/sigma2-projected'))
     parser.add_argument('--limit', type=int, default=2000)
     parser.add_argument('--timeout', type=float, default=30)
     args = parser.parse_args(); args.output.mkdir(parents=True, exist_ok=True)
-    bundle = pickle.load(open('output/sigma3-394-verification.pkl', 'rb'))
+    bundle = pickle.load(open('proof-search/_archive/sigma3-394-verification.pkl', 'rb'))
     A = bundle['monoid157']; index_a = {x:i for i,x in enumerate(A['elements'])}
     left = tuple(GENERATORS.values()); right = A['generators']
     started = time.monotonic()

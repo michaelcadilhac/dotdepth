@@ -70,7 +70,7 @@ def main():
     for size, source, target, left, right in [(157, 87, 91, 110, 110), (347, 151, 160, 313, 151)]:
         table, generators = transforms() if size == 157 else matrices()[1:]
         expansion = Expansion(table)
-        with gzip.open(f'output/sigma3-{size}-target-base-positive.json.gz', 'rt') as stream:
+        with gzip.open(f'proof-search/_archive/sigma3-{size}-target-base-positive.json.gz', 'rt') as stream:
             base, _ = certify_base(table, generators, expansion, json.load(stream))
         if size == 157:
             seeds = []
@@ -81,7 +81,7 @@ def main():
                 seeds.append((s, rating))
             elements, _, _ = expansion.generate(seeds)
         else:
-            with Path('output/sigma3-347-invariant-data.pkl').open('rb') as stream:
+            with Path('proof-search/_archive/sigma3-347-invariant-data.pkl').open('rb') as stream:
                 data = pickle.load(stream)
             assert table == data['input']['table']
             elements = data['expansions'][-1]

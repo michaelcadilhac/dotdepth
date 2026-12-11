@@ -6,7 +6,7 @@ import pickle
 from full_expansion_fast_search import monoid
 from sigma3_trace_controls211 import OLD, trim, witness
 
-OUT = Path('output/research-cache/211-nested-gate')
+OUT = Path('proof-search/_archive/research-cache/211-nested-gate')
 
 
 def build(original):

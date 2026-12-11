@@ -11,7 +11,7 @@ from verify_sigma3_selector_second_gap import check as verify_second_gap
 from verify_sigma3_three_round_old_core import update
 
 
-OUT = Path('output/research-cache/347-strict-guarded-selector')
+OUT = Path('proof-search/_archive/research-cache/347-strict-guarded-selector')
 
 
 def main():
@@ -72,7 +72,7 @@ def main():
     assert not action(product(p, left, o, core[166], q, left, o))
     assert 0 == elements[source][0] and 2 == elements[target][1]
     terminal = old['source']
-    with gzip.open('output/sigma3-347-positive.json.gz', 'rt') as stream:
+    with gzip.open('proof-search/_archive/sigma3-347-positive.json.gz', 'rt') as stream:
         old_positive = json.load(stream)
     old_rows = [0] * len(terminal)
     for i in old_positive['maximal_roots']:

@@ -15,7 +15,7 @@ from verify_sigma3_target_separator347 import matrices, verify as verify_exact_g
 
 
 def main():
-    output = Path('output')
+    output = Path('proof-search/_archive')
     with gzip.open(output / 'sigma3-347-target-base-positive.json.gz', 'rt') as stream:
         base_proof = json.load(stream)
         common = verify_common_source(base_proof, json.loads(

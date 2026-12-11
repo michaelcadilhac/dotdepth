@@ -12,14 +12,14 @@ def load(path):
 
 
 def main():
-    source=Path('output/research-cache/211-source-extensions/trial16-299')
+    source=Path('proof-search/_archive/research-cache/211-source-extensions/trial16-299')
     origin=load(source/'first.pkl');old=origin['input'];old_graph=load(source/'second-lower-graph.pkl')
     bound=json.loads((source/'relational-transfer-verification.json').read_text())
     assert bound['verified'] and bound['remaining_defects']==[] and len(old_graph)==bound['second_lower_pairs']
     forced=json.loads((source/'no-first-hom-verification.json').read_text())['forced_generator_images']
     old_index={v:i for i,v in enumerate(old['elements'])}
-    binary=Path('output/research-cache/bin/verify-projected-upper')
-    for folder in sorted(Path('output/research-cache/299-last-reset').glob('letters*')):
+    binary=Path('proof-search/_archive/research-cache/bin/verify-projected-upper')
+    for folder in sorted(Path('proof-search/_archive/research-cache/299-last-reset').glob('letters*')):
         l,r=map(int,folder.name[-2:])
         a=load(folder/'tagged/first.pkl')['input'];free=load(folder/'free/first.pkl')['input']
         ft,free_graph,free_q,free_base=check_first(folder/'free',binary)

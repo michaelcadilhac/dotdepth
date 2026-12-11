@@ -9,7 +9,7 @@ from sigma3_joint_base_filter import joint_defects
 
 
 def verify(folder):
-    table,graph,points,base=check_first(folder,Path('output/research-cache/bin/verify-projected-upper'))
+    table,graph,points,base=check_first(folder,Path('proof-search/_archive/research-cache/bin/verify-projected-upper'))
     data=pickle.loads((folder/'first.pkl').read_bytes())['input']
     escapes,_=joint_defects(table,graph,points)
     found={}
@@ -34,7 +34,7 @@ def verify(folder):
 
 
 if __name__=='__main__':
-    for saved in sorted(Path('output/research-cache/347-alternative-letters').glob('*/first.pkl')):
+    for saved in sorted(Path('proof-search/_archive/research-cache/347-alternative-letters').glob('*/first.pkl')):
         folder=saved.parent
         r=verify(folder)
         (folder/'joint-separators-verification.json').write_text(json.dumps(r,indent=2)+'\n')

@@ -32,7 +32,7 @@ def check_order(table, graph, zero, upper_idempotent):
 
 
 def direct_small(size):
-    proof_file = Path(f'output/sigma3-{size}-target-base-positive.json.gz')
+    proof_file = Path(f'proof-search/_archive/sigma3-{size}-target-base-positive.json.gz')
     with gzip.open(proof_file, 'rt') as stream:
         proof = json.load(stream)
     if size == 157:
@@ -50,7 +50,7 @@ def direct_small(size):
 
 
 def capped_gate():
-    folder = Path('output/research-cache/211-capped-counter/cap4-411')
+    folder = Path('proof-search/_archive/research-cache/211-capped-counter/cap4-411')
     report = json.loads((folder / 'ordinary-repair-verification.json').read_text())
     assert report['verified'] and report['exact_algorithm_stop_and_reference_graph']
     for name, digest in report['sha256'].items():
@@ -61,7 +61,7 @@ def capped_gate():
     graph = Expansion(table).graph(second['elements'])
     assert graph == second['pairs'] and len(graph) == report['second_graph_pairs'] == 1443
     projected_graph = {(projection[s], projection[t]) for s, t in graph}
-    old = pickle.loads(Path('output/sigma3-394-verification.pkl').read_bytes())['monoid211']
+    old = pickle.loads(Path('proof-search/_archive/sigma3-394-verification.pkl').read_bytes())['monoid211']
     old_table = old['table']
     assert set(projection) == set(range(211))
     assert all(projection[u] == old_table[projection[s]][projection[t]]
