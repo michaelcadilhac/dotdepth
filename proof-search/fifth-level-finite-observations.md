@@ -18,7 +18,7 @@ obstructions explaining these qualifications appear at the end.
 ## 1. Notation and the finite array
 
 Use the notation and target hypotheses of
-`future/sigma4-finite-target-proof.md`. In particular, every target is a
+`proof-search/sigma4-finite-target-proof.md`. In particular, every target is a
 closed, weakened, multiplicative word-record relation admitting cuts,
 contains its unit, and has prescribed source images under one finite
 morphism

@@ -34,7 +34,7 @@ on all 45 monoids of size at most four with equality order, run
 
 ## Research index
 
-Start with [FUTURE.md](FUTURE.md) for the current proof status, the results of the upstream continuation, and the next tasks. The current LaTeX manuscripts are [main-fix.tex](../src/main-fix.tex) and [main-stability.tex](../src/main-stability.tex). The [upstream notes](../future/README.md) include Charles's PDFs and checkers. The standalone notes below describe particular proofs, variants, or examples. Some precede the current manuscripts.
+Start with [FUTURE.md](FUTURE.md) for the current proof status, the results of the upstream continuation, and the next tasks. The revised manuscript is in [clean-1](../clean-1/README.md). Earlier manuscripts in [main-fix.tex](../src/main-fix.tex) and [main-stability.tex](../src/main-stability.tex) give the integrated proof and the separate stability argument. The notes below describe particular proofs, variants, and examples.
 
 The [agentic proof-search prompt](agentic-search-prompt.md) specifies the direct stability target, the roles and their reading packets, and the rules for auditing and resuming work.
 
@@ -139,6 +139,31 @@ The [agentic proof-search prompt](agentic-search-prompt.md) specifies the direct
 | [Binary aperiodic reduction](sigma4-binary-aperiodic-separation.md) | Truncates runs and reduces binary Σ₄ computation to finitely many dot-depth separation queries. |
 | [Binary arbitrary-monoid reduction](sigma4-binary-arbitrary-monoid.md) | Extends the reduction to eventual periods in the monogenic actions and describes covering and sandwich tests. |
 
+## Finite-expansion investigations
+
+| Note | Contents |
+| --- | --- |
+| [Completion of witnessed expansions](polynomial-closure-proof-proposal.md) | The original finite-expansion proposal, its completion theorem, and the obligations for effective propagation. |
+| [Canonical enlargement and the source obstruction](finite-expansion-continuation.md) | Sound finite saturation, quotient compatibility, and the comparison needed to recover the source. |
+| [Direct finite enrichment](localized-simplification-search.md) | A shorter soundness proof for finite enrichment and the remaining comparison-lifting problem. |
+| [Expansion at the second positive level](finite-expansion-second-level.md) | A complete construction using subword paths, with the obstruction to extending the same argument. |
+| [Fourth-level expansion test](fourth-level-expansion-test.md) | Explicit fourth-level supports for the block example and the limits of retaining only the source. |
+| [Flow and boundary obstructions](flow-boundary-obstructions.md) | Boundary examples that show where a stable expansion needs a lifted comparison. |
+| [Fourth-level finite targets](sigma4-finite-target-proof.md) | Computes finite target data subject to the semantic completion theorem. |
+| [Fifth-level finite observations](fifth-level-finite-observations.md) | Gives exact finite recurrences and bounds for the arrays used through the fifth level. |
+| [Minimal graded expansion](minimal-graded-expansion.md) | Recovers stability by restoring the grade of zero and proves a sharp size bound. |
+| [Distance-automaton proposal](Rapport-burst-lift-stabilite.md) | Explains what limitedness decides and the missing implication from sound rounds to bounded cost. |
+
+## Continuation by Charles
+
+| Note | Contents |
+| --- | --- |
+| [Stable expansions by strict refinement](raffinement-expansions-stables.tex) · [PDF](raffinement-expansions-stables.pdf) | Bounds the number of strict decreases in the projected table and explains which computation remains unbounded. |
+| [Obstruction to the raw table](obstruction-stabilite-table-brute.tex) · [PDF](obstruction-stabilite-table-brute.pdf) | Uses M777 and M8953 to rule out diagonal initialization and lower saturation on the alphabet of rows. |
+| [Stability by block extension](stabilite-par-extension-de-blocs.tex) · [PDF](stabilite-par-extension-de-blocs.pdf) | Provides the graded block obstruction under `x²=x³`. The [block checker](verifier-blocs.py) verifies its finite constructions. |
+
+The [mixed-corner checker](verify-mixed-corners.py) verifies the finite-band example in the integrated manuscript. The [zero-branching checker](verify-zero-branching.py) uses the same calculations to check the example with two successors at zero. The [upstream archive](_archive/upstream/README.md) holds the manuscript PDFs, draft history, and source snapshots.
+
 ## Examples, tools and archive
 
 | Note | Contents |
@@ -146,6 +171,6 @@ The [agentic proof-search prompt](agentic-search-prompt.md) specifies the direct
 | [Counterexample rules](counterexample-rules.md) | Defines the rules tested and distinguishes false positives, terminal omissions, and round-bound examples. |
 | [Counterexample recipes](counterexample-recipes.md) | Gives explicit constructions and certificate links for the early examples. |
 
-The [counter-example database](counter-example-database.html) links each example to its input, rule, and construction. The [algorithm-variant survey](algorithm-variants.html) summarizes the older investigations and their scope. Portable monoid inputs, selected certificates, and replay tools are in this directory so their filenames can be used directly. Run the scripts from the repository root. For example, `python3 proof-search/check_sigma4_terminal_lift.py` checks the decoder geometry, and `python3 future/continuations/verifier-blocs.py` checks the finite block constructions. Such checks complement the written proofs of the comparisons and of the omissions.
+The [counter-example database](counter-example-database.html) links each example to its input, rule, and construction. The [algorithm-variant survey](algorithm-variants.html) summarizes the older investigations and their scope. Portable monoid inputs, selected certificates, and replay tools are in this directory so their filenames can be used directly. Run the scripts from the repository root. For example, `python3 proof-search/check_sigma4_terminal_lift.py` checks the decoder geometry, and `python3 proof-search/verifier-blocs.py` checks the finite block constructions. Such checks complement the written proofs of the comparisons and of the omissions.
 
 [_archive/](_archive/) holds superseded drafts, other experiments, detailed audits, dated handoffs, historical PDF builds, and local research checkpoints. Its former subdirectories are preserved where tools read several related files together. The [earlier 15-page manuscript](_archive/main-fix.pdf) and its [typeset comparison](_archive/main-fix-typeset-diff.pdf) are snapshots from before the upstream continuation. The worktree can also contain ignored checkpoints and binaries in [_archive/research-cache/](_archive/research-cache/); a fresh checkout contains the tracked fixtures only. Some historical replays require regenerating local inputs or binaries.

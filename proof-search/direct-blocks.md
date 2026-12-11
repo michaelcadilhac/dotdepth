@@ -238,7 +238,7 @@ the first and last $k$ factors determine the product independently
 of the middle, and $D^l=D^{2k}$. This proves aperiodicity.
 
 For the stronger identity use the example in the
-[block note](../future/continuations/stabilite-par-extension-de-blocs.tex)
+[block note](stabilite-par-extension-de-blocs.tex)
 of the syntactic monoid of scattered $tat$ over $\{a,t\}$, with
 $T=\langle t\rangle$. Each letter acts idempotently and the square
 of any word containing both letters contains $tat$, so $M$ satisfies
