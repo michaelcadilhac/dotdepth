@@ -1,0 +1,2410 @@
+\ifdefined\pdfoutput\pdfoutput=1\fi
+\RequirePackage[T1]{fontenc}
+\documentclass[conference]{IEEEtran}
+\usepackage{hyperref,ifdraft}
+\hypersetup{hidelinks}
+\usepackage[mathlines]{lineno}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{algorithm,algpseudocode}
+\usepackage{graphicx,textcomp,xcolor}
+\usepackage[normalem]{ulem}
+\usepackage{contour}
+\usepackage[english]{babel}
+\usepackage{csquotes}
+\usepackage{stmaryrd,tikz,microtype}
+\usepackage{zref-clever,zref-vario}
+\zcsetup{cap}
+\let\Cref=\zcref
+\usepackage{paralist}
+\input{define.orgtex}
+\makeatletter
+\newcommand{\mypar}[2][.]{\par\vspace{.5em}\noindent\myuline{\em #2#1}\mbox{~~}\@ifnextchar\par\@gobble\relax}
+\makeatother
+\usepackage[backend=biber,bibencoding=utf8,style=numeric,maxcitenames=99,maxbibnames=99]{biblatex}
+\DeclareSourcemap{\maps[datatype=bibtex]{\map{
+  \step[fieldsource=doi,final]\step[fieldset=url,null]}}}
+\addbibresource{bib.bib}
+\newcommand{\Bool}{\mathrm{Bool}}
+\newcommand{\Lat}{\mathrm{Lat}}
+\newcommand{\Co}{\mathrm{co}}
+\newcommand{\Init}{\mathsf{I}}
+\newcommand{\suppW}{D_{\cW}^{S}}
+\newcommand{\req}{\mathbin{\uparrow}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Occ}{\operatorname{Occ}}
+\begin{document}
+\title{Separation in the Alternation Hierarchy\\of First-Order Logic on Words}
+\author{}
+\maketitle
+
+\begin{abstract}
+Given two regular languages, is there a finite disjunction of
+first-order sentences that holds on every word of the first language
+and on no word of the second? We decide this separation problem for
+every \(j>0\) when each sentence uses order and letter predicates
+and has \(j\) alternating, possibly empty quantifier blocks starting
+with the existential type.
+
+A finite monoid recognizes a language by assigning values to letters
+and accepting a word if their product lies in a specified subset.
+The empty product is the identity. For each \(j\) we add finitely
+many tests in the fragment to the values of a given finite monoid
+recognizer. This refinement decides separation for every pair of
+languages recognized before adding the tests.
+
+Consider limits of sequences of words whose values eventually
+stabilize in every finite recognizer. A regular language contains
+the limit if it eventually contains the words. For each original
+value \(s\) and set of original values \(F\), we decide whether some
+limit \(u\) of value \(s\) has the following property. For each
+\(m\in F\) there is a limit of value \(m\) satisfying every sentence
+of the fragment true at \(u\). We compute these possibilities by
+a finite recursion in which passing to complementary tests reverses
+the comparison between two limits.
+\end{abstract}
+
+\begin{IEEEkeywords}
+regular languages, first-order logic, alternation hierarchy,
+concatenation hierarchy, profinite words
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+First-order sentences describe words by quantifying over their positions.
+For instance, over \(A=\{a,b,c\}\), let \(\mathbf a(x)\) mean that the
+letter at position \(x\) is \(a\), and similarly for \(b,c\). Consider
+the sentence
+\[
+ \exists x\bigl(\mathbf a(x)\land
+ \forall y\,((x<y\land\mathbf b(y))\to
+ \exists z\,(y<z\land\mathbf c(z)))\bigr).
+\]
+It says that there is an \(a\) after which every \(b\) is followed by
+a \(c\). In prefix form we can use three blocks of quantifiers,
+\(\exists x\,\forall y\,\exists z\). Can we do better?
+
+In fact the word must contain an \(a\) and end in either an \(a\) or
+a \(c\). Conversely, if it ends in an \(a\), choose that last position
+for \(x\), and if it ends in a \(c\), choose any occurrence of \(a\).
+Thus two blocks suffice, as witnessed by
+\[
+ \exists x\,\exists y\,\forall z\,
+ (\mathbf a(x)\land(\mathbf a(y)\lor\mathbf c(y))\land\neg(y<z)).
+\]
+This is a sentence of \(\Sigma_2[<]\). In general we write
+\(\Sigma_j[<]\) for the fragment with \(j\) alternating blocks starting
+with an existential block, allowing empty blocks and the truth constants.
+We also use \(\Sigma_j[<]\) for the class of finite unions of languages so defined. On nonempty words
+we can put a finite disjunction back in prefix form. Over \(A^*\) the
+convention matters. At level one only \(A^*\) can contain \(\eps\),
+whereas from level two on we can add \(\{\eps\}\) by a universal
+sentence and exclude it by requiring a position to exist.
+
+How can we decide whether a given regular language has such a description?
+We consider the more general problem of \emph{separation}. Given regular
+languages \(X,Y\) by finite automata and a class \(\cV\) of languages,
+we ask whether there is an \(L\in\cV\) with
+\(X\subseteq L\) and \(L\cap Y=\emptyset\). We then say that \(X\) is
+\(\cV\)_separable from \(Y\). The order of the two languages matters.
+Taking \(Y=A^*\setminus X\) gives the membership problem for \(\cV\).
+
+\begin{theorem}\label{thm:logic}
+For each \(j>0\), separation and membership are decidable for
+\(\Sigma_j[<]\).
+\end{theorem}
+
+\mypar{From quantifiers to products}
+A \emph{marked product} is a language
+\(L_0a_1L_1\cdots a_nL_n\), with \(a_i\in A\). A word belongs to
+it if one can mark \(n\) positions carrying the indicated letters
+so that the intervening words, including the prefix and suffix,
+belong to the indicated languages. We allow \(n=0\).
+The \emph{polynomial closure} \(\pol(\cV)\) consists of finite unions
+of marked products with factors in \(\cV\). Write \(\Bool\) for Boolean
+closure. Starting with a class \(\cC\), put
+\begin{equation}\label{eq:hierarchy}
+ \cP_1=\pol(\cC),\qquad
+ \cP_{i+1}=\pol(\Bool(\cP_i)).
+\end{equation}
+These are the positive half-levels of the concatenation hierarchy over
+\(\cC\). For \(\cC=\{\emptyset,A^*\}\) the classical correspondence
+between quantifier alternation and concatenation gives
+\(\cP_j=\Sigma_j[<]\)~\cite{perrin-pin86,piwe97}.
+For example, \(\cP_1\) consists of finite unions of tests asking for a
+given scattered subword. Thus \(\{\eps\}\) belongs to
+\(\Bool(\cP_1)\), by excluding each of the letters. Our first example
+now reads
+\[
+ A^*a\{\eps\}\ \cup\ A^*aA^*c\{\eps\}\in\cP_2.
+\]
+
+\mypar{From separation to comparisons}
+We consider classes of regular languages. A \emph{quotienting lattice}
+contains \(\emptyset,A^*\) and is closed under finite unions, finite
+intersections and left and right word quotients. We first describe
+how to study separation for such a class.
+
+A finite monoid \(M\) has an associative multiplication with an
+identity \(1\). Assign each letter an element of \(M\) and each
+word the product of its letters' values, in order, giving \(\eps\)
+the value \(1\). The resulting map \(\mu\colon A^*\to M\)
+is a morphism, since concatenating words multiplies their values.
+The fibre of \(s\in M\) consists of the words of value \(s\).
+The languages recognized by \(\mu\) are precisely the unions of
+its fibres. For each \(\Sigma_j[<]\) we shall refine \(\mu\) by recording,
+alongside the original value, which of finitely many languages
+of the level contain the word.
+
+First, when can a language of a class \(\cW\) contain the whole
+fibre of \(s\) and miss the whole fibre of \(m\)? Call the languages of \(\cW\)
+\emph{tests} and write \(u\leq_{\cW}v\) if every test true of \(u\)
+is true of \(v\). A comparison of this kind with images \(s,m\)
+rules out separation. To obtain the converse for a quotienting lattice
+we allow \emph{profinite words}, that is, limits of sequences of
+words whose images eventually stabilize under each finite morphism.
+We multiply limits by multiplying their eventual values in each
+monoid. Write \(\hat\mu(u)\) for the eventual value of \(u\) under
+\(\mu\). Each regular test likewise has an eventual truth value,
+which we take as its value at the limit. Compactness gives the converse
+(\Cref{lem:compact}).
+
+\mypar{Inserting a factor}
+Let \(\cV\) be a quotienting lattice. What comparisons do we obtain
+when \(\cW=\pol(\cV)\)?
+Consider a profinite word \(h\) with \(hh=h\), called an
+\emph{idempotent}. Call \(v\) an upper word of \(u\) in \(\cW\) if \(u\leq_{\cW}v\).
+Suppose \(h\leq_{\cV}z\). We claim that
+\[
+                         h\leq_{\cW}hzh .
+\]
+Consider a marked product containing \(h\). Choose a finite
+morphism recognizing the product, its factors and their two-sided
+word quotients. Represent \(h\) and \(z\) by finite words with
+the same respective images under this morphism. Repeat the first
+representative many times. The product test still holds by
+idempotence. In a witnessing factorization some interior copy carries
+no mark. We can replace this copy by the representative of \(z\),
+since the test on the copy is a quotient of a factor language,
+hence in \(\cV\). The copies on either side still have the image
+of \(h\). This gives the claim (\Cref{lem:insert}).
+
+For example, take \(A=\{a\}\), the trivial base \(\cV\) and the
+morphism counting length modulo two, written multiplicatively with
+\(\mu(a)=g\), \(g^2=1\). The limit \(h\) of \(a^{n!}\) is
+idempotent, since in each finite monoid the powers of an element are
+eventually periodic and its factorial powers thus stabilize at an
+idempotent. It has image \(1\). As \(h\leq_{\cV}a\),
+the test comparison \(h\leq_{\cW}hah\) gives a word of image \(g\)
+above \(h\). In particular we cannot separate the even words from
+the odd words by tests of this level.
+
+More generally, suppose we already know that each image in a set
+\(F\subseteq M\) occurs above \(h\) in \(\cW\). We can replace
+the two outside copies of \(h\) in \(hzh\) independently by such
+upper words, since comparisons respect multiplication. Thus for
+\(m\) the image of \(z\) and any \(s,s'\in F\), the image \(sms'\)
+also occurs above \(h\). Using setwise multiplication, we enlarge
+\(F\) to
+\(F\cup F\{m\}F\). In the example this enlarges \(\{1\}\) to
+\(\{1,g\}\). If the two outside comparisons merely started at words
+of the same image, neither would have to start at \(h\). This is
+why, for every set \(F\), we keep \emph{all} the first words, or sources, \(u\) above
+which each image in \(F\) has a witness.
+
+\mypar{Generating the labels}
+We say that a label \((s,F)\) \emph{has source} \(u\) if
+\(s=\hat\mu(u)\) and every image in \(F\) has a witness above
+\(u\) in \(\cW\). Which of these labels can we generate at \(u\)?
+Initially we use only \(u\leq_{\cW}u\), so just \((s,\{s\})\)
+and \((s,\emptyset)\) occur there. We multiply labels at \(u,v\) by putting
+\[
+ (s,F)(t,G)=(st,FG)\quad\text{at }uv .
+\]
+Indeed we can multiply the witnesses for the two factors.
+In the unary example, two copies of \((g,\{g\})\) at \(a\)
+give \((1,\{1\})\) at \(aa\). Products and limits of the initial
+labels at letters and \(\eps\) give the initial labels everywhere.
+
+A round makes all the enlargements described above at \(h^2=h\)
+for labels with \(FF=F\), then closes under products, passage
+to subsets of the second coordinate and limits. We want to reach,
+at each \(u\), a single label containing \emph{all} images
+witnessed above \(u\). Merely counting the elements
+of \(F\) will not bound the number of rounds, since multiplying by
+another set can shrink \(F\). Instead we count how many different
+sets \(FY\) can be obtained as \(Y\) ranges over subsets of \(M\).
+This number cannot increase on multiplying \(F\) on either side,
+and it decreases strictly at each proper enlargement of the indicated
+kind (\Cref{lem:depth}).
+
+\mypar[?]{Why cover the sources}
+Let \(u\) be a source. Every \(L\in\cW\) containing \(u\) also
+contains \emph{every} upper word of \(u\). Thus if we can fit
+all the images of \(L\) into the second coordinate \(F\) of a
+label at \(u\), we have missed no upper image.
+
+We first allow the label \((\hat\mu(u),F)\) to occur at a
+different word \(h\). Prescribe any finite morphism \(\beta\)
+and require \(\hat\beta(h)=\hat\beta(u)\). Our goal is to find
+\(L\in\cW\) containing \(u\) and such a label within a bounded
+number of rounds, with
+\[
+ \{\hat\mu(v)\mid u\leq_{\cW}v\}
+ \subseteq\mu(L)\subseteq F
+ \subseteq\{\hat\mu(v)\mid h\leq_{\cW}v\}.
+\]
+Here \(\mu(L)\) is unchanged if we include limits, since every
+eventual image in \(L\) already occurs on a finite word of \(L\).
+
+To obtain these languages, we cover products of words using trees
+of bounded height. Each node
+combines consecutive factors. At a binary node we concatenate the
+two languages. At a node with three or more children the factors
+all have the same idempotent label and the same idempotent value
+under a finite morphism. We keep the two outside languages and
+allow a whole language of \(\cV\) in the middle. We choose it so
+that the enlarged label accounts for all images of this product
+language. A strict enlargement may destroy the equality of labels
+needed higher in the tree. We then rebuild the tree using the new
+labels (\Cref{lem:cover}).
+
+To retain \(\beta\) throughout, we refine it by successive finite
+families of tests. Each family is chosen so that an enlargement
+using one of its middle languages can be witnessed at a word
+agreeing with the old one on all previously added tests and on
+\(\beta\). At a strict enlargement we can thus discard the most
+recent family. The bound on strict enlargements tells us how many
+families to prepare.
+
+The bound on the number of rounds is independent of \(\beta\).
+Fix \(u\) and let \(F_u\) be the set of all images above \(u\).
+For each \(\beta\), passing from \(F\) to \(F_u\) gives us the
+label \((\hat\mu(u),F_u)\) at some \(h\) agreeing with \(u\)
+under \(\beta\). By prescribing more and more morphisms
+jointly we obtain a sequence of such \(h\) converging to \(u\).
+Since the construction includes limits, we obtain the label at
+\(u\) itself (\Cref{thm:point}). The finite output will tell us,
+for each \((s,F)\), whether some \(u\) of image \(s\) satisfies
+\(F\subseteq F_u\).
+
+\mypar{Computing the comparisons}
+Take the trivial base \(\cC=\{\emptyset,A^*\}\). The Boolean
+closure in \eqref{eq:hierarchy} asks for agreement on all tests
+of the preceding level. Inside polynomial closure we can replace
+that Boolean class by the class of \emph{complements} of those tests
+(\Cref{lem:jump}). Preserving a complement from \(h\) to \(z\)
+means preserving its test from \(z\) to \(h\).
+
+Suppose we are enlarging a label \((s,F)\) at level \(i>1\)
+using a middle image \(m\). We seek a word \(z\) of image \(m\)
+and a word \(h\) carrying \((s,F)\) in the current computation
+at level \(i\), with \(z\leq_{\cP_{i-1}}h\).
+Only the reversed comparison uses level \(i-1\). A word above
+\(z\) of image \(s\) alone need not carry the required \(F\).
+We therefore form labels \((m,F')\) at \(z\). Here \(m\) is
+still the image of \(z\). Each member of \(F'\) must occur in
+the current computation at some \(h\) above \(z\) in \(\cP_{i-1}\),
+possibly a different \(h\) for each member. For instance, if
+we also prescribe \(\hat\beta(h)=c\), we ask that \(F'\) contain
+\(((s,F),c)\).
+
+In a later comparison we may seek the whole label \((m,F')\)
+in the role of the middle image. On reversing that comparison
+we keep \((m,F')\) at \(z\) and add a further set of labels
+to be witnessed above this same \(z\). Separate searches for
+the two sets could give different words \(z\).
+
+Reversal alone does not require \(h^2=h\). We keep the label
+\((s,F)\) at \(h\) and the prescribed value \(c\) idempotent.
+We prove separately
+that taking an idempotent power of \(h\) then realizes the enlarged
+label (\Cref{lem:power}). For insertions at level one, the
+comparison uses just the two constant tests, so it always holds.
+It suffices to check separately that the
+label occurs at some word of the prescribed value and that the
+middle image occurs at some word.
+
+Thus we compute finite tables indicating which labels occur at
+which finite values. Reversal can add many requirements to a table
+even as it decreases the level of the comparison. We show that
+the resulting recursion terminates in \Cref{sec:eval}.
+
+\mypar{Related work}
+Our comparisons follow the profinite approach to inseparability
+of Almeida~\cite{almeida99}. We use the insertion inequality for
+polynomial closure of Pin and Weil~\cite{piwe97}, proving the
+direction we need. For the logical hierarchy see also the work
+of Place and Zeitoun~\cite{place-zeitoun2019}.
+
+One generalization of separation is \emph{covering}. Given \(X\)
+and a finite list of languages to avoid, one asks for a finite cover
+of \(X\) by languages of the class, each missing at least one
+language of the list. For a one-element list we recover separation
+by taking the union of the cover.
+Place~\cite[Thm.~3.7 and Cors.~3.9, 3.11]{Place18} established
+decidability of covering at level \(3/2\) (our \(\cP_2\)) over
+finite quotienting Boolean bases, and at level \(5/2\)
+(\(\cP_3\)) for the Straubing--Th\'erien and dot-depth hierarchies.
+Their respective bases on \(A^*\) are \(\{\emptyset,A^*\}\) and
+\(\{\emptyset,\{\eps\},A^+,A^*\}\), where \(A^+=A^*\setminus\{\eps\}\).
+
+Here we decide separation at every positive half-level of the
+Straubing--Th\'erien hierarchy, hence for every \(\Sigma_j[<]\).
+Once separation is decidable for an effectively enumerable class, one can
+list a separator for each separable pair recognized by \(\mu\),
+since there are only finitely many pairs. Our construction also
+computes exactly
+which sets of images admit witnesses above a \emph{common} source
+of a prescribed image (\Cref{thm:main}).
+
+\section{Preliminaries}\label{sec:prelims}
+
+\subsection{Languages and finite monoids}
+Fix a finite alphabet \(A\). We write \(w,w'\) for words in \(A^*\),
+\(\eps\) for the empty word and \(a,b\) for letters. For a language
+\(L\), the left quotient \(w^{-1}L\) is \(\{w'\mid ww'\in L\}\).
+We write \(Lw^{-1}\) for the right quotient, defined symmetrically.
+All language classes considered below consist of regular languages.
+
+A morphism \(\mu\colon A^*\to M\) into a finite monoid preserves
+concatenation and the unit, denoted by \(1\). It recognizes \(L\) if
+\(L=\mu^{-1}(F)\) for some \(F\subseteq M\). For recognition we may
+restrict a morphism to its image. We can compute a recognizer by taking the
+transformations of the states of an automaton, acting from left to
+right. Joining several morphisms means taking their tuple, again
+restricted to its image. The \emph{syntactic morphism} of \(L\) identifies
+two words if they have the same membership in all two-sided word
+quotients of \(L\). There are finitely many such quotients, since the
+two words used to take a quotient matter only through their images
+in a recognizer. Thus this morphism is computable and factors through
+every recognizer of \(L\).
+
+An order on a monoid is understood to be compatible with multiplication
+on both sides. We use equality when no order is specified. Write
+\(\upset F\) and \(\downset F\) for the sets of elements above and below,
+respectively, some element of \(F\), omitting braces for singletons.
+An upset or downset is a set closed upwards or downwards, respectively.
+
+\mypar{Test morphisms}
+Given finitely many languages in a quotienting lattice \(\cV\), include
+all their two-sided quotients as tests. Map a word to the set of tests
+it passes, ordered by inclusion. Equality of test sets is a congruence
+and inclusion is compatible with multiplication, since we can move
+any word on the left or the right into the test by taking a quotient.
+This defines a finite ordered monoid and a \emph{test morphism} \(q\).
+Each \(q^{-1}(\upset m)\) is in \(\cV\), being the intersection of
+the tests in \(m\). Hence so is the inverse image of every upset.
+
+\begin{lemma}\label{lem:pol}
+If \(\cV\) is a quotienting lattice, so is \(\cW=\pol(\cV)\).
+Moreover, \(\cW\) is closed under marked and ordinary concatenation.
+\end{lemma}
+\begin{proof}
+In taking a left quotient by a letter of a marked product we may
+consume the letter in its first factor, or use it as the first mark
+if the first factor contains \(\eps\) and the letters agree. This gives
+a union of marked products. Right quotients are symmetric. Marked
+concatenation distributes over unions and joins two lists of marks.
+For ordinary concatenation use
+\(\bigcup_{a\in A}La(a^{-1}R)\), adding \(L\) if \(\eps\in R\).
+
+To intersect two marked products, take the test morphism for all their
+factors. In a word witnessing both products, superimpose the two lists
+of marks, allowing marks to coincide. Record the letters and, for each
+gap including the two ends, the value \(m\) of the intervening word.
+Replace each such word by the language \(q^{-1}(\upset m)\).
+The resulting marked product contains the witness and lies in both
+products. Indeed the image of every original factor can only increase,
+by compatibility, and its test thus remains true. There are finitely
+many alignments and values, so taking their union over the patterns
+that occur proves intersection closure.
+\end{proof}
+
+\subsection{Profinite words and inequalities}\label{sec:prof}
+
+We recall the part of profinite theory we shall need
+(see also~\cite{pin2009}). List all morphisms from \(A^*\) into finite
+monoids, up to renaming elements. Represent \(w\) by the tuple of all
+its images. Distinct words give distinct tuples, since singletons are
+regular. A sequence of tuples converges if in each coordinate the
+values are eventually constant. The \emph{free profinite monoid}
+\(K=\hat{A^*}\) consists of the limits of sequences of words. Equivalently,
+a tuple belongs to \(K\) if any finite number of its coordinates can
+be realized simultaneously by a word. For the converse, realize the
+first \(n\) coordinates for each \(n\) in turn.
+
+We use \(u,v,z,h\) for profinite words, which include the finite
+words. Multiplication is coordinatewise and continuous, that is, it
+commutes with limits. Each morphism \(\mu\colon A^*\to M\) extends
+to a continuous morphism \(\hat\mu\colon K\to M\) by reading its
+coordinate. By joining morphisms we can specify any finite
+collection of coordinate values at \(u\) by one fibre of a map
+\(\hat\mu\) containing \(u\).
+
+Here are the elementary topological facts behind our arguments.
+A set is open if each point lies in such a fibre contained in the set,
+closed if its complement is open, and clopen if both hold.
+The closure of a set consists of all limits of sequences from it,
+as one sees by prescribing successively more coordinates. In particular
+\(A^*\) is dense in \(K\). Every sequence has a convergent subsequence.
+Indeed one can successively restrict to infinite subsequences constant
+on the first, second, and subsequent coordinates, then take the diagonal.
+The limit still satisfies the finite realizability condition. This
+also works in finite products of \(K\) and finite discrete spaces.
+
+We shall use \emph{compactness} in two ways. First, a closed subset
+of any of these spaces has a finite subcover from any open cover.
+Otherwise, refining by the first \(n\) coordinates in turn, we could
+choose nested fibres whose intersections with the closed set admit no
+finite subcover. Their limit belongs to the set and some member of
+the cover contains a whole fibre about it, a contradiction. Second,
+continuous images of closed subsets in these spaces are compact and
+closed. For closedness simply take a converging subsequence of preimages
+of any convergent sequence of images.
+
+The closure of a regular language \(L=\mu^{-1}(F)\) in \(K\) is
+\(\hat\mu^{-1}(F)\), by density. Thus it is clopen. Conversely a clopen
+set is a finite union of fibres by compactness. We identify a regular
+language with its clopen extension whenever we consider profinite
+words. This preserves Boolean operations and products. Indeed the
+product of two closures is closed by compactness, and each of its
+points is a limit of products of finite words from the two languages.
+In particular products of clopen sets are clopen. Finite words
+are isolated, and every factorization of one into profinite words is an
+ordinary word factorization. To see this, approximate the factors by
+words. Their product is eventually the prescribed finite word, which
+has only finitely many factorizations of the given length.
+
+In a finite monoid the powers of an element are eventually periodic.
+Thus \(m^{n!}\) eventually equals the unique idempotent positive power
+\(m^\omega\), and \(m^{n!-1}\) also stabilizes. Taking these limits
+coordinatewise defines \(u^\omega\) and \(u^{\omega-1}\) in \(K\).
+In particular \(u^\omega=u^{\omega-1}u\) and
+\(u^{\omega+1}=u^\omega u\).
+
+\mypar{Inequalities}
+For a quotienting lattice \(\cV\), write
+\[
+ u\leq_{\cV}v
+ \quad\Longleftrightarrow\quad
+ (\forall L\in\cV)\,[u\in L\ \Rightarrow\ v\in L].
+\]
+This preorder is closed, since a test violating the implication
+continues to do so in a neighbourhood of \((u,v)\). It is compatible
+with multiplication by finite words on either side by quotient
+closure, hence by profinite words by density and closedness.
+
+\begin{lemma}[Compact separation]\label{lem:compact}
+For compact \(X,Y\subseteq K\), there is an \(L\in\cV\) containing
+\(X\) and disjoint from \(Y\) if and only if there are no
+\(u\in X,v\in Y\) with \(u\leq_{\cV}v\).
+\end{lemma}
+\begin{proof}
+Necessity follows from the definition. Conversely, for fixed \(u\)
+each \(v\in Y\) fails a test true at \(u\). The complements of these
+tests cover \(Y\). Intersect the tests of a finite subcover to obtain
+a language containing \(u\) and missing \(Y\). Finitely many of these
+languages cover \(X\), so take their union.
+\end{proof}
+
+A \emph{directed \(\cV\)_pair} for \(\mu\) is a pair
+\((\hat\mu(u),\hat\mu(v))\) with \(u\leq_{\cV}v\). Applying
+\Cref{lem:compact} to two fibres shows that \((m,n)\) is such a pair
+exactly when \(\mu^{-1}(m)\) is not \(\cV\)_separable from
+\(\mu^{-1}(n)\).
+
+\begin{lemma}\label{lem:cuts}
+Let \(\cW=\pol(\cV)\). If \(u_1u_2\leq_{\cW}v\), then
+\(v=v_1v_2\) with \(u_i\leq_{\cW}v_i\) for \(i=1,2\).
+\end{lemma}
+\begin{proof}
+The set of cuts \((v_1,v_2)\) of \(v\) is compact, being closed in
+\(K^2\). Impose on each \(v_i\) all the tests of \(\cW\) true at
+\(u_i\). Any finite number of requirements can be met. Intersect
+the tests on each side and concatenate the two languages. By
+\Cref{lem:pol} the result belongs to \(\cW\), hence contains \(v\).
+Compactness gives a cut meeting all requirements, since otherwise
+their open complements would have a finite subcover.
+\end{proof}
+
+\begin{lemma}[Polynomial insertion, cf.~\cite{piwe97}]\label{lem:insert}
+For every quotienting lattice \(\cV\),
+\[
+ h\leq_{\cV}z\quad\Longrightarrow\quad
+ h^{\omega+1}\leq_{\pol(\cV)} h^\omega z h^\omega .
+\]
+\end{lemma}
+\begin{proof}
+Take a marked product with \(k\) marks containing \(h^{\omega+1}\).
+Choose a finite morphism recognizing the product and all two-sided
+quotients of its factors. Let \(w,w'\) represent the images of \(h,z\).
+For all large \(n\), \(w^{n!+1}\) belongs to the product.
+There are at least \(k+1\) copies of \(w\) with both surrounding
+powers having the image of \(h^\omega\). Indeed we can split \(n!\)
+in at least that many ways into two positive multiples of a fixed
+idempotent exponent of the image of \(w\).
+
+Fix a witnessing factorization. One of these copies contains no
+mark. Within its factor, membership of the copy in the appropriate
+two-sided quotient transfers from \(w\) to \(h\), then to \(z\) by
+hypothesis and back to \(w'\). If \(w=\eps\), there are no marks and
+we use an empty copy. The replacement gives a word in the product
+with the image of \(h^\omega z h^\omega\), as required.
+\end{proof}
+
+\section{Main theorem and structure of the proof}\label{sec:main}
+
+\subsection{The base and the first alternation}
+
+For the logical hierarchy we need only
+\(\cC=\{\emptyset,A^*\}\). We give the mathematical construction
+for an arbitrary quotienting lattice \(\cC\) of regular languages.
+We shall specify the base when we come to compute the relations
+of the construction.
+
+Write \(\Co\cP\) for the class of individual complements of members
+of \(\cP\), and \(\Lat\) for lattice closure. In order to reverse
+comparisons when passing down the hierarchy, put
+\[
+ \cV_1=\cC,\qquad
+ \cV_{i+1}=\Lat(\Co\cP_i\cup\cC).
+\]
+All these classes are quotienting lattices by \Cref{lem:pol} and
+the fact that quotients commute with Boolean operations.
+
+\begin{lemma}\label{lem:jump}
+For \(i\geq1\), \(\cP_i=\pol(\cV_i)\). For \(i>1\),
+\[
+ h\leq_{\cV_i}z
+ \ \Longleftrightarrow\
+ z\leq_{\cP_{i-1}}h\ \text{ and }\ h\leq_{\cC}z .
+\]
+The last comparison is redundant if \(i\geq3\), or if \(i=2\)
+and \(\cC\) is Boolean.
+\end{lemma}
+\begin{proof}
+The comparison follows by checking the generators. For \(i\geq3\),
+\(\Bool(\cP_{i-2})\subseteq\Co\cP_{i-1}\) since the Boolean class
+and all its complements already lie in \(\cP_{i-1}\). It contains
+\(\cC\). The same argument uses \(\cC\) at \(i=2\) if it is Boolean.
+
+For \(i>1\), \(\cV_i\subseteq\Bool(\cP_{i-1})\), giving one
+inclusion after polynomial closure. Conversely \(\pol(\cV_i)\)
+contains \(\cP_{i-1}\), by the preceding Boolean class for \(i\geq3\)
+and by \(\cC\) for \(i=2\). It also contains \(\Co\cP_{i-1}\),
+hence \(\Bool(\cP_{i-1})\) by lattice closure. Now apply closure
+under marked concatenation. The case \(i=1\) is the definition.
+\end{proof}
+
+\subsection{Correct, complete, and stable relational expansions}
+
+Fix a surjective morphism \(\mu\colon A^*\to M\). For now let
+\(\cV\) be any quotienting lattice and \(\cW=\pol(\cV)\).
+For \(s\in M\), \(F\subseteq M\), we ask whether there is a single
+\(u\in K\) satisfying
+\begin{equation}\label{eq:label}
+ \hat\mu(u)=s,\quad
+ (\forall m\in F)(\exists v\in K)
+ [u\leq_{\cW}v,\ \hat\mu(v)=m].
+\end{equation}
+We call \(u\) a \emph{source} for the label \((s,F)\). For singleton
+\(F\) this is precisely the question about directed pairs.
+
+\begin{definition}\label{def:expansion}
+A \emph{relational expansion} of \(\mu\) consists of a surjective
+morphism \(\lambda\colon A^*\to N\) into a finite monoid, a morphism
+\(p\colon N\to M\) with \(p\lambda=\mu\), and a relational morphism
+\(\rho\colon N\relto M\). Thus \(\rho(x)\subseteq M\), and we require
+\[
+ p(x)\in\rho(x),\qquad \rho(x)\rho(y)\subseteq\rho(xy)
+\]
+for every \(x,y\in N\), with setwise product. The expansion is
+\begin{compactitem}
+\item \emph{correct} if for every \(x\in N\) the label
+\((p(x),\rho(x))\) has a source in \eqref{eq:label},
+\item \emph{complete} if \(u\leq_{\cW}v\) implies
+\(\hat\mu(v)\in\rho(\hat\lambda(u))\),
+\item \emph{stable} if for every directed \(\cV\)_pair \((e,y)\)
+for \(\lambda\) with \(e^2=e\),
+\begin{equation}\label{eq:triangle}
+  \rho(e)\{p(y)\}\rho(e)\subseteq\rho(e).
+\end{equation}
+\end{compactitem}
+\end{definition}
+
+Correctness requires a source \(h\) with \(\hat\mu(h)=p(x)\).
+It need not satisfy \(\hat\lambda(h)=x\). Completeness
+applies at \emph{every} \(u\) with \(\hat\lambda(u)=x\). Together the
+two properties give exactly the labels with a source, namely
+\begin{equation}\label{eq:readout}
+ \{(p(x),F)\mid x\in N,\ F\subseteq\rho(x)\}.
+\end{equation}
+Indeed for any source \(u\), completeness puts all the required
+images in \(\rho(\hat\lambda(u))\). In the reverse direction use
+the source supplied by correctness and discard unwanted images.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+For \(\cC=\{\emptyset,A^*\}\), given \(j>0\) and \(\mu\),
+we can construct a correct stable expansion
+for \(\cV=\cV_j\), \(\cW=\cP_j\). Stability implies completeness
+for every quotienting lattice \(\cV\). Moreover the construction
+produces one finite family of \(\cP_j\)_tests whose unions of
+intersections separate all \(\cP_j\)_separable pairs recognized by
+\(\mu\).
+\end{theorem}
+
+\mypar[?]{Why stability}
+Consider a product of three or more words of the same idempotent
+image \(e\) under \(\lambda\). The middle words together have image
+\(e\). By \Cref{lem:compact} one language of \(\cV\) contains the
+fibre of \(e\) and misses all fibres of \(y\) for which \((e,y)\)
+is not a directed \(\cV\)_pair. Allow any word of this language
+in the middle. If we also allow the two outside images in \(M\)
+to range over \(\rho(e)\), condition~\eqref{eq:triangle} keeps
+the resulting image in \(\rho(e)\).
+
+This is the step we shall use at nodes of a factorization forest.
+During the construction there is as yet no stable expansion. We
+will allow the set of images to grow, and count the number of
+times this happens along a branch. In \Cref{sec:rounds} we describe
+the operation at an individual word. In \Cref{sec:cover} we prove
+the bound and deduce completeness. Sections~\ref{sec:rewrite}
+and~\ref{sec:eval} turn these operations into finite
+computations for the trivial base. We construct the expansion
+in \Cref{sec:algorithm} and deduce \Cref{thm:logic} in
+\Cref{sec:application}.
+
+\section{A sequence of relations on profinite words}\label{sec:rounds}
+
+\subsection{Which labels occur above a word?}
+
+We first want to collect all the images \(\hat\mu(v)\) for
+\(u\leq_{\cW}v\). Later, to decide a comparison in the reverse
+direction, we will have to collect entire labels \((s,F)\) available
+at such \(v\). We order the images in \(M\) by equality and put
+\((s,F)\leq(t,G)\) if \(s=t\) and \(F\subseteq G\). Thus at a
+given word we may always pass to smaller labels. We give a
+common formulation of the two operations.
+
+\begin{definition}
+Let \(L\) be a finite ordered monoid of \emph{labels}. A relation
+\(R\) assigns to each \(u\in K\) a downset \(R(u)\subseteq L\),
+possibly empty, with closed graph in \(K\times L\). Passing from a
+label to a smaller one is called \emph{weakening}. For
+\(B\subseteq K\times L\), write \([B]\) for the least such relation
+whose graph is a submonoid containing \(B\).
+\end{definition}
+
+Thus to obtain \([B]\) we take finite products of pairs \((u,l)\)
+of \(B\), including the empty product \((\eps,1)\), weaken the labels
+and take limits. This suffices since multiplication is continuous,
+the order is compatible, and the labels of a converging sequence
+are eventually constant.
+
+Let \(D\) be a finite ordered monoid. Its downsets, including
+the empty set, form an ordered monoid \(E=\cD(D)\) under inclusion
+and the product
+\[
+ FG=\downset\{fg\mid f\in F,g\in G\}.
+\]
+Compatibility gives associativity and unit \(\downset1\).
+In particular \((\downset f)(\downset g)=\downset(fg)\).
+
+For the relation \(S\) whose labels we collect above a word we
+will need the following two properties, using this product.
+\begin{equation}\label{eq:cuts}
+ 1\in S(\eps),\qquad S(uv)=S(u)S(v).
+\end{equation}
+From right to left we may multiply labels at \(u,v\) to get a
+label at \(uv\). From left to right, at \emph{each} cut \(uv\)
+every \(m\in S(uv)\) lies below a product \(m_1m_2\) with
+\(m_1\in S(u)\) and \(m_2\in S(v)\). We call this last property
+\emph{admitting cuts}. Our first example is the graph
+\(S(u)=\{\hat\mu(u)\}\). In general \(S(\eps)\) may contain more
+than \(\downset1\).
+
+Fix such an \(S\) on \(D\). For \(U\subseteq K\) write
+\(S[U]=\bigcup_{v\in U}S(v)\). The \emph{support} of \(u\) is
+\[
+ \suppW(u)=\bigcup_{u\leq_{\cW}v}S(v).
+\]
+Both sets belong to \(E\).
+
+\begin{lemma}\label{lem:support}
+For \(U,V\subseteq K\) and \(u,v\in K\) we have
+\[
+ S[UV]=S[U]S[V],\quad \suppW(uv)=\suppW(u)\suppW(v).
+\]
+For each \(m\in D\),
+the set of \(u\) with \(m\in\suppW(u)\) is closed.
+\end{lemma}
+\begin{proof}
+Multiply witnesses using compatibility and products in \(S\) to
+obtain one inclusion in each case. For the reverse inclusion, a
+label in \(S(v_1v_2)\) is below a product of labels at \(v_1,v_2\).
+This proves the assertion for \(S[UV]\). For supports, given
+\(u_1u_2\leq_{\cW}v\), first use \Cref{lem:cuts} to obtain the
+required \(v_1,v_2\). Finally project the closed set of \((u,v)\)
+with \(u\leq_{\cW}v\) and \(m\in S(v)\) onto its first coordinate.
+\end{proof}
+
+We will often use \Cref{lem:compact} with a set \(D'\subseteq D\)
+of forbidden labels. The set \(Y=\{v\mid S(v)\cap D'\neq\emptyset\}\)
+is compact, being a finite union of closed sets. Thus for a compact
+\(X\), if no \(u\in X\) has a \(\cV\)_upper word \(v\) (that is,
+\(u\leq_{\cV}v\)) carrying a forbidden label, we can cover \(X\)
+by one \(U\in\cV\) with \(S[U]\cap D'=\emptyset\).
+The same holds for \(\cW\).
+
+\begin{definition}
+For a relation \(R\) on \(L\) and \(S\) as in \eqref{eq:cuts}, the
+\emph{request} \(R\req_{\cW}S\) is the relation on \(L\times E\)
+given by
+\[
+ (l,F)\in(R\req_{\cW}S)(u)
+ \ \Longleftrightarrow\
+ l\in R(u),\quad F\subseteq\suppW(u).
+\]
+We write \(\req_i\) when \(\cW=\cP_i\).
+\end{definition}
+
+Thus each label in \(F\) must occur above the same \(u\), although
+the upper words may differ. Taking the graph of \(\mu\) for both
+\(R\) and \(S\), we get precisely the labels with source \(u\)
+in \eqref{eq:label}. In general \(F\) can be any downset contained
+in the support. By \Cref{lem:support}
+the resulting relation is closed and inherits the unit, products and
+cuts whenever present in \(R\). For cuts, split the label \(l\)
+in \(R\) and use the full supports on both factors.
+
+\subsection{One round of insertions}
+
+Let \(Q\) be any relation on \(L\times E\). If its labels have
+several set coordinates, write \(t=(l,F)\) with \(F\) the one
+to be enlarged and collect the remaining coordinates in \(l\).
+We say that the coordinate of \(F\) is \emph{sound} for \(S,\cW\) if every
+\((l,F)\in Q(u)\) satisfies \(F\subseteq\suppW(u)\).
+For \(t=(l,F)=t^2\), \(J\in E\) and \(m\in D\), put
+\[
+ t[J]=(l,F\cup FJF),\qquad g_m(t)=t[\downset m].
+\]
+Suppose also \(h=h^2\), \(t\in Q(h)\) and \(h\leq_{\cV}z\)
+with \(m\in S(z)\). By \Cref{lem:insert}, \(h\leq_{\cW}hzh\).
+If the coordinate is sound, for each of the two copies of \(h\) we may
+independently choose a \(\cW\)_upper word carrying any prescribed
+label of \(F\). Multiplying
+in \(S\) shows that all labels of \(F(\downset m)F\) occur above
+\(h\). This explains the following rule.
+
+\begin{definition}\label{def:round}
+Let \(C_S(Q)\) consist of the pairs \((h,g_m(t))\) obtained by
+an \emph{insertion}, together with their weakenings. An insertion
+requires a word \(z\) such that
+\begin{equation}\label{eq:insertion}
+ \begin{gathered}
+ g_m(t)>t,\qquad h=h^2,\qquad t=t^2\in Q(h),\\
+ h\leq_{\cV}z,\qquad m\in S(z).
+ \end{gathered}
+\end{equation}
+One \emph{round} gives the relation
+\(\Phi(Q,S)=[Q\cup C_S(Q)]\). Its generators thus include both
+the old pairs in \(Q\) and the new ones in \(C_S(Q)\).
+We write \(C_i(Q,S)\) and \(\Phi_i(Q,S)\) for these operations
+at \(\cV_i,\cP_i\).
+\end{definition}
+
+Closedness of \(C_S(Q)\) follows by compact projection over \(z\)
+and finite choice of \(t,m\). A sound coordinate stays sound in
+\(\Phi(Q,S)\), by the preceding argument and \Cref{lem:support}
+for products, weakening and limits. Any other sound set coordinates in \(l\)
+stay sound, since the rule leaves them unchanged before weakening.
+This reasoning needs no cuts in \(Q\).
+
+\begin{lemma}\label{lem:combine}
+Every nonempty product of updates \(t[J]\) of a fixed idempotent
+\(t\) dominates each of its factors. If \(h=h^2\), \(t\in Q(h)\)
+and every \(m\in J\) belongs to some \(S(z)\) with \(h\leq_{\cV}z\),
+then \(t[J]\in\Phi(Q,S)(h)\).
+\end{lemma}
+\begin{proof}
+Since \(F^2=F\), we have \(tt[J]=t[J]t=t[J]\). To bound a product
+below by one factor replace all other factors by \(t\leq t[J]\).
+For the second assertion multiply all strict \(g_m(t)\) for \(m\in J\).
+Their product at \(h\) still has first coordinate \(l\). Its second
+coordinate contains the union of theirs, namely \(F\cup FJF\),
+since the omitted updates add nothing. If none is
+strict use \(t\) itself.
+\end{proof}
+
+\mypar{Removing the idempotence condition on the word}
+What if the word \(h\) carrying \(t\) is not idempotent? We can
+still obtain the enlarged label at \(h^\omega\). This will allow
+us to work with arbitrary words in a fibre of idempotent value.
+
+\begin{lemma}\label{lem:power}
+Suppose the graph of \(Q\) is a submonoid and the coordinate
+being enlarged is sound for \(S,\cW\). If
+\(t=t^2\in Q(h)\), \(h\leq_{\cV}z\) and \(m\in S(z)\),
+then \(g_m(t)\in\Phi(Q,S)(h^\omega)\).
+\end{lemma}
+\begin{proof}
+Write \(t=(l,F)\) and put \(u=h^\omega\). Since \(t^2=t\),
+products and limits give \(t\in Q(u)\) and \(t\in Q(h^{\omega-1})\).
+In the factorization
+\[
+ u=h^{\omega-1}h h^\omega
+\]
+raise the two outside factors in \(\cW\) to witnesses for any
+two prescribed labels of \(F\), using soundness. Replace the middle
+\(h\) by \(z\). All three changes increase in \(\cV\), since
+\(\cV\subseteq\cW\). Multiplying in \(S\) and weakening shows
+that every label of \(J=F(\downset m)F\) occurs at a
+\(\cV\)_upper word of \(u\). We need not realize \(m\) itself
+above \(u\). By \Cref{lem:combine} we obtain \(t[J]\) at \(u\)
+in the round. Finally \(FJF=F(\downset m)F\) by \(F^2=F\),
+so \(t[J]=g_m(t)\).
+\end{proof}
+
+In particular if \(\hat\beta(h)=c=c^2\) under a finite morphism
+\(\beta\), then \(\hat\beta(h^\omega)=c\) as well.
+
+\subsection{How many rounds?}
+
+In order to count changes in a product, consider the following
+weighted graph on \(E\). For all \(A',B',J\in E\) take the edges
+\begin{align*}
+ F&\longrightarrow A'FB' &&\text{of weight }0,\\
+ F&\longrightarrow G=F\cup FJF>F &&\text{of weight }1
+                       \quad(F^2=F).
+\end{align*}
+Define the \emph{depth} \(d(F)\) to be the largest weight of a
+path ending at \(F\), starting anywhere, including a path of length
+zero. Write \(d(t)=d(F)\) for \(t=(l,F)\), and
+\(b=b(S)=\max_{F\in E}d(F)\).
+
+\begin{lemma}\label{lem:depth}
+The depths are finite and computable. They are the least nonnegative
+integer values such that a product has depth at least that of either
+factor and every strict update \(F\mapsto F\cup FJF\) at \(F^2=F\)
+strictly increases depth.
+\end{lemma}
+\begin{proof}
+Consider \(FE=\{FY\mid Y\in E\}\). A weight-zero edge cannot
+increase its cardinality, since \((A'FB')E\subseteq A'(FE)\).
+On a weight-one edge \(FG=GF=G\), so \(GE\subseteq FE\).
+Left multiplication by \(G\) maps \(FE\) onto \(GE\), since
+\(G(FY)=GY\). Each \(FY\) is contained in \(GY\), and \(F\)
+itself goes to \(G>F\). If \(GE=FE\), this map would be a
+permutation of a finite set. Iterating from \(F\) would then
+return to \(F\) after a strict increase and no decrease.
+Thus \(|GE|<|FE|\).
+
+All cycles have weight zero. Contract strongly connected components
+and compute longest weighted paths in the resulting acyclic graph.
+Appending edges gives the two required inequalities. Conversely
+any function satisfying them dominates the weight of every path at
+its endpoint, by induction along the path.
+\end{proof}
+
+Here we allowed \emph{all} \(J\in E\), since a single language may
+supply many middle labels at once. We use no monotonicity of depth
+under weakening.
+
+\subsection{The pointwise bound}
+
+Let \(B\) be a relation on \(L\) with \(1\in B(\eps)\). For
+each \(l\in[B](u)\) we want the whole support \(\suppW(u)\)
+alongside \(l\). How much information about \(S\) do we need to
+start with? When we pass a request through an earlier round we
+can represent the full support at each generator of that round
+by a request. When we start from letters we will know only certain
+labels at the letters themselves. This gives two choices of \(Q_0\)
+on \(L\times E\).
+\begin{enumerate}[(a)]
+\item For arbitrary \(B\), attach the full support and its
+weakenings to each \(l\in B(u)\) before taking products and limits.
+Thus \(Q_0=[B\req_{\cW}S]\).
+\item Suppose \(B\) is empty outside \(A\cup\{\eps\}\).
+For each letter \(a\), choose a downset
+\(A_S(a)\subseteq S(a)\) satisfying
+\begin{equation}\label{eq:letter}
+ S(a)=S(\eps)A_S(a)S(\eps).
+\end{equation}
+One can use \(S(a)\) itself. We will later have a choice
+given directly by a morphism. Define \(B_S\) by
+attaching to each label of \(B\) at \(a\) any downset contained
+in \(A_S(a)\), and at \(\eps\) any downset contained in
+\(\downset1\). Take \(Q_0=[B_S]\).
+\end{enumerate}
+In either case let \(Q_{n+1}=\Phi(Q_n,S)\) on the new set coordinate.
+
+\begin{theorem}[Pointwise bound]\label{thm:point}
+In either case, for all \(u\in K\) and \(l\in[B](u)\), putting
+\(F=\suppW(u)\), we have
+\[
+ (l,F)\in Q_{d(F)}(u).
+ \qquad\text{Moreover}\qquad Q_b=[B]\req_{\cW}S .
+\]
+\end{theorem}
+
+Both starting relations are contained in \([B]\req_{\cW}S\), which
+is closed under the rule, products, weakening and limits by soundness.
+Thus all \(Q_n\) lie in it. Once the first assertion is proved,
+nesting and weakening give the second. In particular \(Q_b\) is the
+least closed weakened submonoid containing \(Q_0\) and admitting
+the rule. Only \(S\) needs cuts here. In case~(a) we have made no
+such assumption on \(B\) or \(Q_0\).
+
+\section{A finite cover and completeness}\label{sec:cover}
+
+Fix an arbitrary morphism \(\beta\) into a finite monoid.
+Given \(l\in[B](u)\), we first seek a
+language \(L'\in\cW\) containing \(u\) and a label \((l,F)\)
+occurring after \(d(F)\) rounds at some \(h\) with
+\(\hat\beta(h)=\hat\beta(u)\), such that
+\[
+ \suppW(u)\subseteq S[L']\subseteq F\subseteq\suppW(h).
+\]
+The first inclusion follows from \(u\in L'\), the last from
+soundness. The work is in the middle inclusion. The relations
+\(Q_n\) were fixed before choosing \(\beta\), so at the end we
+can vary \(\beta\) to recover \(u\) itself.
+
+\subsection{Choosing the tests}
+
+Set \(\eta_b=\beta\). Working backwards for \(d=b-1,\ldots,0\),
+we refine \(\eta_{d+1}\) to \(\eta_d\) by adding finitely many tests.
+The idea is that, in moving from \(Q_d\) to \(Q_{d+1}\), we can
+forget these tests while retaining \(\eta_{d+1}\).
+
+For each \(t=t^2\) of depth \(d\) and each idempotent
+\(c\in\im\eta_{d+1}\), let
+\[
+ X_{t,c}=\{h\mid t\in Q_d(h),\
+                    \hat\eta_{d+1}(h)=c\}.
+\]
+We choose \(U_{t,c}\in\cV\) containing this compact set. We require
+that if \(t[S[U_{t,c}]]>t\), then
+\begin{equation}\label{eq:larger}
+ t[S[U_{t,c}]]\in Q_{d+1}(h')
+ \quad\text{for some }h'\text{ with }\hat\eta_{d+1}(h')=c.
+\end{equation}
+
+\begin{lemma}\label{lem:choice}
+Such a choice is possible.
+\end{lemma}
+\begin{proof}
+Let \(J\) be the set of all \(m\in S(z)\) with \(h\leq_{\cV}z\)
+for some \(h\in X_{t,c}\). Forbid the labels outside \(J\).
+By \Cref{lem:compact} we can choose \(U_{t,c}\in\cV\) containing
+\(X_{t,c}\) with \(S[U_{t,c}]\subseteq J\).
+
+Suppose the combined update is strict. For each \(m\in S[U_{t,c}]\)
+with \(g_m(t)>t\), choose witnesses \(h,z\) as above. Since
+\(Q_d\) is closed under products and the new coordinate is sound,
+\Cref{lem:power} gives \(g_m(t)\in Q_{d+1}(h^\omega)\), with
+\(\hat\eta_{d+1}(h^\omega)=c\). There is at least one such \(m\).
+The words \(h\) may differ. Multiply all the pairs
+\((h^\omega,g_m(t))\) in \(Q_{d+1}\). The product word still
+has value \(c\), since \(c^2=c\).
+By \Cref{lem:combine} the product label dominates every factor,
+hence dominates \(t[S[U_{t,c}]]\). Weaken to obtain
+\eqref{eq:larger}.
+\end{proof}
+
+Join \(\eta_{d+1}\) with the test morphism for all these \(U_{t,c}\)
+to obtain \(\eta_d\). This completes the backwards construction.
+In particular, if \(b=0\) we have just \(\eta_0=\beta\).
+We never require the fibres of \(\beta\) to belong to \(\cV\).
+
+\subsection{Finite values for products}
+
+For \(p_0\in\im\eta_0\), let \(p_d\) be its projection to
+\(\im\eta_d\). We call \((t,p_0)\) \emph{admissible} if, for
+\(d=d(t)\),
+\[
+ \text{there is an }h\in K\text{ with }
+ t\in Q_d(h)\quad\text{and}\quad\hat\eta_d(h)=p_d .
+\]
+Thus the second coordinate stores the finest observation of the
+word we wish to cover, whereas the witness for \(t\) need only
+agree at depth \(d\).
+
+\begin{lemma}\label{lem:admissible}
+Admissible pairs are closed under multiplication. For every
+idempotent pair \((t,p_0)\) specify a \emph{gap language}
+\[
+ U=\begin{cases}
+ A^* & d(t)=b,\\
+ U_{t,p_{d+1}} & d=d(t)<b .
+ \end{cases}
+\]
+If the pair is admissible, \(U\) contains the entire
+\(\hat\eta_0\)_fibre of \(p_0\) and \((t[S[U]],p_0)\)
+is admissible.
+\end{lemma}
+\begin{proof}
+The depth of a product is at least that of either factor by
+\Cref{lem:depth}. By nesting both labels still occur after this
+many rounds. Project their observations and multiply the witnesses.
+
+For the second assertion, at depth \(b\) there is no strict update.
+Otherwise a witness \(h\) of admissibility already belongs to
+\(X_{t,p_{d+1}}\subseteq U\) by projection. Since \(\eta_d\) recognizes \(U\),
+all words of value \(p_0\) under \(\hat\eta_0\) belong to \(U\).
+If the label changes, \eqref{eq:larger} supplies a witness in
+\(Q_{d+1}\) at value \(p_{d+1}\). The new depth is at least \(d+1\),
+so nesting and projection give admissibility. Otherwise keep the
+old witness.
+\end{proof}
+
+\begin{definition}
+A \emph{certificate} for \((u,l)\) consists of a language
+\(L'\in\cW\) and a label \(t=(l,F)\) such that
+\begin{equation}\label{eq:cert}
+ u\in L',\qquad S[L']\subseteq F,\qquad
+ (t,\hat\eta_0(u))\text{ is admissible}.
+\end{equation}
+Its depth is \(d(t)\).
+\end{definition}
+
+Certificates concatenate by \Cref{lem:support,lem:admissible}.
+For a second operation, take consecutive pieces \((u_j,l_j)\)
+with certificates \((L'_j,t_j)\), where \(t_j=(l_j,F_j)\).
+Divide them into three nonempty consecutive blocks. Suppose that
+in each block the product of the pairs
+\[
+ (t_j,\hat\eta_0(u_j))
+\]
+is the same idempotent pair \((t,p_0)\), with \(t=(l,F)\).
+Let \(L',L''\) certify the
+outside blocks with this product label. The middle block belongs
+to the specified \(U\) by \Cref{lem:admissible}. Consequently
+\[
+ L' U L''\quad\text{and}\quad t[S[U]]
+\]
+certify the whole product. Indeed the first coordinate of the label is
+still \(l\) since \(l^2=l\), and \(S[L' U L'']\) is contained in
+\(F S[U]F\). This is the step suggested by
+\eqref{eq:triangle}, now allowing the outside label to grow.
+
+\subsection{Bounding the height of the cover}
+
+Start with a finite list of languages and form \(L'L''\) and
+\(L' U L''\) with any specified gap language \(U\). We measure
+the height of a construction of a language. Taking a language
+from the initial list costs height zero. Either operation adds
+one to the greater of the heights used for \(L'\) and \(L''\).
+Thus a bound on height gives a finite list of languages.
+
+\begin{lemma}[Finite cover]\label{lem:cover}
+Suppose the initial list supplies certificates for all \((u,l)\in B\). Then
+every \((u,l)\) with \(l\in[B](u)\) has a certificate whose language
+can be constructed at height at most
+\[
+ (b+1)(H+2),\qquad H=3|L||E||\im\eta_0|.
+\]
+\end{lemma}
+\begin{proof}
+We use Simon's factorization forest theorem~\cite{simon90} with the
+height bound of Kufleitner~\cite[Sec.~2]{KufleitnerForest}.
+For every nonempty sequence of elements of a finite monoid
+\(T\) there is an ordered tree with these leaves in order, of
+height at most \(3|T|\), leaves having height zero. Each internal
+node has two or more children. If there are at least three,
+the products below the children are all the same idempotent.
+Here we use \(T=L\times E\times\im\eta_0\).
+
+Take a nonempty sequence of pieces \((u_j,l_j)\) with certificates
+\((L'_j,t_j)\) of depths at least \(r\), as above. Counting
+additional height from these pieces, we prove by descending
+induction on \(r\) that
+\[
+ H+(b-r)(H+2)
+\]
+additional levels suffice. The difficulty with simply following a
+tree to its root is that an update can change a child product.
+The next node might then have lost the equality of its child products.
+
+\mypar{Finding a deeper prefix}
+Is there a nonempty interval from \(p\) to \(q\) for which
+\[
+ (u_p\cdots u_q,l_p\cdots l_q)
+\]
+has a certificate of depth greater than \(r\) using at most
+\(H\) additional levels above the given pieces?
+
+If no such interval exists, take a factorization tree on the
+sequence \((t_j,\hat\eta_0(u_j))\). Work upwards, concatenating
+at binary nodes. At a
+node with at least three children, use the gap operation with
+the first and last child and all intervening children together.
+Until the first strict update the pairs are the ordinary products,
+so the three blocks at such a node have the same idempotent pair.
+A first strict update would certify the interval below its node
+with the required first coordinate, at depth greater than \(r\) by
+\Cref{lem:depth} and at additional height at most \(H\).
+This is excluded. Thus the tree certifies the whole sequence
+within \(H\) levels.
+
+Otherwise choose such an interval ending as early as possible.
+The prefix preceding it contains no such interval. If nonempty,
+it therefore has a certificate within \(H\) levels by the preceding
+paragraph. Prepend it to the chosen interval. This gives a prefix
+of depth greater than \(r\) by the product inequality, at cost
+at most \(H+1\).
+
+\mypar{Repeating on the suffix}
+Remove this deeper prefix and repeat on the unused suffix.
+We obtain disjoint deeper pieces and possibly one final tail
+certified within \(H\) levels. At \(r=b\) only the tail is
+possible. Otherwise, if there are
+deeper pieces, apply induction at \(r+1\) to their new pairs, then
+append the tail if present. The disjoint deeper pieces cost at most
+\(H+1\) levels in parallel, and appending the tail costs at most
+one more. This gives the asserted bound.
+
+\mypar{Passing to limits}
+At \(r=0\) this proves the result for all nonempty finite products
+of pairs in \(B\), including the unit since \((\eps,1)\in B\).
+For a fixed \(l\), the set of words certified by the bounded list
+is clopen. Indeed for each language and each label,
+\eqref{eq:cert} depends only on membership in the language and
+the value under \(\hat\eta_0\). Weakening \(l\) preserves admissibility
+since \(F\) and its depth stay fixed. Thus these sets also
+contain all weakenings and limits of the products, as desired.
+\end{proof}
+
+\subsection{The two initial lists}
+
+\begin{proof}[Proof of \Cref{thm:point}]
+We first supply the certificates required by \Cref{lem:cover}.
+
+\mypar{Case (a)}
+For \(l\in B(u)\), apply \Cref{lem:compact} with \(\cW\) to
+\(\{u\}\), forbidding all labels outside \(\suppW(u)\).
+For the resulting language \(L'\) we have \(S[L']=\suppW(u)\), since
+it contains every \(\cW\)_upper word of \(u\). The label \((l,\suppW(u))\)
+at \(u\) in \(Q_0\) gives admissibility, by nesting. The same
+certificate works throughout the intersection of the language
+with the \(\hat\eta_0\)_fibre containing \(u\). For each \(l\) take a
+finite subcover of the compact set \(\{u\mid l\in B(u)\}\).
+
+\mypar{Case (b)}
+The pair \(((1,\downset1),1)\) is admissible and idempotent.
+Take its specified gap language \(U\) and the updated label.
+We have \(\eps\in U\) and the new set coordinate contains \(S[U]\),
+since \(\downset1\) is the unit. This certifies the unit. For
+\(l\in B(\eps)\), multiply the label by \((l,\downset1)\)
+at \(\eps\), retaining the language \(U\). For \(a\in A\)
+and \(l\in B(a)\),
+put the admissible pair for \((l,A_S(a))\) between two copies
+of the updated unit pair. The resulting label and \(UaU\)
+certify \((a,l)\), since
+\[
+ S[U]S(a)S[U]=S[U]A_S(a)S[U].
+\]
+Indeed multiplying \(S[U]\) on either side by \(S(\eps)\)
+leaves it unchanged, by products and the unit. Now use
+\eqref{eq:letter}. Thus \(U\) and the languages \(UaU\) suffice.
+
+\mypar{Returning to the given word}
+For \(l\in[B](u)\) use \Cref{lem:cover}. By \eqref{eq:cert},
+\(\suppW(u)\subseteq S[L']\subseteq F\), and the witness of
+admissibility agrees with \(u\) under \(\hat\beta\). Thus for every
+\(\beta\) the fibre of \(\hat\beta\) containing \(u\) meets the same closed set
+\[
+ \bigcup_{F\supseteq\suppW(u)}
+     \{h\mid(l,F)\in Q_{d(F)}(h)\}.
+\]
+Every neighbourhood of \(u\) contains such a fibre, so this
+finite union contains \(u\). Soundness there forces
+\(F=\suppW(u)\), proving the first
+assertion. Nesting and weakening now give \(Q_b=[B]\req_{\cW}S\).
+\end{proof}
+
+\subsection{Stability implies completeness}
+
+\begin{proposition}\label{prop:complete}
+Every stable expansion of \(\mu\) is complete.
+\end{proposition}
+\begin{proof}
+Use the graph \(S(u)=\{\hat\mu(u)\}\) and let \(B\) be its
+restriction to \(\eps\) and the letters. By density
+\([B]=S\). Take case~(b) with \(A_S(a)=\{\mu(a)\}\).
+Then \(Q_0\) gives exactly the weakenings of
+\((\hat\mu(u),\{\hat\mu(u)\})\) at \(u\), by products and density.
+
+Given the expansion, consider the relation
+\[
+ R(u)=\{(\hat\mu(u),F)\mid F\subseteq\rho(\hat\lambda(u))\}.
+\]
+Its graph is a closed weakened submonoid containing \(Q_0\), by
+continuity and the relational morphism laws. Assume \(Q_n\subseteq R\).
+For an update of \(t=(l,F)\) at \(h=h^2\) with \(h\leq_{\cV}z\)
+and \(m=\hat\mu(z)\), we have \(F\subseteq\rho(\hat\lambda(h))\).
+Apply stability to \((\hat\lambda(h),\hat\lambda(z))\) to obtain
+\[
+ F\{m\}F\subseteq\rho(\hat\lambda(h)).
+\]
+Thus \(g_m(t)\in R(h)\), proving \(Q_{n+1}\subseteq R\). This uses
+only containment in \(R\). In particular we need no cuts in \(R\).
+Now \(Q_b\subseteq R\), and \Cref{thm:point} gives completeness.
+\end{proof}
+
+\begin{example}\label{ex:parity}
+Why does the depth bound refer to the \emph{full} support?
+Over \(A=\{a\}\) take the trivial base, \(\cW=\cP_2\), and let
+\(\mu(a)=g\) in the parity monoid \(M=\{1,g\}\) with \(g^2=1\).
+Unary
+scattered-subword tests are length thresholds. Their Boolean closure
+consists of the finite and cofinite languages, a family preserved by
+marked products, since lengths add. Hence \(a^\omega\) and
+\(a^{\omega+1}\) agree on \(\cP_2\).
+
+In both cases of \Cref{thm:point} use \(B,S\) as in the proof
+of \Cref{prop:complete}. Each \(w\in A\cup\{\eps\}\) is isolated
+by \(\{w\}\in\cP_2\), so its full support is \(\{\mu(w)\}\).
+Thus the two choices of \(Q_0\) agree. Since
+\(\hat\mu(a^\omega)=g^\omega=1\), every label at \(a^\omega\)
+in \(Q_0\) has second coordinate contained in \(\{1\}\).
+
+The label \((1,\{g\})\) has source \(a^\omega\) but does not occur
+there in \(Q_0\), although it has depth zero. Indeed multiplying by
+\(\{g\}\) twice returns every subset of \(M\) to itself, so
+\(\{g\}\) has all of \(2^M\) as its set of right products. The full support
+\(\{1,g\}\) has depth one. A strict insertion takes \(\{1\}\)
+to \(\{1,g\}\), and this is the only strict edge, since the
+empty set and \(\{1,g\}\) cannot grow and \(\{g\}\) is not idempotent.
+\end{example}
+
+\section{Closure under requests}\label{sec:rewrite}
+
+To reverse a comparison we will ask which labels at \(h\) can be
+found above \(z\) in \(\cP_{i-1}\). Thus we need to make requests
+on relations already obtained by iterating insertion. We show that
+these relations are effectively closed under requests. Given the
+rounds constructing \(R\) and \(T\) from morphisms, we can write
+down rounds constructing \(R\req_k T\) from a morphism.
+
+\subsection{Starting with a morphism}
+
+Start with a morphism \(\alpha\colon A^*\to L\) into a finite
+ordered monoid and take the relation
+\[
+ \Init(\alpha)(u)=\downset\hat\alpha(u).
+\]
+We keep the whole of \(L\), since weakening and later insertions
+may give labels outside the image of \(\alpha\). Equivalently we
+generate this relation from \((\eps,1)\) and the pairs
+\((a,\alpha(a))\) by products, weakening and limits. Indeed every
+finite word gives its image by multiplication, and the assertion
+follows by density and continuity.
+
+Apply a finite sequence of rounds, possibly empty. Each round
+replaces the relation \(Q\) obtained so far by \(\Phi_i(Q,S)\).
+We give the index \(i\), the set coordinate of \(Q\) to enlarge
+and, for the other argument \(S\), its own sequence of rounds
+starting from a morphism. Thus the instructions form a finite
+tree. We require the specified coordinate to be sound for
+\(S,\cP_i\). We name coordinates so that we can display them
+in any order.
+
+Different sequences can give the same relation. Whenever we
+compute with such a relation, the input includes the starting
+morphism and all the instructions for the rounds. Soundness is a
+hypothesis on this input.
+
+For instance the relations \(S\) and \(Q_0\) in the proof of
+\Cref{prop:complete} need no rounds. Their morphisms are \(\mu\)
+and \(w\mapsto(\mu(w),\{\mu(w)\})\), respectively. To use the
+result of any number of rounds in the role of \(S\), we must
+check that it still admits cuts.
+
+\begin{lemma}\label{lem:split}
+Every relation obtained in this way satisfies \eqref{eq:cuts}.
+\end{lemma}
+\begin{proof}
+For \(\Init(\alpha)\) this follows by multiplication of principal
+downsets. Suppose \(R=\Phi_i(Q,S)\) with \eqref{eq:cuts} true
+for \(Q,S\). The unit and products are included by construction.
+
+First observe that a cut of a product of \(n>0\) words falls
+in one of the factors. More precisely, if \(u_1\cdots u_n=vz\)
+for profinite words, then for some \(i\) and \(x,y\in K\),
+\[
+ u_i=xy,\quad v=u_1\cdots u_{i-1}x,\quad
+ z=yu_{i+1}\cdots u_n.
+\]
+Indeed prescribe the first \(k\) finite coordinates of all factors
+on both sides. The two products of the corresponding fibres are
+clopen and intersect at \(vz\), so their intersection contains a
+finite word. Its two factorizations are ordinary factorizations
+and the assertion holds for them. Let \(k\) tend to infinity and
+take a subsequence with \(i\) fixed and the two parts of the cut
+factor converging. Their limits give the assertion.
+
+We first cut a generator of \(R\). A pair in \(Q\) admits cuts
+by induction. For an insertion
+\(r=g_m(t)\) at \(h\), compare \(h=uv\) with \(h=hh\). If \(h=uz\)
+and \(v=zh\), split \(t\leq st'\) with \(s\in Q(u),t'\in Q(z)\).
+Leave the update on the intact copy of \(h\). Then
+\[
+ r=tr\leq s(t'r),\qquad t'r\in R(v).
+\]
+If \(u=hz\) and \(h=zv\), split \(t\leq t's\) at \(z,v\)
+and use \(r=rt\leq(rt')s\). If we weaken \(r\) to \(r_0\leq r\),
+keep the same two factors. Their product still dominates \(r_0\).
+
+Now cut any nonempty finite product of generators. Cut the
+indicated factor as above and multiply the two resulting labels
+on the left and right by the labels of the preceding and following
+factors, respectively. This gives the required bound on the product
+label and all its weakenings. The empty product admits only the
+cut \(\eps=\eps\eps\).
+
+Finally let \(r\in R(uv)\). Prescribe successively more coordinates
+of \(u,v\). Each product of the two fibres is a neighbourhood of
+\(uv\). By the definition of closed generation there is a product
+of finitely many generating pairs whose word lies in this
+neighbourhood and whose label dominates \(r\). Cut the word in
+the prescribed fibres. The two labels obtained can be taken constant along a
+subsequence. By closedness they lie in \(R(u),R(v)\), respectively,
+and their product still dominates \(r\).
+\end{proof}
+
+\begin{lemma}\label{lem:letter}
+If a sequence of rounds starting from \(\tau\colon A^*\to D\)
+gives \(T\), then
+\[
+ T(a)=T(\eps)(\downset\tau(a))T(\eps).
+\]
+\end{lemma}
+\begin{proof}
+The assertion holds initially since \(\Init(\tau)(\eps)=\downset1\).
+Products give the inclusion from right to left throughout. Conversely
+\(a\) is isolated, so any label from closed generation there already
+comes from a finite product up to weakening. In the factorization
+of \(a\), exactly one word is \(a\) and the others are \(\eps\). In a round
+the letter factor must be old, since a letter is not idempotent.
+Apply induction on the number of rounds to that factor and
+absorb all additional empty factors into \(T(\eps)\) on the two sides.
+\end{proof}
+
+\subsection{Moving a request through the rounds}
+
+Fix \(k\) and write \(R^T=R\req_k T\) and \(b=b(T)\).
+Let \(\alpha\colon A^*\to L\) and \(\tau\colon A^*\to D\)
+be the starting morphisms given for \(R,T\), respectively.
+Form the morphism
+\[
+ \alpha_T\colon A^*\to L\times\cD(D),\qquad
+ w\mapsto(\alpha(w),\downset\tau(w)).
+\]
+Indeed principal downsets multiply as their generators do, and the
+unit is \((1,\downset1)\). Write \(\Phi_k^b\) for \(b\) rounds
+on the new set coordinate, iterating in the first argument.
+
+\begin{proposition}\label{prop:rewrite}
+Given the starting morphisms and sequences of rounds for \(R,T\),
+we can compute a starting morphism and sequence of rounds for
+\(R\req_k T\). Up to coordinate order the following rules suffice.
+\begin{align}
+ \Init(\alpha)^T&=\Phi_k^b(\Init(\alpha_T),T),\label{eq:start}\\
+ \Phi_i(Q,S)^T&=\Phi_k^b(\Phi_i(Q^T,S),T).\label{eq:old}
+\end{align}
+\end{proposition}
+\begin{proof}
+For \eqref{eq:start} take \(B\) to be \(\Init(\alpha)\) restricted
+to the letters and \(\eps\). Use case~(b) of \Cref{thm:point},
+with \(A_T(a)=\downset\tau(a)\) by \Cref{lem:letter}. For
+\(w\in A\cup\{\eps\}\) the labels in \(B_T(w)\) are precisely
+the weakenings of \(\alpha_T(w)\), including those with empty
+second coordinate. Thus \([B_T]=\Init(\alpha_T)\), as required.
+
+For \eqref{eq:old}, first observe that
+\[
+ C_i(Q,S)^T=C_i(Q^T,S).
+\]
+Indeed at \(h=h^2\) the full new support \(D_{\cP_k}^T(h)\)
+is idempotent by \Cref{lem:support}. Adjoin it to the old
+idempotent label, make the same strict update on the old set
+coordinate, then weaken both the old label and the new coordinate
+as required. This gives the left-to-right inclusion. Conversely,
+project the idempotent label in the insertion back to \(Q\).
+Strictness concerns only
+the old coordinate, and the new one remains supported at \(h\).
+
+Put \(B=Q\cup C_i(Q,S)\), using the entire relation \(Q\)
+before the old round. The starting relation in case~(a) is
+\[
+ [B^T]=[Q^T\cup C_i(Q^T,S)]=\Phi_i(Q^T,S).
+\]
+Now \Cref{thm:point} gives \([B]^T\) after \(b\) further rounds,
+as claimed. The old set coordinate is sound on \(Q^T\) by projection
+and the new one stays sound through the old update. There is no
+restriction on \(i,k\), and we may ask for the same \(T\) more
+than once.
+
+Read the outer sequence of rounds given for \(R\) from left to right.
+Start with
+\(\Init(\alpha_T)\) and append \(b\) rounds of index \(k\) with
+second argument \(T\). Copy each old round with its second argument
+unchanged, appending another such block \emph{after each copied round}.
+The two identities give \(R^T\) by induction on the number of
+copied rounds. We use the given instructions and the bound
+\(b\) of \Cref{lem:depth} without evaluating any round.
+In particular, by \Cref{lem:letter}
+we do not have to compute \(T(\eps)\) to start the new sequence.
+\end{proof}
+
+\section{Computing occurrences over the trivial base}\label{sec:eval}
+
+So far the base \(\cC\) has been arbitrary. We now take
+\(\cC=\{\emptyset,A^*\}\) and prove the effective part of
+\Cref{thm:main}. Two facts about this base will suffice to decide
+the comparisons in a round. Every two profinite words are comparable
+in \(\cV_1\), in either direction. For \(i>1\), by \Cref{lem:jump},
+\[
+ h\leq_{\cV_i}z\quad\Longleftrightarrow\quad
+ z\leq_{\cP_{i-1}}h .
+\]
+
+\subsection{Which labels occur?}
+
+Let \(R\) be a relation with labels in \(L\) and
+\(\beta\colon A^*\to H\) a morphism into a finite monoid.
+We group the occurrences of labels by the value under \(\hat\beta\).
+The resulting finite table is
+\begin{equation}\label{eq:occ}
+ \Occ_\beta(R)
+   =\{(\hat\beta(u),r)\mid u\in K,\ r\in R(u)\}.
+\end{equation}
+Thus \((c,r)\) belongs to the table if \emph{some} profinite word
+of value \(c\) under \(\hat\beta\) carries \(r\). We write
+\(\mathbf1\) for the trivial morphism, with sole value \(1\).
+
+\begin{theorem}\label{thm:occ}
+For the trivial base, given a starting morphism, a sequence of
+rounds producing \(R\) and a finite morphism \(\beta\), one can
+compute \(\Occ_\beta(R)\).
+\end{theorem}
+
+This suffices to compute the labels of \eqref{eq:label}. Apply
+the \(b\) rounds of \Cref{prop:complete} at level \(j\) to \(Q_0\).
+By \Cref{thm:point}, \((s,F)\) has a source if and only if
+\((1,(s,F))\in\Occ_{\mathbf1}(Q_b)\). The construction of the
+finite expansion may use this same table as well as tables of
+earlier \(Q_n\) with nontrivial morphisms \(\beta\).
+
+\mypar{Products and limits}
+For any \(B\subseteq K\times L\), start with
+the pairs \((\hat\beta(u),r)\) for \((u,r)\in B\). Generate
+the submonoid of \(H\times L\) they span, then include all
+weakenings in the second coordinate. The result is exactly the
+table of \([B]\). Indeed a product of table entries lifts to
+a product in \(K\times L\) by choosing a word for each factor.
+Conversely the images of products are products of images, and
+passing to limits introduces no new pair, since the two finite
+coordinates of a convergent sequence are eventually constant.
+With no rounds, \(R=\Init(\alpha)\) for the given morphism
+\(\alpha\). Thus we can start with the pairs
+\((\beta(a),\alpha(a))\) for \(a\in A\), the empty product
+giving the unit. For a round it remains to find the pairs
+contributed by the insertions.
+
+\subsection{A comparison for one round}
+
+Consider \(\Phi_i(Q,S)\), with \(t=(l,F)=t^2\),
+\(c=c^2\in\im\beta\) and \(m\) a label of \(S\) with \(g_m(t)>t\).
+We shall decide whether there are \(h,z\in K\) with
+\begin{equation}\label{eq:comparison}
+ \begin{gathered}
+ t\in Q(h),\quad\hat\beta(h)=c,\quad m\in S(z),\\
+ h\leq_{\cV_i}z .
+ \end{gathered}
+\end{equation}
+Every insertion in \eqref{eq:insertion} gives such a comparison
+with \(c=\hat\beta(h)\), an idempotent value since \(h^2=h\).
+In \eqref{eq:comparison}, however, we
+have dropped the requirement \(h=h^2\). This lets us express the
+reversed comparison by a request. By \Cref{lem:power} a positive
+answer gives \(g_m(t)\in\Phi_i(Q,S)(h^\omega)\) with
+\(\hat\beta(h^\omega)=c\), since the given rounds ensure products
+in \(Q\) and soundness of the specified coordinate.
+
+\mypar{Deciding the comparison at level one}
+Suppose \(i=1\). Since \(h\leq_{\cV_1}z\) always holds,
+we need just two independent table entries
+\[
+ (c,t)\in\Occ_\beta(Q),\qquad
+ (1,m)\in\Occ_{\mathbf1}(S).
+\]
+The first supplies \(h\), the second \(z\), and any witnesses
+to \eqref{eq:comparison} give these two entries.
+
+\mypar{Keeping the value under a morphism}
+For \(i>1\) we need \(z\leq_{\cP_{i-1}}h\), so we will ask
+at \(z\) for a label available at \(h\). In addition to \(t\)
+we need the value \(c=\hat\beta(h)\) of this same \(h\).
+
+\begin{lemma}\label{lem:attach}
+Given the starting morphism and rounds for \(Q\) and a finite
+morphism \(\beta\), we can compute a starting morphism and rounds
+for a relation \(Q'\) with exactly the labels
+\((t,\hat\beta(u))\) at \(u\) for \(t\in Q(u)\).
+\end{lemma}
+\begin{proof}
+Replace the given morphism \(\alpha\colon A^*\to L\) by
+\((\alpha,\beta)\) into \(L\times\im\beta\), using equality
+on the last coordinate. Copy the outer rounds with all instructions
+for their second arguments unchanged. The assertion holds initially.
+For a round at \(h=h^2\)
+the added coordinate is idempotent. Each old idempotent label
+therefore lifts to an idempotent one and conversely projects back.
+The strict update leaves this coordinate unchanged. In products
+this value is forced by multiplicativity, weakening preserves it,
+and at limits it is forced by continuity. Conversely every product,
+weakening and limit lifts in this way, proving the claim by induction.
+\end{proof}
+
+\mypar{Reversing the comparison at higher levels}
+Suppose \(i>1\). Attach \(\beta\) to \(Q\) by \Cref{lem:attach}.
+Use \Cref{prop:rewrite} to obtain the rounds for \(S\req_{i-1}Q'\).
+Compute the table of this relation at the trivial morphism and
+check the single entry
+\begin{equation}\label{eq:reverse}
+ (1,(m,\downset(t,c)))\in\Occ_{\mathbf1}(S\req_{i-1}Q').
+\end{equation}
+Indeed this supplies a \(z\) with \(m\in S(z)\). Since
+\((t,c)\in\downset(t,c)\), some \(h\) above \(z\) in \(\cP_{i-1}\)
+carries \((t,c)\) in \(Q'\). Thus \(t\in Q(h)\) and
+\(\hat\beta(h)=c\), as required. Conversely the witnesses of
+\eqref{eq:comparison} put \((t,c)\) in the support at \(z\)
+for \(Q'\) in \(\cP_{i-1}\). We may weaken just this new set
+coordinate to \(\downset(t,c)\), keeping \(m\) at the same \(z\).
+
+\begin{example}\label{ex:rewrite}
+At \(i=3\) suppose we obtain \(S=\Phi_j(\Init(\alpha),U)\) by
+one round, denoted by \(C\). Write \(X\) for a level-two round with
+second argument \(Q'\) and \(r=b(Q')\). Reading from left to
+right, the reversed request \(S\req_2 Q'\) gives
+\[
+ \Init(\alpha_{Q'})\quad X^r\ C\ X^r .
+\]
+Now ask for \(T\) at level two as well. Write \(Y\) for
+its round and \(s=b(T)\). The list becomes
+\[
+ \Init((\alpha_{Q'})_T)\quad Y^s\ (X Y^s)^r\ C\ Y^s\ (X Y^s)^r .
+\]
+Every \(X\) still acts on the first new set coordinate. An occurrence
+of \((m,F',G)\) supplies a single \(z\) carrying this whole label.
+If \((t,c)\in F'\), it supplies the \(h\) of \eqref{eq:comparison}
+above this very \(z\) in \(\cP_2\). Every label of \(G\) must
+also be witnessed above \(z\). Testing \(F'\) and \(G\) separately
+could give different words \(z\).
+\end{example}
+
+\subsection{Computing the table of a round}
+
+\begin{lemma}\label{lem:table}
+Start with \(\Occ_\beta(Q)\). For each \(t=t^2\), \(c=c^2\)
+and \(m\) with \(g_m(t)>t\), adjoin \((c,g_m(t))\) if
+\eqref{eq:comparison} holds. Generate the submonoid of these
+pairs and weaken the labels. The result is
+\(\Occ_\beta(\Phi_i(Q,S))\).
+\end{lemma}
+\begin{proof}
+Each added entry belongs to the required table by \Cref{lem:power}.
+Products and weakening preserve this inclusion. Conversely every
+insertion in \eqref{eq:insertion} satisfies \eqref{eq:comparison}
+at its own word \(h\). Thus we have included the images of all
+generators in \(Q\cup C_i(Q,S)\) up to weakening. The calculation
+for \([B]\) above gives the reverse inclusion.
+\end{proof}
+
+Thus to compute the table after the last round we call the same
+procedure on the preceding rounds to find the table of \(Q\).
+The comparisons use either the two tables at level one or the
+table for a request at higher levels. We still have to show
+that these recursive calls terminate.
+
+\subsection{Why all calls terminate}
+
+Reversal adds lower-level rounds, but can leave higher-level rounds
+in place. In particular the total number of rounds can increase.
+Erase the starting morphisms and coordinate names from the
+instructions. Each round now gives a list entry \((i,S)\), where
+\(i\) is its index and \(S\) denotes the list obtained by the
+same erasure from the instructions for its second argument.
+With no rounds we get the empty list.
+From \(P\,(i,S)\) allow the following moves.
+\begin{compactitem}
+\item Move to \(P\) or \(S\).
+\item If \(i>1\), move to \(S\) with any finite number of copies
+of \((i-1,P)\) added anywhere in its outer list, possibly none.
+\end{compactitem}
+All lists already attached to rounds of \(S\) stay unchanged.
+These moves include every recursive call. Indeed \(P\) is the list
+for the preceding rounds giving \(Q\). Attaching \(\beta\) to
+obtain \(Q'\) leaves this list unchanged, and \Cref{prop:rewrite}
+adds just the indicated rounds to \(S\).
+
+Say that a list terminates if no infinite sequence of moves
+starts there. To deal with the last move we need termination
+even after adding rounds of lower index to \(S\).
+
+Call a round \((i,S)\) \emph{safe} if every list obtained from
+\(S\) by adding finitely many safe rounds of indices strictly
+less than \(i\) anywhere in its outer list terminates. This is a
+definition by induction on \(i\). Adding zero rounds is allowed,
+so for \(i=1\) we ask just that \(S\) terminate.
+
+\begin{lemma}\label{lem:termination}
+Every finite list of rounds terminates.
+\end{lemma}
+\begin{proof}
+We first prove that a list terminates if all its outer rounds
+are safe. Fix a bound \(n\) on the outer indices. Count the
+outer rounds of each index in order \(n,n-1,\ldots,1\) and
+induct on this vector in lexicographic order. The empty list
+has no move. Consider \(P\,(i,S)\). Its prefix \(P\) terminates
+by induction, having one fewer round of index \(i\) and the
+same counts at higher indices. Also \(S\) terminates by safety
+of \((i,S)\).
+
+For \(i>1\) we show that \((i-1,P)\) is safe. Add to \(P\)
+any finite number of safe rounds of indices less than \(i-1\).
+All outer rounds are still safe, their indices are bounded by
+\(n\), and compared with \(P\,(i,S)\) we still have one fewer
+round of index \(i\) and the same counts above \(i\). Hence
+every such list terminates by induction. This proves safety of
+\((i-1,P)\). Now safety of \((i,S)\) gives termination of \(S\)
+with any number of copies of \((i-1,P)\) added. This covers
+every possible first move, irrespective of the indices in \(S\).
+
+Finally every round \((i,S)\) is safe by structural induction.
+Indeed the outer rounds of \(S\) are safe by induction. After
+adding the rounds allowed in the definition, all outer rounds
+are still safe. Thus the resulting list terminates by the first part, taking a
+bound on its outer indices. Applying the first part once more
+proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:occ}]
+By \Cref{lem:termination} there is no infinite branch of
+recursive calls. Each call does finite local work and has
+finitely many children, so its call tree is finite. Induction on this
+tree now justifies the calculation. With no rounds we take finite
+products and weakenings of the initial pairs. At a round, the recursive answers
+decide \eqref{eq:comparison} by the two cases just proved, and
+\Cref{lem:table} gives the required table.
+\end{proof}
+
+\section{Wrapping up the construction}\label{sec:algorithm}
+
+We continue with the trivial base \(\cC=\{\emptyset,A^*\}\).
+Return to \(S=\Init(\mu)\) and \(Q_0=\Init(\alpha)\) for
+\(\alpha(w)=(\mu(w),\{\mu(w)\})\), as in \Cref{prop:complete}.
+Take \(Q_{n+1}=\Phi_j(Q_n,S)\) and \(b=b(S)\). We want to construct the
+cover of \Cref{sec:cover} with \(\eta_b\) the trivial morphism.
+Only the choice of the languages \(U_{t,c}\) has yet to be made
+effective.
+
+\subsection{Making the choice of tests effective}
+
+\begin{lemma}\label{lem:effective}
+For \(d<b\), given \(\eta_{d+1}\), we can compute all the languages
+\(U_{t,c}\) required at depth \(d\) and hence \(\eta_d\).
+\end{lemma}
+\begin{proof}
+Fix \(t=t^2\) of depth \(d\) and \(c=c^2\) in \(\im\eta_{d+1}\).
+We need a language \(U\in\cV_j\) containing \(X_{t,c}\) and
+satisfying \eqref{eq:larger} if the update is strict.
+Enumerate automata for the languages of \(\cV_j\), starting with
+\(\emptyset,A^*\) and applying the operations defining the successive
+levels in all possible ways. For each candidate \(U\) we check
+these two requirements using \Cref{thm:occ}.
+
+For containment, join a recognizer \(\kappa\) of \(U\) to
+\(\eta_{d+1}\). For every rejecting value \(a'\) of
+\(\kappa\) with \((c,a')\in\im(\eta_{d+1},\kappa)\), require
+\[
+ ((c,a'),t)\notin\Occ_{(\eta_{d+1},\kappa)}(Q_d).
+\]
+By \eqref{eq:occ} this excludes exactly the counterexamples to
+containment. For the second requirement compute
+\(S[U]=\mu(U)\) by taking the joint image of \(\mu,\kappa\).
+Indeed every value attained on the clopen extension of \(U\)
+already occurs on a finite word of \(U\). If \(t[\mu(U)]>t\),
+require
+\[
+ (c,t[\mu(U)])\in\Occ_{\eta_{d+1}}(Q_{d+1}).
+\]
+This is exactly \eqref{eq:larger}. In particular the first step
+of the backwards loop, at \(d=b-1\) if \(b>0\), may require the
+table of \(Q_b\). The search terminates by
+\Cref{lem:choice}. It uses only enumeration of \(\cV_j\) and
+computation of occurrence tables.
+\end{proof}
+
+\subsection{The finite expansion}
+
+The rest of the construction works for any quotienting lattice
+\(\cC\) once we have the languages \(U_{t,c}\) of
+\Cref{lem:choice}. In particular they must contain \(X_{t,c}\)
+and satisfy \eqref{eq:larger} whenever the update is strict.
+
+We can now generate the entire list of \Cref{lem:cover}. At height
+zero use the unit gap \(U\) and all \(UaU\), as in case~(b) of
+the proof of \Cref{thm:point}. At each subsequent height include
+both operations with all specified gaps, retaining earlier languages.
+There is no need to decide admissibility, or even to determine which
+pairs \((u,l)\) the individual languages certify.
+
+Let \(q\) be the test morphism for the resulting list, including
+the two-sided quotients as usual. All tests are in \(\cP_j\).
+Set
+\[
+ N=(\mu,q)(A^*),\qquad \lambda=(\mu,q),
+\]
+write \(p,d_q\) for the projections onto the two coordinates,
+and put
+\begin{equation}\label{eq:rho}
+ \rho(x)=\{p(y)\mid y\in N,\ d_q(x)\leq d_q(y)\}.
+\end{equation}
+
+\begin{algorithm}
+\caption{Constructing the relational expansion}\label{alg:expansion}
+\begin{algorithmic}[1]
+\Require A surjection \(\mu\colon A^*\to M\) and \(j>0\)
+\Ensure A correct stable expansion and a test morphism \(q\)
+\State Form \(S,Q_0\) from \(\mu,\alpha\) as above
+\State Compute the depths on \(2^M\) and their maximum \(b\)
+\For{\(n=0,\ldots,b-1\)}
+  \State Append a round \(Q_{n+1}=\Phi_j(Q_n,S)\)
+\EndFor
+\State Set \(\eta_b\) to the trivial morphism
+\For{\(d=b-1,\ldots,0\) in decreasing order}
+  \State Compute \(U_{t,c}\) and \(\eta_d\) by \Cref{lem:effective}
+\EndFor
+\State Specify the gaps by \Cref{lem:admissible}
+\State Start with \(U\) for the unit pair and all \(UaU\)
+\State Generate the list to the height of \Cref{lem:cover}
+\State Form its test morphism \(q\) and set \(\lambda=(\mu,q)\)
+\State \Return \(\lambda,p,\rho\) from \eqref{eq:rho}, and \(q\)
+\end{algorithmic}
+\end{algorithm}
+
+\begin{proposition}\label{prop:algorithm}
+Algorithm~\ref{alg:expansion} effectively constructs a correct
+stable expansion for the trivial base. For any base \(\cC\),
+using any valid choices of \(U_{t,c}\) in the backwards loop
+gives a correct stable expansion.
+\end{proposition}
+\begin{proof}
+Effectivity for the trivial base follows from
+\Cref{lem:depth,lem:effective}. For the two properties of the
+expansion we use only the hypotheses of \Cref{lem:cover}.
+Reflexivity gives \(p(x)\in\rho(x)\), and compatibility of the
+test order gives \(\rho(x)\rho(y)\subseteq\rho(xy)\).
+
+\mypar{Correctness}
+Take a representative \(w\) of \(x\). By \Cref{lem:cover} there
+is a certificate for \((w,\mu(w))\) with language \(L'\) from
+the list and label \(t=(\mu(w),F)\). Every representative of
+every \(y\) with \(d_q(x)\leq d_q(y)\) also belongs to \(L'\),
+since \(L'\) is one of the tests true at \(w\). Hence
+\[
+ \rho(x)\subseteq\mu(L')=S[L']\subseteq F.
+\]
+The equality uses density in each nonempty clopen intersection
+of \(L'\) with a fibre of \(\mu\). Admissibility gives one \(h\)
+with \(t\in Q_{d(F)}(h)\). Throughout the construction the first
+coordinate at a word is its actual image, so
+\(\hat\mu(h)=\mu(w)=p(x)\). Soundness gives a witness above \(h\)
+for each \(m\in F\). This is the required common source.
+
+\mypar{Stability}
+Let \(h\leq_{\cV_j}z\) witness the pair \((e,y)\) for \(\lambda\),
+with \(e=e^2\). By \Cref{lem:insert} and the fact that the tests
+of \(q\) belong to \(\cP_j\),
+\[
+ d_q(e)\leq d_q(e)d_q(y)d_q(e).
+\]
+Indeed the two sides are the \(q\)_images of \(h^{\omega+1}\)
+and \(h^\omega z h^\omega\). If \(p(x_1),p(x_2)\in\rho(e)\)
+are represented as in \eqref{eq:rho}, increase the outside factors
+to \(d_q(x_1),d_q(x_2)\). It follows that
+\(p(x_1)p(y)p(x_2)=p(x_1yx_2)\in\rho(e)\), proving
+\eqref{eq:triangle}.
+\end{proof}
+
+For this particular expansion completeness also follows directly
+from \(u\leq_{\cP_j}v\Rightarrow\hat q(u)\leq\hat q(v)\).
+\Cref{prop:complete} proves it for \emph{any} stable expansion.
+
+\begin{remark}
+Stability was stated for directed pairs of \(\lambda\) on the fixed
+alphabet \(A\). Suppose the classes \(\cV_j\) over different
+alphabets are closed under inverse morphisms. Then the constructed
+expansion is also stable when we take directed pairs for evaluation
+\(N^*\to N\), which multiplies the letters in \(N\). Indeed the two
+sets of pairs coincide. Send each letter \(a\) to the letter
+\(\lambda(a)\) of \(N\), and in the reverse direction substitute
+a representative word over \(A\) for each element of \(N\).
+Both substitutions preserve the images and the comparisons by
+inverse image, also on limits since each finite observation of
+the output is a finite observation of the input.
+\end{remark}
+
+\section{Application to separation}\label{sec:application}
+
+\subsection{One quotient for all pairs}
+
+We first give the separation argument for any base for which
+we have constructed the test morphism \(q\) and the expansion
+as in \Cref{prop:algorithm}.
+For \(F\subseteq M\), let \(X=\mu^{-1}(F)\) and use the test
+morphism of Algorithm~\ref{alg:expansion} to form
+\[
+ U_F=q^{-1}(\upset q(X))
+     =\bigcup_{a'\in q(X)} q^{-1}(\upset a').
+\]
+It contains \(X\) and belongs to \(\cP_j\), since each language in
+the union is the intersection of the tests true at \(a'\).
+
+\begin{proposition}\label{prop:least}
+For every \(F\subseteq M\) we have
+\[
+ \mu(U_F)=\bigcup_{\substack{x\in N\\p(x)\in F}}\rho(x)
+       =\bigcap_{\substack{X\subseteq L\\ L\in\cP_j}}\mu(L).
+\]
+\end{proposition}
+\begin{proof}
+The first equality is \eqref{eq:rho}, since every \(x\in N\) has a word
+representative. For the second let \(L\in\cP_j\) contain \(X\)
+and take \(x\) with \(p(x)\in F\). Correctness supplies a source
+\(h\) of image \(p(x)\), so \(h\) belongs to the clopen extension
+of \(X\), hence to \(L\). Every upper witness for \(\rho(x)\)
+at \(h\) also belongs to \(L\). Its image is realized by a finite
+word in \(L\) by density. Thus \(\rho(x)\subseteq\mu(L)\).
+The reverse inclusion follows by taking \(L=U_F\).
+\end{proof}
+
+For \(Y=\mu^{-1}(G)\) it follows that the following are equivalent.
+\begin{enumerate}[(a)]
+\item \(X\) is \(\cP_j\)_separable from \(Y\).
+\item \(U_F\cap Y=\emptyset\).
+\item No \(a'\in q(X), b'\in q(Y)\) satisfy \(a'\leq b'\).
+\item No label \((s,\{t\})\) with \(s\in F,\ t\in G\)
+has a source for \(\cP_j\).
+\end{enumerate}
+Indeed a superset of \(X\) in the class can miss \(Y\) exactly
+when the least image misses \(G\). The last two conditions express
+this using the definition of \(U_F\) and the readout
+\eqref{eq:readout}, respectively. Thus the same \(U_F\) separates
+\(X\) from every \(Y\) recognized by \(\mu\) from which \(X\)
+is \(\cP_j\)_separable.
+
+\begin{proof}[Proof of \Cref{thm:main}]
+For the trivial base, \Cref{prop:algorithm} gives the effective
+construction. Stability implies completeness by \Cref{prop:complete},
+and \Cref{prop:least} gives the simultaneous separation property.
+\end{proof}
+
+\begin{corollary}\label{cor:trivial}
+For \(\cC=\{\emptyset,A^*\}\), separation and membership are
+decidable for every \(\cP_j\), \(j>0\).
+\end{corollary}
+\begin{proof}
+For two input automata join their recognizing morphisms and restrict
+to the image. Construct \(q\) by Algorithm~\ref{alg:expansion}
+and test \(U_F\cap Y=\emptyset\). Membership is separation from
+the complement.
+\end{proof}
+
+\begin{remark}
+The least image need not come from a least language. In
+\Cref{ex:parity} every \(\cP_2\)_superset of the even words is
+cofinite, has full parity image and can lose another odd word.
+The finitely many tests of \(q\) are eventually constant. Thus
+a sufficiently long even word has only its own image in its
+support, while for its image \(x\) under \(\lambda\) we have
+\(\rho(x)=\{1,g\}\), as witnessed by long even and odd words
+agreeing on all the tests.
+\end{remark}
+
+\subsection{Quantifier alternation on words}
+
+For completeness we spell out how the correspondence used in the
+introduction applies to \(A^*\). Write \(\Pi_i[<]\) for the
+class of complements of languages in \(\Sigma_i[<]\), and put
+\(\Pi_0[<]=\Sigma_0[<]=\{\emptyset,A^*\}\).
+
+\begin{proposition}[{\cite{perrin-pin86,piwe97}}]\label{prop:logic}
+For \(i>0\), \(\Sigma_i[<]=\pol(\Pi_{i-1}[<])\).
+\end{proposition}
+\begin{proof}
+We can use formulas in negation normal form with positive Boolean
+connectives, allowing the indicated blocks along each branch.
+On nonempty domains this gives the prefix convention by renaming
+bound variables apart, padding with vacuous quantifiers and merging
+blocks of the same type across Boolean connectives. For sentences
+on \(A^*\), an existential formula true on the empty word is true
+everywhere, by preservation under extension. At level two and higher
+we can add the empty word by a universal sentence, or exclude it
+by an existential guard. This gives exactly the finite-union
+convention of the introduction, and its dual by complementation.
+
+For a marked product choose the marked positions existentially,
+test their order and letters, and relativize the \(\Pi_{i-1}[<]\)
+sentences to the intervening intervals. The guards use only order.
+Taking finite disjunctions gives one inclusion.
+
+Conversely take a prefix sentence and fix the equality and order
+type of the leading existential tuple and the letters at its distinct
+positions. These positions split the word into an ordered sum of
+gaps and singleton marks. The remaining \(\Pi_{i-1}[<]\) formula
+is a positive Boolean combination of formulas of the same fragment
+on the individual components, with the tuple fixed.
+
+To see this, assign each free variable to a component and induct on
+the formula. Atoms within a component stay there and comparisons
+across components have fixed truth values. Boolean connectives
+preserve the assertion. Split an existential quantifier into the
+disjunction of its possible components. Put the combination for
+its scope in disjunctive normal form and, in each conjunction, bind
+only the part in that component. Use the local constant true if
+this part is absent, so that the quantifier still tests nonemptiness.
+Dually split a universal quantifier into a conjunction, use conjunctive
+normal form and the local constant false for a missing disjunct.
+These operations preserve the allowed blocks on each branch.
+
+The formulas on singleton marks now have fixed truth values. Disjunctive
+normal form gives a finite union of marked products, with each gap
+tested by an intersection of \(\Pi_{i-1}[<]\) languages. Take the
+union over all types and letters, allowing zero marks if the leading
+tuple is empty. This proves the converse.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:logic}]
+For \(\cC=\{\emptyset,A^*\}\), the first level
+\(\cP_1=\pol(\Pi_0[<])\) equals \(\Sigma_1[<]\) by
+\Cref{prop:logic}. By \Cref{lem:jump} we have
+\(\cV_{i+1}=\Co\cP_i\) since the base is Boolean. Induction using
+\Cref{prop:logic} gives \(\cP_i=\Sigma_i[<]\), and
+\Cref{cor:trivial} applies.
+\end{proof}
+
+\section{Extension to bases of group languages}\label{sec:extension}
+
+Where did we use the trivial base? In evaluating a round we could
+choose the two words independently at level one. At a higher level
+the reversed comparison alone sufficed. We also enumerated the
+languages of each \(\cV_j\) from the two constants when constructing
+the cover. We now show how to carry out these steps for a larger
+family of bases. The bound on rounds, the rewriting of requests
+and the construction from the gap languages are unchanged.
+
+\subsection{The hypotheses and the result}
+
+A \emph{group} is a monoid in which every element has an inverse.
+A \emph{group language} is recognized by a morphism into a finite
+group. The accepting set may be any subset of the group.
+Let \(\cG\) be a quotienting Boolean algebra of group languages.
+We assume that, given a regular language \(B\), we can decide whether
+\(\{\eps\}\) is \(\cG\)_separable from \(B\).
+
+For a quotienting Boolean algebra of group languages with decidable
+separation, Place and Zeitoun~\cite[Thm.~8]{place2019separation}
+obtained decidability of covering at levels \(1/2,1,3/2\), that is,
+\(\cP_1,\Bool(\cP_1),\cP_2\).
+
+We will use just the separation procedure for the empty word and
+will treat separation at all positive half-levels.
+
+\begin{theorem}\label{thm:base}
+Take for \(\cC\) either \(\cG\) or the lattice generated by \(\cG\)
+and an effectively given finite quotienting lattice of regular languages.
+For every \(j>0\), separation and membership are decidable for \(\cP_j\).
+\end{theorem}
+
+Why should separation of the empty word suffice? Insertion takes
+place at an idempotent. Under any morphism into a finite group
+all idempotents have the same image as \(\eps\), since the only
+idempotent of a group is its identity.
+
+Write \(u\equiv_{\cG}v\) when \(u,v\) agree on every language in
+\(\cG\). As \(\cG\) is Boolean, this is precisely \(u\leq_{\cG}v\).
+It is a closed congruence by \Cref{sec:prof}. Every syntactic
+monoid of a language in \(\cG\) is a group, being a quotient of
+the image of a group recognizer. Indeed a finite submonoid of a
+group contains the inverse of each element among its powers.
+Each syntactic fibre belongs to \(\cG\), since it is specified by
+membership and nonmembership in finitely many two-sided quotients.
+Consequently, allowing \(\sigma\) to range over these syntactic
+morphisms, we have
+\[
+ u\equiv_{\cG}v
+ \quad\Longleftrightarrow\quad
+ \hat\sigma(u)=\hat\sigma(v)\quad\text{for all such }\sigma.
+\]
+In particular \(h\equiv_{\cG}\eps\) whenever \(h^2=h\). Since
+\(\cG\) is contained in all \(\cV_i\) and \(\cP_i\) for bases
+containing \(\cG\), each comparison in these classes implies
+agreement on \(\cG\).
+
+For the rest of the paper we allow any effectively enumerable
+quotienting lattice \(\cC\supseteq\cG\), with a given finite morphism
+\(\delta\) and a decidable relation \(\preceq\) on its image such that
+\begin{equation}\label{eq:identity}
+ \begin{gathered}
+ \eps\equiv_{\cG}h\equiv_{\cG}z\quad\Longrightarrow\\
+ (h\leq_{\cC}z\ \Longleftrightarrow\
+       \hat\delta(h)\preceq\hat\delta(z)).
+ \end{gathered}
+\end{equation}
+Enumeration means that automata for members of the class can be
+listed. We retain the separation assumption on \(\cG\).
+
+\begin{theorem}\label{thm:extended}
+Under these hypotheses, given \(j>0\) and a surjective morphism
+\(\mu\colon A^*\to M\) into a finite monoid, one can construct a
+correct stable expansion for \(\cV_j,\cP_j\), decide for each
+label \((s,F)\) whether it has a source in \eqref{eq:label}, and construct
+a finite test morphism giving the least images of \Cref{prop:least}.
+Consequently separation and membership are decidable for \(\cP_j\).
+\end{theorem}
+
+For the finite enrichment in \Cref{thm:base} take for \(\delta\)
+the test morphism of the finite lattice, with its order. On words
+agreeing with \(\eps\) on \(\cG\), only the tests of the finite
+lattice remain to be compared. Comparison on the generators
+extends to unions and intersections, giving \eqref{eq:identity}.
+For \(\cC=\cG\) take the trivial morphism. It remains to check
+enumerability for these bases and to give the new algorithm.
+
+\subsection{Enumerating the languages}
+\begin{lemma}\label{lem:enumerate}
+The empty-word separation procedure makes membership in \(\cG\)
+decidable. For the bases of \Cref{thm:base}, \(\cC\) is effectively
+enumerable, and in all cases so are the classes \(\cV_i,\cP_i\).
+\end{lemma}
+\begin{proof}
+Compute the syntactic morphism \(\alpha\) of the given language.
+Reject if the image is not a group. Otherwise ask for separation
+of \(\{\eps\}\) from the complement of \(\alpha^{-1}(1)\).
+If the language belongs to \(\cG\), its syntactic fibres do too,
+so separation is possible.
+
+Conversely suppose a separator exists, with syntactic group morphism
+\(\sigma\). Then \(\sigma^{-1}(1)\subseteq\alpha^{-1}(1)\).
+If \(\sigma(w)=\sigma(w')\), append to both words a word mapping
+to the common inverse under \(\sigma\). The two products map to
+\(1\) under \(\alpha\), so cancellation gives
+\(\alpha(w)=\alpha(w')\). Hence \(\alpha\) factors through
+\(\sigma\), and the given language is a union of syntactic fibres
+of the separator. Enumerate automata and use this procedure to retain
+those recognizing languages of \(\cG\). For the finite enrichment
+also include the given automata and take finite unions and
+intersections. From an enumeration for \(\cC\), the operations
+defining the successive levels now enumerate automata for their
+languages.
+\end{proof}
+
+\subsection{What information must an occurrence retain?}\label{sec:traces}
+
+For a round \(\Phi_i(Q,S)\) and a finite morphism \(\beta\),
+fix \(t=t^2\), \(c=c^2\in\im\beta\) and \(m\) with \(g_m(t)>t\)
+as in \Cref{sec:eval}. We restrict the comparison in
+\eqref{eq:comparison}, asking whether there are \(h,z\in K\) with
+\begin{equation}\label{eq:groupcomparison}
+ \begin{gathered}
+ t\in Q(h),\quad\hat\beta(h)=c,\quad m\in S(z),\\
+ \eps\equiv_{\cG}h\equiv_{\cG}z,\qquad h\leq_{\cV_i}z .
+ \end{gathered}
+\end{equation}
+Every insertion in \eqref{eq:insertion} still qualifies, since
+\(h^2=h\) gives \(h\equiv_{\cG}\eps\) and the comparison gives
+\(h\equiv_{\cG}z\). Conversely, a positive answer gives the enlarged
+label at \(h^\omega\) by \Cref{lem:power}, with
+\(\hat\beta(h^\omega)=c\) and \(h^\omega\equiv_{\cG}\eps\).
+
+An entry \((c,r)\) of \(\Occ_\beta(R)\) tells us that some word
+of value \(c\) carries \(r\). We now need to know whether we can
+choose one agreeing with \(\eps\) on \(\cG\). Keeping just this
+additional bit would make products problematic. In a group two
+nonidentity values can multiply to \(1\). We therefore keep track
+of all possible values by means of one regular language per pair.
+
+For \(c\in\im\beta\) and a label \(r\) in the monoid of \(R\),
+let
+\[
+ W_{c,r}=\{u\in K\mid \hat\beta(u)=c,\ r\in R(u)\}.
+\]
+This set is compact by closedness of \(R\). We seek a regular
+language \(B_{c,r}\) such that for every \(J\in\cG\),
+\begin{equation}\label{eq:trace}
+ J\cap B_{c,r}\ne\emptyset
+ \quad\Longleftrightarrow\quad
+ \overline J\cap W_{c,r}\ne\emptyset.
+\end{equation}
+Here \(J\cap B_{c,r}\) is an intersection of languages of finite
+words, and \(\overline J\) denotes the clopen extension in \(K\).
+The left side is unchanged if we take clopen extensions, since
+a nonempty clopen set contains a finite word.
+The words of \(B_{c,r}\) need not themselves have value \(c\) or
+carry \(r\). For instance an idempotent of value \(c\neq1\)
+can be represented by \(\eps\) since they agree on \(\cG\).
+
+\begin{theorem}\label{thm:trace}
+Given a starting morphism, a sequence of rounds producing \(R\)
+and a finite morphism \(\beta\), we can compute regular languages
+satisfying \eqref{eq:trace}.
+\end{theorem}
+
+Taking \(J=A^*\) shows that \((c,r)\in\Occ_\beta(R)\) exactly
+when \(B_{c,r}\neq\emptyset\). For the extra condition apply
+\Cref{lem:compact} to \(\{\eps\}\) and \(W_{c,r}\), using
+\(\leq_{\cG}\) equal to \(\equiv_{\cG}\). By \eqref{eq:trace},
+for each \(J\in\cG\) containing \(\eps\), its clopen extension
+misses \(W_{c,r}\) exactly when \(J\) misses \(B_{c,r}\).
+Thus
+\begin{equation}\label{eq:emptyword}
+ \begin{gathered}
+ (\exists u\in W_{c,r})\ u\equiv_{\cG}\eps\\
+ \Longleftrightarrow\
+ \{\eps\}\text{ is not }\cG\text{-separable from }B_{c,r}.
+ \end{gathered}
+\end{equation}
+Thus the assumed procedure decides the extra condition, even
+when \(\eps\notin B_{c,r}\).
+
+\subsection{Deciding the restricted comparison}
+
+\mypar{Level one}
+Compute the languages for \(Q\) at \((\beta,\delta)\) and
+for \(S\) at \(\delta\), denoting them by \(B\) and \(B'\),
+respectively. Look for \(d\preceq d'\) with
+\((c,d)\in\im(\beta,\delta)\) and \(d'\in\im\delta\) such that
+\(\{\eps\}\) is \(\cG\)_separable from neither
+\[
+ B_{(c,d),t}\qquad\text{nor}\qquad B'_{d',m}.
+\]
+By \eqref{eq:emptyword} the two failures of separation give
+\(h,z\) independently. They agree with \(\eps\) on \(\cG\),
+so \eqref{eq:identity} gives the comparison in \(\cV_1=\cC\).
+Conversely any witnesses of \eqref{eq:groupcomparison} give these
+two failures with \(d=\hat\delta(h)\), \(d'=\hat\delta(z)\).
+
+\mypar{Reversing the comparison at higher levels}
+For \(i>1\), attach \((\beta,\delta)\) to \(Q\) by
+\Cref{lem:attach}, obtaining \(Q'\). Use \Cref{prop:rewrite}
+to obtain the starting morphism and rounds for
+\[
+ S\req_{i-1}Q'.
+\]
+Compute the languages \(B\) at \(\delta\) from these instructions.
+For some \(d\preceq d'\) with \((c,d)\in\im(\beta,\delta)\) and
+\(d'\in\im\delta\) require that \(\{\eps\}\) fail to be
+\(\cG\)_separable from the single language
+\[
+ B_{d',(m,\downset(t,c,d))}.
+\]
+The attached coordinates use equality, regardless of the relation
+\(\preceq\) used in comparing the two words.
+
+Indeed \eqref{eq:emptyword} gives a single \(z\) carrying \(m\)
+with \(z\equiv_{\cG}\eps\) and \(\hat\delta(z)=d'\).
+The label \((t,c,d)\)
+in the new coordinate supplies \(h\) with \(z\leq_{\cP_{i-1}}h\),
+\(t\in Q(h)\), \(\hat\beta(h)=c\) and \(\hat\delta(h)=d\).
+Thus \(h\equiv_{\cG}\eps\) since \(h\equiv_{\cG}z\). The finite
+comparison gives \(h\leq_{\cC}z\) by \eqref{eq:identity}.
+Together these are exactly \(h\leq_{\cV_i}z\) by \Cref{lem:jump}.
+Conversely, given witnesses of \eqref{eq:groupcomparison}, put
+\(d=\hat\delta(h)\), \(d'=\hat\delta(z)\). The finite comparison
+holds by \eqref{eq:identity}, and the support at \(z\) contains
+\((t,c,d)\). Weaken the new coordinate alone to
+\(\downset(t,c,d)\), retaining \(m\) at this same \(z\).
+When \(\cV_i=\Co\cP_{i-1}\), one can dispense with the finite comparison.
+
+At the first alternation for a non-Boolean base we retain the
+forward comparison in \(\cC\), as illustrated by \Cref{ex:jump}.
+For repeated requests, \(F'\) and \(G\) in \Cref{ex:rewrite} must
+again occur together. We need failure of separation from the
+language for the \emph{whole} label at \(d'\), with \((t,c,d)\in F'\).
+Two separate failures could give different words even in the
+same fibre of \(\hat\delta\).
+
+\subsection{From generators to regular languages}
+
+Fix \(\beta\) and read the outer sequence of rounds given for
+\(R\) from left to right. Write \(L\) for its label monoid.
+We keep one automaton throughout. Its states are the elements of
+\(\im\beta\times L\), with initial state the unit. An edge specified
+by a pair multiplies every state on the right by that pair.
+\begin{compactitem}
+\item For the starting morphism \(\alpha\), put in an edge
+\((\beta(a),\alpha(a))\) reading \(a\) for each \(a\in A\).
+\item At a round \(\Phi_i(Q,S)\) keep all previous edges. For
+each successful \eqref{eq:groupcomparison} add an edge
+\((c,g_m(t))\) reading \(\eps\).
+\end{compactitem}
+For \(B_{c,r}\) accept at all states \((c,s)\) with \(r\leq s\).
+This gives regular languages. In deciding the comparisons we use
+the whole relation \(Q\) given by the preceding rounds, including
+products, weakenings and limits.
+If a comparison calls for a different morphism in place of
+\(\beta\), use that morphism from the start of the recursive
+calculation.
+
+\begin{lemma}\label{lem:paths}
+If the recursive evaluations are correct, these languages satisfy
+\eqref{eq:trace}.
+\end{lemma}
+\begin{proof}
+Fix \(J\in\cG\) and write \(J=\sigma^{-1}(F)\) for its syntactic
+group morphism \(\sigma\). We use \(\sigma\) only in this proof.
+For each prefix of the
+sequence write \(R\) for the relation constructed so far and
+\(B_{c,r}\) for the languages of the automaton at that stage.
+We claim that
+\begin{equation}\label{eq:finiteprojection}
+ \sigma(B_{c,r})=
+ \{s\mid ((c,s),r)\in\Occ_{(\beta,\sigma)}(R)\}.
+\end{equation}
+Indeed give each letter edge the extra value \(\sigma(a)\) and
+each empty edge the extra value \(1\). Multiplying along a path
+gives the \(\sigma\)_value of its input. Thus the left side uses
+exactly the products of these triples, including the empty product,
+with weakening in the label alone. By compatibility, weakening
+intermediate products as well gives the same result.
+
+Initially \eqref{eq:finiteprojection} follows from the calculation
+for \(\Init(\alpha)\) in \Cref{sec:eval}. For a round the old
+paths give all occurrences of \(Q\) at \((\beta,\sigma)\) by
+induction. Each new edge comes from a successful comparison, so
+\Cref{lem:power} realizes its label at \(h^\omega\) with
+\(\hat\beta(h^\omega)=c\) and \(\hat\sigma(h^\omega)=1\).
+Conversely every insertion in \eqref{eq:insertion} qualifies and has
+\(\hat\sigma(h)=1\) by idempotence. The products of old paths
+and new edges therefore give exactly the occurrences after the
+round, up to weakening. As in \Cref{lem:table}, limits add no new
+tuple of finite values. This proves \eqref{eq:finiteprojection}.
+
+Intersect both sides of \eqref{eq:finiteprojection} with \(F\).
+On the left the intersection is nonempty exactly when some finite
+word of \(B_{c,r}\) belongs to \(J\). On the right it is nonempty
+exactly when some \(u\in W_{c,r}\) has \(\hat\sigma(u)\in F\),
+that is, \(u\in\overline J\). This gives \eqref{eq:trace}.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:trace}]
+To process the last round we can first compute the edges for the
+preceding rounds with the same \(\beta\). This is a prefix move of
+\Cref{sec:eval}. Changing \(\beta\) or attaching \((\beta,\delta)\)
+leaves the list used in the termination proof unchanged.
+For the reversed request \Cref{prop:rewrite} again adds only
+rounds of index \(i-1\) with the preceding list as second argument.
+Hence
+\Cref{lem:termination} excludes an infinite branch. The local
+computations on automata
+and the calls to the assumed separation procedure terminate, and
+there are only finitely many children per call. Induction on the
+finite call tree now justifies the two comparisons and the
+path construction of \Cref{lem:paths}.
+\end{proof}
+
+\subsection{Constructing the expansion}
+
+\begin{proof}[Proof of \Cref{thm:extended,thm:base}]
+By \Cref{lem:enumerate} we can enumerate \(\cV_j\).
+By \Cref{thm:trace} and \eqref{eq:trace} with \(J=A^*\), ordinary
+language nonemptiness gives all occurrence tables. These are all
+the ingredients of \Cref{lem:effective}. In particular the words
+in \(X_{t,c}\) need not agree with \(\eps\) on \(\cG\). The
+restriction in \eqref{eq:groupcomparison} is used only inside
+the computation of the languages \(B_{c,r}\).
+We may therefore use Algorithm~\ref{alg:expansion} unchanged.
+The remaining steps use only the
+properties of the chosen languages, so \Cref{prop:algorithm}
+gives a correct stable expansion. By \Cref{prop:complete} and
+\eqref{eq:readout} it gives exactly the labels with a source.
+\Cref{prop:least} gives the least images, hence the separation
+and membership procedures as in \Cref{cor:trivial}. For the two
+bases of \Cref{thm:base}, we checked \eqref{eq:identity} after
+\Cref{thm:extended} and enumerability in \Cref{lem:enumerate}.
+\end{proof}
+
+For \(\cG=\cC=\{\emptyset,A^*\}\) take \(\delta\) trivial.
+Then \(\{\eps\}\) fails to be \(\cG\)_separable from a language
+exactly when that language is nonempty. Both comparisons reduce
+to the table lookups of \Cref{sec:eval}.
+
+\subsection{Why the first alternation needs the base comparison}
+
+\begin{example}\label{ex:jump}
+Consider the monotone maps of \(0<1<2\) fixing \(0\), writing
+a map as the list of its three values. On \(A=\{a,b\}\) take
+\(\mu(a)=022\), \(\mu(b)=001\), multiplying from left to right.
+All six maps occur, as follows.
+\[
+\begin{array}{c|cccccc}
+ w&\eps&a&b&ab&ba&bb\\ \hline
+ \mu(w)&012&022&001&011&002&000
+\end{array}
+\]
+Order the maps pointwise. The order is compatible on both sides
+by monotonicity. Hence inverse images of upsets give a finite
+quotienting lattice. Take its lattice join with any \(\cG\) as
+\(\cC\).
+
+Since \(012\leq022\), \(022\) is idempotent and
+\(a^\omega\equiv_{\cG}\eps\), we have \(\eps\leq_{\cC}a^\omega\).
+\Cref{lem:insert} at \(\eps\) gives \(\eps\leq_{\cP_1}a^\omega\).
+Multiply on the right by \(b\) and take idempotent powers, using
+compatibility and closedness, to obtain
+\[
+ z=b^\omega\leq_{\cP_1}h=(a^\omega b)^\omega.
+\]
+But \(\hat\mu(h)=011\) and
+\(\hat\mu(z)=\hat\mu(hzh)=000\). The inverse image of the
+principal upset of \(011\) separates these fibres in \(\cC\).
+
+If we used only \(\Co\cP_1\) in the stability condition, then on
+every refinement \(\lambda\) the pair
+\((\hat\lambda(h),\hat\lambda(z))\) would qualify, with idempotent
+first coordinate. Taking the two outside labels \(011\) would force
+\(000\in\rho(\hat\lambda(h))\). This contradicts correctness for
+\(\cP_2\), since the separating language belongs to
+\(\cC\subseteq\cP_2\). Thus the forward comparison in
+\Cref{lem:jump} cannot in general be dropped at \(i=2\).
+\end{example}
+
+\section{Perspectives}
+
+For each positive half-level under the stated hypotheses we obtain
+a single finite family of tests for a given recognizing morphism.
+Besides deciding separation, it gives a superset of each recognized
+language with the least possible image in the input monoid.
+For the general base \(\cC\) we use effective enumerability,
+the group separation procedure for the empty word and the finite
+description of comparison on words agreeing with \(\eps\) on
+\(\cG\). The construction does not settle whether decidability
+of separation for an arbitrary quotienting lattice suffices for
+its polynomial closure. Can one replace the information about
+this restricted comparison by a separation procedure alone?
+
+For a given \(\mu\colon A^*\to M\) we can retain just \(|M|\)
+languages as separators for the individual fibres, since
+\(U_F=\bigcup_{s\in F}U_{\{s\}}\). Recognizing these languages
+simultaneously may still require a large monoid. How small can
+the ordered monoid of a test morphism \(q\) be if
+\(q^{-1}(\upset q(X))\) is to separate each recognized \(X\)
+from every \(\mu\)_recognized \(Y\) from which it is
+\(\cP_j\)_separable?
+
+\printbibliography
+\end{document}

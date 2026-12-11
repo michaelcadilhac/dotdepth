@@ -1,0 +1,418 @@
+  %% Local copy of src/define.orgtex. Use amsthm plain for its default theorem style.
+
+  %% Needed to define what follows.  I don't really need pgf at this point but it
+  %% acts up if not included here, because of the redefinition of =_= down there.
+  \usepackage{pgf,pgffor}
+  \usepackage{afterpackage}
+  \usepackage{xspace}
+
+  \makeatletter
+
+  \def\defmath#1#2{\gdef#1{\ensuremath{#2}\xspace}}
+  \def\defmathtext#1#2{%
+    \xdef\@@star{\csname\expandafter\@gobble\string#1 star\endcsname}
+    \xdef\@@nostar{\csname\expandafter\@gobble\string#1 nostar\endcsname}
+    \expandafter\gdef\@@nostar{\text{\normalfont#2}\xspace}%
+    \expandafter\gdef\@@star{\text{#2}\xspace}%
+    \xdef#1{%
+      \noexpand\protect\noexpand\@ifstar%
+      \unexpanded\expandafter{\@@star}
+      \unexpanded\expandafter{\@@nostar}}
+    }
+  \ifcsname therevision\endcsname\else
+    \gdef\therevision{{\color{red}REVISION NOT SET}}
+  \fi
+  %% babel redefines today.
+  \ifdraft {
+    \usepackage{draftwatermark}
+
+    \SetWatermarkAngle{0}
+    \SetWatermarkLightness{0.7}
+    \SetWatermarkFontSize{0.7cm}
+    % \SetWatermarkHorCenter
+    \SetWatermarkVerCenter{1cm}
+    \usepackage{datetime2}
+    \SetWatermarkText{\normalfont DRAFT (rev: \therevision, comp. on: 
+      \DTMsetstyle{ddmmyy}\DTMtoday, \DTMcurrenttime)}}%
+  {}
+  \usepackage[most]{tcolorbox}
+  \tcbuselibrary{listings}
+
+  \newtcblisting{roughsketch}{%
+    breakable,
+    colback=red!5!white, colframe=red!75!black,
+    fonttitle=\bfseries, title={}, listing only}
+  \AfterPackage{lineno}{
+    \setlength\linenumbersep{0cm}
+    \renewcommand\thelinenumber{\color{red!80!black}\arabic{linenumber}~}
+    \renewcommand\linenumberfont{\normalfont\fontsize{4pt}{4pt}\sffamily}
+    \newcommand*\patchAmsMathEnvironmentForLineno[1]{%
+      \expandafter\let\csname old#1\expandafter\endcsname\csname #1\endcsname
+      \expandafter\let\csname oldend#1\expandafter\endcsname\csname end#1\endcsname
+      \renewenvironment{#1}%
+      {\linenomath\csname old#1\endcsname}%
+      {\csname oldend#1\endcsname\endlinenomath}}%
+    \newcommand*\patchBothAmsMathEnvironmentsForLineno[1]{%
+      \patchAmsMathEnvironmentForLineno{#1}%
+      \patchAmsMathEnvironmentForLineno{#1*}}%
+    \AtBeginDocument{%
+      \patchBothAmsMathEnvironmentsForLineno{equation}%
+      \patchBothAmsMathEnvironmentsForLineno{align}%
+      \patchBothAmsMathEnvironmentsForLineno{flalign}%
+      \patchBothAmsMathEnvironmentsForLineno{alignat}%
+      \patchBothAmsMathEnvironmentsForLineno{gather}%
+      \patchBothAmsMathEnvironmentsForLineno{multline}%
+    }
+  }
+  \newcommand{\blankpage}{\newpage\hbox{}\thispagestyle{empty}\newpage}
+  \let\subscr=_
+  \catcode`_=\active
+  \protected\def_{\ifincsname\string_\else
+    \ifmmode\subscr\else\babelhyphen{nobreak}\fi\fi}
+
+  \xspaceaddexceptions{_}
+
+  % \bgroup
+  % \global\let\@sb=_
+  % \catcode`_=\active
+
+  % \AtBeginDocument{
+  %   \makeatletter
+  %   \catcode`_=\active
+  %   \newcommand_{\ifmmode\@sb\else\babelhyphen{nobreak}\fi}
+  %   \makeatother
+  %   %% Subfiles has trouble parsing underscores after that because it fails to
+  %   %% protect it.
+  %   \ifcsname subfiles@subfile\endcsname
+  %     \let\@sf=\subfile
+  %     \let\@sfs=\subfiles@subfile
+  %     \renewcommand\subfile{\catcode`_=8\@sf}
+  %     \def\subfiles@subfile#1{\catcode`_=\active\@sfs{#1}}
+  %   \fi
+  % }
+  % \egroup
+  \defmathtext\ACz{AC$^0$}
+  \defmathtext\var{-var}
+  \defmathtext\reg{reg}
+  \defmathtext\Reg{Reg}
+  \defmathtext\arb{arb}
+  \newcommand{\AC}[1]{\ensuremath{\text{AC}^{#1}}\xspace}
+  \newcommand{\ACC}[1]{\ensuremath{\text{ACC}\ifx*#1\else^{#1}\fi}\xspace}
+  \newcommand{\WLAC}[1]{\ensuremath{\text{WLAC}^{#1}}\xspace}
+  \newcommand{\TC}[1]{\ensuremath{\text{TC}^{#1}}\xspace}
+  \newcommand{\NC}[1]{\ensuremath{\text{NC}^{#1}}\xspace}
+  \newcommand{\CC}[1]{\ensuremath{\text{CC}^{#1}}\xspace}
+  \newcommand{\FAC}[1]{\ensuremath{\text{FAC}^{#1}}\xspace}
+  \newcommand{\FNC}[1]{\ensuremath{\text{FNC}^{#1}}\xspace}
+
+  \newcommand{\cQA}{\ensuremath{\mathcal{Q}\!\mathcal{A}}\xspace}
+  \defmathtext\OR{OR}
+  \defmathtext\AND{AND}
+  \defmathtext\NOT{NOT}
+
+  \defmathtext\WLAC{WLAC}
+  \defmathtext\WLACC{WLACC}
+  \defmathtext\LAC{LAC}
+  \defmathtext\LACC{LACC}
+  \defmathtext\size{size }
+
+  %% One logic format to rule them all
+  \newif\if@addedmath
+  \@addedmathfalse
+
+  \def\@maybeaddmath{\ifmmode\else\global\@addedmathtrue\(\fi}% \)
+  \def\@mayberemovemath{\if@addedmath\global\@addedmathfalse\)\fi}
+  \protected\def\@fo#1{%
+    \mbox\bgroup%
+    \(%
+    \def\@foThen{%
+      \def\@foThen{%
+        \def\@foThen{%
+          \)%
+          \egroup%
+          \xspace%
+        }%
+        \@foPreds%
+      }%
+      \@foSubscr
+    }%
+    #1%
+    \@foVars}
+
+  \def\@foVars{%
+    \@ifnextchar( %)
+    {\@foHasVars}%
+    {\ifnum 0%
+        \ifx0\@let@token 1\fi
+        \ifx1\@let@token 1\fi
+        \ifx2\@let@token 1\fi
+        \ifx3\@let@token 1\fi>0
+        \def\next{%
+          \def\@foT{\@foHasVars(\@let@token)}%
+          \afterassignment\@foT\let\scratch=%
+        }%
+        \expandafter\next
+      \else%
+      \expandafter\@foThen
+    \fi}}
+
+  \def\@foHasVars(#1){%
+    ^{#1\var}%
+    \@foThen}
+
+  \def\@foPreds{%
+    \@ifnextchar[ %]
+    {\@foHasPreds}%
+    {\@foThen}}  
+
+  \def\@foHasPreds[#1]{[#1]\@foThen}
+  \def\@foSubscr{\@ifnextchar_{\@foHasSubscr}{\@foThen}}
+  \def\@foHasSubscr_#1{_{#1}\@foThen}
+
+
+  \def\FO{\@fo{\text{FO}}}
+  \def\MSO{\@fo{\text{MSO}}}
+  \def\lDelta{\@fo{\Delta}}
+  \def\lSigma{\@fo{\Sigma}}
+  \def\lPi{\@fo{\Pi}}
+  \def\MOD{\@fo{\text{MOD}}}
+
+  \AfterPackage{amssymb}{\defmathtext\pmod{mod}}
+
+  \def\defvariety#1#2{\defmathtext#1{\textbf{#2}}}
+
+  \defvariety\ACom{ACom}
+  \defvariety\Com{Com}
+  \defvariety\A{A}
+  \defvariety\Ab{Ab}
+  \defvariety\RB{RB}
+  \defvariety\LI{\typeout{Warning: Please use D, not LI}LI}
+  \defvariety\D{D}
+  \defvariety\Mod{Mod}
+  \defvariety\SL{SL}
+  \defvariety\DA{DA}
+  \defvariety\DO{DO}
+  \defvariety\G{G}
+  \defvariety\QA{QA}
+  \defvariety\DD{DD}
+  \defmathtext\nil{nil}
+  \defvariety\Gnil{G\textsubscript{\nil}}
+  \defvariety\Gsol{G\textsubscript{sol}}
+  \defvariety\Msol{M\textsubscript{sol}}
+
+  \newcommand{\dual}[1]{\textrm{dual}({#1})}
+
+  \protected\def\@rjl#1{%
+    \@maybeaddmath%
+    \textbf{#1}%
+    \@ifnextchar1{%
+      \def\@todo{_1\@mayberemovemath}
+      \afterassignment\@todo\let\scratch=%
+    }{\@mayberemovemath}}
+
+  \def\J{\@rjl{J}}
+  \def\R{\@rjl{R}}
+  \def\L{\@rjl{L}}
+  \defmathtext\loc{loc}
+  \def\star{\ast}
+
+  \def\Pol(#1){%
+    \ensuremath{\textbf{Pol}(#1)}\xspace}
+
+  \def\UPol(#1){%
+    \ensuremath{\textbf{UPol}(#1)}\xspace}
+
+  \defmathtext\sbpc{sbpc}
+  \defmathtext\wbpc{wbpc}
+
+  \newlength\oneex
+  \def\malcev{%
+    \mathop{%
+      \text{%
+        \settoheight{\oneex}{x}%
+        \raisebox{0.3\oneex}{%
+          \resizebox{!}{\oneex}{%
+            \normalsize\textcircled{\scriptsize M}}}}}}
+  \def\modLetter#1#2#3{
+    \def\name{\csname #2#1\endcsname}
+    \edef\tmp{\noexpand\defmath\name{\bgroup\noexpand#3{#1}\egroup}}
+    \tmp
+  }
+  \foreach \a in {A,...,Z}{
+    \modLetter{\a}{c}{\mathcal}
+    \modLetter{\a}{b}{\mathbf}
+    \modLetter{\a}{bb}{\mathbb}
+  }
+  \defmath\bOne{\mathbf{1}}
+  \defmath\block{\mathbin{\square}}
+  \defmath\dstar{\mathbin{\star\star}}
+  \defmath\binal{\{0, 1\}}
+  \defmathtext\lcm{lcm}
+  \defmathtext\deg{deg}
+  \defmathtext\pol{Pol}
+  \def\dual(#1){\widetilde{#1}}
+  \def\hat#1{\widehat{#1}}
+  \defmath\eps{\varepsilon}
+
+  \DeclareRobustCommand*\uell{{\mathpalette\@uell\relax}}
+  \newcommand*\@uell[2]{
+    % We need to adjust the width of \uell to be the same as \ell
+    \setbox0=\hbox{$#1\ell$}
+    \setbox1=\hbox{\rotatebox{10}{$#1\ell$}}
+    \dimen0=\wd0 \advance\dimen0 by -\wd1 \divide\dimen0 by 2
+    \mathord{\lower 0.1ex \hbox{\kern\dimen0\unhbox1\kern\dimen0}}
+  }
+
+  \def\pol{\mathrm{Pol}}
+  \def\polcV{{\ensuremath{\pol(\cV)}}\xspace}
+  \def\polV{{\ensuremath{\pol(\bV)}}\xspace}
+  \def\bar{\overline}
+  \def\@hp{\hat{\pi}}
+  \def\@hpu_#1{\hat{\pi_{#1}}}
+  \def\hatpi{\@ifnextchar_\@hpu\@hp}
+
+  \def\pil{\pi_\uell}
+  \def\hatpil{\hat{\pil}}
+
+  \def\pir{\pi_{\mathrm{r}}}
+  \def\hatpir{\hat{\pir}}
+
+  \def\tl{\mathord{\vartriangleright}}
+  \def\hattl{\hat{\tl}}
+
+  \def\hateta{\hat{\eta}}
+  \def\hatrho{\hat{\rho}}
+
+  \newcommand*\sq{\mathbin{\vcenter{\hbox{\rule{1.1ex}{.8ex}}}}}
+
+
+  \setlength{\ULdepth}{1.8pt}
+  \contourlength{0.8pt}
+
+  \newcommand{\myuline}[1]{%
+    \uline{\phantom{#1}}%
+    \llap{\contour{white}{#1}}%
+  }
+
+  \def\proofcase#1{\noindent\myuline{\emph{\(\,\sq\)~#1.}}\quad}
+
+  \def\lift{\mathsf{lift}}
+  \def\burst{\mathsf{burst}}
+  \def\downset{\mathord{\downarrow}}
+  \def\upset{\mathord{\uparrow}}
+  \def\relto{\xrightarrow{\scriptscriptstyle \triangle}}
+  \let\saved@lim=\lim
+  \def\my@lim{{\textstyle\saved@lim}\,}
+  \def\my@limu_#1{{\textstyle\saved@lim_#1}\,}
+  \def\lim{\@ifnextchar_\my@limu\my@lim}
+  \def\ie{i.e.}  % Italic is bad style---it draws the attention.
+  \def\resp{resp.\ }
+  \usepackage{tikz}
+  \usetikzlibrary{calc}
+
+  \ifLineNumbers
+    \newenvironment{nest}
+      {\vspace{-\topsep}\internallinenumbers}
+      {}
+  \else
+    \newenvironment{nest}
+      {\vspace{-\topsep}}
+      {}
+  \fi
+
+  \usepackage[most]{tcolorbox}
+
+  \tcolorboxenvironment{nest}{% 
+    blanker, breakable, 
+    before skip=10pt,after skip=10pt,
+    left=3mm,
+    overlay={\draw ([xshift=3pt]frame.north west) -- (frame.north west) -- (frame.south west) -- +(3pt, 0);},
+    overlay first={\draw ([xshift=3pt]frame.north west) -- (frame.north west) -- (frame.south west);},
+    overlay middle={\draw (frame.north west) -- (frame.south west);},
+    overlay last={\draw (frame.north west) -- (frame.south west) -- +(3pt, 0);},
+    }
+
+  %% \surroundwithmdframed[%
+  %%   singleextra={%
+  %%     \draw ($(O)+(3pt,0)$) -- (O) -- (P -| O) -- +(3pt, 0);
+  %%   },
+  %%   firstextra={%
+  %%     \draw  (O) -- (P -| O) -- +(3pt, 0);
+  %%   },
+  %%   middleextra={
+  %%     \draw (O) -- (P -| O);
+  %%   },
+  %%   secondextra={
+  %%     \draw ($(O)+(3pt,0)$) -- (O) -- (P -| O);
+  %%   },
+  %%   hidealllines=true,
+  %%   innerrightmargin=0pt,
+  %%   innerleftmargin=6pt,
+  %%   skipabove=\topsep,
+  %%   skipbelow=0pt,
+  %%   innertopmargin=0pt,
+  %%   innerbottommargin=0pt]
+  %%   {nest}
+
+
+  %\renewenvironment{nest}{}{}
+  \AfterPackage{enumitem}{
+    \newlist{strtoc}{enumerate}{3}
+    \setlist[strtoc,1]{label=\Roman*,leftmargin=0em,align=left,itemindent=*}
+    \setlist[strtoc,2]{label=\Roman{strtoci}.\arabic*,align=parleft,leftmargin=0em,itemindent=*}
+    \setlist[strtoc,3]{label=\Roman{strtoci}.\arabic{strtocii}.\arabic*,align=parleft,leftmargin=0em,itemindent=*}
+
+    \newlist{abenum}{enumerate}{1}
+    \setlist[abenum,1]{label={(\alph*)},itemindent=*}
+
+    %% Runin
+    \newlist{abenum*}{enumerate*}{1}
+    \setlist[abenum*,1]{label={(\alph*)}}
+  }
+     %\usepackage[table]{xcolor}
+
+     % define lightgray
+     \definecolor{lightgray}{gray}{0.9}
+  \newcommand\gobbletheorem[2][]{}
+  \def\maybenewtheorem#1{%
+    \ifcsname #1\endcsname%
+      \def\@tempa{\gobbletheorem}%
+    \else%
+      \AddToHook{env/#1/begin}{%
+        \zcsetup{countertype={theorem=#1}}}
+      \def\@tempa{\newtheorem{#1}}%
+    \fi%
+    \@tempa}
+
+
+    \theoremstyle{plain}
+    \maybenewtheorem{theorem}{Theorem}
+    \zcRefTypeSetup{fact}{Name-sg = Fact, Name-pl = Facts}
+    \maybenewtheorem{fact}{Fact}
+    \maybenewtheorem{proposition}[theorem]{Proposition}
+    \maybenewtheorem{lemma}[theorem]{Lemma}
+    \maybenewtheorem{corollary}[theorem]{Corollary}
+    \maybenewtheorem{conjecture}[theorem]{Conjecture}
+    \zcRefTypeSetup{conjecture}{Name-sg = Conjecture, Name-pl = Conjectures}
+    \maybenewtheorem{problem}[theorem]{Problem}
+    \maybenewtheorem{definition}[theorem]{Definition}
+    \maybenewtheorem{property}[theorem]{Property}
+    \maybenewtheorem{example}[theorem]{Example}
+    \maybenewtheorem{question}[theorem]{Question}
+    \maybenewtheorem{remark}[theorem]{Remark}
+  \def\renewtheorem#1{%
+    \expandafter\let\csname#1\endcsname\relax
+    \expandafter\let\csname c@#1\endcsname\relax
+    \gdef\renewtheorem@envname{#1}
+    \renewtheorem@secpar
+  }
+  \def\renewtheorem@secpar{\@ifnextchar[{\renewtheorem@numberedlike}{\renewtheorem@nonumberedlike}}
+  \def\renewtheorem@numberedlike[#1]#2{\newtheorem{\renewtheorem@envname}[#1]{#2}}
+  \def\renewtheorem@nonumberedlike#1{  
+    \def\renewtheorem@caption{#1}
+    \edef\renewtheorem@nowithin{\noexpand\newtheorem{\renewtheorem@envname}{\renewtheorem@caption}}
+    \renewtheorem@thirdpar
+  }
+  \def\renewtheorem@thirdpar{\@ifnextchar[{\renewtheorem@within}{\renewtheorem@nowithin}}
+  \def\renewtheorem@within[#1]{\renewtheorem@nowithin[#1]}
+  \makeatother
