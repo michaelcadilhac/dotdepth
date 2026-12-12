@@ -1,0 +1,141 @@
+--- a/main.tex
++++ b/main.tex
+@@ -43,21 +43,33 @@
+ and false on every word of the second? We decide this problem for
+ every \(\Sigma_j[<]\), using order and letter predicates and
+ \(j\) alternating, possibly empty quantifier blocks starting
+-with the existential type. For a given finite
+-monoid recognizer we construct one finite family of tests in the
+-fragment that suffices for all pairs of languages it recognizes.
+-
+-The proof concerns a single application of polynomial closure,
+-the language operation that adds a block of quantifiers.
+-We compare two words by asking whether every test true at the
+-first is true at the second. We allow limits of words under finite
+-recognizers. For each first word we characterize the sets of
+-images that can occur at second words by a least closed relation
+-stable under insertion at idempotents. We also give a finite
+-version. Its answers become exact under refinement when we
+-prescribe any finite observation of the first word. To find a
+-sufficient refinement we decide which insertions admit witnesses,
+-reversing the comparison at each change of quantifier type.
++with the existential type. Given a finite monoid recognizer,
++we construct a finite family of tests in the fragment whose
++unions of intersections separate every separable pair of
++languages recognized by that monoid morphism.
++
++We allow limits of sequences of words whose images eventually
++stabilize in every finite monoid recognizer. A test holds at a
++limit if it eventually holds along the sequence. For an image
++\(s\) and a set of images \(F\) in the given recognizer, we ask
++whether there is one word \(u\) of image \(s\) such that, for
++each \(m\in F\), some word of image \(m\) passes every test
++passed by \(u\).
++
++To add a block of existential quantifiers we form new tests
++by marking positions and applying the old tests to the gaps,
++including the prefix and suffix. If \(hh=h\) and \(z\) passes
++every old test passed by \(h\), then \(hzh\) passes every new
++test passed by \(h\). Starting at each word with the singleton
++consisting of its own image, we generate exactly the possible
++sets \(F\) by an insertion rule based on this implication,
++products of sets at concatenated words, passage to subsets
++and limits.
++
++We show how to record finitely many additional tests in the
++recognizer. The resulting finite procedure answers the question
++exactly for each prescribed image \(s\), although it may allow
++extra sets at an individual word of that image.
+ \end{abstract}
+ 
+ \begin{IEEEkeywords}
+@@ -209,8 +221,11 @@
+ How can we generate the subsets of \(D(u)\)?
+ We may always start with \(\{\hat\mu(u)\}\). We can multiply
+ sets \(F,G\) obtained at \(u,v\), respectively, to obtain
+-\(FG=\{fg\mid f\in F,\ g\in G\}\) at \(uv\), since we can
+-multiply witnesses. What does polynomial closure allow us to add?
++\(FG=\{fg\mid f\in F,\ g\in G\}\) at \(uv\). Indeed we can
++multiply witnesses, since closure of \(\cW\) under quotients
++makes the comparison compatible with multiplication
++(\Cref{lem:pol,sec:prof}). What does polynomial closure allow
++us to add?
+ 
+ Take an \emph{idempotent} word \(h\), that is, \(h^2=h\).
+ If \(h\leq_{\cV}z\), then \(h\leq_{\cW}hzh\).
+@@ -348,7 +363,8 @@
+ To prove \Cref{thm:word} we first apply the rules for \(P\)
+ at finite states. We still keep a family of sets at each state.
+ Even the least stable expansion can put two images in one set
+-without a common source, as we shall see in \Cref{ex:aba-finite}.
++without a common source of the prescribed image, as we shall
++see in \Cref{ex:aba-finite}.
+ We use Simon's factorization forests, which decompose products
+ in a finite monoid by trees of bounded height. We cover the
+ words at each state by finitely many tests of \(\cW\) and
+@@ -671,10 +687,12 @@
+ \end{equation}
+ \end{definition}
+ 
+-Here the source of the comparison giving \(m\in J_e\) and the
+-source of \(F\) need only have the same state \(e\).
+-Even idempotence of \(e\) need not imply idempotence of either
+-source. Thus we may have introduced extra sets. In any case
++At \(e\) the rule checks \(F\in P^\lambda(e)\) and \(m\in J_e\)
++independently. A comparison \(h\leq_{\cV}z\) giving \(m\in J_e\)
++requires \(\hat\lambda(h)=e\), but \(h\) need not be idempotent.
++The rule requires no word witnessing \(F\) at all.
++Thus the finite rule may introduce extra sets.
++In any case
+ \begin{equation}\label{eq:bounds}
+  P(u)\subseteq P^\lambda(\hat\lambda(u))
+        \subseteq 2^{S^\lambda_{\hat\lambda(u)}} .
+@@ -855,8 +873,9 @@
+ the forest theorem in \(E\) to its \(r\) bounds. A binary tree
+ of height at most \(3|E|\) has fewer than \(r\) leaves.
+ At a node with at least three children take the interval below
+-one child. Mark one such interval in each full block and give
+-the block its idempotent product \(F\) as color.
++one child. Mark one such interval in each full block. The
++block's color is the idempotent product \(F\) of the bounds
++in its marked interval.
+ 
+ Take the first full block and the last full block of its color.
+ If they coincide, concatenate the languages of that block.
+@@ -1146,8 +1165,8 @@
+ The families \(P^\lambda(x)\) gave the word theorem. We now
+ return to the expansion \(S^\lambda\), with just one set at
+ each state. To obtain a correct expansion we must ensure that
+-all the images in this set admit a common source. Which tests
+-of \(\cW\) would suffice?
++at each \(x\) all the images in \(S^\lambda_x\) admit a common
++source of image \(p(x)\). Which tests of \(\cW\) would suffice?
+ 
+ \subsection{Expansions given by tests}
+ 
+@@ -1336,12 +1355,14 @@
+  \end{gathered}
+ \end{equation}
+ We will justify omitting \(h^2=h\) in \Cref{lem:power}.
+-For \(i=1\) the comparison always holds. For \(i>1\) it says
++For \(i=1\) the inequality \(h\leq_{\cV_1}z\) always holds.
++We still need \(h,z\) with the prescribed images and
++\(F\in P_n(h)\). For \(i>1\) the inequality says
+ \(z\leq_{\cP_{i-1}}h\). Thus we must decide if \((s,F)\)
+ occurs above some \(z\) of image \(m\) in the preceding level.
+ 
+-A word \(h\) above \(z\) of image \(s\) need not satisfy
+-the additional condition \(F\in P_n(h)\).
++Even if \(h\) has image \(s\) and lies above \(z\), it need
++not satisfy the additional condition \(F\in P_n(h)\).
+ In \Cref{ex:parity}, for instance, \(a^2\) and \(a^\omega\)
+ have the same image and only the latter has \(\{g\}\) after one
+ round. The map
+@@ -2133,7 +2154,6 @@
+ the added coordinate is idempotent. Each old idempotent value
+ therefore lifts to an idempotent one and conversely projects back.
+ The strict update leaves this coordinate unchanged. In products
+-
+ this value is forced by multiplicativity, weakening preserves it,
+ and at limits it is forced by continuity. Conversely every product,
+ weakening and limit lifts in this way, proving the claim by induction.

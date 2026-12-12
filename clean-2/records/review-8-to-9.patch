@@ -1,0 +1,490 @@
+--- a/main.tex
++++ b/main.tex
+@@ -44,50 +44,59 @@
+ alternating, possibly empty blocks of quantifiers starting
+ with the existential type. We decide separation for every \(j\).
+ 
+-We reduce the question to separation in a hierarchy on \(A^*\) built
+-by marking positions. Each level is closed under finite unions
+-and intersections. Given a morphism into a finite monoid, we
+-construct a finite family of languages at the requested level.
+-Unions of intersections of these languages suffice to separate
+-all pairs recognized by the morphism that are separable at this level.
+-
+-At each level it suffices to separate the preimages of two monoid
+-elements. To witness failure we may need limits of words, taken
+-by requiring their images to stabilize in every finite monoid
+-recognizer. We include such limits among words. A regular
+-language contains a limit if it contains all sufficiently
+-late terms of the sequence. Separation of the preimage of
+-\(s\) from that of \(m\) fails exactly when there are words
+-\(u,v\) of images \(s,m\) such that every language at this
+-level containing \(u\) also contains \(v\).
+-
+-To see why we keep several such comparisons together, consider
+-adding an existential block. We mark positions and require
+-the intervening words, including the prefix and suffix, to
+-belong to prescribed languages. At level one these languages
+-are either empty or universal. At higher levels they are
+-complements of languages at the preceding level.
+-Suppose \(hh=h\) and \(z\) belongs to every language allowed
+-for these factors that contains \(h\). Then every language at the new
+-level containing \(h\) contains \(hzh\). We may even replace
+-the two outside copies independently by words belonging to
+-all languages at the new level that contain \(h\).
+-
+-We therefore seek all sets \(F\) of images for which one
+-word \(u\) of image \(s\) admits, for each \(m\in F\), a word
+-of image \(m\) in every language at this level containing
+-\(u\). Starting at each word with its own image as a
+-singleton, we generate exactly these sets by insertion,
+-products at concatenated words, passage to subsets and limits.
+-
+-We prove that a finite refinement of the recognizer suffices
+-to recover exactly the sets possible for each image \(s\),
+-even though it may allow extra sets at an individual word
+-of that image. To decide when to stop refining, we check
+-which insertions have witnesses. Above level one, the condition
+-on \(h,z\) says that every language at the preceding level
+-containing \(z\) contains \(h\). This reversal lets us decide
+-recursively whether such witnesses exist.
++An existential block chooses positions in a word over \(A\).
++For \(k\) distinct positions in increasing order we use
++a product \(L_0a_1L_1\cdots a_kL_k\).
++It prescribes the letters \(a_i\) at those positions and,
++through the languages \(L_i\subseteq A^*\), the words allowed
++before, between and after them. Each level consists of finite
++unions of such products, allowing \(k=0\).
++At level one each \(L_i\) is \(\emptyset\) or \(A^*\).
++At higher levels we use complements of languages at the
++preceding level. Restricted to nonempty words, level \(j\)
++gives exactly the languages defined by \(\Sigma_j[<]\) sentences.
++
++For a given morphism from \(A^*\) into a finite monoid,
++we solve separation simultaneously for all languages it
++recognizes, i.e., all unions of preimages of monoid elements.
++We construct a finite family of languages at the requested
++level whose unions of intersections suffice to separate
++every such pair separable at this level. Closure under finite
++unions and intersections reduces the problem to separating
++preimages in pairs.
++
++To witness failure we may need limits of words. A sequence
++converges if its images stabilize under every morphism into
++a finite monoid. We multiply limits by multiplying their
++eventual images. A regular language contains a limit if it
++contains all sufficiently late terms. Say that \(v\) is
++above \(u\), written \(u\leq v\), if
++every language at the requested level containing \(u\) also
++contains \(v\). Separation of the preimage of \(s\) from that of
++\(m\) fails exactly when some \(u\leq v\) have images \(s,m\).
++
++Why consider several words above the same \(u\)?
++Suppose \(hh=h\) and every allowed factor language \(L_i\)
++containing \(h\) contains \(z\). Then \(h\leq hzh\), and even
++\(h\leq v_1zv_2\) for any \(v_1,v_2\) above \(h\).
++Thus if \(F\) is a set of images of words above \(h\),
++we can adjoin to \(F\) all products of two of its elements
++with the image of \(z\) between them.
++
++Starting at each word with its own image as a singleton,
++we generate exactly these sets by insertion, products at
++concatenated words, passage to subsets and limits. At a limit
++we keep any set obtained along the whole sequence. We prove that a
++finite automaton can record at each state the image \(s\)
++of the words reaching it and a set of images \(F\).
++The subsets of the sets recorded at states of image \(s\)
++are exactly the sets possible above some word of image \(s\).
++To decide when to stop refining, we check whether each
++insertion that enlarges a set at a state can be justified
++at a word of the same image. Above level one,
++the condition on \(h,z\) says that every language at the
++preceding level containing \(z\) contains \(h\). This reversal
++allows us to search for witnesses recursively.
+ \end{abstract}
+ 
+ \begin{IEEEkeywords}
+@@ -146,13 +155,18 @@
+ \end{theorem}
+ 
+ \mypar{Adding a block of quantifiers}
+-Existentially choosing positions amounts to marking letters.
+-Two adjacent marks leave an empty interval, so the languages
+-describing the intervals are languages over \(A^*\).
+-A \emph{marked product} \(L_0a_1L_1\cdots a_kL_k\)
+-consists of the words \(w_0a_1w_1\cdots a_kw_k\) with
+-\(w_i\in L_i\). The letters \(a_1,\ldots,a_k\in A\) occur at
+-the marked positions. We allow \(k=0\).
++An existential block chooses positions in a word. Mark the
++letters at these positions.
++For instance, mark the last two letters of \(aba\).
++The prefix before the first mark is \(a\). The word between
++the marks and the suffix after the last mark are both \(\eps\).
++With \(k\) marked positions we thus have \(k+1\) words,
++each possibly empty. To specify which words may occur there
++we use languages \(L_0,\ldots,L_k\) over \(A^*\).
++For prescribed letters \(a_1,\ldots,a_k\in A\), the
++\emph{marked product} \(L_0a_1L_1\cdots a_kL_k\) consists
++of the words \(w_0a_1w_1\cdots a_kw_k\) with \(w_i\in L_i\).
++With no marks the product is simply \(L_0\).
+ For a class \(\cV\) of languages, the \emph{polynomial closure}
+ \(\pol(\cV)\) consists of finite unions of such products with
+ \(L_0,\ldots,L_k\in\cV\).
+@@ -183,8 +197,8 @@
+ 
+ We now work over \(A^*\) and study separation after one step
+ \(\cW=\pol(\cV)\).
+-Suppose we fix a prefix \(x\) and a suffix \(y\) of a factor
+-required to belong to \(L\in\cV\). The remaining word must
++Suppose a factor \(xwy\) must belong to \(L\in\cV\).
++For fixed \(x,y\) the word \(w\) must
+ belong to the two-sided quotient \(\{w\mid xwy\in L\}\).
+ To keep this language in \(\cV\) we take \(\cV\) to be a
+ \emph{quotienting lattice} of regular languages. It contains
+@@ -227,10 +241,13 @@
+ of \(s,m\) is equivalent to the existence of \(u\leq_{\cW}v\)
+ with \(\hat\mu(u)=s,\hat\mu(v)=m\).
+ 
+-Why ask for several images above \(u\) at a time? In the proof
+-we shall insert a word between two copies of \(u\).
+-We can then replace the copies independently by \(v_1,v_2\)
+-provided \(u\leq_{\cW}v_1\) and \(u\leq_{\cW}v_2\).
++We say that \(v\) is \emph{above} \(u\) when \(u\leq_{\cW}v\).
++Why ask for several images above \(u\) at a time?
++Suppose inserting \(z\) between two copies of \(u\) gives
++\(u\leq_{\cW}uzu\). We may replace those copies independently
++by any \(v_1,v_2\) above \(u\) and still have
++\(u\leq_{\cW}v_1zv_2\), by compatibility with concatenation
++(\Cref{sec:prof}).
+ Knowing only the image \(s\) of \(u\) leaves open which
+ replacements are possible together. Put
+ \begin{align*}
+@@ -292,17 +309,25 @@
+ 
+ Take an \emph{idempotent} word \(h\), that is, \(h^2=h\).
+ For \(\cW=\pol(\cV)\), if \(h\leq_{\cV}z\), then \(h\leq_{\cW}hzh\).
+-Indeed one can repeat \(h\) so often that a marked product
+-containing \(h\) leaves a whole interior copy unmarked.
+-With the surrounding words fixed, this copy need only belong
+-to a two-sided quotient of one of the languages of the product.
+-That quotient belongs to \(\cV\), so we may substitute \(z\)
+-(\Cref{lem:insert}). Now if \(F\subseteq D(h)\), we can replace
++To see why, consider a marked product containing \(h\)
++with \(k\) marks. In a finite monoid recognizing the product
++and all quotients of its factor languages, let \(w,w'\) be
++finite words with the images of \(h,z\), respectively.
++Then \(w^{k+3}\) still has the image of \(h\), so it belongs
++to the product. In a witnessing factorization at least one
++interior copy of \(w\) is unmarked. With its surroundings
++fixed, this copy need only belong to a quotient of one
++factor language. The quotient belongs to \(\cV\), so
++\(h\leq_{\cV}z\) lets us substitute \(w'\). The resulting word
++has the image of \(hzh\) (\Cref{lem:insert}).
++Now if \(F\subseteq D(h)\), we can replace
+ the two outside copies of \(h\) independently by words above \(h\)
+ in the preorder of \(\cW\) with any two prescribed images in \(F\).
+-Thus \(F\{\hat\mu(z)\}F\subseteq D(h)\).
+-We use the rule for \(F^2=F\), which lets us combine several
+-insertions into \(F\) by multiplication (\Cref{lem:combine}).
++We may therefore enlarge \(F\) to
++\(G=F\cup F\{\hat\mu(z)\}F\subseteq D(h)\).
++When \(F^2=F\) we have \(FG=GF=G\), so multiplying the
++enlargements for several choices of \(z\) preserves each of
++them (\Cref{lem:combine}).
+ 
+ \begin{definition}\label{def:word}
+ Write \(P\) for the least relation assigning to each profinite word \(u\in K\)
+@@ -386,8 +411,8 @@
+ \end{equation}
+ Indeed completeness gives the left-to-right inclusion by taking
+ \(x=\hat\lambda(u)\) for each source \(u\). Correctness gives
+-the other by weakening. Can we also require the source to belong
+-to a prescribed regular language? Let \(\beta\) recognize that language.
++the other by weakening. Can we also read off which entries have a
++source in a prescribed regular language? Let \(\beta\) recognize it.
+ 
+ \begin{theorem}[Stability at finite states]\label{thm:finite}
+ For every quotienting lattice \(\cV\) and recognizer \(\mu\) as above,
+@@ -580,15 +605,17 @@
+ 
+ \begin{lemma}\label{lem:pol}
+ If \(\cV\) is a quotienting lattice, so is \(\cW=\pol(\cV)\).
+-Moreover, \(\cW\) is closed under marked and ordinary concatenation.
++Moreover, for \(L,R\in\cW\) and \(a\in A\), both the marked
++concatenation \(LaR\) and the concatenation \(LR\) belong to \(\cW\).
+ \end{lemma}
+ \begin{proof}
+ In taking a left quotient by a letter of a marked product we may
+ consume the letter in its first factor, or use it as the first mark
+ if the first factor contains \(\eps\) and the letters agree. This gives
+-a union of marked products. Right quotients are symmetric. Marked
+-concatenation distributes over unions and joins two lists of marks.
+-For \(L,R\in\cW\), write their concatenation \(LR\) as
++a union of marked products. Right quotients are symmetric.
++Distributing \(LaR\) over unions puts the new mark \(a\)
++between the two lists of marks in each product.
++Write \(LR\) as
+ \(\bigcup_{a\in A}La(a^{-1}R)\), adding \(L\) if \(\eps\in R\).
+ 
+ To intersect two marked products, let \(q\) record membership
+@@ -659,8 +686,11 @@
+ of any of these spaces has a finite subcover from any open cover.
+ Otherwise, refining by the first \(n\) coordinates in turn, we could
+ choose nested preimages whose intersections with the closed set admit no
+-finite subcover. Their limit belongs to the set and some member of
+-the cover contains one of these nested preimages, a contradiction. Second,
++finite subcover. Choose a point of the closed set in each
++preimage. These points converge since each coordinate is
++eventually fixed. Their limit belongs to the closed set, so
++some member of the cover contains the limit and hence one
++of the nested preimages, a contradiction. Second,
+ continuous images of closed subsets in these spaces are compact and
+ closed. For closedness, if \(f(x_n)\) converges, take a subsequence
+ of \((x_n)\) converging in the closed set and apply continuity.
+@@ -1038,12 +1068,13 @@
+ subsets of the image monoid \(M\). To force an idempotent
+ product in each block, fix \(r=2^{3|E|}+1\).
+ Divide the sequence of children into consecutive blocks of
+-length \(r\) and a shorter tail. Each full block has a nonempty
+-interval whose product of bounds is idempotent. Indeed apply
++length \(r\) and a shorter tail. Each full block contains
++a nonempty interval of consecutive children whose bounds
++have idempotent product. Indeed apply
+ the forest theorem in \(E\) to its \(r\) bounds. A binary tree
+ of height at most \(3|E|\) has fewer than \(r\) leaves.
+-At a node with at least three children take the interval below
+-one child. Mark one such interval in each full block and
++At a node with at least three children, the leaves below
++any one child give such an interval. Mark one in each full block and
+ record the idempotent product of its bounds.
+ 
+ While a full block remains, let \(F\) be the product recorded in the first one.
+@@ -1056,8 +1087,8 @@
+ one child lies strictly between the intervals, the intervening
+ word has state \(e\), so we can use \(LU_eL'\) as above.
+ If the intervals are adjacent, concatenate \(L,L'\) directly.
+-Finally concatenate with the prefix and suffix, omitting either
+-if empty. This gives a language and bound at \(e\) for the
++Finally concatenate with the languages for the retained prefix
++and suffix, omitting either if empty. This gives a language and bound at \(e\) for the
+ whole portion from the first through the last selected block.
+ 
+ Discard the blocks just covered and repeat. No remaining
+@@ -1128,8 +1159,9 @@
+ 
+ \subsection{A uniform bound on rounds}
+ 
+-How many strict insertions can occur on a path from a factor
+-to a product? Counting the elements of a set \(F\) does not
++If we use only products and insertions, how many insertions
++can be strict along a path from a factor to a product?
++Counting the elements of a set \(F\) does not
+ suffice, since multiplication can reduce their number. We
+ shall see that the number of distinct right products \(FY\) with \(Y\subseteq M\)
+ never increases under multiplication and falls at each strict insertion.
+@@ -1395,7 +1427,7 @@
+ \end{proof}
+ 
+ \begin{proof}[Proof of \Cref{thm:finite}]
+-Completeness was proved in \Cref{prop:complete}. Fix a finite morphism
++\Cref{prop:complete} gives completeness. Fix a finite morphism
+ \(\beta\colon A^*\to H\) and let \(\gamma=(\mu,\beta)\)
+ be its join with the recognizer. For each profinite word \(h\in K\), there is a
+ language \(L_h\in\cW\) with
+@@ -1453,7 +1485,7 @@
+ 
+ Nevertheless, every \(\Sigma_2\)_language is finite or cofinite.
+ Indeed this holds for \(\Pi_1\), and a unary marked product is
+-empty if a factor is empty, finite if all factors are finite,
++empty if a factor language is empty, finite if all are finite,
+ and otherwise cofinite by varying the length in a cofinite
+ factor. Thus any language in \(\Sigma_2\) containing \(\mu^{-1}(1)\)
+ meets every preimage.
+@@ -1560,8 +1592,11 @@
+ As in \Cref{ex:aba-finite}, let \(L_v\) consist of the words
+ having \(v\) as a scattered subword. Let \(q\) record membership
+ in the languages \(L_v\) for \(|v|\leq2\). These include their
+-quotients, since a fixed prefix and suffix can supply an
+-initial and a final part of \(v\). For~\({w=\eps,a,b,ab,ba}\),
++quotients. Indeed, match as much of \(v\) as possible in the
++fixed prefix, then as much of the remainder as possible
++from the right in the fixed suffix. The unmatched part \(v'\),
++possibly empty, gives the quotient \(L_{v'}\).
++For~\({w=\eps,a,b,ab,ba}\),
+ we have \(L_w\in q(w)\). Thus \(q(w)\leq q(w')\) implies
+ \(w'\in L_w\), giving exactly the full support
+ \(\rho_q((\mu,q)(w))=D(w)\).
+@@ -1855,11 +1890,13 @@
+ If we know the full support at each
+ generator, \Cref{lem:support} gives it at every finite product.
+ What happens at a limit? With \(\cW=\Sigma_2\) and length
+-recorded modulo four in \(M=\{1,g,g^2,g^3\}\) (\Cref{ex:cyclic}), the words
+-\(a^{n!}\) eventually have full support \(\{1\}\), while their
+-limit \(a^\omega\) has full support \(M\). Taking limits of the
+-available sets need not supply the missing images. The next
+-theorem says that insertion supplies all of them.
++recorded modulo four in \(M=\{1,g,g^2,g^3\}\) (\Cref{ex:cyclic}),
++every finite word has only its own image in its full support.
++Any sequence of finite words tending to \(a^\omega\), for
++instance \(a^{n!}\), eventually has image \(1\).
++Thus limits of these supports give only \(\{1\}\), yet
++the full support at \(a^\omega\) is \(M\). The next
++theorem says that insertion supplies the missing images.
+ 
+ \begin{theorem}\label{thm:parameter}
+ Let \(B\) be a relation on a finite ordered monoid \(L\)
+@@ -1990,8 +2027,9 @@
+ the rule. For two outside languages \(V,V'\) with these data
+ we may use \(VU_eV'\) with bound \(F\cup FJ_eF\), by
+ \Cref{lem:combine-values} and stability of \(Q_b^\lambda\).
+-Any intervening nonempty product of state \((e,l)\) has its
+-word in \(U_e\). Thus the forest proof applies to any finite
++If one or more children of state \((e,l)\) intervene, their
++product still has state \((e,l)\), so its word belongs to \(U_e\).
++Thus the forest proof applies to any finite
+ sequence of generators, using \(N\times L\) for the tree
+ and \(E\) for the intervals of equal idempotent bound.
+ It gives finite lists for all products. The unit is among
+@@ -2139,8 +2177,10 @@
+ For the initial relation \(R=\Init(\alpha)\) the generators
+ lie at letters and \(\eps\). To collect values of \(T\) above
+ them at level \(k\), \Cref{thm:parameter} asks us to supply
+-their full supports. Can we do this from the starting morphism
+-\(\tau\) of \(T\) without first evaluating its rounds?
++their full supports. Can we start with the letter images
++under the starting morphism \(\tau\) of \(T\) and recover
++these supports by rounds with \(T\), without evaluating \(T\)
++in advance?
+ We first determine what the rounds can change at a letter \(a\).
+ 
+ \begin{lemma}\label{lem:letter}
+@@ -2158,7 +2198,7 @@
+ of \(a\), exactly one word is \(a\) and the others are \(\eps\). In a round
+ the letter factor must be old, since a letter is not idempotent.
+ Apply induction on the number of rounds to that factor and
+-absorb all additional empty factors into \(T(\eps)\) on the two sides.
++absorb the values of the other factors into \(T(\eps)\) on each side.
+ \end{proof}
+ 
+ To obtain the support of \(\eps\) by insertion, we need to
+@@ -2653,9 +2693,10 @@
+ Algorithm~\ref{alg:expansion} justifies the insertions without
+ first computing the common-source table \(\cT\). If we already
+ know \(\cT\), we can check correctness of an expansion by
+-looking up its entries. For \eqref{eq:hierarchy}, the values of \(Q_b\)
+-at all profinite words give \(\cT\) by \eqref{eq:ordinary} and
+-\Cref{thm:word,lem:bound}. We can compute them by \Cref{thm:occ}.
++looking up its entries. For \eqref{eq:hierarchy}, at the maximum
++depth \(b\) the union over all profinite words \(u\in K\)
++gives \(\cT=Q_b[K]=\bigcup_{u\in K}Q_b(u)\) by \eqref{eq:ordinary}
++and \Cref{thm:word,lem:bound}. \Cref{thm:occ} computes this union.
+ 
+ \begin{corollary}\label{cor:table}
+ For any quotienting lattice \(\cV\), given \(\mu\), its
+@@ -2690,20 +2731,25 @@
+ for some \(L\in\Sigma_i\).
+ \end{proposition}
+ \begin{proof}
+-We first translate the marked products in \eqref{eq:hierarchy}
+-without moving quantifiers to the front, since intervals can
+-be empty. We show by induction on \(i\) that \(\Sigma_i\)
++Even on a nonempty word, two consecutive positions can be
++marked, leaving the factor \(\eps\) between them. We therefore
++translate marked products without first moving quantifiers
++to the front. We show by induction on \(i\) that \(\Sigma_i\)
+ consists of the languages on \(A^*\) defined by sentences in
+ negation normal form whose quantifiers along each branch fit
+ \(i\) alternating, possibly empty blocks starting existentially.
+ By negation, the same pattern starting universally gives
+ \(\Pi_i\). At \(i=0\) we have just the two truth constants.
+ 
+-For a marked product with factors in \(\Pi_{i-1}\), choose the
+-marked positions existentially, specify their order and letters,
+-and restrict the quantifiers of each factor sentence to its
+-interval. The guards use only order. Taking disjunctions gives
+-all of \(\Sigma_i\).
++For a marked product with factor languages in \(\Pi_{i-1}\),
++choose the marked positions existentially and specify their
++order and letters. In the sentence for each factor restrict
++the quantifiers to the positions of that factor. For example,
++between marks \(x,x'\) use \(I(y)=(x<y\land y<x')\) and write
++\(\exists y\,(I(y)\land\varphi)\) or
++\(\forall y\,(I(y)\Rightarrow\varphi)\).
++For the prefix or suffix only one inequality is needed.
++This adds no quantifiers. Taking disjunctions gives all of \(\Sigma_i\).
+ 
+ Conversely, collect the existential quantifiers preceding the
+ first universal quantifier on each branch. This gives a
+@@ -2716,8 +2762,9 @@
+ are valid even on the empty word.
+ 
+ Fix the equality and order type of \(\bar x\) and the letters
+-at its distinct positions. These positions split the word into
+-intervals and marked singletons. With the tuple fixed, \(\psi\)
++at its distinct positions. Take as components the marked
++positions individually and the factors before, between and
++after them. With the tuple fixed, \(\psi\)
+ is a positive Boolean combination of formulas with the same
+ dual pattern on the individual components.
+ 
+@@ -2733,8 +2780,8 @@
+ normal form and the local constant false for a missing disjunct.
+ These operations preserve the allowed blocks on each branch.
+ 
+-The formulas on singleton marks now have fixed truth values.
+-On each interval we have sentences defining languages in
++The formulas on marked positions now have fixed truth values.
++On each factor we have sentences defining languages in
+ \(\Pi_{i-1}\). Disjunctive normal form gives marked products,
+ since \(\Pi_{i-1}\) is closed under intersection. Taking the union
+ over all disjuncts, types and letters, with zero marks for an
+@@ -2765,10 +2812,11 @@
+ \section{Extension to bases of group languages}\label{sec:extension}
+ 
+ In the algorithm for \eqref{eq:hierarchy} the trivial base let us
+-choose the two words independently at level one. At higher levels
++choose the witnesses \(h,z\) in \eqref{eq:comparison} independently
++at level one. At higher levels
+ the reversed comparison alone sufficed. We also enumerated the
+-languages in \(\Pi_{j-1}\) starting from \(\emptyset,A^*\). We now give hypotheses
+-on a base under which we can carry out all three steps.
++languages in \(\Pi_{j-1}\) starting from \(\emptyset,A^*\).
++What must change in these three steps for a more general base?
+ 
+ \subsection{The first alternation}
+ 
+@@ -2957,9 +3005,11 @@
+ enlarged value at \(h^\omega\) by \Cref{lem:power}.
+ 
+ We now have to detect occurrences at words agreeing with
+-\(\eps\) on \(\cG\). Keeping just this additional bit would
+-make products problematic, since in a group two nonidentity
+-elements can multiply to \(1\). We keep the possible images
++\(\eps\) on \(\cG\). Knowing only whether each factor has
++group image \(1\) need not tell us this for the product.
++In a cyclic group of order three with generator \(g\), both
++\(g\) and \(g^2\) differ from \(1\), yet \(gg^2=1\) and \(gg\ne1\).
++We keep the possible images
+ under every syntactic morphism of a language of \(\cG\),
+ using one regular language for each value.
+ 
+@@ -2976,7 +3026,7 @@
+ \end{theorem}
+ 
+ The words of \(B_r\) need not carry \(r\) themselves. For
+-instance an insertion at an idempotent may be represented by
++instance the idempotent source of an insertion may be represented by
+ \(\eps\), since both have group image \(1\). The equality
+ \eqref{eq:trace} does imply that \(r\) occurs in \(R\) exactly when
+ \(B_r\neq\emptyset\), using the trivial syntactic morphism
+@@ -3095,8 +3145,8 @@
+ Conversely every generating insertion has a qualifying comparison
+ and source of \(\sigma\)_image \(1\) by idempotence.
+ Products of old paths and new transitions followed by weakening
+-therefore give exactly the image after the round, again since
+-limits add no finite pair. This proves \eqref{eq:trace}.
++give exactly the image after the round, since limits add
++no finite pair. This proves~\eqref{eq:trace}.
+ \end{proof}
+ 
+ \begin{proof}[Proof of \Cref{thm:extended,thm:base}]

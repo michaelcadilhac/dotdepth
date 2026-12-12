@@ -1,0 +1,414 @@
+--- a/main.tex
++++ b/main.tex
+@@ -274,7 +274,7 @@
+ Replacing it by \(z\) preserves the test on that copy, a quotient
+ of a factor in \(\cV\) (\Cref{lem:insert}). Now if \(F\subseteq D(h)\)
+ we can replace the two outside copies of \(h\) independently
+-by upper words in \(\cW\) with images in \(F\).
++by upper words in \(\cW\) with any two prescribed images in \(F\).
+ Thus \(F\{\hat\mu(z)\}F\subseteq D(h)\).
+ It will suffice to make this insertion when \(F\) itself is idempotent.
+ 
+@@ -426,9 +426,10 @@
+ To see why the excess disappears, we count rounds, each making
+ all available insertions and closing again under products and
+ weakening. We bound the number of rounds in terms of the input monoid \(M\)
+-alone. At each fixed round the finite families decrease to the
+-word relation as we refine the states to record every finite
+-morphism in turn (\Cref{sec:convergence}).
++alone. As we refine the states to record every finite morphism
++in turn, the finite families at each fixed round decrease to
++the family obtained at the word in that same round
++(\Cref{sec:convergence}).
+ To pass to one set per state in \Cref{thm:finite}, we record
+ tests of \(\cW\) whose images are the full supports of their
+ sources (\Cref{sec:expansions}).
+@@ -441,7 +442,8 @@
+ after a prescribed number of rounds, and a
+ middle word \(z\) of image \(m\) with \(h\leq_{\cV_i}z\)
+ for the gap class \(\cV_i\). We shall see why the enlarged set is
+-available at the idempotent power of \(h\). When \(i>1\),
++available at the idempotent limit of the powers \(h^{n!}\).
++When \(i>1\),
+ the gap comparison says \(z\leq_{\cP_{i-1}}h\). The word above \(z\) must carry
+ the entire set \(F\) and have the prescribed image. This leads
+ us to collect values of relations above a word, just as we
+@@ -470,7 +472,7 @@
+ Yet \(\mu^{-1}(0)\) cannot be separated from either singleton.
+ In general, for \(X=\mu^{-1}(s)\) and the list
+ \((\mu^{-1}(m))_{m\in F}\), such a cover exists exactly when
+-\((s,F)\notin\cT\). We prove this after \Cref{lem:compact}.
++the common-source table \(\cT\) excludes \((s,F)\). We prove this after \Cref{lem:compact}.
+ 
+ To compare the number of blocks with earlier results, recall
+ that in a concatenation hierarchy level \(1/2\) is the polynomial
+@@ -484,7 +486,7 @@
+ Their respective bases on \(A^*\) are \(\{\emptyset,A^*\}\) and
+ \(\{\emptyset,\{\eps\},A^+,A^*\}\), where \(A^+=A^*\setminus\{\eps\}\).
+ 
+-In the Straubing--Th\'erien hierarchy \(\cP_j\) is level \(j-1/2\)
++In the Straubing--Th\'erien hierarchy the \(j\)_block class \(\cP_j\) is level \(j-1/2\)
+ (\Cref{sec:prelims}). Thus the result at level \(5/2\) gives
+ the separation result for three blocks mentioned above.
+ Our procedure decides separation for every \(j>0\).
+@@ -547,7 +549,7 @@
+ if the first factor contains \(\eps\) and the letters agree. This gives
+ a union of marked products. Right quotients are symmetric. Marked
+ concatenation distributes over unions and joins two lists of marks.
+-For ordinary concatenation use
++For \(L,R\in\cW\), write their concatenation \(LR\) as
+ \(\bigcup_{a\in A}La(a^{-1}R)\), adding \(L\) if \(\eps\in R\).
+ 
+ To intersect two marked products, take the test morphism \(q\) for all their
+@@ -583,7 +585,7 @@
+ 
+ To obtain witnesses when no two finite words suffice, we use limits
+ (see also~\cite{pin2009}). List all morphisms from \(A^*\) into finite
+-monoids, up to renaming elements. Represent \(w\) by the tuple of all
++monoids, up to renaming elements. Represent a word \(w\) by the tuple of all
+ its images. Distinct words give distinct tuples, since singletons are
+ regular. A sequence of tuples converges if in each coordinate the
+ values are eventually constant. The \emph{free profinite monoid}
+@@ -873,7 +875,7 @@
+ 
+ Return to \Cref{ex:aba} and take \(\lambda=\mu\).
+ A word of image \(0\) has length at least two. No factor of
+-length at most two can contain it as a scattered subword.
++\(aba\) or \(bab\) of length at most two can contain it as a scattered subword.
+ Neither can both \(aba\) and \(bab\). Thus the maximal sets
+ in \(P^\mu(0)\) are exactly
+ \[
+@@ -931,7 +933,7 @@
+ 
+ \begin{lemma}[Finite completeness]\label{lem:forest}
+ For each refinement \(\lambda\) there is a finite list of
+-\(\cW\)_languages such that for every \(u\in K\), some \(L\)
++\(\cW\)_languages such that for every profinite word \(u\in K\), some \(L\)
+ on the list satisfies
+ \begin{equation}\label{eq:forest}
+         u\in L,\qquad \mu(L)\subseteq F
+@@ -1066,7 +1068,8 @@
+ the number of rounds of insertion. Then we can take the limit
+ one round at a time.
+ 
+-Write \(P_0(u)=2^{\{\hat\mu(u)\}}\). Given \(P_n\), keep its
++Start with the image under the input recognizer \(\mu\),
++setting \(P_0(u)=2^{\{\hat\mu(u)\}}\). Given \(P_n\), keep its
+ entries and apply \eqref{eq:wordrule} to all of them. Close
+ the resulting relation under products, weakening and limits to
+ obtain \(P_{n+1}\). This closure amounts to taking finite products
+@@ -1088,7 +1091,7 @@
+ How many strict insertions can occur on a path from a factor
+ to a product? Counting the elements of a set \(F\) does not
+ suffice, since multiplication can reduce their number. We
+-shall see that the number of distinct right products \(FY\)
++shall see that the number of distinct right products \(FY\) with \(Y\subseteq M\)
+ never increases under multiplication and falls at each strict insertion.
+ 
+ To count the insertions, put \(E=2^M\), ordered by inclusion.
+@@ -1190,7 +1193,8 @@
+ be exhausted.
+ 
+ Write \(R_{n,k}\) for the pullback to words of the finite
+-relation after \(n\) rounds. Thus, in the relaxed case,
++relation after \(n\) rounds. Thus for a profinite word \(u\)
++in the relaxed case,
+ \[
+              R_{n,k}(u)=P_n^{\lambda_k,\tau_k}(\hat\lambda_k(u)).
+ \]
+@@ -1248,7 +1252,7 @@
+ weakening from the image. Every product of images lifts by
+ choosing a word for each factor. Conversely products and weakening
+ project, and a limit contributes no new finite pair. The same
+-argument applies to generation on \(N_k\) followed by projection
++argument applies to generation on the state monoid \(N_k\) followed by projection
+ to \(\beta\) once \(\lambda_k\) refines \(\beta\).
+ \end{compactitem}
+ 
+@@ -1301,7 +1305,8 @@
+ \end{equation}
+ \end{proof}
+ 
+-In particular \(P(u)=\bigcap_\lambda P^\lambda(\hat\lambda(u))\),
++In particular the word family is the intersection of the
++finite families, \(P(u)=\bigcap_\lambda P^\lambda(\hat\lambda(u))\),
+ by \eqref{eq:bounds} and convergence along the exact sequence.
+ The bound \eqref{eq:depth} is for the full support. We will see
+ below why a subset need not occur by its own depth.
+@@ -1320,7 +1325,7 @@
+ 
+ Let \(q\) be the test morphism for any finite list of
+ \(\cW\)_languages, with all their two-sided quotients. Let
+-\(\lambda\colon A^*\to N\) refine \(\mu\) and \(q\). Write
++\(\lambda\colon A^*\to N\) refine the input recognizer \(\mu\) and \(q\). Write
+ \(q_x\) for the projection to \(q\) of a state \(x\), and put
+ \begin{equation}\label{eq:rho}
+               \rho_q(x)=\{p(y)\mid y\in N,\ q_x\leq q_y\}.
+@@ -1347,7 +1352,7 @@
+ \end{proof}
+ 
+ \begin{proof}[Proof of \Cref{thm:finite}]
+-Completeness was proved in \Cref{prop:complete}. Fix
++Completeness was proved in \Cref{prop:complete}. Fix a finite observation
+ \(\beta\colon A^*\to H\) and write \(\gamma=(\mu,\beta)\)
+ for the joint observation. For each profinite word \(h\in K\), there is a
+ language \(L_h\in\cW\) with
+@@ -1505,7 +1510,8 @@
+ and suffix can supply an initial and a final part of a
+ scattered subword. For \(w=\eps,a,b,ab,ba\), the test for \(w\)
+ itself forces every word passing all the tests of \(w\) to
+-lie above it. Thus \(\rho_q((\mu,q)(w))=D(w)\).
++lie above it. Thus the state gives exactly the full support,
++\(\rho_q((\mu,q)(w))=D(w)\).
+ 
+ Every other word has \(aa\) or \(bb\) as a scattered subword.
+ In the first case its set of images under \eqref{eq:rho} is
+@@ -1534,7 +1540,7 @@
+ 
+ A least image need not come from a least language. In
+ the example of length modulo four (\Cref{ex:cyclic}), every
+-two-block superset in \(\cP_2\) of \(\mu^{-1}(1)\)
++superset of \(\mu^{-1}(1)\) in the two-block class \(\cP_2\)
+ is cofinite and has full image. It can lose another word
+ outside \(\mu^{-1}(1)\), since every cofinite language is a
+ union of a length threshold and finitely many singletons.
+@@ -1898,7 +1904,7 @@
+ To obtain idempotence of the whole value \((l,F)\) at an
+ insertion, we include \(l\) in the state. In the cover
+ of \Cref{lem:forest} use states
+-\((x,l)\in N\times L\). A language \(V\in\cW\) can be used
++\((x,l)\in N\times L\). A test \(V\in\cW=\pol(\cV)\) can be used
+ with bound \(F\) at \((x,l)\) if
+ \[
+              S[V]\subseteq F,\qquad (l,F)\in Q_b^\lambda(x).
+@@ -1978,7 +1984,7 @@
+ and, for the other argument \(S\), its own sequence of rounds
+ starting from a morphism. Thus the instructions form a finite
+ tree. We require the specified coordinate to be sound for
+-\(S,\cP_i\). We name coordinates so that we can display them
++\(S\) and the level-\(i\) tests \(\cP_i\). We name coordinates so that we can display them
+ in any order.
+ 
+ Different sequences can give the same relation. Whenever we
+@@ -1992,7 +1998,7 @@
+  \alpha(w)=(\mu(w),\{\mu(w)\})\in M\times 2^M,\qquad
+  S=\Init(\mu).
+ \]
+-Start with \(Q_0=\Init(\alpha)\) and set
++At level \(j\), start with \(Q_0=\Init(\alpha)\) and set
+ \(Q_{n+1}=\Phi_j(Q_n,S)\). If \(P_n(u)\) is the family
+ at \(u\) after \(n\) ordinary rounds for \(\cP_j=\pol(\cV_j)\), then
+ \begin{equation}\label{eq:ordinary}
+@@ -2037,7 +2043,8 @@
+ 
+ We first cut a generator of \(R\). A pair in \(Q\) admits cuts
+ by induction. For an insertion \(r=g_m(t)\) with middle
+-value \(m\) and \(t=t^2\in Q(h)\), we have \(tr=rt=r\)
++value \(m\) and \(t=t^2\in Q(h)\) at an idempotent word \(h\),
++we have \(tr=rt=r\)
+ as in the proof of \Cref{lem:combine-values}. Compare the given
+ cut \(h=uv\) with \(h=hh\). If \(h=uz\)
+ and \(v=zh\), split \(t\leq st'\) with \(s\in Q(u),t'\in Q(z)\).
+@@ -2068,11 +2075,12 @@
+ 
+ \subsection{Recovering the full supports of the letters}
+ 
+-\Cref{thm:parameter} lets us start from letters and \(\eps\)
+-if we can supply their full supports. To form \(R\req_k T\),
+-can we do this from the starting morphism \(\tau\) of \(T\)
+-without first evaluating its rounds? We first determine what
+-the rounds can change at a letter \(a\).
++For the initial relation \(R=\Init(\alpha)\) the generators
++lie at letters and \(\eps\). To collect values of \(T\) above
++them at level \(k\), \Cref{thm:parameter} asks us to supply
++their full supports. Can we do this from the starting morphism
++\(\tau\) of \(T\) without first evaluating its rounds?
++We first determine what the rounds can change at a letter \(a\).
+ 
+ \begin{lemma}\label{lem:letter}
+ If a sequence of rounds starting from \(\tau\colon A^*\to H\)
+@@ -2101,9 +2109,10 @@
+ \[
+                   D_{\cW}^T(a)= I_0 A_T(a) I_0.
+ \]
+-If the unit \((1,\downset1)\) is available at \(\eps\)
+-in \(L\times\cD(H)\), a round of simultaneous insertion on the
+-second coordinate with argument \(T\) gives \((1,I_0)\) there.
++For any finite ordered monoid \(L\), if the unit
++\((1,\downset1)\) is available at \(\eps\) in a relation on
++\(L\times\cD(H)\), a round on the downset coordinate with
++second argument \(T\) gives \((1,I_0)\) there.
+ \end{lemma}
+ \begin{proof}
+ By \eqref{eq:empty}, each \(m\in I_0\) occurs at some
+@@ -2292,7 +2301,7 @@
+ \end{proof}
+ 
+ \mypar{Level one}
+-All words are comparable in \(\cV_1\), so we need only
++All words are comparable in the trivial gap class \(\cV_1\), so we need only
+ \[
+                 t\in\Occ(Q),\qquad m\in\Occ(S).
+ \]
+@@ -2307,7 +2316,7 @@
+             (m,\downset t)\in\Occ(S\req_{i-1}Q).
+ \end{equation}
+ Indeed the right side gives a single \(z\) with \(m\in S(z)\)
+-\(t\) in the full support \(D_{\cP_{i-1}}^Q(z)\), hence an \(h\) as required.
++and \(t\) in the full support \(D_{\cP_{i-1}}^Q(z)\), hence an \(h\) as required.
+ Conversely such an \(h\) puts \(t\) in this support, which
+ therefore contains \(\downset t\). Keep \(m\) at the same
+ \(z\) to obtain \eqref{eq:reverse}. By
+@@ -2492,7 +2501,7 @@
+ \begin{lemma}\label{lem:stop}
+ If all checks pass, then for each state \(x\) every
+ \(F\in P^{\lambda,\tau}(x)\) has a common source of image
+-\(p(x)\), i.e., \((p(x),F)\in\cT\).
++\(p(x)\), i.e., \((p(x),F)\) belongs to the table \(\cT\).
+ Along the increasing sequences of tests and refinements in
+ \Cref{lem:convergence}, all checks eventually pass.
+ \end{lemma}
+@@ -2551,7 +2560,7 @@
+ \begin{proof}[Proof of \Cref{thm:main}]
+ We can enumerate finite morphisms by enumerating multiplication
+ tables and assignments to letters. We can enumerate automata for
+-\(\cV_j\) by \eqref{eq:hierarchy}, starting with the two constants
++the gap tests in \(\cV_j\) by \eqref{eq:hierarchy}, starting with the two constants
+ and forming complements, marked products and finite unions.
+ At stage \(k\) take all tests listed in the first \(k\) steps,
+ including their quotients, and join their test morphism to
+@@ -2570,7 +2579,8 @@
+ Write \(q_x\) for the test coordinate of \(x\). Every
+ representative of a state \(y\) with \(q_x\leq q_y\)
+ belongs to \(L\), so \(\rho_q(x)\subseteq\mu(L)\subseteq F\).
+-By \Cref{lem:stop}, \((\mu(w),F)\in\cT\). This proves
++By \Cref{lem:stop}, the pair \((\mu(w),F)\) belongs to
++the common-source table \(\cT\). This proves
+ correctness for the whole of \(\rho_q(x)\). Stability follows
+ from \Cref{lem:rho} and completeness from \Cref{prop:complete}.
+ Now \eqref{eq:readout} computes \(\cT\), and \Cref{prop:least}
+@@ -2581,7 +2591,8 @@
+ relation \emph{before} the last round. There is also a short
+ construction if the full table \(\cT\) is already available.
+ For \eqref{eq:hierarchy} we could compute this table independently
+-as \(\Occ(Q_b)\) by \Cref{thm:word,lem:bound,thm:occ}
++as the set \(\Occ(Q_b)\) of values occurring after the last
++word round, by \Cref{thm:word,lem:bound,thm:occ}
+ and \eqref{eq:ordinary}.
+ 
+ \begin{corollary}\label{cor:table}
+@@ -2661,8 +2672,9 @@
+ \end{proof}
+ 
+ \begin{proof}[Proof of \Cref{thm:logic}]
+-By \Cref{prop:logic} and \eqref{eq:hierarchy} we obtain
+-\(\cP_j=\Sigma_j[<]\) by induction on \(j\). Join the
++By \Cref{prop:logic} and the definition of the levels
++\(\cP_j\) in \eqref{eq:hierarchy}, induction on the number of
++blocks \(j\) gives \(\cP_j=\Sigma_j[<]\). Join the
+ recognizing morphisms of the two input automata and restrict
+ to the image. For this recognizer \(\mu\), write the first
+ language as \(X=\mu^{-1}(F)\). With the test morphism \(q\)
+@@ -2701,7 +2713,8 @@
+ the fact that quotients commute with Boolean operations.
+ 
+ \begin{lemma}\label{lem:jump}
+-For \(i\geq1\), \(\cP_i=\pol(\cV_i)\). For \(i>1\),
++For \(i\geq1\), \(\cP_i=\pol(\cV_i)\). For \(i>1\)
++and profinite words \(h,z\),
+ \[
+  h\leq_{\cV_i}z
+  \ \Longleftrightarrow\
+@@ -2846,7 +2859,7 @@
+ \(t=(l,F)\) in the monoid of \(Q\) and a middle value \(m\)
+ in that of \(S\) giving a strict update
+ \(g_m(t)=(l,F\cup F(\downset m)F)>t\).
+-We ask for profinite words \(h,z\) satisfying
++In the monoid \(K\) of profinite words we ask whether
+ \begin{equation}\label{eq:groupcomparison}
+  \begin{gathered}
+  \exists h,z\in K\qquad t\in Q(h),\quad m\in S(z),\\
+@@ -2869,11 +2882,12 @@
+ Under the hypotheses of \Cref{thm:extended}, given a starting
+ morphism and rounds satisfying the soundness condition of
+ \Cref{sec:identities}, let \(R\) be the resulting relation.
+-For every value \(r\) we can compute a regular language \(B_r\) such that
++For every value \(r\) we can compute a regular language \(B_r\)
++such that for every syntactic morphism \(\sigma\) of a
++language in \(\cG\) we have
+ \begin{equation}\label{eq:trace}
+-            \sigma(B_r)=\{\hat\sigma(u)\mid r\in R(u)\}
++            \sigma(B_r)=\{\hat\sigma(u)\mid r\in R(u)\}.
+ \end{equation}
+-for every syntactic morphism \(\sigma\) of a language in \(\cG\).
+ \end{theorem}
+ 
+ The words of \(B_r\) need not carry \(r\) themselves. For
+@@ -2913,7 +2927,8 @@
+ each occur at a word agreeing with \(\eps\) on \(\cG\).
+ Decide this by \eqref{eq:emptyword}. The two failures of separation give
+ \(h,z\) independently. Both agree with \(\eps\) on \(\cG\),
+-so \eqref{eq:identity} gives \(h\leq_{\cC}z\) as required.
++so \eqref{eq:identity} gives the required comparison
++\(h\leq_{\cC}z\) in the base \(\cC=\cV_1\).
+ Conversely take \(d=\hat\delta(h)\), \(d'=\hat\delta(z)\)
+ for any witnesses of \eqref{eq:groupcomparison}.
+ 
+@@ -2934,7 +2949,8 @@
+ \(t\in Q(h)\) and \(\hat\delta(h)=d\).
+ Thus \(h\equiv_{\cG}z\equiv_{\cG}\eps\), and \(d\preceq d'\)
+ gives \(h\leq_{\cC}z\) by \eqref{eq:identity}.
+-By \Cref{lem:jump} these comparisons give \(h\leq_{\cV_i}z\).
++By \Cref{lem:jump} these comparisons give \(h\leq_{\cV_i}z\)
++in the gap class \(\cV_i\).
+ Conversely witnesses of \eqref{eq:groupcomparison} give
+ \(d=\hat\delta(h)\preceq\hat\delta(z)=d'\) and put
+ \((t,d)\) in the support at \(z\). Weaken the new coordinate
+@@ -2970,7 +2986,8 @@
+ work using the assumed separation procedure. We can therefore
+ prove correctness by induction on the call tree.
+ 
+-Fix a syntactic morphism \(\sigma\) as in the theorem.
++Fix the syntactic morphism \(\sigma\) of a language in the
++group class \(\cG\).
+ Give each letter edge the extra value \(\sigma(a)\) and each
+ empty edge the extra value \(1\). The product of the extra
+ values on a path is exactly the \(\sigma\)_image of its input.
+@@ -3029,7 +3046,8 @@
+ \subsection{Why the first alternation needs the base comparison}
+ 
+ \begin{example}\label{ex:jump}
+-We exhibit an idempotent \(h\) and a word \(z\) with
++We exhibit a base \(\cC\) with first level
++\(\cP_1=\pol(\cC)\), an idempotent \(h\) and a word \(z\) with
+ \(z\leq_{\cP_1}h\) for which a base test separates the
+ words with the image of \(h\) from those with the image of \(hzh\).
+ Consider the monotone maps of \(0<1<2\) fixing \(0\), writing
+@@ -3049,7 +3067,7 @@
+ 
+ Since \(012\leq022\), \(022\) is idempotent and
+ \(a^\omega\equiv_{\cG}\eps\), we have \(\eps\leq_{\cC}a^\omega\).
+-At level \(\cP_1=\pol(\cC)\), \Cref{lem:insert} at \(\eps\)
++Now \Cref{lem:insert} at \(\eps\)
+ gives \(\eps\leq_{\cP_1}a^\omega\).
+ Multiply on the right by \(b\) and take idempotent powers, using
+ compatibility and closedness, to obtain
+@@ -3092,15 +3110,17 @@
+ its polynomial closure. Can one replace the information about
+ this restricted comparison by a separation procedure alone?
+ 
++\begin{samepage}
+ At level \(j\), let \(q\) be the test morphism constructed
+ for \(\mu\colon A^*\to M\). For any \(F\subseteq M\) the candidate
+-\(U_F=q^{-1}(\upset q(\mu^{-1}(F)))\) is the union of the
++\({U_F=q^{-1}(\upset q(\mu^{-1}(F)))}\) is the union of the
+ \(U_{\{s\}}\) for \(s\in F\). We can thus retain just \(|M|\)
+ languages. Recognizing them simultaneously may still require
+ a large monoid. How small can the ordered monoid of a
+ \(\cP_j\)_test morphism \(q\) be if \(q^{-1}(\upset q(X))\)
+ is to separate each \(\mu\)_recognized language \(X\) from
+ every \(\mu\)_recognized \(Y\) from which it is \(\cP_j\)_separable?
++\par\end{samepage}
+ 
+ \printbibliography
+ \end{document}

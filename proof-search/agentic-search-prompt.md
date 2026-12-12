@@ -1,5 +1,10 @@
 # Prompt for an agentic search for a direct stability proof
 
+Give every participant the [proof-search guidelines](../CHARLES.md).
+Use them when proposing a characterization, checking a simplification
+and preparing the handoff. A fresh reader should first record an
+independent account of what the proposed proof establishes.
+
 You are the orchestrator of a mathematical proof search in the dotdepth repository. Read `proof-search/FUTURE.md` first. Use the original local draft `src/main.tex` for the forest implication and terminology. Do not consult any arXiv version of that draft. Give exact statements and hypotheses for the prior results you use. Develop the new stability argument without assuming a saturation-completeness theorem as a black box.
 
 ## Objective and success condition

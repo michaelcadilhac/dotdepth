@@ -1,0 +1,70 @@
+--- a/main.tex
++++ b/main.tex
+@@ -2671,8 +2671,8 @@
+ alternating, possibly empty blocks starting existentially.
+ To apply \Cref{thm:main}, we translate the leading block into
+ marks. If the sentence holds on \(\eps\), this block must
+-be empty. This determines which of the two classes in
+-\eqref{eq:hierarchy} we need.
++be empty. This determines whether to use the polynomial
++closure \(\cP_i\) or its base \(\cV_i\) in \eqref{eq:hierarchy}.
+ 
+ \begin{proposition}\label{prop:logic}
+ For \(i>0\) and \(L\subseteq A^*\),
+@@ -2690,7 +2690,9 @@
+ quantifiers to the front. We first show by induction on \(i\)
+ that \(\cP_i\) consists exactly of the languages defined by
+ sentences in negation normal form in which the quantifiers
+-on each branch fit the \(i\) indicated blocks.
++on each path from the root to a literal fit the \(i\) indicated
++blocks. Different branches may use different numbers of
++quantifiers in a block.
+ Negation exchanges the two quantifier types, so the dual pattern
+ of \(i-1\) blocks starting universally gives \(\cV_i\) by
+ induction. For \(i=1\) this just says that quantifier-free
+@@ -2739,10 +2741,11 @@
+ 
+ We can now put the sentence for the whole word in prefix form
+ on nonempty words. Rename bound variables apart and merge
+-the blocks of each type across conjunctions and disjunctions,
+-using empty blocks as needed. Moving a quantifier past an
++corresponding blocks across conjunctions and disjunctions
++in order of their position in the prefix, allowing empty blocks.
++Moving a quantifier past an
+ independent operand is valid here since the domain is nonempty.
+-If \(\eps\notin L\in\cP_i\), prepend a fresh existential
++If \(L\in\cP_i\) omits \(\eps\), prepend a fresh existential
+ quantifier in the first block to reject \(\eps\). Conversely
+ every \(\Sigma_i[<]\) prefix already satisfies the branch condition.
+ 
+@@ -2761,6 +2764,9 @@
+ \(X,Y\) and restrict to the image. At any level \(i>0\),
+ Algorithm~\ref{alg:expansion} and \Cref{prop:least} decide
+ \(\cP_i\)_separation and give a separator whenever one exists.
++To obtain its expression in \eqref{eq:hierarchy}, enumerate
++the expressions at level \(i\) until one gives an equivalent
++automaton.
+ 
+ For \(j\) blocks, suppose first that \(\eps\notin X\).
+ Every \(\Sigma_j[<]\) separator belongs to \(\cP_j\) by
+@@ -2773,7 +2779,8 @@
+ If \(\eps\in X\), \Cref{prop:logic} asks for a separator in
+ \(\cV_j\). For \(j>1\) separate \(Y\) from \(X\) in \(\cP_{j-1}\)
+ and complement the separator. For \(j=1\) the only candidate
+-is \(A^*\). For membership take \(Y=A^*\setminus X\).
++is \(A^*\). In each case the translation in \Cref{prop:logic}
++gives a single sentence. For membership take \(Y=A^*\setminus X\).
+ \end{proof}
+ 
+ 
+@@ -3194,8 +3201,8 @@
+ exactly the sets possible for each pair of images under
+ the input morphism \(\mu\) and any fixed finite morphism \(\beta\)
+ once the refinement is fine enough. Neither assertion by itself tells us
+-when to stop refining. In the logical hierarchy above level
+-one the comparison for a
++when to stop refining. Above level one in \eqref{eq:hierarchy}
++the comparison for a
+ strict insertion can be reversed while keeping all the values
+ needed at the same word. This gives a stopping criterion without
+ computing directed pairs on arbitrary refinements.

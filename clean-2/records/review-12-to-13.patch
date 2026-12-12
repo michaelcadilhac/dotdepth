@@ -1,0 +1,282 @@
+--- a/main.tex
++++ b/main.tex
+@@ -1744,14 +1744,14 @@
+ 
+ To multiply sets of collected values we must allow weakening
+ after multiplication. Let \(H\) be a finite ordered monoid. Its downsets, including
+-the empty set, form an ordered monoid \(E=\cD(H)\) under inclusion
++the empty set, form an ordered monoid \(\cD(H)\) under inclusion
+ and the product obtained by closing downwards,
+ \[
+  FG=\downset\{fg\mid f\in F,g\in G\}.
+ \]
+ Compatibility gives associativity and unit \(\downset1\).
+ In particular \((\downset f)(\downset g)=\downset(fg)\).
+-For \(H\) ordered by equality we recover \(E=2^H\) with
++For \(H\) ordered by equality we recover \(\cD(H)=2^H\) with
+ setwise product.
+ 
+ To recover the support of a product from the supports of its
+@@ -1826,17 +1826,18 @@
+ \subsection{One round of insertions}
+ 
+ To generate the sets of values above a word by insertion,
+-start with a relation \(Q\) on \(L\times E\), where \(E=\cD(H)\). If its values have
++start with a relation \(Q\) on \(L\times\cD(H)\). If its values have
+ several set coordinates, write \(t=(l,F)\) with \(F\) the one
+ to be enlarged and collect the remaining coordinates in \(l\).
+ We say that the coordinate of \(F\) is \emph{sound} for \(S,\cW\) if every
+ \((l,F)\in Q(u)\) satisfies \(F\subseteq\suppW(u)\).
+ For an idempotent \(t=(l,F)\) we enlarge \(F\) by allowing
+-a downset \(J\in E\) of middle values, or just the values
+-below one \(m\in H\). Write
++a downset \(J\in\cD(H)\) of middle values. Write
+ \[
+- t[J]=(l,F\cup FJF),\qquad g_m(t)=t[\downset m].
++ t[J]=(l,F\cup FJF).
+ \]
++For a single middle value \(m\in H\), we use \(t[\downset m]\)
++since weakening allows all values below \(m\).
+ Suppose also \(h=h^2\), \(t\in Q(h)\) and \(h\leq_{\cV}z\)
+ with \(m\in S(z)\). By \Cref{lem:insert}, \(h\leq_{\cW}hzh\).
+ If the coordinate is sound, for each of the two copies of \(h\) we may
+@@ -1846,12 +1847,12 @@
+ \(h\). This explains the following rule.
+ 
+ \begin{definition}\label{def:round}
+-Let \(C_S(Q)\) consist of the pairs \((h,g_m(t))\) obtained by
++Let \(C_S(Q)\) consist of the pairs \((h,t[\downset m])\) obtained by
+ an \emph{insertion}, together with their weakenings. An insertion
+ requires a word \(z\) such that
+ \begin{equation}\label{eq:insertion}
+  \begin{gathered}
+- g_m(t)>t,\qquad h=h^2,\qquad t=t^2\in Q(h),\\
++ t[\downset m]>t,\qquad h=h^2,\qquad t=t^2\in Q(h),\\
+  h\leq_{\cV}z,\qquad m\in S(z).
+  \end{gathered}
+ \end{equation}
+@@ -1878,7 +1879,8 @@
+ \begin{proof}
+ Since \(F^2=F\), we have \(tt[J]=t[J]t=t[J]\). To bound a product
+ below by one factor replace all other factors by \(t\leq t[J]\).
+-For the second assertion multiply all strict \(g_m(t)\) for \(m\in J\).
++For the second assertion multiply the updates \(t[\downset m]\)
++for all \(m\in J\) with \(t[\downset m]>t\).
+ Their product at \(h\) still has first coordinate \(l\). Its second
+ coordinate contains the union of theirs, namely \(F\cup FJF\),
+ since the omitted updates add nothing. If none is
+@@ -1909,7 +1911,7 @@
+ Let \(B\) be a relation on a finite ordered monoid \(L\)
+ with \(1\in B(\eps)\), and let \(S\) on \(H\) satisfy
+ \eqref{eq:cuts}. Use the depth \(d\) of \Cref{sec:convergence}
+-on the downset monoid \(E=\cD(H)\), with maximum \(b=b(E)\).
++on the downset monoid \(\cD(H)\), with maximum \(b=b(\cD(H))\).
+ For \(\cW=\pol(\cV)\), start with
+ \[
+                     Q_0=[B\req_{\cW}S].
+@@ -1953,7 +1955,7 @@
+ \]
+ This relation already contains the unit and is closed under
+ products and weakening. At a state \(e=e^2\) with
+-\(t=t^2\in Q_n^\lambda(e)\), allow the update \(g_m(t)\)
++\(t=t^2\in Q_n^\lambda(e)\), allow the update \(t[\downset m]\)
+ for each middle value \(m\) permitted by the comparison in \(\cV\),
+ \[
+              m\in J_e=\bigcup_{\substack{\hat\lambda(h)=e\\
+@@ -1965,7 +1967,7 @@
+ 
+ \mypar{The bound and convergence}
+ The proof of \Cref{lem:depth} applies to the downset monoid
+-\(E\) verbatim. Its product is monotone and distributes over
++\(\cD(H)\) verbatim. Its product is monotone and distributes over
+ unions, so \(FG=GF=G\) still holds for \(G=F\cup FJF\) at
+ \(F^2=F\). In \Cref{lem:bound} order the pairs \((l,F)\)
+ coordinatewise and use only \(d(F)\) for depth.
+@@ -1975,7 +1977,7 @@
+ value \(t'\) at the same idempotent word or state. It is
+ still above \(t\), and the new set \(G^\omega\) has depth
+ at least \(d(G)\). Making the same insertion, or keeping
+-the power if it does not grow, gives a value above \(g_m(t)\)
++the power if it does not grow, gives a value above \(t[\downset m]\)
+ by its own depth. Products, limits and weakening work as before.
+ Thus the word and finite relations stop by \(b\).
+ 
+@@ -1985,7 +1987,7 @@
+ \(m\) in each premise. Along the convergent subsequence of
+ witnesses, \(m\in S(z_k)\) implies \(m\in S(z)\) by closedness.
+ The projection argument for products is unchanged, since
+-the value monoid \(L\times E\) is finite and weakening is compatible with
++the value monoid \(L\times\cD(H)\) is finite and weakening is compatible with
+ products. Hence for each~\(n\)
+ \[
+                   Q_n(u)=\bigcap_\lambda Q_n^\lambda(\hat\lambda(u)).
+@@ -2038,7 +2040,7 @@
+ product still has state \((e,l)\), so its word belongs to \(U_e\).
+ Thus the forest proof applies to any finite
+ sequence of generators, using \(N\times L\) for the tree
+-and \(E\) for the intervals of equal idempotent bound.
++and \(\cD(H)\) for the intervals of equal idempotent bound.
+ It gives finite lists for all products. The unit is among
+ the generators by hypothesis.
+ 
+@@ -2102,11 +2104,11 @@
+ To recover the ordinary word rules, take the input recognizer
+ \(\mu\colon A^*\to M\) with \(M\) ordered by equality and put
+ \[
+- \alpha(w)=(\mu(w),\{\mu(w)\})\in M\times 2^M,\qquad
+- S=\Init(\mu).
++ \alpha(w)=(\mu(w),\{\mu(w)\})\in M\times 2^M.
+ \]
+ At level \(j\), start with \(Q_0=\Init(\alpha)\) and set
+-\(Q_{n+1}=\Phi_j(Q_n,S)\). If \(P_n(u)\) is the family
++\(Q_{n+1}=\Phi_j(Q_n,\Init(\mu))\). Here \(\Init(\mu)\) is the graph
++of the recognizer. If \(P_n(u)\) is the family
+ at \(u\) after \(n\) ordinary rounds for \(\Sigma_j=\pol(\Pi_{j-1})\), then
+ \begin{equation}\label{eq:ordinary}
+              Q_n(u)=\{(\hat\mu(u),F)\mid F\in P_n(u)\}.
+@@ -2148,7 +2150,7 @@
+ the \(j\)th factor converging. Their limits give the assertion.
+ 
+ Consider a generator of \(R\). For a pair in \(Q\) the
+-factorization property holds by induction. For an insertion \(r=g_m(t)\) with middle
++factorization property holds by induction. For an insertion \(r=t[\downset m]\) with middle
+ value \(m\) and \(t=t^2\in Q(h)\) at an idempotent word \(h\),
+ we have \(tr=rt=r\)
+ as in the proof of \Cref{lem:combine-values}. Compare the given
+@@ -2249,8 +2251,8 @@
+ 
+ \subsection{Adding one set coordinate}
+ 
+-Fix a level \(k\) with \(\Sigma_k=\pol(\Pi_{k-1})\) and write
+-\(R^T=R\req_k T\). Let \(b=b(\cD(H))\) be the maximum depth
++Fix a level \(k\) with \(\Sigma_k=\pol(\Pi_{k-1})\).
++Let \(b=b(\cD(H))\) be the maximum depth
+ in the monoid of downsets of the value monoid \(H\) of \(T\).
+ Let \(\alpha\colon A^*\to L\) and \(\tau\colon A^*\to H\)
+ be the starting morphisms given for \(R,T\), respectively.
+@@ -2268,11 +2270,10 @@
+ Given the starting morphisms and sequences of rounds for \(R,T\),
+ we can compute a starting morphism and sequence of rounds for
+ \(R\req_k T\). To start the sequence and to copy a round
+-\(\Phi_i(Q,S)\) at level \(i\), respectively, use the following
+-identities up to coordinate order.
++\(\Phi_i(Q,S)\), respectively, use these identities up to coordinate order.
+ \begin{align}
+- \Init(\alpha)^T&=\Phi_k^b(\Init(\alpha_T),T),\label{eq:start}\\
+- \Phi_i(Q,S)^T&=\Phi_k^b(\Phi_i(Q^T,S),T).\label{eq:old}
++ \Init(\alpha)\req_k T&=\Phi_k^b(\Init(\alpha_T),T),\label{eq:start}\\
++ \Phi_i(Q,S)\req_k T&=\Phi_k^b(\Phi_i(Q\req_k T,S),T).\label{eq:old}
+ \end{align}
+ \end{proposition}
+ \begin{proof}
+@@ -2280,7 +2281,7 @@
+ restricted to the letters and \(\eps\), so
+ \([B]=\Init(\alpha)\). Apply \Cref{thm:parameter} to \(B,T\)
+ with starting relation \(\Init(\alpha_T)\). It is contained
+-in \([B]^T\), since \(\downset\hat\tau(u)\subseteq T(u)\)
++in \([B]\req_k T\), since \(\downset\hat\tau(u)\subseteq T(u)\)
+ at every \(u\). It remains to supply the full supports on \(B\)
+ by the last round.
+ 
+@@ -2292,13 +2293,12 @@
+ \((\alpha(a),\downset\tau(a))\) by the enlarged unit value
+ on both sides. By \Cref{lem:letter,lem:letter-support} this
+ gives exactly \((\alpha(a),D_{\Sigma_k}^T(a))\). Weakening gives
+-the required inclusion \(B^T\subseteq Q_b\). This proves
+-\eqref{eq:start}.
++\(B\req_k T\subseteq Q_b\), proving~\eqref{eq:start}.
+ 
+ For \eqref{eq:old}, we first check that collecting commutes
+ with taking the strict insertions and their weakenings \(C_i(Q,S)\), i.e.,
+ \[
+- C_i(Q,S)^T=C_i(Q^T,S).
++ C_i(Q,S)\req_k T=C_i(Q\req_k T,S).
+ \]
+ Indeed at \(h=h^2\) the full new support \(D_{\Sigma_k}^T(h)\)
+ is idempotent by \Cref{lem:support}. Adjoin it to the old
+@@ -2312,10 +2312,10 @@
+ Put \(B=Q\cup C_i(Q,S)\), using the entire relation \(Q\)
+ before the old round. The starting relation of \Cref{thm:parameter} is
+ \[
+- [B^T]=[Q^T\cup C_i(Q^T,S)]=\Phi_i(Q^T,S).
++ [B\req_k T]=[(Q\req_k T)\cup C_i(Q\req_k T,S)]=\Phi_i(Q\req_k T,S).
+ \]
+-Now \Cref{thm:parameter} gives \([B]^T\) after \(b\) further rounds,
+-as claimed. The old set coordinate is sound on \(Q^T\) by projection
++Now \Cref{thm:parameter} gives \([B]\req_k T\) after \(b\) further rounds,
++as claimed. The old set coordinate is sound on \(Q\req_k T\) by projection
+ and the new one stays sound through the old update.
+ Even if \(i=k\) and \(S=T\), the copied round acts on the
+ old coordinate and the following \(b\) rounds act on the new one.
+@@ -2325,7 +2325,7 @@
+ \(\Init(\alpha_T)\) and append \(b\) rounds of index \(k\) with
+ second argument \(T\). Copy each old round with its second argument
+ unchanged, appending another such block \emph{after each copied round}.
+-The two identities give \(R^T\) by induction on the number of
++The two identities give \(R\req_k T\) by induction on the number of
+ copied rounds. We use the given instructions and the bound
+ \(b\) of \Cref{lem:depth} without evaluating any round.
+ In particular, by \Cref{lem:letter}
+@@ -2366,7 +2366,7 @@
+ we need the new generators. For an idempotent value \(t=(l,F)\)
+ of the monoid of \(Q\) and a middle value \(m\) of the monoid
+ of \(S\), consider a strict update
+-\(g_m(t)=(l,F\cup F(\downset m)F)>t\).
++\(t[\downset m]=(l,F\cup F(\downset m)F)>t\).
+ For the class \(\Pi_{i-1}\) used to form the marked products at level \(i\), we ask whether
+ \begin{equation}\label{eq:comparison}
+        \exists h,z\in \hat{A^*}\quad
+@@ -2382,7 +2382,7 @@
+ Suppose the graph of \(Q\) is a submonoid and the coordinate
+ being enlarged is sound for \(S,\cW\). If
+ \(t=t^2\in Q(h)\), \(h\leq_{\cV}z\) and \(m\in S(z)\),
+-then \(g_m(t)\in\Phi(Q,S)(h^\omega)\).
++then \(t[\downset m]\in\Phi(Q,S)(h^\omega)\).
+ \end{lemma}
+ \begin{proof}
+ Write \(t=(l,F)\) and put \(u=h^\omega\). Since \(t^2=t\),
+@@ -2401,12 +2401,12 @@
+ some such \(v\). We need not realize \(m\) itself above \(u\).
+ By \Cref{lem:combine-values} we obtain \(t[J]\) at \(u\)
+ in the round. Finally \(FJF=F(\downset m)F\) by \(F^2=F\),
+-so \(t[J]=g_m(t)\).
++so \(t[J]=t[\downset m]\).
+ \end{proof}
+ 
+ \begin{lemma}\label{lem:table}
+ Start with \(Q[\hat{A^*}]\). For each idempotent \(t\) and each
+-\(m\) with \(g_m(t)>t\) adjoin \(g_m(t)\) if
++\(m\) with \(t[\downset m]>t\) adjoin \(t[\downset m]\) if
+ \eqref{eq:comparison} holds. Generate the submonoid and close
+ downwards. This gives \((\Phi_i(Q,S))[\hat{A^*}]\).
+ \end{lemma}
+@@ -2590,8 +2590,7 @@
+ in the first \(b\) rounds. Since the families increase, we can
+ check them all at once from round \(n=\max\{0,b-1\}\).
+ If \(b=0\), no strict insertion is possible by \Cref{lem:depth}.
+-In the notation of \eqref{eq:ordinary}, \(S=\Init(\mu)\)
+-is the graph of the recognizer, and \(Q_n(u)\) pairs
++By \eqref{eq:ordinary}, \(Q_n(u)\) pairs
+ \(\hat\mu(u)\) with each set in the word family \(P_n(u)\).
+ 
+ Compute the relaxed families through round \(n\). For each idempotent state \(e\) let \(J_e^\tau\)
+@@ -3014,7 +3013,7 @@
+ Take an idempotent value
+ \(t=(l,F)\) in the monoid of \(Q\) and a middle value \(m\)
+ in that of \(S\) giving a strict update
+-\(g_m(t)=(l,F\cup F(\downset m)F)>t\).
++\(t[\downset m]=(l,F\cup F(\downset m)F)>t\).
+ We ask whether
+ \begin{equation}\label{eq:groupcomparison}
+  \begin{gathered}
+@@ -3130,8 +3129,8 @@
+ and \(c=a\) for each letter \(a\in A\).
+ \item For a round \(\Phi_i(Q,S)\) keep all previous transitions.
+ For every idempotent \(t\) and middle value \(m\) giving
+-a strict update \(g_m(t)>t\) for which
+-\eqref{eq:groupcomparison} holds, use \(v=g_m(t)\) and \(c=\eps\).
++a strict update \(t[\downset m]>t\) for which
++\eqref{eq:groupcomparison} holds, use \(v=t[\downset m]\) and \(c=\eps\).
+ \end{itemize}
+ 
+ The recursive calls terminate by \Cref{lem:termination}.

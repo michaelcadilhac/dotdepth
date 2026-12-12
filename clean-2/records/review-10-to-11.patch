@@ -1,0 +1,210 @@
+--- a/main.tex
++++ b/main.tex
+@@ -1,26 +1,29 @@
+-\ifdefined\pdfoutput\pdfoutput=1\fi
+-\RequirePackage[T1]{fontenc}
+-\documentclass[conference]{IEEEtran}
+-\usepackage{hyperref,ifdraft}
+-\hypersetup{hidelinks}
+-\usepackage[mathlines]{lineno}
+-\usepackage{amsmath,amssymb,amsfonts,amsthm}
++\documentclass[a4paper,USenglish]{lipics-v2021}
++\hideLIPIcs
++\nolinenumbers
++\usepackage{ifdraft}
+ \usepackage{algorithm,algpseudocode}
+-\usepackage{graphicx,textcomp,xcolor}
++\usepackage{xcolor}
+ \usepackage[normalem]{ulem}
+ \usepackage{contour}
+-\usepackage[english]{babel}
+ \usepackage{csquotes}
+ \usepackage{stmaryrd,tikz,microtype}
+ \usepackage{zref-clever,zref-vario}
+ \zcsetup{cap}
+ \let\Cref=\zcref
+-\usepackage{paralist}
+ \input{define.orgtex}
+ \makeatletter
+ \newcommand{\mypar}[2][.]{\par\vspace{.5em}\noindent\myuline{\em #2#1}\mbox{~~}\@ifnextchar\par\@gobble\relax}
++% This draft has no byline. Leave the author counter to biblatex.
++\let\@author\@empty
++\let\@authorrunning\@empty
++\let\c@author\relax
+ \makeatother
+ \usepackage[backend=biber,bibencoding=utf8,style=numeric,maxcitenames=99,maxbibnames=99]{biblatex}
++% Match the LIPIcs bibliography size and retain the running title.
++\renewcommand*{\bibfont}{\fontsize{9}{12}\selectfont}
++\defbibheading{bibliography}[\refname]{%
++  \section*{#1}\addcontentsline{toc}{section}{#1}}
+ \DeclareSourcemap{\maps[datatype=bibtex]{\map{
+   \step[fieldsource=doi,final]\step[fieldset=url,null]}}}
+ \addbibresource{bib.bib}
+@@ -31,9 +34,14 @@
+ \newcommand{\suppW}{D_{\cW}^{S}}
+ \newcommand{\req}{\mathbin{\uparrow}}
+ \newcommand{\im}{\operatorname{im}}
++
++\title{Separation in the Alternation Hierarchy of First-Order Logic on Words}
++\titlerunning{Separation in the Alternation Hierarchy}
++\ccsdesc[500]{Theory of computation~Regular languages}
++\keywords{regular languages, first-order logic, alternation hierarchy,
++  concatenation hierarchy, profinite words}
+ \begin{document}
+-\title{Separation in the Alternation Hierarchy\\of First-Order Logic on Words}
+-\author{}
++\hypersetup{pdfsubject={Separation of regular languages by first-order sentences}}
+ \maketitle
+ 
+ \begin{abstract}
+@@ -99,10 +107,14 @@
+ allows us to search for witnesses recursively.
+ \end{abstract}
+ 
+-\begin{IEEEkeywords}
+-regular languages, first-order logic, alternation hierarchy,
+-concatenation hierarchy, profinite words
+-\end{IEEEkeywords}
++\clearpage
++\pdfbookmark[1]{Contents}{contents}
++\begingroup
++\small
++\setlength{\baselineskip}{11pt}
++\tableofcontents
++\endgroup
++\clearpage
+ 
+ \section{Introduction}
+ 
+@@ -327,7 +339,7 @@
+ \begin{definition}\label{def:word}
+ Write \(P\) for the least relation assigning to each profinite word \(u\in K\)
+ a family \(P(u)\subseteq 2^M\) with the following properties.
+-\begin{compactitem}
++\begin{itemize}
+ \item \(\{\hat\mu(u)\}\in P(u)\). We may \emph{weaken} any member
+ of \(P(u)\), that is, replace it by a subset.
+ \item If \(F\in P(u)\) and \(G\in P(v)\), then \(FG\in P(uv)\).
+@@ -339,7 +351,7 @@
+ \begin{equation}\label{eq:wordrule}
+                 F\cup F\{\hat\mu(z)\}F\in P(h).
+ \end{equation}
+-\end{compactitem}
++\end{itemize}
+ \end{definition}
+ 
+ Here and below, least means for pointwise inclusion. We can
+@@ -390,11 +402,11 @@
+ \end{equation}
+ Write \(S^\lambda\) for the least stable expansion, obtained
+ by intersection. An expansion is
+-\begin{compactitem}
++\begin{itemize}
+ \item \emph{complete} if \(D(u)\subseteq S_{\hat\lambda(u)}\)
+ for every \(u\in K\),
+ \item \emph{correct} if \((p(x),S_x)\in\cT\) for every \(x\in N\).
+-\end{compactitem}
++\end{itemize}
+ \end{definition}
+ 
+ Thus completeness concerns every word of state \(x\), whereas
+@@ -1307,7 +1319,7 @@
+ Two facts will let us separate the proof for single insertions
+ from the proof for arbitrary products.
+ 
+-\begin{compactitem}
++\begin{itemize}
+ \item If compact sets \(X_k\) decrease to \(X\), their images
+ under any continuous map to a finite discrete set eventually
+ equal the image of \(X\). Indeed for an image occurring throughout,
+@@ -1321,7 +1333,7 @@
+ project, and a limit contributes no new finite pair. The same
+ argument applies to generation on the state monoid \(N_k\) followed by projection
+ to \(\beta\) once \(\lambda_k\) refines \(\beta\).
+-\end{compactitem}
++\end{itemize}
+ 
+ The equality at words holds at \(n=0\), since \(\lambda_k\)
+ refines \(\mu\). Suppose it holds at \(n\).
+@@ -2469,11 +2481,11 @@
+ With no rounds we get the empty list.
+ From a list \(P\,(i,S)\) with prefix \(P\) and last round
+ \((i,S)\), allow the following moves.
+-\begin{compactitem}
++\begin{itemize}
+ \item Move to \(P\) or \(S\).
+ \item If \(i>1\), move to \(S\) with any finite number of copies
+ of \((i-1,P)\) added anywhere in its outer list, possibly none.
+-\end{compactitem}
++\end{itemize}
+ All lists already attached to rounds of \(S\) stay unchanged.
+ These moves include every recursive call. Indeed \(P\) is the list
+ for the preceding rounds giving \(Q\), and \Cref{prop:rewrite}
+@@ -3115,14 +3127,14 @@
+ For each value \(v\) and label \(c\in A\cup\{\eps\}\)
+ specified below, include the transitions \(s\xrightarrow{c}sv\)
+ for all \(s\in L\).
+-\begin{compactitem}
++\begin{itemize}
+ \item For the starting morphism \(\alpha\) use \(v=\alpha(a)\)
+ and \(c=a\) for each letter \(a\in A\).
+ \item For a round \(\Phi_i(Q,S)\) keep all previous transitions.
+ For every idempotent \(t\) and middle value \(m\) giving
+ a strict update \(g_m(t)>t\) for which
+ \eqref{eq:groupcomparison} holds, use \(v=g_m(t)\) and \(c=\eps\).
+-\end{compactitem}
++\end{itemize}
+ 
+ The recursive calls terminate by \Cref{lem:termination}.
+ Indeed computing the previous transitions is a call on the prefix.
+--- a/define.orgtex
++++ b/define.orgtex
+@@ -1,4 +1,4 @@
+-  %% Local copy of src/define.orgtex. Use amsthm plain for its default theorem style.
++  %% Local copy of src/define.orgtex. LIPIcs already configures lineno and amsthm.
+ 
+   %% Needed to define what follows.  I don't really need pgf at this point but it
+   %% acts up if not included here, because of the redefinition of =_= down there.
+@@ -42,28 +42,6 @@
+     breakable,
+     colback=red!5!white, colframe=red!75!black,
+     fonttitle=\bfseries, title={}, listing only}
+-  \AfterPackage{lineno}{
+-    \setlength\linenumbersep{0cm}
+-    \renewcommand\thelinenumber{\color{red!80!black}\arabic{linenumber}~}
+-    \renewcommand\linenumberfont{\normalfont\fontsize{4pt}{4pt}\sffamily}
+-    \newcommand*\patchAmsMathEnvironmentForLineno[1]{%
+-      \expandafter\let\csname old#1\expandafter\endcsname\csname #1\endcsname
+-      \expandafter\let\csname oldend#1\expandafter\endcsname\csname end#1\endcsname
+-      \renewenvironment{#1}%
+-      {\linenomath\csname old#1\endcsname}%
+-      {\csname oldend#1\endcsname\endlinenomath}}%
+-    \newcommand*\patchBothAmsMathEnvironmentsForLineno[1]{%
+-      \patchAmsMathEnvironmentForLineno{#1}%
+-      \patchAmsMathEnvironmentForLineno{#1*}}%
+-    \AtBeginDocument{%
+-      \patchBothAmsMathEnvironmentsForLineno{equation}%
+-      \patchBothAmsMathEnvironmentsForLineno{align}%
+-      \patchBothAmsMathEnvironmentsForLineno{flalign}%
+-      \patchBothAmsMathEnvironmentsForLineno{alignat}%
+-      \patchBothAmsMathEnvironmentsForLineno{gather}%
+-      \patchBothAmsMathEnvironmentsForLineno{multline}%
+-    }
+-  }
+   \newcommand{\blankpage}{\newpage\hbox{}\thispagestyle{empty}\newpage}
+   \let\subscr=_
+   \catcode`_=\active
+@@ -375,11 +353,11 @@
+      \definecolor{lightgray}{gray}{0.9}
+   \newcommand\gobbletheorem[2][]{}
+   \def\maybenewtheorem#1{%
++    % Preserve reference types for the environments already provided by LIPIcs.
++    \AddToHook{env/#1/begin}{\zcsetup{countertype={theorem=#1}}}%
+     \ifcsname #1\endcsname%
+       \def\@tempa{\gobbletheorem}%
+     \else%
+-      \AddToHook{env/#1/begin}{%
+-        \zcsetup{countertype={theorem=#1}}}
+       \def\@tempa{\newtheorem{#1}}%
+     \fi%
+     \@tempa}

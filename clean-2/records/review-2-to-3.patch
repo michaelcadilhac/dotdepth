@@ -1,0 +1,681 @@
+--- a/main.tex
++++ b/main.tex
+@@ -38,15 +38,16 @@
+ \maketitle
+ 
+ \begin{abstract}
+-Given two regular languages, is there a finite disjunction of
+-first-order sentences true on every word of the first language
+-and false on every word of the second? We decide this problem for
+-every \(\Sigma_j[<]\), using order and letter predicates and
+-\(j\) alternating, possibly empty quantifier blocks starting
+-with the existential type. Given a finite monoid recognizer,
+-we construct a finite family of tests in the fragment whose
+-unions of intersections separate every separable pair of
+-languages recognized by that monoid morphism.
++Given two regular languages and \(j>0\), is there a finite
++disjunction of \(\Sigma_j[<]\) sentences true on every word of
++the first language and false on every word of the second?
++The sentences use order and letter predicates and have \(j\)
++alternating, possibly empty blocks of quantifiers starting
++with the existential type. We decide separation for every \(j\).
++For a given finite monoid recognizer we construct one finite
++family of tests in the fragment. Unions of intersections of
++these tests suffice to separate all separable pairs of
++languages recognized by the given morphism.
+ 
+ We allow limits of sequences of words whose images eventually
+ stabilize in every finite monoid recognizer. A test holds at a
+@@ -66,10 +67,12 @@
+ products of sets at concatenated words, passage to subsets
+ and limits.
+ 
+-We show how to record finitely many additional tests in the
+-recognizer. The resulting finite procedure answers the question
+-exactly for each prescribed image \(s\), although it may allow
+-extra sets at an individual word of that image.
++We prove that a finite refinement of the recognizer suffices
++to recover exactly the sets possible for each image \(s\),
++even though it may allow extra sets at an individual word
++of that image. To decide when to stop refining, we check
++which insertions have witnesses. Passing to complements
++reverses the comparison between the two words.
+ \end{abstract}
+ 
+ \begin{IEEEkeywords}
+@@ -90,7 +93,11 @@
+  \exists x\,\forall y\,(\mathbf a(x)\land\neg(x<y)).
+ \]
+ 
+-In general we fix a finite alphabet \(A\). Given regular
++Thus one existential block fails, and two alternating blocks
++suffice. How can we tell, given two regular languages, whether
++a prescribed number of blocks suffices?
++
++Fix a finite alphabet \(A\). Given regular
+ languages \(X,Y\subseteq A^*\) by finite automata and a
+ class \(\cW\) of languages, we ask if there is an \(L\in\cW\) with
+ \(X\subseteq L\) and \(L\cap Y=\emptyset\). We then say that
+@@ -109,6 +116,11 @@
+ sentence. At level one every language containing \(\eps\)
+ is \(A^*\).
+ 
++For example, separation for \(\Sigma_3[<]\) follows from
++Place's result on covering~\cite[Thm.~3.7 and Cors.~3.9, 3.11]{Place18}.
++We recall the connection below. We give a procedure taking
++the number of blocks as part of the input.
++
+ \begin{theorem}\label{thm:logic}
+ Given \(j>0\), we can decide separation and membership for
+ \(\Sigma_j[<]\), and construct a separator whenever one exists.
+@@ -145,19 +157,28 @@
+ the form \(\{w\mid xwy\in L\}\) for fixed words \(x,y\) and
+ \(L\in\cV\).
+ 
+-Fix a surjective morphism \(\mu\colon A^*\to M\) into a finite
+-monoid. Thus each word is mapped to the product, in order, of
+-the images of its letters, with \(\eps\) mapped to the identity
+-\(1\). The languages recognized by \(\mu\) are the unions of
+-preimages of elements of \(M\). We should like to know, for
+-every \(s,m\in M\), if a test of \(\cW\) can separate
+-\(\mu^{-1}(s)\) from \(\mu^{-1}(m)\).
+-
+-One reason this may fail is that there are words of images
+-\(s,m\) such that the second passes every test passed by the first.
+-This was the case
+-for \(a,ab\) and existential sentences. To obtain an equivalence
+-we allow \emph{profinite words}. These are limits of sequences
++We may recognize \(X\) and \(Y\) by the same surjective morphism
++\(\mu\colon A^*\to M\) into a finite monoid, by taking the
++joint action of words on the states of deterministic
++automata for the two languages. Each word maps to the product
++of the images of its letters, with \(\eps\) mapped to the
++identity \(1\). Write
++\(X=\mu^{-1}(I)\) and \(Y=\mu^{-1}(J)\). It suffices to separate
++\(\mu^{-1}(s)\) from \(\mu^{-1}(m)\) for each \(s\in I,m\in J\).
++Indeed, intersect the separators over \(m\), then take the union
++over \(s\). Both operations are available in \(\cW\)
++(\Cref{lem:pol}). Conversely, any separator of \(X\) from \(Y\)
++works for every such pair of preimages.
++
++Separation of two preimages fails if there are words of
++images \(s,m\) such that the second passes every test passed by
++the first. This is why \(a\) and \(ab\) ruled out an existential
++separator. Must two such words exist whenever separation fails?
++In the unary alphabet, for instance, \(\cP_2\) can single out
++each finite word, yet it cannot separate the words of length
++divisible by four from all the others (\Cref{ex:cyclic}).
++We recover the equivalence by allowing \emph{profinite words}.
++These are limits of sequences
+ of words whose images under each finite morphism eventually
+ stabilize. Write \(K=\hat{A^*}\) for the set of these limits.
+ We multiply them by multiplying their eventual images in each
+@@ -168,7 +189,17 @@
+ 
+ For a class \(\cU\) write \(u\leq_{\cU}v\) if every test of
+ \(\cU\) true at \(u\) is true at \(v\). We call \(v\) an
+-\emph{upper word} of \(u\) in \(\cU\). Put
++\emph{upper word} of \(u\) in \(\cU\). By compactness
++(\Cref{lem:compact}), failure of separation of the preimages
++of \(s,m\) is equivalent to the existence of \(u\leq_{\cW}v\)
++with \(\hat\mu(u)=s,\hat\mu(v)=m\).
++
++Why ask for more than one upper image at a time? In the proof
++we shall insert a word between two copies of a word \(u\).
++We can then replace the two copies independently by upper
++words, provided both comparisons start at that same \(u\).
++Knowing only its image \(s\) leaves open which replacements
++are possible together. Put
+ \begin{align*}
+  D(u)&=\{\hat\mu(v)\mid u\leq_{\cW}v\},\\
+  \cT&=\{(\hat\mu(u),F)\mid u\in K,\ F\subseteq D(u)\}.
+@@ -181,9 +212,8 @@
+  (\forall m\in F)(\exists v\in K)
+  [u\leq_{\cW}v,\ \hat\mu(v)=m].
+ \end{equation}
+-By compactness (\Cref{lem:compact}), \(\mu^{-1}(s)\) is
+-\(\cW\)_separable from \(\mu^{-1}(m)\) precisely when
+-\((s,\{m\})\notin\cT\).
++In particular, separation of the two preimages fails exactly
++when \((s,\{m\})\in\cT\).
+ 
+ \begin{example}\label{ex:aba}
+ Even when two singleton entries have sources of the same image,
+@@ -272,11 +302,12 @@
+ of \(P(u)\), although none allows arbitrary unions.
+ 
+ \mypar{At a finite state}
+-For a finite answer we may be prepared to forget the exact
+-source \(u\), as long as we keep \(\hat\mu(u)\). For instance
+-we can try to describe \(\cT\) by a finite list of sets for each
+-image in \(M\), using one set for each of several states lying
+-over that image.
++Suppose we want just \(\cT\). In \Cref{ex:aba} we must
++allow \(aba\) at \(aa\) and \(bab\) at \(bb\). If we kept one set
++at image \(0\), we would have to put both in it.
++Can we distinguish \(aa\) from \(bb\), and make enough such
++distinctions to keep just one set at each of finitely many
++states?
+ 
+ A \emph{refinement} of \(\mu\) is a surjective morphism
+ \(\lambda\colon A^*\to N\) to a finite monoid with
+@@ -342,11 +373,14 @@
+ by reading the subsets at the states. For the trivial observation
+ this gives \eqref{eq:readout}. A single refinement need not give
+ equality \(S^\lambda_{\hat\lambda(u)}=D(u)\) at every word
+-(\Cref{ex:parity}).
++(\Cref{ex:cyclic}).
+ 
+ \subsection{Finding a refinement}
+ 
+ Neither theorem assumes that we can decide separation in \(\cV\).
++Even if we can compute \(S^\lambda\) for each refinement, how
++are we to recognize one for which all its sets have a source
++of the prescribed image?
+ We now state the effective result for \eqref{eq:hierarchy}.
+ All finite monoids are given by multiplication tables and the
+ morphisms by their letter images.
+@@ -372,17 +406,19 @@
+ \(D(u)\) in the family at the state of \(u\) (\Cref{sec:forest}).
+ To see why the excess disappears, we count rounds, each making
+ all available insertions and closing again under products and
+-weakening. We give a bound
+-depending only on \(M\) and prove convergence at each fixed
+-round (\Cref{sec:convergence}). We then prove \Cref{thm:finite}
++weakening. We bound the number of rounds in terms of \(M\)
++alone. At each fixed round the finite families decrease to the
++word relation as we refine the states to record every finite
++morphism in turn (\Cref{sec:convergence}).
++We then prove \Cref{thm:finite}
+ by adding tests from \(\cW\) to the states (\Cref{sec:expansions}).
+ 
+ To find when to stop refining, we check whether the insertions
+ made at finite states can be justified at words. For instance,
+ suppose \(h\) must already carry a set \(F\) and we seek a
+ middle word \(z\) with \(h\leq_{\cV_i}z\). When \(i>1\),
+-this says \(z\leq_{\cP_{i-1}}h\). We must find the whole
+-information at \(h\), including \(F\), above \(z\). This leads
++this says \(z\leq_{\cP_{i-1}}h\). The word above \(z\) must carry
++the entire set \(F\) and have the prescribed image. This leads
+ us to collect values of relations above a word, just as we
+ collected images of a morphism in \(D(u)\). In
+ \Cref{sec:parameter,sec:identities} we show that the same
+@@ -393,16 +429,22 @@
+ 
+ \mypar{Related work}
+ Our comparisons follow the profinite approach to inseparability
+-of Almeida~\cite{almeida99}. We use the insertion inequality for
+-polynomial closure of Pin and Weil~\cite{piwe97}, proving the
+-direction we need. For the logical hierarchy see also the work
+-of Place and Zeitoun~\cite{place-zeitoun2019}.
+-
+-One generalization of separation is \emph{covering}. Given \(X\)
+-and a finite list of languages to avoid, one asks for a finite cover
+-of \(X\) by languages of the class, each missing at least one
+-language of the list. For a one-element list we recover separation
+-by taking the union of the cover.
++of Almeida~\cite{almeida99}. We give direct proofs of the
++cut and insertion properties used below. For the logical
++hierarchy see also Place and Zeitoun~\cite{place-zeitoun2019}.
++
++The question about a common source has a formulation in terms
++of \emph{covering}. Given \(X\) and a finite list of languages,
++one asks for a finite cover of \(X\) by tests, each missing at
++least one language on the list. For a single language this is
++separation, by taking the union. In \Cref{ex:aba} the tests for
++\(aa\) and \(bb\) as scattered subwords cover \(\mu^{-1}(0)\).
++Indeed a binary word with neither subword is a factor of a
++target. The first test misses \(bab\) and the second misses \(aba\).
++Yet \(\mu^{-1}(0)\) cannot be separated from either singleton.
++In general, for \(X=\mu^{-1}(s)\) and the list
++\((\mu^{-1}(m))_{m\in F}\), such a cover exists exactly when
++\((s,F)\notin\cT\). We prove this after \Cref{lem:compact}.
+ 
+ In a concatenation hierarchy, level \(1/2\) is the polynomial
+ closure of the base. Each subsequent half-integer level is
+@@ -415,16 +457,10 @@
+ Their respective bases on \(A^*\) are \(\{\emptyset,A^*\}\) and
+ \(\{\emptyset,\{\eps\},A^+,A^*\}\), where \(A^+=A^*\setminus\{\eps\}\).
+ 
+-Here we decide separation for every \(\cP_j\), that is, at every
+-positive half-integer level of the Straubing--Th\'erien hierarchy.
+-Indeed \(\pol(\Co\cP_i)\) already contains \(\cP_i\).
+-For \(i=1\) it contains the two constants and their marked products.
+-Inductively \(\cP_i\) contains the Boolean closure of \(\cP_{i-1}\),
+-hence so does \(\Co\cP_i\). Taking marked products then gives
+-\(\cP_i\subseteq\pol(\Co\cP_i)\). Thus \(\pol(\Co\cP_i)\) contains
+-the Boolean closure of \(\cP_i\) by lattice closure, and contains
+-its polynomial closure by \Cref{lem:pol}. The reverse inclusion
+-is immediate.
++In the Straubing--Th\'erien hierarchy \(\cP_j\) is level \(j-1/2\)
++(\Cref{sec:prelims}). Thus the result at level \(5/2\) gives
++the separation result for three blocks mentioned above.
++Our procedure decides separation for every \(j>0\).
+ 
+ \section{Preliminaries}\label{sec:prelims}
+ 
+@@ -439,7 +475,7 @@
+ concatenation and the unit, denoted by \(1\). It recognizes \(L\) if
+ \(L=\mu^{-1}(F)\) for some \(F\subseteq M\). For recognition we may
+ restrict a morphism to its image. We can compute a recognizer by taking the
+-transformations of the states of an automaton, acting from left to
++transformations of the states of a deterministic automaton, acting from left to
+ right. Joining several morphisms means taking their tuple, again
+ restricted to its image. The \emph{syntactic morphism} of \(L\) identifies
+ two words if they have the same membership in all two-sided word
+@@ -464,6 +500,9 @@
+ Each \(q^{-1}(\upset m)\) is in \(\cV\), being the intersection of
+ the tests in \(m\). Hence so is the inverse image of every upset.
+ 
++For the following closure properties see also
++Place and Zeitoun~\cite[Lem.~27 and Thm.~29]{pzGeneric19}.
++
+ \begin{lemma}\label{lem:pol}
+ If \(\cV\) is a quotienting lattice, so is \(\cW=\pol(\cV)\).
+ Moreover, \(\cW\) is closed under marked and ordinary concatenation.
+@@ -493,6 +532,19 @@
+ lattices, since complementation commutes with taking quotients
+ and exchanges unions and intersections.
+ 
++To check the numbering of the levels, write \(\Bool\) for
++Boolean closure. We have
++\[
++ \pol(\Co\cP_i)=\pol(\Bool(\cP_i)).
++\]
++Indeed \(\pol(\Co\cP_i)\) contains \(\cP_i\). For \(i=1\)
++it contains the two constants and their marked products.
++Inductively \(\cP_i\) contains \(\Bool(\cP_{i-1})\),
++hence so does \(\Co\cP_i\). Taking marked products then gives
++\(\cP_i\subseteq\pol(\Co\cP_i)\). Thus the left side contains
++both \(\cP_i\) and its complements, and hence the right side
++by \Cref{lem:pol}. The other inclusion is immediate.
++
+ \subsection{Profinite words and inequalities}\label{sec:prof}
+ 
+ We recall the part of profinite theory we shall need
+@@ -563,7 +615,7 @@
+  (\forall L\in\cV)\,[u\in L\ \Rightarrow\ v\in L].
+ \]
+ This preorder is closed, since a test violating the implication
+-continues to do so in a neighbourhood of \((u,v)\). It is compatible
++continues to do so in a neighborhood of \((u,v)\). It is compatible
+ with multiplication by finite words on either side by quotient
+ closure, hence by profinite words by density and closedness.
+ 
+@@ -580,6 +632,17 @@
+ languages cover \(X\), so take their union.
+ \end{proof}
+ 
++Here is the promised covering argument. If \((s,F)\in\cT\),
++a finite cover of \(\mu^{-1}(s)\) by \(\cW\)_tests also covers
++its closure, so one member contains the common source. It
++therefore meets every \(\mu^{-1}(m)\) for \(m\in F\), by
++density in each nonempty clopen intersection. Conversely, in
++the absence of a common source, each \(u\in\hat\mu^{-1}(s)\)
++lacks an upper word of some image \(m\in F\).
++By \Cref{lem:compact} there is a \(\cW\)_test containing \(u\)
++and missing \(\mu^{-1}(m)\). Take a finite subcover of
++\(\hat\mu^{-1}(s)\).
++
+ A \emph{directed \(\cV\)_pair} for \(\mu\) is a pair
+ \((\hat\mu(u),\hat\mu(v))\) with \(u\leq_{\cV}v\). Applying
+ \Cref{lem:compact} to two preimages shows that \((m,n)\) is such a pair
+@@ -588,6 +651,10 @@
+ 
+ \subsection{What polynomial closure does to comparisons}
+ 
++We first transfer a cut of the lower word to the upper word.
++For the corresponding factorization property see Almeida,
++Kl\'ima and Kunc~\cite[Thm.~3.1 and Cor.~3.2]{almeidaKK18}.
++
+ \begin{lemma}\label{lem:cuts}
+ Let \(\cW=\pol(\cV)\). If \(u_1u_2\leq_{\cW}v\), then
+ \(v=v_1v_2\) with \(u_i\leq_{\cW}v_i\) for \(i=1,2\).
+@@ -614,7 +681,11 @@
+ \end{equation}
+ since every marked product containing \(\eps\) has zero marks.
+ 
+-\begin{lemma}[Polynomial insertion, cf.~\cite{piwe97}]\label{lem:insert}
++We use one implication of the Pin--Weil
++criterion~\cite{piwe97}. For the criterion over a fixed
++alphabet see Place and Zeitoun~\cite[Thm.~54]{pzGeneric19}.
++
++\begin{lemma}[Polynomial insertion]\label{lem:insert}
+ For every quotienting lattice \(\cV\),
+ \[
+  h\leq_{\cV}z\quad\Longrightarrow\quad
+@@ -704,6 +775,10 @@
+ \eqref{eq:triangle} for insertion. The same holds for any
+ stable expansion.
+ 
++In the forest proof we shall allow a whole language of middle
++words. Can we combine the insertions for all their images
++without taking arbitrary unions?
++
+ \begin{lemma}[Simultaneous insertion]\label{lem:combine}
+ At \(e^2=e\), given \(F^2=F\in P^\lambda(e)\) and \(J\subseteq J_e\),
+ we have \(F\cup FJF\in P^\lambda(e)\). Only one step of
+@@ -1060,8 +1135,11 @@
+ closed, since they depend on a finite state. This also accounts
+ for limits on projecting the word rules.
+ 
+-We will need convergence even before we apply the insertion
+-rule. Call \((u,F,m)\) a \emph{premise} at round \(n\) if
++We shall have to check which middle images \(m\) can be
++inserted into a given \(F\). Knowing the enlarged set alone
++may no longer tell us which \(F,m\) produced it. We therefore
++prove convergence for the premises of the rule as well.
++Call \((u,F,m)\) a \emph{premise} at round \(n\) if
+ \[
+  u^2=u,\quad F^2=F\in P_n(u),\quad
+  \exists z\ [u\leq_{\cV}z,\ \hat\mu(z)=m].
+@@ -1138,7 +1216,7 @@
+ If \(F\in R_{n+1,k}(u)\) for all \(k\), we conclude that for
+ every \(\beta\) there is an \(h\) with \(\hat\beta(h)=\hat\beta(u)\)
+ and \(F\in P_{n+1}(h)\). These preimages constitute a basis
+-of neighbourhoods of \(u\), and the latter relation is closed.
++of neighborhoods of \(u\), and the latter relation is closed.
+ Thus \(F\in P_{n+1}(u)\). The reverse inclusion follows by
+ projection as above.
+ \end{proof}
+@@ -1253,34 +1331,44 @@
+ the output is a finite observation of the input.
+ \end{remark}
+ 
+-\begin{example}\label{ex:parity}
+-Let \(A=\{a\}\), \(\mu(a)=g\) in the parity monoid
+-\(M=\{1,g\}\) with \(g^2=1\), and \(\cW=\cP_2\).
+-Unary scattered-subword tests are length thresholds.
+-Their complements include all upper bounds on length, so
+-\(\{\eps\}\in\cV_2\) and every finite word can be isolated
+-by a marked product with all gaps \(\{\eps\}\).
++\begin{example}\label{ex:cyclic}
++Let \(A=\{a\}\) and \(\cW=\cP_2\). We record length modulo
++four, writing \(M=\{1,g,g^2,g^3\}\) multiplicatively, with
++\(g^4=1\) and \(\mu(a)=g\).
++Unary scattered-subword tests are length thresholds. Thus
++\(\cV_2\) contains \(\{\eps\}\), and we can single out each
++finite word by a marked product with all gaps \(\{\eps\}\).
++
++Nevertheless, every \(\cP_2\)_language is finite or cofinite.
++Indeed this holds for \(\cV_2\), and a unary marked product is
++empty if a factor is empty, finite if all factors are finite,
++and otherwise cofinite by varying the length in a cofinite
++factor. Thus any \(\cP_2\)_test containing \(\mu^{-1}(1)\)
++meets every preimage.
+ 
+ For every refinement \(\lambda\) there is an \(n>0\) with
+-\(e=\lambda(a^n)\) idempotent. Then \(n\) is even and
+-\(D(a^n)=\{1\}\). But \(a^n\leq_{\cV_2}a\), since complements
+-of scattered-subword tests are preserved on taking scattered
+-subwords. Thus \eqref{eq:triangle} with outside images \(1,1\)
+-puts \(g\) in \(S^\lambda_e\). One application of
+-\eqref{eq:finiterule} also puts \(\{1,g\}\) in \(P^\lambda(e)\).
+-No single refinement gives the exact answer at every word.
+-
+-What happens at \(h=a^\omega\)? We still have
+-\(h\leq_{\cV_2}a\) by closedness. Now \eqref{eq:wordrule}
+-puts \(\{1,g\}\) at \(h\) in round one.
+-Its subset \(\{g\}\) has depth zero, since multiplying by
++\(e=\lambda(a^n)\) idempotent. Then \(4\mid n\) and
++\(D(a^n)=\{1\}\). But \(a^n\leq_{\cV_2}a^k\) for \(0\leq k\leq3\),
++since complements of scattered-subword tests are preserved
++on taking scattered subwords. Thus \eqref{eq:triangle} with
++outside images \(1,1\) gives \(S^\lambda_e=M\). Simultaneous
++insertion also puts \(M\) in \(P^\lambda(e)\).
++
++Where do the extra images come from? Put \(h=a^\omega\).
++Then \(\hat\lambda(h)=e\) since \(e\) is the idempotent
++power of \(\lambda(a)\), and \(h\leq_{\cV_2}a^k\) for
++\(0\leq k\leq3\) by closedness. Inserting \(a^k\) gives the
++upper word \(ha^kh\) of image \(g^k\). Thus \(D(h)=M\),
++and we recover the whole support in round one at \(h\).
++The words \(a^n\) and \(h\) have the same state but different supports.
++
++The subset \(\{g\}\) has depth zero, since multiplying by
+ \(\{g\}\) permutes all of \(2^M\) and a strict enlargement
+ decreases the number of right products. Yet
+ \(\{g\}\notin P_0(h)\), since \(\hat\mu(h)=1\).
+ This explains the use of the full support in \eqref{eq:depth}.
+ \end{example}
+ 
+-
+ \subsection{One family of tests for all pairs}
+ 
+ Suppose \(\rho_q\) on \(\lambda=(\mu,q)\) is correct.
+@@ -1295,7 +1383,8 @@
+ the union is the intersection of the tests true at \(a'\).
+ 
+ \begin{proposition}\label{prop:least}
+-For every \(F\subseteq M\) we have
++If \(\rho_q\) on \(\lambda=(\mu,q)\) is correct, then
++for every \(F\subseteq M\) and \(X=\mu^{-1}(F)\) we have
+ \[
+  \mu(U_F)=\bigcup_{\substack{x\in N\\p(x)\in F}}\rho_q(x)
+        =\bigcap_{\substack{X\subseteq L\\ L\in\cW}}\mu(L).
+@@ -1327,25 +1416,65 @@
+ \(X\) from every \(Y\) recognized by \(\mu\) from which \(X\)
+ is \(\cW\)_separable.
+ 
+-The least image need not come from a least language. In
+-\Cref{ex:parity} every \(\cP_2\)_language is finite or cofinite.
+-Indeed this holds for \(\cV_2\), and a unary marked product is
+-finite if every factor is finite, empty if a factor is empty,
+-and otherwise cofinite by varying the length in a cofinite
+-factor. Conversely \(\cP_2\) contains all finite languages by
+-the singleton tests, and all cofinite languages by adjoining a
+-length threshold to a finite language. Any \(\cP_2\)_superset
+-of the even words is therefore cofinite, has full parity image
+-and can lose another odd word.
++\begin{example}\label{ex:separator}
++Return to the eight-element monoid of \Cref{ex:aba}.
++Let \(q\) record all scattered subwords of length at most two.
++Taking quotients adds no distinction, since a fixed prefix
++and suffix can supply an initial and a final part of a
++scattered subword. For \(w=\eps,a,b,ab,ba\), the test for \(w\)
++itself forces every word passing all the tests of \(w\) to
++lie above it. Thus \(\rho_q((\mu,q)(w))=D(w)\).
++
++Every other word has \(aa\) or \(bb\) as a scattered subword.
++In the first case its set of images under \eqref{eq:rho} is
++contained in \(\{0,aba\}=D(aa)=D(aba)\). Its own image is
++either \(0\) or \(aba\), so we have a source of the required
++image in both cases. The case of \(bb\) is symmetric. Hence
++\(\rho_q\) is correct.
++
++For instance the nonempty subwords recorded at \(aab\) are
++\(a,b,aa,ab\). At \(aba\) we have these four and \(ba\).
++Thus \(q(aab)\leq q(aba)\) and the state of \(aab\) has
++set \(\{0,aba\}\). The only scattered subword of \(aba\)
++of image \(0\) is \(aa\). Thus the source must be \(aa\), whose
++state differs from that of \(aab\) on the test for \(b\).
++
++Let \(L_{aa},L_{bb}\) test for \(aa\) and \(bb\) as scattered
++subwords. These tests cover \(\mu^{-1}(0)\), and \(aa,bb\)
++themselves have image \(0\). Hence
++\[
++ U_{\{0\}}=L_{aa}\cup L_{bb}=\mu^{-1}(0)\cup\{aba,bab\}.
++\]
++This single test separates \(\mu^{-1}(0)\)
++from \(\{ab,ba\}\). Both additional images are forced by
++\(aa\) and \(bb\), respectively.
++\end{example}
++
++A least image need not come from a least language. In
++\Cref{ex:cyclic} every \(\cP_2\)_superset of \(\mu^{-1}(1)\)
++is cofinite and has full image. It can lose another word
++outside \(\mu^{-1}(1)\), since every cofinite language is a
++union of a length threshold and finitely many singletons.
+ 
+ \section{Collecting values of a relation}\label{sec:parameter}
+ 
+ \subsection{The first comparison in the recursion}
+ 
+-To find a correct expansion, we would like to stop refining as
+-soon as the insertions made in the finite families can be justified
+-at words. What would we have to decide? Consider \(\cV_i,\cP_i\)
+-from \eqref{eq:hierarchy}. If an insertion uses \(F\) at a state
++How can we find a test morphism \(q\) for which \(\rho_q\)
++is correct? Take the test morphism of the list constructed in
++\Cref{lem:forest} from a refinement \(\lambda\) and a finite
++list of lower tests with morphism \(\tau\) refined by
++\(\lambda\). For each word \(w\), one member
++of the list contains \(w\) and has its image bounded by some
++\(F\in P^{\lambda,\tau}(\lambda(w))\). Every word passing all
++the tests passed by \(w\) belongs to this member as well.
++It therefore suffices to justify the sets in the finite
++families at sources of the prescribed images.
++
++The initial sets have such sources. Products and weakening
++preserve this property. What must we check for an insertion?
++Consider \(\cV_i,\cP_i\) from \eqref{eq:hierarchy}.
++If an insertion uses \(F\) at a state
+ of image \(s\) and middle image \(m\), we shall ask whether,
+ after \(n\) word rounds, there are \(h,z\in K\) with
+ \begin{equation}\label{eq:ordinarycomparison}
+@@ -1361,18 +1490,25 @@
+ \(z\leq_{\cP_{i-1}}h\). Thus we must decide if \((s,F)\)
+ occurs above some \(z\) of image \(m\) in the preceding level.
+ 
+-Even if \(h\) has image \(s\) and lies above \(z\), it need
+-not satisfy the additional condition \(F\in P_n(h)\).
+-In \Cref{ex:parity}, for instance, \(a^2\) and \(a^\omega\)
+-have the same image and only the latter has \(\{g\}\) after one
+-round. The map
+-\[
+-             h\longmapsto\{(\hat\mu(h),F)\mid F\in P_n(h)\}
+-\]
+-is a relation with several possible values at one word. We
+-need to collect the values of this relation above \(z\), keeping
+-the image \(m\) of \(z\). In the next reversal the information
+-to keep at \(z\) may itself be a value of a relation. This
++In \Cref{ex:cyclic} take \(i=2\), \(z=a\) and \(F=\{1,g^2\}\).
++Both \(a^4\) and \(a^\omega\) have image \(1\) and lie above
++\(a\) in \(\cP_1\). Only \(a^\omega\) carries \(F\) after one
++round, by insertion of \(a^2\). Here \(F^2=F\) and the
++proposed insertion of \(a\) enlarges this particular set,
++\[
++                  F\{g\}F=\{g,g^3\},\qquad F\cup F\{g\}F=M.
++\]
++The whole of \(M\) was already available at \(a^\omega\)
++by simultaneous insertion. The point is that the image \(1\)
++alone does not tell us whether the chosen
++word carries \(F\). In general we must retain the relation
++\[
++             h\longmapsto\{(\hat\mu(h),F)\mid F\in P_n(h)\},
++\]
++which can have several values at one word. We need to collect
++the values of this relation above \(z\), keeping
++the image \(m\) of \(z\). At the next reversal even the
++value to keep at \(z\) may come from a relation. This
+ explains the two arguments of the operation below.
+ 
+ \subsection{Ordered values and supports}
+@@ -1546,10 +1682,13 @@
+ 
+ We now prove the analogue of \Cref{thm:word} that will let us
+ compute \(R\req_{\cW}S\) when \(R\) itself was built by rounds.
+-Suppose \(R=[B]\). A natural starting point is to attach the
+-full support at each generator of \(B\). Later we shall start
+-with even less information at letters. We first give the exact
+-statement allowing both choices.
++Suppose \(R=[B]\). If we know the full support at each
++generator, \Cref{lem:support} gives it at every finite product.
++What happens at a limit? In \Cref{ex:cyclic}, the words
++\(a^{n!}\) eventually have full support \(\{1\}\), while their
++limit \(a^\omega\) has full support \(M\). Taking limits of the
++available sets need not supply the missing images. The next
++theorem says that insertion supplies all of them.
+ 
+ \begin{theorem}\label{thm:parameter}
+ Let \(B\) be a relation on \(L\) with \(1\in B(\eps)\), and
+@@ -1795,13 +1934,13 @@
+ cut \(\eps=\eps\eps\).
+ 
+ Finally let \(r\in R(uv)\). Prescribe successively more coordinates
+-of \(u,v\). Each product of the two preimages is a neighbourhood of
++of \(u,v\). Each product of the two preimages is a neighborhood of
+ \(uv\). By the definition of closed generation there is a product
+ of finitely many generating pairs whose word lies in this
+-neighbourhood and whose value dominates \(r\). Cut the word in
++neighborhood and whose value dominates \(r\). Cut the word in
+ the prescribed preimages. The two values obtained can be taken constant along a
+ subsequence. By closedness they lie in \(R(u),R(v)\), respectively,
+-and their product still dominates \(r\).
++and their product still dominates~\(r\).
+ \end{proof}
+ 
+ \subsection{Recovering the full supports of the letters}
+@@ -1950,8 +2089,9 @@
+ polynomial closure work for any quotienting lattice.
+ 
+ \begin{theorem}\label{thm:occ}
+-Given a starting morphism and rounds as in \Cref{sec:identities},
+-we can compute \(\Occ(R)\) for the resulting relation \(R\).
++Given a starting morphism and rounds satisfying the soundness
++condition of \Cref{sec:identities}, we can compute \(\Occ(R)\)
++for the resulting relation \(R\).
+ \end{theorem}
+ 
+ With no rounds, take the submonoid generated by the letter
+@@ -2284,7 +2424,8 @@
+ and \eqref{eq:ordinary}.
+ 
+ \begin{corollary}\label{cor:table}
+-For any quotienting lattice \(\cV\), given \(\cT\) and an
++For any quotienting lattice \(\cV\), given \(\mu\), its
++table \(\cT\) and an
+ enumeration of automata for \(\cW=\pol(\cV)\), we can construct
+ a correct stable expansion and simultaneous separators.
+ \end{corollary}
+@@ -2307,7 +2448,7 @@
+ For completeness we spell out how the correspondence used in the
+ introduction applies to \(A^*\). Write \(\Pi_i[<]\) for the
+ class of complements of languages in \(\Sigma_i[<]\), and put
+-\(\Pi_0[<]=\Sigma_0[<]=\{\emptyset,A^*\}\).
++\({\Pi_0[<]}={\Sigma_0[<]}=\{\emptyset,A^*\}\).
+ 
+ \begin{proposition}[{\cite{perrin-pin86,piwe97}}]\label{prop:logic}
+ For \(i>0\), \(\Sigma_i[<]=\pol(\Pi_{i-1}[<])\).
+@@ -2546,8 +2687,9 @@
+ 
+ \begin{theorem}\label{thm:trace}
+ Under the hypotheses of \Cref{thm:extended}, given a starting
+-morphism and rounds producing \(R\), we can compute for every
+-value \(r\) a regular language \(B_r\) such that
++morphism and rounds satisfying the soundness condition of
++\Cref{sec:identities}, let \(R\) be the resulting relation.
++For every value \(r\) we can compute a regular language \(B_r\) such that
+ \begin{equation}\label{eq:trace}
+             \sigma(B_r)=\{\hat\sigma(u)\mid r\in R(u)\}
+ \end{equation}
+--- a/bib.bib
++++ b/bib.bib
+@@ -111,3 +111,27 @@
+   eprinttype = {arxiv},
+   eprint = {0710.5130}
+ }
++
++
++@article{almeidaKK18,
++title = {The $\omega$-inequality problem for concatenation hierarchies of star-free languages},
++author = {Jorge Almeida and Ondřej Klíma and Michal Kunc},
++pages = {663--679},
++volume = {30},
++number = {3},
++journal = {Forum Mathematicum},
++doi = {10.1515/forum-2016-0028},
++year = {2018}
++}
++
++@article{pzGeneric19,
++  author       = {Thomas Place and
++                  Marc Zeitoun},
++  title        = {Generic Results for Concatenation Hierarchies},
++  journal      = {Theory Comput. Syst.},
++  volume       = {63},
++  number       = {4},
++  pages        = {849--901},
++  year         = {2019},
++  doi          = {10.1007/S00224-018-9867-0}
++}

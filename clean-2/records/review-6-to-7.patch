@@ -1,0 +1,314 @@
+--- a/clean-2/main.tex
++++ b/clean-2/main.tex
+@@ -37,26 +37,29 @@
+ \maketitle
+ 
+ \begin{abstract}
+-Given two regular languages and \(j>0\), is there a finite
+-disjunction of \(\Sigma_j[<]\) sentences true on every word of
++Given two regular languages and \(j>0\), is there a
++\(\Sigma_j[<]\) sentence true on every word of
+ the first language and false on every word of the second?
+-The sentences use order and letter predicates and have \(j\)
++Such a sentence uses order and letter predicates and has \(j\)
+ alternating, possibly empty blocks of quantifiers starting
+ with the existential type. We decide separation for every \(j\).
+-Given a morphism into a finite monoid, we construct a finite
+-family of languages in the fragment. Unions of intersections
+-of these languages suffice to separate all separable pairs
+-recognized by the morphism.
+ 
+-Separation reduces to separating the preimages of two monoid
++We reduce the question to separation in a hierarchy built
++by marking positions. Each level is closed under finite unions
++and intersections. Given a morphism into a finite monoid, we
++construct a finite family of languages at the requested level.
++Unions of intersections of these languages suffice to separate
++all pairs recognized by the morphism that are separable at this level.
++
++At each level it suffices to separate the preimages of two monoid
+ elements. To witness failure we may need limits of words, taken
+ by requiring their images to stabilize in every finite monoid
+ recognizer. We include such limits among words. A regular
+ language contains a limit if it contains all sufficiently
+ late terms of the sequence. Separation of the preimage of
+ \(s\) from that of \(m\) fails exactly when there are words
+-\(u,v\) of images \(s,m\) such that every language of the
+-fragment containing \(u\) also contains \(v\).
++\(u,v\) of images \(s,m\) such that every language at this
++level containing \(u\) also contains \(v\).
+ 
+ To see why we keep several such comparisons together, consider
+ adding an existential block. We mark positions and require
+@@ -72,7 +75,7 @@
+ 
+ We therefore seek all sets \(F\) of images for which one
+ word \(u\) of image \(s\) admits, for each \(m\in F\), a word
+-of image \(m\) in every language of the fragment containing
++of image \(m\) in every language at this level containing
+ \(u\). Starting at each word with its own image as a
+ singleton, we generate exactly these sets by insertion,
+ products at concatenated words, passage to subsets and limits.
+@@ -120,15 +123,8 @@
+ For \(j>0\), a \(\Sigma_j[<]\) sentence has \(j\) alternating
+ blocks of quantifiers starting with an existential block, followed
+ by a quantifier-free formula. We allow empty blocks and the truth
+-constants. We also write \(\Sigma_j[<]\) for the class of finite
+-unions of languages defined by such sentences. In our opening example,
+-at level two we can add the empty word \(\eps\) to the words ending
+-in \(a\) by taking the disjunction with \(\forall x\,(x\ne x)\).
+-No single \(\Sigma_2[<]\) sentence defines this union. Its existential
+-block would have to be empty for it to hold on \(\eps\).
+-A universal sentence remains true on deleting positions, yet
+-\(ba\) belongs to the union and \(b\) does not.
+-At level one only \(A^*\) contains \(\eps\).
++constants. A language belongs to \(\Sigma_j[<]\) if it is defined
++by one such sentence.
+ 
+ For three blocks, decidability of separation follows from a
+ result of Place~\cite[Thm.~3.7 and Cors.~3.9, 3.11]{Place18}.
+@@ -154,8 +150,14 @@
+  \cV_1=\{\emptyset,A^*\},\qquad
+  \cP_i=\pol(\cV_i),\qquad \cV_{i+1}=\Co\cP_i .
+ \end{equation}
+-Then \(\cP_j=\Sigma_j[<]\)~\cite{perrin-pin86,piwe97}.
+-\Cref{sec:logic} proves this equality with our convention for the empty word.
++Which class do we use to separate \(X\) from \(Y\) by a
++\(\Sigma_j[<]\) sentence? If \(X\) omits the empty word
++\(\eps\), it suffices to decide separation in \(\cP_j\).
++If \(\eps\in X\), the leading existential block must be
++empty, so we use \(\cV_j\). We prove both equivalences in
++\Cref{sec:logic} using the correspondence between quantifiers
++and marked products~\cite{perrin-pin86,piwe97}.
++
+ For example, \(A^*a_1A^*\cdots a_kA^*\) consists of the words
+ from which we can obtain \(a_1\cdots a_k\) by deleting zero or more
+ letters. We call \(a_1\cdots a_k\) a \emph{scattered subword}
+@@ -412,9 +414,9 @@
+ morphisms by their letter images.
+ 
+ \begin{theorem}\label{thm:main}
+-Given a block count \(j>0\) and a surjective morphism
++Given a level \(j>0\) and a surjective morphism
+ \(\mu\colon A^*\to M\), take \(\cV=\cV_j\) from \eqref{eq:hierarchy} and
+-\(\cW=\pol(\cV)=\cP_j=\Sigma_j[<]\). We can compute the table
++\(\cW=\pol(\cV)=\cP_j\). We can compute the table
+ \(\cT\) and construct a correct
+ stable expansion. We obtain a finite family of languages in \(\cP_j\)
+ whose unions of intersections separate all \(\cP_j\)_separable
+@@ -503,9 +505,10 @@
+ Their respective bases on \(A^*\) are \(\{\emptyset,A^*\}\) and
+ \(\{\emptyset,\{\eps\},A^+,A^*\}\), where \(A^+=A^*\setminus\{\eps\}\).
+ 
+-In the Straubing--Th\'erien hierarchy the \(j\)_block class \(\cP_j\) is level \(j-1/2\)
+-(\Cref{sec:prelims}). Thus the result at level \(5/2\) gives
+-the separation result for three blocks mentioned above.
++In the Straubing--Th\'erien hierarchy \(\cP_j\) is level \(j-1/2\)
++(\Cref{sec:prelims}). Thus levels \(5/2\) and \(3/2\) give
++separation in \(\cP_3\) and, by complementation, in \(\cV_3\).
++This gives the result for three blocks mentioned above.
+ Our procedure decides separation for every \(j>0\).
+ 
+ \section{Preliminaries}\label{sec:prelims}
+@@ -1582,7 +1585,7 @@
+ 
+ A least image need not come from a least language. In
+ the example of length modulo four (\Cref{ex:cyclic}), every
+-superset of \(\mu^{-1}(1)\) in the two-block class \(\cP_2\)
++superset of \(\mu^{-1}(1)\) in \(\cP_2\)
+ is cofinite and has full image. It can lose another word
+ outside \(\mu^{-1}(1)\), since every cofinite language is a
+ union of a length threshold and finitely many singletons.
+@@ -1838,7 +1841,7 @@
+ Suppose \(R=[B]\) is generated by the relation \(B\).
+ If we know the full support at each
+ generator, \Cref{lem:support} gives it at every finite product.
+-What happens at a limit? With the two-block class \(\cP_2\) and length
++What happens at a limit? With \(\cW=\cP_2\) and length
+ recorded modulo four in \(M=\{1,g,g^2,g^3\}\) (\Cref{ex:cyclic}), the words
+ \(a^{n!}\) eventually have full support \(\{1\}\), while their
+ limit \(a^\omega\) has full support \(M\). Taking limits of the
+@@ -2514,7 +2517,7 @@
+ 
+ \subsection{When can we stop refining?}
+ 
+-Fix the block count \(j>0\) and the input recognizer
++Fix the level \(j>0\) and the input recognizer
+ \(\mu\colon A^*\to M\). We seek separators in
+ \(\cW=\cP_j=\pol(\cV)\) for \(\cV=\cV_j\).
+ As in \Cref{sec:forest}, let \(\tau\) record membership in
+@@ -2664,41 +2667,58 @@
+ 
+ \subsection{Quantifier alternation on words}
+ 
+-To apply \Cref{thm:main} to \(\Sigma_i[<]\), we translate the
+-leading existential block into marks. Marking two adjacent
+-positions leaves an empty interval, so the
+-translation must also work on \(\eps\). Recall that \(\Sigma_i[<]\)
+-allows finite disjunctions of sentences with \(i\) possibly
+-empty alternating blocks starting existentially. Write \(\Pi_i[<]\) for the
+-class of complements of languages in \(\Sigma_i[<]\), and put
+-\({\Pi_0[<]}={\Sigma_0[<]}=\{\emptyset,A^*\}\).
+-
+-\begin{proposition}[{\cite{perrin-pin86,piwe97}}]\label{prop:logic}
+-For \(i>0\), \(\Sigma_i[<]=\pol(\Pi_{i-1}[<])\).
++Recall that a \(\Sigma_i[<]\) sentence has a prefix of \(i\)
++alternating, possibly empty blocks starting existentially.
++To apply \Cref{thm:main}, we translate the leading block into
++marks. If the sentence holds on \(\eps\), this block must
++be empty. This determines whether to use the polynomial
++closure \(\cP_i\) or its base \(\cV_i\) in \eqref{eq:hierarchy}.
++
++\begin{proposition}\label{prop:logic}
++For \(i>0\) and \(L\subseteq A^*\),
++\[
++ L\in\Sigma_i[<]\quad\Longleftrightarrow\quad
++ \begin{cases}
++ L\in\cP_i & \text{if }\eps\notin L,\\
++ L\in\cV_i & \text{if }\eps\in L.
++ \end{cases}
++\]
+ \end{proposition}
+ \begin{proof}
+-We can use formulas in negation normal form with positive Boolean
+-connectives, allowing the indicated blocks along each branch.
+-On nonempty domains this gives the prefix convention by renaming
+-bound variables apart, padding with vacuous quantifiers and merging
+-blocks of the same type across Boolean connectives.
+-At level one an existential sentence true on the empty word is true
+-everywhere, by preservation under extension. At level two and higher
+-we can add the empty word by a universal sentence, or exclude it
+-by an existential guard. This gives exactly the finite-union
+-convention of the introduction, and its dual by complementation.
+-
+-For a marked product choose the marked positions existentially,
+-specify their order and letters, and relativize the \(\Pi_{i-1}[<]\)
+-sentences to the intervening intervals. The guards use only order.
+-Taking finite disjunctions gives one inclusion.
+-
+-Conversely take a prefix sentence and fix the equality and order
+-type of the leading existential tuple and the letters at its distinct
+-positions. These positions split the word into an ordered sum of
+-intervals and the marked singleton positions. The remaining \(\Pi_{i-1}[<]\) formula
+-is a positive Boolean combination of formulas of the same fragment
+-on the individual components, with the tuple fixed.
++Two adjacent marks leave an empty interval even in a nonempty
++word. We therefore translate marked products before moving
++quantifiers to the front. We first show by induction on \(i\)
++that \(\cP_i\) consists exactly of the languages defined by
++sentences in negation normal form in which the quantifiers
++on each path from the root to a leaf fit the \(i\) indicated
++blocks. Different branches may use different numbers of
++quantifiers in a block.
++Negation exchanges the two quantifier types, so the dual pattern
++of \(i-1\) blocks starting universally gives \(\cV_i\) by
++induction. For \(i=1\) this just says that quantifier-free
++sentences define \(\emptyset\) and \(A^*\).
++
++For a marked product with factors in \(\cV_i\), choose the
++marked positions existentially, specify their order and letters,
++and restrict the quantifiers of each factor sentence to its
++interval. The guards use only order. Taking disjunctions gives
++all of \(\cP_i\).
++
++Conversely, collect the existential quantifiers preceding the
++first universal quantifier on each branch. This gives a
++disjunction of formulas \(\exists\bar x\,\psi\) with \(\psi\)
++following the dual pattern of \(i-1\) blocks. Indeed, start
++with empty tuples at literals, truth constants and universal quantifiers.
++Distribute existential quantifiers over disjunctions. At a
++conjunction take all pairs of disjuncts and concatenate their
++tuples after renaming bound variables apart. These operations
++are valid even on the empty word.
++
++Fix the equality and order type of \(\bar x\) and the letters
++at its distinct positions. These positions split the word into
++intervals and marked singletons. With the tuple fixed, \(\psi\)
++is a positive Boolean combination of formulas with the same
++dual pattern on the individual components.
+ 
+ To see this, assign each free variable to a component and induct on
+ the formula. Atoms within a component stay there and comparisons
+@@ -2712,25 +2732,55 @@
+ normal form and the local constant false for a missing disjunct.
+ These operations preserve the allowed blocks on each branch.
+ 
+-The formulas on singleton marks now have fixed truth values. Disjunctive
+-normal form gives a finite union of marked products. Each
+-factor language is an intersection of \(\Pi_{i-1}[<]\) languages. Take the
+-union over all types and letters, allowing zero marks if the leading
+-tuple is empty. This proves the converse.
++The formulas on singleton marks now have fixed truth values.
++On each interval we have sentences defining languages in
++\(\cV_i\). Disjunctive normal form gives marked products,
++since \(\cV_i\) is closed under intersection. Taking the union
++over all disjuncts, types and letters, with zero marks for an
++empty tuple, gives a language in \(\cP_i\).
++
++We can now put the sentence for the whole word in prefix form
++on nonempty words. Rename bound variables apart and merge
++corresponding blocks across conjunctions and disjunctions
++in order of their position in the prefix, allowing empty blocks.
++Moving a quantifier past an
++independent operand is valid here since the domain is nonempty.
++If \(L\in\cP_i\) omits \(\eps\), prepend a fresh existential
++quantifier in the first block to reject \(\eps\). Conversely
++every \(\Sigma_i[<]\) prefix already satisfies the branch condition.
++
++If \(\eps\in L\) and \(i>1\), a defining \(\Sigma_i[<]\)
++sentence has empty first block. Negating it gives a
++\(\Sigma_{i-1}[<]\) sentence for the complement, which omits
++\(\eps\). By the case just proved this complement belongs to
++\(\cP_{i-1}\). Conversely, if \(L\in\cV_i\) contains \(\eps\),
++negate the resulting prefix for its complement and use an
++empty first block. For \(i=1\) only \(A^*\) contains \(\eps\)
++in either class.
+ \end{proof}
+ 
+ \begin{proof}[Proof of \Cref{thm:logic}]
+-By \Cref{prop:logic} and the definition of the levels
+-\(\cP_j\) in \eqref{eq:hierarchy}, induction on the number of
+-blocks \(j\) gives \(\cP_j=\Sigma_j[<]\). Join the
+-recognizing morphisms of the two input automata and restrict
+-to the image. For this recognizer \(\mu\), write the first
+-language as \(X=\mu^{-1}(F)\). With the morphism \(q\)
+-returned by Algorithm~\ref{alg:expansion}, form the candidate
+-\(U_F=q^{-1}(\upset q(X))\). By \Cref{prop:least}, separation
+-is possible exactly when \(U_F\) is disjoint from the second
+-language, in which case \(U_F\) separates them. For membership
+-use the complement of \(X\) as second language.
++Join the recognizing morphisms of the input automata for
++\(X,Y\) and restrict to the image. At any level \(i>0\),
++Algorithm~\ref{alg:expansion} and \Cref{prop:least} decide
++\(\cP_i\)_separation and give a separator whenever one exists.
++To obtain its expression in \eqref{eq:hierarchy}, enumerate
++the expressions at level \(i\) until one gives an equivalent
++automaton.
++
++For \(j\) blocks, suppose first that \(\eps\notin X\).
++Every \(\Sigma_j[<]\) separator belongs to \(\cP_j\) by
++\Cref{prop:logic}, since \(\cV_j\subseteq\cP_j\).
++Conversely remove \(\eps\) from a \(\cP_j\) separator.
++It still separates \(X\) from \(Y\) and belongs to \(\cP_j\),
++since \(A^+=\bigcup_{a\in A}A^*aA^*\) belongs to \(\cP_j\).
++Thus \Cref{prop:logic} gives a \(\Sigma_j[<]\) separator.
++
++If \(\eps\in X\), \Cref{prop:logic} asks for a separator in
++\(\cV_j\). For \(j>1\) separate \(Y\) from \(X\) in \(\cP_{j-1}\)
++and complement the separator. For \(j=1\) the only candidate
++is \(A^*\). In each case the translation in \Cref{prop:logic}
++gives a single sentence. For membership take \(Y=A^*\setminus X\).
+ \end{proof}
+ 
+ 
+@@ -3151,8 +3201,8 @@
+ exactly the sets possible for each pair of images under
+ the input morphism \(\mu\) and any fixed finite morphism \(\beta\)
+ once the refinement is fine enough. Neither assertion by itself tells us
+-when to stop refining. In the logical hierarchy above level
+-one the comparison for a
++when to stop refining. Above level one in \eqref{eq:hierarchy}
++the comparison for a
+ strict insertion can be reversed while keeping all the values
+ needed at the same word. This gives a stopping criterion without
+ computing directed pairs on arbitrary refinements.

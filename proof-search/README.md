@@ -1,5 +1,12 @@
 # Proof search
 
+For new research, read the [proof-search guidelines](../CHARLES.md).
+The [mathematical skeleton](stability-skeleton.md) develops a new
+organization around the least stable relation at a word and the least
+stable expansion on a finite refinement. It separates the finite forest
+argument from the algebraic bound on rounds. The [skeleton audit](stability-skeleton-audit.md)
+records the checks and a finite example distinguishing the least objects.
+
 Start with [A stable quotient for polynomial closure](insertion-quotient-proof.md)
 ([PDF](insertion-quotient-proof.pdf)). The pointwise theorem (3) gives
 completeness for any stable expansion. The number of rounds is bounded

@@ -1,0 +1,404 @@
+--- a/main.tex
++++ b/main.tex
+@@ -64,8 +64,8 @@
+ belong to prescribed languages. At level one these languages
+ are either empty or universal. At higher levels they are
+ complements of languages at the preceding level.
+-Suppose \(hh=h\) and every such prescribed language containing
+-\(h\) also contains \(z\). Then every language at the new
++Suppose \(hh=h\) and \(z\) belongs to every language allowed
++for these factors that contains \(h\). Then every language at the new
+ level containing \(h\) contains \(hzh\). We may even replace
+ the two outside copies independently by words belonging to
+ all languages at the new level that contain \(h\).
+@@ -439,8 +439,8 @@
+ the family obtained at the word in that same round
+ (\Cref{sec:convergence}).
+ To pass to one set per state in \Cref{thm:finite}, we record
+-membership in languages of \(\cW\) whose images are the full supports of their
+-sources (\Cref{sec:expansions}).
++membership in finitely many languages \(L_h\in\cW\) with
++\(h\in L_h\) and \(\mu(L_h)=D(h)\) (\Cref{sec:expansions}).
+ 
+ To find when to stop refining, we check whether the insertions
+ made at finite states can be justified at words. For instance,
+@@ -689,8 +689,9 @@
+ \end{proof}
+ 
+ Return to the surjective recognizer \(\mu\colon A^*\to M\) and
+-\(\cW=\pol(\cV)\). Can we cover the preimage of \(s\) by
+-languages in \(\cW\), each missing the preimage of some \(m\in F\)?
++\(\cW=\pol(\cV)\). For \(s\in M\) and \(F\subseteq M\), can we
++cover \(\mu^{-1}(s)\) by finitely many languages in \(\cW\),
++each disjoint from \(\mu^{-1}(m)\) for some \(m\in F\)?
+ If \((s,F)\) belongs to the table \(\cT\) of entries having
+ a common source, any finite cover of \(\mu^{-1}(s)\) by languages in \(\cW\) also covers
+ its closure, so one member contains the common source. It
+@@ -1032,7 +1033,7 @@
+ one child. Mark one such interval in each full block and
+ record the idempotent product of its bounds.
+ 
+-Let \(F\) be the product recorded in the first full block.
++While a full block remains, let \(F\) be the product recorded in the first one.
+ Take this block and the last full block with the same product \(F\).
+ If they coincide, concatenate the languages of that block.
+ Otherwise keep the prefix of the first block before its marked
+@@ -1215,7 +1216,8 @@
+ case include in each join the morphism \(\tau_k\) recording membership
+ in the corresponding family and its quotients. Such families
+ exist since there are only countably many regular languages.
+-Both the finite morphisms and the languages must be exhausted.
++In the relaxed case we must exhaust both the finite morphisms
++and the languages in \(\cV\).
+ 
+ Write \(R_{n,k}\) for the pullback to words of the finite
+ relation after \(n\) rounds. Thus for a profinite word \(u\)
+@@ -1489,9 +1491,9 @@
+ We have just proved that such a \(q\) exists, by taking the
+ trivial morphism \(\beta\) in the proof of \Cref{thm:finite}.
+ To separate \(X=\mu^{-1}(F)\), \(F\subseteq M\), from as
+-many recognized languages as possible, consider all unions
+-of intersections from this family containing \(X\). Each
+-contains every \(v\) with \(q(w)\leq q(v)\) for some \(w\in X\).
++many recognized languages as possible, consider a union of
++intersections of languages from this family. If it contains
++\(X\), it contains every \(v\) with \(q(w)\leq q(v)\) for some \(w\in X\).
+ We therefore take
+ \[
+  U_F=q^{-1}(\upset q(X))
+@@ -1705,10 +1707,10 @@
+ From right to left we may multiply values at \(u,v\) to get a
+ value at \(uv\). From left to right, for \emph{each} factorization \(uv\)
+ every \(m\in S(uv)\) lies below a product \(m_1m_2\) with
+-\(m_1\in S(u)\) and \(m_2\in S(v)\). We call this last property
+-\emph{admitting cuts}. Products alone give only the other
+-inclusion. We shall prove in \Cref{lem:split} that the
+-relations obtained by rounds also admit cuts.
++\(m_1\in S(u)\) and \(m_2\in S(v)\). Closure under products
++alone gives only the first inclusion. We shall prove in
++\Cref{lem:split} that the relations obtained by rounds also
++have this factorization property.
+ Our first example is the graph
+ \(S(u)=\{\hat\mu(u)\}\) of the input recognizer on \(H=M\)
+ ordered by equality. In general \(S(\eps)\) may contain more
+@@ -1719,7 +1721,8 @@
+ \[
+  \suppW(u)=\bigcup_{u\leq_{\cW}v}S(v).
+ \]
+-Both sets belong to \(E\).
++For any \(U\subseteq K\), both \(S[U]\) and \(\suppW(u)\) are
++downsets of \(H\), since each is a union of downsets.
+ 
+ \begin{lemma}\label{lem:support}
+ For \(U,V\subseteq K\) and \(u,v\in K\) we have
+@@ -1768,9 +1771,10 @@
+ \(R\) and \(S\), we get precisely the values with source \(u\)
+ in \eqref{eq:source}. In general \(F\) can be any downset contained
+ in the support. By \Cref{lem:support}
+-the resulting relation is closed and inherits the unit, products and
+-cuts whenever present in \(R\). For cuts, split the value \(l\)
+-in \(R\) and use the full supports on both factors.
++the resulting relation is closed and inherits the unit, closure
++under products and the factorization property whenever present
++in \(R\). For the latter, split the value \(l\) in \(R\) and use
++the full supports on both factors.
+ 
+ \subsection{One round of insertions}
+ 
+@@ -1816,7 +1820,7 @@
+ \(\Phi(Q,S)\), by the preceding argument and \Cref{lem:support}
+ for products, weakening and limits. Any other sound set coordinates in \(l\)
+ stay sound, since the rule leaves them unchanged before weakening.
+-This reasoning needs no cuts in \(Q\).
++This reasoning does not require the factorization property for \(Q\).
+ 
+ \begin{lemma}\label{lem:combine-values}
+ Every nonempty product of updates \(t[J]\) of a fixed idempotent
+@@ -1854,8 +1858,8 @@
+ 
+ \begin{theorem}\label{thm:parameter}
+ Let \(B\) be a relation on a finite ordered monoid \(L\)
+-with \(1\in B(\eps)\), and let \(S\) on \(H\) contain the unit at \(\eps\)
+-and admit products and cuts as in \eqref{eq:cuts}. Use the depth \(d\) of \Cref{sec:convergence}
++with \(1\in B(\eps)\), and let \(S\) on \(H\) satisfy
++\eqref{eq:cuts}. Use the depth \(d\) of \Cref{sec:convergence}
+ on the downset monoid \(E=\cD(H)\), with maximum \(b=b(E)\).
+ For \(\cW=\pol(\cV)\), start with
+ \[
+@@ -1876,7 +1880,7 @@
+ The last hypothesis only asks that we eventually supply the
+ full supports of the \emph{generators}. For \(B\) concentrated
+ on letters and \(\eps\), we shall verify it directly. There is
+-no assumption that \(B\) admits cuts.
++no assumption that \(B\) has the factorization property.
+ 
+ \begin{proof}
+ The specified initial relation satisfies the more general
+@@ -1931,7 +1935,7 @@
+ witnesses, \(m\in S(z_k)\) implies \(m\in S(z)\) by closedness.
+ The projection argument for products is unchanged, since
+ the value monoid \(L\times E\) is finite and weakening is compatible with
+-products. Consequently for each \(n\)
++products. Hence for each~\(n\)
+ \[
+                   Q_n(u)=\bigcap_\lambda Q_n^\lambda(\hat\lambda(u)).
+ \]
+@@ -1962,8 +1966,7 @@
+            (l,\suppW(v))\in Q_b(v)\subseteq Q_b^\lambda(x)
+ \]
+ by the hypothesis on the generators. Take a finite subcover
+-for each \((x,l)\). This supplies the initial lists, now for
+-all pairs in \(B\).
++for each \((x,l)\). These lists cover the generators.
+ 
+ \mypar{Covering products and limits}
+ Concatenation multiplies the bounds by \Cref{lem:support}.
+@@ -2059,8 +2062,8 @@
+ 
+ We want to use any such relation as the second argument in
+ \Cref{def:collect}. The crucial property to verify is that
+-every value at a product of words can be split at the prescribed
+-cut of that product.
++every value at a word can be split along any prescribed
++factorization of that word.
+ 
+ \begin{lemma}\label{lem:split}
+ Every relation obtained in this way satisfies \eqref{eq:cuts}.
+@@ -2070,8 +2073,8 @@
+ downsets. Suppose \(R=\Phi_i(Q,S)\) with \eqref{eq:cuts} true
+ for \(Q,S\). The unit and products are included by construction.
+ 
+-First observe that a cut of a product of \(n>0\) words falls
+-in one of the factors. More precisely, if \(u_1\cdots u_n=vz\)
++First we show that splitting a product of \(n>0\) words into
++two amounts to splitting one of the factors. If \(u_1\cdots u_n=vz\)
+ for profinite words, then for some index \(j\) and profinite words \(x,y\in K\),
+ \[
+  u_j=xy,\quad v=u_1\cdots u_{j-1}x,\quad
+@@ -2082,15 +2085,15 @@
+ clopen and intersect at \(vz\), so their intersection contains a
+ finite word. Its two factorizations are ordinary factorizations
+ and the assertion holds for them. Let \(k\) tend to infinity and
+-take a subsequence with \(j\) fixed and the two parts of the cut
+-factor converging. Their limits give the assertion.
++take a subsequence with \(j\) fixed and the two parts of
++the \(j\)th factor converging. Their limits give the assertion.
+ 
+-We first cut a generator of \(R\). A pair in \(Q\) admits cuts
+-by induction. For an insertion \(r=g_m(t)\) with middle
++Consider a generator of \(R\). For a pair in \(Q\) the
++factorization property holds by induction. For an insertion \(r=g_m(t)\) with middle
+ value \(m\) and \(t=t^2\in Q(h)\) at an idempotent word \(h\),
+ we have \(tr=rt=r\)
+ as in the proof of \Cref{lem:combine-values}. Compare the given
+-cut \(h=uv\) with \(h=hh\). If \(h=uz\)
++factorization \(h=uv\) with \(h=hh\). If \(h=uz\)
+ and \(v=zh\), split \(t\leq st'\) with \(s\in Q(u),t'\in Q(z)\).
+ Leave the update on the intact copy of \(h\). Then
+ \[
+@@ -2100,19 +2103,19 @@
+ and use \(r=rt\leq(rt')s\). If we weaken \(r\) to \(r_0\leq r\),
+ keep the same two factors. Their product still dominates \(r_0\).
+ 
+-Now cut any nonempty finite product of generators. Cut the
++Now consider a nonempty finite product of generators. Split the
+ indicated factor as above and multiply the two resulting values
+ on the left and right by the values of the preceding and following
+ factors, respectively. This gives the required bound on the product
+ value and all its weakenings. The empty product admits only the
+-cut \(\eps=\eps\eps\).
++factorization \(\eps=\eps\eps\).
+ 
+ Finally let \(r\in R(uv)\). Prescribe successively more coordinates
+ of \(u,v\). Each product of the two preimages is a neighborhood of
+ \(uv\). By the definition of closed generation there is a product
+ of finitely many generating pairs whose word lies in this
+-neighborhood and whose value dominates \(r\). Cut the word in
+-the prescribed preimages. The two values obtained can be taken constant along a
++neighborhood and whose value dominates \(r\). Factor the word
++according to the two prescribed preimages. The two values obtained can be taken constant along a
+ subsequence. By closedness they lie in \(R(u),R(v)\), respectively,
+ and their product still dominates~\(r\).
+ \end{proof}
+@@ -2212,15 +2215,15 @@
+ at every \(u\). It remains to supply the full supports on \(B\)
+ by the last round.
+ 
+-By \Cref{lem:letter-support} the unit has its full support by
+-the last round, since that round is stable under insertion by
+-the bound argument of \Cref{thm:parameter}. This also covers
+-\(b=0\). For a letter \(a\), multiply the initial value
++Let \(Q_b\) be the relation obtained after the \(b\) rounds
++on the new coordinate. The bound in the proof of
++\Cref{thm:parameter} makes \(Q_b\) stable under insertion, even
++for \(b=0\). Thus \Cref{lem:letter-support} gives the full support
++of the empty word at the unit. For a letter \(a\), multiply the initial value
+ \((\alpha(a),\downset\tau(a))\) by the enlarged unit value
+ on both sides. By \Cref{lem:letter,lem:letter-support} this
+ gives exactly \((\alpha(a),D_{\cP_k}^T(a))\). Weakening gives
+-the required inclusion \(B^T\subseteq Q_b\), where \(Q_b\)
+-denotes these \(b\) rounds on the new coordinate. This proves
++the required inclusion \(B^T\subseteq Q_b\). This proves
+ \eqref{eq:start}.
+ 
+ For \eqref{eq:old}, we first check that collecting commutes
+@@ -2291,7 +2294,7 @@
+ 
+ \subsection{A comparison for one round}
+ 
+-To compute \(\Phi_i(Q,S)[K]\) after one more round
++To compute \((\Phi_i(Q,S))[K]\) after one more round
+ we need the new generators. For an idempotent value \(t=(l,F)\)
+ of the monoid of \(Q\) and a middle value \(m\) of the monoid
+ of \(S\), consider a strict update
+@@ -2322,9 +2325,9 @@
+ \]
+ replace the two outside factors by words above them under
+ \(\leq_{\cW}\) realizing any two prescribed values of \(F\),
+-using soundness. Replace the middle \(h\) by \(z\). Each
+-replacement increases the factor under \(\leq_{\cV}\), since
+-\(\cV\subseteq\cW\). Thus the resulting word \(v\) satisfies
++using soundness. Replace the middle \(h\) by \(z\). Since
++\(\cV\subseteq\cW\), each original factor lies below its
++replacement under \(\leq_{\cV}\). Thus the resulting word \(v\) satisfies
+ \(u\leq_{\cV}v\). By multiplication in \(S\) and weakening,
+ each value of \(J=F(\downset m)F\) belongs to \(S(v)\) for
+ some such \(v\). We need not realize \(m\) itself above \(u\).
+@@ -2552,8 +2555,8 @@
+ \Cref{lem:convergence}, all checks eventually pass.
+ \end{lemma}
+ \begin{proof}
+-The initial sets have the assertion, using any representative
+-of \(x\). The assertion is preserved by products and weakening,
++Any representative of \(x\) is a source of image \(p(x)\)
++for \(\{p(x)\}\). The assertion is preserved by products and weakening,
+ since we can multiply the sources and the words above them.
+ For each strict insertion in \eqref{eq:check},
+ \Cref{lem:power} gives the enlarged value
+@@ -2578,10 +2581,8 @@
+ 
+ At the first successful stage, let \(\cL\) consist of the
+ languages of the cover and their two-sided quotients.
+-Return the morphism \(q(w)=\{L\in\cL\mid w\in L\}\) and
+-the expansion \(\rho_q\) of \eqref{eq:rho} on \((\mu,q)\).
+-Thus at each state we allow the images of all words belonging
+-to every language in its second coordinate.
++Let \(q\) record membership in \(\cL\). We return \(\cL\),
++\(q\) and the expansion \(\rho_q\) of \eqref{eq:rho} on \((\mu,q)\).
+ 
+ \begin{algorithm}
+ \caption{Finding one expansion for all pairs}\label{alg:expansion}
+@@ -2600,7 +2601,7 @@
+   \EndIf
+   \State Form the list for the relaxed comparison in \Cref{lem:forest}
+   \State Adjoin all two-sided quotients to obtain \(\cL\)
+-  \State Compute \(q(w)=\{L\in\cL\mid w\in L\}\)
++  \State Construct \(q\colon w\mapsto\{L\in\cL\mid w\in L\}\)
+   \State \Return \((\mu,q)\), its projection to \(M\), expansion \(\rho_q\) of \eqref{eq:rho}, \(\cL\) and \(q\)
+ \EndFor
+ \end{algorithmic}
+@@ -2865,7 +2866,8 @@
+ Consequently separation and membership are decidable for \(\cP_j\).
+ \end{theorem}
+ 
+-For the finite enrichment in \Cref{thm:base} take for \(\delta\)
++When \(\cC\) is generated by \(\cG\) and the finite lattice
++of \Cref{thm:base}, take for \(\delta\)
+ the morphism recording membership in the languages of the
+ finite lattice, ordered by inclusion. On words agreeing with
+ \(\eps\) on \(\cG\), only the languages of the finite
+@@ -2895,8 +2897,8 @@
+ \(\alpha(w)=\alpha(w')\). Hence \(\alpha\) factors through
+ \(\sigma\), and the given language is a union of preimages
+ \(\sigma^{-1}(g)\). Enumerate automata and use this procedure to retain
+-those recognizing languages of \(\cG\). For the finite enrichment
+-also include the given automata and take finite unions and
++those recognizing languages of \(\cG\). If the base also
++uses a finite lattice, include its automata and take finite unions and
+ intersections. From an enumeration for \(\cC\), the operations
+ defining the successive levels now enumerate automata for their
+ languages.
+@@ -3016,20 +3018,20 @@
+ Use an automaton whose states are the elements of the finite
+ ordered monoid \(L\) of values of \(R\), starting at \(1\).
+ For \(B_r\) accept at every state \(s\) with \(r\leq s\).
+-An edge specified by a value \(v\) multiplies every state
+-on the right by \(v\).
++For each value \(v\) and label \(c\in A\cup\{\eps\}\)
++specified below, include the transitions \(s\xrightarrow{c}sv\)
++for all \(s\in L\).
+ \begin{compactitem}
+-\item For the starting morphism \(\alpha\) use the value
+-\(\alpha(a)\) on an edge reading \(a\), for each \(a\in A\).
+-\item For a round \(\Phi_i(Q,S)\) keep all the previous edges.
++\item For the starting morphism \(\alpha\) use \(v=\alpha(a)\)
++and \(c=a\) for each letter \(a\in A\).
++\item For a round \(\Phi_i(Q,S)\) keep all previous transitions.
+ For every idempotent \(t\) and middle value \(m\) giving
+ a strict update \(g_m(t)>t\) for which
+-\eqref{eq:groupcomparison} holds, add an edge of value \(g_m(t)\)
+-reading \(\eps\).
++\eqref{eq:groupcomparison} holds, use \(v=g_m(t)\) and \(c=\eps\).
+ \end{compactitem}
+ 
+ The recursive calls terminate by \Cref{lem:termination}.
+-Indeed computing the previous edges is a call on the prefix.
++Indeed computing the previous transitions is a call on the prefix.
+ Attaching \(\delta\) leaves each list unchanged after erasing
+ the morphisms and coordinate names. Thus the level-one calls
+ use just the prefix and the second argument. At higher levels
+@@ -3041,11 +3043,11 @@
+ 
+ Fix the syntactic morphism \(\sigma\) of a language in the
+ group class \(\cG\).
+-Give each letter edge the extra value \(\sigma(a)\) and each
+-empty edge the extra value \(1\). The product of the extra
++Give each transition reading \(a\) the extra value \(\sigma(a)\)
++and each \(\eps\)_transition the extra value \(1\). The product of the extra
+ values on a path is exactly the \(\sigma\)_image of its input.
+ Hence the pairs \((r,g)\) with \(g\in\sigma(B_r)\) are precisely
+-the products of edge values with their extra coordinates,
++the products of transition values with their extra coordinates,
+ including the empty product, followed by weakening in \(L\).
+ By compatibility, allowing intermediate weakenings gives the
+ same pairs.
+@@ -3053,15 +3055,15 @@
+ Initially this is the image of \(\Init(\alpha)\) under the
+ morphism \(\sigma\), since the letter products give all
+ word images and limits add no finite pair. At a round, by
+-induction the old paths give all occurrences of \(Q\) with
+-their \(\sigma\)_images, and the recursive answers decide
++induction the old paths give exactly the pairs
++\((t,\hat\sigma(u))\) with \(t\in Q(u)\), and the recursive answers decide
+ \eqref{eq:groupcomparison} by the two cases just proved.
+ For a witness \(h\) in \eqref{eq:groupcomparison}, the new
+-edge therefore has its value realized at \(h^\omega\)
++\(\eps\)_transition therefore has its value realized at \(h^\omega\)
+ by \Cref{lem:power}, with \(\hat\sigma(h^\omega)=1\).
+ Conversely every generating insertion has a qualifying comparison
+ and source of \(\sigma\)_image \(1\) by idempotence.
+-Products of old paths and new edges followed by weakening
++Products of old paths and new transitions followed by weakening
+ therefore give exactly the image after the round, again since
+ limits add no finite pair. This proves \eqref{eq:trace}.
+ \end{proof}
+@@ -3094,7 +3096,7 @@
+ For \(\cG=\cC=\{\emptyset,A^*\}\) take \(\delta\) trivial.
+ Then \(\{\eps\}\) fails to be \(\cG\)_separable from a language
+ exactly when that language is nonempty. Both comparisons reduce
+-to the table lookups of \Cref{sec:eval}.
++to the membership conditions of \Cref{sec:eval}.
+ 
+ \subsection{Why the first alternation needs the base comparison}
+ 
+@@ -3168,8 +3170,8 @@
+ At level \(j\), let \(q\) be the morphism constructed
+ for \(\mu\colon A^*\to M\). For any \(F\subseteq M\) the candidate
+ \({U_F=q^{-1}(\upset q(\mu^{-1}(F)))}\) is the union of the
+-\(U_{\{s\}}\) for \(s\in F\). We can thus retain just \(|M|\)
+-languages. Recognizing them simultaneously may still require
++\(U_{\{s\}}\) for \(s\in F\). For separation we can thus retain
++at most \(|M|\) languages. Recognizing them simultaneously may still require
+ a large monoid. For a finite family in \(\cP_j\) closed
+ under word quotients, how small can the image of the morphism
+ \(q\) recording membership in the family be if \(q^{-1}(\upset q(X))\)

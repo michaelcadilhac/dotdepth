@@ -1,0 +1,584 @@
+--- a/main.tex
++++ b/main.tex
+@@ -142,11 +142,11 @@
+ languages matters. Taking \(Y=A^+\setminus X\) gives the
+ membership problem for \(\cW\).
+ 
+-For \(j>0\), a \(\Sigma_j[<]\) sentence has \(j\) alternating
+-blocks of quantifiers starting with an existential block, followed
+-by a quantifier-free formula. We allow empty blocks and the truth
+-constants. A language belongs to \(\Sigma_j[<]\) if it is defined
+-on \(A^+\) by one such sentence.
++For \(j>0\), a \(\Sigma_j[<]\) sentence is in prenex form with
++\(j\) alternating blocks of quantifiers starting with an existential
++block, followed by a quantifier-free formula. We allow empty blocks and the truth
++constants. We also write \(\Sigma_j[<]\) for the languages
++on \(A^+\) defined by one such sentence.
+ 
+ For three blocks, decidability of separation follows from a
+ result of Place~\cite[Thm.~3.7 and Cors.~3.9, 3.11]{Place18}.
+@@ -157,8 +157,8 @@
+ \(\Sigma_j[<]\), and construct a separating sentence whenever one exists.
+ \end{theorem}
+ 
+-Separation by \(\Sigma_j[<]\) sentences on \(A^*\) reduces
+-to the case of nonempty words (\Cref{rem:empty-word}).
++Separation by one prenex \(\Sigma_j[<]\) sentence on \(A^*\)
++reduces to the case of nonempty words (\Cref{rem:empty-word}).
+ 
+ \mypar{Adding a block of quantifiers}
+ An existential block chooses positions in a word. Mark the
+@@ -179,29 +179,30 @@
+ 
+ To alternate quantifier types we take the \emph{dual}
+ \(\Co\cW\) of a class \(\cW\), i.e., the class of complements
+-in \(A^*\) of its languages. Write \(\Sigma_i,\Pi_i\) for the
+-levels on \(A^*\). Starting with
+-\(\Sigma_0=\Pi_0=\{\emptyset,A^*\}\), put for \(i>0\)
++in \(A^*\) of its languages. Since the factors may be empty,
++we now work over \(A^*\). We keep the notation \(\Sigma_i[<]\)
++for the corresponding language classes. Starting with
++\(\Sigma_0[<]=\Pi_0[<]=\{\emptyset,A^*\}\), put for \(i>0\)
+ \begin{equation}\label{eq:hierarchy}
+- \Sigma_i=\pol(\Pi_{i-1}),\qquad \Pi_i=\Co\Sigma_i .
++ \Sigma_i[<]=\pol(\Pi_{i-1}[<]),\qquad \Pi_i[<]=\Co\Sigma_i[<] .
+ \end{equation}
+-The languages defined by \(\Sigma_i[<]\) sentences are exactly
+-the restrictions of languages in \(\Sigma_i\) to \(A^+\)
+-\cite{perrin-pin86,piwe97}. Thus for \(X,Y\subseteq A^+\)
+-we can solve the same separation problem in \(\Sigma_i\).
+-We give the translation in \Cref{sec:logic}.
++Restricting \(\Sigma_i[<]\) to \(A^+\) gives exactly the languages
++defined by one \(\Sigma_i[<]\) sentence~\cite{perrin-pin86,piwe97}.
++Thus for \(X,Y\subseteq A^+\) we can seek a separator on \(A^*\).
++We use the assumption that words are nonempty when passing
++to prenex form in \Cref{sec:logic}.
+ 
+ For example, \(A^*a_1A^*\cdots a_kA^*\) consists of the words
+ from which we can obtain \(a_1\cdots a_k\) by deleting zero or more
+ letters. We call \(a_1\cdots a_k\) a \emph{scattered subword}
+-of each such word. The class \(\Sigma_1\) consists of finite
++of each such word. The class \(\Sigma_1[<]\) consists of finite
+ unions of these languages.
+-Excluding every letter gives \(\{\eps\}\in\Pi_1\), so the
+-language \(A^*a\{\eps\}\) of our example belongs to \(\Sigma_2\).
++Excluding every letter gives \(\{\eps\}\in\Pi_1[<]\), so the
++language \(A^*a\{\eps\}\) of our example belongs to \(\Sigma_2[<]\).
+ 
+ \subsection{Which images can occur above the same word?}
+ 
+-We now work over \(A^*\) and study separation after one step
++We study separation after one step
+ \(\cW=\pol(\cV)\).
+ Suppose a factor \(xwy\) must belong to \(L\in\cV\).
+ For fixed \(x,y\) the word \(w\) must
+@@ -227,7 +228,7 @@
+ images \(s,m\) such that every language in \(\cW\) containing
+ the first also contains the second. This is why \(a\) and \(ab\) ruled out an existential
+ separator. Must two such words exist whenever separation fails?
+-In the unary alphabet, for instance, \(\Sigma_2\) can single out
++In the unary alphabet, for instance, \(\Sigma_2[<]\) can single out
+ each finite word, yet it cannot separate the words of length
+ divisible by four from all the others (\Cref{ex:cyclic}).
+ We recover the equivalence by allowing \emph{profinite words},
+@@ -273,7 +274,7 @@
+ \begin{example}\label{ex:aba}
+ Two pairs \((s,\{m\}),(s,\{m'\})\in\cT\) need not have
+ a common first witness.
+-Take \(\cW=\Sigma_1\) and \(A=\{a,b\}\).
++Take \(\cW=\Sigma_1[<]\) and \(A=\{a,b\}\).
+ Map every factor of \(aba\) or \(bab\) to itself and every other
+ word to \(0\). This gives a morphism into
+ \[
+@@ -285,11 +286,11 @@
+ Both \(aa\) and \(bb\) have image \(0\), whereas \(aba\) and \(bab\)
+ each have a singleton preimage.
+ 
+-On finite words, \(u\leq_{\Sigma_1}v\) means that \(u\) is
++On finite words, \(u\leq_{\Sigma_1[<]}v\) means that \(u\) is
+ a scattered subword of \(v\). Thus \(aa\) and \(bb\) are first
+ witnesses for \((0,\{aba\})\) and \((0,\{bab\})\), respectively.
+ Any word below \(aba\) or \(bab\) is finite. Indeed, the
+-language of words of length at least four belongs to \(\Sigma_1\)
++language of words of length at least four belongs to \(\Sigma_1[<]\)
+ and contains neither word. Its finite complement gains no
+ words on passing to limits. The common scattered subwords are
+ \[
+@@ -452,10 +453,10 @@
+ 
+ \begin{theorem}\label{thm:main}
+ Given a level \(j>0\) and a surjective morphism
+-\(\mu\colon A^*\to M\), take \(\cV=\Pi_{j-1}\) from \eqref{eq:hierarchy} and
+-\(\cW=\pol(\cV)=\Sigma_j\). We can compute the relation \(\cT\)
+-and construct a correct stable expansion and a finite family of languages in \(\Sigma_j\)
+-whose unions of intersections separate all \(\Sigma_j\)_separable
++\(\mu\colon A^*\to M\), take \(\cV=\Pi_{j-1}[<]\) from \eqref{eq:hierarchy} and
++\(\cW=\pol(\cV)=\Sigma_j[<]\). We can compute the relation \(\cT\)
++and construct a correct stable expansion and a finite family of languages in \(\Sigma_j[<]\)
++whose unions of intersections separate all \(\Sigma_j[<]\)_separable
+ pairs recognized by \(\mu\).
+ \end{theorem}
+ 
+@@ -490,12 +491,12 @@
+ \(e\in N\) with \(\eta(e)=s\).
+ We seek a word \(h\) of image \(s\) already carrying \(F\)
+ after a prescribed number of rounds, and a
+-middle word \(z\) of image \(m\) with \(h\leq_{\Pi_{i-1}}z\),
+-where \(\Pi_{i-1}\) is the class used to form the marked products
++middle word \(z\) of image \(m\) with \(h\leq_{\Pi_{i-1}[<]}z\),
++where \(\Pi_{i-1}[<]\) is the class used to form the marked products
+ at level \(i\). The word \(h\) need not be idempotent.
+ We obtain the enlarged set at an idempotent limit of powers
+ of \(h\), still of image \(s\) (\Cref{lem:power}).
+-When \(i>1\), taking complements gives \(z\leq_{\Sigma_{i-1}}h\).
++When \(i>1\), taking complements gives \(z\leq_{\Sigma_{i-1}[<]}h\).
+ The word \(h\) above \(z\) must carry
+ the entire set \(F\) and have the prescribed image. This leads
+ us to collect values of relations above a word, just as we
+@@ -518,7 +519,7 @@
+ each disjoint from at least one language on the list. For a
+ single language this is separation, by taking the union.
+ For the morphism \(\mu\) of \Cref{ex:aba}, the two languages
+-\(A^*aA^*aA^*\) and \(A^*bA^*bA^*\) in \(\Sigma_1\) cover
++\(A^*aA^*aA^*\) and \(A^*bA^*bA^*\) in \(\Sigma_1[<]\) cover
+ \(\mu^{-1}(0)\). Indeed a binary word with neither \(aa\) nor
+ \(bb\) as a scattered subword is a factor of \(aba\) or \(bab\).
+ The first language misses \(bab\) and the second misses \(aba\).
+@@ -537,7 +538,7 @@
+ Their respective bases on \(A^*\) are \(\{\emptyset,A^*\}\) and
+ \(\{\emptyset,\{\eps\},A^+,A^*\}\).
+ 
+-In the Straubing--Th\'erien hierarchy \(\Sigma_j\) is level \(j-1/2\)
++In the Straubing--Th\'erien hierarchy \(\Sigma_j[<]\) is level \(j-1/2\)
+ (\Cref{sec:prelims}). Thus the result at level \(5/2\) gives
+ the separation result for three blocks mentioned above.
+ Our procedure decides separation for every \(j>0\).
+@@ -633,14 +634,14 @@
+ \(\Bool\) before the next polynomial closure. Why do complements
+ suffice in \eqref{eq:hierarchy}? We have
+ \[
+- \pol(\Pi_i)=\pol(\Bool(\Sigma_i)).
++ \pol(\Pi_i[<])=\pol(\Bool(\Sigma_i[<])).
+ \]
+-Indeed \(\pol(\Pi_i)\) contains \(\Sigma_i\). For \(i=1\)
++Indeed \(\pol(\Pi_i[<])\) contains \(\Sigma_i[<]\). For \(i=1\)
+ it contains the two constants and their marked products.
+-Inductively \(\Sigma_i\) contains \(\Bool(\Sigma_{i-1})\),
+-hence so does \(\Pi_i\). Taking marked products then gives
+-\(\Sigma_i\subseteq\pol(\Pi_i)\). Thus the left side contains
+-both \(\Sigma_i\) and its complements, and hence the right side
++Inductively \(\Sigma_i[<]\) contains \(\Bool(\Sigma_{i-1}[<])\),
++hence so does \(\Pi_i[<]\). Taking marked products then gives
++\(\Sigma_i[<]\subseteq\pol(\Pi_i[<])\). Thus the left side contains
++both \(\Sigma_i[<]\) and its complements, and hence the right side
+ by \Cref{lem:pol}. The other inclusion is immediate.
+ 
+ \subsection{Profinite words and inequalities}\label{sec:prof}
+@@ -907,12 +908,12 @@
+ of \eqref{eq:bounds} can already be strict for scattered subwords.
+ 
+ \begin{example}\label{ex:aba-finite}
+-Let \(\cV=\{\emptyset,A^*\}\), so \(\cW=\Sigma_1\).
+-For \(w=a_1\cdots a_n\) put \(L_w=A^*a_1A^*\cdots a_nA^*\),
++Let \(\cV=\{\emptyset,A^*\}\), so \(\cW=\Sigma_1[<]\).
++For \(w=a_1\cdots a_n\) set \(L_w=A^*a_1A^*\cdots a_nA^*\),
+ with \(L_\eps=A^*\).
+-For every profinite word \(v\), we have \(w\leq_{\Sigma_1}v\)
++For every profinite word \(v\), we have \(w\leq_{\Sigma_1[<]}v\)
+ exactly when \(v\in L_w\). Indeed \(L_w\) is the least
+-language in \(\Sigma_1\) containing \(w\), since every scattered
++language in \(\Sigma_1[<]\) containing \(w\), since every scattered
+ subword of \(w\) is a scattered subword of every word of \(L_w\).
+ Hence the full support \(D(w)\) equals \(\mu(L_w)\) by density. We claim that on \emph{any} refinement
+ \[
+@@ -1433,12 +1434,12 @@
+ 
+ \begin{example}\label{ex:cyclic}
+ We show why no single refinement need give the full support
+-at every word. Take \(A=\{a\}\) and \(\cW=\Sigma_2=\pol(\Pi_1)\).
++at every word. Take \(A=\{a\}\) and \(\cW=\Sigma_2[<]=\pol(\Pi_1[<])\).
+ On this alphabet, having \(a^k\) as a scattered subword means
+-having length at least \(k\). Thus \(\Sigma_1\) consists of these
+-languages and \(\emptyset\), and their complements in \(\Pi_1\)
++having length at least \(k\). Thus \(\Sigma_1[<]\) consists of these
++languages and \(\emptyset\), and their complements in \(\Pi_1[<]\)
+ are the finite initial intervals of lengths and \(A^*\).
+-In particular \(\{\eps\}\in\Pi_1\), so we can single out each
++In particular \(\{\eps\}\in\Pi_1[<]\), so we can single out each
+ finite word by a marked product with every factor language
+ equal to \(\{\eps\}\). We record length modulo four by
+ \(\mu(a)=g\) in the cyclic group \(M=\{1,g,g^2,g^3\}\).
+@@ -1446,24 +1447,24 @@
+ an idempotent set that already contains two images
+ (\Cref{sec:parameter}).
+ 
+-Nevertheless, every \(\Sigma_2\)_language is finite or cofinite.
+-Indeed this holds for \(\Pi_1\), and a unary marked product is
++Nevertheless, every \(\Sigma_2[<]\)_language is finite or cofinite.
++Indeed this holds for \(\Pi_1[<]\), and a unary marked product is
+ empty if a factor language is empty, finite if all are finite,
+ and otherwise cofinite by varying the length in a cofinite
+-factor. Thus any language in \(\Sigma_2\) containing \(\mu^{-1}(1)\)
++factor. Thus any language in \(\Sigma_2[<]\) containing \(\mu^{-1}(1)\)
+ meets every preimage.
+ 
+ For every refinement \(\lambda\) there is an \(n>0\) with
+ \(e=\lambda(a^n)\) idempotent. Then \(4\mid n\) and
+-\(D(a^n)=\{1\}\). But \(a^n\leq_{\Pi_1}a^k\) for \(0\leq k\leq3\),
+-since the languages of \(\Pi_1\) are closed under taking
++\(D(a^n)=\{1\}\). But \(a^n\leq_{\Pi_1[<]}a^k\) for \(0\leq k\leq3\),
++since the languages of \(\Pi_1[<]\) are closed under taking
+ scattered subwords. By \eqref{eq:triangle} with outside
+ images \(1,1\), \(\rho^\lambda(e)=M\). Simultaneous insertion
+ also puts \(M\) in \(P^\lambda(e)\).
+ 
+ Where do the extra images come from? Put \(h=a^\omega\).
+ Then \(\hat\lambda(h)=e\) since \(e\) is the idempotent
+-power of \(\lambda(a)\), and \(h\leq_{\Pi_1}a^k\) for
++power of \(\lambda(a)\), and \(h\leq_{\Pi_1[<]}a^k\) for
+ \(0\leq k\leq3\) by closedness. Inserting \(a^k\) gives
+ \(h\leq_{\cW}ha^kh\) with \(\hat\mu(ha^kh)=g^k\). Thus \(D(h)=M\),
+ and we recover the whole support in round one at \(h\).
+@@ -1545,7 +1546,7 @@
+ 
+ \begin{example}\label{ex:separator}
+ For \(\mu\) of \Cref{ex:aba} let us separate
+-\(\mu^{-1}(0)\) from \(\{ab,ba\}\) at the first level \(\cW=\Sigma_1\).
++\(\mu^{-1}(0)\) from \(\{ab,ba\}\) at the first level \(\cW=\Sigma_1[<]\).
+ Recall that \(\mu\) sends nonfactors of \(aba,bab\) to \(0\).
+ As in \Cref{ex:aba-finite}, let \(L_v\) consist of the words
+ having \(v\) as a scattered subword. Let \(q\) record membership
+@@ -1590,7 +1591,7 @@
+ 
+ A least image need not come from a least language. In
+ the example of length modulo four (\Cref{ex:cyclic}), every
+-superset of \(\mu^{-1}(1)\) in \(\Sigma_2\)
++superset of \(\mu^{-1}(1)\) in \(\Sigma_2[<]\)
+ is cofinite and has full image. It can lose another word
+ outside \(\mu^{-1}(1)\), since every cofinite language is a
+ union of a length threshold and finitely many singletons.
+@@ -1617,8 +1618,8 @@
+ 
+ The initial sets have such witnesses. Products and weakening
+ preserve this property. What must we check for an insertion?
+-At level \(i\) we form \(\Sigma_i=\pol(\Pi_{i-1})\) from the
+-languages of \(\Pi_{i-1}\) as in \eqref{eq:hierarchy}.
++At level \(i\) we form \(\Sigma_i[<]=\pol(\Pi_{i-1}[<])\) from the
++languages of \(\Pi_{i-1}[<]\) as in \eqref{eq:hierarchy}.
+ Project an idempotent \(e\in N\) to \(s=\eta(e)\). To insert \(m\) into
+ \(F=F^2\) at \(e\), we ask whether,
+ after \(n\) rounds giving the word families \(P_n\), there
+@@ -1626,24 +1627,24 @@
+ \begin{equation}\label{eq:ordinarycomparison}
+  \begin{gathered}
+  \hat\mu(h)=s,\quad F\in P_n(h),\quad
+- \hat\mu(z)=m,\qquad h\leq_{\Pi_{i-1}}z .
++ \hat\mu(z)=m,\qquad h\leq_{\Pi_{i-1}[<]}z .
+  \end{gathered}
+ \end{equation}
+ We only need the enlarged set at some word of image \(s\).
+ As \(s^2=s\), replacing \(h\) by its idempotent power
+ preserves this image. We show in \Cref{lem:power} that
+ the enlarged set is then available at \(h^\omega\).
+-For \(i=1\) the inequality \(h\leq_{\Pi_0}z\) always holds.
++For \(i=1\) the inequality \(h\leq_{\Pi_0[<]}z\) always holds.
+ We still need \(h,z\) with the prescribed images and
+ \(F\in P_n(h)\). For \(i>1\) the inequality says
+-\(z\leq_{\Sigma_{i-1}}h\). Thus we must decide if \((s,F)\)
++\(z\leq_{\Sigma_{i-1}[<]}h\). Thus we must decide if \((s,F)\)
+ occurs above some \(z\) of image \(m\) in the preceding level.
+ 
+ Why keep \(F\) with the image? Return to the cyclic monoid
+ \(M=\{1,g,g^2,g^3\}\) of \Cref{ex:cyclic}, with \(\mu(a)=g\).
+ Take \(i=2\), \(z=a\) and \(F=\{1,g^2\}\).
+ Both \(a^4\) and \(a^\omega\) have image \(1\) and lie above
+-\(a\) in \(\Sigma_1\). Only \(a^\omega\) carries \(F\) after one
++\(a\) in \(\Sigma_1[<]\). Only \(a^\omega\) carries \(F\) after one
+ round, by insertion of \(a^2\). Here \(F^2=F\) and the
+ proposed insertion of \(a\) enlarges this particular set,
+ \[
+@@ -1661,8 +1662,8 @@
+ the image \(m\) of \(z\). For \(i\geq3\), suppose we now
+ generate sets of these pairs by insertion at level \(i-1\).
+ The middle value is itself a pair \((s,F)\) carried by a word
+-\(z'\). For insertion at \(h'\), reversing \(h'\leq_{\Pi_{i-2}}z'\)
+-gives \(z'\leq_{\Sigma_{i-2}}h'\). We must retain \((s,F)\)
++\(z'\). For insertion at \(h'\), reversing \(h'\leq_{\Pi_{i-2}[<]}z'\)
++gives \(z'\leq_{\Sigma_{i-2}[<]}h'\). We must retain \((s,F)\)
+ at \(z'\) while collecting the values above it. Thus both
+ arguments of the operation can be relations.
+ 
+@@ -1760,7 +1761,7 @@
+  \end{aligned}
+ \]
+ At level \(i\) we write \(\req_i\) for \(\req_{\cW}\)
+-with \(\cW=\Sigma_i=\pol(\Pi_{i-1})\).
++with \(\cW=\Sigma_i[<]=\pol(\Pi_{i-1}[<])\).
+ \end{definition}
+ 
+ Thus each value in \(F\) must occur above the same \(u\), although
+@@ -1810,7 +1811,7 @@
+ \(\Phi(Q,S)=[Q\cup C_S(Q)]\). Its generators thus include both
+ the old pairs in \(Q\) and the new ones in \(C_S(Q)\).
+ We write \(C_i(Q,S)\) and \(\Phi_i(Q,S)\) for these operations
+-at \(\Pi_{i-1},\Sigma_i\).
++at \(\Pi_{i-1}[<],\Sigma_i[<]\).
+ \end{definition}
+ 
+ Closedness of \(C_S(Q)\) follows by compact projection over \(z\)
+@@ -1847,7 +1848,7 @@
+ Suppose \(R=[B]\) is generated by the relation \(B\).
+ If we know the full support at each
+ generator, \Cref{lem:support} gives it at every finite product.
+-What happens at a limit? With \(\cW=\Sigma_2\) and length
++What happens at a limit? With \(\cW=\Sigma_2[<]\) and length
+ recorded modulo four in \(M=\{1,g,g^2,g^3\}\) (\Cref{ex:cyclic}),
+ every finite word has only its own image in its full support.
+ Any sequence of finite words tending to \(a^\omega\), for
+@@ -2040,7 +2041,7 @@
+ and, for the other argument \(S\), its own sequence of rounds
+ starting from a morphism. Thus the instructions form a finite
+ tree. We require the specified coordinate to be sound for
+-\(S\) and the class \(\Sigma_i\) at level \(i\). We name coordinates so that we can display them
++\(S\) and the class \(\Sigma_i[<]\) at level \(i\). We name coordinates so that we can display them
+ in any order.
+ 
+ Different sequences can give the same relation. Whenever we
+@@ -2056,7 +2057,7 @@
+ At level \(j\), start with \(Q_0=\Init(\alpha)\) and set
+ \(Q_{n+1}=\Phi_j(Q_n,\Init(\mu))\). Here \(\Init(\mu)\) is the graph
+ of \(\hat\mu\). If \(P_n(u)\) is the family
+-at \(u\) after \(n\) ordinary rounds for \(\Sigma_j=\pol(\Pi_{j-1})\), then
++at \(u\) after \(n\) ordinary rounds for \(\Sigma_j[<]=\pol(\Pi_{j-1}[<])\), then
+ \begin{equation}\label{eq:ordinary}
+              Q_n(u)=\{(\hat\mu(u),F)\mid F\in P_n(u)\}.
+ \end{equation}
+@@ -2197,7 +2198,7 @@
+ 
+ \subsection{Adding one set coordinate}
+ 
+-Fix a level \(k\) with \(\Sigma_k=\pol(\Pi_{k-1})\).
++Fix a level \(k\) with \(\Sigma_k[<]=\pol(\Pi_{k-1}[<])\).
+ Let \(b=b(\cD(H))\) be the maximum depth
+ in the monoid of downsets of the value monoid \(H\) of \(T\).
+ Let \(\alpha\colon A^*\to L\) and \(\tau\colon A^*\to H\)
+@@ -2235,9 +2236,9 @@
+ on the new coordinate. The bound in the proof of
+ \Cref{thm:parameter} makes \(Q_b\) stable under insertion, even
+ for \(b=0\). Thus \Cref{lem:letter-support} gives
+-\((1,D_{\Sigma_k}^T(\eps))\) at \(\eps\). For a letter \(a\),
++\((1,D_{\Sigma_k[<]}^T(\eps))\) at \(\eps\). For a letter \(a\),
+ multiply \((\alpha(a),\downset\tau(a))\) on both sides by this pair. By \Cref{lem:letter,lem:letter-support} this
+-gives exactly \((\alpha(a),D_{\Sigma_k}^T(a))\). Weakening gives
++gives exactly \((\alpha(a),D_{\Sigma_k[<]}^T(a))\). Weakening gives
+ \(B\req_k T\subseteq Q_b\), proving~\eqref{eq:start}.
+ 
+ For \eqref{eq:old}, we first check that collecting commutes
+@@ -2245,7 +2246,7 @@
+ \[
+  C_i(Q,S)\req_k T=C_i(Q\req_k T,S).
+ \]
+-Indeed at \(h=h^2\) the full new support \(D_{\Sigma_k}^T(h)\)
++Indeed at \(h=h^2\) the full new support \(D_{\Sigma_k[<]}^T(h)\)
+ is idempotent by \Cref{lem:support}. Adjoin it to the old
+ idempotent value, make the same strict update on the old set
+ coordinate, then weaken both the old value and the new coordinate
+@@ -2312,10 +2313,10 @@
+ of the monoid of \(Q\) and a middle value \(m\) of the monoid
+ of \(S\), consider a strict update
+ \(t[\downset m]=(l,F\cup F(\downset m)F)>t\).
+-For the class \(\Pi_{i-1}\) used to form the marked products at level \(i\), we ask whether
++For the class \(\Pi_{i-1}[<]\) used to form the marked products at level \(i\), we ask whether
+ \begin{equation}\label{eq:comparison}
+        \exists h,z\in \hat{A^*}\quad
+-       t\in Q(h),\quad m\in S(z),\quad h\leq_{\Pi_{i-1}}z .
++       t\in Q(h),\quad m\in S(z),\quad h\leq_{\Pi_{i-1}[<]}z .
+ \end{equation}
+ For \eqref{eq:ordinary} this is precisely
+ \eqref{eq:ordinarycomparison}. An insertion in
+@@ -2364,21 +2365,21 @@
+ \end{proof}
+ 
+ \mypar{Level one}
+-All words are comparable for \(\Pi_0=\{\emptyset,A^*\}\), so we need only
++All words are comparable for \(\Pi_0[<]=\{\emptyset,A^*\}\), so we need only
+ \[
+                 t\in Q[\hat{A^*}],\qquad m\in S[\hat{A^*}].
+ \]
+ Any two witnesses give \eqref{eq:comparison}.
+ 
+ \mypar{Higher levels}
+-For \(i>1\), we have \(\Pi_{i-1}=\Co\Sigma_{i-1}\), so
+-\(h\leq_{\Pi_{i-1}}z\) if and only if \(z\leq_{\Sigma_{i-1}}h\).
++For \(i>1\), we have \(\Pi_{i-1}[<]=\Co\Sigma_{i-1}[<]\), so
++\(h\leq_{\Pi_{i-1}[<]}z\) if and only if \(z\leq_{\Sigma_{i-1}[<]}h\).
+ We claim that \eqref{eq:comparison} is equivalent to
+ \begin{equation}\label{eq:reverse}
+             (m,\downset t)\in(S\req_{i-1}Q)[\hat{A^*}].
+ \end{equation}
+ Indeed the right side gives a single \(z\) with \(m\in S(z)\)
+-and \(t\) in the full support \(D_{\Sigma_{i-1}}^Q(z)\), hence an \(h\) as required.
++and \(t\) in the full support \(D_{\Sigma_{i-1}[<]}^Q(z)\), hence an \(h\) as required.
+ Conversely such an \(h\) puts \(t\) in this support, which
+ therefore contains \(\downset t\). Keep \(m\) at the same
+ \(z\) to obtain \eqref{eq:reverse}. By
+@@ -2522,7 +2523,7 @@
+ 
+ Fix the level \(j>0\) and the input morphism
+ \(\mu\colon A^*\to M\). We seek separators in
+-\(\cW=\Sigma_j=\pol(\cV)\) for \(\cV=\Pi_{j-1}\).
++\(\cW=\Sigma_j[<]=\pol(\cV)\) for \(\cV=\Pi_{j-1}[<]\).
+ As in \Cref{sec:forest}, let \(\tau\) record membership in
+ finitely many languages in \(\cV\) and their quotients.
+ Let \(\lambda\colon A^*\to N\) refine \(\mu\) and \(\tau\),
+@@ -2551,7 +2552,7 @@
+ check \eqref{eq:comparison} at level \(j\) by asking whether
+ there are profinite words \(h,z\) with
+ \[
+- t=(\eta(e),F)\in Q_n(h),\qquad \hat\mu(z)=m,\qquad h\leq_{\Pi_{j-1}}z .
++ t=(\eta(e),F)\in Q_n(h),\qquad \hat\mu(z)=m,\qquad h\leq_{\Pi_{j-1}[<]}z .
+ \]
+ Thus \(t\) is idempotent. We require
+ \(\hat\mu(h)=\eta(e)\), but \(\hat\lambda(h)\) may differ from \(e\). This question is decidable by
+@@ -2593,7 +2594,7 @@
+ \caption{Finding one expansion for all pairs}\label{alg:expansion}
+ \begin{algorithmic}[1]
+ \Require A surjective morphism \(\mu\colon A^*\to M\) into a finite monoid and \(j>0\)
+-\Ensure A correct stable expansion and a finite family \(\cL\subseteq\Sigma_j\) with its morphism \(q\)
++\Ensure A correct stable expansion and a finite family \(\cL\subseteq\Sigma_j[<]\) with its morphism \(q\)
+ \State Compute \(b=b(2^M)\) and \(n=\max\{0,b-1\}\)
+ \State Write down the rounds for \(Q_n\) in \eqref{eq:ordinary}
+ \For{\(k=1,2,\ldots\)}
+@@ -2611,7 +2612,7 @@
+ \begin{proof}[Proof of \Cref{thm:main}]
+ We can enumerate finite morphisms by enumerating multiplication
+ tables and assignments to letters. We can enumerate automata for
+-the languages in \(\Pi_{j-1}\) by \eqref{eq:hierarchy}, starting with \(\emptyset,A^*\)
++the languages in \(\Pi_{j-1}[<]\) by \eqref{eq:hierarchy}, starting with \(\emptyset,A^*\)
+ and forming complements, marked products and finite unions.
+ At stage \(k\) let \(\tau_k\) record membership in the languages
+ listed in the first \(k\) steps and their quotients.
+@@ -2670,22 +2671,22 @@
+ hierarchy \eqref{eq:hierarchy} into a sentence.
+ 
+ \begin{proposition}[{\cite{perrin-pin86,piwe97}}]\label{prop:logic}
+-For \(i>0\), a language of nonempty words is defined by a
+-\(\Sigma_i[<]\) sentence if and only if it is \(L\cap A^+\)
+-for some \(L\in\Sigma_i\).
++For \(i>0\), a language \(L\subseteq A^+\) is defined by one
++\(\Sigma_i[<]\) sentence if and only if \(L=K\cap A^+\)
++for some \(K\in\Sigma_i[<]\) over \(A^*\).
+ \end{proposition}
+ \begin{proof}
+ Even on a nonempty word, two consecutive positions can be
+ marked, leaving the factor \(\eps\) between them. We therefore
+ translate marked products without first moving quantifiers
+-to the front. We show by induction on \(i\) that \(\Sigma_i\)
++to the front. We show by induction on \(i\) that \(\Sigma_i[<]\)
+ consists of the languages on \(A^*\) defined by sentences in
+ negation normal form whose quantifiers along each branch fit
+ \(i\) alternating, possibly empty blocks starting existentially.
+ By negation, the same pattern starting universally gives
+-\(\Pi_i\). At \(i=0\) we have just the two truth constants.
++\(\Pi_i[<]\). At \(i=0\) we have just the two truth constants.
+ 
+-For a marked product with factor languages in \(\Pi_{i-1}\),
++For a marked product with factor languages in \(\Pi_{i-1}[<]\),
+ choose the marked positions existentially and specify their
+ order and letters. In the sentence for each factor restrict
+ the quantifiers to the positions of that factor. For example,
+@@ -2693,7 +2694,7 @@
+ \(\exists y\,(I(y)\land\varphi)\) or
+ \(\forall y\,(I(y)\Rightarrow\varphi)\).
+ For the prefix or suffix only one inequality is needed.
+-This adds no quantifiers. Taking disjunctions gives all of \(\Sigma_i\).
++This adds no quantifiers. Taking disjunctions gives all of \(\Sigma_i[<]\).
+ 
+ Conversely, collect the existential quantifiers preceding the
+ first universal quantifier on each branch. This gives a
+@@ -2726,10 +2727,10 @@
+ 
+ The formulas on marked positions now have fixed truth values.
+ On each factor we have sentences defining languages in
+-\(\Pi_{i-1}\). Disjunctive normal form gives marked products,
+-since \(\Pi_{i-1}\) is closed under intersection. Taking the union
++\(\Pi_{i-1}[<]\). Disjunctive normal form gives marked products,
++since \(\Pi_{i-1}[<]\) is closed under intersection. Taking the union
+ over all disjuncts, types and letters, with zero marks for an
+-empty tuple, gives a language in \(\Sigma_i\).
++empty tuple, gives a language in \(\Sigma_i[<]\).
+ 
+ On a nonempty word we can move quantifiers past independent
+ operands of conjunctions and disjunctions. Rename bound variables
+@@ -2741,14 +2742,13 @@
+ \begin{proof}[Proof of \Cref{thm:logic}]
+ Take automata for the input languages \(X,Y\subseteq A^+\)
+ that reject \(\eps\). Join their recognizing morphisms and
+-restrict to the image. By \Cref{prop:logic} a \(\Sigma_j[<]\) sentence
+-separates \(X\) from \(Y\) exactly when a language in
+-\(\Sigma_j\) does. Algorithm~\ref{alg:expansion} and
+-\Cref{prop:least} decide the latter question and give such
+-a language whenever it exists. Enumerate the expressions
++restrict to the image. By \Cref{prop:logic} we can equivalently
++seek a separator in \(\Sigma_j[<]\) over \(A^*\).
++Algorithm~\ref{alg:expansion} and \Cref{prop:least} decide
++whether one exists and construct it if so. Enumerate the expressions
+ in \eqref{eq:hierarchy} at level \(j\) until one gives an
+ equivalent automaton. The proof of \Cref{prop:logic} translates
+-it into the desired sentence. For membership take
++that expression into a sentence. For membership take
+ \(Y=A^+\setminus X\).
+ \end{proof}
+ 
+@@ -2757,16 +2757,15 @@
+ Let \(X,Y\subseteq A^*\) be disjoint regular languages.
+ If \(\eps\notin X\) and a \(\Sigma_j[<]\) sentence \(\varphi\)
+ separates \(X\) from \(Y\cap A^+\), then \(\exists x\,\varphi\)
+-with \(x\) fresh separates \(X\) from \(Y\) on \(A^*\).
+-If \(\eps\in X\), any separating \(\Sigma_j[<]\) sentence
+-\(\psi\) must have an empty first block, since \(\eps\) has
+-no positions. For \(j=1\) the only possible separator is
+-\(A^*\). For \(j>1\), pushing the negation of \(\psi\)
++with \(x\) fresh separates \(X\) from \(Y\).
++If \(\eps\in X\), any separating prenex \(\Sigma_j[<]\) sentence \(\psi\)
++has an empty first block since \(\eps\) has no positions.
++For \(j=1\) only \(A^*\) can separate them. For \(j>1\), pushing the negation of \(\psi\)
+ through its quantifiers gives a
+ \(\Sigma_{j-1}[<]\) sentence separating \(Y\) from \(X\cap A^+\).
+-Conversely, given such a sentence \(\varphi\) on \(A^+\),
++Conversely, for such a \(\varphi\), the sentence
+ \(\forall x\,\neg\varphi\) with \(x\) fresh accepts \(\eps\)
+-and separates \(X\) from \(Y\).
++and separates \(X\) from \(Y\). Push the negation into \(\varphi\) as above.
+ \end{remark}
+ \end{samepage}
+ 
+@@ -2776,7 +2775,7 @@
+ choose the witnesses \(h,z\) in \eqref{eq:comparison} independently
+ at level one. At higher levels
+ the reversed inequality alone sufficed. We also enumerated the
+-languages in \(\Pi_{j-1}\) starting from \(\emptyset,A^*\).
++languages in \(\Pi_{j-1}[<]\) starting from \(\emptyset,A^*\).
+ What must change in these three steps for a more general base?
+ 
+ \subsection{The first alternation}
+@@ -2822,8 +2821,8 @@
+ under marked concatenation. The case \(i=1\) is the definition.
+ \end{proof}
+ 
+-Thus at level \(i\) we use \(\cP_i\) in place of \(\Sigma_i\)
+-and \(\cV_i\) in place of \(\Pi_{i-1}\) in the rounds and
++Thus at level \(i\) we use \(\cP_i\) in place of \(\Sigma_i[<]\)
++and \(\cV_i\) in place of \(\Pi_{i-1}[<]\) in the rounds and
+ in Algorithm~\ref{alg:expansion}. The equivalence in
+ \Cref{lem:jump} tells us what to check when reversing the order.
+ 
+@@ -3194,7 +3193,7 @@
+ we can reverse the inequality for a
+ strict insertion while keeping all the values
+ needed at the same word. This gives a stopping criterion without
+-computing \(\Pi_{j-1}\)_pairs on arbitrary refinements.
++computing \(\Pi_{j-1}[<]\)_pairs on arbitrary refinements.
+ 
+ For the general base \(\cC\) we use effective enumerability,
+ the group separation procedure for the empty word and the finite
