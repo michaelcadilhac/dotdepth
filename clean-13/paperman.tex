@@ -1,0 +1,386 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Common witnesses for polynomial closure and alternation}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Pol}{\operatorname{Pol}}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\Rec}{\operatorname{Rec}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\W}{\mathcal W}
+\newcommand{\U}{\mathcal U}
+\newcommand{\G}{\mathcal G}
+\newcommand{\C}{\mathcal C}
+\newcommand{\T}{\mathcal T}
+\newcommand{\ok}{\mathsf C}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\quad\ignorespaces}
+\titleformat{\section}{\large\bfseries}{\thesection.}{.6em}{}
+\titlespacing*{\section}{0pt}{1.6ex plus .3ex}{.9ex}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+  {\Large Common witnesses for polynomial closure and alternation}
+\end{center}
+
+\section{Computing the common-witness relation from above and below}
+\noindent
+\textbf{Input.} A level \(j>0\) and a morphism \(\mu\colon A^*\twoheadrightarrow M\)
+onto a finite monoid. Use the same symbols for morphisms and their continuous
+extensions to \(\widehat{A^*}\). Starting with \(\W_0=\{\varnothing,A^*\}\),
+put \(\V_i=\co\W_{i-1}\) and \(\W_i=\Pol(\V_i)\) for \(1\le i\le j\).
+For \(0\le i\le j\), write \(\le_i\) for \(\le_{\W_i}\), using the convention
+\[
+ u\le_{\V} v\quad\Longleftrightarrow\quad
+ \forall L\in\V\ (u\in\overline L\Rightarrow v\in\overline L).
+\]
+\textbf{Goal.} We want to compute the relation \(\T\subseteq M\times 2^M\)
+defined by
+\[
+ (s,E)\in\T\quad\Longleftrightarrow\quad
+ \exists u\in\widehat{A^*}\ \bigl[\mu(u)=s\ \land\
+   \forall m\in E\ \exists v\in\widehat{A^*}\ (u\le_j v,\ \mu(v)=m)\bigr].
+\]
+The same profinite word \(u\) must work for all \(m\in E\).
+By compactness \((s,\{m\})\in\T\) iff the language \(\mu^{-1}(s)\)
+is not \(\W_j\)-separable from \(\mu^{-1}(m)\). On \(A^+\)
+this gives \(\Sigma_j[<]\)-separation.
+
+\head{From above.}
+At stage \(N=1,2,\ldots\) join \(\mu\) with the first \(N\) morphisms in an
+effective enumeration of all morphisms from \(A^*\) to finite monoids.
+Write \(\alpha=\alpha_N\colon A^*\twoheadrightarrow H\) for the join onto its
+image and \(\pi\colon H\to M\) for the projection. From \(R_0=H\times H\)
+generate the compatible preorders \(R_i\) in order and define \(B_\alpha\) by
+\[
+ e^2=e,\quad m\,R_{i-1}\,e
+       \quad\Longrightarrow\quad e\,R_i\,eme .
+ \qquad B_\alpha=\{(\pi x,E)\mid x\in H,\ E\subseteq\pi({\uparrow_{R_j}x})\}.
+\]
+
+\head{From below.}
+At the same stage \(N\), define monoids \(M_n\) and morphisms
+\(\beta_n\colon A^*\to M_n\) up to depth \(N\) by
+\[
+ (M_0,\beta_0)=(M,\mu),\qquad
+ M_{n+1}=M_n\times(2^{M_n})^j,\qquad
+ \beta_{n+1}(a)=\bigl(\beta_n(a),(\{\beta_n(a)\})_{i=1}^j\bigr).
+\]
+For \(t\in M_n\), write \(\pi_k t\) for its truncation to \(M_k\), \(k\le n\),
+and \(t_{k,i}\) for the \(i\)-th set added at depth \(k+1\), \(k<n\).
+For \(0\le n\le N\) initialize a set \(O_n\subseteq M_n\) by
+\(\displaystyle O_n\gets\{1_{M_n}\}\cup\beta_n(A)\).
+Close all \(O_n\) simultaneously under products and the following rule.
+For \(k<n\), \(t^2=t\in M_n\), \(m\in M_k\), put \(E=t_{k,i}\) and
+\(E[m]=E\cup EmE\). Add \(t\) with just this coordinate replaced by \(E[m]\)
+to \(O_n\) if
+\[
+ E\subsetneq E[m]\quad\text{and}\quad
+ \begin{cases}
+  t\in O_n,\ m\in O_k & (i=1),\\
+  n<N,\ \exists q\in O_{n+1}\quad
+        \pi_k q=m,\ t\in q_{n,i-1} & (i>1).
+ \end{cases}
+\]
+For \(i>1\) no separate test of \(t\) or \(m\) is needed.
+Write \(O_n^{(N)}\) for the final \(O_n\). Set
+\[
+ L_N=\{(\pi_0 t,E)\mid t\in O_1^{(N)},\ E\subseteq t_{0,j}\}.
+\]
+\textbf{Stop} at the first \(N\) with \(L_N=B_{\alpha_N}\) and return this set.
+We will prove
+\[
+ L_N\subseteq L_{N+1},\qquad B_{\alpha_{N+1}}\subseteq B_{\alpha_N},\qquad
+ \bigcup_N L_N=\T=\bigcap_N B_{\alpha_N}.
+\]
+
+\head{Soundness.}
+Say \(u\) realizes \(t\in M_n\) if \(\pi_0t=\mu(u)\) and, for every
+coordinate \((k,i)\) and every \(m\in t_{k,i}\), some \(v\ge_i u\) realizes \(m\).
+Realizations are closed under products and limits by induction on depth.
+Assuming all tuples so far are realized, either test supplies
+\(t\) at \(h\), \(m\) at \(z\), \(h\le_{\V_i}z\).
+For \(i=1\) the comparison is automatic. For \(i>1\), realize
+\(q\) at \(z\), then read \(m\) there by projection and \(t\) at some \(h\ge_{i-1}z\).
+
+Replacing an unmarked interior copy in a marked product gives polynomial insertion,
+\[
+ h^2=h,\quad h\le_\V z\quad\Longrightarrow\quad h\le_{\Pol(\V)}hzh.
+\]
+Only \(t\) need be idempotent in the finite rule. Both \(u=h^\omega\)
+and \(v=h^{\omega-1}\) realize \(t\). Polynomial insertion at \(u\) gives
+\[
+ u=vh\le_{\V_i}vz
+ \quad\Longrightarrow\quad u\le_i u(vz)u .
+\]
+Multiplying witnesses over \(u,v,z,u\) realizes each element of
+\(EEmE=EmE\) above \(u\). Thus \(L_N\subseteq\T\).
+
+\newpage
+\section{Why the intersection of the upper bounds is \texorpdfstring{\(\T\)}{T}}
+\noindent
+To identify the languages recognized by the upper preorders, we first
+study insertion at a fixed profinite word. Here \(\V_i\) may be arbitrary
+quotienting lattices, with \(\W_i=\Pol(\V_i)\).
+
+\head{Families used in the proof.}
+Define \(P(u)\subseteq M_n\) by induction on \(n\), starting with
+\(P(u)=\{\mu(u)\}\) at depth zero. For each \((k,i)\), \(k<n\),
+choose which idempotents of \(2^{M_k}\) to enable as insertion inputs.
+Choose independently a depth-\(k\) family \(S\) to supply the elements
+to insert at that coordinate.
+
+Take \(P=\{(u,t)\mid t\in P(u)\}\) to be the least closed submonoid
+of \(\widehat{A^*}\times M_n\) containing all \((a,\beta_n(a))\), \(a\in A\),
+and satisfying, for each enabled \(E=t_{k,i}\),
+\[
+ h^2=h,\quad t^2=t\in P(h),\quad h\le_{\V_i}z,\quad m\in S(z)
+ \quad\Longrightarrow\quad t[(k,i)\mapsto E[m]]\in P(h).
+\]
+Here both \(h\) and \(t\) must be idempotent. A coordinate is \emph{active}
+if it has an enabled input. Otherwise its forced value \(\{\beta_k(u)\}\)
+can be omitted and restored since it is idempotent whenever \(u\) is.
+
+\head{Attainment.}
+Fix an inactive \((k,i)\) in \(P\). Enable all idempotent inputs there
+with supplier \(S\), changing nothing else, to obtain \(Q\).
+Suppress this coordinate in \(P(u)\) and write \((p,E)\) for the tuple
+restoring it with value \(E\). We prove in Section~3 that for every \(u\),
+\[
+ D_S(u)=\bigcup_{u\le_i v}S(v),\qquad
+ \boxed{\ \{(p,D_S(u))\mid p\in P(u)\}\subseteq Q(u)
+             \subseteq P(u)\times 2^{D_S(u)}.\ }
+\]
+In particular at depth one with only \((0,i)\) active and all its
+inputs enabled, the greatest set at \(u\) is \(\mu({\uparrow_i u})\).
+Let \(P_n\) enable every idempotent input, with \(P_k\) supplying \((k,i)\)
+and \(P_0(u)=\{\mu(u)\}\). Filling one coordinate at a time gives
+the greatest tuple \(p_n(u)\in P_n(u)\) under coordinatewise inclusion,
+\[
+ \pi_0 p_n(u)=\mu(u),\qquad p_n(u)_{k,i}=\bigcup_{u\le_i v}P_k(v).
+\]
+
+\head{The upper lattice.}
+Fix \(\alpha\colon A^*\twoheadrightarrow H\) as in Section~1.
+Write \(\Rec(\alpha)\) for the languages it recognizes.
+For a quotienting lattice \(\V\), generate on \(H\) the compatible preorder
+\(R\) by \(\alpha(h)\to\alpha(hzh)\) for \(h^2=h,\ h\le_\V z\).
+Its upsets pull back to exactly \(\Rec(\alpha)\cap\Pol(\V)\).
+One inclusion by polynomial insertion in contexts. Conversely every set
+generated at \(u\) at depth one with \(\mu=\alpha,\ \V_1=\V,\ j=1\)
+lies in \(\uparrow_R\alpha(u)\). At insertion put \(e=\alpha(h),\,m=\alpha(z)\).
+For \(x,y\in E\), \(e\,R\,x\) and \(e\,R\,y\) give
+\(e\,R\,eme\,R\,xmy\). By attainment this holds for
+the full \(\alpha({\uparrow_{\Pol(\V)}u})\).
+Hence each upset pulls back to a language separable from its complement
+in \(\Pol(\V)\), by compactness.
+
+Returning to Section~1, the pullbacks \(\U_i^\alpha\) of \(R_i\)-upsets satisfy
+(lift \(e\) by an \(\omega\)-power, use principal upsets)
+\[
+ \U_0^\alpha=\W_0,\qquad
+ \U_i^\alpha=\Rec(\alpha)\cap\Pol(\co\U_{i-1}^\alpha),\qquad
+ \bigcup_\alpha\U_i^\alpha=\W_i .
+\]
+Refining \(\alpha\) enlarges \(\U_i^\alpha\). For exhaustion, join a
+recognizer of the language with refinements for its finitely many factors.
+Now \(B_\alpha\) is exactly the common-witness relation for
+\(\U_j^\alpha\). Compactness of simultaneous choices \((u,(v_m)_{m\in E})\)
+gives \(\bigcap_\alpha B_\alpha=\T\).
+When \(L_N=B_{\alpha_N}\), a separator for any separable \(L,L'\) recognized
+by \(\mu\) is \(\alpha_N^{-1}({\uparrow_{R_j}\alpha_N(L)})\).
+
+\head{Deletion.}
+We need the following observation about \(P\) in Sections~3 and~4.
+Fix \((k,i)\). For \(E\subseteq M_k\) let \(c(E)=|E2^{M_k}|\) be the
+size of its principal right ideal in \(2^{M_k}\). Then
+\(c(XEY)\le c(E)\), and a strict insertion \(G=E[m]\) drops \(c\).
+Indeed \(EG=GE=G\). Equality of counts would make left multiplication
+by \(G\) permute \(E2^{M_k}\), yet \(GX\supseteq EX=X\) there and \(GE\supsetneq E\).
+Disable just the input \(E\) at \((k,i)\), keeping all suppliers fixed.
+The resulting \(P^-\) retains every tuple with this coordinate \(E\)
+at the same \(u\). Indeed, adjoining to every \(P^-(u)\) all \(t\) with
+\(c(t_{k,i})<c(E)\) restores closure under the original rules.
+
+\newpage
+\section{Attaining the greatest set without changing the other coordinates}
+\noindent
+Fix \(P,Q,(k,i),S\) as in the attainment statement. Write \(D=D_S\).
+Let \(B_P\subseteq P\) consist of \((\eps,1_{M_n})\), the \((a,\beta_n(a))\)
+and all \((h,r)\) obtained by strict insertion in \(P\).
+Then \(B_P\) is compact by projection and \(P=\overline{\langle B_P\rangle}\)
+by minimality.
+
+\head{Splitting.}
+Every family \(F\) satisfies \(F(uv)=F(u)F(v)\).
+Keep \((w,t)\in F\) with \(t\in F(u)F(v)\) for every \(w=uv\). Products by
+equidivisibility, limits by openness of multiplication.
+For insertion \(t\mapsto r\) at \(h=uv=hh\), say \(h=ux,\ v=xh\).
+Split \(t=t't''\) at \(u,x\). Then \(r=tr=t'(t''r)\). Symmetrically
+use \(r=rt\). This proves stability of the restriction.
+
+Upper cones for \(\Pol(\V_i)\) split at ordinary and marked cuts
+(compactness, concatenate finite intersections). With \(I=D(\eps)\) this gives
+\[
+ D(uv)=D(u)D(v),\qquad D(a)=I\beta_k(a)I .
+\]
+Indeed \(S(a)=S(\eps)\beta_k(a)S(\eps)\) by the generators.
+Each \(\{u:m\in D(u)\}\) is closed. The right inclusion for \(Q\)
+follows, using \(D(h)D(z)D(h)\subseteq D(h)\) at insertion.
+
+\head{Generators.}
+Induct on the number of enabled inputs in \(P\).
+Lift each \((u,p)\in B_P\) to \((p,D(u))\in Q(u)\).
+At \(\eps\) insert each \(m\in I\) separately into \(\{1_{M_k}\}\), then multiply.
+Multiply each letter generator on both sides by this lift. For an old insertion at \(h\),
+disable its input. Deletion retains its premise \(t\). Induction gives
+\((t,D(h))\), still idempotent. Repeat the insertion.
+
+\head{Precision at a limit.}
+Fix \(p_0\in P(u_0)\). To lift limits of generator products, refine the trivial
+quotient \(\rho_0\) successively to \(\rho_1,\ldots,\rho_{|2^{M_k}|+1}=\gamma\).
+For all old tuples \(p\), \(E\subseteq M_k\) and \(m\in M_k\), use the closed sets
+\[
+ \{u_0\},\quad \{h:h^2=h\},\quad \{u:(u,p)\in B_P\},\quad
+ \{u:(p,E)\in Q(u)\},\quad\{u:m\in D(u)\}.
+\]
+For each \(\rho_r\)-class \(F\), \(r\ge1\), choose a point in the enclosing
+\(\rho_{r-1}\)-class belonging to every listed set meeting \(F\).
+Indeed cover each old class by clopen neighbourhoods missing all listed
+sets excluding their centres. Refine a finite subcover by a finite quotient.
+
+For each class \(K_x=\gamma^{-1}(x)\), approximate \(Q\) at precision \(c(E)\) by
+\[
+ (p,E)\in Q_x\quad\Longleftrightarrow\quad
+ \exists v\quad (p,E)\in Q(v),\quad \rho_{c(E)}(v)\in\rho_{c(E)}(K_x).
+\]
+Then \(Q(u)\subseteq Q_{\gamma(u)}\), with equality at \(u_0\)
+by the first refinement (\(\{u_0\}\) forces the chosen point to be \(u_0\)).
+\(Q_xQ_y\subseteq Q_{xy}\) by the count inequality.
+At \(e^2=e\), from \((p,E)^2=(p,E)\in Q_e\) insert any \(m\in D(z)\),
+\(z\in K_e\). The \(\rho_{c(E)}\)-class of \(z\) also contains \(v\) as above
+and \(z^\omega\). Its chosen point \(h\) thus satisfies \(h^2=h\),
+\((p,E)\in Q(h)\) and \(m\in D(h)\). Insert at \(h\) since \(\V_i\subseteq\W_i\).
+For strict growth \(c(E[m])\le c(E)-1\), so \((p,E[m])\in Q_e\).
+
+\head{Factorization forests.}
+Apply Simon to products of generators \((u,p)\in B_P\) mapped to
+\((\gamma(u),p)\). At each height use finitely many products \(K\) of classes
+\(K_y\) so that each node of product \((u,p)\), \(x=\gamma(u)\), admits \(K,E\) with
+\[
+ u\in K\subseteq K_x,\qquad D(z)\subseteq E\ (z\in K),\qquad (p,E)\in Q_x .
+\]
+At a leaf take \(K=K_x\) and \(E=D(v)\) for the point \(v\) chosen for \(K_x\).
+Then \((v,p)\in B_P\). Use generator lifting and \(c(E)\le|2^{M_k}|\).
+Binary nodes multiply the products and bounds.
+
+At a node whose children all have the same idempotent image \((e,p)\),
+consider two disjoint intervals of children whose bounds have the same
+idempotent product \(E\). Replace the intervening product, if nonempty,
+by \(K_e\). Separate insertions into \(E\) in \(Q_e\),
+multiplied together with \(E\), give a bound containing
+\(E\cup E(\bigcup_{z\in K_e}D(z))E\).
+
+Use fixed-length blocks each admitting such an idempotent interval
+(Ramsey), plus a short tail. Colour each block by one such product. Pair the first
+with the last of its colour, retaining the boundary pieces
+(keep a lone first block). Recurse on the suffix with one fewer colour.
+Thus finitely many \(K\). At bounded height pass to a constant \(K,E\)
+along products tending to \((u_0,p_0)\). Compactness gives \(u_0\in K\),
+so \(D(u_0)\subseteq E\). As \((p_0,E)\in Q(u_0)\), equality follows.
+
+\newpage
+\section{Why every pair in \texorpdfstring{\(\T\)}{T} enters the lower bound at finite depth}
+\noindent
+Return to \(\V_i=\co\W_{i-1}\). For a depth-\(n\) family \(P\), write
+\(\ok(P)\) if every tuple produced by strict insertion in \(P\) is
+produced \emph{by insertion} in \(O_n\) at some stage \(N\ge n\) of Section~1.
+All successful insertions persist as \(N\) increases. Hence one stage
+suffices for all these tuples, by finiteness of \(M_n\).
+At that stage \(P(u)\subseteq O_n^{(N)}\) for every \(u\), by the
+description of \(B_P\) in Section~3.
+
+\head{One extra set.}
+For the second insertion test we need a single \(q\) witnessing both \(m\)
+and \(t\). Given \(S,T\) at depths \(k<n\) respectively, define
+\(S*_\ell T\) at depth \(n+1\) by keeping the inputs and suppliers of \(S\).
+Of the new coordinates activate only \((n,\ell)\), with all idempotent
+inputs enabled and supplier \(T\).
+Attainment gives
+\[
+ m\in S(z)\quad\Longrightarrow\quad
+ \exists q\in(S*_\ell T)(z)\qquad
+ \pi_kq=m,\quad q_{n,\ell}=\bigcup_{z\le_\ell h}T(h).
+\]
+To ensure such \(q\) occur in the computation, define for \(1\le i\le j\),
+quantifying over all families \(T\) of depth greater than that of \(S\),
+\[
+ \ok_1(S)=\ok(S),\qquad
+ \ok_i(S)=\ok(S)\ \land\
+ \forall T\,\bigl(\ok_{i-1}(T)\Rightarrow\ok(S*_{i-1}T)\bigr)
+ \quad(i>1).
+\]
+
+\head{Claim.}
+If the supplier of each active \((k,i)\) of \(P\) satisfies \(\ok_i\),
+then \(\ok(P)\).
+Among counterexamples at all depths minimize lexicographically the numbers
+of enabled inputs in \(P\) alone, by level \(j,\ldots,1\). Let \(n\) be its depth.
+Fix an insertion in \(P\) whose output is never produced by finite insertion.
+Say it inserts \(m\in S(z)\) into \(t\in P(h)\) at \((k,i)\), \(z\le_{i-1}h\).
+Disable \(t_{k,i}\). Still \(t\in P^-(h)\), and \(\ok(P^-)\)
+by minimality. For \(i=1\) use this and \(\ok(S)\) to pass the first test.
+
+For \(i>1\) we even have \(\ok_{i-1}(P^-)\). Immediate for \(i=2\).
+Otherwise each required \(P^-*_{i-2}T\) satisfies the supplier hypothesis
+and has smaller vector. One level-\(i\) input lost, only level \(i-2\)
+added. Hence \(\ok_i(S)\) gives \(\ok(S*_{i-1}P^-)\).
+With \(T=P^-\) and \(\ell=i-1\), the displayed \(q\) at \(z\) therefore
+occurs in \(O_{n+1}\) and satisfies \(\pi_kq=m,\ t\in q_{n,i-1}\).
+This passes the second test, a contradiction.
+
+Under the same hypothesis the claim gives every \(\ok_i(P)\) too.
+Apply it to each required extension, whose sole new supplier satisfies
+its condition by assumption. Induct on depth from zero to discharge
+the supplier hypothesis everywhere. At depth one take \(P_1\) of Section~2.
+Attainment gives \(\T=\bigcup_N L_N\). Both bounds are monotone in a
+finite universe, hence stopping.
+
+\section{Adapting both bounds to bases containing group languages}
+Let \(\G\) be a quotienting Boolean algebra of group languages
+with decidable separation of \(\{\eps\}\) from regular languages.
+Call \(u\) neutral if \(u\equiv_\G\eps\). A regular language has a neutral
+point in its closure iff \(\{\eps\}\) is not \(\G\)-separable from it.
+Allow a quotienting lattice \(\C\supseteq\G\) with a given finite morphism
+\(\delta\) and table \(\preceq\) such that for neutral \(h,z\),
+\(h\le_\C z\iff\delta(h)\preceq\delta(z)\).
+For instance, adjoin a finite quotienting lattice to \(\G\).
+Use Section~1 with \(\V_i=\C\vee\co\W_{i-1}\).
+Join \(\delta\) to \(\mu\) and project back at the end.
+Write \(\delta_t\) for the resulting \(\delta\)-component of \(t\) in \(H\) or \(M_n\).
+
+\head{Upper bound.}
+To generate \(e\,R_i\,eme\) require also \(\delta_e\preceq\delta_m\)
+and a neutral \(z\) with \(\alpha(z)=m\). The formula for \(\U_i^\alpha\)
+now has \(\C\vee\co\U_{i-1}^\alpha\) inside \(\Pol\).
+
+\head{Lower bound.}
+On each \(M_n\) start with edges \(s\xrightarrow{a}s\beta_n(a)\).
+Take \(O_n\) to be the vertices reachable from \(1_{M_n}\).
+Require \(\delta_t\preceq\delta_m\) and, for each tested tuple (\(t,m\)
+or \(q\)), a neutral point in the closure of the language of paths from
+the corresponding identity to that tuple. For each successful insertion
+with output \(r\in M_n\), add \(s\xrightarrow{\eps}sr\) for all \(s\in M_n\).
+Repeat until no edge is added.
+
+Each path from the identity has a label agreeing modulo \(\G\) with a realization of its endpoint
+since insertion outputs are realized at idempotents. Pass to limits for
+neutral realizations. Conversely, under \(\ok(P)\), generator products
+\((u_d,t)\to(u,t)\) give paths to \(t\) with labels \(w_d\equiv_\G u_d\).
+Any accumulation point of the labels agrees with \(u\) modulo \(\G\).
+This suffices in Section~4 since \(h^2=h\) and \(h\le_{\V_i}z\) force
+both \(h,z\) neutral.
+\end{document}
