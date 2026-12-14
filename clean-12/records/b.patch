@@ -1,0 +1,203 @@
+--- build/a/main.tex
++++ build/b/main.tex
+@@ -177,7 +177,7 @@
+  \Sigma_i[<]=\pol(\Pi_{i-1}[<]),\qquad \Pi_i[<]=\Co\Sigma_i[<] .
+ \end{equation}
+ For the connection with quantifier alternation, see Perrin and
+-Pin~\cite{perrin-pin86} and Pin and Weil~\cite{piwe97}.
++Pin~\cite{perrin-pin86} and Pin~\cite[Thm.~4.1(3)]{pin17}.
+ Restricting \(\Sigma_i[<]\) to \(A^+\) gives exactly the languages
+ defined by one \(\Sigma_i[<]\) sentence (\Cref{prop:logic}).
+ Thus for \(L,L'\subseteq A^+\) we can seek a separator on \(A^*\).
+@@ -327,16 +327,13 @@
+ An element is \emph{idempotent} if it equals its square.
+ Suppose \(h\) is idempotent and belongs to the marked product
+ \(L_0a_1L_1\cdots a_kL_k\) with \(L_i\in\cV\).
+-Take a morphism \(\alpha\) recognizing this product and all
+-two-sided quotients of the \(L_i\). Choose words \(w,w'\) with
+-\(\alpha(w)=\hat\alpha(h)\) and \(\alpha(w')=\hat\alpha(z)\).
+-Every positive power of \(w\) has the image of \(h\).
+-In a sufficiently long power a factorization witnessing membership
+-leaves an interior copy without any of the \(k\) marked letters.
+-Replacing that copy by \(w'\) requires only preserving membership
+-in a quotient of one factor language. This is where we use
+-\(h\leq_{\cV}z\). The resulting word has the image of \(hzh\)
+-(\Cref{lem:insert}).
++Think of \(h\) as a product of many copies of itself.
++A witnessing factorization uses only \(k\) marked letters,
++so some interior copy fits entirely inside one factor.
++Replacing it by \(z\) preserves membership in the corresponding
++two-sided quotient of \(L_i\), since \(h\leq_{\cV}z\).
++The result is \(hzh\). We give the argument with finite
++representatives in \Cref{lem:insert}.
+ 
+ Thus \(h\leq_{\cW}hzh\) when \(h^2=h\). If \(E\) is contained
+ in \(D(h)\), the set of images above \(h\),
+@@ -402,20 +399,23 @@
+ \(\hat\alpha(u)\) need not let us compute \(D(u)\) (\Cref{ex:cyclic}).
+ 
+ \mypar[]{How do we certify an insertion?}
+-Suppose we want to insert \(m\) into \(E\) obtained at \(h\).
+-We need a profinite word \(z\) of image \(m\) with
++Suppose we want the result of inserting \(m\) into an idempotent
++pair \((s,E)\). By \Cref{def:word} it suffices to find an
++idempotent \(h\) of image \(s\) with \(E\in P(h)\) and a
++\(z\) of image \(m\) with
+ \(h\leq_{\Pi_{j-1}[<]}z\), i.e., \(z\leq_{\Sigma_{j-1}[<]}h\).
+ For \(j=1\) the comparison is automatic. For \(j>1\) we have
+-reversed the comparison. Write \(s=\hat\mu(h)\).
+-Showing only the coordinates we need, we seek
++reversed the comparison. Showing only the coordinates we need,
++we seek
+ \[
+          (m,F)\qquad\text{with}\qquad (s,E)\in F,
+ \]
+ where \(F\) is a set of pairs obtainable above the same \(z\)
+-at level \(j-1\). These pairs belong to \(M\times 2^M\)
+-with coordinatewise multiplication. At the next reversal we
+-keep sets of tuples such as \((m,F)\). Thus at each step we
+-adjoin sets of earlier tuples.
++at level \(j-1\). Membership of \((s,E)\) in \(F\) ties \(E\)
++and the comparison to the same witness. This witness need
++not be idempotent. We can justify the result at its idempotent
++power (\Cref{lem:lower-sound}). At the next reversal we keep
++sets of tuples such as \((m,F)\).
+ 
+ Each reversal lowers the level of the comparison, but obtaining
+ \(E\) may again require insertions at level \(j\). How far must
+@@ -455,9 +455,9 @@
+ \(EX\) for \(X\subseteq M\). Multiplication cannot increase
+ this count and a strict enlargement by insertion decreases it.
+ Thus we can still obtain \(E\) at \(h\) after forbidding insertion
+-from \(E\). If the computation misses the insertion output at
+-every depth, it must also miss the tuple containing \(m\) and
+-\(F\) obtained under this restriction. In \Cref{sec:reversals}
++from \(E\). If no depth gives the output by insertion, then
++no depth gives the tuple \((m,F)\) obtained under this restriction.
++Otherwise \(F\) would contain \((s,E)\) and justify the insertion. In \Cref{sec:reversals}
+ we show why these reversals must end.
+ 
+ \mypar[]{Why can we fill a set at a limit?}
+@@ -997,8 +997,8 @@
+ Every refinement is refined by some \(\alpha_d\). For
+ \((s,E)\in B_{\alpha_d}\) choose a common first representative
+ \(u\) and representatives \(v_m\) for \(m\in E\) as in
+-\eqref{eq:upper}. For fixed \(s,E\), the possible simultaneous choices in
+-\(\hat{A^*}\) form decreasing compact sets. By
++\eqref{eq:upper}. For fixed \(s,E\), the possible simultaneous
++choices of \(u\) and the \(v_m\) form decreasing compact sets. By
+ \eqref{eq:preorders} their intersection consists precisely of
+ the witnesses in \eqref{eq:source}. Hence membership at every
+ stage is equivalent to membership in \(\cT\).
+@@ -1168,6 +1168,10 @@
+                      L_N\subseteq\cT\subseteq B_{\alpha_N}.
+ \]
+ Algorithm~\ref{alg:compute} stops as soon as the two bounds agree.
++By \Cref{lem:upper} the upper bounds decrease to \(\cT\).
++Since \(M\times 2^M\) is finite, it remains to prove
++\(\cT\subseteq\bigcup_N L_N\).
++\newpage
+ \begin{algorithm}[H]
+ \caption{Computing \(\cT\) by upper and lower bounds}\label{alg:compute}
+ \begin{algorithmic}[1]
+@@ -1205,10 +1209,6 @@
+ \end{algorithmic}
+ \end{algorithm}
+ 
+-By \Cref{lem:upper} the upper bounds decrease to \(\cT\).
+-Since \(M\times 2^M\) is finite, termination will follow once
+-we prove \(\cT\subseteq\bigcup_N L_N\).
+-
+ \section{Why a finite depth suffices}\label{sec:meaning}
+ 
+ At depth one we want \(\hat\mu(u)\) together with the whole
+@@ -1274,7 +1274,9 @@
+ same \(u\).
+ 
+ \begin{proof}[Proof of \Cref{thm:word}]
+-Take \(n=i=1\), \(\cV_1=\cV\) and \(S(u)=\{\hat\mu(u)\}\)
++We may restrict \(\mu\) to its image since all rules of
++\Cref{def:word} keep sets inside it. Take \(j=n=i=1\),
++\(\cV_1=\cV\) and \(S(u)=\{\hat\mu(u)\}\)
+ on \(M_0\). With \((0,1)\) enabled as in \Cref{thm:add}, the
+ sets obtained are exactly those of \Cref{def:word}. Indeed
+ the initial singletons follow from products and limits, and
+@@ -1310,9 +1312,9 @@
+ products by \Cref{lem:support} below.
+ \end{proof}
+ 
+-At level one every profinite
+-word lies above \(\eps\), so \(p_1(\eps)_{0,1}=M\) whereas
+-the unit has just \(\{1\}\) there. The map \(p_n\) need not be continuous.
++The map \(p_n\) need not preserve the unit. At level one every
++profinite word lies above \(\eps\), so \(p_1(\eps)_{0,1}=M\)
++whereas the unit has just \(\{1\}\) there. Nor need \(p_n\) be continuous.
+ The set on \((0,2)\) can grow at a limit (\Cref{ex:cyclic}).
+ 
+ How does generation compare with realization in \Cref{sec:algorithm}?
+@@ -1342,15 +1344,15 @@
+ 
+ \subsection{Which insertions are needed?}
+ 
+-We must still show that the algorithm obtains \(p_n(u)\)
+-at some finite depth. To justify an insertion by \eqref{eq:reverse}
++If we continue the lower computation to sufficiently large
++depth \(N\), do we obtain \(p_n(u)\) in \(O_n^{(N)}\)? To justify an insertion by \eqref{eq:reverse}
+ we need its input tuple above a witness for the tuple to insert.
+ Could obtaining that input already require the insertion?
+ We count right products to exclude this possibility.
+ 
+ \begin{lemma}\label{lem:drop}
+-For a finite monoid \(H\) put \(c(E)=|E2^H|\) for \(E\subseteq H\),
+-counting the distinct right products \(EF\), \(F\subseteq H\).
++For \(E\) in the power monoid of a finite monoid \(H\), write
++\(E2^H=\{EF\mid F\subseteq H\}\) and put \(c(E)=|E2^H|\).
+ Then \(c(XEY)\leq c(E)\) for all \(X,Y\subseteq H\).
+ If \(m\in H\), \(E^2=E\) and \(G=E\cup E\{m\}E\supsetneq E\),
+ then \(c(G)<c(E)\).
+@@ -1388,7 +1390,7 @@
+ coordinate.
+ \end{proof}
+ 
+-Which tuples must the algorithm obtain to account for all of \(P\)?
++Which tuples suffice to account for all of \(P\)?
+ The generators of \(P\) are the pairs \((\eps,1)\), \((a,\beta_n(a))\)
+ and all pairs \((h,r)\) obtained by a strict insertion in
+ \Cref{def:family} from an input in \(P(h)\).
+@@ -1410,15 +1412,19 @@
+ 
+ \subsection{What would a missing insertion require?}\label{sec:missing}
+ 
+-Consider any sequence \(P_0,\ldots,P_n\) as in
+-\Cref{sec:alltuples}, now allowing arbitrary choices of
+-enabled inputs at every depth. We still take the tuples
++Here and in the next subsection consider any sequence
++\(P_0,\ldots,P_n\) as in \Cref{sec:alltuples}, now allowing
++arbitrary choices of enabled inputs at each depth. We still take the tuples
+ to insert on \((k,i)\) from \(P_k\).
+ 
+ For the proof put \(O_d=\bigcup_{N\geq\max(1,d)}O_d^{(N)}\).
+ Say that the computation obtains an output \emph{by insertion}
+ if the insertion test succeeds for that output at some finite
+-depth, even if products already give it. By \Cref{lem:generators},
++depth, even if products already give it. This will matter in
++\Cref{sec:extension}, where a successful insertion gives a
++transition reading no letter.
++
++By \Cref{lem:generators},
+ if every strict insertion output of \(P_d\) is obtained this
+ way, then \(P_d(u)\subseteq O_d\) for every \(u\). Indeed the
+ finitely many outputs occur together at some depth, and the
+@@ -1970,10 +1976,8 @@
+ Indeed \(aba\) is the only factor of \(aba\) or \(bab\) containing
+ two \(a\)'s. With \(b\) in place of \(a\) we get \(\{0,bab\}\).
+ Every value with first coordinate \(0\) has its set contained
+-in one of these two sets. Indeed, if a profinite word above the first witness has nonzero image,
+-it is a factor of \(aba\) or \(bab\). The first witness must
+-be a scattered subword of this factor by \Cref{ex:aba}.
+-Among such subwords only \(aa\) and \(bb\) have image \(0\).
++in one of these two sets by the refined upper bound of
++\Cref{ex:refinement} and \Cref{lem:upper}.
+ The last step therefore outputs the subsets of the two sets
+ separately. In particular the pair \((0,\{aba,bab\})\)
+ is absent, as required.

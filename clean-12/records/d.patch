@@ -1,0 +1,206 @@
+--- build/c/main.tex
++++ build/d/main.tex
+@@ -946,9 +946,11 @@
+ \end{lemma}
+ \begin{proof}
+ Write \(R_i^\alpha\) when comparing different morphisms.
+-Projection to a coarser image preserves \eqref{eq:upperrule},
+-products and transitivity. Thus it preserves every comparison
+-by induction on \(i\), and the sets decrease.
++Projection to a coarser image preserves each comparison by
++induction on \(i\). This holds at level zero. At level \(i>0\)
++each step of \eqref{eq:upperrule} projects to a valid step
++by induction, so a chain of steps in contexts projects to a
++chain. Thus the sets decrease.
+ 
+ Let \(\alpha_d\) join \(\mu\) to the first \(d\) morphisms of
+ \Cref{sec:prof}. We prove by induction on \(i\) that
+@@ -1170,6 +1172,10 @@
+ Since \(M\times 2^M\) is finite, it remains to prove
+ \(\cT\subseteq\bigcup_N L_N\).
+ \newpage
++\noindent
++In Algorithm~\ref{alg:compute}, \(M_n\) is the monoid of tuples
++at depth \(n\), \(\beta_n\colon A^*\to M_n\) the morphism of
++\eqref{eq:tower} and \(\pi_k\) the projection to \(M_k\).
+ \begin{algorithm}[H]
+ \caption{Computing \(\cT\) by upper and lower bounds}\label{alg:compute}
+ \begin{algorithmic}[1]
+@@ -1230,7 +1236,8 @@
+ idempotent sets in \(2^{M_k}\) are enabled as inputs to insertion.
+ If any are enabled, choose a family \(S_{k,i}\) already defined on
+ \(M_k\) to supply the tuples to insert. These choices are
+-independent and stay fixed when we disable an input.
++independent. Disabling an input leaves all the \(S_{k,i}\)
++and all other inputs unchanged.
+ 
+ Use the morphism \(\beta_n\) of \eqref{eq:tower} and put
+ \(\cV_i=\Pi_{i-1}[<]\). Take the least family satisfying
+@@ -1260,7 +1267,8 @@
+ a family \(S\) on \(M_k\) for the tuples to insert.
+ At each \(u\), ignoring this coordinate gives the same tuples
+ in \(P(u)\) and \(Q(u)\). For \emph{each} choice of the other
+-components, the sets on \((k,i)\) in \(Q(u)\) have greatest member
++components occurring in \(P(u)\), the sets on \((k,i)\) in
++\(Q(u)\) have greatest member
+ \[
+           D_S(u)=\bigcup_{u\leq_{\cW}v}S(v),
+                  \qquad \cW=\pol(\cV_i).
+@@ -1391,8 +1399,9 @@
+ \end{proof}
+ 
+ Which tuples suffice to account for all of \(P\)?
+-The generators of \(P\) are the pairs \((\eps,1)\), \((a,\beta_n(a))\)
+-and all pairs \((h,r)\) obtained by a strict insertion in
++The generators of \(P\) are the unit \((\eps,1)\), the letter
++pairs \((a,\beta_n(a))\) for the morphism \(\beta_n\) of
++\eqref{eq:tower} and all pairs \((h,r)\) obtained by a strict insertion in
+ \Cref{def:family} from an input in \(P(h)\).
+ Write \(B_P\) for this set of generators.
+ 
+@@ -1402,8 +1411,8 @@
+ \end{lemma}
+ \begin{proof}
+ For fixed tuples the conditions on \(h,z\) for insertion are
+-closed since the inequality and membership in \(P\) and \(S_{k,i}\)
+-pass to limits. There are finitely many choices of coordinates
++closed since the inequality and membership in \(P\) and in
++the family \(S_{k,i}\) supplying \(m\) pass to limits. There are finitely many choices of coordinates
+ and tuples. This gives compactness. The limits of products belong
+ to the family. Conversely they are closed under products and
+ limits, and every strict insertion applicable to them has its
+@@ -1455,10 +1464,8 @@
+ 
+ Now enable all inputs on \((n,i-1)\) with \(P_n^-\) supplying
+ the tuples to insert. Since \(z\leq_{\Sigma_{i-1}[<]}h\),
+-\Cref{thm:add} gives \(q\in P_{n+1}(z)\) with
+-\[
+-                 \pi_k(q)=m,\qquad t\in q_{n,i-1}.
+-\]
++\Cref{thm:add} gives \(q\in P_{n+1}(z)\) with projection
++\(\pi_k(q)=m\) and with \(t\in q_{n,i-1}\).
+ If \(q\in O_{n+1}\), \eqref{eq:reverse} would give \(r\)
+ by insertion. Hence some strict insertion output of \(P_{n+1}\)
+ is missing in the same sense. There is no earlier failure,
+@@ -1545,9 +1552,9 @@
+ \end{proof}
+ 
+ \begin{corollary}\label{cor:all}
+-At each depth \(n\), the downward closure of \(O_n\) under
+-\(\sqsubseteq\) consists of exactly the tuples realized at some
+-profinite word.
++At each depth \(n\), the downward closure of \(O_n\) under the
++recursive preorder \(\sqsubseteq\) of \Cref{sec:alltuples} consists
++of exactly the tuples realized at some profinite word.
+ \end{corollary}
+ \begin{proof}
+ By \Cref{lem:complete} with all inputs enabled,
+@@ -1556,10 +1563,11 @@
+ \end{proof}
+ 
+ \begin{proof}[Proof of \Cref{thm:main}]
+-At depth one the greatest tuple \(p_1(u)\) has first image
+-\(\hat\mu(u)\) and set \(D(u)\) on \((0,j)\).
+-Taking subsets in \eqref{eq:lower} therefore gives
+-\(\bigcup_N L_N=\cT\). By \Cref{lem:upper} the upper bounds
++At depth one \(p_1(u)\) has first image \(\hat\mu(u)\) and
++on \((0,j)\) the set \(D(u)\) of images above \(u\) at level \(j\).
++Taking subsets as in \eqref{eq:lower} shows that the lower
++bounds \(L_N\) exhaust the relation \(\cT\) of common first witnesses.
++By \Cref{lem:upper} the upper bounds
+ decrease to the same finite relation, so
+ Algorithm~\ref{alg:compute} terminates.
+ \end{proof}
+@@ -1831,8 +1839,9 @@
+ It suffices to obtain \((p_0,E)\in R(u_0)\) with
+ \(D_S(u_0)\subseteq E\), since \eqref{eq:bound} then gives equality.
+ 
+-Apply \Cref{lem:refine} to a morphism recognizing \(R\) and the
+-closed sets
++Recall that \(L\) is the product of the coordinates other than
++\(c=(k,i)\). Apply \Cref{lem:refine} to a morphism recognizing
++\(R\) and the closed sets
+ \[
+  \{h\mid h^2=h\},\qquad \{u\mid (u,p)\in B_P\}\ (p\in L),\qquad
+  \{u\mid m\in D_S(u)\}\ (m\in M_k).
+@@ -1891,8 +1900,9 @@
+ 
+ Multiplying along the first interval gives
+ \((p,E)\in R(z)=R(v_e)\) for some \(z\in K_e\).
+-Each \(m\in D_S(v_e)\) has a witness above \(v_e\) in
+-\(\cW\), hence also in \(\cV_i\). Thus \(v_e\in H_m\).
++Each \(m\in D_S(v_e)\) belongs to \(S(y)\) for some \(y\)
++above \(v_e\) in \(\cW=\pol(\cV_i)\), hence also above \(v_e\)
++in \(\cV_i\). Thus \(v_e\in H_m\).
+ Since \(v_e,p,E\) are idempotent, stability gives
+ \((p,E\cup E\{m\}E)\in R(v_e)\) for each such \(m\).
+ Multiply \((p,E)\) by all these pairs at \(v_e\) to obtain
+@@ -2246,8 +2256,10 @@
+ \]
+ Test the latter condition by \eqref{eq:emptyword} for
+ \(B=\alpha^{-1}(m)\). As before, take the least compatible
+-preorder generated by the rule and use \eqref{eq:upper}
+-with the projection to \(M_0\).
++preorder generated by the rule. For the upper bound \(B_\alpha\)
++of \eqref{eq:upper}, take the elements above a single \(s\in H\)
++in \(R_j\), project \(s\) and these elements to \(M_0\) and
++allow every subset of the projected set.
+ 
+ \begin{lemma}\label{lem:groups-upper}
+ The sets \(B_\alpha\) decrease under refinement, and
+@@ -2311,9 +2323,8 @@
+ \(Z_n^{(N)}\subseteq O_n^{(N)}\).
+ 
+ To insert \(m\in M_k\) at an idempotent tuple \(t\in M_n\)
+-on coordinate \((k,i)\), where \(t_{k,i}\subseteq M_k\),
+-require that the insertion be strict and that
+-\(\delta_t\preceq\delta_m\). In addition require
++on coordinate \((k,i)\), require that \(E=t_{k,i}\) increase
++strictly to \(E\cup E\{m\}E\) and that \(\delta_t\preceq\delta_m\). In addition require
+ \begin{itemize}
+ \item for \(i=1\), \(t\in Z_n^{(N)}\) and \(m\in Z_k^{(N)}\),
+ \item for \(i>1\), \(n<N\) and some \(q\in Z_{n+1}^{(N)}\)
+@@ -2354,8 +2365,9 @@
+ 
+ \subsection{Why the paths suffice}
+ 
+-Use the sequences \(P_0,\ldots,P_n\) of \Cref{sec:missing}
+-with \(\theta\) and the lattices \(\cV_i\) of \Cref{lem:jump}.
++As in \Cref{sec:missing}, use families \(P_0,\ldots,P_n\)
++with arbitrary choices of enabled inputs, now for
++\(\theta=(\mu,\delta)\) and the lattices \(\cV_i\) of \Cref{lem:jump}.
+ An output \(r\) is obtained by insertion if the test succeeds
+ at some finite depth, giving \(s\xrightarrow{\eps}sr\) for
+ every state \(s\) of the automaton.
+@@ -2398,19 +2410,24 @@
+ 
+ With all inputs enabled, \Cref{thm:greatest,cor:pointwise}
+ apply with \(\cP_i\) in place of \(\Sigma_i[<]\).
+-Thus \(p_n(u)\in O_n\) and, for neutral \(u\), \(p_n(u)\in Z_n\).
++Thus the greatest tuple \(p_n(u)\) belongs to \(O_n\) and,
++for neutral \(u\), to \(Z_n\).
+ By \Cref{lem:groups-paths} the downward closures of \(O_n,Z_n\)
+-under \(\sqsubseteq\) consist exactly of the tuples realized at
++under the recursive preorder \(\sqsubseteq\) of \Cref{sec:alltuples}
++consist exactly of the tuples realized at
+ some profinite word and at some neutral profinite word, respectively.
+ 
+ \begin{proof}[Proof of \Cref{thm:extended,thm:base}]
+-Use \(O_1^{(N)}\) in \eqref{eq:lower}, since a common first
+-witness need not be neutral. The coordinate \((0,j)\) of
+-\(p_1(u)\) contains exactly the \(\hat\theta\)-images above
+-\(u\) in \(\cP_j\). Thus \(\bigcup_N L_N=\cT_\theta\).
++Form the lower bound \(L_N\) of \eqref{eq:lower} by taking
++subsets of \(t_{0,j}\) separately for each \(t\in O_1^{(N)}\).
++We use all reachable tuples since the common first witness
++need not be neutral. The coordinate \((0,j)\) of \(p_1(u)\)
++contains exactly the \(\hat\theta\)-images above \(u\) in \(\cP_j\). Thus the union of the \(L_N\) is the relation
++\(\cT_\theta\) of common first witnesses for \(\theta\).
+ Join \(\theta\) to the first \(N\) finite morphisms to obtain
+ \(\alpha_N\). By \Cref{lem:groups-upper} and finiteness,
+-eventually \(L_N=B_{\alpha_N}\). Stop at equality.
++the upper bound \(B_{\alpha_N}\) eventually equals \(L_N\).
++Stop at equality.
+ 
+ For the projection \(\rho\colon M_0\to M\) we obtain
+ \(\cT=\{(\rho(s),\rho(E))\mid(s,E)\in\cT_\theta\}\),

@@ -1,0 +1,113 @@
+--- build/b/main.tex
++++ build/c/main.tex
+@@ -29,9 +29,7 @@
+   \step[fieldsource=doi,final]\step[fieldset=url,null]}}}
+ \addbibresource{bib.bib}
+ \newcommand{\Bool}{\mathrm{Bool}}
+-\newcommand{\Lat}{\mathrm{Lat}}
+ \newcommand{\Co}{\mathrm{co}}
+-\newcommand{\im}{\operatorname{im}}
+ 
+ \title{Separation in the Alternation Hierarchy of First-Order Logic on Words}
+ \titlerunning{Separation in the Alternation Hierarchy}
+@@ -64,9 +62,9 @@
+ 
+ Fix a morphism into a finite monoid recognizing both inputs,
+ so membership in each depends only on a word's image.
+-Failure of separation may require \emph{profinite words}.
+-These are limits of sequences of words whose images under each
+-morphism into a finite monoid are ultimately constant.
++To witness failure of separation we use \emph{profinite words},
++limits of sequences of words whose images under each morphism
++into a finite monoid are ultimately constant.
+ These eventual images form the tuple representing the limit.
+ A regular language contains the limit exactly when it contains
+ all sufficiently late terms.
+@@ -327,13 +325,13 @@
+ An element is \emph{idempotent} if it equals its square.
+ Suppose \(h\) is idempotent and belongs to the marked product
+ \(L_0a_1L_1\cdots a_kL_k\) with \(L_i\in\cV\).
+-Think of \(h\) as a product of many copies of itself.
+-A witnessing factorization uses only \(k\) marked letters,
+-so some interior copy fits entirely inside one factor.
+-Replacing it by \(z\) preserves membership in the corresponding
+-two-sided quotient of \(L_i\), since \(h\leq_{\cV}z\).
+-The result is \(hzh\). We give the argument with finite
+-representatives in \Cref{lem:insert}.
++Choose words representing \(h,z\) under a morphism recognizing
++the product and the quotients of the \(L_i\). Repeating the first
++word preserves its image. In a long enough power some interior
++copy contains no marked letter
++in a witnessing factorization. To replace that copy by the second
++word we need only preserve membership in a quotient of one \(L_i\).
++This is where we use \(h\leq_{\cV}z\) (\Cref{lem:insert}).
+ 
+ Thus \(h\leq_{\cW}hzh\) when \(h^2=h\). If \(E\) is contained
+ in \(D(h)\), the set of images above \(h\),
+@@ -413,8 +411,8 @@
+ where \(F\) is a set of pairs obtainable above the same \(z\)
+ at level \(j-1\). Membership of \((s,E)\) in \(F\) ties \(E\)
+ and the comparison to the same witness. This witness need
+-not be idempotent. We can justify the result at its idempotent
+-power (\Cref{lem:lower-sound}). At the next reversal we keep
++not be idempotent. We justify the result at the idempotent
++limit of its factorial powers (\Cref{lem:lower-sound}). At the next reversal we keep
+ sets of tuples such as \((m,F)\).
+ 
+ Each reversal lowers the level of the comparison, but obtaining
+@@ -784,7 +782,7 @@
+ To compute the images above a product from those above its
+ factors, we show how a factorization of \(u\) induces one of \(v\) when \(u\leq_{\cW}v\).
+ We may also keep a specified letter between the factors.
+-For the unmarked case see Almeida,
++For related factorizations see Almeida,
+ Kl\'ima and Kunc~\cite[Thm.~3.1 and Cor.~3.2]{almeidaKK18}.
+ 
+ \begin{lemma}\label{lem:cuts}
+@@ -1318,9 +1316,11 @@
+ The set on \((0,2)\) can grow at a limit (\Cref{ex:cyclic}).
+ 
+ How does generation compare with realization in \Cref{sec:algorithm}?
+-An empty set can be realized but is never generated. At depth
+-two a requested set may itself contain a tuple with an empty
+-set. We must therefore allow smaller sets at every depth.
++Take \(M=\{1\}\) and \(j=1\). Only \((1,\{1\})\) is generated
++at depth one, yet \((1,\emptyset)\) is realized at \(\eps\).
++At depth two a set containing just \((1,\emptyset)\) is therefore
++possible above \(\eps\), though it is not a subset of the generated
++set. We must allow smaller sets at every depth.
+ 
+ Write \(t\sqsubseteq p\) if the first images agree and, for
+ each \((k,i)\), every member of \(t_{k,i}\) is \(\sqsubseteq\)
+@@ -1747,10 +1747,10 @@
+ \begin{proof}
+ Let \(\alpha_d\) join the first \(d\) finite morphisms of
+ \Cref{sec:prof} and put \(\rho_d(u,t)=(\hat\alpha_d(u),t)\).
+-A profinite word carrying a tuple and one permitting an insertion
+-may have the same \(\hat\alpha_d\)-image without coinciding.
+-We allow such insertions and show that the extra tuples disappear
+-under refinement.
++An idempotent tuple \(t\) may belong to \(T(u)\) and be absent
++from \(T(h)\) for some \(h\in H_m\) of the same finite image as
++\(u\). We allow insertion at this image and show that the extra
++tuples disappear under refinement.
+ 
+ Let \(J\) be a set of idempotents of \(2^{M_k}\).
+ Starting with \(\rho_d(T)\), close under products and the following
+@@ -2121,13 +2121,9 @@
+  \cP_1=\pol(\cC),\qquad
+  \cP_{i+1}=\pol(\Bool(\cP_i)),
+ \]
+-where \(\Bool\) denotes Boolean closure. To reverse inequalities
+-write \(\Lat\) for closure under finite unions and intersections
+-and put
+-\[
+- \cV_1=\cC,\qquad
+- \cV_{i+1}=\Lat(\Co\cP_i\cup\cC).
+-\]
++where \(\Bool\) denotes Boolean closure. To reverse inequalities,
++put \(\cV_1=\cC\) and let \(\cV_{i+1}\) be the lattice
++generated by \(\Co\cP_i\) and \(\cC\).
+ All these classes are quotienting lattices by \Cref{lem:pol} and
+ the fact that quotients commute with Boolean operations.
+ 
