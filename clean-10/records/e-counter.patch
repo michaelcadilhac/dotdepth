@@ -1,0 +1,438 @@
+--- d/counter.tex
++++ e/counter.tex
+@@ -2,6 +2,7 @@
+ \hideLIPIcs
+ \nolinenumbers
+ \usepackage{ifdraft}
++\usepackage{algorithm,algpseudocode}
+ \usepackage{xcolor}
+ \usepackage[normalem]{ulem}
+ \usepackage{contour}
+@@ -952,8 +953,9 @@
+ changes. Denote the results by \(O_n^{(N)}\).
+ 
+ Take an idempotent tuple \(t\in M_n\), a coordinate \((k,i)\)
+-and a middle \(m\in M_k\). Put \(E=t_{k,i}\). The proposed output is
+-\(t\) with just this set replaced by \(E\cup E\{m\}E\).
++and a middle \(m\in M_k\). Put \(E=t_{k,i}\). Write
++\(I_{k,i}(t,m)\) for \(t\) with just this set replaced by
++\(E\cup E\{m\}E\).
+ We consider only \emph{strict} insertions, those for which the
+ set grows. Include the output in the set for \(M_n\) in the following cases.
+ \begin{itemize}
+@@ -1094,26 +1096,68 @@
+ from a row have value zero. Write \(S_n\) for the row saved at
+ depth \(n\) after making a choice there.
+ 
+-\begin{enumerate}
+-\item Save the empty row \(S_0\). Start at depth one with just the
+-counter \(b(0,j)\) on \((0,j)\).
+-\item At depth \(n\) choose a coordinate \((k,i)\) with positive
+-counter and \(U_n(k,i)\ne\emptyset\). Save the current row as
+-\(S_n\) after decreasing this counter by one.
+-\item If \(n<N\), start depth \(n+1\) with a copy of \(S_k\)
+-and add the counter \(b(n,i-1)\) on \((n,i-1)\).
+-\end{enumerate}
+-
+-Try all choices, keeping the saved rows separate for each sequence.
+-Only the coordinate is chosen, so different unresolved insertions
+-on it give the same next row.
+-A sequence ends if no choice is possible or if it has made \(N\) choices.
++Start with \(S_0\) empty and the single counter \(b(0,j)\)
++on \((0,j)\). If we choose \((k,i)\) at depth \(n\), we save
++the current row with that counter decreased by one.
++For the next depth we copy \(S_k\) and add a counter on
++\((n,i-1)\). Thus the new row remembers how to obtain the
++middle, and its new counter refers back to the row just saved
++for the input.
+ 
+ \mypar{Stopping rule}
+-For \(N=1,2,\ldots\) compute the tables \(O_n^{(N)}\) of
+-\eqref{eq:lower} and the counts of \eqref{eq:counter}.
+-If no sequence makes \(N\) choices, return \(L_N\).
+-Otherwise repeat at \(N+1\).
++Algorithm~\ref{alg:compute} returns \(L_N\) if no sequence
++makes \(N\) choices. Its function \textsc{ReachesLimit}
++asks whether the choices made so far can be continued to
++\(N\) choices, including one at depth \(N\).
++
++\begin{algorithm}[H]
++\caption{Computing \(\cT\) by counting unresolved inputs}\label{alg:compute}
++\begin{algorithmic}[1]
++\Require \(j>0\) and \(\mu\colon A^*\to M\) onto a finite monoid
++\Ensure The relation \(\cT\) of \eqref{eq:source} for \(\Sigma_j[<]\)
++\Statex \(I_{k,i}(t,m)\) replaces \(E=t_{k,i}\) in \(t\) by \(E\cup E\{m\}E\).
++\For{\(N=1,2,\ldots\)}
++  \State Build \(M_n,\beta_n\) for \(0\leq n\leq N\) by \eqref{eq:tower}.
++  \State \(O_n^{(N)}\gets\{1_{M_n}\}\cup\{\beta_n(a)\mid a\in A\}\) for \(0\leq n\leq N\)
++  \Repeat
++    \State \(O_n^{(N)}\gets O_n^{(N)}\cup O_n^{(N)} O_n^{(N)}\) for \(0\leq n\leq N\)
++    \ForAll{\(0\leq k<n\leq N\), \(t^2=t\in O_n^{(N)}\) and \(m\in O_k^{(N)}\)}
++      \State If \(I_{k,1}(t,m)\ne t\), add \(I_{k,1}(t,m)\) to \(O_n^{(N)}\).
++    \EndFor
++    \ForAll{\(0\leq k<n<N\), \(2\leq i\leq j\) and \(q\in O_{n+1}^{(N)}\)}
++      \ForAll{\(t^2=t\in q_{n,i-1}\)}
++        \State \(r\gets I_{k,i}(t,\pi_k(q))\)
++        \State If \(r\ne t\), add \(r\) to \(O_n^{(N)}\).
++      \EndFor
++    \EndFor
++  \Until{no \(O_n^{(N)}\) changes}
++  \ForAll{\(0\leq k<n\leq N\) and \(2\leq i\leq j\)}
++    \State \(U_n(k,i)\gets\{t_{k,i}\mid t^2=t\in O_n^{(N)},\ \exists m\in O_k^{(N)}:\ I_{k,i}(t,m)\notin O_n^{(N)}\}\)
++  \EndFor
++  \State \(b(k,1)\gets 0\) for \(0\leq k<N\)
++  \State \(b(k,i)\gets|\bigcup_{k<n\leq N}U_n(k,i)|\) for \(0\leq k<N,\ 2\leq i\leq j\)
++  \State Start with empty rows \(S_0,S\) and set \(S(0,j)\gets b(0,j)\).
++  \If{\textbf{not} \textsc{ReachesLimit}\((1,S,S_0)\)}
++    \State \Return \(\{(\pi_0(t),E)\mid t\in O_1^{(N)},\ E\subseteq t_{0,j}\}\)
++  \EndIf
++\EndFor
++\Function{ReachesLimit}{$n,S,S_0,\ldots,S_{n-1}$}
++  \ForAll{\((k,i)\) with \(i>1,\ S(k,i)>0\) and \(U_n(k,i)\ne\emptyset\)}
++    \State If \(n=N\), \Return \textbf{true}.
++    \State Copy \(S\) to \(S_n\) and set \(S_n(k,i)\gets S(k,i)-1\).
++    \State Copy \(S_k\) to \(S'\) and set \(S'(n,i-1)\gets b(n,i-1)\).
++    \State If \textsc{ReachesLimit}\((n+1,S',S_0,\ldots,S_n)\), \Return \textbf{true}.
++  \EndFor
++  \State \Return \textbf{false}
++\EndFunction
++\end{algorithmic}
++\end{algorithm}
++
++The function tries each eligible coordinate in the current row
++\(S\) until one succeeds. Each recursive call has its own rows
++and uses the same \(N\), sets \(U_n(k,i)\) and counts \(b(k,i)\).
++Different unresolved insertions on one coordinate give the
++same next row.
+ 
+ \begin{example}\label{ex:choices}
+ Take the cyclic group of order four with generator \(g\) from
+@@ -1470,135 +1514,11 @@
+ this is exactly the relation \(\cT\) of common first witnesses.
+ \end{proof}
+ 
+-\subsection{Ruling out insertions using level one}
+-
+-Before proving \Cref{thm:add} in \Cref{sec:forest}, we examine
+-the cost of the stopping rule.
+-How much can we lose by counting insertions whose witnesses
+-cannot satisfy the comparison? Consider a monoid in which the image
+-of a word depends only on the letters occurring in it.
+-
+-\begin{example}\label{ex:join}
+-Let \(j=3\) and let \(A\) have \(d\geq2\) letters. Take as monoid
+-\(M\) the empty set, the singleton subsets of \(A\), and \(A\).
+-To multiply, take the union and replace any set of size at least
+-two by \(A\). Send \(a\) to \(\{a\}\).
+-At level two and above we can express both presence and absence
+-of each letter. Comparable profinite words therefore have the
+-same image. Hence \(L_1=\cT\), since products of letters already
+-give every image with its singleton.
+-
+-Yet on \((0,3)\) the counter starts at \(d+1\).
+-Indeed the set there is always the singleton of the first
+-image by realization and nonemptiness. Each first image except
+-\(A\) allows an unresolved insertion. At the tuple given by
+-a word of that image, insert the image of a letter outside it.
+-The tuple is idempotent, and the enlarged set would contain a
+-different image. The same argument at the unit gives an unresolved
+-insertion at every newly added level-two coordinate, using the
+-corresponding letter tuple as middle.
+-
+-For example, choose \((0,3)\), leaving count \(d\) in \(S_1\),
+-then \((1,2)\). At depth three we copy \(S_1\) and add
+-\((2,1)\) with count zero. Thus we can choose \((0,3)\) again.
+-Each choice of \((0,3)\) is followed, if there is another depth,
+-by the new level-two coordinate. This returns us to the saved
+-row with the decreased count and adds a level-one counter of zero.
+-These are the only choices.
+-Thus we can make \(2d+2\) choices given enough depth, and the
+-first stopping depth is \(2d+3\).
+-\end{example}
+-
+-To exclude such insertions we can use what we already computed
+-on coordinate \((0,1)\). Indeed the proof of \Cref{lem:complete}
+-applies to any target level \(1\leq a\leq j\), starting with
+-\((0,a)\) and reading that coordinate in \eqref{eq:lower}.
+-All other initial coordinates remain inactive in the proof.
+-For level one no first choice is possible. Thus, at every depth
+-limit \(N\), taking subsets of \(q_{0,1}\) together with
+-\(\pi_0(q)\) for \(q\in O_1^{(N)}\) gives exactly the relation
+-of common first witnesses at level one.
+-
+-\begin{lemma}\label{lem:filter}
+-When forming \(U_n(k,i)\) we may count an unresolved insertion
+-of \(m\) into \(E=t_{k,i}\) only if
+-\[
+-  \pi_0(q)=\pi_0(m),\qquad
+-  \{\pi_0(t)\}\cup\pi_0(E)\subseteq q_{0,1}
+-                 \qquad\text{for some }q\in O_1^{(N)}.
+-\]
+-Here \(\pi_0(E)\) is the direct image of \(E\).
+-\end{lemma}
+-\begin{proof}
+-In \Cref{lem:complete} we need this condition at the very
+-\(h,z\) justifying the missing insertion. In each family used
+-there, a tuple obtained at \(h\) is realized at \(h\).
+-Indeed this holds at depth zero and is preserved by the rules
+-of \Cref{def:family} whenever it holds for the families supplying
+-the middles. For insertion, if \(x,y\in E\) are realized at
+-\(v_x,v_y\) above \(h\) at level \(i\), then \(xmy\) is realized
+-at \(v_x z v_y\), and
+-\[
+-                  h\leq_{\Sigma_i[<]} hzh
+-                     \leq_{\Sigma_i[<]} v_x z v_y .
+-\]
+-Products and limits preserve realization by \Cref{lem:lower-sound}.
+-
+-Now \(z\leq_{\Sigma_{i-1}[<]}h\) and \(i>1\).
+-Thus \(h\) and the witnesses for all members of \(E\) are above
+-\(z\) at level one. The first image of \(m\) is \(\hat\mu(z)\),
+-so the exact level-one relation gives the required tuple.
+-The argument for the counter bounds therefore still applies.
+-\end{proof}
+-
+-In \Cref{ex:join} the letters of \(z\) must all occur in \(h\).
+-Multiplying the image of \(h\) by that of \(z\) leaves it unchanged.
+-The test therefore excludes every strict insertion at the first
+-coordinate and we stop at depth one.
+-
+-\subsection{The cost of the stopping test}\label{sec:cost}
+-
+-The test branches only over coordinates. Each step \(k+1\)
+-introduces just one counter along a sequence, so at depth \(n\)
+-there are at most \(n\) choices. Even counting all prefixes we
+-examine at most \(\sum_{n=0}^{N}n!\leq(N+1)!\) sequences.
+-How does this compare with the tables already obtained?
+-
+-\begin{proposition}\label{prop:cost}
+-Given the explicit tables \(O_0^{(N)},\ldots,O_N^{(N)}\) with
+-sets given by lists of their members, one stopping test takes
+-polynomial time in their total size, uniformly in \(N\) and \(j\).
+-\end{proposition}
+-\begin{proof}
+-For a trivial monoid there are no unresolved insertions.
+-Otherwise fix \(s\ne1\) in \(M\). At depth \(k\) we can insert
+-\(s\) lifted to each of the preceding depths, one at a time at
+-the unit. More precisely, take a word \(w\) of image \(s\).
+-For each \(p<k\) insert \(\beta_p(w)\) at the unit of \(M_k\)
+-on \((p,1)\), where \(\beta_p\) is the morphism into \(M_p\)
+-of \eqref{eq:tower}. This gives \(k\) distinct tuples of first image
+-\(1\), different from the unit.
+-
+-At the unit of \(M_N\) we can therefore leave the set on
+-\((k,1)\) unchanged, insert any one of these \(k\) tuples,
+-or insert \(\beta_k(w)\), whose first image differs.
+-Multiplying one result for each \(k<N\) preserves every choice,
+-since on each coordinate all other factors have the singleton
+-of the unit. Thus \(O_N^{(N)}\) already contains at least
+-\(\prod_{k<N}(k+2)=(N+1)!\) distinct tuples.
++The test may keep us searching after we have found every pair.
++In Appendix~\ref{sec:cost} we show how the level-one comparisons
++already computed can shorten this search, and bound the cost of
++the test in terms of the tables.
+ 
+-To form the counts we try all obtained idempotents and middles.
+-Products of sets use only products of their members. Compute each
+-product of two or three listed members once, starting at depth
+-zero, identifying equal sets and referring to products already
+-computed at smaller depths. Check the enlarged tuple against
+-\(O_n^{(N)}\) and scan \(O_1^{(N)}\) for the condition of
+-\Cref{lem:filter}. This takes polynomial time in the stated
+-size, as does processing each prefix of choices.
+-\end{proof}
+-
+-This estimate concerns the test at a given depth. It gives no
+-polynomial bound on building the tables or on the depth needed.
+ \section{Why the greatest set occurs}\label{sec:forest}
+ 
+ We return to \Cref{thm:add}, again allowing arbitrary quotienting
+@@ -2589,22 +2509,6 @@
+ \eqref{eq:identity} as shown after \Cref{thm:extended}.
+ \end{proof}
+ 
+-As in \Cref{lem:filter}, we may first use the same automata
+-with target level one. There is no first choice, so reading
+-\((0,1)\) in \(O_1^{(N)}\) gives the exact relation for
+-\(\theta\) at level one after taking subsets.
+-Before counting an unresolved insertion we may thus require
+-\[
+- \pi_0(q)=\pi_0(m),\qquad
+- \{\pi_0(t)\}\cup\pi_0(E)\subseteq q_{0,1}
+- \qquad\text{for some }q\in O_1^{(N)}.
+-\]
+-Indeed the same \(z\) in the proof lies below \(h\) in
+-\(\cP_{i-1}\) by \Cref{lem:jump}, and hence below \(h\)
+-and the witnesses for all members of \(E\) in \(\cP_1\)
+-as in \Cref{lem:filter}. We use the joined images throughout
+-this test.
+-
+ For \(\cG=\cC=\{\emptyset,A^*\}\) take \(\delta\) trivial.
+ Then every profinite word is neutral, and \(\{\eps\}\) is
+ \(\cG\)_separable only from \(\emptyset\), so
+@@ -2684,4 +2588,165 @@
+ decidability of separation for quotienting lattices?
+ 
+ \printbibliography
++
++\clearpage
++\appendix
++\section{The cost of the stopping test}\label{sec:cost}
++
++Algorithm~\ref{alg:compute} counts each distinct input set of
++an unresolved insertion once per coordinate, across all depths
++up to \(N\). We first ask how many depths we can save by ruling
++out some of these insertions. We then bound the time needed to
++test one depth limit \(N\).
++
++\subsection{Ruling out insertions using level one}
++
++Recall the tables \(O_n^{(N)}\) computed by Algorithm~\ref{alg:compute}.
++For \(i>1\) an insertion is unresolved if we have its idempotent
++input tuple \(t\) and its middle \(m\) but lack its output.
++We then count \(E=t_{k,i}\) in \(U_n(k,i)\).
++How much can we lose by counting insertions whose witnesses
++cannot satisfy the comparison? Consider a monoid in which the image
++of a word depends only on the letters occurring in it.
++
++\begin{example}\label{ex:join}
++Let \(j=3\) and let \(A\) have \(d\geq2\) letters. Take as monoid
++\(M\) the empty set, the singleton subsets of \(A\), and \(A\).
++To multiply, take the union and replace any set of size at least
++two by \(A\). Send \(a\) to \(\{a\}\).
++At level two and above we can express both presence and absence
++of each letter. Comparable profinite words therefore have the
++same image. Hence the approximation \(L_1\) of \eqref{eq:lower}
++is already \(\cT\), since products of letters already
++give every image with its singleton.
++
++Yet on \((0,3)\) the counter starts at \(d+1\).
++Indeed the set there is always the singleton of the first
++image by realization and nonemptiness. Each first image except
++\(A\) allows an unresolved insertion. At the tuple given by
++a word of that image, insert the image of a letter outside it.
++The tuple is idempotent, and the enlarged set would contain a
++different image. The same argument at the unit gives an unresolved
++insertion at every newly added level-two coordinate, using the
++corresponding letter tuple as middle.
++
++For example, choose \((0,3)\), leaving count \(d\) in \(S_1\),
++then \((1,2)\). At depth three we copy \(S_1\) and add
++\((2,1)\) with count zero. Thus we can choose \((0,3)\) again.
++Each choice of \((0,3)\) is followed, if there is another depth,
++by the new level-two coordinate. This returns us to the saved
++row with the decreased count and adds a level-one counter of zero.
++These are the only choices.
++Thus we can make \(2d+2\) choices given enough depth, and the
++first stopping depth is \(2d+3\).
++\end{example}
++
++To exclude such insertions we can use what we already computed
++on coordinate \((0,1)\). Indeed the proof of \Cref{lem:complete}
++applies to any target level \(1\leq a\leq j\), starting with
++\((0,a)\) and reading that coordinate in \eqref{eq:lower}.
++All other initial coordinates remain inactive in the proof.
++For level one no first choice is possible. Thus, at every depth
++limit \(N\), taking subsets of \(q_{0,1}\) together with
++\(\pi_0(q)\) for \(q\in O_1^{(N)}\) gives exactly the relation
++of common first witnesses at level one.
++
++\begin{lemma}\label{lem:filter}
++When forming \(U_n(k,i)\) we may count an unresolved insertion
++of \(m\) into \(E=t_{k,i}\) only if
++\[
++  \pi_0(q)=\pi_0(m),\qquad
++  \{\pi_0(t)\}\cup\pi_0(E)\subseteq q_{0,1}
++                 \qquad\text{for some }q\in O_1^{(N)}.
++\]
++Here \(\pi_0(E)\) is the direct image of \(E\).
++\end{lemma}
++\begin{proof}
++In \Cref{lem:complete} we need this condition at the very
++\(h,z\) justifying the missing insertion. In each family used
++there, a tuple obtained at \(h\) is realized at \(h\).
++Indeed this holds at depth zero and is preserved by the rules
++of \Cref{def:family} whenever it holds for the families supplying
++the middles. For insertion, if \(x,y\in E\) are realized at
++\(v_x,v_y\) above \(h\) at level \(i\), then \(xmy\) is realized
++at \(v_x z v_y\), and
++\[
++                  h\leq_{\Sigma_i[<]} hzh
++                     \leq_{\Sigma_i[<]} v_x z v_y .
++\]
++Products and limits preserve realization by \Cref{lem:lower-sound}.
++
++Now \(z\leq_{\Sigma_{i-1}[<]}h\) and \(i>1\).
++Thus \(h\) and the witnesses for all members of \(E\) are above
++\(z\) at level one. The first image of \(m\) is \(\hat\mu(z)\),
++so the exact level-one relation gives the required tuple.
++The argument for the counter bounds therefore still applies.
++\end{proof}
++
++In \Cref{ex:join} the letters of \(z\) must all occur in \(h\).
++Multiplying the image of \(h\) by that of \(z\) leaves it unchanged.
++The test therefore excludes every strict insertion at the first
++coordinate and we stop at depth one.
++
++\mypar{Bases of group languages}
++The condition of \Cref{lem:filter} also applies to the missing
++transitions of \Cref{sec:extension}, using the joined morphism
++\(\theta=(\mu,\delta)\) throughout. With target level one
++there is no first choice. Thus taking subsets of the \((0,1)\)
++sets of reachable tuples in \(O_1^{(N)}\), each with its first
++image, gives the exact relation for \(\theta\) at level one.
++
++Indeed, for an insertion at \(h\) with middle \(m\) at \(z\)
++in the proof of \Cref{thm:extended}, the comparison
++\(h\leq_{\cV_i}z\) gives \(z\leq_{\cP_{i-1}}h\) by
++\Cref{lem:jump}. Thus \(z\) lies below \(h\)
++and the witnesses for all members of \(E\) in \(\cP_1\).
++As in \Cref{lem:filter}, the exact level-one relation supplies
++the required tuple \(q\).
++
++\subsection{Time for one stopping test}
++
++We return to Algorithm~\ref{alg:compute} for \(\Sigma_j[<]\).
++
++The test branches only over coordinates. Each step \(k+1\)
++introduces just one counter along a sequence, so at depth \(n\)
++there are at most \(n\) choices. Even counting all prefixes we
++examine at most \(\sum_{n=0}^{N}n!\leq(N+1)!\) sequences.
++How does this compare with the tables already obtained?
++
++\begin{proposition}\label{prop:cost}
++Given the explicit tables \(O_0^{(N)},\ldots,O_N^{(N)}\) with
++sets given by lists of their members, one stopping test takes
++polynomial time in their total size, uniformly in \(N\) and \(j\).
++\end{proposition}
++\begin{proof}
++For a trivial monoid there are no unresolved insertions.
++Otherwise fix \(s\ne1\) in \(M\). At depth \(k\) we can insert
++\(s\) lifted to each of the preceding depths, one at a time at
++the unit. More precisely, take a word \(w\) of image \(s\).
++For each \(p<k\) insert \(\beta_p(w)\) at the unit of \(M_k\)
++on \((p,1)\), where \(\beta_p\) is the morphism into \(M_p\)
++of \eqref{eq:tower}. This gives \(k\) distinct tuples of first image
++\(1\), different from the unit.
++
++At the unit of \(M_N\) we can therefore leave the set on
++\((k,1)\) unchanged, insert any one of these \(k\) tuples,
++or insert \(\beta_k(w)\), whose first image differs.
++Multiplying one result for each \(k<N\) preserves every choice,
++since on each coordinate all other factors have the singleton
++of the unit. Thus \(O_N^{(N)}\) already contains at least
++\(\prod_{k<N}(k+2)=(N+1)!\) distinct tuples.
++
++To form the counts we try all obtained idempotents and middles.
++Products of sets use only products of their members. Compute each
++product of two or three listed members once, starting at depth
++zero, identifying equal sets and referring to products already
++computed at smaller depths. Check the enlarged tuple against
++\(O_n^{(N)}\) and scan \(O_1^{(N)}\) for the condition of
++\Cref{lem:filter}. This takes polynomial time in the stated
++size, as does processing each prefix of choices.
++\end{proof}
++
++This estimate concerns the test at a given depth. It gives no
++polynomial bound on building the tables or on the depth needed.
+ \end{document}

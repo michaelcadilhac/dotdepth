@@ -1,0 +1,449 @@
+\mypar[]{Why can we obtain the whole set at one profinite word?}
+For a word \(w\), obtaining \(D(w)\) by the rules of \Cref{def:word}
+reduces to the letters and \(\eps\), since
+\(D(uv)=D(u)D(v)\) by \eqref{eq:multiply}. At \(\eps\)
+insert each image above \(\eps\) into \(\{1\}\) and multiply
+the results. Each set contains \(1\), so the product contains
+every inserted image. For a letter \(a\) we shall see that
+\(D(a)=D(\eps)\{\mu(a)\}D(\eps)\).
+
+The difficulty is that at a limit we may need more images
+than occur along the sequence. Fix the limit \(u\).
+By \Cref{lem:approx} we can enlarge the families of obtainable
+sets while preserving products and insertion and keeping \(P(u)\) unchanged,
+so that the enlarged family at \(v\) depends only on
+\(\hat\alpha(v)\) for some morphism \(\alpha\) into a finite monoid.
+The algorithm never has to find \(\alpha\).
+
+In \Cref{sec:forest} we cover \(A^*\) by finitely many
+closed subsets of \(\hat{A^*}\). On each set we find one bound \(E\)
+containing \(D(v)\) and belonging to the enlarged family at
+\emph{every} \(v\) in the set. One set contains infinitely
+many terms of a sequence of words tending to \(u\),
+hence \(u\) itself. There \(D(u)\subseteq E\in P(u)\).
+Every set obtained at \(u\) is contained in \(D(u)\)
+(\Cref{prop:sound}), so \(E=D(u)\).
+
+Simon's factorization forest theorem decomposes a word into
+products in a tree of bounded height. How do we deal with
+arbitrarily many factors at one node? If there are more than
+two, all nonempty blocks of consecutive factors have the same
+idempotent image \(e\) under a finite morphism. We choose
+this morphism so that one idempotent profinite word \(h\) has the same
+enlarged family as every \(v\) of image \(e\), with
+\(D(v)\subseteq D(h)\) for all such \(v\) (\Cref{lem:refine}).
+
+Suppose two disjoint blocks have the same idempotent product
+\(E\) of bounds. By multiplication \(E\) belongs to the enlarged
+family at either block, hence also at \(h\). Every profinite word above
+\(h\) in \(\cW=\pol(\cV)\) is also above
+it in \(\cV\). We can thus insert each image in \(D(h)\) from
+\(E\) at \(h\). Multiplying the results
+gives a set containing \(E\cup ED(h)E\) throughout the preimage
+of \(e\). We keep both blocks. If there are factors between
+them, we may now allow their product to be any \(v\) of image
+\(e\), since \(ED(v)E\subseteq ED(h)E\).
+
+Applied to bounds, the forest theorem gives a block with
+idempotent product in every sufficiently long prefix. Indeed,
+a binary tree of bounded height has boundedly many leaves.
+Search the entire suffix after this block for another block
+of the same product and of length at most that bound.
+If one exists, take one ending as far to the right as possible.
+No such block remains in the suffix. There are only finitely
+many products, so we repeat this step only a bounded number of times.
+This gives the desired finite cover. We
+return to separation by sentences in \Cref{sec:logic}.
+
+
+\mypar{Related work}
+We follow Almeida's profinite approach to
+inseparability~\cite{almeida99}. For the logical hierarchy see
+also Place and Zeitoun~\cite{place-zeitoun2019}.
+
+We can describe the pairs \((s,E)\in\cT\) with a common first
+witness in terms of \emph{covering}.
+Given a language \(L\) and a finite list of languages,
+one asks for a finite cover of \(L\) by members of a quotienting lattice \(\cW\),
+each disjoint from at least one language on the list. For a
+single language this is separation, by taking the union.
+For the morphism \(\mu\), take \(L=\mu^{-1}(s)\) and the list
+\((\mu^{-1}(m))_{m\in E}\). Such a cover exists exactly when
+\((s,E)\notin\cT\). We prove this after \Cref{lem:compact}.
+
+In a concatenation hierarchy, level \(1/2\) is the polynomial
+closure of the base. Each subsequent half-integer level is obtained
+by Boolean closure followed by polynomial closure.
+Place~\cite[Thm.~3.7 and Cors.~3.9, 3.11]{Place18} established
+decidability of covering at level \(3/2\) over
+finite quotienting Boolean bases, and at level \(5/2\)
+for the Straubing--Th\'erien and dot-depth hierarchies.
+Their respective bases on \(A^*\) are \(\{\emptyset,A^*\}\) and
+\(\{\emptyset,\{\eps\},A^+,A^*\}\).
+
+In the Straubing--Th\'erien hierarchy, the class \(\Sigma_j[<]\)
+of \eqref{eq:hierarchy} on \(A^*\) is level \(j-1/2\)
+(\Cref{sec:prelims}). Thus the result at level \(5/2\) gives
+the separation result for three blocks mentioned above.
+Our procedure decides separation for every \(j>0\).
+More generally, take as base a quotienting Boolean algebra
+of languages recognized by finite groups. To decide separation
+at every positive half-level, it suffices to decide, given
+any regular language \(L\), whether a language in the base
+contains \(\eps\) and misses \(L\) (\Cref{thm:base}).
+
+\section{Preliminaries}\label{sec:prelims}
+
+\subsection{Languages and finite monoids}
+Fix a finite alphabet \(A\). Throughout, a \emph{word} is an
+element of \(A^*\). We write \(w,w'\) for words, \(\eps\)
+for the empty word and \(a,b\) for letters. For a language
+\(L\), the left quotient \(w^{-1}L\) is \(\{w'\mid ww'\in L\}\).
+We write \(Lw^{-1}\) for the right quotient, defined symmetrically.
+All languages considered here are regular.
+
+We assume monoids finite unless otherwise specified. The free
+monoid \(A^*\) and the free profinite monoid \(\hat{A^*}\)
+of \Cref{sec:prof} are exceptions. Write \(1_M\) for the neutral element
+of \(M\), or \(1\) when \(M\) is clear.
+A morphism \(\mu\colon A^*\to M\) preserves concatenation
+and sends \(\eps\) to \(1_M\). It recognizes \(L\) if
+\(L=\mu^{-1}(E)\) for some \(E\subseteq M\). We may restrict \(\mu\)
+to its image. A deterministic automaton for \(L\) gives such a morphism
+by mapping words to their actions on its states, from left to right.
+Joining several morphisms means taking their tuple, again
+restricted to its image. We say that \(\alpha\) \emph{refines} \(\mu\)
+if equal \(\alpha\)_images imply equal \(\mu\)_images.
+Thus \(\mu=\pi\alpha\) for a morphism \(\pi\) on the image of \(\alpha\).
+If \(\mu\) recognizes \(L\), each quotient \(w^{-1}L(w')^{-1}\)
+is recognized by \(\mu\) and depends only on \(\mu(w),\mu(w')\).
+Thus \(L\) has only finitely many such quotients.
+
+\mypar{Intersecting marked products}
+When several marked products use the same part of a word, we
+must preserve the requirements of every factor containing that part.
+Given finitely many languages in a quotienting lattice \(\cV\),
+adjoin all their two-sided word quotients. For the resulting
+family \(\cL\), put
+\[
+           q(w)=\{L\in\cL\mid w\in L\},
+\]
+ordered by inclusion. If \(q(w)\subseteq q(w')\), then
+\(q(xwy)\subseteq q(xw'y)\), since \(xwy\in L\) amounts to
+\(w\in x^{-1}Ly^{-1}\) and this quotient belongs to \(\cL\).
+Thus equality under \(q\) is a congruence and inclusion is
+compatible with multiplication. \(q(A^*)\), ordered by inclusion,
+is a finite monoid with product \(q(w)q(w')=q(ww')\) and neutral element
+\(q(\eps)\). For each word \(w\), the words \(w'\) with
+\(q(w)\subseteq q(w')\) form the language
+\(\bigcap_{L\in q(w)}L\) in \(\cV\), with empty intersection \(A^*\).
+
+For the following closure properties see also
+Place and Zeitoun~\cite[Lem.~27 and Thm.~29]{pzGeneric19}.
+
+\begin{lemma}\label{lem:pol}
+If \(\cV\) is a quotienting lattice, so is \(\cW=\pol(\cV)\).
+Moreover, for \(L,R\in\cW\) and \(a\in A\), both the marked
+concatenation \(LaR\) and the concatenation \(LR\) belong to \(\cW\).
+\end{lemma}
+\begin{proof}
+In taking a left quotient by a letter of a marked product we may
+consume the letter in its first factor, or use it as the first mark
+if the first factor contains \(\eps\) and the letters agree. This gives
+a union of marked products. Right quotients are symmetric.
+Distributing \(LaR\) over unions puts the new mark \(a\)
+between the two lists of marks in each product.
+Write \(LR\) as
+\(\bigcup_{a\in A}La(a^{-1}R)\), adding \(L\) if \(\eps\in R\).
+
+To intersect two marked products, let \(q\) record membership
+in all their factor languages and the quotients of these languages.
+In a word belonging to both products, superimpose the two lists
+of marks, allowing marks to coincide. Keep the marked letters
+and replace each intervening word \(w\), including the prefix
+and suffix, by \(\bigcap_{L\in q(w)}L\). The resulting marked
+product contains the word and lies in both original products.
+Indeed the image of each original factor can only increase by
+compatibility, so the factor remains in the required language.
+There are finitely many alignments and images, so taking the
+union over the patterns
+that occur proves intersection closure.
+\end{proof}
+
+In particular all classes of \eqref{eq:hierarchy} are quotienting
+lattices, since complementation commutes with taking quotients
+and exchanges unions and intersections.
+
+In a concatenation hierarchy one usually takes Boolean closure
+\(\Bool\) before the next polynomial closure. Why do complements
+suffice in \eqref{eq:hierarchy}? We have
+\[
+ \pol(\Pi_i[<])=\pol(\Bool(\Sigma_i[<])).
+\]
+Indeed \(\pol(\Pi_i[<])\) contains \(\Sigma_i[<]\). For \(i=1\)
+it contains the two constants and their marked products.
+Inductively \(\Sigma_i[<]\) contains \(\Bool(\Sigma_{i-1}[<])\),
+hence so does \(\Pi_i[<]\). Taking marked products then gives
+\(\Sigma_i[<]\subseteq\pol(\Pi_i[<])\). Thus the left side contains
+both \(\Sigma_i[<]\) and its complements, and hence the right side
+by \Cref{lem:pol}. The other inclusion is immediate.
+
+\subsection{Profinite words and inequalities}\label{sec:prof}
+
+To obtain witnesses when no two words suffice, we use limits
+(see also~\cite{pin2009}). List all morphisms from \(A^*\) into finite
+monoids, up to renaming elements. Represent a word \(w\) by the tuple of all
+its images. Distinct words give distinct tuples, since singletons are
+regular. A sequence of tuples converges if in each coordinate the
+values are ultimately constant. The \emph{free profinite monoid}
+\(\hat{A^*}\) consists of the limits of sequences of words. Equivalently,
+a tuple belongs to \(\hat{A^*}\) if any finite number of its coordinates can
+be realized simultaneously by a word. For the converse, realize the
+first \(n\) coordinates for each \(n\) in turn.
+
+We call the elements of \(\hat{A^*}\) \emph{profinite words}
+and usually write \(u,v,h,z\) for them. We identify each word with
+the limit of the constant sequence it defines.
+Multiplication is coordinatewise and continuous, that is, it
+commutes with limits. Each morphism \(\mu\colon A^*\to M\) extends
+to a continuous morphism \(\hat\mu\colon \hat{A^*}\to M\) by reading its
+coordinate. By joining morphisms we can specify any finite
+collection of coordinate values at \(u\) by a single preimage
+\(\hat\mu^{-1}(\hat\mu(u))\).
+
+\mypar{Limits and finite images}
+A set is \emph{closed} if it contains the limits of its convergent
+sequences. Its closure consists of all limits of sequences from it.
+Indeed, if a sequence of such limits converges to \(u\), replace its
+\(n\)th term by a member of the set agreeing with it on the first
+\(n\) coordinates. The resulting sequence still converges to \(u\).
+In particular \(A^*\) is dense in \(\hat{A^*}\), i.e.,
+its closure is \(\hat{A^*}\).
+
+A set is \emph{compact} if every sequence in it has a subsequence
+converging to a point of the set. The monoid \(\hat{A^*}\) is compact.
+Indeed one can successively restrict to infinite subsequences constant
+on the first, second, and subsequent coordinates, then take the diagonal.
+The limit still satisfies the finite realizability condition.
+This also works in finite products of \(\hat{A^*}\) and finite monoids,
+where convergence in a finite monoid means eventual constancy.
+Thus every closed set in these products is compact. Conversely,
+in a compact set each convergent sequence has a subsequence whose
+limit belongs to the set, so the set is closed.
+In particular, if a condition on \((u,v)\) is preserved under
+limits, so is the existence of a witness \(v\) for \(u\).
+Indeed, given \(u_n\to u\) and witnesses \(v_n\), pass to a
+subsequence on which the \(v_n\) converge. Their limit works for \(u\).
+
+A subset of \(\hat{A^*}\) is \emph{recognizable} if it is
+the preimage of a subset of a finite monoid under a continuous
+morphism. By density this morphism is the unique continuous
+extension \(\hat\mu\) of its restriction \(\mu\) to \(A^*\).
+For tuples of profinite words and elements of finite monoids,
+membership must depend only on the images of the profinite
+words under one such \(\hat\mu\) and on the finite components.
+Joining morphisms gives closure under
+Boolean operations.
+
+Along a convergent sequence, membership in a recognizable set
+eventually agrees with membership of the limit. Thus recognizable
+sets are closed.
+
+The closure of a regular language \(L=\mu^{-1}(E)\) is
+\(\hat\mu^{-1}(E)\). Indeed, any sequence of words
+converging to a point of this preimage is eventually in \(L\).
+We identify a regular language with its closure whenever we
+consider profinite words. Thus for any finite morphism \(\alpha\),
+the image of this closure under \(\hat\alpha\) is \(\alpha(L)\).
+Passing to closures preserves Boolean operations and products.
+For products, the product of two closures is closed by compactness
+and continuity of multiplication,
+and each of its points is a limit of products from the two languages.
+Since regular languages are closed under concatenation, products
+of recognizable subsets of \(\hat{A^*}\) are recognizable.
+
+A sequence converging to a word \(w\) is eventually equal to
+\(w\), since \(\{w\}\) is recognizable. Hence every factorization
+of \(w\) into profinite words has all its factors in \(A^*\).
+Indeed, approximate the factors by words. Their product eventually
+equals \(w\). With the number of factors fixed, \(w\) has only
+finitely many factorizations, so one occurs on a subsequence.
+
+To obtain idempotents we shall take limits of powers. In a finite
+monoid the powers of an element are eventually periodic.
+For \(n\) large enough, \(n!\) and \(2n!\) are both
+in the periodic part and divisible by the period. Thus
+\(m^{n!}\) stabilizes at an idempotent \(m^\omega\). Taking this limit coordinatewise gives the
+idempotent profinite word \(u^\omega=\lim_n u^{n!}\) in \(\hat{A^*}\).
+The map \(u\mapsto u^\omega\) is continuous, since
+\(\hat\mu(u^\omega)=\hat\mu(u)^\omega\) for every finite morphism \(\mu\).
+For a letter \(a\), the singleton \(\{a^\omega\}\) is closed
+but cannot be recognizable. Indeed \(a^{n!}\to a^\omega\)
+and no term equals the limit, since
+convergence to a word implies eventual equality.
+
+\mypar{Inequalities}
+For a quotienting lattice \(\cV\), recall
+\[
+ u\leq_{\cV}v
+ \quad\Longleftrightarrow\quad
+ (\forall L\in\cV)\,[u\in L\ \Rightarrow\ v\in L].
+\]
+Inequalities are preserved under limits. If \(u_n\to u\),
+\(v_n\to v\) and \(u_n\leq_{\cV}v_n\) for all \(n\), then
+\(u\leq_{\cV}v\). Indeed a language violating the implication
+at \(u,v\) would eventually violate it at \(u_n,v_n\).
+The preorder is compatible with multiplication by words
+on either side by quotient closure, hence by profinite words
+by passing to limits.
+
+To pass from separating profinite words to separating sets we use the
+following consequence of compactness. A countable cover of a
+compact set by recognizable sets has a finite subcover. Otherwise
+take a point missing the first \(n\) sets for each \(n\), and pass
+to a convergent subsequence. The limit belongs to one of the sets,
+so the subsequence is eventually in it, a contradiction.
+This applies to regular languages, of which there are only countably many.
+
+\begin{lemma}[Compact separation]\label{lem:compact}
+For compact \(C,C'\subseteq \hat{A^*}\), there is an \(L\in\cV\) containing
+\(C\) and disjoint from \(C'\) if and only if there are no
+\(u\in C,v\in C'\) with \(u\leq_{\cV}v\).
+\end{lemma}
+\begin{proof}
+Necessity follows from the definition. Conversely, for fixed \(u\in C\)
+and each \(v\in C'\) choose a language in \(\cV\) containing
+\(u\) but excluding \(v\). Their complements cover \(C'\).
+Intersect the languages corresponding to a finite subcover.
+The resulting language contains \(u\) and misses \(C'\).
+Finitely many such languages cover \(C\), so take their union.
+\end{proof}
+
+For any quotienting lattice \(\cW\), let us apply this lemma
+to the relation \(\cT\) of common first witnesses for
+\(\mu\colon A^*\to M\). For \(s\in M\) and \(E\subseteq M\), can we
+cover \(\mu^{-1}(s)\) by finitely many languages in \(\cW\),
+each disjoint from \(\mu^{-1}(m)\) for some \(m\in E\)?
+If \((s,E)\in\cT\), let \(u\) be a common first witness.
+Any finite \(\cW\)_cover of \(\mu^{-1}(s)\) covers its closure,
+so one member contains \(u\). For each \(m\in E\) this member
+also contains a profinite word \(v\) above \(u\) of image \(m\).
+Approximating \(v\) by words gives a point of intersection with
+\(\mu^{-1}(m)\).
+Conversely, if \((s,E)\notin\cT\), each \(u\in\hat\mu^{-1}(s)\)
+has some \(m\in E\) with no \(v\) of image \(m\) satisfying \(u\leq_{\cW}v\).
+By \Cref{lem:compact} there is a language in \(\cW\) containing \(u\)
+and missing \(\mu^{-1}(m)\). Take a finite subcover of
+\(\hat\mu^{-1}(s)\).
+
+\subsection{Profinite inequalities for polynomial closure}
+
+Return to \(\cW=\pol(\cV)\).
+To compute the images above a product from those above its
+factors, we show how a factorization of \(u\) induces one of \(v\) when \(u\leq_{\cW}v\).
+We may also keep a specified letter between the factors.
+For the unmarked case see Almeida,
+Kl\'ima and Kunc~\cite[Thm.~3.1 and Cor.~3.2]{almeidaKK18}.
+
+\begin{lemma}\label{lem:cuts}
+Let \(\cW=\pol(\cV)\) for a quotienting lattice \(\cV\) and
+let \(c\) be a letter or \(\eps\). If \(u_1,u_2,v\in\hat{A^*}\) satisfy \(u_1 c u_2\leq_{\cW}v\),
+then \(v=v_1 c v_2\) with \(u_i\leq_{\cW}v_i\) for \(i=1,2\).
+\end{lemma}
+\begin{proof}
+List the languages in \(\cW\), repeating them if necessary.
+For \(i=1,2\) let \(L_{i,n}\) be the intersection of those
+among the first \(n\) containing \(u_i\), with empty intersection
+\(A^*\). Then \(u_1 c u_2\in L_{1,n} c L_{2,n}\in\cW\) by \Cref{lem:pol}.
+Thus \(v=v_{1,n} c v_{2,n}\) with \(v_{i,n}\in L_{i,n}\).
+Pass to a subsequence on which both factors converge, say to
+\(v_1,v_2\). Then \(v_1 c v_2=v\), and every language in
+\(\cW\) containing \(u_i\) contains \(v_{i,n}\) eventually,
+hence \(v_i\).
+\end{proof}
+
+For the set of images \(D(u)=\{\hat\mu(v)\mid u\leq_{\cW}v\}\)
+this gives
+\begin{equation}\label{eq:multiply}
+                         D(uv)=D(u)D(v).
+\end{equation}
+Indeed \Cref{lem:cuts} gives the forward inclusion, and
+compatibility with multiplication gives the reverse inclusion.
+The following special case of polynomial insertion suffices
+here. See Pin and Weil~\cite{piwe97} and the fixed-alphabet
+formulation of Place and Zeitoun~\cite[Thm.~54]{pzGeneric19}.
+
+\begin{lemma}[Polynomial insertion]\label{lem:insert}
+For every quotienting lattice \(\cV\), if \(h,z\in\hat{A^*}\) satisfy \(h^2=h\) and
+\(h\leq_{\cV}z\), then \(h\leq_{\pol(\cV)}hzh\).
+\end{lemma}
+\begin{proof}
+Consider a marked product with \(k\) marks containing \(h\).
+Choose a finite morphism recognizing the product and all
+two-sided quotients of its factor languages. Let the words \(w,w'\)
+represent the images of \(h,z\), respectively. Then \(w^{k+3}\)
+has the image of \(h\) and belongs to the product. In a witnessing
+factorization at least one interior copy of \(w\) contains
+no mark. It lies within a factor, so with its surroundings
+fixed it need only belong to a two-sided quotient of the factor
+language. This holds also for \(w=\eps\), taking the factor at
+the cut. The quotient contains \(w\), hence also \(h\)
+since the morphism recognizes it. As it belongs to \(\cV\),
+it contains \(z\), hence \(w'\). Substitution gives a word in the
+product with the image of \(hzh\). Hence \(hzh\) belongs to the product. Finite unions preserve the
+implication.
+\end{proof}
+
+\begin{proposition}\label{prop:sound}
+For the rules of \Cref{def:word} with \(\cW=\pol(\cV)\),
+each set in the least family \(P(u)\) generated at \(u\)
+is contained in \(D(u)\).
+\end{proposition}
+\begin{proof}
+We verify the rules for \(u\mapsto 2^{D(u)}\).
+Reflexivity gives \(\hat\mu(u)\in D(u)\) and products follow
+from \eqref{eq:multiply}. Suppose \(u_n\to u\) and
+\(E\subseteq D(u_n)\) for every \(n\). For each \(m\in E\),
+choose \(v_n\) above \(u_n\) with \(\hat\mu(v_n)=m\).
+Any subsequential limit lies above \(u\) and has image \(m\).
+Thus \(E\subseteq D(u)\).
+
+For insertion let \(h^2=h\), \(h\leq_{\cV}z\) and \(E\subseteq D(h)\).
+By \Cref{lem:insert}, \(h\leq_{\cW}hzh\). Thus
+\(E\{\hat\mu(z)\}E\subseteq D(hzh)\subseteq D(h)\)
+by \eqref{eq:multiply} and transitivity.
+\end{proof}
+
+\begin{example}\label{ex:cyclic}
+Why are products and limits alone insufficient? Take
+\(A=\{a\}\), \(\cW=\Sigma_2[<]\) and the morphism
+\(\mu(a)=g\) onto the cyclic group \(M=\{1,g,g^2,g^3\}\) of order four.
+Every word can be singled out in \(\cW\) by a marked product
+with all factors equal to \(\{\eps\}\). Thus \(D(a^n)=\{g^n\}\).
+At the limit \(a^\omega\) of \(a^{n!}\) we obtain only
+\(\{1\}\) by taking the limit of the sets \(D(a^{n!})\).
+
+How do we obtain more images at \(a^\omega\)?
+\(a\) is a scattered subword of every sufficiently large power
+of \(a\), so \(a\leq_{\Sigma_1[<]}a^\omega\).
+Thus \(a^\omega\leq_{\Pi_1[<]}a\). At \(a^\omega\)
+we may insert \(g\) into \(\{1\}\), obtaining \(\{1,g\}\).
+Products give
+\[
+                \{1,g\}^3=M=D(a^\omega).
+\]
+In particular the preimage of \(1\) cannot be separated from its
+complement, although each of its words can.
+\end{example}
+
+
+Computing the relation \(\cT\) of common first witnesses
+differs from finding the images \(D(u)\)
+above a given \(u\in\hat{A^*}\). Suppose an algorithm could
+return \(D(u)\) by asking for \(\hat\alpha(u)\) for any
+finite morphism \(\alpha\). At \(a^\omega\) it would ask only finitely
+many questions before returning \(M\). A sufficiently late
+\(a^{n!}\) gives the same answers to all these questions, yet
+\(D(a^{n!})=\{1\}\).
+
+

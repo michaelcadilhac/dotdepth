@@ -1,0 +1,87 @@
+\documentclass[a4paper,USenglish]{lipics-v2021}
+\hideLIPIcs
+\nolinenumbers
+\usepackage{ifdraft}
+\usepackage{algorithm,algpseudocode}
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+\usepackage{contour}
+\usepackage{csquotes}
+\usepackage{stmaryrd,tikz,microtype}
+\SetSymbolFont{stmry}{bold}{U}{stmry}{m}{n}
+\usepackage{zref-clever,zref-vario}
+\zcsetup{cap}
+\let\Cref=\zcref
+\input{define.orgtex}
+\makeatletter
+\newcommand{\mypar}[2][.]{\par\vspace{.5em}\noindent\myuline{\em #2#1}\mbox{~~}\@ifnextchar\par\@gobble\relax}
+% This draft has no byline. Leave the author counter to biblatex.
+\let\@author\@empty
+\let\@authorrunning\@empty
+\let\c@author\relax
+\makeatother
+\usepackage[backend=biber,bibencoding=utf8,style=numeric,maxcitenames=99,maxbibnames=99]{biblatex}
+% Match the LIPIcs bibliography size and retain the running title.
+\renewcommand*{\bibfont}{\fontsize{9}{12}\selectfont}
+\defbibheading{bibliography}[\refname]{%
+  \section*{#1}\addcontentsline{toc}{section}{#1}}
+\DeclareSourcemap{\maps[datatype=bibtex]{\map{
+  \step[fieldsource=doi,final]\step[fieldset=url,null]}}}
+\addbibresource{bib.bib}
+\newcommand{\Bool}{\mathrm{Bool}}
+\newcommand{\Lat}{\mathrm{Lat}}
+\newcommand{\Co}{\mathrm{co}}
+\newcommand{\im}{\operatorname{im}}
+
+\title{Separation in the Alternation Hierarchy of First-Order Logic on Words}
+\titlerunning{Separation in the Alternation Hierarchy}
+\ccsdesc[500]{Theory of computation~Regular languages}
+\keywords{regular languages, first-order logic, alternation hierarchy,
+  concatenation hierarchy, profinite words}
+\begin{document}
+\hypersetup{pdfsubject={Separation of regular languages by first-order sentences}}
+\maketitle
+
+\begin{abstract}
+Given \(j>0\), do \(j\) alternating blocks of quantifiers suffice
+to distinguish two regular languages of nonempty words?
+We quantify over positions with order, equality and letter
+predicates. We ask for one sentence
+true on every word of the first language and false on every word of
+the second, with \(j\) alternating, possibly empty blocks of quantifiers
+starting existentially followed by a quantifier-free formula.
+We decide separation by such \(\Sigma_j[<]\) sentences with \(j\)
+part of the input and produce a sentence if one exists.
+
+Even in a nonempty word the factors before, between and after
+chosen positions can be empty. We therefore work over all words.
+Level zero consists of the empty language and the set of all words.
+At level \(i>0\) we take finite unions of products
+\(L_0a_1L_1\cdots a_kL_k\) with \(k\geq 0\), where the \(a_r\)
+are letters and the \(L_r\) are complements of languages at level
+\(i-1\). Restricted to nonempty words, level \(j\) gives exactly
+the languages defined by \(\Sigma_j[<]\) sentences.
+
+Fix a morphism into a finite monoid recognizing both inputs,
+so membership in each depends only on a word's image.
+Failure of separation may require \emph{profinite words}.
+These are limits of sequences of words whose images under each
+morphism into a finite monoid are ultimately constant.
+These eventual images form the tuple representing the limit.
+A regular language contains the limit exactly when it contains
+all sufficiently late terms.
+For profinite words \(u,v\), say that \(v\) lies above \(u\) at
+a level if every language at that level containing \(u\) also
+contains \(v\). Separation fails at level \(j\) exactly when
+some \(v\) in the second language lies above some \(u\) in the first.
+
+We compute the pairs \((s,E)\) for which some profinite word
+\(u\) of image \(s\) has, for each \(r\in E\), a profinite word
+of image \(r\) above it at level \(j\). Call \(u\) a witness for
+\((s,E)\). We multiply pairs componentwise, using setwise
+multiplication on the right. At an idempotent pair we can insert
+\(m\) by enlarging \(E\) to \(E\cup E\{m\}E\) if a witness for \((s,E)\) lies above
+a profinite word of image \(m\) at the preceding level.
+We therefore keep sets of pairs whose witnesses lie above a
+common profinite word at that level, and repeat the construction.
+

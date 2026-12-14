@@ -1,0 +1,326 @@
+\end{abstract}
+
+\clearpage
+\pdfbookmark[1]{Contents}{contents}
+\begingroup
+\small
+\setlength{\baselineskip}{11pt}
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{Introduction}
+
+Over the alphabet \(A=\{a,b\}\), quantify over positions of
+a word with order \(<\), equality and a predicate for each letter.
+Can an existential sentence be true on all words ending in \(a\)
+and false on all words ending in \(b\)?
+Any tuple of positions witnessing an existential sentence in \(a\) still witnesses it in \(ab\).
+With one alternation, however, we can say that the last letter
+is \(a\). Writing \(\mathbf a(x)\) for the letter predicate, use
+\[
+ \exists x\,\forall y\,(\mathbf a(x)\land\neg(x<y)).
+\]
+
+Thus one existential block fails, and two alternating blocks
+suffice. How can we tell, given two regular languages, whether
+a prescribed number of blocks suffices?
+
+Fix a finite alphabet \(A\). We interpret sentences on the
+nonempty words \(A^+=A^*\setminus\{\eps\}\), where \(\eps\)
+denotes the empty word. Fix a class \(\cW\) of subsets of \(A^+\).
+Given regular languages \(L,L'\subseteq A^+\) by finite automata, we ask if
+there is a \(K\in\cW\) with \(L\subseteq K\) and
+\(K\cap L'=\emptyset\). We then say that \(L\) is
+\(\cW\)_\emph{separable} from \(L'\). The order of the two
+inputs matters. Taking \(L'=A^+\setminus L\) gives the
+membership problem for \(\cW\).
+
+For \(j>0\), a \(\Sigma_j[<]\) sentence is in prenex form with
+\(j\) alternating blocks of quantifiers starting with an existential
+block, followed by a quantifier-free formula. We allow empty blocks and the truth
+constants. We also write \(\Sigma_j[<]\) for the languages
+on \(A^+\) defined by one such sentence.
+
+For three blocks, decidability of separation follows from a
+result of Place~\cite[Thm.~3.7 and Cors.~3.9, 3.11]{Place18}.
+We give a procedure taking the number of blocks as part of the input.
+
+\begin{theorem}\label{thm:logic}
+Given \(j>0\), we can decide separation and membership for
+\(\Sigma_j[<]\), and construct a separating sentence whenever one exists.
+\end{theorem}
+
+Separation by one prenex \(\Sigma_j[<]\) sentence on \(A^*\)
+reduces to the case of nonempty words (\Cref{rem:empty-word}).
+
+\mypar{Adding a block of quantifiers}
+An existential block chooses positions in a word. Mark the
+letters at these positions.
+For instance, mark the last two letters of \(aba\).
+The prefix before the first mark is \(a\). The word between
+the marks and the suffix after the last mark are both \(\eps\).
+With \(k\) marked positions we thus have \(k+1\) words,
+each possibly empty. To specify which words may occur there
+we use languages \(L_0,\ldots,L_k\) over \(A^*\).
+For prescribed letters \(a_1,\ldots,a_k\in A\), the
+\emph{marked product} \(L_0a_1L_1\cdots a_kL_k\) consists
+of the words \(w_0a_1w_1\cdots a_kw_k\) with \(w_i\in L_i\).
+With no marks the product is simply \(L_0\).
+For a class \(\cV\) of languages, the \emph{polynomial closure}
+\(\pol(\cV)\) consists of finite unions of such products with
+\(L_0,\ldots,L_k\in\cV\).
+
+Since the factors may be empty, we now work over \(A^*\).
+To alternate quantifier types we take the \emph{dual}
+\(\Co\cW\) of a class \(\cW\), i.e., the class of complements
+in \(A^*\) of its languages. We keep the notation \(\Sigma_i[<]\)
+for the corresponding language classes. Starting with
+\(\Sigma_0[<]=\Pi_0[<]=\{\emptyset,A^*\}\), put for \(i>0\)
+\begin{equation}\label{eq:hierarchy}
+ \Sigma_i[<]=\pol(\Pi_{i-1}[<]),\qquad \Pi_i[<]=\Co\Sigma_i[<] .
+\end{equation}
+For the connection with quantifier alternation, see Perrin and
+Pin~\cite{perrin-pin86} and Pin and Weil~\cite{piwe97}.
+Restricting \(\Sigma_i[<]\) to \(A^+\) gives exactly the languages
+defined by one \(\Sigma_i[<]\) sentence (\Cref{prop:logic}).
+Thus for \(L,L'\subseteq A^+\) we can seek a separator on \(A^*\).
+We use the assumption that words are nonempty when passing
+to prenex form in \Cref{sec:logic}.
+
+For example, \(A^*a_1A^*\cdots a_kA^*\) consists of the words
+from which we can obtain \(a_1\cdots a_k\) by deleting zero or more
+letters. We call \(a_1\cdots a_k\) a \emph{scattered subword}
+of each such word. The class \(\Sigma_1[<]\) consists of finite
+unions of these languages.
+Excluding every letter gives \(\{\eps\}\in\Pi_1[<]\), so the
+language \(A^*a\{\eps\}\) of our example belongs to \(\Sigma_2[<]\).
+
+\subsection{Witnesses to failure of separation}
+
+We study separation after one step
+\(\cW=\pol(\cV)\).
+Suppose a factor \(xwy\) must belong to \(R\in\cV\).
+For fixed words \(x,y\), the word \(w\) must
+belong to the two-sided quotient \(\{w\mid xwy\in R\}\).
+To keep this language in \(\cV\) we take \(\cV\) to be a
+\emph{quotienting lattice} of regular languages. It contains
+\(\emptyset,A^*\) and is closed under finite unions, finite
+intersections and two-sided word quotients.
+
+The joint action of words on the states of deterministic
+automata for \(L,L'\) gives a surjective morphism
+\(\mu\colon A^*\to M\) onto a finite monoid recognizing both
+languages. A word maps to the product of the images of its
+letters, with \(\eps\) mapped to the neutral element \(1\). Write
+\(L=\mu^{-1}(I)\) and \(L'=\mu^{-1}(J)\). It suffices to separate
+\(\mu^{-1}(s)\) from \(\mu^{-1}(m)\) for each \(s\in I,m\in J\).
+Indeed, intersect the separators over \(m\), then take the union
+over \(s\). Both operations are available in \(\cW\)
+(\Cref{lem:pol}). Conversely, any separator of \(L\) from \(L'\)
+works for every such pair of preimages.
+
+Separation of two preimages fails if there are words of
+images \(s,m\) such that every language in \(\cW\) containing
+the first also contains the second. This is why \(a\) and \(ab\) ruled out an existential
+separator. Must two such words exist whenever separation fails?
+In the unary alphabet, for instance, \(\Sigma_2[<]\) can single out
+each word, yet it cannot separate the words of length
+divisible by four from all the others (\Cref{ex:cyclic}).
+We recover the equivalence by allowing \emph{profinite words},
+limits of sequences of words whose images under each morphism
+into a finite monoid (a \emph{finite morphism}) are ultimately
+constant. For \(u=\lim_n w_n\), write
+\(\hat\mu(u)\) for the eventual value of \(\mu(w_n)\).
+The limit is the tuple of these images. Write \(\hat{A^*}\) for the set of these tuples,
+with coordinatewise multiplication. We identify each word with
+the limit of its constant sequence. Distinct words give distinct
+tuples since singletons are regular. A regular language contains
+\(u\) exactly when it contains all sufficiently late terms
+(\Cref{sec:prelims}).
+
+The profinite inequality \(u\leq_{\cU}v\) means that every
+language in the class \(\cU\) containing \(u\) contains \(v\).
+By \Cref{lem:compact}, separation of the preimages of \(s,m\)
+fails exactly when some witnesses \(u\leq_{\cW}v\) satisfy
+\(\hat\mu(u)=s,\hat\mu(v)=m\).
+
+We say that \(v\) is \emph{above} \(u\) when \(u\leq_{\cW}v\).
+Why ask for several images above \(u\) at a time?
+Suppose inserting a profinite word \(z\) between two copies of \(u\) gives
+\(u\leq_{\cW}uzu\). We may replace those copies independently
+by any \(v_1,v_2\) above \(u\) and still have
+\(u\leq_{\cW}v_1zv_2\), by compatibility with concatenation
+(\Cref{sec:prof}).
+Knowing only the image \(s\) of \(u\) leaves open which
+replacements are possible together. Put
+\begin{align*}
+ D(u)&=\{\hat\mu(v)\mid u\leq_{\cW}v\},\\
+ \cT&=\{(\hat\mu(u),E)\mid u\in \hat{A^*},\ E\subseteq D(u)\}.
+\end{align*}
+The relation \(\cT\) contains \((s,E)\) exactly when there
+is a \emph{common first witness} \(u\in\hat{A^*}\), i.e.,
+\begin{equation}\label{eq:source}
+ \hat\mu(u)=s,\qquad
+ (\forall m\in E)(\exists v\in \hat{A^*})
+ [u\leq_{\cW}v,\ \hat\mu(v)=m].
+\end{equation}
+Here \(v\) may depend on \(m\).
+Thus \((s,\{m\})\in\cT\) means that \(\mu^{-1}(s)\) is not
+\(\cW\)_separable from \(\mu^{-1}(m)\).
+
+\begin{example}\label{ex:aba}
+Two pairs \((s,\{m\}),(s,\{m'\})\in\cT\) need not have
+a common first witness.
+Take \(\cW=\Sigma_1[<]\) and \(A=\{a,b\}\).
+Map every factor of \(aba\) or \(bab\) to itself and every other
+word to \(0\). This gives a morphism into
+\[
+          M=\{\eps,a,b,ab,ba,aba,bab,0\},
+\]
+with \(0\) absorbing and concatenation giving \(0\) whenever
+the result is no longer a factor. Indeed no context can turn a
+nonfactor into a factor.
+Both \(aa\) and \(bb\) have image \(0\), whereas \(aba\) and \(bab\)
+each have a singleton preimage.
+
+For words \(w,w'\), we have \(w\leq_{\Sigma_1[<]}w'\) exactly
+when \(w\) is a scattered subword of \(w'\). Thus \(aa\) and \(bb\) are first
+witnesses for \((0,\{aba\})\) and \((0,\{bab\})\), respectively.
+Any profinite word below \(aba\) or \(bab\) is finite. Indeed, the
+language of words of length at least four belongs to \(\Sigma_1[<]\)
+and contains neither word. Its finite complement is closed
+under limits. The common scattered subwords are
+\[
+                 \eps,\ a,\ b,\ ab,\ ba .
+\]
+All are factors of \(aba\) or \(bab\), so none has image \(0\).
+Hence \((0,\{aba,bab\})\notin\cT\).
+\end{example}
+
+\begin{theorem}\label{thm:main}
+Given \(j>0\) and a surjective morphism \(\mu\colon A^*\to M\)
+into a finite monoid, we can compute the relation \(\cT\)
+of common first witnesses for \(\cW=\Sigma_j[<]\).
+\end{theorem}
+
+We give finite monoids by multiplication tables and morphisms
+by their letter images. Once we have \(\cT\), separation of
+\(L=\mu^{-1}(I)\) from \(L'=\mu^{-1}(J)\) amounts to checking
+\begin{equation}\label{eq:separator}
+                  (s,\{m\})\notin\cT
+             \qquad(s\in I,\ m\in J).
+\end{equation}
+How do we obtain the larger sets needed in the computation?
+
+\subsection{The greatest set of images above a profinite word}
+We may always start with \(\{\hat\mu(u)\}\). We can multiply
+sets \(E,F\) obtained at \(u,v\), respectively, to obtain
+\(EF=\{xy\mid x\in E,\ y\in F\}\) at \(uv\). Indeed we may
+multiply witnesses, since closure of \(\cW\) under quotients
+makes \(\leq_{\cW}\) compatible with multiplication
+(\Cref{lem:pol,sec:prof}). What does polynomial closure allow
+us to add?
+
+Let \(\cW=\pol(\cV)\) for a quotienting lattice \(\cV\),
+and let \(h,z\in\hat{A^*}\) satisfy \(h\leq_{\cV}z\). Can we replace a copy of \(h\)
+by \(z\) while preserving membership in a language of \(\cW\)?
+Even for \(\cV=\{\emptyset,A^*\}\) we have \(a\leq_{\cV}\eps\),
+yet replacing the only \(a\) in \(a\) loses membership in \(A^*aA^*\).
+
+An element is \emph{idempotent} if it equals its square.
+Suppose \(h\) is idempotent and belongs to the marked product
+\(L_0a_1L_1\cdots a_kL_k\) with \(L_i\in\cV\).
+Take a morphism \(\alpha\) recognizing this product and all
+two-sided quotients of the \(L_i\). Choose words \(w,w'\) with
+\(\alpha(w)=\hat\alpha(h)\) and \(\alpha(w')=\hat\alpha(z)\).
+Every positive power of \(w\) has the image of \(h\).
+In a sufficiently long power a factorization witnessing membership
+leaves an interior copy without any of the \(k\) marked letters.
+Replacing that copy by \(w'\) requires only preserving membership
+in a quotient of one factor language. This is where we use
+\(h\leq_{\cV}z\). The resulting word has the image of \(hzh\)
+(\Cref{lem:insert}).
+
+Thus \(h\leq_{\cW}hzh\) when \(h^2=h\). If \(E\) is contained
+in \(D(h)\), the set of images above \(h\),
+we can replace the two copies of \(h\) in \(hzh\) independently
+by profinite words above \(h\). With \(m=\hat\mu(z)\) this gives
+\begin{equation}\label{eq:wordrule}
+                 E\cup E\{m\}E\subseteq D(h).
+\end{equation}
+We call the operation taking \(E\) to \(E\cup E\{m\}E\)
+an \emph{insertion}. We restrict the rule to \(E^2=E\) so that
+we can multiply the results of several insertions without losing
+any of them. Indeed, each result contains \(E\) and is unchanged
+by multiplication by \(E\) on either side. It need not itself be idempotent.
+
+We may also pass to limits. Write \(u_n\to u\) when, for each
+finite morphism \(\alpha\), we have \(\hat\alpha(u_n)=\hat\alpha(u)\)
+eventually. If \(E\subseteq D(u_n)\) for every \(n\), then
+\(E\subseteq D(u)\). Indeed, for each image in \(E\) we can
+pass to a convergent subsequence of its witnesses
+(\Cref{sec:prof,prop:sound}).
+
+\begin{samepage}
+\begin{definition}\label{def:word}
+Let \(\mu\colon A^*\to M\) be a morphism into a finite monoid
+and \(\cV\) a quotienting lattice. Take the least assignment of a
+family \(P(u)\subseteq 2^M\) to every \(u\in\hat{A^*}\)
+satisfying the following rules.
+\begin{itemize}
+\item \(\{\hat\mu(u)\}\in P(u)\).
+\item If \(E\in P(u)\) and \(F\in P(v)\), then \(EF\in P(uv)\).
+\item If \(u_n\to u\) and \(E\in P(u_n)\) for every \(n\),
+then \(E\in P(u)\).
+\item If \(h^2=h\), \(E^2=E\in P(h)\) and \(h\leq_{\cV}z\),
+then \(E\cup E\{\hat\mu(z)\}E\in P(h)\).
+\end{itemize}
+\end{definition}
+\end{samepage}
+
+Least means for pointwise inclusion. Intersecting all solutions
+gives the least one since each rule is preserved by intersection.
+
+\begin{theorem}[Stability at a profinite word]\label{thm:word}
+For \(\cW=\pol(\cV)\) and each \(u\in\hat{A^*}\), the family
+\(P(u)\) has a greatest member under inclusion, namely
+\[
+                   D(u)=\{\hat\mu(v)\mid u\leq_{\cW}v\}.
+\]
+\end{theorem}
+
+Thus all the possible images above \(u\) occur together in
+one member of \(P(u)\).
+
+\subsection{From profinite words to a finite computation}
+
+\mypar[]{What do we compute?}
+The input to \Cref{thm:main} consists of a level \(j\) and
+a morphism \(\mu\). No profinite word is given.
+We seek the finite relation \(\cT\). By \Cref{thm:word}, at
+each \(u\) it suffices to obtain the greatest set \(D(u)\)
+with \(\hat\mu(u)\) and then take subsets. We need not decide
+which smaller sets belong to \(P(u)\).
+For a given \(u\), even access to every finite coordinate
+\(\hat\alpha(u)\) need not let us compute \(D(u)\) (\Cref{ex:cyclic}).
+
+\mypar[]{How do we certify an insertion?}
+Suppose we want to insert \(m\) into \(E\) obtained at \(h\).
+We need a profinite word \(z\) of image \(m\) with
+\(h\leq_{\Pi_{j-1}[<]}z\), i.e., \(z\leq_{\Sigma_{j-1}[<]}h\).
+We have reversed the comparison. We seek the pair
+\((\hat\mu(h),E)\) among the pairs obtainable above a common \(z\).
+These pairs lie in the monoid \(M\times 2^M\) with coordinatewise
+multiplication. We now keep a set of pairs, which we can in turn
+multiply when we reverse another comparison.
+
+Each reversal lowers the level of the new comparison. But the
+tuple still contains the earlier sets, and obtaining these may
+again require insertions at higher levels. How far must we go?
+In \Cref{sec:algorithm} we allow a fixed number of successive
+products with power monoids. Within these monoids we make all
+insertions we can justify, including any enabled by earlier ones.
+Increasing the number of products can only give more pairs in
+\(\cT\). How do we know when we have them all?
+

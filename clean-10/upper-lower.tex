@@ -1,0 +1,643 @@
+\input{common/opening}
+This gives a lower bound. For an upper bound we refine the
+morphism so that each new image determines the old one.
+We compute a preorder on the refined images at each level,
+putting each idempotent \(e\) below \(eme\) if the preceding
+preorder puts \(m\) below \(e\). We take the images above
+a single refined image before projecting back to the original
+monoid. We prove that the bounds eventually agree.
+\input{common/introduction}
+\mypar[]{How do we rule out a pair?}
+In \Cref{ex:aba}, the image \(0\) did not distinguish \(aa\)
+from \(bb\). Giving \(aa\) and \(bb\) singleton preimages and
+sending the other nonfactors to a new zero lets us exclude
+\((0,\{aba,bab\})\) (\Cref{ex:refinement}).
+We shall refine the morphism to make more such distinctions.
+On each refinement we compute a preorder at every level. At an
+idempotent \(e\) we allow \(e\) to increase to \(eme\) if the
+preceding preorder puts \(m\) below \(e\).
+We keep \((s,E)\) if some refined image projecting to \(s\)
+has above it a representative of every image in \(E\).
+This permits too many
+comparisons when the images do not suffice to identify compatible
+witnesses. We prove that every unwanted pair is eventually excluded.
+We stop when the surviving pairs are exactly those already obtained.
+
+\mypar[]{Why does every true pair appear?}
+A comparison used to justify an insertion might itself seem to
+require that insertion. In \Cref{sec:meaning} we count the distinct
+right products \(EF\) as \(F\) varies. Multiplication cannot increase
+this number and an insertion that enlarges \(E\) decreases it.
+Thus once we enlarge \(E\) by insertion we can never return to
+its count. We can therefore obtain \(E\) at \(h\) without using
+any such insertion from \(E\).
+To check the comparison we need one more set, at a lower level.
+Counting the remaining insertion inputs at each level, highest
+level first, gives an induction proving that some finite depth suffices.
+
+\input{common/preliminaries}
+\section{Computing the common witnesses from both sides}\label{sec:algorithm}
+
+Fix \(j>0\) and \(\mu\colon A^*\to M\) onto. We seek the pairs
+\((s,E)\in\cT\) of \eqref{eq:source} for which every image in \(E\)
+occurs above one common profinite word of image \(s\) at level \(j\).
+We first give a finite computation which can exclude pairs.
+We then give one which can establish that a pair belongs to \(\cT\).
+We shall improve both until they agree.
+
+\subsection{An upper bound by preorders on finite monoids}
+
+Let \(\alpha\colon A^*\to H\) be a finite refinement of \(\mu\),
+onto \(H\), with \(\mu=\pi\alpha\). If \(h^2=h\) and
+\(z\leq_{\Sigma_{i-1}[<]}h\), then \(h\leq_{\Pi_{i-1}[<]}z\),
+so \(h\leq_{\Sigma_i[<]}hzh\) by \Cref{lem:insert}.
+What comparisons does this force on \(H\)?
+
+Start with \(R_0=H\times H\). For \(1\leq i\leq j\), take
+the least preorder \(R_i\) on \(H\) compatible with multiplication
+and satisfying
+\begin{equation}\label{eq:upperrule}
+                 e^2=e,\quad m\,R_{i-1}\,e
+                 \quad\Longrightarrow\quad e\,R_i\,eme .
+\end{equation}
+Thus we include the pairs \((xey,xemey)\) for all \(x,y\in H\)
+and take the reflexive transitive closure. To keep the first
+witness common to every requested image, take the elements above
+\emph{one} \(s\in H\) before projecting. Our upper bound is
+\begin{equation}\label{eq:upper}
+ B_\alpha=\{(\pi(s),E)\mid s\in H,\quad
+                 E\subseteq\{\pi(m)\mid s\,R_j\,m\}\}.
+\end{equation}
+
+\begin{example}\label{ex:refinement}
+Return to the factors of \(aba,bab\) in \Cref{ex:aba} at level one.
+For \(\alpha=\mu\), the rule at \(1\) gives \(1\,R_1\,m\)
+for every \(m\). In particular \(aa\) is below \(aba\) on taking
+images, by inserting \(b\), and \(bb\) is below \(bab\).
+Since \(aa,bb\) have the same image \(0\), the upper bound
+still contains \((0,\{aba,bab\})\).
+
+Instead keep every scattered subword of \(aba\) or \(bab\)
+and send all other words to a zero. This adds just \(aa,bb\)
+to the seven nonzero elements. Concatenation is again well defined,
+since if \(xwy\) is a scattered subword of \(aba\) or \(bab\), so is \(w\).
+The only idempotents are \(1\) and the new zero. Thus the rule
+allows insertion of words at arbitrary cuts, with the new zero
+remaining zero. The three images projecting to the old \(0\)
+are \(aa,bb\) and the new zero. Their respective sets of upper
+images project to \(\{0,aba\},\{0,bab\},\{0\}\).
+This excludes the unwanted pair.
+\end{example}
+
+\begin{lemma}\label{lem:upper}
+The sets \(B_\alpha\) decrease under refinement, and
+\(\cT=\bigcap_\alpha B_\alpha\).
+\end{lemma}
+\begin{proof}
+Write \(R_i^\alpha\) when comparing different morphisms.
+Projection to a coarser image preserves \eqref{eq:upperrule},
+products and transitivity. Thus it preserves every comparison
+by induction on \(i\), and the sets decrease.
+
+Let \(\alpha_d\) join \(\mu\) to the first \(d\) morphisms of
+\Cref{sec:prof}. We prove by induction on \(i\) that
+\begin{equation}\label{eq:preorders}
+ u\leq_{\Sigma_i[<]}v
+ \quad\Longleftrightarrow\quad
+ \hat\alpha_d(u)\,R_i^{\alpha_d}\,\hat\alpha_d(v)
+                 \quad\text{for all }d .
+\end{equation}
+This holds at level zero. For the forward implication at level \(i>0\),
+fix \(\alpha=\alpha_d\). Apply \Cref{thm:word} to \(\alpha\)
+with \(\cV=\Pi_{i-1}[<]\). All sets obtained at \(u\) consist of
+elements above \(\hat\alpha(u)\) in \(R_i^\alpha\).
+Indeed this holds for singletons initially and is preserved by
+products and limits. For insertion at \(h^2=h\), put
+\(e=\hat\alpha(h)\), \(m=\hat\alpha(z)\). By induction
+\(m\,R_{i-1}^\alpha\,e\). If \(e\) is below both \(x,y\), then
+\(e\,R_i^\alpha\,eme\,R_i^\alpha\,xmy\).
+This proves the assertion, hence the implication by the greatest
+set in \Cref{thm:word}.
+
+Conversely, fix \(L\in\Sigma_i[<]\). For all sufficiently large
+\(d\), \(\alpha_d\) recognizes \(L\) and every two-sided quotient
+of \(L\). We claim that eventually \(R_i^{\alpha_d}\) preserves
+membership in each of these languages in the forward direction.
+Indeed preservation of all the quotients defines a compatible
+preorder on the images, as in \Cref{sec:prelims}. If the claim
+fails, then for infinitely many \(d\) some generating pair
+\((e_d,e_dm_de_d)\) violates it. Take an idempotent profinite
+word \(h_d\) of image \(e_d\), by raising a representative to
+its idempotent power, and a representative \(z_d\) of \(m_d\).
+
+Pass to a subsequence with one fixed quotient witnessing failure,
+\(h_d\to h\) and \(z_d\to z\). We have \(h^2=h\). For every fixed
+\(b\), projecting the comparison of \(m_d,e_d\) to \(\alpha_b\)
+for \(d\geq b\) gives
+\(\hat\alpha_b(z)\,R_{i-1}^{\alpha_b}\,\hat\alpha_b(h)\)
+in the limit. Thus \(z\leq_{\Sigma_{i-1}[<]}h\) by induction.
+By \Cref{lem:insert}, \(h\leq_{\Sigma_i[<]}hzh\).
+Yet the chosen quotient belongs to \(\Sigma_i[<]\), contains
+\(h\) and omits \(hzh\), a contradiction. This proves the claim
+and the converse in \eqref{eq:preorders}.
+
+Every refinement is refined by some \(\alpha_d\). Hence genuine
+witnesses give membership in every \(B_\alpha\).
+For the reverse inclusion suppose \((s,E)\in B_{\alpha_d}\)
+for every \(d\). Choose a representative \(u_d\) of the common
+first image in \eqref{eq:upper} and, for each \(m\in E\), a
+representative \(v_{m,d}\) of an upper image projecting to \(m\).
+Pass to a subsequence on which all these representatives converge.
+Their limits have the prescribed \(\mu\)_images. Projecting to each
+fixed \(\alpha_b\) as above and using \eqref{eq:preorders} gives
+a single first witness for all of \(E\). Since the bounds
+decrease and there are only finitely many pairs, some
+\(\alpha_d\) excludes all false pairs at once.
+\end{proof}
+
+\subsection{A lower bound by products and power monoids}
+
+In \eqref{eq:upperrule} we checked the reversed comparison on
+finite images. To establish that a pair belongs to \(\cT\), we
+need one witness for both the input set and the comparison.
+\input{common/products}
+\subsection{The stopping rule}
+
+Algorithm~\ref{alg:compute} stops as soon as the two bounds
+agree. To obtain the refinement \(\alpha_N\) at depth limit \(N\),
+enumerate finite monoids by their multiplication tables and,
+for each, all assignments of images to letters.
+
+\begin{algorithm}[H]
+\caption{Computing \(\cT\) by upper and lower bounds}\label{alg:compute}
+\begin{algorithmic}[1]
+\input{common/table-steps}
+  \State \(L_N\gets\{(\pi_0(t),E)\mid t\in O_1^{(N)},\ E\subseteq t_{0,j}\}\)
+  \State Join \(\mu\) to the first \(N\) morphisms to obtain \(\alpha_N\colon A^*\to H\) onto its image.
+  \State Let \(\pi\colon H\to M\) be the projection with \(\pi\alpha_N=\mu\).
+  \State \(R_0\gets H\times H\)
+  \For{\(i=1,\ldots,j\)}
+    \State \(R_i\gets\{(xey,xemey)\mid x,y,e,m\in H,\ e^2=e,\ m\,R_{i-1}\,e\}\)
+    \State Replace \(R_i\) by its reflexive transitive closure.
+  \EndFor
+  \State \(B_{\alpha_N}\gets\{(\pi(s),E)\mid s\in H,\ E\subseteq\{\pi(m)\mid s\,R_j\,m\}\}\)
+  \If{\(L_N=B_{\alpha_N}\)}
+    \State \Return \(L_N\)
+  \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+By \Cref{lem:upper,lem:lower-sound} the common value is \(\cT\).
+Since \(M\times 2^M\) is finite, termination will follow once
+we prove \(\cT\subseteq\bigcup_N L_N\).
+
+\section{Why a finite depth suffices}\label{sec:meaning}
+
+We must show that every pair with a common first witness is
+eventually found by the computation on the monoids \(M_n\).
+For this proof alone put
+\[
+                        O_n=\bigcup_{N\geq\max(1,n)} O_n^{(N)}.
+\]
+The sets \(O_n\) satisfy every rule of the computation, including
+\eqref{eq:reverse} at every depth. Indeed, any finitely many
+premises hold together at some finite depth, which we can
+increase by one if necessary.
+
+The comparison in \eqref{eq:ordinarycomparison} illustrates the
+difficulty. To insert \(m\) from \(E\) we want to know whether
+\(E\) is obtainable at some \(h\) above a witness for \(m\).
+We shall prove that obtaining \(E\) never requires a strict insertion
+from \(E\) itself. We must then show that with this one insertion
+input disabled, the required comparison is still detected.
+
+\input{common/families}
+\subsection{Which comparisons does the finite computation detect?}
+
+Return to \(\cV_i=\Pi_{i-1}[<]\). We now use \Cref{thm:add}
+to show that \eqref{eq:reverse} succeeds whenever we need it.
+To justify a level-two insertion we add to the middle value a
+level-one set containing the input tuple. The tuples used as
+middles in building that set must themselves occur in the computation.
+At level three the added set is at level two. To build it we must
+detect level-one comparisons for the family supplying its middles.
+This explains why we need a statement about a whole family even
+when we want to insert just one element.
+
+We distinguish finding a tuple from finding it together with a
+specified tuple above its witness. Recall that \(O_n\) consists of
+the tuples in \(M_n\) obtained at some finite depth.
+For \(W(z)\subseteq M_n\) with closed graph put
+\(W\in\mathcal A_0\) if \(W(z)\subseteq O_n\) for every \(z\).
+For \(1\leq i<j\), put \(W\in\mathcal A_i\) if the following
+holds for every \(\ell\geq n\) and every family \(S\) of
+\Cref{def:family} on \(M_\ell\) belonging to \(\mathcal A_{i-1}\).
+We use the projection \(\pi_n\) onto \(M_n\) and the level-\(i\)
+set \(q_{\ell,i}\) added at step \(\ell+1\).
+For all profinite words \(z,h\),
+\begin{equation}\label{eq:classes}
+ \left.
+ \begin{gathered}
+       m\in W(z),\qquad t\in S(h),\\
+       z\leq_{\Sigma_i[<]}h
+ \end{gathered}
+ \right\}
+ \ \Longrightarrow\
+ \exists q\in O_{\ell+1}\quad
+       \pi_n(q)=m,\quad t\in q_{\ell,i}.
+\end{equation}
+Thus for each such comparison the computation must give
+one tuple \(q\) recording both \(m\) and \(t\).
+The definition is by induction on \(i\), independently of the
+depth \(n\). The classes are used only to prove completeness.
+
+\begin{lemma}\label{lem:complete}
+Let \(P\) be a family of \Cref{def:family} on \(M_n\). If
+\(W_{k,i}\in\mathcal A_{i-1}\) for each coordinate \((k,i)\),
+then \(P\in\mathcal A_0\).
+\end{lemma}
+\begin{proof}
+Suppose the conclusion fails. Count the enabled inputs
+\(((k,i),E)\) at each level \(i\), counting the same set
+separately on different coordinates. Among all counterexamples,
+at all depths, minimize the vector of these counts
+lexicographically, starting at level \(j\) and ending at level one.
+
+By \Cref{lem:generators}, some strict insertion has output
+missing from \(O_n\). Indeed the unit and letters are there,
+and products and limits introduce no missing value in this
+finite monoid. Let the insertion use \(t\in P(h)\) on \((k,i)\),
+with \(E=t_{k,i}\), middle \(m\in W_{k,i}(z)\) and
+\(z\leq_{\Sigma_{i-1}[<]}h\).
+Disable just this \(E\) on this coordinate. By \Cref{lem:delete}
+we have \(t\in P^-(h)\), and by minimality \(P^-\in\mathcal A_0\).
+The middle graphs are unchanged.
+
+If \(i=1\), we have \(t\in O_n\) and \(m\in O_k\) since
+\(W_{k,1}\in\mathcal A_0\). This gives the missing insertion.
+
+For \(i>1\), we want to apply \eqref{eq:classes} to the middle
+graph \(W_{k,i}\in\mathcal A_{i-1}\) with \(P^-\) as the upper
+family. We need \(P^-\in\mathcal A_{i-2}\).
+For \(i=2\) we have just proved this.
+For \(i\geq3\), take any \(\ell\geq n\) and any family \(S\)
+on \(M_\ell\) in \(\mathcal A_{i-3}\). Extend \(P^-\) by the
+coordinate \((\ell,i-2)\) for \(S\) as in \Cref{thm:add}.
+The new middle graph has exactly the required property, and
+the empty graphs on inactive coordinates satisfy every condition
+vacuously. This extension still has fewer inputs at level \(i\)
+than \(P\), with no change above \(i\). All the new inputs are
+at level \(i-2\). Thus every tuple in the extension occurs in
+\(O_{\ell+1}\) by minimality. By \Cref{thm:add} each old tuple
+occurs there together with the whole set of upper tuples of \(S\)
+at level \(i-2\). This gives \eqref{eq:classes} for \(P^-\), as required.
+
+Now \eqref{eq:classes} for \(W_{k,i}\) gives a tuple
+\(q\in O_{n+1}\) with \(\pi_k(q)=m\) and \(t\in q_{n,i-1}\).
+Hence \eqref{eq:reverse} gives the missing insertion in this case
+as well, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:main}]
+At depth zero let \(W(u)=\{\hat\mu(u)\}\). We have
+\(W\in\mathcal A_0\) by products of letter images.
+For \(1\leq i<j\) take any upper family \(S\in\mathcal A_{i-1}\)
+on \(M_\ell\) as in \eqref{eq:classes}.
+Extend the depth-zero family by the coordinate \((\ell,i)\)
+for \(S\). By \Cref{lem:complete} every tuple in the extension
+occurs in \(O_{\ell+1}\). By \Cref{thm:add} this includes the
+image of each \(u\) with the entire set of tuples of \(S\) above
+it at level \(i\). Thus \(W\in\mathcal A_i\).
+
+In particular \(W\in\mathcal A_{j-1}\). Extend the depth-zero
+family by \((0,j)\) with middle graph \(W\). For each \(u\in\hat{A^*}\),
+\Cref{lem:complete,thm:add} now give \(t\in O_1\) with
+\(\pi_0(t)=\hat\mu(u)\) and \(t_{0,j}=D(u)\), the set of all images above \(u\).
+Taking subsets in the lower bounds of \eqref{eq:lower} gives
+every pair with a common first witness, i.e.,
+\(\cT\subseteq\bigcup_N L_N\).
+The stopping rule of \Cref{sec:algorithm} therefore terminates.
+\end{proof}
+
+
+\input{common/greatest-set-and-applications}
+\subsection{The upper bound}
+
+Join \(\mu\) and \(\delta\) to obtain
+\(\theta=(\mu,\delta)\colon A^*\to M_0\) onto its image.
+We compute the relation of common first witnesses for
+\(\theta\), denoted by \(\cT_\theta\), and project to \(M\)
+at the end. For a refinement \(\alpha\colon A^*\to H\) of
+\(\theta\) onto a finite monoid, write \(\delta_x\) for the
+projection of \(x\in H\) to \(\delta(A^*)\).
+
+In \eqref{eq:upperrule} we have an idempotent \(e\in H\).
+It has an idempotent preimage under \(\hat\alpha\), by taking
+an idempotent power. To permit a middle image \(m\in H\),
+we now ask for a neutral preimage of \(m\) and compare the
+two base images. Explicitly, take \(R_0=H\times H\) and for
+\(1\leq i\leq j\) take the least compatible preorder \(R_i\) satisfying
+\[
+   e^2=e,\quad m\,R_{i-1}\,e,\quad
+   \delta_e\preceq\delta_m,\quad
+   (\exists z\equiv_{\cG}\eps)\ \hat\alpha(z)=m
+   \quad\Longrightarrow\quad e\,R_i\,eme .
+\]
+The last test uses \eqref{eq:emptyword} for
+\(B=\alpha^{-1}(m)\). Use the upper bound \(B_\alpha\)
+of \eqref{eq:upper}. For each \(s\in H\), project \(s\) and
+all the images above it under \(R_j\) to \(M_0\), then take
+subsets of the latter set.
+
+\begin{lemma}\label{lem:groups-upper}
+The sets \(B_\alpha\) decrease under refinement, and
+\(\cT_\theta=\bigcap_\alpha B_\alpha\).
+\end{lemma}
+\begin{proof}
+The two added tests pass to coarser images. We check how
+they affect the induction proving \eqref{eq:preorders} in
+\Cref{lem:upper}, now for \(\cP_i\) at \(i\geq1\).
+Let \(\alpha_d\) join \(\theta\) to the first \(d\) finite morphisms.
+
+First suppose \(u\leq_{\cP_i}v\). For \(\alpha=\alpha_d\),
+apply \Cref{thm:word} with \(\cV=\cV_i\). In an insertion
+at \(h^2=h\) with \(h\leq_{\cV_i}z\), both witnesses are
+neutral and \(h\leq_{\cC}z\). Thus \(e=\hat\alpha(h)\),
+\(m=\hat\alpha(z)\) pass the added tests by \eqref{eq:identity}.
+For \(i>1\) we have \(z\leq_{\cP_{i-1}}h\)
+by \Cref{lem:jump}, so \(m\,R_{i-1}\,e\) by induction.
+For \(i=1\) this last test is automatic. Hence
+\(e\,R_i\,eme\), and the same argument as in \Cref{lem:upper}
+gives \(\hat\alpha(u)\,R_i\,\hat\alpha(v)\).
+
+Conversely, fix \(L\in\cP_i\). If the preorders fail to
+preserve some two-sided quotient for infinitely many \(d\),
+take a subsequence of generating pairs \((e_d,e_dm_de_d)\)
+violating one fixed quotient \(J\), as in \Cref{lem:upper}.
+Choose an idempotent \(h_d\) of image \(e_d\) and now a
+\emph{neutral} \(z_d\) of image \(m_d\). For subsequential
+limits \(h,z\) taken together we have
+\[
+     h^2=h,\qquad h\equiv_{\cG}\eps\equiv_{\cG}z,\qquad
+     \hat\delta(h)\preceq\hat\delta(z).
+\]
+For \(i>1\), projecting the comparisons of \(m_d,e_d\)
+to each fixed \(\alpha_b\) gives \(z\leq_{\cP_{i-1}}h\)
+by induction. Thus \(h\leq_{\cV_i}z\) by \eqref{eq:identity}
+and \Cref{lem:jump}, using just the base comparison if \(i=1\).
+By \Cref{lem:insert}, \(h\leq_{\cP_i}hzh\).
+Yet \(h\in J\) and \(hzh\notin J\), a contradiction.
+This proves eventual preservation and hence the reverse
+implication in \eqref{eq:preorders}. Taking simultaneous limits
+for the common first image and the upper images gives the
+conclusion as in \Cref{lem:upper}.
+\end{proof}
+
+\subsection{Testing the lower bound by paths}
+
+Start \eqref{eq:tower} with \(\beta_0=\theta\). At step \(k+1\)
+we pass from \(M_k\) to \(M_k\times\prod_{i=1}^j 2^{M_k}\),
+adding the singleton \(\{\beta_k(a)\}\) for each level to the image
+of a letter \(a\). For \(t\in M_n\) write \(t_{k,i}\) for the set
+added at that step for level \(i\), \(k<n\). Write \(\pi_k(t)\)
+for the projection to \(M_k\) and \(\delta_t\) for the
+\(\delta\)-component of \(\pi_0(t)\). In the interpretation of
+tuples use \(\cP_i\) in place of \(\Sigma_i[<]\).
+To insert \(m\in M_k\) at an idempotent tuple \(t\in M_n\)
+on coordinate \((k,i)\), we will seek witnesses \(h,z\) with
+\begin{equation}\label{eq:groupcomparison}
+ \begin{gathered}
+   t\text{ realized at }h,\qquad m\text{ realized at }z,\\
+   h\equiv_{\cG}\eps\equiv_{\cG}z,\qquad h\leq_{\cV_i}z .
+ \end{gathered}
+\end{equation}
+The families of \Cref{def:family} only need insertions
+at idempotent \(h\), so both witnesses in every insertion they
+use are indeed neutral. For soundness we can allow any \(h\)
+in \eqref{eq:groupcomparison}, obtaining the output at \(h^\omega\)
+as in \Cref{lem:lower-sound}.
+
+Knowing only which factors are neutral would lose information
+about products. In the cyclic group of order three with
+generator \(g\), both \(g\) and \(g^2\) differ from \(1\),
+yet \(gg^2=1\) and \(gg\ne1\). We keep a regular language
+for each tuple. A word labeling a path to the tuple will
+agree on \(\cG\) with a profinite word realizing it.
+In particular we can label an insertion by \(\eps\), since
+the output is realized at an idempotent.
+
+Fix the depth \(N\geq 1\). For \(0\leq n\leq N\) take an automaton
+with state set \(M_n\), initial state \(1_{M_n}\) and transitions
+\(s\xrightarrow{a}s\beta_n(a)\) for every \(s\in M_n\) and
+\(a\in A\). At any stage let \(K_{n,t}\) consist of the labels
+of paths from \(1_{M_n}\) to \(t\), including the empty path
+for the unit. As we add transitions we recompute two sets of states
+\[
+ \begin{aligned}
+ O_n^{(N)}&=\{t\in M_n\mid K_{n,t}\ne\emptyset\},\\
+ Z_n^{(N)}&=\{t\in M_n\mid
+    \{\eps\}\text{ is not }\cG\text{-separable from }K_{n,t}\}.
+ \end{aligned}
+\]
+Thus \(Z_n^{(N)}\subseteq O_n^{(N)}\). Reachability accounts for all
+products. We use \(Z_n^{(N)}\) in the insertion tests.
+
+For each strict insertion from \(t^2=t\in M_n\) with
+\(E=t_{k,i}\) and middle \(m\in M_k\), first require
+\(\delta_t\preceq\delta_m\). Then make the following test.
+\begin{itemize}
+\item For \(i=1\), require \(t\in Z_n^{(N)}\) and \(m\in Z_k^{(N)}\).
+\item For \(i>1\), require \(n<N\) and, as in \eqref{eq:reverse},
+\[
+       \pi_k(q)=m,\qquad t\in q_{n,i-1}
+               \quad\text{for some }q\in Z_{n+1}^{(N)}.
+\]
+\end{itemize}
+If the test succeeds, let \(r\) be \(t\) with \(E\) replaced
+by \(E\cup E\{m\}E\) and add \(s\xrightarrow{\eps}sr\)
+for every \(s\in M_n\). Repeat until no transition can be added.
+The tests persist when the path languages grow. Since the
+automata are finite this terminates, and increasing \(N\)
+preserves all transitions obtained at smaller depths.
+Write \(O_n,Z_n\) for the unions of the final \(O_n^{(N)},Z_n^{(N)}\)
+over \(N\geq\max(1,n)\).
+
+\begin{lemma}\label{lem:groups-paths}
+At every stage, each \(t\in O_n^{(N)}\) is realized at some
+profinite word, and each \(t\in Z_n^{(N)}\) is realized at a
+neutral profinite word.
+\end{lemma}
+\begin{proof}
+We maintain that every path from the unit to \(t\) with label
+\(w\) gives a realization of \(t\) at some \(u\equiv_{\cG}w\).
+Initially take \(u=w\). This property gives the first assertion.
+For the second, \eqref{eq:emptyword} gives a neutral limit of
+words in \(K_{n,t}\). Take a convergent subsequence of the
+associated realizations. Agreement on \(\cG\) and realization
+are closed, so the limit realizes \(t\) and is neutral.
+
+To preserve the property, consider a successful test. At level
+one take neutral witnesses \(h,z\) for \(t,m\) separately.
+At higher levels realize \(q\) at a neutral \(z\).
+Its projection gives \(m\) there and \(t\in q_{n,i-1}\)
+gives a realization of \(t\) at some \(h\) with
+\(z\leq_{\cP_{i-1}}h\). Thus \(h\equiv_{\cG}z\).
+In both cases \(\delta_t\preceq\delta_m\) gives
+\(h\leq_{\cC}z\) by \eqref{eq:identity}. By \Cref{lem:jump}
+we have \eqref{eq:groupcomparison}. The proof of
+\Cref{lem:lower-sound} now realizes \(r\) at \(h^\omega\),
+which agrees with the label \(\eps\). Every path multiplies
+letter images and insertion outputs. Multiplying their
+realizations proves the property, since \(\equiv_{\cG}\)
+is a congruence.
+\end{proof}
+
+\subsection{Why the paths suffice}
+
+We must show that the tests succeed for every strict insertion
+needed in the proof of \Cref{lem:complete}. This requires
+finding a tuple in \(Z_n\) whenever it occurs at a neutral
+profinite word in such a family. For products the factors
+need not occur at neutral profinite words. We will use the
+path labels of the whole products.
+
+Use the families of \Cref{def:family} with the lattices
+\(\cV_i\) of \Cref{lem:jump}. In adapting the classes
+\(\mathcal A_i\) of \eqref{eq:classes}, require of every
+closed graph \(W\) in any of these classes that
+\[
+             m\in W(z)\quad\Longrightarrow\quad
+             \pi_0(m)=\hat\theta(z).
+\]
+This holds for every family of \Cref{def:family} since insertion leaves
+the first coordinate unchanged. We require the same witnesses
+as before, now using \(\cP_i\) in place of \(\Sigma_i[<]\),
+and require neutral witnesses when \(z\) is neutral.
+\begin{itemize}
+\item For \(W\) on \(M_n\), membership in \(\mathcal A_0\) requires
+\(W(z)\subseteq O_n\) for every \(z\) and \(W(z)\subseteq Z_n\)
+when \(z\) is neutral.
+\item For \(1\leq i<j\), suppose \(W\) is on \(M_n\),
+\(S\) is a family of \Cref{def:family} on \(M_\ell\) in
+\(\mathcal A_{i-1}\), \(\ell\geq n\), and
+\(m\in W(z)\), \(t\in S(h)\), \(z\leq_{\cP_i}h\).
+For \(W\in\mathcal A_i\) we require a joint witness \(q\in O_{\ell+1}\)
+with \(\pi_n(q)=m,\ t\in q_{\ell,i}\). When \(z\) is neutral
+we require such a \(q\) in \(Z_{\ell+1}\).
+\end{itemize}
+
+\begin{lemma}\label{lem:groups-complete}
+Let \(P\) be a family of \Cref{def:family} on \(M_n\). If
+\(W_{k,i}\in\mathcal A_{i-1}\) for every coordinate \((k,i)\),
+then \(P\in\mathcal A_0\).
+\end{lemma}
+\begin{proof}
+As in \Cref{lem:complete}, suppose \(P\) is a counterexample
+minimizing the numbers of enabled inputs lexicographically,
+highest level first. Consider any strict insertion giving a generator
+of \(P\). Write \(t\in P(h)\) for the input,
+\(m\in W_{k,i}(z)\) for the middle, with \(h^2=h\),
+\(t^2=t\) and \(h\leq_{\cV_i}z\).
+Both witnesses are neutral and
+\(\delta_t=\hat\delta(h)\preceq\hat\delta(z)=\delta_m\)
+by \eqref{eq:identity}.
+Disable \(t_{k,i}\) on this coordinate to get \(P^-\).
+We still have \(t\in P^-(h)\) by \Cref{lem:delete},
+and \(P^-\in\mathcal A_0\) by minimality.
+
+For \(i=1\), this gives \(t\in Z_n\), while
+\(W_{k,1}\in\mathcal A_0\) gives \(m\in Z_k\).
+For \(i>1\) we need \(P^-\in\mathcal A_{i-2}\).
+This already holds if \(i=2\). For \(i>2\), extend \(P^-\)
+by a coordinate \((\ell,i-2)\) for any family \(S\) of
+\Cref{def:family} in \(\mathcal A_{i-3}\) on \(M_\ell\),
+\(\ell\geq n\), as in \Cref{thm:add}. Empty middle graphs
+on the other new coordinates satisfy the hypotheses vacuously.
+The extension belongs to \(\mathcal A_0\) by minimality, since
+the decrease at level \(i\) precedes all additions. By \Cref{thm:add}, at each
+profinite word the extension gives every old tuple together
+with all tuples of \(S\) above that profinite word in \(\cP_{i-2}\).
+Thus each joint witness is in \(O_{\ell+1}\), and also
+in \(Z_{\ell+1}\) when that profinite word is neutral.
+This proves \(P^-\in\mathcal A_{i-2}\).
+
+Now for \(i>1\), \(z\leq_{\cP_{i-1}}h\)
+by \Cref{lem:jump}. Applying \(W_{k,i}\in\mathcal A_{i-1}\)
+with \(P^-\) gives \(q\in Z_{n+1}\) with
+\(\pi_k(q)=m\) and \(t\in q_{n,i-1}\).
+Thus in all cases the insertion test succeeds at some finite
+depth, taking a common depth for the two tests at level one.
+
+There are only finitely many strict insertion outputs in
+\(M_n\). Choose one depth at which all those giving generators
+of \(P\) supply their transitions. By \Cref{lem:generators},
+for \(p\in P(u)\) we can take products of generators tending
+to \((u,p)\), with tuple value \(p\) throughout after discarding
+a finite prefix. Each product gives a path to \(p\) at this
+fixed depth. Its label agrees on \(\cG\) with the profinite
+word of the product, since each insertion generator lies at
+an idempotent. Thus \(p\in O_n\). If \(u\) is neutral,
+every language in \(\cG\) containing \(\eps\) contains \(u\),
+hence eventually the profinite words of the products and their
+path labels. No such language separates \(\{\eps\}\) from
+the language \(K_{n,p}\) of path labels to \(p\). Thus \(p\in Z_n\), contradicting the choice of
+\(P\).
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:extended,thm:base}]
+The initial family \(u\mapsto\{\hat\theta(u)\}\) on \(M_0\)
+belongs to \(\mathcal A_{j-1}\). For \(j=1\) apply the preceding
+lemma with no enabled inputs. For \(j>1\) take any family \(S\)
+of \Cref{def:family} in \(\mathcal A_{j-2}\) on \(M_\ell\).
+Extend the initial family by \((\ell,j-1)\) for \(S\).
+Then \Cref{lem:groups-complete,thm:add} give the joint witnesses,
+including those in \(Z_{\ell+1}\) at neutral profinite words.
+
+Now add to the initial family the coordinate \((0,j)\)
+for itself with every idempotent input enabled. Again
+\Cref{lem:groups-complete,thm:add} give in \(O_1\), for every \(u\),
+the image \(\hat\theta(u)\) together with all images above
+\(u\) in \(\cP_j\). The lower bounds \(L_N\) of \eqref{eq:lower}, computed
+with the reachable states \(O_1^{(N)}\), therefore exhaust the
+relation of common witnesses, \(\bigcup_N L_N=\cT_\theta\).
+Indeed \Cref{lem:groups-paths} gives \(L_N\subseteq\cT_\theta\).
+We use reachability here since
+the common first witness need not be neutral.
+
+Join \(\theta\) to the first \(N\) finite morphisms to obtain
+\(\alpha_N\). Stop when \(L_N\) equals the upper bound \(B_{\alpha_N}\).
+By \Cref{lem:groups-upper} and finiteness the bounds eventually agree. Projecting by \(\rho\colon M_0\to M\) to the original monoid
+gives the requested relation
+\[
+       \cT=\{(\rho(s),\rho(E))\mid(s,E)\in\cT_\theta\},
+\]
+since we can project witnesses' images or take their images
+under \(\hat\theta\). Apply \eqref{eq:separator} for separation
+and take the second input to be the complement of the first
+for membership. The bases of \Cref{thm:base} satisfy
+\eqref{eq:identity} as shown after \Cref{thm:extended}.
+\end{proof}
+
+For \(\cG=\cC=\{\emptyset,A^*\}\) take \(\delta\) trivial.
+Then every profinite word is neutral, and \(\{\eps\}\) is
+\(\cG\)_separable only from \(\emptyset\), so
+\(Z_n^{(N)}=O_n^{(N)}\). We recover the tests of \Cref{sec:algorithm}.
+
+\input{common/last-example}
+above \(u\) for \(\pol(\cV)\). To compute which images can occur
+together above a single profinite word of a prescribed image
+in the logical hierarchy, we can now compare two finite sets.
+One grows with the number of power monoids, the other shrinks
+as we refine the morphism. How large must these monoids be
+before the two sets agree? For the bases of \Cref{thm:extended}, we also used
+separation of the empty word in the Boolean algebra \(\cG\)
+of group languages and a finite description
+of \(\leq_{\cC}\) on profinite words agreeing with \(\eps\) on \(\cG\).
+For an arbitrary quotienting lattice \(\cC\), does
+decidable separation in \(\cC\) suffice for decidable separation
+at every positive half-level over \(\cC\)? For a single step, does polynomial closure preserve
+decidability of separation for quotienting lattices?
+
+\printbibliography
+\end{document}

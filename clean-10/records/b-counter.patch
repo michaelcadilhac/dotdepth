@@ -1,0 +1,408 @@
+--- a/counter.tex
++++ b/counter.tex
+@@ -67,7 +67,6 @@
+ These are limits of sequences of words whose images under each
+ morphism into a finite monoid are ultimately constant.
+ These eventual images form the tuple representing the limit.
+-We multiply such tuples and take their limits coordinatewise.
+ A regular language contains the limit exactly when it contains
+ all sufficiently late terms.
+ For profinite words \(u,v\), say that \(v\) lies above \(u\) at
+@@ -75,19 +74,22 @@
+ contains \(v\). Separation fails at level \(j\) exactly when
+ some \(v\) in the second language lies above some \(u\) in the first.
+ 
+-We compute the pairs \((s,E)\) witnessed by one profinite word
+-of image \(s\) above which every image in \(E\) occurs at level \(j\).
+-Multiply pairs componentwise, using setwise multiplication on the right.
+-At an idempotent pair we can enlarge \(E\) to \(E\cup E\{m\}E\)
+-if a witness for \((s,E)\) lies above a profinite word of image \(m\)
+-at the preceding level. We therefore keep sets of pairs whose witnesses
+-lie above a common profinite word, and repeat the construction.
+-
+-How often must we repeat it? We show that a missing pair forces
+-a sequence of missing enlargements, one at each successive depth.
+-An enlargement from \(E\) can never be needed to produce \(E\) itself.
+-Counting the remaining possibilities gives a stopping test using
+-only the sets already computed.
++We compute the pairs \((s,E)\) for which some profinite word
++\(u\) of image \(s\) has, for each \(m\in E\), a profinite word
++of image \(m\) above it at level \(j\). Call \(u\) a witness for
++\((s,E)\). We multiply pairs componentwise, using setwise
++multiplication on the right. At an idempotent pair we can enlarge
++\(E\) to \(E\cup E\{m\}E\) if a witness for \((s,E)\) lies above
++a profinite word of image \(m\) at the preceding level.
++We therefore keep sets of pairs whose witnesses lie above a
++common profinite word at that level, and repeat the construction.
++
++We approximate this relation by limiting how many times we
++pass to sets of tuples. A witnessed pair still missing from the
++approximation forces a missing insertion at each successive depth.
++Once an insertion enlarges a set, we cannot get back to it by
++further insertions and products. Counting the possible inputs
++to missing insertions gives a stopping test on the tuples already obtained.
+ \end{abstract}
+ 
+ \clearpage
+@@ -118,8 +120,8 @@
+ 
+ Fix a finite alphabet \(A\). We interpret sentences on the
+ nonempty words \(A^+=A^*\setminus\{\eps\}\), where \(\eps\)
+-denotes the empty word. Given regular languages \(L,L'\subseteq A^+\)
+-by finite automata and a class \(\cW\) of subsets of \(A^+\), we ask if
++denotes the empty word. Fix a class \(\cW\) of subsets of \(A^+\).
++Given regular languages \(L,L'\subseteq A^+\) by finite automata, we ask if
+ there is a \(K\in\cW\) with \(L\subseteq K\) and
+ \(K\cap L'=\emptyset\). We then say that \(L\) is
+ \(\cW\)_\emph{separable} from \(L'\). The order of the two
+@@ -170,8 +172,10 @@
+ \begin{equation}\label{eq:hierarchy}
+  \Sigma_i[<]=\pol(\Pi_{i-1}[<]),\qquad \Pi_i[<]=\Co\Sigma_i[<] .
+ \end{equation}
++For the connection with quantifier alternation, see Perrin and
++Pin~\cite{perrin-pin86} and Pin and Weil~\cite{piwe97}.
+ Restricting \(\Sigma_i[<]\) to \(A^+\) gives exactly the languages
+-defined by one \(\Sigma_i[<]\) sentence~\cite{perrin-pin86}.
++defined by one \(\Sigma_i[<]\) sentence (\Cref{prop:logic}).
+ Thus for \(L,L'\subseteq A^+\) we can seek a separator on \(A^*\).
+ We use the assumption that words are nonempty when passing
+ to prenex form in \Cref{sec:logic}.
+@@ -330,7 +334,8 @@
+ \(h\leq_{\cV}z\). The resulting word has the image of \(hzh\)
+ (\Cref{lem:insert}).
+ 
+-Thus \(h\leq_{\cW}hzh\) when \(h^2=h\). If \(E\subseteq D(h)\),
++Thus \(h\leq_{\cW}hzh\) when \(h^2=h\). If \(E\) is contained
++in \(D(h)\), the set of images above \(h\),
+ we can replace the two copies of \(h\) in \(hzh\) independently
+ by profinite words above \(h\). With \(m=\hat\mu(z)\) this gives
+ \begin{equation}\label{eq:wordrule}
+@@ -412,7 +417,8 @@
+ \(\cT\). How do we know when we have them all?
+ 
+ \mypar[]{What would still be missing?}
+-Suppose we have obtained an idempotent pair \((s,E)\) and the image \(m\),
++Suppose we have obtained an idempotent pair \((s,E)\) and a
++possible middle image \(m\),
+ but have yet to obtain the pair with \(E\) enlarged by \(E\{m\}E\).
+ Perhaps no witnesses allow this insertion. But if the insertion
+ is justified at \(h\) by \(z\), we must have missed something
+@@ -425,12 +431,16 @@
+ eventually we cannot go any further? Count the distinct right
+ products \(EF\) as \(F\) varies. Multiplication cannot increase
+ this number, and an insertion that enlarges \(E\) decreases it.
+-Thus we can obtain \(E\) at \(h\) without ever inserting from
+-\(E\) there or elsewhere. Each time we return to the construction
+-of this input we have one fewer possibility to consider.
+-In \Cref{sec:algorithm} we give a stopping rule based on these
+-counts. In \Cref{sec:meaning} we prove that every missing pair
+-would prevent us from stopping.
++Thus, keeping the possible middle images fixed, we can obtain
++\((s,E)\) at \(h\) without ever inserting from \(E\) in the
++second component.
++
++This is why the algorithm can count down. In \Cref{sec:algorithm}
++we count the distinct input sets of insertions whose outputs
++we have yet to obtain. When we return to the construction of
++an input \(E\), we can exclude \(E\) itself from this count.
++In \Cref{sec:meaning} we prove that every missing pair would
++prevent us from stopping.
+ 
+ \mypar[]{Why can we obtain the whole set at one profinite word?}
+ For a word \(w\), obtaining \(D(w)\) by the rules of \Cref{def:word}
+@@ -481,8 +491,9 @@
+ Applied to bounds, the forest theorem gives a block with
+ idempotent product in every sufficiently long prefix. Indeed,
+ a binary tree of bounded height has boundedly many leaves.
+-Pair the block with the last disjoint block of the same product
+-within the same length bound, or keep it alone if there is none.
++Search the entire suffix after this block for another block
++of the same product and of length at most that bound.
++If one exists, take one ending as far to the right as possible.
+ No such block remains in the suffix. There are only finitely
+ many products, so we repeat this step only a bounded number of times.
+ This gives the desired finite cover. We
+@@ -883,7 +894,8 @@
+ \section{Computing the common witnesses}\label{sec:algorithm}
+ 
+ Fix \(j>0\) and \(\mu\colon A^*\to M\) onto. We seek the pairs
+-\((s,E)\in\cT\) of \eqref{eq:source} at level \(j\).
++\((s,E)\in\cT\) of \eqref{eq:source}. Every image in \(E\) must
++occur above one common profinite word of image \(s\) at level \(j\).
+ We shall construct an increasing sequence of subsets \(L_N\)
+ of \(\cT\) and decide when we have obtained all of \(\cT\).
+ 
+@@ -940,7 +952,7 @@
+ changes. Denote the results by \(O_n^{(N)}\).
+ 
+ Take an idempotent tuple \(t\in M_n\), a coordinate \((k,i)\)
+-and \(m\in M_k\). Put \(E=t_{k,i}\). The proposed output is
++and a middle \(m\in M_k\). Put \(E=t_{k,i}\). The proposed output is
+ \(t\) with just this set replaced by \(E\cup E\{m\}E\).
+ We consider only \emph{strict} insertions, those for which the
+ set grows. Include the output in the set for \(M_n\) in the following cases.
+@@ -1040,11 +1052,12 @@
+ 
+ \subsection{When can we stop?}\label{sec:stop}
+ 
+-Suppose a pair is missing from \(L_N\). Where could the computation
+-have failed to find it? We shall show that we can start at depth
++Suppose \(L_N\) misses a pair of \(\cT\). Where could the
++computation have failed to find it? We shall show that we can start at depth
+ one with an insertion whose input and middle are both available,
+ but whose output is missing. At level one this is impossible.
+-At a higher level the comparison \eqref{eq:reverse} must have failed.
++At a higher level we must lack a tuple satisfying
++\eqref{eq:reverse}, unless we are already at the depth limit.
+ This tells us what to look for at depth two, and so on.
+ 
+ \mypar{Counting the possible inputs}
+@@ -1103,20 +1116,25 @@
+ Otherwise repeat at \(N+1\).
+ 
+ \begin{example}\label{ex:choices}
+-Take the cyclic group of order four in \Cref{ex:twice}, with \(j=3\)
+-and \(N=2\). At depth one the insertion of \(g\) at the unit on
++Take the cyclic group of order four with generator \(g\) from
++\Cref{ex:twice}, with \(j=3\) and \(N=2\).
++At depth one the insertion of \(g\) at the unit on
+ \((0,3)\) is unresolved. We save \(S_1\) with that counter decreased
+ by one. Since \(g\in M_0\), we copy \(S_0\) and add \((1,2)\).
+-At depth two the insertion of \(x^3\), with \(x=\beta_1(a)\), at
+-the unit on \((1,2)\) is unresolved. Indeed there is no third
+-depth to justify it. Thus we make both choices and continue the
+-computation.
+-
+-To see the first return to a saved counter, suppose these two
+-coordinates are chosen in this order with \(N\geq3\).
+-The second middle lies in \(M_1\), so the next row copies \(S_1\)
+-and adds \((2,1)\) with count zero. We can choose \((0,3)\)
+-again only if its counter was still positive in \(S_1\).
++Write \(x=\beta_1(a)\) for the depth-one image of the letter.
++At depth two the insertion of \(x^3\) at
++the unit on \((1,2)\) is unresolved. Indeed this set remains
++a singleton in every tuple of \(M_2\) obtained at depth limit
++two, whereas the insertion would give \(\{1,x^3\}\).
++Thus we make both choices and continue the computation.
++
++At depth limit three we cannot even make the first choice.
++For \(1\leq r\leq 3\), replacing \(a\) by \(a^r\) in
++\Cref{ex:twice} gives the unit with its \((0,3)\) set enlarged
++to \(\{1,g^r\}\). Multiplying this tuple on both sides by
++any idempotent \(t\in O_1^{(3)}\) gives exactly the insertion
++of \(g^r\) into \(t\), since \(E\{1,g^r\}E=E\cup E\{g^r\}E\).
++Thus \(U_1(0,3)\) is empty.
+ \end{example}
+ 
+ \subsection{Why the search ends}\label{sec:finite}
+@@ -1140,7 +1158,9 @@
+ level \(i\) referring to a row \(B\) saves the current row with
+ that counter decreased by one, say \(D\). We continue from \(B\)
+ with a new counter of level \(i-1\) referring to \(D\).
+-References always lead to earlier rows.
++References always lead to earlier rows. We may thus regard
++a row together with all the rows it refers to, recursively,
++as a finite object. No other part of the history matters.
+ 
+ Write \(T_0\) for the rows from which every continuation is finite.
+ To account for the new counter, define \(T_a\), for \(1\leq a<j\),
+@@ -1180,7 +1200,8 @@
+ 
+ \section{Why the stopping rule gives every pair}\label{sec:meaning}
+ 
+-We shall prove that if \(L_N\) misses a pair, we can make all
++We shall prove that if our approximation \(L_N\) misses a pair
++of \(\cT\), we can make all
+ \(N\) choices of \Cref{sec:stop}. We must justify two steps.
+ First, why can we decrease the counter without losing the input?
+ Second, why does a missing comparison supply the next choice?
+@@ -1193,7 +1214,8 @@
+ At depth \(n\) the middle of an insertion on coordinate \((k,i)\)
+ is a tuple in \(M_k\). In order to specify the rule it suffices to
+ say which of these tuples we can use at each profinite word \(z\).
+-For example, for \(k=0\) we shall use just \(\hat\mu(z)\).
++For \(k=0\) we shall use just the image \(\hat\mu(z)\) under
++the extension of the input morphism \(\mu\).
+ When we reverse a comparison we shall use all the tuples obtained
+ at \(z\) with the chosen input disabled.
+ 
+@@ -1294,6 +1316,10 @@
+ 
+ \subsection{Adding a set of tuples above the same witness}
+ 
++In \eqref{eq:reverse} we need the middle \(m\) at \(z\) together
++with a set containing \(t\). Can we obtain \(m\) together with
++\emph{all} the tuples available above \(z\)?
++
+ Let \(P\) be a family of \Cref{def:family} on \(M_n\), and \(S\)
+ another such family on \(M_\ell\), where \(\ell\geq n\).
+ At \(u\), together with a tuple of \(P(u)\), we want to obtain
+@@ -1345,7 +1371,10 @@
+ 
+ \subsection{How a missing pair forces the next choice}
+ 
+-Fix \(N\). Call a family \(P\) of \Cref{def:family} on
++Fix \(N\). Recall that the tables \(O_n^{(N)}\) give our
++approximation \(L_N\) to the common-witness relation \(\cT\).
++The sets \(U_n(k,i)\) record the inputs of unresolved insertions.
++Call a family \(P\) of \Cref{def:family} on
+ \(M_n\), \(n\leq N\), \emph{detected} if
+ \[
+                 P(u)\subseteq O_n^{(N)}
+@@ -1384,7 +1413,7 @@
+ The depth-zero family \(F_0(u)=\{\hat\mu(u)\}\) is detected,
+ since all images occur as products of letter images.
+ It has no set coordinates, in agreement with \(S_0\).
+-Extend \(F_0\) by the coordinate \((0,j)\) for \(F_0\)
++At the target level \(j\), extend \(F_0\) by \((0,j)\) for \(F_0\)
+ as in \Cref{thm:add}. This gives exactly the initial counter
+ \(b(0,j)\) of \eqref{eq:counter}. If the extension were detected,
+ \Cref{thm:add} would give, for each \(u\), a tuple in \(O_1^{(N)}\)
+@@ -1423,7 +1452,8 @@
+ 
+ Now \(m\in F_k(z)\) and \(z\leq_{\Sigma_{i-1}[<]}h\).
+ Since \(t\in F_n(h)\), \Cref{thm:add} gives in the extension
+-at \(z\) a tuple \(q\) with
++at \(z\) a tuple \(q\) projecting to \(m\) in \(M_k\) and
++containing \(t\) in its new set, i.e.,
+ \[
+                        \pi_k(q)=m,\qquad t\in q_{n,i-1}.
+ \]
+@@ -1441,6 +1471,8 @@
+ 
+ \subsection{Ruling out insertions using level one}
+ 
++Before proving \Cref{thm:add} in \Cref{sec:forest}, we examine
++the cost of the stopping rule.
+ How much can we lose by counting insertions whose witnesses
+ cannot satisfy the comparison? Consider a monoid in which the image
+ of a word depends only on the letters occurring in it.
+@@ -1465,10 +1497,13 @@
+ insertion at every newly added level-two coordinate, using the
+ corresponding letter tuple as middle.
+ 
+-Consequently, after each choice of \((0,3)\) we can choose the
+-new level-two coordinate if there is another depth. This returns
+-us to the preceding level-three row, with its counter decreased
+-and a new level-one counter of zero. These are the only choices.
++For example, choose \((0,3)\), leaving count \(d\) in \(S_1\),
++then \((1,2)\). At depth three we copy \(S_1\) and add
++\((2,1)\) with count zero. Thus we can choose \((0,3)\) again.
++Each choice of \((0,3)\) is followed, if there is another depth,
++by the new level-two coordinate. This returns us to the saved
++row with the decreased count and adds a level-one counter of zero.
++These are the only choices.
+ Thus we can make \(2d+2\) choices given enough depth, and the
+ first stopping depth is \(2d+3\).
+ \end{example}
+@@ -1529,9 +1564,9 @@
+ How does this compare with the tables already obtained?
+ 
+ \begin{proposition}\label{prop:cost}
+-At fixed \(N\), the stopping test takes polynomial time in the
+-total size of the explicit tables \(O_n^{(N)}\), with sets given
+-by lists of their members.
++Given the explicit tables \(O_0^{(N)},\ldots,O_N^{(N)}\) with
++sets given by lists of their members, one stopping test takes
++polynomial time in their total size, uniformly in \(N\) and \(j\).
+ \end{proposition}
+ \begin{proof}
+ For a trivial monoid there are no unresolved insertions.
+@@ -1539,7 +1574,8 @@
+ \(s\) lifted to each of the preceding depths, one at a time at
+ the unit. More precisely, take a word \(w\) of image \(s\).
+ For each \(p<k\) insert \(\beta_p(w)\) at the unit of \(M_k\)
+-on \((p,1)\). This gives \(k\) distinct tuples of first image
++on \((p,1)\), where \(\beta_p\) is the morphism into \(M_p\)
++of \eqref{eq:tower}. This gives \(k\) distinct tuples of first image
+ \(1\), different from the unit.
+ 
+ At the unit of \(M_N\) we can therefore leave the set on
+@@ -1551,11 +1587,12 @@
+ \(\prod_{k<N}(k+2)=(N+1)!\) distinct tuples.
+ 
+ To form the counts we try all obtained idempotents and middles.
+-Products of sets use only products of their members. With repeated
+-tuples represented by references, compute each product of two
+-or three members once, starting at depth zero. We can then check
+-membership of the enlarged tuple, and the condition of \Cref{lem:filter}
+-by scanning \(O_1^{(N)}\). This takes polynomial time in the stated
++Products of sets use only products of their members. Compute each
++product of two or three listed members once, starting at depth
++zero, identifying equal sets and referring to products already
++computed at smaller depths. Check the enlarged tuple against
++\(O_n^{(N)}\) and scan \(O_1^{(N)}\) for the condition of
++\Cref{lem:filter}. This takes polynomial time in the stated
+ size, as does processing each prefix of choices.
+ \end{proof}
+ 
+@@ -1563,7 +1600,9 @@
+ polynomial bound on building the tables or on the depth needed.
+ \section{Why the greatest set occurs}\label{sec:forest}
+ 
+-Recall \Cref{thm:add}. We have generated families \(P\) on \(M_n\) and
++We return to \Cref{thm:add}, again allowing arbitrary quotienting
++lattices \(\cV_i\) as in \Cref{def:family}.
++We have generated families \(P\) on \(M_n\) and
+ \(S\) on \(M_\ell\), with \(\ell\geq n\). We extend \(P\) to
+ \(Q\) by adding the set coordinate \((\ell,i)\) for \(S\),
+ with every idempotent input enabled. Suppressing the inactive
+@@ -2342,9 +2381,9 @@
+ we pass from \(M_k\) to \(M_k\times\prod_{i=1}^j 2^{M_k}\),
+ adding the singleton \(\{\beta_k(a)\}\) for each level to the image
+ of a letter \(a\). For \(t\in M_n\) write \(t_{k,i}\) for the set
+-added at that step for level \(i\), \(k<n\). Write \(\pi_0(t)\)
+-for the projection to \(M_0\) and \(\delta_t\) for its component
+-in \(\delta(A^*)\). In the interpretation of
++added at that step for level \(i\), \(k<n\). Write \(\pi_k(t)\)
++for the projection to \(M_k\) and \(\delta_t\) for the
++\(\delta\)-component of \(\pi_0(t)\). In the interpretation of
+ tuples use \(\cP_i\) in place of \(\Sigma_i[<]\).
+ To insert \(m\in M_k\) at an idempotent tuple \(t\in M_n\)
+ on coordinate \((k,i)\), we will seek witnesses \(h,z\) with
+@@ -2435,8 +2474,11 @@
+ 
+ \subsection{When to stop}
+ 
+-Read \(L_N\) from \(O_1^{(N)}\) as in \eqref{eq:lower}.
+-We have \(L_N\subseteq\cT_\theta\) by \Cref{lem:groups-paths}.
++Form \(L_N\) as in \eqref{eq:lower}. For each reachable tuple in
++\(O_1^{(N)}\) pair its first image with every subset of its
++level-\(j\) set.
++By \Cref{lem:groups-paths} we have \(L_N\subseteq\cT_\theta\),
++the relation of common first witnesses for \(\theta\).
+ We use all reachable states here since the common first witness
+ need not be neutral.
+ 
+@@ -2461,7 +2503,9 @@
+ 
+ \mypar{Detecting a family}
+ Use \Cref{def:family} with the lattices \(\cV_i\)
+-of \Cref{lem:jump}. At the current cutoff \(N\) call a family
++of \Cref{lem:jump}. We strengthen the detection requirement
++so that each insertion can be used after any prefix of a path.
++At the current cutoff \(N\) call a family
+ \(P\) on \(M_n\) \emph{detected} if for each strict insertion
+ giving a generator \((h,r)\in B_P\) the automaton contains
+ \(s\xrightarrow{\eps}sr\) for every \(s\in M_n\).
+@@ -2491,7 +2535,8 @@
+ Suppose \(L_N\) misses a pair of \(\cT_\theta\). We follow
+ the proof of \Cref{lem:complete} with this meaning of detection.
+ The family \(F_0(u)=\{\hat\theta(u)\}\) is detected since it
+-has no insertions. Extend it by \((0,j)\) for itself as in
++has no insertions. At the target level \(j\), extend it by
++\((0,j)\) for itself as in
+ \Cref{thm:add}. This family is undetected, since otherwise
+ \Cref{thm:add,lem:groups-complete} would give in \(O_1^{(N)}\)
+ the image of every \(u\) together with all images above it in
+@@ -2621,8 +2666,8 @@
+ the greatest set given by \Cref{def:word} consists of all images
+ above \(u\) for \(\pol(\cV)\).
+ 
+-The stopping rule counts insertions whose inputs and middles
+-are available but whose outputs have yet to appear. Using the
++On each coordinate the stopping rule counts the distinct
++input sets of unresolved insertions. Using the
+ level-one comparisons can save arbitrarily many steps
+ (\Cref{ex:join,lem:filter}). How large a depth can actually
+ be necessary, as a function of the input monoid and the number

@@ -1,0 +1,86 @@
+--- d/upper-lower.tex
++++ e/upper-lower.tex
+@@ -2,6 +2,7 @@
+ \hideLIPIcs
+ \nolinenumbers
+ \usepackage{ifdraft}
++\usepackage{algorithm,algpseudocode}
+ \usepackage{xcolor}
+ \usepackage[normalem]{ulem}
+ \usepackage{contour}
+@@ -1067,8 +1068,9 @@
+ changes. Denote the results by \(O_n^{(N)}\).
+ 
+ Take an idempotent tuple \(t\in M_n\), a coordinate \((k,i)\)
+-and a middle \(m\in M_k\). Put \(E=t_{k,i}\). The proposed output is
+-\(t\) with just this set replaced by \(E\cup E\{m\}E\).
++and a middle \(m\in M_k\). Put \(E=t_{k,i}\). Write
++\(I_{k,i}(t,m)\) for \(t\) with just this set replaced by
++\(E\cup E\{m\}E\).
+ We consider only \emph{strict} insertions, those for which the
+ set grows. Include the output in the set for \(M_n\) in the following cases.
+ \begin{itemize}
+@@ -1167,18 +1169,51 @@
+ 
+ \subsection{The stopping rule}
+ 
+-For \(N=1,2,\ldots\), compute the lower bound \(L_N\) of
+-\eqref{eq:lower} and the upper bound \(B_{\alpha_N}\) of
+-\eqref{eq:upper}, joining \(\mu\) to the
+-first \(N\) finite morphisms. We may list these by enumerating
+-multiplication tables and letter images. Stop as soon as
+-\[
+-                           L_N=B_{\alpha_N}
+-\]
+-and return that set. By \Cref{lem:upper,lem:lower-sound}
+-any such answer is correct. Since \(M\times 2^M\) is finite,
+-termination will follow once we prove \(\cT\subseteq\bigcup_N L_N\).
+-
++Algorithm~\ref{alg:compute} stops as soon as the two bounds
++agree. To obtain the refinement \(\alpha_N\) at depth limit \(N\),
++enumerate finite monoids by their multiplication tables and,
++for each, all assignments of images to letters.
++
++\begin{algorithm}[H]
++\caption{Computing \(\cT\) by upper and lower bounds}\label{alg:compute}
++\begin{algorithmic}[1]
++\Require \(j>0\) and \(\mu\colon A^*\to M\) onto a finite monoid
++\Ensure The relation \(\cT\) of \eqref{eq:source} for \(\Sigma_j[<]\)
++\Statex \(I_{k,i}(t,m)\) replaces \(E=t_{k,i}\) in \(t\) by \(E\cup E\{m\}E\).
++\For{\(N=1,2,\ldots\)}
++  \State Build \(M_n,\beta_n\) for \(0\leq n\leq N\) by \eqref{eq:tower}.
++  \State \(O_n^{(N)}\gets\{1_{M_n}\}\cup\{\beta_n(a)\mid a\in A\}\) for \(0\leq n\leq N\)
++  \Repeat
++    \State \(O_n^{(N)}\gets O_n^{(N)}\cup O_n^{(N)} O_n^{(N)}\) for \(0\leq n\leq N\)
++    \ForAll{\(0\leq k<n\leq N\), \(t^2=t\in O_n^{(N)}\) and \(m\in O_k^{(N)}\)}
++      \State If \(I_{k,1}(t,m)\ne t\), add \(I_{k,1}(t,m)\) to \(O_n^{(N)}\).
++    \EndFor
++    \ForAll{\(0\leq k<n<N\), \(2\leq i\leq j\) and \(q\in O_{n+1}^{(N)}\)}
++      \ForAll{\(t^2=t\in q_{n,i-1}\)}
++        \State \(r\gets I_{k,i}(t,\pi_k(q))\)
++        \State If \(r\ne t\), add \(r\) to \(O_n^{(N)}\).
++      \EndFor
++    \EndFor
++  \Until{no \(O_n^{(N)}\) changes}
++  \State \(L_N\gets\{(\pi_0(t),E)\mid t\in O_1^{(N)},\ E\subseteq t_{0,j}\}\)
++  \State Join \(\mu\) to the first \(N\) morphisms to obtain \(\alpha_N\colon A^*\to H\) onto its image.
++  \State Let \(\pi\colon H\to M\) be the projection with \(\pi\alpha_N=\mu\).
++  \State \(R_0\gets H\times H\)
++  \For{\(i=1,\ldots,j\)}
++    \State \(R_i\gets\{(xey,xemey)\mid x,y,e,m\in H,\ e^2=e,\ m\,R_{i-1}\,e\}\)
++    \State Replace \(R_i\) by its reflexive transitive closure.
++  \EndFor
++  \State \(B_{\alpha_N}\gets\{(\pi(s),E)\mid s\in H,\ E\subseteq\{\pi(m)\mid s\,R_j\,m\}\}\)
++  \If{\(L_N=B_{\alpha_N}\)}
++    \State \Return \(L_N\)
++  \EndIf
++\EndFor
++\end{algorithmic}
++\end{algorithm}
++
++By \Cref{lem:upper,lem:lower-sound} the common value is \(\cT\).
++Since \(M\times 2^M\) is finite, termination will follow once
++we prove \(\cT\subseteq\bigcup_N L_N\).
+ 
+ \section{Why a finite depth suffices}\label{sec:meaning}
+ 

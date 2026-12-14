@@ -1,0 +1,51 @@
+# Joint Blondin–Pérez reading
+
+## Revision A
+
+I read both expanded manuscripts in order, including the proofs, with identical passages read once. I checked the corresponding extracted text and local bibliography. Line numbers below refer to the expanded sources under `build/a/`. I used the opening of `src/main.tex` as the writing sample. This reading covers the argument and its expression. I did no typesetting review or external source lookup.
+
+**Counter 8.5/10.** The argument separates the proof at one profinite word from the finite test. The first return to a saved row needs a different example. The introduction and conclusion should distinguish what the proof counts from what the test counts.
+
+**Upper/lower 9/10.** The example of the two images split by refinement makes the upper bound intelligible. The proof of the lower bound works with a weaker quantifier on the tuple \(q\) than one sentence suggests. I found no gap in either decidability argument.
+
+### Counter
+
+1. **Lines 1105–20, Example 14.** The cyclic example genuinely needs depth three. At \(N\geq3\) it cannot illustrate the first return. In Example 12 replace \(a\) by \(a^r\) for \(r=1,2,3\). The same two reversals give the unit with just the set on \((0,3)\) changed to \(\{1,g^r\}\). Multiplying on both sides by any obtained idempotent \(t\) gives precisely its insertion output, since the other coordinates square to themselves. Hence \(U_1(0,3)\) is empty. End the example after the calculation for \(N=2\). Then say “In general, if the first two choices are \((0,3)\) and \((1,2)\) and \(N\geq3\), the next row copies \(S_1\) and adds \((2,1)\) with count zero.” Example 22 actually realizes this history.
+
+2. **Lines 425–32, 1059–66 and 2624–28.** Distinct right products \(EF\) justify deleting an input. The test counts distinct sets \(E\) on a coordinate across all depths, using a union so one input cannot be charged twice. In Example 22 at \(d=2\), the empty image has three image choices for a strict middle and each singleton has two. These seven combinations give only three counted inputs. Suggested wording for the overview is “The decrease lets us discard \(E\) when we return to this input. For the stopping test we count the distinct input sets for which some enlargement is missing.” In Perspectives use “For each coordinate we count distinct input sets for which some available middle gives a missing output.”
+
+3. **Lines 1531–63, Proposition 24.** The factorial argument works uniformly. “At fixed \(N\)” can suggest a polynomial whose degree depends on \(N\). Say “Given the explicit tables \(O_0^{(N)},\ldots,O_N^{(N)}\), with sets given by lists of members, one stopping test takes polynomial time in their total size, uniformly in \(N\) and \(j\).” Distinguish the two scans in the proof. “Store each product of two or three listed members once, referring to products at smaller depths and identifying equal sets. Test the output against \(O_n^{(N)}\) and scan \(O_1^{(N)}\) for the condition of Lemma 23.” The bound applies to the test on these tables. Building them, finding the required depth, and listing all subsets in the answer are separate tasks.
+
+### Upper/lower
+
+1. **Lines 910–17, 969–1000 and 1157–67.** Keep the order of choices in (7). In the example the old zero has projected upper images \(\{0,aba,bab\}\). Its three refined representatives yield \(\{0,aba\}\), \(\{0,bab\}\) and \(\{0\}\). Taking their union before subsets would restore the false pair. The simultaneous subsequence for all \(m\in E\) is essential. A useful last sentence of Lemma 13 would be “Since there are only finitely many pairs, some \(\alpha_d\) excludes all the false ones at once.” The equality with the lower bound then tells us when to stop.
+
+2. **Lines 1358–83 and 2416–25.** “Detects these comparisons with one tuple \(q\)” can suggest one tuple for all comparisons. In (14) \(q\) may depend on all of \(z,h,m,t\). Use “For each such comparison one tuple \(q\) records both \(m\) and \(t\).” The proof obtains a stronger joint set from Theorem 20. The class condition itself only requests the particular \(t\). The neutral requirement in the extension applies to that same \(q\).
+
+### Both manuscripts
+
+- **Lines 104–45.** The example does the same useful work as the opening in the sample. It starts with a sentence a reader can test and asks how many blocks suffice. To distinguish inputs from parameters, use “For a class \(\mathcal W\) of subsets of \(A^+\), given regular languages \(L,L'\subseteq A^+\) by finite automata, we ask …” The class is fixed when defining separation. The algorithm takes \(j\) as input. The assertion that input order matters can reuse the opening in one line. “For instance, \(\exists x\,\mathbf b(x)\) separates \(\{ab\}\) from \(\{a\}\), whereas no existential sentence separates them in the reverse order.”
+- **Lines 173–77 and Section 6.2.** The reference to Perrin and Pin sits directly on the one-sentence formulation with this paper's convention for the empty word. The sample at lines 206–09 also credits Pin and Weil for the polynomial formulation. Cite both for background and refer to the paper's own proposition for the precise equivalence. The local bibliography identifies the cited works but does not independently establish external theorem numbers or conventions. The local proofs establish the correspondence, the cut lemma and polynomial insertion in the formulations used here.
+- **Abstract and Sections 1.1–1.3.** For economy, the sentence about coordinatewise products and limits in the abstract can go. The abstract only needs the meaning of membership in a regular language at a limit. Keep the direction of the preceding-level comparison. The upper and lower witnesses swap roles there.
+
+### Checks on the arguments
+
+For fixed \(\mu\), one \(u\) must serve every image in \(E\), while the upper witness may depend on the image. In the factor example I computed the common scattered subwords \(\varepsilon,a,b,ab,ba\) and the products \(M\{a\}M\{a\}M=\{0,aba\}\) and \(M\{b\}M\{b\}M=\{0,bab\}\). The unary example gives \(\{1,g\}^3=M\) at the limit while the finite powers have singleton sets. It correctly separates computing the finite relation from computing \(D(u)\) given coordinate access to \(u\).
+
+Theorem 20 keeps each old tuple at the same word. Deletion leaves the insertion premise there, the finite approximation preserves the family at the prescribed word, and the forest argument bounds all points of a product of preimages. This last universal quantifier handles the jump at a limit. In the counter proof an undetected family yields an unresolved input, and disabling it supplies a detected family for the saved row. This implication is used in only one direction. The level-one test follows from one common lower witness. In the letter example the unfiltered length is \(2d+2\), so the first stopping depth is \(2d+3\). The filtered test stops at depth one.
+
+In the upper/lower proof projection preserves comparisons. A single violating quotient along a subsequence gives the reverse implication, and the lower bound uses a lexicographic decrease before introducing more inputs at a lower level. Neither argument gives an efficiency bound in the size of the original automata.
+
+The positive decision permits enumeration of a separating sentence. The empty-word case uses a fresh existential variable for rejection and a fresh universal variable after reversal for acceptance. In the group extension the oracle tests separation of \(\{\varepsilon\}\) from a regular language. The proof needs the finite relation to characterize the base inequality only on neutral witnesses. All reachable tuples contribute to the final pairs. I checked the six maps in the final example by left-to-right composition, including \((011)^2=011\) and \(011\cdot000\cdot011=000\) with the strings interpreted as maps. This example justifies the extra forward comparison at level two.
+
+## Revision C
+
+I checked the A-to-C patches against the frozen expanded sources, the affected passages in the extracted text and the next uses of the claims. Each text file matched a fresh extraction from its PDF. These are scoped verdicts following the complete A reading. I made no typesetting assessment.
+
+**Counter 9.5/10. Accept.** Example 14 now accounts for the three possible nonidentity middles at depth limit three. For \(r=2\), the working powers have order two, but the proof needs just \(x^rx^{3r}=1\) and the corresponding identity for \(y\). The insertion at an arbitrary idempotent tuple follows by multiplication on both sides. Example 22 now illustrates the return to \(S_1\) with count \(d\) where it can actually occur. The introduction, Lemma 21, the level-one check and the conclusion agree about counting distinct input sets. Proposition 24 states the uniform bound for one test, distinguishes the two table scans and gives the representation used to avoid repeated work. In Section 7.4 the new condition on transitions from every state suffices for the path argument, and all reachable tuples still contribute to the answer.
+
+**Upper/lower 9.5/10. Accept.** Both the abstract and the overview now require one refined image before projection. The last sentence of Lemma 13 identifies the finite stage guaranteed by the decreasing bounds. Section 3.4 recognizes completion by equality with the computed lower bound. The sentence after (14) now places the choice of \(q\) inside each comparison, in agreement with Lemma 21 and the neutral case in Section 7.5.
+
+**Both editions.** The class is fixed and the automata are supplied. The introduction cites the two historical sources for context and refers to the local proof for the precise sentence convention. The revised description of the suffix search agrees with the length bound in Section 5.4. No blocking issue remains. One optional change in the abstracts at lines 78–82 is “for each \(x\in E\), a profinite word of image \(x\).” This would distinguish an already requested image from the later middle \(m\), since \(m\in E\) would give \(E\{m\}E\subseteq E\) at an idempotent set.
+
+Both revision D abstracts now distinguish the requested image \(r\in E\) from the inserted middle \(m\), and my revision C grades of **9.5/10 for each edition** stand.

@@ -1,0 +1,18 @@
+\Require \(j>0\) and \(\mu\colon A^*\to M\) onto a finite monoid
+\Ensure The relation \(\cT\) of \eqref{eq:source} for \(\Sigma_j[<]\)
+\Statex \(I_{k,i}(t,m)\) replaces \(E=t_{k,i}\) in \(t\) by \(E\cup E\{m\}E\).
+\For{\(N=1,2,\ldots\)}
+  \State Build \(M_n,\beta_n\) for \(0\leq n\leq N\) by \eqref{eq:tower}.
+  \State \(O_n^{(N)}\gets\{1_{M_n}\}\cup\{\beta_n(a)\mid a\in A\}\) for \(0\leq n\leq N\)
+  \Repeat
+    \State \(O_n^{(N)}\gets O_n^{(N)}\cup O_n^{(N)} O_n^{(N)}\) for \(0\leq n\leq N\)
+    \ForAll{\(0\leq k<n\leq N\), \(t^2=t\in O_n^{(N)}\) and \(m\in O_k^{(N)}\)}
+      \State If \(I_{k,1}(t,m)\ne t\), add \(I_{k,1}(t,m)\) to \(O_n^{(N)}\).
+    \EndFor
+    \ForAll{\(0\leq k<n<N\), \(2\leq i\leq j\) and \(q\in O_{n+1}^{(N)}\)}
+      \ForAll{\(t^2=t\in q_{n,i-1}\)}
+        \State \(r\gets I_{k,i}(t,\pi_k(q))\)
+        \State If \(r\ne t\), add \(r\) to \(O_n^{(N)}\).
+      \EndFor
+    \EndFor
+  \Until{no \(O_n^{(N)}\) changes}

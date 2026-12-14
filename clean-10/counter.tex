@@ -1,0 +1,747 @@
+\input{common/opening}
+We approximate this relation by limiting how many times we
+pass to sets of tuples. A witnessed pair still missing from the
+approximation forces a missing insertion at each successive depth.
+Once an insertion enlarges a set, we cannot get back to it by
+further insertions and products. Counting the possible inputs
+to missing insertions gives a stopping test on the tuples already obtained.
+\input{common/introduction}
+\mypar[]{What would still be missing?}
+Suppose we have obtained an idempotent pair \((s,E)\) and a
+possible middle image \(m\),
+but have yet to obtain the pair with \(E\) enlarged by \(E\{m\}E\).
+Perhaps no witnesses allow this insertion. But if the insertion
+is justified at \(h\) by \(z\), we must have missed something
+one step further on. We need a set above \(z\) containing
+\((s,E)\), together with the image \(m\) of \(z\). Any such set
+would have allowed the insertion.
+
+We shall see that if any pair is missing, we can follow such
+failures as far as the computation went. How do we know that
+eventually we cannot go any further? Count the distinct right
+products \(EF\) as \(F\) varies. Multiplication cannot increase
+this number, and an insertion that enlarges \(E\) decreases it.
+Thus, keeping the possible middle images fixed, we can obtain
+\((s,E)\) at \(h\) without ever inserting from \(E\) in the
+second component.
+
+This is why the algorithm can count down. In \Cref{sec:algorithm}
+we count the distinct input sets of insertions whose outputs
+we have yet to obtain. When we return to the construction of
+an input \(E\), we can exclude \(E\) itself from this count.
+In \Cref{sec:meaning} we prove that every missing pair would
+prevent us from stopping.
+
+\input{common/preliminaries}
+\section{Computing the common witnesses}\label{sec:algorithm}
+
+Fix \(j>0\) and \(\mu\colon A^*\to M\) onto. We seek the pairs
+\((s,E)\in\cT\) of \eqref{eq:source} for which every image in \(E\)
+occurs above one common profinite word of image \(s\) at level \(j\).
+We shall construct an increasing sequence of subsets \(L_N\)
+of \(\cT\) and decide when we have obtained all of \(\cT\).
+
+\subsection{Building sets by products and insertions}
+
+To justify an insertion we need one witness for both the input
+set and the comparison.
+\input{common/products}
+\subsection{When can we stop?}\label{sec:stop}
+
+Suppose \(L_N\) misses a pair of \(\cT\). Where could the
+computation have failed to find it? We shall show that we can start at depth
+one with an insertion whose input and middle are both available,
+but whose output is missing. At level one this is impossible.
+At a higher level we must lack a tuple satisfying
+\eqref{eq:reverse}, unless we are already at the depth limit.
+This tells us what to look for at depth two, and so on.
+
+\mypar{Counting the possible inputs}
+Fix the depth limit \(N\). At depth \(1\leq n\leq N\) take an
+idempotent \(t\in O_n^{(N)}\), a coordinate \((k,i)\) with \(i>1\)
+and a middle \(m\in O_k^{(N)}\). Put \(E=t_{k,i}\).
+Call the insertion \emph{unresolved} if replacing \(E\) in \(t\)
+by \(E\cup E\{m\}E\) gives a tuple outside \(O_n^{(N)}\).
+An unresolved insertion need not have witnesses allowing it.
+We use it only to decide whether to continue.
+
+Let \(U_n(k,i)\) consist of the sets \(E\) from which some such
+insertion is unresolved. A set added at step \(k+1\) can be used
+at several depths. Count each possible input once, putting
+\begin{equation}\label{eq:counter}
+ b(k,i)=\left|\bigcup_{k<n\leq N} U_n(k,i)\right|
+ \quad(i>1),\qquad b(k,1)=0 .
+\end{equation}
+After this count we use only whether each \(U_n(k,i)\) is empty.
+
+\mypar{Following a failed comparison}
+At depth \(n\) the missing tuple in \eqref{eq:reverse} would have
+to give \(m\) at some \(z\) and include \(t\) in the set of tuples
+above \(z\) at level \(i-1\). For \(m\) we must return to depth
+\(k\), since \(m\in M_k\). For the comparison we must add a new
+set of elements of \(M_n\), on coordinate \((n,i-1)\).
+If we later return to the construction of \(t\), we can exclude
+the input \(E\) on \((k,i)\) by the right-product argument
+of \Cref{sec:meaning}. A counter on this coordinate will suffice
+to record how many inputs remain possible.
+
+Consequently we keep a row of counters for each depth visited.
+A counter is indexed by a coordinate \((k,i)\). Counters absent
+from a row have value zero. Write \(S_n\) for the row saved at
+depth \(n\) after making a choice there.
+
+Start with \(S_0\) empty and the single counter \(b(0,j)\)
+on \((0,j)\). If we choose \((k,i)\) at depth \(n\), we save
+the current row with that counter decreased by one.
+For the next depth we copy \(S_k\) and add a counter on
+\((n,i-1)\). Thus the new row remembers how to obtain the
+middle, and its new counter refers back to the row just saved
+for the input.
+
+\mypar{Stopping rule}
+Algorithm~\ref{alg:compute} returns \(L_N\) if no sequence
+makes \(N\) choices. Its function \textsc{ReachesLimit}
+asks whether the choices made so far can be continued to
+\(N\) choices, including one at depth \(N\).
+
+\begin{algorithm}[H]
+\caption{Computing \(\cT\) by counting unresolved inputs}\label{alg:compute}
+\begin{algorithmic}[1]
+\input{common/table-steps}
+  \ForAll{\(0\leq k<n\leq N\) and \(2\leq i\leq j\)}
+    \State \(U_n(k,i)\gets\{t_{k,i}\mid t^2=t\in O_n^{(N)},\ \exists m\in O_k^{(N)}:\ I_{k,i}(t,m)\notin O_n^{(N)}\}\)
+  \EndFor
+  \State \(b(k,1)\gets 0\) for \(0\leq k<N\)
+  \State \(b(k,i)\gets|\bigcup_{k<n\leq N}U_n(k,i)|\) for \(0\leq k<N,\ 2\leq i\leq j\)
+  \State Start with empty rows \(S_0,S\) and set \(S(0,j)\gets b(0,j)\).
+  \If{\textbf{not} \textsc{ReachesLimit}\((1,S,S_0)\)}
+    \State \Return \(\{(\pi_0(t),E)\mid t\in O_1^{(N)},\ E\subseteq t_{0,j}\}\)
+  \EndIf
+\EndFor
+\Function{ReachesLimit}{$n,S,S_0,\ldots,S_{n-1}$}
+  \ForAll{\((k,i)\) with \(i>1,\ S(k,i)>0\) and \(U_n(k,i)\ne\emptyset\)}
+    \State If \(n=N\), \Return \textbf{true}.
+    \State Copy \(S\) to \(S_n\) and set \(S_n(k,i)\gets S(k,i)-1\).
+    \State Copy \(S_k\) to \(S'\) and set \(S'(n,i-1)\gets b(n,i-1)\).
+    \State If \textsc{ReachesLimit}\((n+1,S',S_0,\ldots,S_n)\), \Return \textbf{true}.
+  \EndFor
+  \State \Return \textbf{false}
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+The function tries each eligible coordinate in the current row
+\(S\) until one succeeds. Each recursive call has its own rows
+and uses the same \(N\), sets \(U_n(k,i)\) and counts \(b(k,i)\).
+Different unresolved insertions on one coordinate give the
+same next row.
+
+\begin{example}\label{ex:choices}
+Take the cyclic group of order four with generator \(g\) from
+\Cref{ex:twice}, with \(j=3\) and \(N=2\).
+At depth one the insertion of \(g\) at the unit on
+\((0,3)\) is unresolved. We save \(S_1\) with that counter decreased
+by one. Since \(g\in M_0\), we copy \(S_0\) and add \((1,2)\).
+Write \(x=\beta_1(a)\) for the depth-one image of the letter.
+At depth two the insertion of \(x^3\) at
+the unit on \((1,2)\) is unresolved. Indeed this set remains
+a singleton in every tuple of \(M_2\) obtained at depth limit
+two, whereas the insertion would give \(\{1,x^3\}\).
+Thus we make both choices and continue the computation.
+
+At depth limit three we cannot even make the first choice.
+For \(1\leq r\leq 3\), replacing \(a\) by \(a^r\) in
+\Cref{ex:twice} gives the unit with its \((0,3)\) set enlarged
+to \(\{1,g^r\}\). Multiplying this tuple on both sides by
+any idempotent \(t\in O_1^{(3)}\) gives exactly the insertion
+of \(g^r\) into \(t\), since for \(E=t_{0,3}\) we have
+\(E\{1,g^r\}E=E\cup E\{g^r\}E\).
+Thus \(U_1(0,3)\) is empty.
+\end{example}
+
+\subsection{Why the search ends}\label{sec:finite}
+
+The counter decreased at the current depth need not occur in the
+next row. Even the sum of all counters can increase when we introduce
+a set over a larger monoid. We exploit instead the fact that when
+we choose a level \(i\), the new counter is at level \(i-1\).
+
+\begin{lemma}\label{lem:finite}
+For fixed \(M\) and \(j\), there is a computable bound on the length
+of the sequences in \Cref{sec:stop}, independent of \(N\).
+\end{lemma}
+\begin{proof}
+First ignore the sets \(U_n(k,i)\). Allow any choice with positive
+counter at level \(i>1\), and any finite initial value for a new
+counter. We show that no sequence of choices can be infinite.
+
+For this argument a counter needs only its level, its value and
+the saved row to be copied when it is chosen. Thus a choice at
+level \(i\) referring to a row \(B\) saves the current row with
+that counter decreased by one, say \(D\). We continue from \(B\)
+with a new counter of level \(i-1\) referring to \(D\).
+References always lead to earlier rows. We may thus regard
+a row together with all the rows it refers to, recursively,
+as a finite object. No other part of the history matters.
+
+Write \(T_0\) for the rows from which every continuation is finite.
+To account for the new counter, define \(T_a\), for \(1\leq a<j\),
+by induction on \(a\). A row belongs to \(T_a\) if adding one
+counter of level \(a\), of any finite value and referring to any
+row in \(T_{a-1}\), always gives a row in \(T_0\).
+
+We claim that a row belongs to \(T_0\) if each of its counters
+of level \(i\) refers to a row in \(T_{i-1}\). Otherwise choose
+a counterexample minimizing the sums of the counters at each level
+lexicographically, from level \(j\) down to level one. Follow the
+first choice of an infinite continuation, and write \(i,B,D\)
+as above. The saved row \(D\) still satisfies the hypothesis
+and has smaller sums in this order. Hence \(D\in T_0\).
+
+We need \(D\in T_{i-2}\). For \(i=2\) we have just proved this.
+For \(i>2\), add to \(D\) any counter of level \(i-2\) referring
+to a row in \(T_{i-3}\). The hypothesis still holds. Whatever
+its value, the decrease at level \(i\) precedes this addition,
+so the resulting row belongs to \(T_0\) by minimality.
+This proves \(D\in T_{i-2}\). Since \(B\in T_{i-1}\), adding
+the counter of level \(i-1\) referring to \(D\) gives a row
+in \(T_0\), contradicting the infinite continuation.
+
+The empty row belongs to \(T_0\) and, by the claim applied to
+a single counter, to every \(T_a\). Thus the claim applies to the
+starting row as well.
+
+Finally, for a counter on \((k,i)\) we need allow at most
+\(2^{|M_k|}\) as initial value by \eqref{eq:counter}.
+With this restriction every finite sequence has only finitely
+many possible next choices and initial values. If arbitrarily long
+sequences existed, choosing at each step a continuation admitting
+arbitrarily many further choices would give an infinite sequence.
+We may therefore enumerate sequences by length until none remain.
+\end{proof}
+
+\section{Why the stopping rule gives every pair}\label{sec:meaning}
+
+We shall prove that if our approximation \(L_N\) misses a pair
+of \(\cT\), we can make all
+\(N\) choices of \Cref{sec:stop}. We must justify two steps.
+First, why can we decrease the counter without losing the input?
+Second, why does a missing comparison supply the next choice?
+For the first question we shall exclude one insertion input at
+a time. For the second we shall obtain all tuples above the same
+witness, keeping the middle at that witness.
+\input{common/families}
+\subsection{How a missing pair forces the next choice}
+
+Fix \(N\). Recall that the tables \(O_n^{(N)}\) give our
+approximation \(L_N\) to the common-witness relation \(\cT\).
+The sets \(U_n(k,i)\) record the inputs of unresolved insertions.
+Call a family \(P\) of \Cref{def:family} on
+\(M_n\), \(n\leq N\), \emph{detected} if
+\[
+                P(u)\subseteq O_n^{(N)}
+                 \qquad\text{for every }u\in\hat{A^*}.
+\]
+Thus the table need only contain the tuples. It need not say at
+which profinite words they occur. By \Cref{lem:generators}, if
+\(P\) is undetected, a strict insertion has an output missing
+from the table. Indeed the unit and letter images are present,
+and \(O_n^{(N)}\) is closed under products and, being finite,
+under limits.
+
+\begin{lemma}\label{lem:complete}
+If \(L_N\) misses a pair of \(\cT\), we can make \(N\) choices
+in \Cref{sec:stop}.
+\end{lemma}
+\begin{proof}
+We associate a detected family \(F_k\) on \(M_k\) with each
+saved row \(S_k\). At the start of each depth \(n\) we shall
+have an \emph{undetected} family on \(M_n\).
+These families are used only in the proof.
+
+\mypar{What the counters count}
+For each enabled coordinate \((k,i)\) the middle values at \(z\)
+are \(F_k(z)\). The counter bounds the number of enabled inputs
+on this coordinate belonging to
+\[
+                  \bigcup_{k<d\leq N} U_d(k,i).
+\]
+At level one take this union to be empty.
+The same requirements apply to a saved row and its family.
+We may have enabled inputs on a coordinate with zero counter,
+but none of these can give an unresolved insertion at any depth.
+
+\mypar{Starting the sequence}
+The depth-zero family \(F_0(u)=\{\hat\mu(u)\}\) is detected,
+since all images occur as products of letter images.
+It has no set coordinates, in agreement with \(S_0\).
+At the target level \(j\), extend \(F_0\) by \((0,j)\) for \(F_0\)
+as in \Cref{thm:add}. This gives exactly the initial counter
+\(b(0,j)\) of \eqref{eq:counter}. If the extension were detected,
+\Cref{thm:add} would give, for each \(u\), a tuple in \(O_1^{(N)}\)
+with first image \(\hat\mu(u)\) and set \(D(u)\) of all images
+above \(u\) at level \(j\). Taking subsets in \eqref{eq:lower}
+would give every pair of \(\cT\).
+
+\mypar{Making a choice at depth \(n\)}
+Keeping the middle values fixed, choose an inclusion-minimal
+subset of the enabled inputs for which the family is still
+undetected. Call this family \(P\). Decreasing the number of
+enabled inputs preserves the counter bounds. Take a strict
+insertion with missing output \(r\). Its premises on some
+coordinate \((k,i)\) are
+\[
+ h^2=h,\qquad t^2=t\in P(h),\qquad E=t_{k,i},\qquad
+ h\leq_{\Pi_{i-1}[<]}z,\qquad m\in F_k(z).
+\]
+Disable \(E\) on just this coordinate to obtain \(F_n\).
+By minimality \(F_n\) is detected. By \Cref{lem:delete} we still
+have \(t\in F_n(h)\). Hence \(t\in O_n^{(N)}\), and also
+\(m\in O_k^{(N)}\) since \(F_k\) is detected. At level one the
+computation would therefore have obtained \(r\).
+Thus \(i>1\) and the insertion is unresolved. In particular
+\(E\in U_n(k,i)\), so the counter was positive. We may choose
+\((k,i)\) and decrease its counter by one, since we have just
+disabled this \(E\). This gives the required bounds for \(F_n\)
+in the saved row \(S_n\).
+
+\mypar{Returning to depth \(k\) for the middle}
+If \(n=N\) we are done. Otherwise extend \(F_k\) by
+\((n,i-1)\) for \(F_n\) as in \Cref{thm:add}. The old coordinates
+have the bounds from \(S_k\), and all idempotent inputs are
+enabled on the new coordinate. Its count is therefore
+\(b(n,i-1)\), as prescribed by the next row.
+
+Now \(m\in F_k(z)\) and \(z\leq_{\Sigma_{i-1}[<]}h\).
+Since \(t\in F_n(h)\), \Cref{thm:add} gives in the extension
+at \(z\) a tuple \(q\) projecting to \(m\) in \(M_k\) and
+containing \(t\) in its new set, i.e.,
+\[
+                       \pi_k(q)=m,\qquad t\in q_{n,i-1}.
+\]
+If this extension were detected, \(q\) would be in \(O_{n+1}^{(N)}\).
+By \eqref{eq:reverse} we would have obtained \(r\), a contradiction.
+Thus the next family is undetected, completing the induction.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:main}]
+By \Cref{lem:finite} we eventually reach a depth limit \(N\)
+at which no sequence makes \(N\) choices. At the first such
+limit return \(L_N\). By \Cref{lem:lower-sound,lem:complete}
+this is exactly the relation \(\cT\) of common first witnesses.
+\end{proof}
+
+The test may keep us searching after we have found every pair.
+In Appendix~\ref{sec:cost} we show how the level-one comparisons
+already computed can shorten this search, and bound the cost of
+the test in terms of the tables.
+
+\input{common/greatest-set-and-applications}
+\subsection{Testing insertions by paths}
+
+Join \(\mu\) and \(\delta\) to obtain
+\(\theta=(\mu,\delta)\colon A^*\to M_0\) onto its image.
+We compute the relation of common first witnesses for
+\(\theta\), denoted by \(\cT_\theta\), and project to \(M\)
+at the end.
+
+Start \eqref{eq:tower} with \(\beta_0=\theta\). At step \(k+1\)
+we pass from \(M_k\) to \(M_k\times\prod_{i=1}^j 2^{M_k}\),
+adding the singleton \(\{\beta_k(a)\}\) for each level to the image
+of a letter \(a\). For \(t\in M_n\) write \(t_{k,i}\) for the set
+added at that step for level \(i\), \(k<n\). Write \(\pi_k(t)\)
+for the projection to \(M_k\) and \(\delta_t\) for the
+\(\delta\)-component of \(\pi_0(t)\). In the interpretation of
+tuples use \(\cP_i\) in place of \(\Sigma_i[<]\).
+To insert \(m\in M_k\) at an idempotent tuple \(t\in M_n\)
+on coordinate \((k,i)\), we will seek witnesses \(h,z\) with
+\begin{equation}\label{eq:groupcomparison}
+ \begin{gathered}
+   t\text{ realized at }h,\qquad m\text{ realized at }z,\\
+   h\equiv_{\cG}\eps\equiv_{\cG}z,\qquad h\leq_{\cV_i}z .
+ \end{gathered}
+\end{equation}
+The families of \Cref{def:family} only need insertions
+at idempotent \(h\), so both witnesses in every insertion they
+use are indeed neutral. For soundness we can allow any \(h\)
+in \eqref{eq:groupcomparison}, obtaining the output at \(h^\omega\)
+as in \Cref{lem:lower-sound}.
+
+Knowing only which factors are neutral would lose information
+about products. In the cyclic group of order three with
+generator \(g\), both \(g\) and \(g^2\) differ from \(1\),
+yet \(gg^2=1\) and \(gg\ne1\). We keep a regular language
+for each tuple. A word labeling a path to the tuple will
+agree on \(\cG\) with a profinite word realizing it.
+In particular we can label an insertion by \(\eps\), since
+the output is realized at an idempotent.
+
+Fix the cutoff \(N\geq 1\). For \(0\leq n\leq N\) take an automaton
+with state set \(M_n\), initial state \(1_{M_n}\) and transitions
+\(s\xrightarrow{a}s\beta_n(a)\) for every \(s\in M_n\) and
+\(a\in A\). At any stage let \(K_{n,t}\) consist of the labels
+of paths from \(1_{M_n}\) to \(t\), including the empty path
+for the unit. As we add transitions we recompute two sets of states
+\[
+ \begin{aligned}
+ O_n^{(N)}&=\{t\in M_n\mid K_{n,t}\ne\emptyset\},\\
+ Z_n^{(N)}&=\{t\in M_n\mid
+    \{\eps\}\text{ is not }\cG\text{-separable from }K_{n,t}\}.
+ \end{aligned}
+\]
+Thus \(Z_n^{(N)}\subseteq O_n^{(N)}\). Reachability accounts for all
+products. We use \(Z_n^{(N)}\) in the insertion tests.
+
+For each strict insertion from \(t^2=t\in M_n\) with
+\(E=t_{k,i}\) and middle \(m\in M_k\), first require
+\(\delta_t\preceq\delta_m\). Then make the following test.
+\begin{itemize}
+\item For \(i=1\), require \(t\in Z_n^{(N)}\) and \(m\in Z_k^{(N)}\).
+\item For \(i>1\), require \(n<N\) and, as in \eqref{eq:reverse},
+\[
+       \pi_k(q)=m,\qquad t\in q_{n,i-1}
+               \quad\text{for some }q\in Z_{n+1}^{(N)}.
+\]
+\end{itemize}
+If the test succeeds, let \(r\) be \(t\) with \(E\) replaced
+by \(E\cup E\{m\}E\) and add \(s\xrightarrow{\eps}sr\)
+for every \(s\in M_n\). Repeat until no transition can be added.
+The tests persist when the path languages grow. Since the
+automata are finite this terminates, and increasing \(N\)
+preserves all transitions obtained at smaller depths.
+
+\begin{lemma}\label{lem:groups-paths}
+At every stage, each \(t\in O_n^{(N)}\) is realized at some
+profinite word, and each \(t\in Z_n^{(N)}\) is realized at a
+neutral profinite word.
+\end{lemma}
+\begin{proof}
+We maintain that every path from the unit to \(t\) with label
+\(w\) gives a realization of \(t\) at some \(u\equiv_{\cG}w\).
+Initially take \(u=w\). This property gives the first assertion.
+For the second, \eqref{eq:emptyword} gives a neutral limit of
+words in \(K_{n,t}\). Take a convergent subsequence of the
+associated realizations. Agreement on \(\cG\) and realization
+are closed, so the limit realizes \(t\) and is neutral.
+
+To preserve the property, consider a successful test. At level
+one take neutral witnesses \(h,z\) for \(t,m\) separately.
+At higher levels realize \(q\) at a neutral \(z\).
+Its projection gives \(m\) there and \(t\in q_{n,i-1}\)
+gives a realization of \(t\) at some \(h\) with
+\(z\leq_{\cP_{i-1}}h\). Thus \(h\equiv_{\cG}z\).
+In both cases \(\delta_t\preceq\delta_m\) gives
+\(h\leq_{\cC}z\) by \eqref{eq:identity}. By \Cref{lem:jump}
+we have \eqref{eq:groupcomparison}. The proof of
+\Cref{lem:lower-sound} now realizes \(r\) at \(h^\omega\),
+which agrees with the label \(\eps\). Every path multiplies
+letter images and insertion outputs. Multiplying their
+realizations proves the property, since \(\equiv_{\cG}\)
+is a congruence.
+\end{proof}
+
+\subsection{When to stop}
+
+To form the approximation \(L_N\) of \eqref{eq:lower}, pair
+the first image of each reachable tuple in \(O_1^{(N)}\)
+with every subset of its level-\(j\) set.
+By \Cref{lem:groups-paths} we have \(L_N\subseteq\cT_\theta\),
+the relation of common first witnesses for \(\theta\).
+We use all reachable states here since the common first witness
+need not be neutral.
+
+For the stopping rule we check whether every state has a
+transition multiplying it by \(r\) without changing the path label.
+For \(k<n\leq N\) and
+\(i>1\) call a strict insertion on \((k,i)\) with output \(r\)
+\emph{unresolved} if
+\[
+ t^2=t\in Z_n^{(N)},\qquad m\in Z_k^{(N)},\qquad
+ \delta_t\preceq\delta_m
+\]
+and at least one transition \(s\xrightarrow{\eps}sr\),
+\(s\in M_n\), is missing from the final automaton.
+Put the inputs \(E=t_{k,i}\) of these insertions in \(U_n(k,i)\).
+Form the counters \(b(k,i)\) and use the rows of \Cref{sec:algorithm}
+unchanged. This requires no further calls to the separation
+procedure for \(\cG\).
+Stop when no sequence makes \(N\) choices. By \Cref{lem:finite}
+this happens for some \(N\), since the counters are still bounded
+by the numbers of idempotent sets.
+
+\mypar{Detecting a family}
+Use \Cref{def:family} with the lattices \(\cV_i\)
+of \Cref{lem:jump}. We strengthen the detection requirement
+so that each insertion can be used after any prefix of a path.
+At the current cutoff \(N\) call a family
+\(P\) on \(M_n\) \emph{detected} if for each strict insertion
+giving a generator \((h,r)\in B_P\) the automaton contains
+\(s\xrightarrow{\eps}sr\) for every \(s\in M_n\).
+
+\begin{lemma}\label{lem:groups-complete}
+If \(P\) is detected, then \(P(u)\subseteq O_n^{(N)}\)
+for every \(u\in\hat{A^*}\), and \(P(u)\subseteq Z_n^{(N)}\)
+whenever \(u\) is neutral.
+\end{lemma}
+\begin{proof}
+For \(p\in P(u)\), \Cref{lem:generators} gives products of
+generators tending to \((u,p)\), with tuple value \(p\) throughout
+after discarding a finite prefix. Each product gives a path to
+\(p\). Use the letter transitions, the empty path for the unit
+and the indicated transitions for the insertion outputs.
+Thus \(p\in O_n^{(N)}\). The path label agrees on \(\cG\)
+with the profinite word of the product, since each insertion
+generator lies at an idempotent.
+
+Suppose \(u\) is neutral. Every language in \(\cG\) containing
+\(\eps\) contains \(u\), hence eventually the profinite words
+of the products and their path labels. No such language separates
+\(\{\eps\}\) from \(K_{n,p}\). Thus \(p\in Z_n^{(N)}\).
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:extended,thm:base}]
+Suppose \(L_N\) misses a pair of \(\cT_\theta\). We follow
+the proof of \Cref{lem:complete} with this meaning of detection.
+The family \(F_0(u)=\{\hat\theta(u)\}\) is detected since it
+has no insertions. At the target level \(j\), extend it by
+\((0,j)\) for itself as in
+\Cref{thm:add}. This family is undetected, since otherwise
+\Cref{thm:add,lem:groups-complete} would give in \(O_1^{(N)}\)
+the image of every \(u\) together with all images above it in
+\(\cP_j\).
+
+In row \(n\) the middle values on each enabled coordinate
+\((k,i)\) come from the detected family \(F_k\) saved with
+\(S_k\). Minimize the enabled inputs under inclusion, keeping
+the family \(P\) undetected and the middle graphs fixed.
+Some strict insertion giving a generator \((h,r)\) lacks
+a transition. Write
+\[
+ h^2=h,\qquad t^2=t\in P(h),\qquad E=t_{k,i},\qquad
+ h\leq_{\cV_i}z,\qquad m\in F_k(z).
+\]
+Both \(h,z\) are neutral. Since insertion leaves the first
+image unchanged, \eqref{eq:identity} gives
+\(\delta_t=\hat\delta(h)\preceq\hat\delta(z)=\delta_m\).
+Disable \(E\) on \((k,i)\) to get \(F_n\), detected by minimality.
+By \Cref{lem:delete}, \(t\in F_n(h)\).
+Applying \Cref{lem:groups-complete} to \(F_n,F_k\) gives
+\(t\in Z_n^{(N)}\) and \(m\in Z_k^{(N)}\).
+At \(i=1\) we would have added all the transitions.
+Thus \(i>1\) and \(E\in U_n(k,i)\).
+As before, disabling \(E\) decreases the number of enabled
+inputs in \(\bigcup_{k<d\leq N}U_d(k,i)\) by one, justifying
+the choice and the decrement in \(S_n\).
+
+If \(n<N\), extend \(F_k\) by \((n,i-1)\) for \(F_n\),
+as prescribed by the return to \(S_k\).
+Since \(z\leq_{\cP_{i-1}}h\) by \Cref{lem:jump},
+\Cref{thm:add} gives at \(z\) a tuple \(q\) whose projection
+\(\pi_k(q)\) is \(m\) and whose new set \(q_{n,i-1}\) contains \(t\).
+Detection of the extension would give \(q\in Z_{n+1}^{(N)}\)
+by neutrality of \(z\), forcing all the missing transitions.
+Thus the extension is undetected and we can continue.
+This gives \(N\) choices.
+
+Hence on stopping \(L_N=\cT_\theta\).
+Projecting by \(\rho\colon M_0\to M\) to the original monoid
+gives the requested relation
+\[
+       \cT=\{(\rho(s),\rho(E))\mid(s,E)\in\cT_\theta\},
+\]
+since we can project witnesses' images or take their images
+under \(\hat\theta\). Apply \eqref{eq:separator} for separation
+and take the second input to be the complement of the first
+for membership. The bases of \Cref{thm:base} satisfy
+\eqref{eq:identity} as shown after \Cref{thm:extended}.
+\end{proof}
+
+For \(\cG=\cC=\{\emptyset,A^*\}\) take \(\delta\) trivial.
+Then every profinite word is neutral, and \(\{\eps\}\) is
+\(\cG\)_separable only from \(\emptyset\), so
+\(Z_n^{(N)}=O_n^{(N)}\). This gives the same sets of tuples
+as in \Cref{sec:algorithm}, where we could use missing tuples
+directly in the stopping rule.
+
+\input{common/last-example}
+above \(u\) for \(\pol(\cV)\).
+
+On each coordinate the stopping rule counts the distinct
+input sets of unresolved insertions. Using the
+level-one comparisons can save arbitrarily many steps
+(\Cref{ex:join,lem:filter}). How large a depth can actually
+be necessary, as a function of the input monoid and the number
+of blocks?
+
+For the bases of \Cref{thm:extended}, we also used
+separation of the empty word in the Boolean algebra \(\cG\)
+of group languages and a finite description
+of \(\leq_{\cC}\) on profinite words agreeing with \(\eps\) on \(\cG\).
+For an arbitrary quotienting lattice \(\cC\), does
+decidable separation in \(\cC\) suffice for decidable separation
+at every positive half-level over \(\cC\)? For a single step, does polynomial closure preserve
+decidability of separation for quotienting lattices?
+
+\printbibliography
+
+\clearpage
+\appendix
+\section{The cost of the stopping test}\label{sec:cost}
+
+Algorithm~\ref{alg:compute} counts each distinct input set of
+an unresolved insertion once per coordinate, across all depths
+up to \(N\). We first ask how many depths we can save by ruling
+out some of these insertions. We then bound the time needed to
+test one depth limit \(N\).
+
+\subsection{Ruling out insertions using level one}
+
+Recall the tables \(O_n^{(N)}\) computed by Algorithm~\ref{alg:compute}.
+For \(i>1\) an insertion is unresolved if we have its idempotent
+input tuple \(t\) and its middle \(m\) but lack its output.
+We then count \(E=t_{k,i}\) in \(U_n(k,i)\).
+How much can we lose by counting insertions whose witnesses
+cannot satisfy the comparison? Consider a monoid in which the image
+of a word depends only on the letters occurring in it.
+
+\begin{example}\label{ex:join}
+Let \(j=3\) and let \(A\) have \(d\geq2\) letters. Take as monoid
+\(M\) the empty set, the singleton subsets of \(A\), and \(A\).
+To multiply, take the union and replace any set of size at least
+two by \(A\). Send \(a\) to \(\{a\}\).
+At level two and above we can express both presence and absence
+of each letter. Comparable profinite words therefore have the
+same image. Hence the approximation \(L_1\) of \eqref{eq:lower}
+is already \(\cT\), since products of letters already
+give every image with its singleton.
+
+Yet on \((0,3)\) the counter starts at \(d+1\).
+Indeed the set there is always the singleton of the first
+image by realization and nonemptiness. Each first image except
+\(A\) allows an unresolved insertion. At the tuple given by
+a word of that image, insert the image of a letter outside it.
+The tuple is idempotent, and the enlarged set would contain a
+different image. The same argument at the unit gives an unresolved
+insertion at every newly added level-two coordinate, using the
+corresponding letter tuple as middle.
+
+For example, choose \((0,3)\), leaving count \(d\) in \(S_1\),
+then \((1,2)\). At depth three we copy \(S_1\) and add
+\((2,1)\) with count zero. Thus we can choose \((0,3)\) again.
+Each choice of \((0,3)\) is followed, if there is another depth,
+by the new level-two coordinate. This returns us to the saved
+row with the decreased count and adds a level-one counter of zero.
+These are the only choices.
+Thus we can make \(2d+2\) choices given enough depth, and the
+first stopping depth is \(2d+3\).
+\end{example}
+
+To exclude such insertions we can use what we already computed
+on coordinate \((0,1)\). Indeed the proof of \Cref{lem:complete}
+applies to any target level \(1\leq a\leq j\), starting with
+\((0,a)\) and reading that coordinate in \eqref{eq:lower}.
+All other initial coordinates remain inactive in the proof.
+For level one no first choice is possible. Thus, at every depth
+limit \(N\), taking subsets of \(q_{0,1}\) together with
+\(\pi_0(q)\) for \(q\in O_1^{(N)}\) gives exactly the relation
+of common first witnesses at level one.
+
+\begin{lemma}\label{lem:filter}
+When forming \(U_n(k,i)\) we may count an unresolved insertion
+of \(m\) into \(E=t_{k,i}\) only if
+\[
+  \pi_0(q)=\pi_0(m),\qquad
+  \{\pi_0(t)\}\cup\pi_0(E)\subseteq q_{0,1}
+                 \qquad\text{for some }q\in O_1^{(N)}.
+\]
+Here \(\pi_0(E)\) is the direct image of \(E\).
+\end{lemma}
+\begin{proof}
+In \Cref{lem:complete} we need this condition at the very
+\(h,z\) justifying the missing insertion. In each family used
+there, a tuple obtained at \(h\) is realized at \(h\).
+Indeed this holds at depth zero and is preserved by the rules
+of \Cref{def:family} whenever it holds for the families supplying
+the middles. For insertion, if \(x,y\in E\) are realized at
+\(v_x,v_y\) above \(h\) at level \(i\), then \(xmy\) is realized
+at \(v_x z v_y\), and
+\[
+                  h\leq_{\Sigma_i[<]} hzh
+                     \leq_{\Sigma_i[<]} v_x z v_y .
+\]
+Products and limits preserve realization by \Cref{lem:lower-sound}.
+
+Now \(z\leq_{\Sigma_{i-1}[<]}h\) and \(i>1\).
+Thus \(h\) and the witnesses for all members of \(E\) are above
+\(z\) at level one. The first image of \(m\) is \(\hat\mu(z)\),
+so the exact level-one relation gives the required tuple.
+The argument for the counter bounds therefore still applies.
+\end{proof}
+
+In \Cref{ex:join} the letters of \(z\) must all occur in \(h\).
+Multiplying the image of \(h\) by that of \(z\) leaves it unchanged.
+The test therefore excludes every strict insertion at the first
+coordinate and we stop at depth one.
+
+\mypar{Bases of group languages}
+The condition of \Cref{lem:filter} also applies to the missing
+transitions of \Cref{sec:extension}, using the joined morphism
+\(\theta=(\mu,\delta)\) throughout. With target level one
+there is no first choice. Thus taking subsets of the \((0,1)\)
+sets of reachable tuples in \(O_1^{(N)}\), each with its first
+image, gives the exact relation for \(\theta\) at level one.
+
+Indeed, for an insertion at \(h\) with middle \(m\) at \(z\)
+in the proof of \Cref{thm:extended}, the comparison
+\(h\leq_{\cV_i}z\) gives \(z\leq_{\cP_{i-1}}h\) by
+\Cref{lem:jump}. Thus \(z\) lies below \(h\)
+and the witnesses for all members of \(E\) in \(\cP_1\).
+As in \Cref{lem:filter}, the exact level-one relation supplies
+the required tuple \(q\).
+
+\subsection{Time for one stopping test}
+
+We return to Algorithm~\ref{alg:compute} for \(\Sigma_j[<]\).
+
+The test branches only over coordinates. Each step \(k+1\)
+introduces just one counter along a sequence, so at depth \(n\)
+there are at most \(n\) choices. Even counting all prefixes we
+examine at most \(\sum_{n=0}^{N}n!\leq(N+1)!\) sequences.
+How does this compare with the tables already obtained?
+
+\begin{proposition}\label{prop:cost}
+Given the explicit tables \(O_0^{(N)},\ldots,O_N^{(N)}\) with
+sets given by lists of their members, one stopping test takes
+polynomial time in their total size, uniformly in \(N\) and \(j\).
+\end{proposition}
+\begin{proof}
+For a trivial monoid there are no unresolved insertions.
+Otherwise fix \(s\ne1\) in \(M\). At depth \(k\) we can insert
+\(s\) lifted to each of the preceding depths, one at a time at
+the unit. More precisely, take a word \(w\) of image \(s\).
+For each \(p<k\) insert \(\beta_p(w)\) at the unit of \(M_k\)
+on \((p,1)\), where \(\beta_p\) is the morphism into \(M_p\)
+of \eqref{eq:tower}. This gives \(k\) distinct tuples of first image
+\(1\), different from the unit.
+
+At the unit of \(M_N\) we can therefore leave the set on
+\((k,1)\) unchanged, insert any one of these \(k\) tuples,
+or insert \(\beta_k(w)\), whose first image differs.
+Multiplying one result for each \(k<N\) preserves every choice,
+since on each coordinate all other factors have the singleton
+of the unit. Thus \(O_N^{(N)}\) already contains at least
+\(\prod_{k<N}(k+2)=(N+1)!\) distinct tuples.
+
+To form the counts we try all obtained idempotents and middles.
+Products of sets use only products of their members. Compute each
+product of two or three listed members once, starting at depth
+zero, identifying equal sets and referring to products already
+computed at smaller depths. Check the enlarged tuple against
+\(O_n^{(N)}\) and scan \(O_1^{(N)}\) for the condition of
+\Cref{lem:filter}. This takes polynomial time in the stated
+size, as does processing each prefix of choices.
+\end{proof}
+
+This estimate concerns the test at a given depth. It gives no
+polynomial bound on building the tables or on the depth needed.
+\end{document}

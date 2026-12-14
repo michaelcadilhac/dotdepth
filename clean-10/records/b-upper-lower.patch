@@ -1,0 +1,190 @@
+--- a/upper-lower.tex
++++ b/upper-lower.tex
+@@ -67,7 +67,6 @@
+ These are limits of sequences of words whose images under each
+ morphism into a finite monoid are ultimately constant.
+ These eventual images form the tuple representing the limit.
+-We multiply such tuples and take their limits coordinatewise.
+ A regular language contains the limit exactly when it contains
+ all sufficiently late terms.
+ For profinite words \(u,v\), say that \(v\) lies above \(u\) at
+@@ -75,19 +74,23 @@
+ contains \(v\). Separation fails at level \(j\) exactly when
+ some \(v\) in the second language lies above some \(u\) in the first.
+ 
+-For each image \(s\) we compute the sets \(E\) of images that occur above
+-one and the same profinite word of image \(s\). We approach this finite relation
+-from both sides. For an upper bound we refine the morphism, computing a
+-preorder at each level on its finite image. At an idempotent \(e=e^2\)
+-we put \(e\) below \(eme\) if the preceding preorder puts \(m\) below \(e\).
+-
+-For a lower bound we multiply pairs \((s,E)\) componentwise,
+-using setwise multiplication for the second component.
+-At an idempotent pair we can enlarge \(E\) to \(E\cup E\{m\}E\) if a
+-profinite word of image \(m\) has a witness for \((s,E)\) above it
+-at the preceding level. We therefore
+-keep sets of pairs above a common witness, just as we kept sets of images.
+-We repeat this construction with these larger monoids. We prove that the bounds eventually agree.
++We compute the pairs \((s,E)\) for which some profinite word
++\(u\) of image \(s\) has, for each \(m\in E\), a profinite word
++of image \(m\) above it at level \(j\). Call \(u\) a witness for
++\((s,E)\). We multiply pairs componentwise, using setwise
++multiplication on the right. At an idempotent pair we can enlarge
++\(E\) to \(E\cup E\{m\}E\) if a witness for \((s,E)\) lies above
++a profinite word of image \(m\) at the preceding level.
++We therefore keep sets of pairs whose witnesses lie above a
++common profinite word at that level, and repeat the construction.
++
++This gives a lower bound. For an upper bound we refine the
++morphism so that each new image determines the old one.
++We compute a preorder on the refined images at each level,
++putting each idempotent \(e\) below \(eme\) if the preceding
++preorder puts \(m\) below \(e\). We take the images above
++a single refined image before projecting back to the original
++monoid. We prove that the bounds eventually agree.
+ \end{abstract}
+ 
+ \clearpage
+@@ -118,8 +121,8 @@
+ 
+ Fix a finite alphabet \(A\). We interpret sentences on the
+ nonempty words \(A^+=A^*\setminus\{\eps\}\), where \(\eps\)
+-denotes the empty word. Given regular languages \(L,L'\subseteq A^+\)
+-by finite automata and a class \(\cW\) of subsets of \(A^+\), we ask if
++denotes the empty word. Fix a class \(\cW\) of subsets of \(A^+\).
++Given regular languages \(L,L'\subseteq A^+\) by finite automata, we ask if
+ there is a \(K\in\cW\) with \(L\subseteq K\) and
+ \(K\cap L'=\emptyset\). We then say that \(L\) is
+ \(\cW\)_\emph{separable} from \(L'\). The order of the two
+@@ -170,8 +173,10 @@
+ \begin{equation}\label{eq:hierarchy}
+  \Sigma_i[<]=\pol(\Pi_{i-1}[<]),\qquad \Pi_i[<]=\Co\Sigma_i[<] .
+ \end{equation}
++For the connection with quantifier alternation, see Perrin and
++Pin~\cite{perrin-pin86} and Pin and Weil~\cite{piwe97}.
+ Restricting \(\Sigma_i[<]\) to \(A^+\) gives exactly the languages
+-defined by one \(\Sigma_i[<]\) sentence~\cite{perrin-pin86}.
++defined by one \(\Sigma_i[<]\) sentence (\Cref{prop:logic}).
+ Thus for \(L,L'\subseteq A^+\) we can seek a separator on \(A^*\).
+ We use the assumption that words are nonempty when passing
+ to prenex form in \Cref{sec:logic}.
+@@ -330,7 +335,8 @@
+ \(h\leq_{\cV}z\). The resulting word has the image of \(hzh\)
+ (\Cref{lem:insert}).
+ 
+-Thus \(h\leq_{\cW}hzh\) when \(h^2=h\). If \(E\subseteq D(h)\),
++Thus \(h\leq_{\cW}hzh\) when \(h^2=h\). If \(E\) is contained
++in \(D(h)\), the set of images above \(h\),
+ we can replace the two copies of \(h\) in \(hzh\) independently
+ by profinite words above \(h\). With \(m=\hat\mu(z)\) this gives
+ \begin{equation}\label{eq:wordrule}
+@@ -419,7 +425,10 @@
+ We shall refine the morphism to make more such distinctions.
+ On each refinement we compute a preorder at every level. At an
+ idempotent \(e\) we allow \(e\) to increase to \(eme\) if the
+-preceding preorder puts \(m\) below \(e\). This permits too many
++preceding preorder puts \(m\) below \(e\).
++We keep \((s,E)\) if some refined image projecting to \(s\)
++has above it a representative of every image in \(E\).
++This permits too many
+ comparisons when the images do not suffice to identify compatible
+ witnesses. We prove that every unwanted pair is eventually excluded.
+ We stop when the surviving pairs are exactly those already obtained.
+@@ -485,8 +494,9 @@
+ Applied to bounds, the forest theorem gives a block with
+ idempotent product in every sufficiently long prefix. Indeed,
+ a binary tree of bounded height has boundedly many leaves.
+-Pair the block with the last disjoint block of the same product
+-within the same length bound, or keep it alone if there is none.
++Search the entire suffix after this block for another block
++of the same product and of length at most that bound.
++If one exists, take one ending as far to the right as possible.
+ No such block remains in the suffix. There are only finitely
+ many products, so we repeat this step only a bounded number of times.
+ This gives the desired finite cover. We
+@@ -887,7 +897,8 @@
+ \section{Computing the common witnesses from both sides}\label{sec:algorithm}
+ 
+ Fix \(j>0\) and \(\mu\colon A^*\to M\) onto. We seek the pairs
+-\((s,E)\in\cT\) of \eqref{eq:source} at level \(j\).
++\((s,E)\in\cT\) of \eqref{eq:source}. Every image in \(E\) must
++occur above one common profinite word of image \(s\) at level \(j\).
+ We first give a finite computation which can exclude pairs.
+ We then give one which can establish that a pair belongs to \(\cT\).
+ We shall improve both until they agree.
+@@ -997,7 +1008,9 @@
+ Pass to a subsequence on which all these representatives converge.
+ Their limits have the prescribed \(\mu\)_images. Projecting to each
+ fixed \(\alpha_b\) as above and using \eqref{eq:preorders} gives
+-a single first witness for all of \(E\).
++a single first witness for all of \(E\). Since the bounds
++decrease and there are only finitely many pairs, some
++\(\alpha_d\) excludes all false pairs at once.
+ \end{proof}
+ 
+ \subsection{A lower bound by products and power monoids}
+@@ -1054,7 +1067,7 @@
+ changes. Denote the results by \(O_n^{(N)}\).
+ 
+ Take an idempotent tuple \(t\in M_n\), a coordinate \((k,i)\)
+-and \(m\in M_k\). Put \(E=t_{k,i}\). The proposed output is
++and a middle \(m\in M_k\). Put \(E=t_{k,i}\). The proposed output is
+ \(t\) with just this set replaced by \(E\cup E\{m\}E\).
+ We consider only \emph{strict} insertions, those for which the
+ set grows. Include the output in the set for \(M_n\) in the following cases.
+@@ -1193,7 +1206,8 @@
+ At depth \(n\) the middle of an insertion on coordinate \((k,i)\)
+ is a tuple in \(M_k\). In order to specify the rule it suffices to
+ say which of these tuples we can use at each profinite word \(z\).
+-For example, for \(k=0\) we shall use just \(\hat\mu(z)\).
++For \(k=0\) we shall use just the image \(\hat\mu(z)\) under
++the extension of the input morphism \(\mu\).
+ When we reverse a comparison we shall use all the tuples obtained
+ at \(z\) with the chosen input disabled.
+ 
+@@ -1294,6 +1308,10 @@
+ 
+ \subsection{Adding a set of tuples above the same witness}
+ 
++In \eqref{eq:reverse} we need the middle \(m\) at \(z\) together
++with a set containing \(t\). Can we obtain \(m\) together with
++\emph{all} the tuples available above \(z\)?
++
+ Let \(P\) be a family of \Cref{def:family} on \(M_n\), and \(S\)
+ another such family on \(M_\ell\), where \(\ell\geq n\).
+ At \(u\), together with a tuple of \(P(u)\), we want to obtain
+@@ -1377,8 +1395,8 @@
+  \exists q\in O_{\ell+1}\quad
+        \pi_n(q)=m,\quad t\in q_{\ell,i}.
+ \end{equation}
+-Thus membership in \(\mathcal A_i\) asserts that the computation
+-detects these comparisons with one tuple \(q\).
++Thus for each such comparison the computation must give
++one tuple \(q\) recording both \(m\) and \(t\).
+ The definition is by induction on \(i\), independently of the
+ depth \(n\). The classes are used only to prove completeness.
+ 
+@@ -1453,7 +1471,9 @@
+ 
+ \section{Why the greatest set occurs}\label{sec:forest}
+ 
+-Recall \Cref{thm:add}. We have generated families \(P\) on \(M_n\) and
++We return to \Cref{thm:add}, again allowing arbitrary quotienting
++lattices \(\cV_i\) as in \Cref{def:family}.
++We have generated families \(P\) on \(M_n\) and
+ \(S\) on \(M_\ell\), with \(\ell\geq n\). We extend \(P\) to
+ \(Q\) by adding the set coordinate \((\ell,i)\) for \(S\),
+ with every idempotent input enabled. Suppressing the inactive
+@@ -2298,9 +2318,9 @@
+ we pass from \(M_k\) to \(M_k\times\prod_{i=1}^j 2^{M_k}\),
+ adding the singleton \(\{\beta_k(a)\}\) for each level to the image
+ of a letter \(a\). For \(t\in M_n\) write \(t_{k,i}\) for the set
+-added at that step for level \(i\), \(k<n\). Write \(\pi_0(t)\)
+-for the projection to \(M_0\) and \(\delta_t\) for its component
+-in \(\delta(A^*)\). In the interpretation of
++added at that step for level \(i\), \(k<n\). Write \(\pi_k(t)\)
++for the projection to \(M_k\) and \(\delta_t\) for the
++\(\delta\)-component of \(\pi_0(t)\). In the interpretation of
+ tuples use \(\cP_i\) in place of \(\Sigma_i[<]\).
+ To insert \(m\in M_k\) at an idempotent tuple \(t\in M_n\)
+ on coordinate \((k,i)\), we will seek witnesses \(h,z\) with
