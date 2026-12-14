@@ -1,0 +1,7 @@
+# Brief for clean-8
+
+Preserve [clean-7 Q](../clean-7/records/current.sha256). Implement the [product proof](../proof-search/clean7-products.md) with the local safety argument. Keep the mathematical objects visible as in [CHARLES.md](../CHARLES.md). Follow the voice and notation of [the original paper](../src/main.tex), the [writing harness](https://github.com/michaelcadilhac/tcs-writer/tree/72c834e3cb38755985bda9aec516070f9fd87274) and [narrative review](../.agents/skills/paper-narrative-review/SKILL.md). Use only local sources. LIPIcs, full and logical editions, no page limit.
+
+Keep the problem and the finite output distinct from their meaning at each profinite word. Show two reversals in the cyclic example before the full recursion. Retain the word theorem for polynomial closure, separation with sentence construction, and the conditional group extension. No claim of a faster algorithm. Keep the three proofs in Section 5 independent of changing a bound.
+
+One writer integrates the source. The scientist maintains the proof record, following the [previous record](../clean-7/records/science.md). James and Blondin–Pérez assess the narrative independently. Have a fresh first-year reader assess the full edition and a referee check the proofs. Apply the [student scope rule](harness/STUDENT.md#choose-the-scope-of-the-reading), which overrides upstream resets for minor edits. Check layout in both editions. No git operations or publication.

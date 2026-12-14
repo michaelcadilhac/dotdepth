@@ -1,0 +1,770 @@
+--- a/main.tex
++++ b/main.tex
+@@ -61,43 +61,43 @@
+ \(i-1\). Restricted to nonempty words, level \(j\) gives exactly
+ the languages defined by \(\Sigma_j[<]\) sentences.
+ 
+-Fix a morphism into a finite monoid recognizing both inputs, so
+-that membership in each language depends only on a word's image.
+-To witness failure of separation we allow profinite words.
++Fix a morphism into a finite monoid recognizing both inputs,
++so membership in each depends only on a word's image.
++Failure of separation may require \emph{profinite words}.
+ These are limits of sequences of words whose images under each
+ morphism into a finite monoid are ultimately constant.
+-The image of a limit is the eventual image, and multiplication
+-is coordinatewise. A regular language contains the limit if it contains all sufficiently late terms.
++These eventual images form the tuple representing the limit.
++We multiply such tuples and take their limits coordinatewise.
++A regular language contains the limit exactly when it contains
++all sufficiently late terms.
+ For profinite words \(u,v\), say that \(v\) lies above \(u\) at
+ a level if every language at that level containing \(u\) also
+ contains \(v\). Separation fails at level \(j\) exactly when
+ some \(v\) in the second language lies above some \(u\) in the first.
+ 
+-We compute which images can occur together above a single
+-profinite word. At each \(u\) start with the singleton consisting
+-of its own image. At \(uv\) take products of sets obtained at \(u\) and \(v\).
+-A set obtained at every term of a convergent sequence is also
+-obtained at its limit.
+-Suppose we have obtained \(E\) at \(h\) with \(E^2=E\).
+-If \(h\) lies above \(z\) at the preceding level, we obtain
+-\(E\cup E\{m\}E\) at the limit \(h^\omega\) of the powers \(h^{n!}\),
+-where \(m\) is the image of \(z\). This amounts to allowing
+-one copy of \(h\) to be replaced by \(z\).
+-Further insertions of the same image follow by multiplication
+-since \(h^\omega h^\omega=h^\omega\).
+-The greatest set so obtained at \(u\) consists
+-of all images above it. We compute the pairs \((s,E)\) obtained
+-at some profinite word of image \(s\). Can obtaining \(E\) require an
+-earlier insertion with input set \(E\)? To rule this out, count the
+-distinct products \(EF\) as \(F\) ranges over subsets of the monoid.
+-Multiplication on either side cannot increase this count.
+-Insertion decreases it whenever the set grows.
+-Thus to obtain \(E\) we need only insertions whose input sets
+-have more right products than \(E\). To insert \(m\), we ask
+-one level lower whether some profinite word of image \(m\)
+-has above it a witness for \((s,E)\) under this restriction.
+-This reversal gives a terminating
+-recursion on finite~monoids.
++We compute which images occur together above a single profinite word.
++At each \(u\) start with the singleton consisting of its own image.
++At \(uv\) take products of sets obtained at \(u\) and \(v\).
++A set obtained at every term of a convergent sequence of profinite
++words is also obtained at its limit. Suppose we have obtained
++\(E\) at \(h\) with \(E^2=E\). If \(h\) lies above \(z\) at
++the preceding level, we obtain \(E\cup E\{m\}E\) at the limit
++\(h^\omega\) of the powers \(h^{n!}\), where \(m\) is the image
++of \(z\). This allows one copy of \(h\) to be replaced by \(z\).
++Squaring the resulting set allows two replacements since \(h^\omega h^\omega=h^\omega\).
++The greatest set obtained at \(u\) consists of all images above it.
++
++We seek the pairs \((s,E)\) for which some \(h\) of image \(s\)
++gives \(E\). To insert \(m\) we need the same \(h\)
++to give \(E\) and lie above a \(z\) of image \(m\) at the preceding
++level. Can obtaining \(E\) itself require an insertion from \(E\)? Count the distinct right products \(EF\)
++as \(F\) ranges over subsets of the monoid. Multiplication on either
++side cannot increase this count. Insertion decreases it whenever
++the set grows. Thus to obtain \(E\) we need only insertions whose
++input sets have more right products than \(E\). We can now ask one
++level lower whether some \(z\) of image \(m\) has above it a
++profinite word of image \(s\) giving \(E\) under this restriction. This reversal gives
++a terminating recursion on finite~monoids.
+ \end{abstract}
+ 
+ \clearpage
+@@ -171,10 +171,10 @@
+ \(\pol(\cV)\) consists of finite unions of such products with
+ \(L_0,\ldots,L_k\in\cV\).
+ 
++Since the factors may be empty, we now work over \(A^*\).
+ To alternate quantifier types we take the \emph{dual}
+ \(\Co\cW\) of a class \(\cW\), i.e., the class of complements
+-in \(A^*\) of its languages. Since the factors may be empty,
+-we now work over \(A^*\). We keep the notation \(\Sigma_i[<]\)
++in \(A^*\) of its languages. We keep the notation \(\Sigma_i[<]\)
+ for the corresponding language classes. Starting with
+ \(\Sigma_0[<]=\Pi_0[<]=\{\emptyset,A^*\}\), put for \(i>0\)
+ \begin{equation}\label{eq:hierarchy}
+@@ -198,9 +198,9 @@
+ 
+ We study separation after one step
+ \(\cW=\pol(\cV)\).
+-Suppose a factor \(xwy\) must belong to \(L\in\cV\).
+-For fixed \(x,y\) the word \(w\) must
+-belong to the two-sided quotient \(\{w\mid xwy\in L\}\).
++Suppose a factor \(xwy\) must belong to \(R\in\cV\).
++For fixed words \(x,y\), the word \(w\) must
++belong to the two-sided quotient \(\{w\mid xwy\in R\}\).
+ To keep this language in \(\cV\) we take \(\cV\) to be a
+ \emph{quotienting lattice} of regular languages. It contains
+ \(\emptyset,A^*\) and is closed under finite unions, finite
+@@ -223,16 +223,18 @@
+ the first also contains the second. This is why \(a\) and \(ab\) ruled out an existential
+ separator. Must two such words exist whenever separation fails?
+ In the unary alphabet, for instance, \(\Sigma_2[<]\) can single out
+-each finite word, yet it cannot separate the words of length
++each word, yet it cannot separate the words of length
+ divisible by four from all the others (\Cref{ex:cyclic}).
+ We recover the equivalence by allowing \emph{profinite words},
+-limits of sequences of words whose images under each finite
+-morphism are ultimately constant. How far we must go may
+-depend on the morphism. Write \(\hat{A^*}\) for the
+-set of these limits. Each limit is the tuple of eventual
+-images, with multiplication defined coordinatewise. Write \(\hat\mu(u)\) for the
+-eventual image of \(u\) under \(\mu\). A regular language
+-contains \(u\) if it contains all sufficiently late terms
++limits of sequences of words whose images under each morphism
++into a finite monoid (a \emph{finite morphism}) are ultimately
++constant. For \(u=\lim_n w_n\), write
++\(\hat\mu(u)\) for the eventual value of \(\mu(w_n)\).
++The limit is the tuple of these images. Write \(\hat{A^*}\) for the set of these tuples,
++with coordinatewise multiplication. We identify each word with
++the limit of its constant sequence. Distinct words give distinct
++tuples since singletons are regular. A regular language contains
++\(u\) exactly when it contains all sufficiently late terms
+ (\Cref{sec:prelims}).
+ 
+ The profinite inequality \(u\leq_{\cU}v\) means that every
+@@ -243,7 +245,7 @@
+ 
+ We say that \(v\) is \emph{above} \(u\) when \(u\leq_{\cW}v\).
+ Why ask for several images above \(u\) at a time?
+-Suppose inserting \(z\) between two copies of \(u\) gives
++Suppose inserting a profinite word \(z\) between two copies of \(u\) gives
+ \(u\leq_{\cW}uzu\). We may replace those copies independently
+ by any \(v_1,v_2\) above \(u\) and still have
+ \(u\leq_{\cW}v_1zv_2\), by compatibility with concatenation
+@@ -319,14 +321,15 @@
+ us to add?
+ 
+ Let \(\cW=\pol(\cV)\) for a quotienting lattice \(\cV\),
+-and suppose \(h\leq_{\cV}z\). Can we replace a copy of \(h\)
++and let \(h,z\in\hat{A^*}\) satisfy \(h\leq_{\cV}z\). Can we replace a copy of \(h\)
+ by \(z\) while preserving membership in a language of \(\cW\)?
+ Even for \(\cV=\{\emptyset,A^*\}\) we have \(a\leq_{\cV}\eps\),
+ yet replacing the only \(a\) in \(a\) loses membership in \(A^*aA^*\).
+ 
+-To find a copy we can replace, fix a marked product and a morphism
+-recognizing it and all two-sided quotients of its factor languages.
+-Take words \(w,w'\) with the same images as \(h,z\), respectively.
++To find a copy we can replace, fix a marked product
++\(L_0a_1\cdots a_kL_k\) and a morphism \(\alpha\) recognizing
++it and all two-sided quotients of the \(L_i\). Take words
++\(w,w'\) with \(\alpha(w)=\hat\alpha(h)\) and \(\alpha(w')=\hat\alpha(z)\).
+ In a sufficiently long power of \(w\),
+ a factorization witnessing membership in the product leaves
+ some interior copy without a marked position. Replacing that copy by \(w'\) requires
+@@ -349,12 +352,12 @@
+ \end{equation}
+ at \(h^\omega\) (\Cref{prop:sound}). We call this an insertion
+ of \(m\) from the input set \(E\). The result need not be
+-idempotent. Multiplying it by itself allows a second insertion
++idempotent. Squaring it allows two replacements
+ at \(h^\omega\), since \(h^\omega h^\omega=h^\omega\).
+ 
+ We may also pass to limits of profinite words. We write
+-\(u_n\to u\) when the image of \(u_n\) under each finite
+-morphism eventually equals that of \(u\). If \(E\subseteq D(u_n)\)
++\(u_n\to u\) when, for each morphism \(\mu\) into a finite monoid,
++\(\hat\mu(u_n)=\hat\mu(u)\) eventually. If \(E\subseteq D(u_n)\)
+ for every \(n\), then \(E\subseteq D(u)\). Indeed for each image in \(E\) we can
+ pass to a convergent subsequence of its witnesses
+ (\Cref{sec:prof,prop:sound}).
+@@ -389,11 +392,7 @@
+ \end{theorem}
+ 
+ Thus all the possible images above \(u\) occur together in
+-one member of \(P(u)\). To obtain the relation of common first witnesses
+-\(\cT\) we need only find
+-which pairs \((\hat\mu(u),E)\) occur with \(E\in P(u)\), then
+-take all subsets of their second coordinates.
+-
++one member of \(P(u)\).
+ 
+ \subsection{From profinite words to a finite computation}
+ 
+@@ -404,9 +403,8 @@
+ satisfy \(\hat\mu(u)=s\) and \(E\in P(u)\) for some \(u\).
+ There are only finitely many candidates. Taking subsets of the
+ second coordinates of the answers gives \(\cT\) by \Cref{thm:word}.
+-In contrast, even knowing how to obtain the image of a given
+-\(u\) under any finite morphism need not let us compute \(D(u)\)
+-(\Cref{ex:cyclic}).
++For a given \(u\), even access to every finite coordinate
++\(\hat\alpha(u)\) need not let us compute \(D(u)\) (\Cref{ex:cyclic}).
+ 
+ \mypar[]{Can we use the insertion rule to compute these pairs?}
+ Products of pairs that occur give pairs that occur, and limits
+@@ -422,29 +420,28 @@
+ restrict insertions to input sets with \emph{more} right products
+ than \(E\), preserving every occurrence of \(E\).
+ 
+-To permit \(m\) we need \(h\leq_{\Pi_{j-1}[<]}z\) with
+-\(\hat\mu(z)=m\). Taking complements reverses the inequality.
+-We now ask whether some profinite word of image \(m\) has
+-above it in \(\Sigma_{j-1}[<]\) a witness for \((s,E)\)
+-in the restricted problem. Thus we seek sets of pairs just as we
+-first sought sets of images. In \Cref{sec:algorithm} we follow
+-two such reversals and give the terminating finite recursion.
++To permit \(m\) we need \(h\leq_{\Pi_{j-1}[<]}z\).
++Taking complements, we seek \(z\leq_{\Sigma_{j-1}[<]}h\) with
++\(\hat\mu(z)=m\), \(\hat\mu(h)=s\) and \(E\) itself obtained
++at \(h\) under the restriction. We take subsets only at the end.
+ 
+ \mypar[]{Why does the computation work?}
+-Suppose \(j>2\). For an idempotent set \(K\) of pairs obtained
+-with image \(m'\), insertion of \((s',E')\) now gives
+-\(K\cup K\{(s',E')\}K\), multiplying pairs coordinatewise.
+-To decide whether this is allowed, impose the same restriction
+-using the count for \(K\) and reverse again. We seek witnesses
+-for \((s',E')\) and \((m',K)\), the latter above the former
+-in \(\Sigma_{j-2}[<]\). Let \(N,H\) be the monoids of
+-the lower and upper tuples, here \((s',E')\) and \((m',K)\).
+-Passing to \(N\times 2^H\), we keep the old restrictions and
+-allow insertion from every idempotent set on the new coordinate.
+-With each tuple obtained at \(u\) in the first problem we can
+-then obtain the set of \emph{all} tuples available above \(u\)
+-in the second. This gives both \Cref{thm:word} and the
+-justification of reversal (\Cref{sec:meaning}).
++In \(N=M\times 2^M\), consider the set of all pairs obtainable
++above a common \(z\) under the restriction. Does this set contain
++\((s,E)\) for some \(z\) of image \(m\)?
++
++Suppose \(j>2\). We apply the rules to sets \(K\) of such pairs,
++keeping the image \(m'\) of their common lower witness.
++From \((m',K)\in H=M\times 2^N\) with \(K^2=K\), insertion of
++\((s',E')\in N\) gives \(K\cup K\{(s',E')\}K\) on the set
++coordinate. Restrict inputs using the count for \(K\) and
++reverse again. We seek \(u\leq_{\Sigma_{j-2}[<]}v\) giving \((s',E')\)
++at \(u\) and \((m',K)\) at \(v\). In \(N\times 2^H\) we keep
++both restrictions and allow every idempotent input on the new
++coordinate. With each tuple obtained at \(u\) in \(N\) we can
++then obtain the set of all tuples in \(H\) available above \(u\).
++This justifies reversal and gives \Cref{thm:word}
++(\Cref{sec:algorithm,sec:meaning}).
+ 
+ For a word \(w\), obtaining \(D(w)\) by the rules of \Cref{def:word}
+ reduces to the letters and \(\eps\), since
+@@ -458,16 +455,18 @@
+ than occur along the sequence. Fix the limit \(u\).
+ By \Cref{lem:approx} we can enlarge the families of obtainable
+ sets while preserving products and insertion and keeping \(P(u)\) unchanged,
+-so that the enlarged families depend only on a finite morphism.
+-The algorithm never has to find this morphism.
++so that the enlarged family at \(v\) depends only on
++\(\hat\alpha(v)\) for some morphism \(\alpha\) into a finite monoid.
++The algorithm never has to find \(\alpha\).
+ 
+ In \Cref{sec:forest} we cover \(A^*\) by finitely many
+-sets closed under limits. On each set we find one bound \(E\)
++closed subsets of \(\hat{A^*}\). On each set we find one bound \(E\)
+ containing \(D(v)\) and belonging to the enlarged family at
+ \emph{every} \(v\) in the set. One set contains infinitely
+ many terms of a sequence of words tending to \(u\),
+-hence \(u\) itself. There \(D(u)\subseteq E\in P(u)\), so
+-\(E=D(u)\) by \Cref{prop:sound}.
++hence \(u\) itself. There \(D(u)\subseteq E\in P(u)\).
++Every set obtained at \(u\) is contained in \(D(u)\)
++(\Cref{prop:sound}), so \(E=D(u)\).
+ 
+ Simon's factorization forest theorem decomposes a word into
+ products in a tree of bounded height. How do we deal with
+@@ -485,15 +484,17 @@
+ it in \(\cV\). We can thus insert each image in \(D(h)\) from
+ \(E\) at \(h\). Since \(h^\omega=h\), multiplying the results
+ gives a set containing \(E\cup ED(h)E\) throughout the preimage
+-of \(e\). Thus we keep the two blocks and replace any nonempty
+-product between them by the whole preimage of \(e\).
+-
+-To bound the number of factors retained, we find a short
+-block with idempotent product of bounds near the start.
+-We pair it with the last disjoint short block having the
+-same product, if any. No short block in the remaining suffix
+-has that product. There are only finitely many possible products,
+-so we repeat this step only a bounded number of times.
++of \(e\). We keep both blocks. If there are factors between
++them, we may now allow their product to be any \(v\) of image
++\(e\), since \(ED(v)E\subseteq ED(h)E\).
++
++Applied to bounds, the forest theorem gives a block with
++idempotent product in every sufficiently long prefix. Indeed,
++a binary tree of bounded height has boundedly many leaves.
++Pair the block with the last disjoint block of the same product
++within the same length bound, or keep it alone if there is none.
++No such block remains in the suffix. There are only finitely
++many products, so we repeat this step only a bounded number of times.
+ This gives the desired finite cover. We
+ return to separation by sentences in \Cref{sec:logic}.
+ 
+@@ -835,8 +836,9 @@
+ no mark. It lies within a factor, so with its surroundings
+ fixed it need only belong to a two-sided quotient of the factor
+ language. This holds also for \(w=\eps\), taking the factor at
+-the cut. The quotient belongs to \(\cV\), hence contains \(h\),
+-then \(z\), and thus \(w'\). Substitution gives a word in the
++the cut. The quotient contains \(w\), hence also \(h\)
++since the morphism recognizes it. As it belongs to \(\cV\),
++it contains \(z\), hence \(w'\). Substitution gives a word in the
+ product with the image of \(hzh\). Hence \(hzh\) belongs to the product. Finite unions preserve the
+ implication.
+ \end{proof}
+@@ -896,10 +898,10 @@
+ \end{example}
+ 
+ 
+-Computing the pairs \(\cT\) with a common first witness
+-differs from finding the images \(D(u)\) above a given profinite word. Suppose an algorithm could return \(D(u)\)
+-for every profinite word \(u\) by asking for its images under
+-finite morphisms. At \(a^\omega\) it would ask only finitely
++Computing \(\cT\) differs from finding the images \(D(u)\)
++above a given \(u\in\hat{A^*}\). Suppose an algorithm could
++return \(D(u)\) by asking for \(\hat\alpha(u)\) for any
++finite morphism \(\alpha\). At \(a^\omega\) it would ask only finitely
+ many questions before returning \(M\). A sufficiently late
+ \(a^{n!}\) gives the same answers to all these questions, yet
+ \(D(a^{n!})=\{1\}\).
+@@ -935,7 +937,7 @@
+ We omit the subscript when the monoid is clear. In particular,
+ multiplication of sets as in \Cref{def:word} makes \(2^H\)
+ a monoid with unit \(\{1_H\}\) for any finite monoid \(H\).
+-For \(E\subseteq H\), \(c(E)\) then counts the distinct sets
++For \(E\subseteq H\), \(c_{2^H}(E)\) counts the distinct sets
+ \(EF\) with \(F\subseteq H\).
+ 
+ \begin{lemma}\label{lem:drop}
+@@ -962,19 +964,21 @@
+ 
+ \subsection{The first two reversals of a comparison}
+ 
+-At level one any \(h,z\) satisfy the inequality
++At level one any \(h,z\in\hat{A^*}\) satisfy the inequality
+ in \eqref{eq:ordinarycomparison}. We can ask independently
+ whether \((s,E)\) occurs with the restriction just imposed
+ and whether \(m\) is an image of \(\mu\).
+ 
+-For \(j>1\), taking complements gives
+-\(z\leq_{\Sigma_{j-1}[<]}h\). Thus we need the pair \((s,E)\)
+-above some profinite word \(z\) of image \(m\). We compute
+-pairs \((m,K)\) where \(K\) is a set of pairs available above
+-\(z\) in the restricted problem. We test whether some such
+-\(K\) contains \((s,E)\). Why should the rules for obtaining
+-sets of images work also for these sets of pairs? We shall
+-prove this in \Cref{thm:add}. First let us see the computation.
++For \(j>1\), we need \(z\leq_{\Sigma_{j-1}[<]}h\).
++Compute pairs \((m,K)\) where \(K\) consists of pairs
++available above one \(z\) of image \(m\) under the restriction.
++We ask whether some such \(K\) contains \((s,E)\).
++
++On reversal we keep the lower tuple and add a set of upper
++tuples. For a letter or the unit, take its lower image
++and the singleton of its upper image. Products are coordinatewise. Insertion
++into the new set raises the lower tuple to its idempotent
++power. We justify these rules by \Cref{thm:add}.
+ 
+ \begin{example}\label{ex:reversal}
+ Return to \(\mu(a)=g\) in the cyclic group \(M\) of order four
+@@ -1016,17 +1020,17 @@
+ Seek the same \((1,\{1,g\})\) at level three.
+ As above suspend all insertions in the original
+ problem and seek \((g,K)\) with \(e\in K\), now at level two.
+-Write \(y=(g,\{x\})\) for the letter at this level and
++Write \(y=(g,\{x\})\) for the image of \(a\) here and
+ \(f=y^4=(1,\{e\})\) for the unit.
+ 
+ To insert \(x^3\) from \(f\), suspend insertions also on the
+ second set and reverse once more. At level one we
+ seek \((x^3,J)\) with \(f\in J\). Here \(x^3\) is the old
+-pair, still subject to the original restriction. Our letter
+-is now \((x,\{y\})\) and our unit is \((e,\{f\})\).
++pair, still subject to the original restriction. The image of \(a\)
++is now \((x,\{y\})\) and the unit is \((e,\{f\})\).
+ Insert \(y\) from \(\{f\}\). Indeed the unit remains available
+-without insertion, and \(y\) is the image of \(a\).
+-The old pair becomes \(e^\omega=e\), since \(e\) is the unit.
++without insertion, and \(a\) gives \(y\) at level two.
++At \((e,\{f\})\) the first coordinate stays \(e^\omega=e\).
+ Multiplication gives
+ \[
+                  (x,\{y\})^3(e,\{f,y\})=(x^3,\{y^3,f\}).
+@@ -1035,15 +1039,15 @@
+ Multiplying the result by \(y\) on the left again gives
+ \((g,\{x,e\})\). The level-three insertion follows.
+ 
+-Which profinite words realize the last comparison? At level one we used
+-\(a^3\) below \(a^4\). Put \(u=a^\omega=(a^4)^\omega\)
++Which \(h,z\) witness \eqref{eq:ordinarycomparison} at level three?
++At level one we used \(a^3\leq_{\Sigma_1[<]}a^4\). Put \(u=a^\omega=(a^4)^\omega\)
+ and let \(v\) be a limit of \((a^4)^{n!-1}\), so \(va^4=a^4v=u\).
+-Then \(u\leq_{\Pi_1[<]}va^3\). By \Cref{lem:insert},
++By duality and multiplication on the left by \(v\), \(u\leq_{\Pi_1[<]}va^3\). By \Cref{lem:insert},
+ \(u\leq_{\Sigma_2[<]}u(va^3)u\). Multiplying by \(a\) on
+ the left gives \(au\leq_{\Sigma_2[<]}au(va^3)u=u\),
+ since these powers and their limits commute.
+-Thus \(au\) has image \(g\) and lies below \(u\),
+-and \(u\) gives \(e\) by products and limits alone.
++Thus \(h=u\) gives \(e\) by products and limits alone,
++and \(z=au\) has image \(g\) and lies below \(h\) in \(\Sigma_2[<]\).
+ \end{example}
+ 
+ \subsection{The recursive computation on finite monoids}\label{sec:finite}
+@@ -1108,9 +1112,11 @@
+ by \(E\cup E\{m\}E\). Thus we power all the other coordinates,
+ just as we powered the first image \(s\) in \eqref{eq:ordinarycomparison}.
+ 
+-We now compute the set \(O(X)\) of tuples that occur at
+-some profinite word. On reversal we seek a witness for \(m\)
+-with a witness for the \emph{input} tuple \(t\) above it,
++We now compute a set \(O(X)\subseteq M_X\). In \Cref{sec:meaning} we show that it
++consists of the tuples obtainable at some profinite word by
++extending the rules of \Cref{def:word} to these products.
++The unit and the letter images under \(\beta_X\) supply the starting tuples.
++On reversal we seek the input \(t\) above a witness for \(m\),
+ before taking any powers.
+ 
+ \newpage
+@@ -1144,8 +1150,7 @@
+ one set coordinate for the initial problem, at level \(j\)
+ with bound zero. Thus \(M_X=M\times 2^M\). For each
+ \((s,G)\in O(X)\) output \((s,E)\) for all \(E\subseteq G\).
+-We show in \Cref{sec:meaning} that this computes the pairs
+-\(\cT\) with a common first witness.
++We show in \Cref{sec:meaning} that this computes the relation \(\cT\).
+ 
+ \subsection{Why the recursion terminates}
+ 
+@@ -1385,8 +1390,8 @@
+ \]
+ Indeed the right side satisfies the rules of \Cref{def:family}, and forgetting
+ the forced first coordinate on the left gives a family satisfying
+-those of \Cref{def:word}. In particular all singleton images are available
+-by products and limits. Minimality on both sides gives equality.
++those of \Cref{def:word}. In particular products and limits give
++\(\{\hat\mu(u)\}\) at each \(u\). Minimality on both sides gives equality.
+ The greatest set is therefore \(D(u)\) by \Cref{thm:add}.
+ \end{proof}
+ 
+@@ -1427,7 +1432,8 @@
+ Every product of generator values occurs, by choosing a witness
+ for each factor. Limits add no value in the finite monoid.
+ Thus \Cref{lem:generators} proves \eqref{eq:occ}.
+-For the product \(M\times 2^M\) with level \(j\) and bound zero, the proof of \Cref{thm:word} above gives
++For the requested level \(j\) we use \(M\times 2^M\) with
++bound zero. The proof of \Cref{thm:word} above gives
+ the greatest set \(D(u)\) with \(\hat\mu(u)\) at each \(u\).
+ Taking subsets at the output therefore gives exactly the
+ relation \(\cT\) of common first witnesses.
+@@ -1448,7 +1454,7 @@
+ To pass to limits we will need uniform bounds on the sets
+ of values above whole products of profinite words.
+ 
+-\subsection{Cutting a product at a prescribed position}
++\subsection{Splitting a tuple at a prescribed cut}
+ 
+ The rules give \(P_X(u)P_X(v)\subseteq P_X(uv)\). For the
+ reverse inclusion, we must split a tuple at \emph{any} cut
+@@ -1474,7 +1480,7 @@
+ \]
+ Indeed the assertion holds in \(A^*\). Approximate
+ \(uv\) by words, keeping both factorizations in the
+-limit as follows. Whenever \(p_n\to p\) and we fix finitely
++limit as follows. Whenever \(q_n\to p\) and we fix finitely
+ many factorizations of \(p\), we can factor the terms of a
+ common subsequence in as many ways, with the factors converging
+ to the respective factors of \(p\). For each \(k\), prescribe the first \(k\) coordinates
+@@ -1498,14 +1504,14 @@
+ \(r\) at \(p=h^\omega\). Then \(r\in P_X(p)\) and we keep
+ \(t^\omega\) at \(p\) by products and limits. Compare a cut
+ \(p=uv\) with \(p=pp\). If \(p=uz\) and \(v=zp\), split
+-\(t^\omega=ab\) at \(u,z\) and leave the insertion on the
++\(t^\omega=t't''\) at \(u,z\) and leave the insertion on the
+ second copy. By \eqref{eq:absorb},
+ \[
+-          r=t^\omega r=a(br),\qquad
+-          a\in P_X(u),\quad br\in P_X(v).
++          r=t^\omega r=t'(t''r),\qquad
++          t'\in P_X(u),\quad t''r\in P_X(v).
+ \]
+-In the other case \(u=pz\), \(p=zv\). Split \(t^\omega=ab\)
+-at \(z,v\) and use \(r=rt^\omega=(ra)b\). Thus we keep \(r\)
++In the other case \(u=pz\), \(p=zv\). Split \(t^\omega=t't''\)
++at \(z,v\) and use \(r=rt^\omega=(rt')t''\). Thus we keep \(r\)
+ as well. By minimality we keep every tuple.
+ \end{proof}
+ 
+@@ -1685,7 +1691,7 @@
+ Call a submonoid of \(\hat{A^*}\times M_Z\) \emph{stable}
+ here if it admits insertion on this coordinate. Thus for
+ \(t=(l,E)\), \(E^2=E\), membership of \((h,t)\) implies
+-membership of \((h^\omega,(l^\omega,E\cup E\{m\}E))\) whenever
++membership of \((h^\omega,(l^\omega,E\cup E\{m\}E))\) for each \(m\in M_X\) with
+ \[
+            h\in U_m=\{v\mid\exists z\in\hat{A^*},\
+                          v\leq_{\cV}z,\ m\in P_X(z)\}.
+@@ -1717,23 +1723,24 @@
+ \[
+             (s^\omega,(l^\omega,E\cup E\{m\}E)).
+ \]
+-Its preimage on profinite words is recognizable and stable.
+-A morphism \(\alpha\) \emph{refines} \(\gamma\) if equal \(\alpha\)_images
+-imply equal \(\gamma\)_images. The projection to \(\gamma\)_images
+-then maps \(Q_\alpha\) into \(Q_\gamma\), since it preserves
+-the initial pairs and all insertion steps.
++The preimage of \(Q_\alpha\) under \((v,t)\mapsto(\hat\alpha(v),t)\)
++is recognizable and stable. We say \(\alpha\) \emph{refines}
++\(\gamma\) if equal \(\alpha\)_images imply equal \(\gamma\)_images.
++By density the same holds for their extensions.
++The projection to \(\gamma\)_images maps \(Q_\alpha\) into
++\(Q_\gamma\), since it preserves the initial pairs and insertions.
+ 
+ Let \(\alpha_n\) join the first \(n\) finite morphisms of
+ \Cref{sec:prof}. The preimages \(R_n\) of \(Q_{\alpha_n}\)
+ therefore decrease. Suppose some pair \((u,(l,E))\) belongs
+ to all \(R_n\) but lies outside \(Q\). Choose such a pair
+-maximizing \(c(E)\) in \(2^{M_X}\). Fix a morphism
++maximizing the number \(c(E)\) of right products in \(2^{M_X}\). Fix a morphism
+ \(\gamma=\alpha_j\) with \((\hat\gamma(u),(l,E))\notin\gamma Q\).
+ Otherwise pairs in \(Q\) agreeing with our pair on successively
+ more images would converge to it.
+ 
+ For \(n\geq j\), factor \((\hat\alpha_n(u),(l,E))\) in
+-\(Q_{\alpha_n}\) into initial pairs and outputs of strict
++\(Q_{\alpha_n}\) into pairs of \(\alpha_n Q\) and outputs of strict
+ insertions. These generate the submonoid since other insertions
+ are powers. Some insertion output must project outside
+ \(\gamma Q\), a submonoid containing the projected initial pairs.
+@@ -1802,23 +1809,22 @@
+ By \Cref{lem:lift} we have \((l,D_X(v))\in P_Z(v)\) for
+ each generator \((v,l)\in B_Y\) with \(c_{M_Y}(l)\geq d\).
+ 
+-Fix \(u\) and \(l\in P_Y(u)\) with \(c_{M_Y}(l)\geq d\).
++Fix \(u_0\) and \(l_0\in P_Y(u_0)\) with \(c_{M_Y}(l_0)\geq d\).
+ By \Cref{lem:approx} enlarge the closed submonoid of pairs
+ of \(P_Z\) to a recognizable submonoid \(Q\), stable on the
+-new coordinate and agreeing with \(P_Z\) at \(u\). Write
++new coordinate and agreeing with \(P_Z\) at \(u_0\). Write
+ \(Q(z)=\{t\mid(z,t)\in Q\}\).
+-It suffices to obtain \((l,E)\in Q(u)\) with \(D_X(u)\subseteq E\),
++It suffices to obtain \((l_0,E)\in Q(u_0)\) with \(D_X(u_0)\subseteq E\),
+ since \eqref{eq:bound} then gives equality.
+ Elsewhere \(Q\) may contain extra tuples, so we shall only
+-seek bounds containing all the values above each profinite word.
+-
++seek bounds containing \(D_X(z)\) at each \(z\).
+ 
+ \mypar{One profinite word for a whole preimage}
+ Let \(\alpha\) recognize \(Q\).
+-For each preimage under a finer morphism, we seek a profinite word
+-with the same \(\hat\alpha\)_image at which \(D_X\) contains
+-every \(D_X(z)\) for \(z\) in the preimage. We use this
+-witness both at generators and for insertion. Apply
++For each finer preimage we seek a witness with the same
++\(\hat\alpha\)_image at which \(D_X\) contains every \(D_X(z)\)
++for \(z\) in the preimage. We use it
++both at generators and for insertion. Apply
+ \Cref{lem:refine} to \(\alpha\) and the closed sets
+ \[
+  \{h\mid h^2=h\},\qquad
+@@ -1828,7 +1834,7 @@
+ These are closed by continuity of multiplication, compactness
+ of \(B_Y\) and \Cref{lem:support}, respectively. For the resulting
+ morphism \(\beta\colon A^*\to N\) write \(K_x=\hat\beta^{-1}(x)\).
+-The profinite word \(v_x\) of \Cref{lem:refine} satisfies
++For the witness \(v_x\) of \Cref{lem:refine} we have
+ \[
+        Q(z)=Q(v_x),\qquad D_X(z)\subseteq D_X(v_x)
+                        \qquad(z\in K_x).
+@@ -1874,8 +1880,8 @@
+ odd lengths add to an even length but cannot give length zero.
+ 
+ \mypar{Compressing a product by insertion}
+-At a node with more children, they have a common idempotent
+-pair \((e,l)\). Thus each nonempty interval of children has
++At a node with at least three children, the products below
++the children give the same idempotent pair \((e,l)\). Thus each nonempty interval of children has
+ this same pair. Its product of preimages lies in \(K_e\).
+ Suppose two disjoint intervals have the same idempotent
+ product \(E\) of their bounds. We keep the products of
+@@ -1886,10 +1892,9 @@
+ The resulting product still lies in \(K_e\). To bound \(D_X(z)\)
+ throughout this product, use the idempotent profinite word \(v_e\) of \Cref{lem:refine}.
+ Multiplying along the first interval gives
+-\((l,E)\) at some \(z\in K_e\), hence in \(Q(v_e)\).
+-Each \(m\in D_X(v_e)\) is a value of \(X\) at a profinite word above \(v_e\)
+-in the polynomial closure \(\cW=\pol(\cV)\), hence also
+-above it in the underlying lattice \(\cV\).
++\((l,E)\in Q(z)=Q(v_e)\) for some \(z\in K_e\).
++For each \(m\in D_X(v_e)\) we have \(m\in P_X(v)\) for some
++\(v\) above \(v_e\) in \(\cW=\pol(\cV)\), hence also in \(\cV\).
+ At \(v_e\), stability on the new coordinate therefore gives
+ \((l,E\cup E\{m\}E)\) for each such \(m\), since \(l^2=l\).
+ Multiply these pairs. Both \(v_e\) and the tuple \(l\)
+@@ -1933,20 +1938,20 @@
+ This completes the induction on height.
+ 
+ \mypar{Limits}
+-For the chosen old tuple \(l\in P_Y(u)\), take finite products of
+-generators in \(B_Y\) converging to \((u,l)\) by
+-\Cref{lem:generators}. Eventually their value is \(l\), so
++For the fixed \(u_0\) and \(l_0\in P_Y(u_0)\), take finite products
++of generators in \(B_Y\) converging to \((u_0,l_0)\) by
++\Cref{lem:generators}. Eventually their value is \(l_0\), so
+ each factor has at least \(d\) right products by \Cref{lem:drop}.
+ Use \((\eps,1)\) for the empty product. The height bound for the pairs of
+-\(\beta\)_images and generator values leaves only finitely
++\(\hat\beta\)_images and generator values leaves only finitely
+ many possible products of preimages. Pass to a subsequence with one
+ fixed product of preimages and one bound \(E\) in
+ \eqref{eq:forest-bound}. The product of preimages is closed, so
+-it contains \(u\). Although \(D_X(u)\) may contain values absent
++it contains \(u_0\). Although \(D_X(u_0)\) may contain values absent
+ along the sequence, \eqref{eq:forest-bound} holds for \emph{every}
+-profinite word in this product. At \(u\), the enlargement
++\(z\) in this product. At \(u_0\), the enlargement
+ \(Q\) agrees with the original family \(P_Z\). Thus
+-\(D_X(u)\subseteq E\) and \((l,E)\in P_Z(u)\), giving \(E=D_X(u)\) by
++\(D_X(u_0)\subseteq E\) and \((l_0,E)\in P_Z(u_0)\), giving \(E=D_X(u_0)\) by
+ \eqref{eq:bound}. This proves the induction step for \(d\).
+ \end{proof}
+ 
+@@ -1965,14 +1970,14 @@
+ \Cref{ex:aba}, with neutral element \(1=\eps\). What does
+ the computation give for \(0\), the absorbing image of words
+ that are factors of neither \(aba\) nor \(bab\)?
+-At level one the inequality in \eqref{eq:ordinarycomparison} always holds
+-for any two profinite words. At \(\eps\) we start with
++At level one any \(h,z\in\hat{A^*}\) satisfy
++\(h\leq_{\Pi_0[<]}z\) in \eqref{eq:ordinarycomparison}. At \(\eps\) we start with
+ \(\{1\}\). The letters have images \(a,b\), so we may
+ insert each at \(\eps\). Products give
+ \[
+                (\{1,a\}\{1,b\})^2=\{1,a,b,ab\}^2=M,
+ \]
+-since the square adds \(ba,aba,bab\) and \(0=aa\).
++since the square adds \(ba,aba,bab\) and \(a\cdot a=0\) in \(M\).
+ Multiplying with the starting
+ singletons for the letters of \(aa\), we obtain at \(aa\)
+ \[
+@@ -2000,7 +2005,7 @@
+ 
+ \begin{proposition}\label{prop:logic}
+ For \(i>0\), a language \(L\subseteq A^+\) is defined by one
+-\(\Sigma_i[<]\) sentence if and only if \(L=K\cap A^+\)
++prenex \(\Sigma_i[<]\) sentence if and only if \(L=K\cap A^+\)
+ for some \(K\in\Sigma_i[<]\) over \(A^*\).
+ \end{proposition}
+ \begin{proof}
+@@ -2194,9 +2199,10 @@
+ Why should separation of the empty word suffice? In proving
+ that insertion gives all the required images, we used insertions
+ at \(\eps\) and at the idempotent profinite words in the factorization
+-forest argument. Under morphisms into finite groups all
+-idempotents have the same image as \(\eps\), since the only
+-idempotent of a group is its neutral element.
++forest argument. For every morphism \(\sigma\) from \(A^*\)
++into a finite group and each idempotent \(h\in\hat{A^*}\),
++\(\hat\sigma(h)=\sigma(\eps)=1\), since \(1\) is the only
++idempotent in a group.
+ 
+ Write \(u\equiv_{\cG}v\) when \(u,v\) agree on every language in
+ \(\cG\). As \(\cG\) is Boolean, this is precisely \(u\leq_{\cG}v\).
+@@ -2223,7 +2229,8 @@
+ profinite words agreeing with \(\eps\) on \(\cG\).
+ For the rest of this section we allow
+ any quotienting lattice \(\cC\supseteq\cG\), with a given finite morphism
+-\(\delta\) and a decidable relation \(\preceq\) on its image such that
++\(\delta\colon A^*\to H\) and a decidable relation \(\preceq\) on
++\(\delta(A^*)\) such that
+ \begin{equation}\label{eq:identity}
+  \begin{gathered}
+  \eps\equiv_{\cG}h\equiv_{\cG}z\quad\Longrightarrow\\
+@@ -2315,8 +2322,8 @@
+ \end{theorem}
+ 
+ A word \(w\in K_r\) need not satisfy \(r\in P_X(w)\).
+-For example, \(\eps\) can represent an insertion output at the
+-profinite word \(h^\omega\), since both have group image \(1\).
++For the group images in \eqref{eq:trace}, the label \(\eps\)
++can stand for \(h^\omega\) since \(\sigma(\eps)=\hat\sigma(h^\omega)=1\).
+ The equality
+ \eqref{eq:trace} does imply that \(r\) occurs in \(P_X\) exactly when
+ \(K_r\neq\emptyset\), using the trivial syntactic morphism
+@@ -2328,15 +2335,15 @@
+  \{\eps\}\text{ is not }\cG\text{-separable from }K_r .
+  \end{gathered}
+ \end{equation}
+-Indeed let \(U_r=\{u\mid r\in P_X(u)\}\), a compact set.
++Indeed let \(C_r=\{u\mid r\in P_X(u)\}\), a compact set.
+ For \(J\in\cG\) write \(J=\sigma^{-1}(E)\) for its syntactic
+ morphism \(\sigma\). Intersecting the two sides of
+ \eqref{eq:trace} with \(E\) shows that \(J\) meets \(K_r\)
+-if and only if its closure meets \(U_r\).
++if and only if its closure meets \(C_r\).
+ Thus a language in \(\cG\) separates \(\{\eps\}\) from
+-\(K_r\) exactly when it separates \(\{\eps\}\) from \(U_r\).
++\(K_r\) exactly when it separates \(\{\eps\}\) from \(C_r\).
+ Now \eqref{eq:emptyword} follows from \Cref{lem:compact}
+-applied to \(\{\eps\},U_r\), since \(\leq_{\cG}\) is
++applied to \(\{\eps\},C_r\), since \(\leq_{\cG}\) is
+ \(\equiv_{\cG}\).
+ 
+ \subsection{The finite changes to the recursion}
+@@ -2381,11 +2388,13 @@
+ \]
+ Let \(K_r\) be the language with sole final state \(r\).
+ For any syntactic group morphism \(\sigma\) in \eqref{eq:trace},
+-an insertion at \(h^\omega\) has group image \(1\), just like
+-its transition label \(\eps\). The letter transitions give
+-the other generators of \Cref{lem:generators}. Thus every path
+-from \(1_{M_X}\) gives a product of generators with the same tuple
+-and group image, and every such product gives a path.
++an insertion gives a generator \((h^\omega,r_k(t,m))\)
++with \(\hat\sigma(h^\omega)=\sigma(\eps)=1\).
++Letter transitions give the letter generators of \Cref{lem:generators}
++and the empty path gives the unit. Thus a path from \(1_{M_X}\)
++to \(r\) labelled \(w\) gives a product \((u,r)\) of generators
++with \(\hat\sigma(u)=\sigma(w)\). Conversely each product
++gives such a path.
+ Limits add no pair in this finite product of monoids.
+ This proves \eqref{eq:trace}, including the initial problem.
+ \end{proof}
+@@ -2397,11 +2406,11 @@
+ \(\pi\colon N\to M\) be the first projection.
+ For each \((s,G)\) with \(K_{(s,G)}\ne\emptyset\), output
+ \((\pi(s),E)\) for every \(E\subseteq\pi(G)\).
+-Here we need occurrence at any \(u\in\hat{A^*}\), since
+-agreement with \(\eps\) is required only for insertion premises.
++It suffices that \((s,G)\) occur at \emph{some} \(u\in\hat{A^*}\).
++Only insertion premises require agreement with \(\eps\).
+ By \Cref{thm:add}, at each \(u\) we obtain the whole set of
+ \(\hat\theta\)_images above it. Projecting gives exactly the
+-\(\hat\mu\)_images above it. This gives the pairs \(\cT\) with a common first witness, so
++\(\hat\mu\)_images above it. This gives the relation \(\cT\), so
+ \eqref{eq:separator} decides separation and taking the second
+ input to be the complement of the first decides membership.
+ The bases of \Cref{thm:base} satisfy \eqref{eq:identity}
+@@ -2463,13 +2472,16 @@
+ 
+ We can decide separation and membership for \(\Sigma_j[<]\)
+ with the number \(j>0\) of blocks as part of the input.
+-Insertion gives the greatest set of images above each profinite word
+-for every polynomial closure of a quotienting lattice.
+-To compute which images can occur together above one profinite word of
+-a prescribed image, we reversed the comparison at successive levels. For the bases of \Cref{thm:extended}, we
+-also used separation of the empty word in \(\cG\) and a finite
+-description of the preorder on profinite words agreeing with \(\eps\) on
+-\(\cG\). For an arbitrary quotienting lattice \(\cC\), does
++For every quotienting lattice \(\cV\) and \(u\in\hat{A^*}\),
++the greatest set given by \Cref{def:word} consists of all images
++above \(u\) for \(\pol(\cV)\). To compute which images can occur
++together above a single profinite word of a prescribed image
++in the logical hierarchy, we reversed the comparison at successive
++levels. For the bases of \Cref{thm:extended}, we also used
++separation of the empty word in the Boolean algebra \(\cG\)
++of group languages and a finite description
++of \(\leq_{\cC}\) on profinite words agreeing with \(\eps\) on \(\cG\).
++For an arbitrary quotienting lattice \(\cC\), does
+ decidable separation in \(\cC\) suffice for decidable separation
+ at every positive half-level over \(\cC\)? For a single step, does polynomial closure preserve
+ decidability of separation for quotienting lattices?

@@ -1,0 +1,1251 @@
+--- a/main.tex
++++ b/main.tex
+@@ -93,8 +93,8 @@
+ distinct products \(FY\) as \(Y\) ranges over subsets of the monoid.
+ Multiplication on either side cannot increase this count.
+ Insertion decreases it whenever the set grows.
+-Hence in looking for \(F\) we can forbid all insertions with
+-input set \(F\). To insert \(m\), we ask one level lower whether a
++Thus to obtain \(F\) we need only insertions whose input sets
++have more right products than \(F\). To insert \(m\), we ask one level lower whether a
+ word of image \(m\) has above it a word giving \((s,F)\)
+ under this restriction. This reversal gives a terminating
+ recursion on finite monoids.
+@@ -417,10 +417,9 @@
+ 
+ Count the distinct right products \(FY\) with \(Y\subseteq M\).
+ A strict enlargement by insertion decreases this number.
+-Multiplication on either side can never increase it. Thus to
+-obtain \(F\) we may forbid strict insertion \emph{from} \(F\)
+-everywhere. This gives a smaller problem without losing a single
+-word at which \(F\) occurs.
++Multiplication on either side cannot increase it. Thus we may
++restrict insertions to input sets with \emph{more} right products
++than \(F\), without losing a single word at which \(F\) occurs.
+ 
+ To permit \(m\) we need \(h\leq_{\Pi_{j-1}[<]}z\) with
+ \(\hat\mu(z)=m\). Taking complements reverses the inequality.
+@@ -434,17 +433,16 @@
+ Suppose \(j>2\). For an idempotent set \(K\) of pairs obtained
+ with image \(m'\), insertion of \((s',F')\) now gives
+ \(K\cup K\{(s',F')\}K\), multiplying pairs coordinatewise.
+-To decide whether this is allowed, forbid insertion from \(K\)
+-and reverse again. We seek a word giving \((s',F')\) with a
++To decide whether this is allowed, impose the same restriction
++using the count for \(K\) and reverse again. We seek a word giving \((s',F')\) with a
+ word giving \((m',K)\) above it in \(\Sigma_{j-2}[<]\). Thus we must keep \(F'\)
+ at the lower word while obtaining a set of pairs such as \((m',K)\)
+ above it.
+ 
+-Starting with images alone, we form tuples consisting of an
+-image and sets of earlier tuples. For any two such problems,
+-we can retain any tuple obtained at a word in one problem while
+-obtaining the set of \emph{all} tuples available above it in
+-the other. This gives both \Cref{thm:word}
++This explains the passage from two finite monoids \(L,N\)
++to \(L\times 2^N\). For each tuple in \(L\) obtained at a word
++we can obtain, together with it, the set of \emph{all} tuples
++in \(N\) available above that word. This gives both \Cref{thm:word}
+ and the justification of reversal (\Cref{sec:meaning}).
+ 
+ For the word rules, obtaining the whole set \(D(u)\) for
+@@ -920,31 +918,38 @@
+ \(h^\omega\) by products and limits. Otherwise, can we test
+ the premise \(F\in P(h)\) without using this insertion?
+ 
+-We multiply sets as in \Cref{def:word}. For a finite monoid
+-\(H\) this makes \(2^H\) a monoid with unit \(\{1\}\).
+-We multiply tuples coordinatewise.
++We count right products. For an element \(t\) of a finite
++monoid \(L\), put
++\[
++                       c_L(t)=|tL|.
++\]
++We omit the subscript when the monoid is clear. In particular,
++multiplication of sets as in \Cref{def:word} makes \(2^H\)
++a monoid with unit \(\{1\}\) for any finite monoid \(H\).
++For \(F\subseteq H\), \(c(F)\) then counts the distinct sets
++\(FY\) with \(Y\subseteq H\).
+ 
+ \begin{lemma}\label{lem:drop}
+-Let \(H\) be a finite monoid, \(E=2^H\), and put
+-\(c(F)=|FE|\), the number of distinct products \(FY\) with
+-\(Y\in E\). Then \(c(UFV)\leq c(F)\) for \(U,F,V\in E\).
+-If \(m\in H\), \(F^2=F\) and \(G=F\cup F\{m\}F\) strictly contains \(F\),
+-then \(c(G)<c(F)\).
++In a finite monoid \(L\), \(c_L(utv)\leq c_L(t)\) for all
++\(u,t,v\in L\). In \(E=2^H\), if \(m\in H\), \(F^2=F\) and
++\(G=F\cup F\{m\}F\) strictly contains \(F\), then \(c_E(G)<c_E(F)\).
+ \end{lemma}
+ \begin{proof}
+-We have \((UFV)E\subseteq U(FE)\). For insertion,
++We have \((utv)L\subseteq u(tL)\). For insertion,
+ \(FG=GF=G\), so \(GE\subseteq FE\). Equality would make
+ left multiplication by \(G\) a permutation of \(FE\), since
+ \(G(FE)=GE\). Yet it sends \(F\in FE\) to \(G\supsetneq F\).
+ Multiplication preserves inclusion, so the orbit cannot return to \(F\).
+ \end{proof}
+ 
+-Thus once we have enlarged \(F\) by insertion, no further products or
+-insertions on the result can give \(F\) again. We may forbid
+-all strict insertions from \(F\) while testing \eqref{eq:ordinarycomparison}.
+-We still allow \(F\) to occur. We prove in \Cref{lem:delete}
+-that the words at which it occurs are unchanged, even taking
+-limits into account.
++Call an insertion \emph{strict} if it enlarges the input set.
++Once a strict insertion starts with at most \(c(F)\) right
++products, its result has too few to give \(F\) by further
++products or insertions. Thus to test \eqref{eq:ordinarycomparison}
++we shall allow insertion only from sets with more than \(c(F)\)
++right products. We shall prove in \Cref{lem:threshold} that
++this preserves every occurrence of \(F\), even taking limits
++into account.
+ 
+ \subsection{The first two reversals of a comparison}
+ 
+@@ -963,17 +968,21 @@
+ prove this in \Cref{thm:add}. First let us see the computation.
+ 
+ \begin{example}\label{ex:reversal}
+-Take \(\mu(a)=g\) of order four as in \Cref{ex:cyclic}.
++Return to \(\mu(a)=g\) in the cyclic group \(M\) of order four
++of \Cref{ex:cyclic}.
+ At level two we want to insert \(g\) from the unit pair
+ \(e=(1,\{1\})\). Write \(x=(g,\{g\})\) for the pair given
+-by the letter. Even when we forbid insertion from \(\{1\}\),
+-all the powers of \(x\) occur, with \(x^4=e\).
++by the letter. Since \(\{1\}Y=Y\) for every \(Y\subseteq M\),
++\(c(\{1\})=16\) is the largest possible count. Thus for the
++premise we allow no insertion at all. Powers of \(x\) still
++give \(x^4=e\).
+ 
+ On reversal we seek \((g,K)\) with \(e\in K\) at level one.
+ The letter now gives \((g,\{x\})\), and the unit is
+ \((1,\{e\})\). Can we insert \(x^3\) from this unit?
+-The unit is available even with insertion from \(\{e\}\)
+-forbidden, and \(x^3\) occurs by multiplication in the original
++Again the singleton of the unit has the largest count, this
++time in \(2^{M\times 2^M}\). The unit is available without
++insertion, and \(x^3\) occurs by multiplication in the original
+ restricted problem. These are the two independent tests at
+ level one. Inserting and then multiplying by the letter on the
+ left gives
+@@ -996,18 +1005,18 @@
+ 
+ \begin{example}\label{ex:twice}
+ Seek the same \((1,\{1,g\})\) at level three.
+-As above forbid insertion from \(\{1\}\) in the original
++As above suspend all insertions in the original
+ problem and seek \((g,K)\) with \(e\in K\), now at level two.
+ Write \(y=(g,\{x\})\) for the letter at this level and
+ \(f=y^4=(1,\{e\})\) for the unit.
+ 
+-To insert \(x^3\) from \(f\), forbid insertion from \(\{e\}\)
+-on this second set and reverse once more. At level one we
++To insert \(x^3\) from \(f\), suspend insertions also on the
++second set and reverse once more. At level one we
+ seek \((x^3,J)\) with \(f\in J\). Here \(x^3\) is the old
+ pair, still subject to the original restriction. Our letter
+ is now \((x,\{y\})\) and our unit is \((e,\{f\})\).
+ Insert \(y\) from \(\{f\}\). Indeed the unit remains available
+-with this insertion forbidden, and \(y\) is a letter value.
++without insertion, and \(y\) is the image of \(a\).
+ The old pair becomes \(e^\omega=e\), since \(e\) is the unit.
+ Multiplication gives
+ \[
+@@ -1030,82 +1039,90 @@
+ 
+ \subsection{The recursive computation on finite monoids}\label{sec:finite}
+ 
+-Each reversal keeps the old value at the lower word and adds
+-one set of values sought above it. To specify what the members
+-of each set look like, draw an edge to the problem supplying
+-them. This gives a finite rooted tree. For instance, the
+-successive problems of \Cref{ex:twice} have the shapes below,
+-with the levels on the edges. The dots at the top are the roots.
+-\begin{center}
+-\begin{tikzpicture}[x=1.25cm,y=.83cm,
+- every node/.style={font=\small},dot/.style={circle,fill,inner sep=1.6pt}]
+-\node[dot] (a) at (0,0) {};
+-\node[dot] (b) at (0,-1) {};
+-\draw (a)--node[right]{3}(b);
+-\node[dot] (c) at (3,0) {};
+-\node[dot] (d) at (3,-1) {};
+-\node[dot] (e) at (3,-2) {};
+-\draw (c)--node[right]{2}(d)--node[right]{3}(e);
+-\node[dot] (f) at (6,0) {};
+-\node[dot] (k) at (5.35,-1) {};
+-\node[dot] (l) at (6.65,-1) {};
+-\node[dot] (n) at (6.65,-2) {};
+-\node[dot] (p) at (6.65,-3) {};
+-\draw (f)--node[left]{3}(k) (f)--node[right]{1}(l)
+- (l)--node[right]{2}(n)--node[right]{3}(p);
+-\node at (0,-3.65) {\(x\)};
+-\node at (3,-3.65) {\(y\)};
+-\node at (6,-3.65) {\((x,\{y\})\)};
+-\end{tikzpicture}
+-\end{center}
+-Each tree has its letter value below it. In the last tree
+-the edge of level one leads to a copy of the middle tree
+-with insertion from \(\{e\}\) now forbidden on its level-two
+-edge. Both level-three edges retain the original restriction
+-on \(\{1\}\).
+-
+-\begin{samepage}
+-\begin{definition}\label{def:tree}
+-For a finite rooted tree \(X\) and the fixed morphism
+-\(\mu\colon A^*\to M\), define a finite monoid \(M_X\)
+-and a morphism \(\beta_X\colon A^*\to M_X\) from the leaves up.
+-For each edge \(e\) out of the root, write \(Y_e\) for the
+-tree below it. Put
+-\[
+- M_X=M\times\prod_e 2^{M_{Y_e}},\qquad
+- \beta_X(a)=(\mu(a),(\{\beta_{Y_e}(a)\})_e)\qquad(a\in A).
+-\]
+-At a leaf take \(M_X=M\) and \(\beta_X=\mu\).
+-Each edge \(e\) has a level \(i_e>0\) and a set \(I_e\) of
+-idempotents of \(2^{M_{Y_e}}\) from which we allow insertion.
++Each reversal asks which values of one problem can occur
++above a word at which we must keep a value of another problem.
++If the two monoids are \(H\) and \(L\), respectively, this calls
++for \(L\times 2^H\). We must remember which insertions gave
++the values in each monoid. For instance, in \Cref{ex:reversal}
++the pair \((1,\{1,g\})\) occurs in \(M\times 2^M\), but it
++cannot occur with insertions suspended, since products of
++singletons are singletons.
++
++\begin{definition}\label{def:product}
++Fix \(\mu\colon A^*\to M\). To each of the following finite
++problems \(X\) we associate a monoid \(M_X\) and a morphism
++\(\beta_X\colon A^*\to M_X\).
++\begin{itemize}
++\item Initially \(M_X=M\) and \(\beta_X=\mu\).
++\item Given problems \(Y,X\), we may add to \(Y\) a set
++coordinate for \(X\). The resulting problem \(Z\) has
++\[
++       M_Z=M_Y\times 2^{M_X},\qquad
++       \beta_Z(a)=(\beta_Y(a),\{\beta_X(a)\})\quad(a\in A).
++\]
++Keep all the data of \(Y\). For the added coordinate specify
++\(X\), a level \(i>0\) and an integer \(0\leq b\leq |2^{M_X}|\).
++We allow insertion on this coordinate from an idempotent
++set \(F\) exactly when \(c(F)>b\).
++\end{itemize}
+ \end{definition}
+-\end{samepage}
+ 
+-Edges to identical trees have separate set coordinates.
+-Write \(t_e\) for the coordinate of \(t\in M_X\) on edge \(e\).
+-For \(F=t_e\in I_e\) and \(m\in M_{Y_e}\), write \(r_e(t,m)\)
+-for \(t^\omega\) with coordinate \(e\) replaced by
+-\(G=F\cup F\{m\}F\). Thus on every other coordinate we take
+-the idempotent power, just as we did for the image \(s\) of
+-the first word in \eqref{eq:ordinarycomparison}.
++With \(b=0\) every idempotent set is allowed, since \(c(F)\geq 1\).
++Raising \(b\) changes neither the monoid nor the letter images.
++Call the three successive problems in \Cref{ex:twice} \(X,Y,Z\).
++A superscript minus indicates that we raised the bound on
++the last coordinate. Here are its level and the element to
++insert at each step.
++\[
++\begin{array}{c@{\qquad}l@{\qquad}c@{\qquad}c@{\qquad}c}
++  &\text{Monoid}&\text{Level}&\text{Image of }a&\text{Insert}\\ \hline
++ X & M\times 2^M & 3 & x=(g,\{g\}) & g\\
++ Y & M\times 2^{M_{X^-}} & 2 & y=(g,\{x\}) & x^3\\
++ Z & M_{X^-}\times 2^{M_{Y^-}} & 1 & (x,\{y\}) & y
++\end{array}
++\]
++The bounds raised in \(X^-\) and \(Y^-\) are \(16\) and
++\(2^{64}\), respectively, since \(|M\times 2^M|=64\).
++In the last line we retain \(X^-\) twice, once for the lower
++word and once inside \(Y^-\) for the words above it.
++
++In general, write the monoid of the problem at hand as
++\[
++                  M_X=M\times\prod_k 2^{M_{Y_k}}.
++\]
++The \(k\)th set coordinate has problem \(Y_k\), level \(i_k\)
++and bound \(b_k\). Even two coordinates for the same problem
++may have different levels or bounds. Write \(t_k\) for the
++set in this coordinate of \(t\in M_X\).
++To insert \(m\in M_{Y_k}\) from an idempotent set \(F=t_k\), let
++\(r_k(t,m)\) be \(t^\omega\) with coordinate \(k\) replaced
++by \(F\cup F\{m\}F\). Thus we power all the other coordinates,
++just as we powered the first image \(s\) in \eqref{eq:ordinarycomparison}.
++
++We now compute the set \(O(X)\) of tuples that occur at
++some word. In the recursive call testing an insertion, it is
++the \emph{input} tuple \(t\) we must find above a word giving
++\(m\), before taking any powers.
+ 
++\newpage
+ \begin{samepage}
+ \mypar{Algorithm}
+-Given \(X\), compute a subset \(O(X)\) of \(M_X\) as follows.
++Given \(X\), compute \(O(X)\subseteq M_X\) as follows.
+ \begin{enumerate}
+-\item Start with \(1\) and the values \(\beta_X(a)\) for \(a\in A\).
+-\item For each edge \(e\) out of the root let \(i=i_e\) and
+-\(Y=Y_e\). Try all \(t\in M_X\) with \(F=t_e\in I_e\)
+-and all \(m\in M_Y\) with \(F\cup F\{m\}F\ne F\).
+-Form \(X^-\) by deleting \(F\) from \(I_e\). Keep the edge,
+-even if \(I_e\) becomes empty.
+-Include \(r_e(t,m)\) if the following test succeeds.
++\item Start with \(1\) and the images \(\beta_X(a)\) for \(a\in A\).
++\item For each set coordinate \(k\), let \(i=i_k\) and \(Y=Y_k\).
++Try all \(t\in M_X\) and \(m\in M_Y\) with
++\[
++        F=t_k,\qquad F^2=F,\qquad c(F)>b_k,\qquad
++        F\cup F\{m\}F\ne F .
++\]
++Form \(X^-\) by raising \(b_k\) to \(c(F)\) in \(X\).
++Include \(r_k(t,m)\) if the following test succeeds.
+ \begin{itemize}
+ \item If \(i=1\), require \(t\in O(X^-)\) and \(m\in O(Y)\).
+-\item If \(i>1\), form \(Z\) by adding to the root of \(Y\)
+-an edge of level \(i-1\) to a copy of \(X^-\). Allow all
+-idempotent sets on this new edge. Thus \(M_Z=M_Y\times 2^{M_X}\),
+-since deletion leaves the monoid unchanged. Require
++\item If \(i>1\), add to \(Y\) a set coordinate for \(X^-\)
++at level \(i-1\) with bound zero. For the resulting problem
++\(Z\), require
+ \begin{equation}\label{eq:reverse}
+                   (m,K)\in O(Z)\quad\text{for some }K\ni t .
+ \end{equation}
+@@ -1114,64 +1131,70 @@
+ \end{enumerate}
+ \end{samepage}
+ 
+-For the requested level \(j\), take \(X\) with just one edge
+-of level \(j\) to a leaf, allowing all idempotent subsets of
+-\(M\). For each \((s,G)\in O(X)\) output \((s,F)\) for all
+-\(F\subseteq G\). We show in \Cref{sec:meaning} that this
+-computes the pairs \(\cT\) with a common first witness.
++For the requested level \(j\), start with \(\mu\) and add
++one set coordinate for the initial problem, at level \(j\)
++with bound zero. Thus \(M_X=M\times 2^M\). For each
++\((s,G)\in O(X)\) output \((s,F)\) for all \(F\subseteq G\).
++We show in \Cref{sec:meaning} that this computes the pairs
++\(\cT\) with a common first witness.
+ 
+ \subsection{Why the recursion terminates}
+ 
+-The tree can grow on reversal, and a copy of the old tree
+-can still contain high levels. We must therefore consider
+-what can be added to the root of a tree in a recursive call.
+-
+-Say that a tree terminates if the computation of \(O\) on it
+-terminates. Call an edge of level \(i\) \emph{safe} if its
+-child tree terminates even after adding at that child's root
+-any finite number of safe edges of levels strictly below \(i\),
+-with their child trees. This defines safety by induction on
+-\(i\). We may add no edges, so at level one we ask simply
+-that the child tree terminate. Safety does not depend on which
+-idempotents the edge itself allows.
++Raising the bound makes fewer insertions possible. But on
++reversal the recursive call appends a power monoid, which may
++have many more elements than the whole previous product.
++The gain is that the added coordinate has lower level.
++
++Say that a problem \(X\) terminates if the computation of
++\(O(X)\) terminates. Call a set coordinate for \(Y\) at
++level \(i\) \emph{safe} if \(Y\) terminates even after adding
++any finite number of safe coordinates of levels strictly below
++\(i\) to \(Y\). This defines safety by induction on \(i\).
++Adding no coordinates is allowed. At level one we therefore
++ask simply that \(Y\) terminate. Safety is independent of the
++bound on the coordinate for \(Y\).
+ 
+ \begin{lemma}\label{lem:termination}
+-The computation terminates on every finite tree.
++The computation terminates on every problem of \Cref{def:product}.
+ \end{lemma}
+ \begin{proof}
+-First suppose some tree with only safe edges out of the root
+-does not terminate. Write \(X\) for such a tree and fix an upper bound \(n\) on its root
+-levels. Among such counterexamples with root levels at most
+-\(n\), choose \(X\) to minimize lexicographically the numbers
+-\[
+-             \sum_{e:\,i_e=i}|I_e|\qquad(i=n,n-1,\ldots,1)
+-\]
+-at the root, counting the highest level first.
+-
+-All local computations are finite. Thus some test on a root
+-edge \(e\) of level \(i\) makes a nonterminating call.
+-Its child \(Y\) terminates by safety. Deleting the chosen
+-\(F\) on \(e\) gives \(X^-\) with one fewer choice at level
+-\(i\) and unchanged counts above \(i\). By minimality \(X^-\)
+-terminates, even if we add any finite number of safe edges
+-of levels below \(i\) at its root. Indeed the count at \(i\)
+-still decreased and every root edge is safe. For \(i>1\)
+-this proves in particular that the new edge of level \(i-1\)
+-to \(X^-\) is safe. Adding it to the root of \(Y\) therefore
+-gives a terminating tree by safety of \(e\). This exhausts
+-the calls, a contradiction.
+-
+-Finally every edge is safe by induction on the height of its
+-child tree. The edges out of the child's root are safe by
+-induction. Any additions in the definition of safety are safe
+-as well, so the first part applies to the resulting tree.
+-Applying it once more to the input proves the lemma.
++Suppose some problem with only safe set coordinates does
++not terminate. Fix an upper bound \(n\) on their levels.
++Among such counterexamples with levels at most \(n\), choose
++\(X\) minimizing lexicographically the sums
++\[
++     \sum_{k:\,i_k=i} \bigl(2^{|M_{Y_k}|}-b_k\bigr)
++                    \qquad(i=n,n-1,\ldots,1),
++\]
++counting only the displayed set factors of \(M_X\), highest
++level first. Each summand is the amount by which its bound
++can still increase.
++
++All local computations are finite. Some test on a coordinate
++for \(Y\) of level \(i\) must therefore make a nonterminating call.
++By safety \(Y\) terminates. Raising the bound to form \(X^-\)
++strictly decreases the sum at level \(i\), leaving all higher
++sums unchanged. Thus \(X^-\) terminates even after adding any
++finite number of safe coordinates of levels below \(i\).
++Indeed the resulting problem still has only safe coordinates
++and a smaller vector. For \(i>1\) this implies in particular
++that a coordinate for \(X^-\) at level \(i-1\) is safe.
++Adding it to \(Y\) therefore gives a terminating problem by
++safety of the chosen coordinate. This exhausts the calls,
++a contradiction.
++
++Finally every coordinate is safe by induction on the
++construction of its problem \(Y\). All set coordinates of
++\(Y\) are safe by induction. Any additions in the definition
++of safety are safe as well, so the first part applies to
++the resulting problem. Applying it once more to the input
++proves the lemma.
+ \end{proof}
+ 
+ 
+ \section{What the computed tuples mean}\label{sec:meaning}
+ 
+-Our algorithm on a tree \(X\) uses only finite monoids.
++Our algorithm for \(X\) uses only finite monoids.
+ To prove it correct we attach a word to each occurrence of a
+ tuple. We shall prove
+ \begin{equation}\label{eq:occ}
+@@ -1182,32 +1205,30 @@
+ 
+ \subsection{The least family at a word}
+ 
+-Fix the morphism \(\mu\colon A^*\to M\). At a leaf we want
+-just the image \(\hat\mu(u)\). On a single edge we want the
+-same image together with a set obtained at \(u\) by insertion.
+-On each edge the inserted values come from the child tree.
+-When that tree has edges of its own, these values are tuples.
+-We define the families for the children first.
++The initial problem gives just the image \(\hat\mu(u)\).
++To give a meaning to an added set coordinate for \(Y\), we
++use the family \(P_Y\) already defined for that problem.
++Thus we can define the families in the order of
++\Cref{def:product}.
+ 
+ \begin{definition}\label{def:family}
+-For a tree \(X\) as in \Cref{def:tree}, take the least
++For a problem \(X\) as in \Cref{def:product}, take the least
+ assignment of a family \(P_X(u)\subseteq M_X\) to every
+ \(u\in\hat{A^*}\) satisfying the following rules.
+ \begin{itemize}
+-\item \(1\in P_X(\eps)\) and the letter value \(\beta_X(a)\)
++\item \(1\in P_X(\eps)\) and the image \(\beta_X(a)\) of \(a\)
+ belongs to \(P_X(a)\) for each \(a\in A\).
+ \item \(P_X(u)P_X(v)\subseteq P_X(uv)\).
+ \item If \(u_n\to u\) and \(t\in P_X(u_n)\) for every \(n\),
+ then \(t\in P_X(u)\).
+-\item For an edge \(e\) out of the root of level \(i\) to
+-\(Y\), if the coordinate \(F=t_e\) belongs to the allowed
+-set \(I_e\) and
++\item For a set coordinate \(k\) for \(Y\) at level \(i\)
++with bound \(b_k\), if \(F=t_k\), \(F^2=F\), \(c(F)>b_k\) and
+ \begin{equation}\label{eq:comparison}
+            t\in P_X(h),\qquad h\leq_{\Pi_{i-1}[<]}z,\qquad
+            m\in P_Y(z),
+ \end{equation}
+-then \(r_e(t,m)\in P_X(h^\omega)\), where \(r_e(t,m)\)
+-replaces coordinate \(e\) of \(t^\omega\) by
++then \(r_k(t,m)\in P_X(h^\omega)\), where \(r_k(t,m)\)
++replaces coordinate \(k\) of \(t^\omega\) by
+ \(G=F\cup F\{m\}F\).
+ \end{itemize}
+ \end{definition}
+@@ -1215,31 +1236,31 @@
+ As for the word rules, intersection gives the least family.
+ Without insertions we get exactly \(\{\hat\beta_X(u)\}\) at
+ each \(u\), by density of finite words and continuity. In
+-particular this proves the assertion about a leaf.
++particular this proves the assertion about the initial problem.
+ The first coordinate of every tuple at \(u\) remains
+ \(\hat\mu(u)\), since insertion powers both the word and the
+ first coordinate. The other coordinates are powered too,
+ except for \(F\). As \(F^2=F\), we have
+ \begin{equation}\label{eq:absorb}
+    FG=GF=G,\qquad
+-   t^\omega r_e(t,m)=r_e(t,m)t^\omega=r_e(t,m).
++   t^\omega r_k(t,m)=r_k(t,m)t^\omega=r_k(t,m).
+ \end{equation}
+ If \(G=F\), the output \(t^\omega\) is already available
+ at \(h^\omega\) by products and limits.
+ 
+ The assertions concerning \(P_X\) alone will also be used
+ for \(\cW=\pol(\cV)\) with an arbitrary quotienting lattice
+-\(\cV\), as in \Cref{thm:word}. On an edge for this step
++\(\cV\), as in \Cref{thm:word}. On a coordinate for this step
+ we simply use \(h\leq_{\cV}z\) in \eqref{eq:comparison}.
+ We make no claim that the algorithm can decide this comparison
+ for an arbitrary \(\cV\).
+ 
+-\subsection{Deleting an insertion preserves its premises}
++\subsection{Which tuples survive an increase in the bound?}
+ 
+-\begin{lemma}\label{lem:delete}
+-Let \(X^-\) be obtained from \(X\) by forbidding insertion
+-from \(F\) on one root edge \(e\). At every word \(u\),
+-for every \(t\) with \(t_e=F\),
++\begin{lemma}\label{lem:threshold}
++Let \(X^-\) be obtained from \(X\) by raising the bound
++on one set coordinate \(k\) to \(d\). For every word \(u\)
++and every tuple \(t\) with \(c(t_k)\geq d\),
+ \[
+                  t\in P_X(u)\quad\Longleftrightarrow\quad
+                  t\in P_{X^-}(u).
+@@ -1247,30 +1268,36 @@
+ \end{lemma}
+ \begin{proof}
+ Clearly \(P_{X^-}(u)\subseteq P_X(u)\).
+-To prove the other implication, enlarge \(P_{X^-}(u)\) at
+-every word by all tuples with \(c(t_e)<c(F)\), where \(c\)
+-counts right products on this coordinate as in \Cref{lem:drop}.
+-This preserves products by that lemma, and limits since the
+-additional tuples are the same at every word.
+-
+-The enlarged families satisfy all insertion rules of \(X\).
+-Indeed a strict use of the forbidden insertion gives one of
+-the additional tuples. Starting from any additional tuple,
+-insertion on \(e\) cannot increase the count. Insertion on
+-another edge takes a positive power on \(e\), so again the
+-count cannot increase. By minimality the enlarged families
+-contain \(P_X(u)\). No tuple added in the enlargement has
+-coordinate \(F\), proving the claim.
+-\end{proof}
++For the converse, enlarge \(P_{X^-}(u)\) at every word by
++all tuples with \(c(t_k)<d\), counting right products in the
++\(k\)th power monoid. This preserves products by \Cref{lem:drop},
++and limits since the additional tuples are the same at every word.
++
++The enlarged families satisfy all the insertion rules of \(X\).
++Indeed each strict insertion excluded by the increase starts
++with at most \(d\) right products on coordinate \(k\), so its
++output has fewer than \(d\). An insertion that leaves its input
++set unchanged follows by powers and limits. Starting from any
++additional tuple, insertion on \(k\) cannot increase the count.
++Insertion on another coordinate takes a positive power on
++\(k\), so again the count cannot increase. By minimality the
++enlarged families contain \(P_X(u)\). No added tuple has count
++at least \(d\), proving the claim.
++\end{proof}
++
++In particular, an input set \(F\) is still obtainable when
++we raise the bound to \(c(F)\), although we can no longer
++insert from it. We will use this fact to test which generators
++occur. To describe the generators themselves we use the
++original families of \(X\).
+ 
+-We can now describe all the generators needed at the root.
+ A pair \((u,t)\) records a tuple \(t\) at its word \(u\).
+ Let \(B_X\) consist of the following pairs.
+ \begin{itemize}
+ \item \((\eps,1)\) and \((a,\beta_X(a))\) for \(a\in A\),
+-\item \((h^\omega,r_e(t,m))\) for each strict insertion in
+-\eqref{eq:comparison}, using \(t\in P_{X^-}(h)\) in place of
+-\(t\in P_X(h)\), where we delete \(F=t_e\) on \(e\).
++\item \((h^\omega,r_k(t,m))\) for every strict insertion
++allowed by \Cref{def:family} with witnesses \(h,z\)
++in \eqref{eq:comparison}.
+ \end{itemize}
+ 
+ \begin{lemma}\label{lem:generators}
+@@ -1279,7 +1306,7 @@
+ of pairs in \(B_X\).
+ \end{lemma}
+ \begin{proof}
+-For fixed finite choices of the edge and tuples, the conditions
++For a fixed coordinate and fixed tuples, the conditions
+ on \(h,z\) are preserved under limits. The output word
+ \(h^\omega\) depends continuously on \(h\), so the inserted
+ pairs form a compact set. There are only finitely many such
+@@ -1288,7 +1315,7 @@
+ Products and limits of these generators give pairs of \(P_X\).
+ Conversely the limits of products are closed under multiplication
+ by continuity. Every strict insertion applicable to them has
+-its output in \(B_X\) by \Cref{lem:delete}. The other insertions
++its output in \(B_X\) by definition. The other insertions
+ follow by powers. Thus the limits of products satisfy all the
+ rules, as required.
+ \end{proof}
+@@ -1314,19 +1341,19 @@
+ \subsection{Adding a set while keeping the same first witness}
+ 
+ Suppose we already have a tuple at \(u\) and now need to know
+-which tuples of a tree \(X\) can occur above \(u\).
++which tuples of a problem \(X\) can occur above \(u\).
+ For \(\cW=\pol(\cV)\) put
+ \[
+                  D_X(u)=\bigcup_{u\leq_{\cW}v}P_X(v).
+ \]
+-At a leaf this is exactly the set of images \(D(u)\).
+-A single new edge will suffice even when the old tuple already
+-contains sets.
++For the initial problem this is exactly the set of images \(D(u)\).
++Adding just one power monoid suffices even when the old tuple
++already contains sets.
+ 
+ \begin{theorem}\label{thm:add}
+-Add to the root of a tree \(Y\) an edge to \(X\) for
+-\(\cW=\pol(\cV)\), allowing insertion from every idempotent
+-set on this edge. Let \(Z\) be the resulting tree.
++Given problems \(Y,X\), form \(Z\) by adding to \(Y\) a set
++coordinate for \(X\) with bound zero, using
++\(\cW=\pol(\cV)\) for this coordinate.
+ At each word \(u\), the first components of \(P_Z(u)\) in
+ \(M_Z=M_Y\times 2^{M_X}\) are exactly \(P_Y(u)\).
+ For each \(m\in P_Y(u)\), the family
+@@ -1337,17 +1364,17 @@
+ \end{theorem}
+ 
+ We prove the theorem in \Cref{sec:forest}. Let us see both
+-uses of the assertion. With two leaves it gives all the images
++uses of the assertion. With two copies of the initial problem it gives all the images
+ we seek. In a recursive call we only have to find a particular
+ tuple among the members of the new set.
+ 
+ \begin{proof}[Proof of \Cref{thm:word} from \Cref{thm:add}]
+-Take \(X,Y\) both leaves. For the family \(P(u)\) given by
++Take \(X,Y\) both equal to the initial problem. For the family \(P(u)\) given by
+ the word rules of \Cref{def:word}, we have
+ \[
+             P_Z(u)=\{(\hat\mu(u),F)\mid F\in P(u)\}.
+ \]
+-Indeed the right side satisfies the tree rules, and forgetting
++Indeed the right side satisfies the rules of \Cref{def:family}, and forgetting
+ the forced first coordinate on the left gives a family satisfying
+ the word rules. In particular all singleton images are available
+ by products and limits. Minimality on both sides gives equality.
+@@ -1358,14 +1385,16 @@
+ 
+ \begin{proof}[Proof of \eqref{eq:occ} and \Cref{thm:main} from \Cref{thm:add}]
+ Induct on the terminating calls of \Cref{sec:finite}.
+-For the output \(O(X)\) of a tree \(X\), we show that the
++For the output \(O(X)\) of a problem \(X\), we show that the
+ algorithm includes exactly the tuple values of the generators
+ \(B_X\) before taking products.
+ The unit and letters are immediate.
+ 
+-For a strict insertion from \(t\) on an edge \(e\) of level
+-\(i\) to \(Y\), recall that \(X^-\) forbids insertion from
+-\(t_e\) on \(e\). The generator requires words \(h,z\) with
++For a strict insertion from \(t\) on the \(k\)th set coordinate
++of \(X\), let \(Y\) be its problem and \(i\) its level.
++The generator requires \eqref{eq:comparison}. Since \(X^-\)
++raises the bound to \(c(t_k)\), \Cref{lem:threshold} preserves
++the premise at each \(h\). Thus we seek words \(h,z\) with
+ \[
+       t\in P_{X^-}(h),\qquad h\leq_{\Pi_{i-1}[<]}z,\qquad
+       m\in P_Y(z).
+@@ -1377,8 +1406,8 @@
+ For \(i>1\) the inequality means \(z\leq_{\Sigma_{i-1}[<]}h\).
+ At the same \(z\) we thus need \(m\in P_Y(z)\) and
+ \(t\in D_{X^-}(z)\), taking \(\cW=\Sigma_{i-1}[<]\).
+-Form \(Z\) by adding the edge to \(X^-\) at the root of \(Y\)
+-as in the algorithm. By \Cref{thm:add}, these conditions are equivalent to
++As in the algorithm, add to \(Y\) a set coordinate for \(X^-\)
++at level \(i-1\) with bound zero, obtaining \(Z\). By \Cref{thm:add}, these conditions are equivalent to
+ \[
+               (m,K)\in P_Z(z)\quad\text{for some } K\ni t .
+ \]
+@@ -1389,8 +1418,7 @@
+ Every product of generator values occurs, by choosing a word
+ for each factor. Limits add no value in the finite monoid.
+ Thus \Cref{lem:generators} proves \eqref{eq:occ}.
+-For the tree with just one edge of level \(j\) and all
+-insertions allowed, the proof of \Cref{thm:word} above gives
++For the product \(M\times 2^M\) with level \(j\) and bound zero, the proof of \Cref{thm:word} above gives
+ the greatest set \(D(u)\) with \(\hat\mu(u)\) at each \(u\).
+ Taking subsets at the output therefore gives exactly the
+ relation \(\cT\) of common first witnesses.
+@@ -1399,9 +1427,9 @@
+ 
+ \section{Why the greatest set occurs}\label{sec:forest}
+ 
+-Recall \Cref{thm:add}. We add to the root of \(Y\) an edge to
+-\(X\) for \(\cW=\pol(\cV)\), allowing all idempotent sets,
+-and call the new tree \(Z\). At each \(u\) we seek, together
++Recall \Cref{thm:add}. We form \(Z\) by adding to \(Y\) a set
++coordinate for \(X\) with bound zero for \(\cW=\pol(\cV)\).
++At each \(u\) we seek, together
+ with \emph{each} old tuple \(l\in P_Y(u)\), the set
+ \[
+                    D_X(u)=\bigcup_{u\leq_{\cW}v}P_X(v).
+@@ -1419,59 +1447,57 @@
+ obtained by an insertion?
+ 
+ \begin{lemma}\label{lem:split}
+-For every tree \(X\) and all profinite words \(u,v\),
++For every problem \(X\) and all profinite words \(u,v\),
+ \(P_X(uv)=P_X(u)P_X(v)\).
+ \end{lemma}
+ \begin{proof}
+-Induct on the number \(\sum_e|I_e|\) of allowed choices at
+-the root. With none, the assertion is multiplicativity of the
+-initial morphism \(\hat\beta_X\).
+-
+-Splitting a product of \(n>0\) words amounts to splitting one factor.
+-If \(u_1\cdots u_n=vz\) for profinite words, then for some
+-index \(j\) and profinite words \(x,y\),
++Keep in \(P_X(w)\) the tuples \(t\) that split at every cut
++of \(w\). That is, for every \(w=uv\) we require
++\(t\in P_X(u)P_X(v)\). The two pieces need only belong to
++the original families. We show that the tuples we keep
++satisfy all the rules of \Cref{def:family}.
++
++We shall compare two cuts of the same profinite word.
++If \(w_1w_2=uv\), then for some \(z\) we have
+ \[
+- u_j=xy,\quad v=u_1\cdots u_{j-1}x,\quad
+- z=yu_{j+1}\cdots u_n.
++    w_1=uz,\quad v=zw_2 \qquad\text{or}\qquad
++    u=w_1z,\quad w_2=zv.
+ \]
+ Indeed the assertion holds for finite words. Approximate
+-\(vz\) by finite words, keeping both factorizations in the
++\(uv\) by finite words, keeping both factorizations in the
+ limit as follows. Whenever \(w_n\to w\) and we fix finitely
+ many factorizations of \(w\), we can factor the terms of a
+ common subsequence in as many ways, with the factors converging
+ to the respective factors of \(w\). For each \(k\), prescribe the first \(k\) coordinates
+ of every factor. Each product of the corresponding preimages is
+ recognizable and contains \(w\). Thus we can choose successively
+-later terms in all these products. Apply this to the two
+-factorizations of \(vz\), then take a subsequence with \(j\)
+-fixed and the two parts of the \(j\)th factor converging.
+-Their limits give the assertion.
+-
+-Consider now the generators \(B_X\) of \Cref{lem:generators}.
+-A letter can only be cut next to \(\eps\). For an insertion
+-at \(w=h^\omega\) from \(t\in P_{X^-}(h)\), where \(X^-\)
+-forbids the insertion in question, we have
+-\(t^\omega\in P_{X^-}(w)\). Write \(r\) for the output.
+-Compare the cut \(w=uv\) with \(w=ww\).
+-If the cut is in the first copy, \(w=uz\) and \(v=zw\)
+-for some \(z\). By induction on \(X^-\) we can split
+-\(t^\omega=ab\) with \(a\in P_{X^-}(u)\), \(b\in P_{X^-}(z)\).
+-Leave the insertion on the intact copy. By \eqref{eq:absorb},
++later terms in all these products. Apply this to
++\(w_1w_2=uv\), fixing the order of the two cuts along a
++subsequence. A limit of the words between them gives \(z\).
++
++The unit and letter images split at every cut. For a product,
++compare the prescribed cut with the cut between its factors.
++Split the factor containing the prescribed cut and multiply
++one piece by the other factor. This proves closure under
++products. For a sequence tending to \(uv\), use the same
++approximation of cuts to split a subsequence at words
++\(u_n,v_n\) tending to \(u,v\). Pass to a further subsequence
++with both tuple values fixed. The limit rule in the original
++families gives the split at \(u,v\).
++
++Finally suppose we keep \(t\) at \(h\), and an insertion gives
++\(r\) at \(w=h^\omega\). Then \(r\in P_X(w)\) and we keep
++\(t^\omega\) at \(w\) by products and limits. Compare a cut
++\(w=uv\) with \(w=ww\). If \(w=uz\) and \(v=zw\), split
++\(t^\omega=ab\) at \(u,z\) and leave the insertion on the
++second copy. By \eqref{eq:absorb},
+ \[
+-             r=t^\omega r=a(br),\qquad
+-             a\in P_X(u),\quad br\in P_X(v).
++          r=t^\omega r=a(br),\qquad
++          a\in P_X(u),\quad br\in P_X(v).
+ \]
+ In the other case \(u=wz\), \(w=zv\). Split \(t^\omega=ab\)
+-at \(z,v\) and use \(r=rt^\omega=(ra)b\).
+-
+-In a nonempty product of generators split the indicated factor
+-and multiply the pieces by the preceding and following values,
+-respectively. The empty product can only be cut as \(\eps\eps\).
+-Finally, for a sequence of products tending to \((uv,r)\)
+-take a subsequence with words \(u_n v_n\) where \(u_n\to u\)
+-and \(v_n\to v\), as above. The values eventually equal \(r\).
+-Split them at these cuts and pass to a subsequence with both
+-values fixed. The limit rule gives the required split of \(r\).
++at \(z,v\) and use \(r=rt^\omega=(ra)b\). Thus we keep \(r\)
++as well. By minimality we keep every tuple.
+ \end{proof}
+ 
+ \begin{lemma}\label{lem:support}
+@@ -1480,7 +1506,7 @@
+ \[
+                   D_X(uv)=D_X(u)D_X(v).
+ \]
+-For each \(m\) in the tuple monoid \(M_X\), the set of \(u\)
++For each \(m\) in the monoid \(M_X\) of \(X\), the set of \(u\)
+ with \(m\in D_X(u)\) is closed.
+ \end{lemma}
+ \begin{proof}
+@@ -1492,19 +1518,19 @@
+ \end{proof}
+ 
+ This already proves one direction of \Cref{thm:add}.
+-For \(Z\) formed by adding an edge from the root of \(Y\) to \(X\),
++For \(Z\) formed by adding to \(Y\) a set coordinate for \(X\),
+ \begin{equation}\label{eq:bound}
+         (l,F)\in P_Z(u)\quad\Longrightarrow\quad
+         l\in P_Y(u),\qquad F\subseteq D_X(u).
+ \end{equation}
+ Indeed the right side satisfies the unit and letter rules,
+ and is preserved by products and limits by \Cref{lem:support}.
+-An insertion on an old edge is allowed in \(Y\) and takes
++An insertion on an old coordinate is allowed in \(Y\) and takes
+ a power on the new coordinate. This preserves the bound
+ since \(F\subseteq D_X(h)\) implies
+ \(F^{n!}\subseteq D_X(h^{n!})\) for all \(n\).
+ 
+-An insertion on the new edge takes a power on the old tuple.
++An insertion on the new coordinate takes a power on the old tuple.
+ For the bound use the proof of \Cref{prop:sound} with the sets
+ of tuples \(D_X\) in place of the sets of images \(D\).
+ Indeed let \(w=h^\omega\) and let \(v\)
+@@ -1522,14 +1548,29 @@
+ \subsection{Obtaining the greatest set at letters and insertions}
+ 
+ For the converse we want \((l,D_X(u))\in P_Z(u)\) for each
+-\(l\in P_Y(u)\). We will induct on the number of allowed
+-choices at the root of \(Y\). At each step, consider first
+-the generators \((u,l)\in B_Y\) of \Cref{lem:generators}.
++\(l\in P_Y(u)\). To repeat an insertion that gave \(l\), we
++shall need the greatest set at its input. Why can we assume
++we already have it?
++
++Count right products, now in the whole monoid \(M_Y\).
++In a direct product the counts multiply. For an insertion
++with input \(t\) and strictly enlarged set, the output \(r\)
++therefore satisfies
++\[
++              c_{M_Y}(t)\ \geq\ c_{M_Y}(t^\omega)\
++                            >\ c_{M_Y}(r).
++\]
++Indeed \(t^\omega\) and \(r\) differ only in the set enlarged
++by insertion, so \Cref{lem:drop} applies.
++We shall prove the assertion for all \(l\) with
++\(c_{M_Y}(l)\geq d\), by descending induction on \(d\).
++At each step we begin with the generators \((u,l)\in B_Y\)
++of \Cref{lem:generators}.
+ 
+ \mypar{The empty word and letters}
+ Put \(I=D_X(\eps)\). At \(\eps\) the unit gives
+ \((1,\{1\})\). For every \(m\in I\) we can insert \(m\)
+-into \(\{1\}\) on the new edge. Indeed its witness above
++into \(\{1\}\) on the new coordinate. Indeed its witness above
+ \(\eps\) in \(\cW\) lies above \(\eps\) also in \(\cV\).
+ Multiply all the resulting pairs. Each set contains \(1\),
+ so the product contains every \(m\in I\), giving \((1,I)\)
+@@ -1558,44 +1599,41 @@
+ multiplicativity of \(D_X\) at \(\eps a\eps\).
+ \end{proof}
+ 
+-Multiplying the letter value
++Multiplying the letter image
+ \((\beta_Y(a),\{\beta_X(a)\})\) on both sides by
+ \((1,I)\) gives \((\beta_Y(a),D_X(a))\), as desired.
+ 
+-\mypar{An insertion on an old edge}
++\mypar{Repeating an insertion}
+ Suppose we have an old generator \(r\) at \(u=h^\omega\).
+ If we start its insertion with the greatest new set \(D_X(h)\),
+ the result comes with \(D_X(h)^\omega\). This may be too small.
+ 
+ Return to \(\mu(a)=g\) for the cyclic group \(M\) of order four in
+-\Cref{ex:cyclic}. Let \(Y\) have one edge of level two to a
+-leaf, and add a second edge of level two to a leaf \(X\).
+-Allow all idempotent sets on both edges. For \(h=a^4\) and \(z=a\), the insertion
+-from \(\{1\}\) on the old edge gives
++\Cref{ex:cyclic}. Take \(X\) initial and add to it a set
++coordinate for \(X\) to get \(Y\), then another to get \(Z\),
++both at level two with bound zero. For \(h=a^4\) and \(z=a\),
++insertion from \(\{1\}\) on the first set coordinate gives
+ \((1,\{1,g\},\{1\})\) since \(D_X(a^4)=\{1\}\).
+ Yet \(D_X(a^\omega)=M\) by \Cref{ex:cyclic}.
+-At \(a^\omega\) the old unit pair \((1,\{1\})\) can be
+-obtained even with insertion from \(\{1\}\) forbidden on the
+-old edge. If we can obtain it with \(M\) on the new edge,
+-then we can multiply
++At \(a^\omega\) we also have the old unit pair \((1,\{1\})\)
++by powers and limits. If we can obtain it with \(M\) on
++the new coordinate, then we can multiply
+ \[
+              (1,\{1,g\},\{1\})(1,\{1\},M)
+                    =(1,\{1,g\},M).
+ \]
+ 
+ \begin{lemma}\label{lem:lift}
+-Suppose \Cref{thm:add} holds for every tree obtained by deleting
+-one allowed choice at the root of \(Y\), with the same new edge
+-to \(X\). Then \((l,D_X(u))\in P_Z(u)\) for each
+-generator \((u,l)\in B_Y\).
++Suppose that for every word \(w\) and every \(p\in P_Y(w)\)
++with \(c_{M_Y}(p)>d\) we have \((p,D_X(w))\in P_Z(w)\).
++Then for each generator \((u,l)\in B_Y\) with \(c_{M_Y}(l)\geq d\)
++we have \((l,D_X(u))\in P_Z(u)\).
+ \end{lemma}
+ \begin{proof}
+ Only an old insertion remains. Let \(r\) at \(u=h^\omega\)
+-come from \(t\in P_{Y^-}(h)\), where \(Y^-\) forbids the
+-use of this input set on the old edge (\Cref{lem:generators}).
+-Products and limits give \(t^\omega\in P_{Y^-}(u)\).
+-Apply the hypothesis to \(Y^-\) with the new edge.
+-Restoring the deleted choice can only enlarge the families.
++come from \(t\in P_Y(h)\). Products and limits give
++\(t^\omega\in P_Y(u)\). Both tuples have more right products
++than \(r\), hence more than \(d\) if \(c_{M_Y}(r)\geq d\).
+ Thus \(P_Z\) gives \((t,D_X(h))\) at \(h\) and
+ \((t^\omega,D_X(u))\) at \(u\).
+ Apply the same old insertion to the first tuple.
+@@ -1614,7 +1652,7 @@
+ \]
+ \end{proof}
+ 
+-The assertion for generators passes to finite products by
++The assertion passes to finite products of these generators by
+ multiplicativity of \(D_X\). It need not pass directly to a
+ limit, as the increase from \(\{1\}\) to \(M\) in the cyclic
+ example illustrates. We shall find a single bound that works
+@@ -1623,8 +1661,7 @@
+ 
+ \subsection{Approximating a stable submonoid by finite morphisms}
+ 
+-Recall the tree \(Z\) obtained by adding an edge to \(X\)
+-at the root of \(Y\). We shall use the closed submonoid
++Recall that \(Z\) adds a set coordinate for \(X\) to \(Y\). We shall use the closed submonoid
+ \[
+       \{(u,t)\mid t\in P_Z(u)\}
+        \ \subseteq\ \hat{A^*}\times M_Z ,
+@@ -1634,10 +1671,10 @@
+ To have only finitely many preimages to work with, we want
+ the available tuples to depend on a finite morphism. We may
+ enlarge this submonoid away from the chosen word. We need only
+-preserve insertion on the new edge for \(\cW=\pol(\cV)\).
++preserve insertion on the new coordinate for \(\cW=\pol(\cV)\).
+ 
+ Call a submonoid of \(\hat{A^*}\times M_Z\) \emph{stable}
+-here if it admits insertion on this edge. Thus for
++here if it admits insertion on this coordinate. Thus for
+ \(t=(l,F)\), \(F^2=F\), membership of \((h,t)\) implies
+ membership of \((h^\omega,(l^\omega,F\cup F\{m\}F))\) whenever
+ \[
+@@ -1664,56 +1701,50 @@
+ under these extra insertions, then show how to exclude unwanted
+ tuples by refining \(\alpha\).
+ 
+-For a set \(J\) of idempotents of \(2^{M_X}\), let \(Q_\alpha^J\)
+-be the least submonoid containing \(\alpha Q\) and admitting
+-the following insertions. At \((s,(l,F))\) with \(F\in J\),
+-if \(s\in\hat\alpha(U_m)\), include
++Let \(Q_\alpha\) be the least submonoid containing \(\alpha Q\)
++and admitting the following insertions. At \((s,(l,F))\)
++with \(F^2=F\) and \(s\in\hat\alpha(U_m)\), include
+ \[
+             (s^\omega,(l^\omega,F\cup F\{m\}F)).
+ \]
++Its preimage on profinite words is recognizable and stable.
+ A morphism \(\alpha\) \emph{refines} \(\gamma\) if equal \(\alpha\)_images
+ imply equal \(\gamma\)_images. The projection to \(\gamma\)_images
+-then maps \(Q_\alpha^J\) into \(Q_\gamma^J\), since it preserves
++then maps \(Q_\alpha\) into \(Q_\gamma\), since it preserves
+ the initial pairs and all insertion steps.
+ 
+-We claim that for any prescribed finite \(\gamma\), a sufficiently
+-fine \(\alpha\) refining it makes this projection equal to
+-\(\gamma Q\). Induct on \(|J|\). For \(J=\emptyset\) the
+-claim holds immediately. For the induction step take a sequence
+-\(\alpha_n\) joining \(\gamma\) with the first \(n\) finite
+-morphisms of \Cref{sec:prof}. If the claim fails, for each
+-\(n\) some strict insertion in \(Q_{\alpha_n}^J\) has an
+-output projecting outside \(\gamma Q\), since \(\gamma Q\)
+-is a submonoid. On a subsequence fix its premise \(t=(l,F)\),
+-middle \(m\) and output tuple \(r\). Choose \(h_n\in U_m\)
+-with the required \(\alpha_n\)_image. By the proof of
+-\Cref{lem:delete} on this finite monoid,
+-\[
+-      (\hat\alpha_n(h_n),t)\in Q_{\alpha_n}^{J\setminus\{F\}},
+-      \qquad (\hat\gamma(h_n)^\omega,r)\notin\gamma Q.
+-\]
+-Indeed the number of right products \(c(F)\) only concerns
+-the set coordinate, so the same proof applies with any
+-initial submonoid.
+-
+-Pass again to a subsequence with \(h_n\to h\in U_m\).
+-We have \((h,t)\in Q\). To see this, fix any finite morphism
+-\(\delta\). By induction for \(J\setminus\{F\}\), some
+-refinement projects onto \(\delta Q\). All sufficiently late
+-\(\alpha_n\) refine it. Thus \((\hat\delta(h_n),t)\in\delta Q\)
+-eventually, giving \((\hat\delta(h),t)\in\delta Q\).
+-Agreement in every finite image suffices by closedness of
+-\(Q\), taking successively the joins of the first \(n\) morphisms.
+-Stability now gives \((h^\omega,r)\in Q\), contradicting
+-the exclusion from \(\gamma Q\) since
++Let \(\alpha_n\) join the first \(n\) finite morphisms of
++\Cref{sec:prof}. The preimages \(R_n\) of \(Q_{\alpha_n}\)
++therefore decrease. Suppose some pair \((u,(l,F))\) belongs
++to all \(R_n\) but lies outside \(Q\). Choose such a pair
++maximizing \(c(F)\) in \(2^{M_X}\). Fix a morphism
++\(\gamma=\alpha_j\) with \((\hat\gamma(u),(l,F))\notin\gamma Q\).
++Otherwise pairs in \(Q\) agreeing with our pair on successively
++more images would converge to it.
++
++For \(n\geq j\), factor \((\hat\alpha_n(u),(l,F))\) in
++\(Q_{\alpha_n}\) into initial pairs and outputs of strict
++insertions. These generate the submonoid since other insertions
++are powers. Some insertion output must project outside
++\(\gamma Q\), a submonoid containing the projected initial pairs.
++Its set has at least \(c(F)\) right products by \Cref{lem:drop}.
++The input set therefore has strictly more.
++
++On a subsequence fix the input tuple \(t\), middle value \(m\)
++and output tuple \(r\) of this insertion. Choose \(h_n\in U_m\)
++with the input image. Thus
++\[
++           (h_n,t)\in R_n,\qquad
++           (\hat\gamma(h_n)^\omega,r)\notin\gamma Q.
++\]
++Pass to a further subsequence with \(h_n\to h\in U_m\).
++Since the \(R_n\) are decreasing and closed, \((h,t)\) belongs
++to all of them. By maximality of \(c(F)\), it belongs to \(Q\).
++Stability gives \((h^\omega,r)\in Q\), a contradiction since
+ \(\hat\gamma(h_n)=\hat\gamma(h)\) eventually.
+ 
+-Take \(J\) to contain all idempotent sets. The preimage of
+-\(Q_\alpha^J\) on profinite words is then recognizable and
+-stable. For a fixed \(u\), each missing pair \((u,t)\notin Q\)
+-is excluded in some finite image by closedness. Join these
+-finitely many morphisms for \(\gamma\) and apply the claim.
+-The resulting preimage agrees with \(Q\) at \(u\).
++Thus \(Q=\bigcap_n R_n\). At a fixed word only finitely many
++tuples need to be excluded, so one \(R_n\) suffices there.
+ \end{proof}
+ 
+ \subsection{From generators to limits of products}
+@@ -1749,20 +1780,22 @@
+ \end{proof}
+ 
+ \begin{proof}[Proof of \Cref{thm:add}]
+-Recall that \(Z\) adds to \(Y\) an unrestricted edge to \(X\)
+-for \(\cW=\pol(\cV)\). By \eqref{eq:bound}, each tuple in
+-\(P_Z(u)\) consists of a tuple of \(P_Y(u)\) and a subset of
+-\(D_X(u)\), the set of values of \(X\) above \(u\). We must
+-obtain every tuple of \(P_Y(u)\) together with this whole set.
+-Induct on the number of allowed choices at the root of \(Y\).
+-By \Cref{lem:lift} we have \((l,D_X(v))\in P_Z(v)\)
+-for every generator \((v,l)\in B_Y\), including in the base case
+-where there are only letter and unit generators.
++Recall that \(Z\) adds to \(Y\) a set coordinate for \(X\)
++with bound zero for \(\cW=\pol(\cV)\). By \eqref{eq:bound},
++each tuple in \(P_Z(u)\) consists of a tuple of \(P_Y(u)\)
++and a subset of \(D_X(u)\). We must obtain every tuple of
++\(P_Y(u)\) together with this whole set.
++
++Proceed by descending induction on the number \(d\) of right
++products in \(M_Y\), starting at \(|M_Y|\). Assume the assertion
++at all words for tuples with more than \(d\) right products.
++By \Cref{lem:lift} we have \((l,D_X(v))\in P_Z(v)\) for
++each generator \((v,l)\in B_Y\) with \(c_{M_Y}(l)\geq d\).
+ 
+-Fix a word \(u\) and an old tuple \(l\in P_Y(u)\).
++Fix \(u\) and \(l\in P_Y(u)\) with \(c_{M_Y}(l)\geq d\).
+ By \Cref{lem:approx} enlarge the closed submonoid of pairs
+ of \(P_Z\) to a recognizable submonoid \(Q\), stable on the
+-new edge and agreeing with \(P_Z\) at \(u\). Write
++new coordinate and agreeing with \(P_Z\) at \(u\). Write
+ \(Q(w)=\{t\mid(w,t)\in Q\}\).
+ It suffices to obtain \((l,F)\in Q(u)\) with \(D_X(u)\subseteq F\),
+ since \eqref{eq:bound} then gives equality.
+@@ -1775,8 +1808,7 @@
+ For each preimage under a finer morphism, we seek a word
+ with the same \(\hat\alpha\)_image at which \(D_X\) contains
+ every \(D_X(w)\) for \(w\) in the preimage. We shall use this
+-word both at generators and for insertion. For the tuple
+-monoids \(M_Y\) and \(M_X\), apply
++word both at generators and for insertion. Apply
+ \Cref{lem:refine} to \(\alpha\) and the closed sets
+ \[
+  \{h\mid h^2=h\},\qquad
+@@ -1808,7 +1840,8 @@
+ below its children are all the same idempotent.
+ 
+ Apply the theorem in \(N\times M_Y\) to the pairs
+-\((\hat\beta(u),l)\) of a sequence of generators \((u,l)\in B_Y\).
++\((\hat\beta(u),l)\) of a sequence of generators \((u,l)\in B_Y\)
++with \(c_{M_Y}(l)\geq d\) for each generator.
+ At a node whose generators have product \((v,l)\), we seek
+ a product \(K_{x_1}\cdots K_{x_k}\) containing \(v\) and a
+ single bound \(F\subseteq M_X\) such that
+@@ -1847,7 +1880,7 @@
+ Each \(m\in D_X(v_e)\) is a value of \(X\) at a word above \(v_e\)
+ in the polynomial closure \(\cW=\pol(\cV)\), hence also
+ above it in the underlying lattice \(\cV\).
+-At \(v_e\), stability on the new edge therefore gives
++At \(v_e\), stability on the new coordinate therefore gives
+ \((l,F\cup F\{m\}F)\) for each such \(m\), since \(l^2=l\).
+ Multiply these pairs. The word \(v_e\) and the tuple \(l\)
+ stay fixed. We obtain \((l,G)\in Q(v_e)\) with
+@@ -1892,10 +1925,11 @@
+ \mypar{Limits}
+ For the chosen old tuple \(l\in P_Y(u)\), take finite products of
+ generators in \(B_Y\) converging to \((u,l)\) by
+-\Cref{lem:generators}. Use the generator
+-\((\eps,1)\) for the empty product. The height bound for the pairs of
++\Cref{lem:generators}. Eventually their value is \(l\), so
++each factor has at least \(d\) right products by \Cref{lem:drop}.
++Use \((\eps,1)\) for the empty product. The height bound for the pairs of
+ \(\beta\)_images and generator values leaves only finitely
+-many possible products of preimages. Pass to a subsequence with old value \(l\), one
++many possible products of preimages. Pass to a subsequence with one
+ fixed product of preimages and one bound \(F\) in
+ \eqref{eq:forest-bound}. The product of preimages is closed, so
+ it contains \(u\). Although \(D_X(u)\) may contain values absent
+@@ -2071,8 +2105,8 @@
+ by a morphism into a finite group a \emph{group language}.
+ 
+ Recall the families \(P_X(u)\) of tuples obtainable at a word
+-\(u\) in a tree \(X\). For an insertion on an edge from \(X\)
+-to \(Y\), \eqref{eq:comparison} asks for words \(h,z\) giving
++\(u\) for a problem \(X\). For insertion on a set coordinate
++for \(Y\), \eqref{eq:comparison} asks for words \(h,z\) giving
+ the input \(t\in P_X(h)\) and the middle value \(m\in P_Y(z)\). The trivial
+ base of \eqref{eq:hierarchy} let us choose them independently
+ at level one. At higher levels
+@@ -2212,14 +2246,14 @@
+ \subsection{Which comparisons require agreement with the empty word?}
+ 
+ Use the single morphism \(\theta=(\mu,\delta)\) onto its image
+-\(N\) in place of \(\mu\) throughout the trees.
+-On an edge of level \(i\) use \(\cV_i\) from \Cref{lem:jump}.
++\(N\) in place of \(\mu\) in \Cref{def:product}.
++On a set coordinate of level \(i\) use \(\cV_i\) from \Cref{lem:jump}.
+ In \emph{every} insertion require in addition that the first
+ word \(h\) agree with \(\eps\) on \(\cG\). Since
+ \(\cG\subseteq\cV_i\), the middle word \(z\) must then agree
+ as well. For a proposed strict insertion with input tuple \(t\)
+-and middle value \(m\) on a root edge from \(X\) to \(Y\),
+-let \(X^-\) forbid insertion from the input set on that edge.
++and middle value \(m\) on coordinate \(k\) of \(X\) for \(Y\),
++form \(X^-\) by raising \(b_k\) to \(c(t_k)\) as before.
+ For the tuple families generated with \(\theta\) and the
+ condition on the first word, we seek \(h,z\) satisfying
+ \begin{equation}\label{eq:groupcomparison}
+@@ -2231,15 +2265,15 @@
+ 
+ Does this suffice to obtain all the images above a word?
+ The additional condition is closed, so \Cref{lem:generators}
+-still gives compact sets of generators. Deletion and splitting
+-are unchanged. In \Cref{lem:approx} intersect \(U_m\), the set
++still gives compact sets of generators. The proofs of
++\Cref{lem:threshold,lem:split} are unchanged. In \Cref{lem:approx} intersect \(U_m\), the set
+ of first words permitting insertion of \(m\), with the closed set of words agreeing with \(\eps\) on \(\cG\).
+ All insertions needed at \(\eps\) and in the forest argument
+ have idempotent first word, so are allowed. In \Cref{lem:lift}
+ we repeat an allowed insertion at the very same first word.
+-Thus \Cref{thm:add} holds with this restriction on every edge,
+-with the new edge giving all values above the word in \(\cP_k\)
+-when its level is \(k\).
++Thus \Cref{thm:add} holds with this restriction throughout.
++The new coordinate of level \(i\) with bound zero gives all
++values above the word in \(\cP_i\).
+ 
+ The first coordinate of a tuple \(t\in P_X(h)\) is
+ \(\hat\theta(h)\). Write \(\delta_t\) for its projection on
+@@ -2260,8 +2294,8 @@
+ \begin{theorem}\label{thm:trace}
+ Under the hypotheses of \Cref{thm:extended}, use
+ \(\theta=(\mu,\delta)\) and the restriction of
+-\eqref{eq:groupcomparison} throughout a tree \(X\).
+-For every \(r\) in the tuple monoid \(M_X\) built from
++\eqref{eq:groupcomparison} throughout a problem \(X\).
++For every \(r\) in the monoid \(M_X\) built from
+ \(\theta\), we can compute a regular language
+ \(K_r\) such that for each syntactic morphism \(\sigma\) of
+ a language in \(\cG\),
+@@ -2300,21 +2334,21 @@
+ Use the same recursive calls as in \Cref{sec:finite}.
+ They terminate by \Cref{lem:termination}. Assume inductively
+ that the languages in \eqref{eq:trace} are available for the
+-trees in the calls. For each candidate strict insertion
+-on an edge \(e\) of level \(i\) to \(Y\), with input \(t\) and middle
++problems in the calls. For each candidate strict insertion
++on coordinate \(k\) of level \(i\) for \(Y\), with input \(t\) and middle
+ \(m\), first require \(\delta_t\preceq\delta_m\). This compares
+ the base images of the witnesses in \eqref{eq:groupcomparison} by
+ \eqref{eq:identity}.
+ 
+-In \(X^-\) forbid insertion from the set \(t_e\) on \(e\).
++Recall that \(X^-\) raises \(b_k\) to \(c(t_k)\).
+ At level one apply \eqref{eq:emptyword} separately to \(t\)
+ in \(X^-\) and \(m\) in \(Y\). The base comparison then suffices
+ since \(\cV_1=\cC\).
+ 
+ At higher levels we also need \(z\leq_{\cP_{i-1}}h\)
+ by \Cref{lem:jump}. As in \eqref{eq:reverse}, form \(Z\) by
+-adding to the root of \(Y\) an edge of level \(i-1\) to \(X^-\).
+-Allow all idempotent sets, keeping the condition on the first word.
++adding to \(Y\) a set coordinate for \(X^-\) at level \(i-1\)
++with bound zero, keeping the condition on the first word.
+ Use \eqref{eq:emptyword} to ask whether some
+ \((m,K)\) with \(t\in K\) occurs at a word \(z\) agreeing
+ with \(\eps\) on \(\cG\). By \Cref{thm:add} this is equivalent
+@@ -2325,14 +2359,14 @@
+ exactly \eqref{eq:groupcomparison}.
+ 
+ It remains to construct the languages for \(X\).
+-Use the tuple monoid \(M_X\) as the states of an automaton
+-with initial state \(1\). Recall the letter values \(\beta_X(a)\)
+-of \Cref{def:tree} and the insertion outputs \(r_e(t,m)\).
++Take an automaton with state set \(M_X\) and initial state
++\(1\). Recall the letter images \(\beta_X(a)\)
++of \Cref{def:product} and the insertion outputs \(r_k(t,m)\).
+ From every state \(s\), include the transitions
+ \[
+  s\xrightarrow{a}s\beta_X(a)\quad(a\in A),\qquad
+- s\xrightarrow{\eps}sr_e(t,m)
+-      \quad\text{for each successful insertion on an edge }e .
++ s\xrightarrow{\eps}sr_k(t,m)
++      \quad\text{for each successful insertion on coordinate }k .
+ \]
+ Let \(K_r\) be the language with sole final state \(r\).
+ For any syntactic group morphism \(\sigma\) in \eqref{eq:trace},
+@@ -2342,12 +2376,12 @@
+ from \(1\) gives a product of generators with the same tuple
+ and group image, and every such product gives a path.
+ Limits add no pair in this finite product of monoids.
+-This proves \eqref{eq:trace}, including the case of a leaf.
++This proves \eqref{eq:trace}, including the initial problem.
+ \end{proof}
+ 
+ \begin{proof}[Proof of \Cref{thm:extended,thm:base}]
+-Use the tree with one edge of level \(j\) to a leaf, with all
+-idempotent sets allowed. Apply \Cref{thm:trace} with
++Add to the initial problem a set coordinate for that same
++problem at level \(j\) with bound zero. Apply \Cref{thm:trace} with
+ \(\theta=(\mu,\delta)\) of image \(N\), and let
+ \(\pi\colon N\to M\) be the first projection.
+ For each \((s,G)\) with \(K_{(s,G)}\ne\emptyset\), output
+@@ -2368,7 +2402,7 @@
+ Then \(\{\eps\}\) is \(\cG\)_separable only from \(\emptyset\).
+ Every word agrees with \(\eps\) on \(\cG\), so
+ \eqref{eq:groupcomparison} reduces to \eqref{eq:comparison}
+-by \Cref{lem:delete}.
++by \Cref{lem:threshold}.
+ 
+ \subsection{When reversal alone fails at level two}
+ 
