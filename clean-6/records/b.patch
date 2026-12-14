@@ -1,0 +1,193 @@
+--- a/main.tex
++++ b/main.tex
+@@ -317,20 +317,22 @@
+ (\Cref{lem:pol,sec:prof}). What does polynomial closure allow
+ us to add?
+ 
+-Suppose \(h\leq_{\cV}z\). Can we replace one copy of \(h\)
+-by \(z\) in a product, while preserving membership in
+-\(\cW=\pol(\cV)\)? A marked product containing \(h\)
+-may require a particular letter of \(h\). In a sufficiently
+-long power of \(h\), however, a factorization witnessing
+-membership in a fixed marked product leaves some interior
+-copy without a marked position. Replacing that copy requires
++Let \(\cW=\pol(\cV)\) for a quotienting lattice \(\cV\),
++and suppose \(h\leq_{\cV}z\). Can we replace a copy of \(h\)
++by \(z\) while preserving membership in a language of \(\cW\)?
++Consider a marked product, and represent \(h\) by a finite
++word in a monoid recognizing the product and the quotients of
++its factor languages. In a sufficiently long power of this word,
++a factorization witnessing membership in the product leaves
++some interior copy without a marked position. Replacing that copy requires
+ only preserving membership in a quotient of one factor language.
+ This is where we use \(h\leq_{\cV}z\) (\Cref{lem:insert}).
+ 
+ The length needed depends on the marked product. To deal with
+ all of them, take the limit \(h^\omega\) of the powers \(h^{n!}\).
+-It exists and is \emph{idempotent}, i.e., \(h^\omega h^\omega=h^\omega\),
+-by eventual periodicity in each finite monoid (\Cref{sec:prof}).
++In each finite monoid, \(s^{n!}\) eventually equals an
++\emph{idempotent} \(s^\omega\), i.e., \((s^\omega)^2=s^\omega\)
++(\Cref{sec:prof}). Thus \(h^\omega\) exists and is idempotent.
+ Suppose \(F\subseteq D(h)\) and \(F^2=F\). Then every nonempty
+ block of copies of \(h\) still gives \(F\) by multiplication.
+ Thus we can prescribe images in \(F\) independently on either
+@@ -686,7 +688,7 @@
+ product eventually equals that word, which has finitely many
+ factorizations into that many factors.
+ 
+-To apply insertion we need idempotent words. In a finite
++Insertion gives a set at an idempotent power. In a finite
+ monoid the powers of an element are eventually periodic.
+ Thus \(m^{n!}\) eventually equals the unique idempotent positive power
+ \(m^\omega\). Taking this limit coordinatewise gives the
+@@ -1023,10 +1025,11 @@
+ in \(l\).
+ If we use \(F\) at \(h\) for insertion, \eqref{eq:wordrule}
+ gives a set at \(h^\omega\). What value should accompany it?
+-Taking the same powers of the pair \((h,t)\) gives
+-\((l^\omega,F)\) at \(h^\omega\) when \(F^2=F\).
++For \(t=(l,F)\in Q(h)\) with \(F^2=F\), products and limits
++give \((l^\omega,F)\in[Q](h^\omega)\).
+ We therefore keep \(l^\omega\) with the enlarged set.
+ 
++\begin{samepage}
+ \begin{definition}\label{def:round}
+ Let \(S\) satisfy \eqref{eq:cuts} and \(\cW=\pol(\cV)\) for a
+ quotienting lattice \(\cV\). For every \(h,z\) and \(t=(l,F),m\)
+@@ -1040,6 +1043,7 @@
+ We say \(Q\) is \emph{stable under insertion} if \(B=Q\). At level \(i\) we write \(\Phi_i(Q,S)\)
+ for this round with \(\cV=\Pi_{i-1}[<]\).
+ \end{definition}
++\end{samepage}
+ 
+ The pairs supplied by insertion form a compact set. Indeed
+ \eqref{eq:insertion} defines a closed set of choices of
+@@ -1062,10 +1066,12 @@
+ \begin{equation}\label{eq:bound}
+             (l,F)\in Q(u)\quad\Longrightarrow\quad F\subseteq\suppW(u),
+ \end{equation}
+-then so does \(\Phi(Q,S)\). Indeed the proof of \Cref{prop:sound}
+-uses only multiplicativity, passage to limits and
+-\(\hat\mu(z)\in D(z)\) for the middle image. By \Cref{lem:support}
+-the same proof applies with \(\suppW\) and \(m\in S(z)\subseteq\suppW(z)\).
++then so does \(\Phi(Q,S)\). Apply the proof of \Cref{prop:sound}
++with \(\suppW\) in place of \(D\). We have products and limits
++by \Cref{lem:support}, and \(m\in S(z)\subseteq\suppW(z)\).
++As before, \(u\leq_{\cW}w\) implies \(\suppW(w)\subseteq\suppW(u)\)
++by transitivity. The empty product satisfies \eqref{eq:bound}
++since \(1\in S(\eps)\).
+ A bound of this kind on any other set coordinate is preserved
+ as well. If \(K\subseteq D(u)\) for the corresponding set of
+ values above \(u\), then \(K^{n!}\subseteq D(u^{n!})\), hence
+@@ -1479,10 +1485,11 @@
+ Apply a finite sequence of rounds, possibly empty. Each round
+ replaces the relation \(Q\) obtained so far by the result
+ \(\Phi_i(Q,S)\) of an insertion round at level \(i\).
+-We give the index \(i\), the set coordinate of \(Q\) to enlarge
+-and, for the other argument \(S\), its own sequence of rounds
+-starting from a morphism. Thus the instructions form a finite
+-tree. We name coordinates so that we can display them in any order.
++We give the index \(i>0\) and specify \(S\) by its own
++sequence of rounds starting from a morphism. If \(S\) has
++values in \(H\), we specify which coordinate of \(Q\) with
++values in \(2^H\) to enlarge. Thus the instructions form a
++finite tree. We name coordinates so that we can display them in any order.
+ 
+ Different sequences can give the same relation. Whenever we
+ compute with such a relation, the input includes the starting
+@@ -1707,10 +1714,18 @@
+ \(t\in Q(h)\), we can use \((t,D(h))\in C(h)\) in the copy,
+ since only the set being enlarged must be idempotent.
+ The new generator at \(h^\omega\) then comes with \(D(h)^\omega\).
+-This may be smaller than \(D(h^\omega)\). In \Cref{ex:cyclic},
+-for instance, \(D(a^4)^\omega=\{1\}\) whereas \(D(a^\omega)=M\).
+-We show below that multiplication by an old pair at \(h^\omega\)
+-recovers the whole set there. To obtain the greatest sets also
++This may be smaller than \(D(h^\omega)\).
++
++For instance, copy the first ordinary round of \Cref{ex:cyclic}
++with \(i=k=2\) and \(S=T=\Init(\mu)\). Using \(h=a^4\) and
++\(z=a\) gives \((1,\{1,g\},\{1\})\) at \(a^\omega\) in the
++copy, since \(D(a^4)=\{1\}\). Yet \(D(a^\omega)=M\).
++The old value \((1,\{1\})\) at \(a^\omega\) already comes with
++\(M\) in \(C\). Multiplying the two triples gives
++\((1,\{1,g\},M)\).
++
++We show that this multiplication recovers the greatest set
++at every new generator. To obtain the greatest sets also
+ at limits of products of generators, we then apply \(b\) rounds
+ on the new coordinate with second argument \(T\).
+ Thus for each old round replace \(C\) by
+@@ -1797,9 +1812,8 @@
+ \subsection{Witnesses for one round}
+ 
+ To compute \((\Phi_i(Q,S))[\hat{A^*}]\) after one more round
+-we need the new generators. For a value \(t=(l,F)\) with \(F^2=F\)
+-of the monoid of \(Q\) and a middle value \(m\) of the monoid
+-of \(S\), consider inserting \(m\) into \(F\).
++we need the new generators. Take \(t=(l,F)\) in the monoid
++of \(Q\), with \(F^2=F\), and \(m\) in that of \(S\).
+ For the class \(\Pi_{i-1}[<]\) used to form the marked products
+ at level~\(i\), we ask whether
+ \begin{equation}\label{eq:comparison}
+@@ -1876,6 +1890,7 @@
+ same erasure from the instructions for its second argument.
+ With no rounds we get the empty list.
+ 
++\begin{samepage}
+ From a list \(P\,(i,P')\) with prefix \(P\) and last round
+ \((i,P')\), allow the following moves.\nopagebreak
+ \begin{itemize}
+@@ -1883,6 +1898,7 @@
+ \item If \(i>1\), move to \(P'\) with any finite number of copies
+ of \((i-1,P)\) added anywhere in its outer list, possibly none.
+ \end{itemize}
++\end{samepage}
+ All lists already attached to rounds of \(P'\) stay unchanged.
+ These moves include every recursive call. Indeed, for a round
+ \(\Phi_i(Q,S)\), let \(P,P'\) be the lists for \(Q,S\), respectively.
+@@ -2261,8 +2277,7 @@
+ in \eqref{eq:insertion} satisfy \(h\equiv_{\cG}\eps\).
+ The inequality \(h\leq_{\cV_i}z\) then gives \(z\equiv_{\cG}\eps\)
+ as well. The conclusion still lies at \(h^\omega\).
+-This restriction can change the sets obtained in a round.
+-Why does it suffice for computing \(\cT\)?
++Do the restricted rounds still suffice for computing \(\cT\)?
+ 
+ The added condition on \(h\) is closed, so the generators
+ remain compact. In \Cref{lem:approx} include the condition in
+@@ -2278,8 +2293,8 @@
+ the greatest sets of \Cref{thm:word} and the relations required
+ by \eqref{eq:collect}.
+ 
+-For a round \(\Phi_i(Q,S)\), take \(t=(l,F)\) with \(F^2=F\)
+-in the monoid of \(Q\) and \(m\) in that of \(S\).
++For a round \(\Phi_i(Q,S)\), take \(t=(l,F)\) in the monoid
++of \(Q\), with \(F^2=F\), and \(m\) in that of \(S\).
+ The comparison giving \((l^\omega,F\cup F\{m\}F)\) is now
+ \begin{equation}\label{eq:groupcomparison}
+  \begin{gathered}
+@@ -2312,7 +2327,8 @@
+ \begin{theorem}\label{thm:trace}
+ Under the hypotheses of \Cref{thm:extended}, let \(R\) be given
+ by a starting morphism and rounds as in \Cref{sec:identities},
+-with \(\delta\) included as above. For every value \(r\)
++with the restriction on \(h\) and the coordinate \(\delta\)
++specified above. For every value \(r\)
+ we can compute a regular language \(K_r\) such that for each
+ syntactic morphism \(\sigma\) of a language in \(\cG\),
+ \begin{equation}\label{eq:trace}
+@@ -2352,9 +2368,9 @@
+ value \(m\) from \(S\), first require \(\delta_t\preceq \delta_m\). By \eqref{eq:identity}
+ this checks the comparison \(h\leq_{\cC}z\) in the base \(\cC\)
+ as soon as both words agree with
+-\(\eps\) on \(\cG\). It is essential to read these coordinates
+-from \(t,m\) before taking powers, since the representatives in the
+-regular languages need only preserve group images.
++\(\eps\) on \(\cG\). The comparison concerns \(h,z\), so we read
++\(\delta_t,\delta_m\) before taking powers. The representatives
++in the regular languages need preserve only group images.
+ 
+ \mypar{Level one}
+ Use \eqref{eq:emptyword} for \(t\) in \(Q\) and \(m\) in \(S\)

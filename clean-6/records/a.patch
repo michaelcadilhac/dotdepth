@@ -1,0 +1,866 @@
+--- a/main.tex
++++ b/main.tex
+@@ -80,20 +80,23 @@
+ consisting of its own image. Multiply sets when concatenating
+ words. A set obtained at every word of a convergent sequence
+ is also obtained at its limit.
+-At a word \(h\) with \(h^2=h\) we can also enlarge
+-any set \(F\) already obtained there for which \(F^2=F\).
+-Choose a word \(z\) such that \(h\) lies above \(z\) at the
+-preceding level. Insert its image \(m\) between elements of \(F\),
+-obtaining all products \(f_0 m f_1\cdots m f_k\) with \(k\geq 0\)
+-and \(f_r\in F\). The greatest set so obtained at a word consists
++Suppose we have obtained \(F\) at \(h\) with \(F^2=F\).
++If \(h\) lies above \(z\) at the preceding level, we obtain
++\(F\cup F\{m\}F\) at the limit \(h^\omega\) of the powers \(h^{n!}\),
++where \(m\) is the image of \(z\). This amounts to allowing
++one copy of \(h\) to be replaced by \(z\).
++Further insertions of the same image follow by multiplication
++since \(h^\omega h^\omega=h^\omega\).
++The greatest set so obtained at a word consists
+ of all images above it. We bound the number of rounds needed, making all
+ available insertions in parallel and closing under products
+ and limits in each round.
+-For a proposed insertion at an idempotent image \(s\), we ask
+-one level lower whether some word of image \(m\) has above it
+-a word of image \(s\) at which we obtained \(F\). We adjoin the pairs of
+-images and enlarged sets supplied by positive answers and close
+-under products. This reversal leads to a terminating recursion
++To decide whether to insert \(m\), we ask one level lower
++whether some word of image \(m\) has above it a word of image \(s\)
++at which we obtained \(F\). Each positive answer gives the pair
++\((s^\omega,F\cup F\{m\}F)\), where \(s^\omega\) is the eventual
++value of \(s^{n!}\). We close the resulting pairs under products.
++This reversal leads to a terminating recursion
+ on finite monoids.
+ \end{abstract}
+ 
+@@ -314,36 +317,31 @@
+ (\Cref{lem:pol,sec:prof}). What does polynomial closure allow
+ us to add?
+ 
+-Take an \emph{idempotent} word \(h\), that is, \(h^2=h\).
+-Besides \(\eps\), an example is the limit of \(a^{n!}\)
+-for a letter \(a\), since powers in a finite monoid are
+-eventually periodic (\Cref{sec:prof}).
+-For \(\cW=\pol(\cV)\) with \(\cV\) a quotienting lattice,
+-if \(h\leq_{\cV}z\), then \(h\leq_{\cW}hzh\).
+-The idea is to work with finite words representing \(h,z\)
+-in a monoid recognizing a given marked product and its factor languages.
+-Repeat the representative of \(h\) so often that in any
+-factorization witnessing membership, some interior copy
+-contains no marked position. Replacing that copy only requires
+-preserving membership in a quotient of one factor language.
++Suppose \(h\leq_{\cV}z\). Can we replace one copy of \(h\)
++by \(z\) in a product, while preserving membership in
++\(\cW=\pol(\cV)\)? A marked product containing \(h\)
++may require a particular letter of \(h\). In a sufficiently
++long power of \(h\), however, a factorization witnessing
++membership in a fixed marked product leaves some interior
++copy without a marked position. Replacing that copy requires
++only preserving membership in a quotient of one factor language.
+ This is where we use \(h\leq_{\cV}z\) (\Cref{lem:insert}).
+-Now if \(F\subseteq D(h)\), we can replace
+-the two outside copies of \(h\) independently by words above \(h\)
+-with any two prescribed images in \(F\). Writing \(m=\hat\mu(z)\),
+-this gives all of \(F\{m\}F\) above \(h\). Why stop at one
+-insertion? Since \(hh=h\), we can multiply the sets obtained at
+-\(h\) and still be at \(h\).
+ 
+-For \(F^2=F\), denote by \(F[\{m\}]\) the set of products obtained with any number of
+-insertions of this same middle value, including none. Thus
++The length needed depends on the marked product. To deal with
++all of them, take the limit \(h^\omega\) of the powers \(h^{n!}\).
++It exists and is \emph{idempotent}, i.e., \(h^\omega h^\omega=h^\omega\),
++by eventual periodicity in each finite monoid (\Cref{sec:prof}).
++Suppose \(F\subseteq D(h)\) and \(F^2=F\). Then every nonempty
++block of copies of \(h\) still gives \(F\) by multiplication.
++Thus we can prescribe images in \(F\) independently on either
++side of the copy we replace. With \(m=\hat\mu(z)\), keeping
++also the possibility of no replacement gives the set
+ \begin{equation}\label{eq:wordrule}
+- F[\{m\}]=F(\{m\}F)^*
+-         =F\cup F\{m\}F\cup F\{m\}F\{m\}F\cup\cdots .
++                         F\cup F\{m\}F
+ \end{equation}
+-Here \(X^*\) consists of all finite products of elements of \(X\),
+-including the neutral element. The new set is again idempotent.
+-Indeed multiplying two such products joins two adjacent copies
+-of \(F\), and each term \(F(\{m\}F)^k\) equals \(F\cdot F(\{m\}F)^k\).
++at \(h^\omega\) (\Cref{prop:sound}). This set need not itself
++be idempotent. Multiplying it by itself allows a second insertion
++at the same word, since \(h^\omega h^\omega=h^\omega\).
+ 
+ One last operation lets us pass from a sequence of words to its limit. We write
+ \(u_n\to u\) when the image of \(u_n\) under each finite
+@@ -363,9 +361,9 @@
+ \item If \(F\in P(u)\) and \(G\in P(v)\), then \(FG\in P(uv)\).
+ \item If \(u_n\to u\) and \(F\in P(u_n)\) for every \(n\),
+ then \(F\in P(u)\).
+-\item \emph{Stability under insertion.} If \(h^2=h\),
+-\(F^2=F\in P(h)\) and \(h\leq_{\cV}z\), then
+-\(F[\{\hat\mu(z)\}]\in\nobreak P(h)\).
++\item \emph{Stability under insertion.} If \(F^2=F\in P(h)\)
++and \(h\leq_{\cV}z\), then
++\(F\cup F\{\hat\mu(z)\}F\in P(h^\omega)\).
+ \end{itemize}
+ \end{definition}
+ \end{samepage}
+@@ -461,18 +459,14 @@
+ 
+ \mypar[]{How do we compute which pairs occur?}
+ At level \(i\), consider inserting \(m\) into
+-an idempotent set \(F\) at a word of idempotent image \(s\).
++an idempotent set \(F\) at a word of image \(s\).
+ After \(n\) rounds we seek a word \(h\) of image \(s\)
+ with \(F\in P_n(h)\), and a
+ middle word \(z\) of image \(m\) with \(h\leq_{\Pi_{i-1}[<]}z\),
+ where \(\Pi_{i-1}[<]\) is the class used to form the marked products
+-at level \(i\). We only need the enlargement at \emph{some}
+-word of image \(s\), so \(h\) need not itself be idempotent.
+-At an idempotent limit of powers of \(h\), still of image \(s\),
+-we need not use \(z\) itself as a middle word.
+-\Cref{lem:power} places \(z\) between two words with images
+-in \(F\) to obtain suitable middle words at the limit, one
+-for each product in \(F\{m\}F\).
++at level \(i\). Such witnesses give
++\((s^\omega,F\cup F\{m\}F)\) at \(h^\omega\). Thus we ask
++about the image \(s\) of \(h\) before taking its idempotent power.
+ When \(i>1\), taking complements gives \(z\leq_{\Sigma_{i-1}[<]}h\).
+ Above \(z\) we now seek the pair \((s,F)\) at one word \(h\).
+ Thus we need the values of a relation above a word, just as
+@@ -697,6 +691,8 @@
+ Thus \(m^{n!}\) eventually equals the unique idempotent positive power
+ \(m^\omega\). Taking this limit coordinatewise gives the
+ idempotent word \(u^\omega=\lim_n u^{n!}\) in \(\hat{A^*}\).
++The map \(u\mapsto u^\omega\) is continuous, since
++\(\hat\mu(u^\omega)=\hat\mu(u)^\omega\) for every finite morphism \(\mu\).
+ For a letter \(a\), the singleton \(\{a^\omega\}\) is closed
+ but cannot be recognizable. Indeed \(a^{n!}\to a^\omega\)
+ and no finite word in this sequence equals its limit, since
+@@ -827,13 +823,22 @@
+ Any subsequential limit lies above \(u\) and has image \(m\).
+ Thus \(F\subseteq D(u)\).
+ 
+-For \(h=h^2\) and \(h\leq_{\cV}z\), \Cref{lem:insert} gives
+-\(h\leq_{\cW}hzh\). Thus
++For insertion suppose \(F^2=F\subseteq D(h)\) and
++\(h\leq_{\cV}z\). Put \(u=h^\omega\). To single out one copy of
++\(h\), take a subsequence of \((h^{n!-1})_{n\geq 2}\)
++converging to \(v\). Then \(vh=hv=u\). By compatibility
++\(u=vh\leq_{\cV}vz\), so polynomial insertion at the idempotent
++\(u\) gives \(u\leq_{\cW}u(vz)u\).
++
++For every \(k>0\), \(F=F^k\subseteq D(h^k)\), hence
++\(F\subseteq D(u)\cap D(v)\) by passage to the limit.
++With \(m=\hat\mu(z)\), we obtain
+ \[
+- D(h)\{\hat\mu(z)\}D(h)\subseteq D(hzh)\subseteq D(h)
++ F\{m\}F=FF\{m\}F
++ \subseteq D(u)D(v)D(z)D(u)=D(u(vz)u)\subseteq D(u).
+ \]
+-by \eqref{eq:multiply} and transitivity. Iterating gives
+-\(F[\{\hat\mu(z)\}]\subseteq D(h)\) for \(F\subseteq D(h)\).
++The last inclusion follows by transitivity. Thus \(D(u)\)
++contains both parts of \eqref{eq:wordrule}.
+ \end{proof}
+ 
+ \begin{example}\label{ex:cyclic}
+@@ -845,12 +850,14 @@
+ At the limit \(h=a^\omega\) of \(a^{n!}\) we obtain only
+ \(\{1\}\) by taking the limit of the sets \(D(a^{n!})\).
+ 
+-Yet among languages in \(\Pi_1[<]\) only \(A^*\) contains \(h\).
+-Indeed the nonempty \(\Sigma_1[<]\) languages are the sets of
+-words of length at least \(k\) for \(k\geq 0\). Thus
+-\(h\leq_{\Pi_1[<]}a\), and insertion gives
++How do we obtain more images at \(a^\omega\)?
++The letter \(a\) is a scattered subword of \(a^4\), so
++\(a^4\leq_{\Pi_1[<]}a\). At \(a^4\) we have \(\{1\}\).
++Inserting \(g\) gives \(\{1,g\}\) at \((a^4)^\omega=a^\omega\),
++the equality following by eventual periodicity. Products at
++this same word now give
+ \[
+-                     \{1\}[\{g\}]=\{1,g,g^2,g^3\}=D(h).
++                \{1,g\}^3=\{1,g,g^2,g^3\}=D(a^\omega).
+ \]
+ In particular \(\mu^{-1}(1)\) cannot be separated from any
+ other preimage, although each of its finite words can.
+@@ -867,7 +874,7 @@
+ directly, and limits add no new pair since the monoid is
+ finite. Which pairs should we adjoin for the next round?
+ 
+-Fix \(s^2=s\) in \(M\), \(F^2=F\subseteq M\) and \(m\in M\).
++Fix \(s\in M\), \(F^2=F\subseteq M\) and \(m\in M\).
+ To insert \(m\) into \(F\) at a word of image \(s\), we ask
+ whether there are profinite words \(h,z\) with
+ \begin{equation}\label{eq:ordinarycomparison}
+@@ -876,10 +883,9 @@
+  \hat\mu(z)=m,\qquad h\leq_{\Pi_{i-1}[<]}z .
+  \end{gathered}
+ \end{equation}
+-We only need the enlarged set at some word of image \(s\).
+-As \(s^2=s\), replacing \(h\) by its idempotent power
+-preserves this image. We show in \Cref{lem:power} that
+-the enlarged set is then available at \(h^\omega\).
++These are exactly the premises of the word rule. The pair
++we adjoin is \((s^\omega,F\cup F\{m\}F)\), since the new set
++is obtained at \(h^\omega\).
+ For \(i=1\) the inequality \(h\leq_{\Pi_0[<]}z\) always holds.
+ We still need \(h,z\) with the prescribed images and
+ \(F\in P_n(h)\). For \(i>1\) the inequality says
+@@ -890,14 +896,14 @@
+ \(M=\{1,g,g^2,g^3\}\) of \Cref{ex:cyclic}, with \(\mu(a)=g\).
+ Take \(i=2\), \(z=a\) and \(F=\{1,g^2\}\).
+ Both \(a^4\) and \(a^\omega\) have image \(1\) and lie above
+-\(a\) in \(\Sigma_1[<]\). Yet \(F\in P_1(a^\omega)\) by insertion of \(a^2\),
++\(a\) in \(\Sigma_1[<]\). Yet \(F\in P_1(a^\omega)\) by inserting the image of \(a^2\) at \(a^4\),
+ whereas \(F\notin P_1(a^4)\) since \(D(a^4)=\{1\}\). Here \(F^2=F\) and the
+ proposed insertion of \(a\) enlarges this particular set,
+ \[
+-                  F\{g\}F=\{g,g^3\},\qquad F[\{g\}]=M.
++                  F\{g\}F=\{g,g^3\},\qquad F\cup F\{g\}F=M.
+ \]
+ The whole of \(M\) was already available at \(a^\omega\)
+-by inserting \(a\) into \(\{1\}\). The point is that the image \(1\)
++by cubing \(\{1,g\}\) as in \Cref{ex:cyclic}. The point is that the image \(1\)
+ alone does not tell us whether the chosen
+ word \(h\) satisfies \(F\in P_1(h)\). In general we must retain the relation
+ \[
+@@ -996,7 +1002,7 @@
+ the greatest member is exactly \Cref{thm:word}. Notice that
+ \eqref{eq:collect} does not require \((l,J)\) itself to occur.
+ 
+-To test insertion of \(m\) into \(F=F^2\) at image \(s=s^2\)
++To test insertion of \(m\) into \(F=F^2\) at image \(s\)
+ and level \(i>1\) in \eqref{eq:ordinarycomparison}, take
+ \[
+  R(z)=\{\hat\mu(z)\},\qquad
+@@ -1015,33 +1021,40 @@
+ Let \(Q\) be a relation with values in \(L\times 2^H\). To enlarge one
+ set coordinate write \(t=(l,F)\), grouping all other coordinates
+ in \(l\).
+-For \(t^2=t\) we extend \eqref{eq:wordrule} to a set \(J\subseteq H\)
+-of possible middle values by putting
+-\[
+- F[J]=F(JF)^*,\qquad t[J]=(l,F[J]).
+-\]
+-As \(F^2=F\), we have
+-\begin{equation}\label{eq:absorb}
+-                FF[J]=F[J]F=F[J]^2=F[J].
+-\end{equation}
+-Thus the enlarged value is idempotent and absorbs \(t\) on either side.
++If we use \(F\) at \(h\) for insertion, \eqref{eq:wordrule}
++gives a set at \(h^\omega\). What value should accompany it?
++Taking the same powers of the pair \((h,t)\) gives
++\((l^\omega,F)\) at \(h^\omega\) when \(F^2=F\).
++We therefore keep \(l^\omega\) with the enlarged set.
+ 
+ \begin{definition}\label{def:round}
+ Let \(S\) satisfy \eqref{eq:cuts} and \(\cW=\pol(\cV)\) for a
+-quotienting lattice \(\cV\). Insert \((h,t[\{m\}])\) if some word \(z\) satisfies
++quotienting lattice \(\cV\). For every \(h,z\) and \(t=(l,F),m\)
++satisfying
+ \begin{equation}\label{eq:insertion}
+- h^2=h,\quad t^2=t\in Q(h),\quad h\leq_{\cV}z,\quad
+- m\in S(z) .
++ t\in Q(h),\qquad F^2=F,\qquad h\leq_{\cV}z,\qquad m\in S(z),
+ \end{equation}
++insert the value \(r=(l^\omega,F\cup F\{m\}F)\) at \(h^\omega\).
+ Add all such pairs to \(Q\) to form \(B\). One round gives
+ the closed submonoid \(\Phi(Q,S)=[B]\) generated by \(B\).
+ We say \(Q\) is \emph{stable under insertion} if \(B=Q\). At level \(i\) we write \(\Phi_i(Q,S)\)
+ for this round with \(\cV=\Pi_{i-1}[<]\).
+ \end{definition}
+ 
+-The pairs supplied by insertion form a closed set. Indeed
+-\eqref{eq:insertion} is preserved under limits, so we can pass
+-to a convergent subsequence of witnesses \(z\) with \(t,m\) fixed.
++The pairs supplied by insertion form a compact set. Indeed
++\eqref{eq:insertion} defines a closed set of choices of
++\(h,z,t,m\), and the map taking them to \((h^\omega,r)\)
++is continuous by \Cref{sec:prof}.
++
++Write \(G=F\cup F\{m\}F\). Although \(r\) need not be idempotent,
++multiplication by the old value raised to its idempotent power
++leaves \(r\) unchanged. Indeed \(F^2=F\) gives
++\begin{equation}\label{eq:absorb}
++          FG=GF=G,\qquad t^\omega r=rt^\omega=r .
++\end{equation}
++If \(Q\) is a submonoid, then \(t^\omega\in Q(h^\omega)\) by
++products and limits. Thus only a strict enlargement of \(F\)
++can give a new pair.
+ 
+ To obtain a greatest member as in \Cref{def:collect} we must
+ avoid introducing values that do not occur above \(u\).
+@@ -1049,37 +1062,34 @@
+ \begin{equation}\label{eq:bound}
+             (l,F)\in Q(u)\quad\Longrightarrow\quad F\subseteq\suppW(u),
+ \end{equation}
+-then so does \(\Phi(Q,S)\). Indeed for \(h,z\) as in
+-\eqref{eq:insertion} we have \(h\leq_{\cW}hzh\) by \Cref{lem:insert}, so
+-\[
+-                \suppW(h)\{m\}\suppW(h)\subseteq\suppW(h)
+-\]
+-by \Cref{lem:support}. Iterate as in \Cref{prop:sound}.
+-Insertion leaves every other coordinate unchanged. Products and
+-limits preserve the inclusion by \Cref{lem:support}.
+-
+-Although one insertion uses just one middle value, in the same
+-round we can allow any number of different middle values, in any order.
++then so does \(\Phi(Q,S)\). Indeed the proof of \Cref{prop:sound}
++uses only multiplicativity, passage to limits and
++\(\hat\mu(z)\in D(z)\) for the middle image. By \Cref{lem:support}
++the same proof applies with \(\suppW\) and \(m\in S(z)\subseteq\suppW(z)\).
++A bound of this kind on any other set coordinate is preserved
++as well. If \(K\subseteq D(u)\) for the corresponding set of
++values above \(u\), then \(K^{n!}\subseteq D(u^{n!})\), hence
++\(K^\omega\subseteq D(u^\omega)\).
++
++Can we include the contributions of several middle values in a
++single set? The comparison must use the same \(h\) for all of
++them, but the word \(z\) may depend on the middle value.
+ 
+ \begin{lemma}[Simultaneous insertion]\label{lem:combine-values}
+-Let \(h^2=h\), \(t^2=t\in Q(h)\) and \(J\subseteq H\).
++Let \((l,F)\in Q(h)\) with \(F^2=F\), and let \(J\subseteq H\).
+ If for each \(m\in J\) there is a \(z\) with \(h\leq_{\cV}z\)
+-and \(m\in S(z)\), then \(t[J]\in\Phi(Q,S)(h)\).
++and \(m\in S(z)\), then for some \(G\)
++\[
++     (l^\omega,G)\in\Phi(Q,S)(h^\omega),\qquad F\cup FJF\subseteq G.
++\]
+ \end{lemma}
+ \begin{proof}
+-For \(J=\emptyset\) keep \(t=(l,F)\). Otherwise multiply
+-the \(t[\{m\}]\) for \(m\in J\) in any fixed order. At \(h\) this gives
+-\((l,G)\) with
+-\[
+-                 F\cup FJF\subseteq G\subseteq F[J].
+-\]
+-Indeed each factor contains \(F\) in its second coordinate,
+-so replacing all but one of them by \(F\) shows that \(G\)
+-contains the remaining one by \eqref{eq:absorb}. The other
+-inclusion follows from \(F[J]^2=F[J]\).
+-Thus for \(n>0\), \(G^n\) contains \(F(JF)^k\) for \(0\leq k\leq n\), by
+-\(F^2=F\). As \(H\) is finite, \(G^n=F[J]\) for all sufficiently
+-large \(n\). Take this power at \(h\), where \(h^n=h\) and \(l^n=l\) for \(n>0\).
++For \(J=\emptyset\) take the idempotent power of the old pair.
++Otherwise multiply the inserted pairs once each, in any order.
++The word \(h^\omega\) and the value \(l^\omega\) stay fixed.
++The product \(G\) of the sets \(F\cup F\{m\}F\) contains each
++factor, since we can choose \(F\) in all the other factors and
++apply \eqref{eq:absorb}.
+ \end{proof}
+ 
+ \section{From the generators to all words}\label{sec:forest}
+@@ -1152,11 +1162,13 @@
+ \]
+ Then \(0\leq d(F)\leq b\). For \(X,Y\in E\) we have
+ \((XFY)E\subseteq\{XZ\mid Z\in FE\}\), so \(d(XFY)\geq d(F)\).
+-For \(F^2=F\) and \(J\subseteq H\), the set \(G=F[J]\) satisfies
+-\(FG=GF=G^2=G\). Thus \(GE\subseteq FE\).
+-If \(F\in GE\), then \(GF=F\) by idempotence of \(G\),
+-forcing \(G=F\). As \(F\in FE\), this gives \(d(G)>d(F)\)
+-whenever \(F\subsetneq G\).
++For an insertion with \(F\subsetneq G=F\cup F\{m\}F\),
++\eqref{eq:absorb} gives \(FG=GF=G\), so \(GE\subseteq FE\).
++If equality held, left multiplication by \(G\) would permute
++the finite set \(FE\), since \(G(FE)=GE\). Yet the orbit of
++\(F\in FE\) begins with \(F\subsetneq GF=G\). As multiplication
++preserves inclusion, the orbit could never return to \(F\).
++Thus \(GE\subsetneq FE\) and \(d(G)>d(F)\).
+ 
+ We claim that \((u,l,F)\in Q_{i+1}\setminus Q_i\) implies
+ \(d(F)\geq i+1\). It suffices to check the insertions giving
+@@ -1185,12 +1197,12 @@
+ the morphism sending \(a\) to \(0\). With \(L\) trivial,
+ give each word \(u\) just one set, the singleton \(S(u)\).
+ This is stable, since
+-at each idempotent word the only possible middle value is
++at each word the only possible middle value is
+ its own image. Using the trivial morphism to identify words
+ gives every word both \(\{1\}\) and \(\{0\}\). Now at \(a^\omega\)
+ we can insert \(0\) into \(\{1\}\), but \(\{1,0\}\) is missing.
+ 
+-In general we need the \emph{same} idempotent word \(h\)
++In general we need the \emph{same} word \(h\)
+ to satisfy \(t\in Q(h)\) and to allow the middle value \(m\),
+ i.e., \(m\in S(z)\) for some \(z\) with \(h\leq_{\cV}z\).
+ How can we bring two witnesses together if we know only their
+@@ -1253,11 +1265,11 @@
+ \(m\in H\) of the relation \(S\), consider the closed sets
+ \[
+  \{u\mid t\in Q(u)\},\qquad
+- \{h\mid h^2=h,\ \exists z\in\hat{A^*}\quad
++ \{h\mid \exists z\in\hat{A^*}\quad
+              h\leq_{\cV}z,\ m\in S(z)\}.
+ \]
+ For the second set, pass to a convergent subsequence of
+-witnesses \(z\). All three conditions hold at the limit.
++witnesses \(z\). Both conditions hold at the limit.
+ 
+ \mypar{One refinement per strict increase}
+ Starting with \(\alpha_b=\alpha\), where \(b=|E|-1\) as in
+@@ -1273,15 +1285,16 @@
+ of the image of \(Q\) under \((u,t)\mapsto(\hat\alpha_i(u),t)\).
+ Refinement gives \(Q\subseteq R_0\subseteq\cdots\subseteq R_b\).
+ 
+-Every insertion from \(R_i\) at \(h\) lands in \(R_{i+1}\)
+-at \(h\) for \(i<b\). Indeed, let \(t=t^2\in R_i(h)\) and
+-let \(m\) be permitted at the idempotent word \(h\) by
+-\eqref{eq:insertion}. The preimage of \(\hat\alpha_i(h)\)
+-meets both sets for \(t,m\). By \Cref{lem:refine} there is
+-one idempotent word \(v\) with
+-\(\hat\alpha_{i+1}(v)=\hat\alpha_{i+1}(h)\),
+-\(t\in Q(v)\) and \(m\) permitted at \(v\). Hence \(t[\{m\}]\in Q(v)\)
+-by stability, giving \(t[\{m\}]\in R_{i+1}(h)\).
++For \(i<b\), suppose \((l,F)\in R_i(h)\) and
++\eqref{eq:insertion} permits the insertion of \(m\).
++The preimage of \(\hat\alpha_i(h)\) meets both sets for
++\(t=(l,F)\) and \(m\). By \Cref{lem:refine} there is one word
++\(v\) with \(t\in Q(v)\) permitting the same \(m\) and with
++\(\hat\alpha_{i+1}(v)=\hat\alpha_{i+1}(h)\).
++Stability gives the inserted value \(r\) in \(Q(v^\omega)\).
++Taking idempotent powers in the common image gives
++\(\hat\alpha_{i+1}(v^\omega)=\hat\alpha_{i+1}(h^\omega)\),
++so \(r\in R_{i+1}(h^\omega)\).
+ 
+ \mypar{Choosing a refinement}
+ For a set coordinate \(F\in E\), use
+@@ -1297,7 +1310,9 @@
+ with set coordinates \(F,G\). Since \(d(FG)\) is at least
+ both \(d(F)\) and \(d(G)\), we can multiply them in \(R_{d(FG)}\). An insertion strictly enlarging \(F\) to
+ \(G\) gives a member of \(R_{d(F)+1}\subseteq R_{d(G)}\).
+-Thus \(R\) is a stable submonoid.
++If \(G=F\), the conclusion already follows by powers and
++limits in the recognizable submonoid \(R\).
++Thus \(R\) is stable.
+ \end{proof}
+ 
+ \subsection{A single bound on a product of preimages}
+@@ -1389,14 +1404,14 @@
+ above it in the underlying lattice \(\cV\).
+ At the idempotent \(v_e\), stability thus allows simultaneous
+ insertion of \(D(v_e)\) by \Cref{lem:combine-values}.
+-This gives \((l,F[D(v_e)])\in Q(v_e)\), hence throughout \(P_e\).
++Since \(l^2=l\), this gives a set \(G\supseteq F\cup FD(v_e)F\)
++with \((l,G)\in Q(v_e)\), hence throughout \(P_e\).
+ For a word \(w_1 y w_2\) in the resulting product, with \(y\in P_e\)
+ between the two retained blocks, \eqref{eq:forest-bound} gives
+ \[
+  D(w_1 y w_2)=D(w_1)D(y)D(w_2)\subseteq FD(v_e)F.
+ \]
+-Adjacent blocks give \(FF=F\). Both bounds are contained in
+-\(F[D(v_e)]\).
++Adjacent blocks give \(FF=F\). In either case \(G\) is a bound.
+ 
+ \mypar{Bounding the length}
+ In the monoid \(E=2^H\) of bounds, put \(r=2^{3|E|}+1\).
+@@ -1467,15 +1482,12 @@
+ We give the index \(i\), the set coordinate of \(Q\) to enlarge
+ and, for the other argument \(S\), its own sequence of rounds
+ starting from a morphism. Thus the instructions form a finite
+-tree. Before each round we require \eqref{eq:bound} for the
+-set \(F\) to be enlarged, i.e., \(F\subseteq D^S_{\Sigma_i[<]}(u)\)
+-whenever \((l,F)\in Q(u)\). We name coordinates so that we can
+-display them in any order.
++tree. We name coordinates so that we can display them in any order.
+ 
+ Different sequences can give the same relation. Whenever we
+ compute with such a relation, the input includes the starting
+-morphism and all the instructions for the rounds. The inclusion
+-\eqref{eq:bound} is a hypothesis on this input. Until we come to the computation, we
++morphism and all the instructions for the rounds.
++Until we come to the computation, we
+ can equally well specify any \(\cW=\pol(\cV)\) at a round,
+ with \(\cV\) a quotienting lattice.
+ 
+@@ -1490,9 +1502,9 @@
+ \begin{equation}\label{eq:ordinary}
+              Q_n(u)=\{(\hat\mu(u),F)\mid F\in P_n(u)\}.
+ \end{equation}
+-Indeed the first coordinate is forced throughout by multiplication
+-and continuity. It is idempotent whenever the word is, so it imposes
+-no additional restriction on insertion. \Cref{prop:sound}
++Indeed an insertion at \(h^\omega\) gives first coordinate
++\(\hat\mu(h)^\omega=\hat\mu(h^\omega)\), and products and limits
++also preserve the first coordinate prescribed by the word. \Cref{prop:sound}
+ gives \eqref{eq:bound}.
+ 
+ \subsection{The factorization property after a round}
+@@ -1534,17 +1546,19 @@
+ Their limits give the assertion.
+ 
+ Consider a generator of \(R\). For a pair in \(Q\) the
+-factorization property holds by induction. For an insertion
+-\(r=t[\{m\}]\) with \(t=t^2\in Q(h)\) at an idempotent word
+-\(h\), we have \(tr=rt=r\) by \eqref{eq:absorb}. Compare the factorization
+-\(h=uv\) with \(h=hh\). If the cut is in the first copy, then
+-\(h=uz\) and \(v=zh\) for some \(z\). Split \(t=st'\) with
++factorization property holds by induction. Suppose instead we insert
++\(r\) at \(h^\omega\) using a value of \(Q(h)\). Write
++\(w=h^\omega\) and let \(t\) be the idempotent power of that
++old value. Then \(t\in Q(w)\) and \(tr=rt=r\) by
++\eqref{eq:absorb}. Compare the factorization
++\(w=uv\) with \(w=ww\). If the cut is in the first copy, then
++\(w=uz\) and \(v=zw\) for some \(z\). Split \(t=st'\) with
+ \(s\in Q(u),t'\in Q(z)\). Leave the insertion on the intact copy
+-of \(h\). This gives
++of \(w\). This gives
+ \[
+  r=tr=s(t'r),\qquad s\in R(u),\quad t'r\in R(v).
+ \]
+-If the cut is in the second copy, \(u=hz\) and \(h=zv\).
++If the cut is in the second copy, \(u=wz\) and \(w=zv\).
+ Split \(t=t's\) at \(z,v\) and use \(r=rt=(rt')s\).
+ 
+ For a nonempty product of generators, split the indicated factor
+@@ -1613,11 +1627,11 @@
+ \Cref{lem:support} and \(T(a)\subseteq D_{\cW}^T(a)\).
+ 
+ Each \(m\in I_0\) occurs at some \(z\) above \(\eps\) in
+-\(\cW\), hence also in \(\cV\subseteq\cW\). Thus
+-\Cref{lem:combine-values} at \(\eps\) gives
+-\((1,\{1\}[I_0])\). We have \(1\in T(\eps)\subseteq I_0\)
+-and \(I_0^2=I_0\) by \Cref{lem:support}, so
+-\(\{1\}[I_0]=I_0^*=I_0\).
++\(\cW\), hence also in \(\cV\subseteq\cW\). By
++\Cref{lem:combine-values} at \(\eps\), the product of the
++sets \(\{1,m\}\) for \(m\in I_0\) contains \(I_0\).
++It is also contained in \(I_0\), since \(1\in T(\eps)\subseteq I_0\)
++and \(I_0^2=I_0\) by \Cref{lem:support}. Thus we obtain \((1,I_0)\).
+ \end{proof}
+ 
+ Since \(I_0 T(\eps)=T(\eps)I_0=I_0\), substitution from
+@@ -1686,14 +1700,20 @@
+ Read the outer rounds of \(R\) from left to right. In a round
+ \(\Phi_i(Q,S)\), \(Q\) is the relation obtained so far in \(R\)
+ and \(S\) supplies the middle values. Suppose \(C\) already has
+-the required greatest sets for \(Q\). At an idempotent word
+-\(h\) we can keep \(D(h)\) when inserting on the old coordinate,
+-since \(D(h)^2=D(h)\). But a round also takes limits, where
+-\(D\) may grow, as in \Cref{ex:cyclic}. To recover the greatest
+-sets at these limits, copy the old round on \(C\) with \(S\)
+-unchanged, then apply another \(b\) rounds on the new coordinate
+-with second argument \(T\).
+-In other words replace \(C\) by
++the required greatest sets for \(Q\). We copy this round on
++\(C\), inserting on the old set coordinate with the same \(S\).
++
++What becomes of the new coordinate? If the old round uses
++\(t\in Q(h)\), we can use \((t,D(h))\in C(h)\) in the copy,
++since only the set being enlarged must be idempotent.
++The new generator at \(h^\omega\) then comes with \(D(h)^\omega\).
++This may be smaller than \(D(h^\omega)\). In \Cref{ex:cyclic},
++for instance, \(D(a^4)^\omega=\{1\}\) whereas \(D(a^\omega)=M\).
++We show below that multiplication by an old pair at \(h^\omega\)
++recovers the whole set there. To obtain the greatest sets also
++at limits of products of generators, we then apply \(b\) rounds
++on the new coordinate with second argument \(T\).
++Thus for each old round replace \(C\) by
+ \begin{equation}\label{eq:old}
+                      \Phi_k^b(\Phi_i(C,S),T).
+ \end{equation}
+@@ -1712,29 +1732,37 @@
+ supplied by insertion in this round, so \([B]=\Phi_i(Q,S)\).
+ Thus \(B\) is compact and contains the neutral element of \(Q\).
+ 
+-Every value of \(C\) at \(u\) projects to a value of \(Q\)
+-at \(u\). Thus the old coordinate to be enlarged in \(C\)
+-satisfies \eqref{eq:bound} for \(S\) at level \(i\). Moreover, each insertion in
+-the copied round projects to an insertion in \(B\), since
+-projection preserves idempotence and insertion changes only
+-the old set coordinate. Products and limits therefore project
+-into \([B]\). The copied insertion leaves the new set unchanged,
+-so it remains contained in \(D(u)\) at each \(u\), even after
+-products and limits by \Cref{lem:support}.
+-The last \(b\) rounds preserve both properties and give stability
+-on the new coordinate by \Cref{lem:bound}.
++First project away the new set coordinate. Each copied insertion
++projects to an insertion in \(B\), since projection commutes with
++taking idempotent powers and preserves the premises on the
++old coordinate. The last \(b\) rounds act on the new coordinate,
++so their insertions project to idempotent powers of pairs
++already in \([B]\). Products and limits also stay in \([B]\).
++Throughout, the new coordinate stays within \(D\) by the
++preservation of \eqref{eq:bound}, first under powering and then
++under insertion. The last \(b\) rounds give stability on this
++coordinate by \Cref{lem:bound}.
+ 
+ By \Cref{thm:parameter}, it suffices to obtain every value in
+ \(B\) at its word \(u\) paired with \(D(u)\).
+ For the pairs of \(Q\) this already holds in \(C\).
+-Suppose we insert \(m\) at \(h=h^2\) into \(t=t^2\in Q(h)\).
+-Put \(K=D(h)=D_{\cW}^T(h)\). By \Cref{lem:split,lem:support},
+-\(K^2=K\). Hence \((t,K)\in C(h)\) is idempotent.
+-The same middle word and value give the insertion
++Let \(r\) be inserted at \(u=h^\omega\) using \(t\in Q(h)\).
++Copying with \((t,D(h))\) gives
++\((r,D(h)^\omega)\in\Phi_i(C,S)(u)\).
++We also have \(t^\omega\in Q(u)\), hence
++\((t^\omega,D(u))\in C(u)\).
++
++Why does multiplying these pairs recover \(D(u)\)?
++Choose \(n>0\) with \(D(h)^n=D(h)^\omega\).
++As in \Cref{prop:sound}, write \(u=hv=vh\) by taking a
++limit of powers \(h^{j!-1}\). Thus \(u=u^n=h^nv^n\), so
++\(D(u)=D(h)^\omega D(v)^n\). By idempotence of its first
++factor, \(D(h)^\omega D(u)=D(u)\).
++Since \(rt^\omega=r\) by \eqref{eq:absorb}, multiplication
++at \(u^2=u\) gives
+ \[
+-                    (t[\{m\}],K)\in\Phi_i(C,S)(h).
++         (r,D(h)^\omega)(t^\omega,D(u))=(r,D(u)).
+ \]
+-This gives the required pair for each new generator.
+ Even when \(i=k\) and \(S=T\), this insertion acts on the
+ old set coordinate and the following \(b\) rounds act on the
+ new one. The result follows by induction on the number of
+@@ -1754,8 +1782,8 @@
+ levels of the logical hierarchy \eqref{eq:hierarchy}.
+ 
+ \begin{theorem}\label{thm:occ}
+-Given a starting morphism and rounds satisfying \eqref{eq:bound}
+-before each round as in \Cref{sec:identities}, we can compute \(R[\hat{A^*}]\)
++Given a starting morphism and a finite sequence of rounds
++as in \Cref{sec:identities}, we can compute \(R[\hat{A^*}]\)
+ for the resulting relation \(R\).
+ \end{theorem}
+ 
+@@ -1769,7 +1797,7 @@
+ \subsection{Witnesses for one round}
+ 
+ To compute \((\Phi_i(Q,S))[\hat{A^*}]\) after one more round
+-we need the new generators. For an idempotent value \(t=(l,F)\)
++we need the new generators. For a value \(t=(l,F)\) with \(F^2=F\)
+ of the monoid of \(Q\) and a middle value \(m\) of the monoid
+ of \(S\), consider inserting \(m\) into \(F\).
+ For the class \(\Pi_{i-1}[<]\) used to form the marked products
+@@ -1780,60 +1808,24 @@
+ \end{equation}
+ For the ordinary rounds of \eqref{eq:ordinary}, \(t\) records
+ the image of \(h\) and a set \(F\) obtained there by round~\(n\).
+-We recover \eqref{eq:ordinarycomparison}. An insertion in
+-\eqref{eq:insertion} requires \(h^2=h\). Why can we drop that requirement when
+-asking only whether a value occurs?
+-
+-\begin{lemma}\label{lem:power}
+-Let \(\cV\) be a quotienting lattice, \(\cW=\pol(\cV)\)
+-and let \(S\) satisfy \eqref{eq:cuts}.
+-Suppose \(Q\) is a closed submonoid satisfying \eqref{eq:bound}
+-for \(S,\cW\). If
+-\(t=t^2\in Q(h)\), \(h\leq_{\cV}z\) and \(m\in S(z)\),
+-then \(t[\{m\}]\in\Phi(Q,S)(h^\omega)\).
+-\end{lemma}
+-\begin{proof}
+-Write \(t=(l,F)\) and let \(u=h^\omega\) be the idempotent
+-power of \(h\). To use \(h\leq_{\cV}z\)
+-we want a copy of \(h\) inside \(u\). Take a subsequence of
+-\((h^{n!-1})_{n\geq 2}\) converging to \(v\). Then \(vh=u\),
+-so \(vhu=u^2=u\).
+-Since \(t^2=t\), all positive powers of \(h\) have \(t\) as a
+-value of \(Q\). Passing to limits gives \(t\in Q(v)\cap Q(u)\).
+-To obtain the same enlargement at \(u\), it suffices to
+-realize the values of \(J=F\{m\}F\) above \(u\) in \(\cV\).
+-Indeed \(F[J]=F[\{m\}]\), since \(F^2=F\) gives
+-\(F(JF)^n=F(F\{m\}FF)^n=F(\{m\}F)^n\) for all \(n\geq 0\).
+-
+-By \eqref{eq:bound},
+-\(F\subseteq\suppW(v)\cap\suppW(u)\). Thus for \(f,g\in F\) we can
+-choose \(x,y\) with
+-\[
+- v\leq_{\cW}x,\qquad u\leq_{\cW}y,\qquad
+- f\in S(x),\quad g\in S(y).
+-\]
+-Since \(\cV\subseteq\cW\) and \(h\leq_{\cV}z\),
+-\[
+-                  u=vhu\leq_{\cV}xzy,
+-                  \qquad fmg\in S(xzy).
+-\]
+-Thus each value in \(J\) has a suitable middle word at \(u\).
+-By \Cref{lem:combine-values} the round therefore gives
+-\(t[J]=t[\{m\}]\) at \(u\).
+-\end{proof}
++Thus we recover \eqref{eq:ordinarycomparison}.
+ 
+ \begin{lemma}\label{lem:table}
+ For a round \(\Phi_i(Q,S)\) as in \Cref{sec:identities},
+-start with \(Q[\hat{A^*}]\). For each idempotent \(t\) and
+-each \(m\) adjoin \(t[\{m\}]\) if
+-\eqref{eq:comparison} holds. The submonoid generated by these
++start with \(Q[\hat{A^*}]\). For each \(t=(l,F)\) with \(F^2=F\)
++and each \(m\), adjoin
++\[
++                     (l^\omega,F\cup F\{m\}F)
++\]
++if \eqref{eq:comparison} holds. The submonoid generated by these
+ old and new values is \((\Phi_i(Q,S))[\hat{A^*}]\).
+ \end{lemma}
+ \begin{proof}
+-Each added value occurs by \Cref{lem:power}, and products of
+-values that occur also occur. Conversely each actual insertion
+-gives a positive answer to \eqref{eq:comparison}. Thus we have
+-included the values of all generators. Limits add no finite value.
++The comparison asks exactly for the witnesses of
++\eqref{eq:insertion}. Each positive answer gives the displayed
++value at \(h^\omega\), and every new generator arises this way.
++Products of values lift to products of pairs, and limits add
++no finite value.
+ \end{proof}
+ 
+ \mypar{Level one}
+@@ -1979,8 +1971,12 @@
+ At level one the inequality in \eqref{eq:comparison} always holds
+ for any two words. At \(\eps\) we start with
+ \(\{1\}\). The letters have images \(a,b\), so we may
+-insert both at \(\eps\) in one round by \Cref{lem:combine-values}.
+-This gives \(\{1\}[\{a,b\}]=M\) since \(a,b\) generate the monoid.
++insert each at \(\eps\) in one round. Products in the same
++round give
++\[
++               (\{1,a\}\{1,b\})^2=\{1,a,b,ab\}^2=M,
++\]
++since the square adds \(ba,aba,bab\) and \(0=aa\).
+ Multiplying with the starting
+ singletons for the letters of \(aa\), we obtain at \(aa\)
+ \[
+@@ -2198,10 +2194,11 @@
+ For every \(j>0\), separation and membership are decidable for \(\cP_j\).
+ \end{theorem}
+ 
+-Why should separation of the empty word suffice? To obtain a
+-necessary condition we return to the insertion rule
+-\eqref{eq:insertion}, which applies at an idempotent word. Under morphisms into finite groups
+-all idempotents have the same image as \(\eps\), since the only
++Why should separation of the empty word suffice? In proving
++that insertion gives all the required images, we used insertions
++at \(\eps\) and at the idempotent words in the factorization
++forest argument. Under morphisms into finite groups all
++idempotents have the same image as \(\eps\), since the only
+ idempotent of a group is its neutral element.
+ 
+ Write \(u\equiv_{\cG}v\) when \(u,v\) agree on every language in
+@@ -2224,9 +2221,10 @@
+ containing \(\cG\), each inequality in these classes implies
+ agreement on \(\cG\).
+ 
+-Thus the extra inequality in \Cref{lem:jump} need only
+-be decided on words agreeing with \(\eps\) on \(\cG\) when
+-we check an insertion. For the rest of this section we allow
++We shall therefore restrict the words used for insertion
++so that the comparison in the base need only be decided on
++words agreeing with \(\eps\) on \(\cG\).
++For the rest of this section we allow
+ any quotienting lattice \(\cC\supseteq\cG\), with a given finite morphism
+ \(\delta\) and a decidable relation \(\preceq\) on its image such that
+ \begin{equation}\label{eq:identity}
+@@ -2258,25 +2256,37 @@
+ 
+ \subsection{Which values occur at words agreeing with the empty word?}
+ 
+-To apply \eqref{eq:identity}, we restrict the witnesses
+-in \eqref{eq:comparison}. For an
+-insertion round \(\Phi_i(Q,S)\), let \(Q\) be the relation before
+-this round and \(S\) the relation supplying middle values.
+-Take an idempotent value
+-\(t=(l,F)\) in the monoid of \(Q\) and a middle value \(m\)
+-in that of \(S\).
+-We ask whether
++For the rest of the construction, in the word rule and in
++\emph{every} round, require in addition that the word \(h\)
++in \eqref{eq:insertion} satisfy \(h\equiv_{\cG}\eps\).
++The inequality \(h\leq_{\cV_i}z\) then gives \(z\equiv_{\cG}\eps\)
++as well. The conclusion still lies at \(h^\omega\).
++This restriction can change the sets obtained in a round.
++Why does it suffice for computing \(\cT\)?
++
++The added condition on \(h\) is closed, so the generators
++remain compact. In \Cref{lem:approx} include the condition in
++the closed set of words permitting the middle value \(m\).
++The common word given by \Cref{lem:refine} then satisfies it.
++The proof of \Cref{lem:bound} still applies, and stability
++now refers to these restricted insertions.
++Every insertion needed in the forest proof of \Cref{thm:parameter}
++and at \(\eps\) in \Cref{lem:letter-support} uses an idempotent
++\(h\), hence is allowed. The proof of \Cref{lem:split} uses only
++the form of the output. In \Cref{prop:rewrite} we copy each
++insertion with the very same \(h,z\). Thus we still obtain
++the greatest sets of \Cref{thm:word} and the relations required
++by \eqref{eq:collect}.
++
++For a round \(\Phi_i(Q,S)\), take \(t=(l,F)\) with \(F^2=F\)
++in the monoid of \(Q\) and \(m\) in that of \(S\).
++The comparison giving \((l^\omega,F\cup F\{m\}F)\) is now
+ \begin{equation}\label{eq:groupcomparison}
+  \begin{gathered}
+  \exists h,z\in \hat{A^*}\qquad t\in Q(h),\quad m\in S(z),\\
+  \eps\equiv_{\cG}h\equiv_{\cG}z,\qquad h\leq_{\cV_i}z .
+  \end{gathered}
+ \end{equation}
+-Every actual insertion qualifies, since \(h^2=h\) gives
+-\(h\equiv_{\cG}\eps\) and the inequality gives
+-\(h\equiv_{\cG}z\). Conversely, a positive answer gives the
+-enlarged value at \(h^\omega\) by \Cref{lem:power}.
+-
+ We now have to detect occurrences at words agreeing with
+ \(\eps\) on \(\cG\). Knowing only whether each factor has
+ group image \(1\) need not tell us this for the product.
+@@ -2292,8 +2302,10 @@
+ \(\delta\) as a coordinate outside all sets. Thus the value monoid projects onto
+ \(\im\delta\) and this projection of the starting morphism is
+ \(\delta\). Write \(\delta_t\) for this coordinate of \(t\).
+-Insertions leave it unchanged, so products and limits give
+-\(\delta_t=\hat\delta(h)\) whenever \(t\in Q(h)\).
++Whenever \(t\in Q(h)\) we have \(\delta_t=\hat\delta(h)\).
++Indeed insertion raises this coordinate to
++\(\delta_t^\omega=\hat\delta(h^\omega)\), and products and
++limits preserve the equality.
+ The construction in \Cref{prop:rewrite} keeps the
+ \(\delta\)_image of the first word outside the new set.
+ 
+@@ -2336,12 +2348,12 @@
+ 
+ We decide \eqref{eq:groupcomparison},
+ assuming the languages of \Cref{thm:trace} are available in
+-each call. For an idempotent value \(t\) in \(Q\) and a middle
++each call. For \(t=(l,F)\) with \(F^2=F\) in \(Q\) and a middle
+ value \(m\) from \(S\), first require \(\delta_t\preceq \delta_m\). By \eqref{eq:identity}
+ this checks the comparison \(h\leq_{\cC}z\) in the base \(\cC\)
+ as soon as both words agree with
+ \(\eps\) on \(\cG\). It is essential to read these coordinates
+-from the values \(t,m\), since the representatives in the
++from \(t,m\) before taking powers, since the representatives in the
+ regular languages need only preserve group images.
+ 
+ \mypar{Level one}
+@@ -2381,11 +2393,10 @@
+ as states, with initial state \(1\) and sole accepting state \(r\). For a starting morphism \(\alpha\) include
+ \(s\xrightarrow{a}s\alpha(a)\) for each letter \(a\) and \(s\in L\).
+ For a round \(\Phi_i(Q,S)\) keep the previous transitions.
+-For each idempotent \(t\) and middle value \(m\) satisfying
+-\eqref{eq:groupcomparison}, multiply by the enlarged value
+-\(t[\{m\}]\) via the transition
++For each \(t=(l,F)\) with \(F^2=F\) and each \(m\) satisfying
++\eqref{eq:groupcomparison}, add the transitions
+ \[
+-                     s\xrightarrow{\eps}s\,t[\{m\}]
++          s\xrightarrow{\eps} s\,(l^\omega,F\cup F\{m\}F)
+                      \qquad(s\in L).
+ \]
+ The recursive answers decide which transitions to add by the
+@@ -2397,10 +2408,10 @@
+ \((\hat\alpha(u),\hat\sigma(u))\) for profinite words \(u\),
+ since taking limits adds no finite pair.
+ For a new transition take witnesses \(h,z\) in
+-\eqref{eq:groupcomparison}. Then \Cref{lem:power} realizes \(t[\{m\}]\)
+-at \(h^\omega\), with group image \(1\), just as for its label
+-\(\eps\). Conversely each actual insertion qualifies and takes
+-place at an idempotent, also of group image \(1\). Thus the new
++\eqref{eq:groupcomparison}. The insertion gives the multiplier
++\((l^\omega,F\cup F\{m\}F)\) at \(h^\omega\), of group image \(1\)
++just as for the label \(\eps\). Conversely every insertion in
++the restricted round supplies such a transition. Thus the new
+ paths give exactly the products of the old pairs and the new
+ values paired with \(1\). These are all the pairs for the new
+ relation, since again limits add no finite pair.

@@ -1,0 +1,108 @@
+--- a/main.tex
++++ b/main.tex
+@@ -401,7 +401,9 @@
+ can decrease under multiplication. Instead we count its distinct
+ right products \(FY\), with \(Y\subseteq M\). Their number never
+ increases under multiplication and drops at every strict enlargement
+-by insertion. This gives a uniform bound on the number of rounds.
++by insertion. Each new round giving any new pairs must use an
++insertion whose premise first became available in the preceding
++round. This bounds the number of rounds (\Cref{lem:bound}).
+ 
+ \mypar[]{Why do the rules suffice?}
+ For finite words it suffices to obtain \(D(\eps)\) and
+@@ -442,11 +444,19 @@
+ 
+ Simon's factorization forest theorem for \(\beta\) decomposes
+ each finite word into products in a tree of bounded height.
++At each node we seek a product of \(\beta\)_preimages containing
++its word, with one bound as above. For the leaves we may take
++\(\beta\) fine enough to distinguish each letter and \(\eps\)
++from every other word, since their singletons are regular.
++At a binary node concatenate the products of preimages
++and multiply their bounds.
++
+ At a node with more than two factors, all have the same
+-idempotent image. Suppose each factor \(w\) already has a bound
+-on \(D(w)\). Among sufficiently many factors we can find
+-two short disjoint blocks for which the products of these sets
+-are the same idempotent \(F\). The word \(y\) between the blocks,
++idempotent image. Suppose two disjoint blocks of factors
++have the same idempotent product \(F\) of their bounds.
++Multiplication gives \(F\) at the first block, hence also at
++the word \(h\) chosen for the common image.
++The word \(y\) between the blocks,
+ if they are not adjacent, still has the common image. Thus
+ \(D(y)\subseteq D(h)\). By multiplicativity, for the entire
+ word \(w\) from the start of the first block to the end of the
+@@ -458,10 +468,23 @@
+ round, a member of the enlarged family containing
+ \(F\cup FD(h)F\) (\Cref{lem:combine-values}).
+ 
+-In \Cref{sec:forest} we use this insertion to replace arbitrarily
+-many intervening factors by a single preimage. The resulting
+-products of boundedly many preimages give the desired finite
+-cover, since each product is closed under limits.
++We may therefore replace any nonempty product of factors
++between these blocks by the whole preimage of the common image.
++How many factors must we retain? By the forest theorem applied
++to the monoid of subsets of \(M\), for some \(r\) any \(r\)
++consecutive factors contain a block whose bounds have idempotent
++product (\Cref{sec:forest}). Choose such a block among the first
++\(r\) factors and keep everything through it. If a later disjoint
++block of length at most \(r\) has the same product \(F\), keep the
++last such block and make the replacement between the two.
++
++Continue after the last block kept. No block of length at most
++\(r\) in the remaining suffix has product of bounds \(F\). Each step thus
++uses a different \(F\), keeps at most \(2r\) factors and adds at
++most one preimage. When fewer than \(r\) factors remain, keep them all.
++The bounded tree height now bounds the number of preimages in
++each product. Only finitely many such products are possible,
++all closed under limits, giving the desired cover.
+ 
+ \mypar[]{How do we compute which pairs occur?}
+ At level \(i\), consider inserting \(m\) into
+@@ -904,7 +927,7 @@
+ Both \(a^4\) and \(a^\omega\) have image \(1\) and lie above
+ \(a\) in \(\Sigma_1[<]\). Yet \(F\in P_1(a^\omega)\) by inserting the image of \(a^2\) at \(a^4\),
+ whereas \(F\notin P_1(a^4)\) since \(D(a^4)=\{1\}\). Here \(F^2=F\) and the
+-proposed insertion of \(a\) enlarges this particular set,
++proposed insertion of \(g=\mu(a)\) enlarges this particular set,
+ \[
+                   F\{g\}F=\{g,g^3\},\qquad F\cup F\{g\}F=M.
+ \]
+@@ -1199,8 +1222,8 @@
+ \subsection{Finite approximation}
+ 
+ The number of rounds is now bounded, but each round still
+-acts at every profinite word. Why can we not simply give
+-every word all the values occurring at words of the same finite image? This may destroy stability.
++acts at every profinite word. Why not give each word all the
++values of words with the same finite image? This may destroy stability.
+ For instance, let \(\cV\) consist of all regular languages,
+ so that \(\leq_{\cV}\) is equality. Take \(A=\{a\}\),
+ \(H=\{1,0\}\) with \(0\) absorbing and \(S\) the graph of
+@@ -1870,9 +1893,8 @@
+ The recursive call keeps the rounds of \(S\). Where does it
+ add new ones? Suppose \(i=3\) and \(S\) is given by one
+ round \(Y\) starting from a morphism \(\alpha\).
+-Denote a level-two round with second argument \(Q\) by \(X\)
+-and let \(r=2^{|L_Q|}-1\), where \(L_Q\) is the value monoid
+-of \(Q\). Reading from left to right, \Cref{prop:rewrite} gives
++Write \(X\) for a level-two round with second argument \(Q\).
++For the value monoid \(L_Q\) of~\(Q\), put \(r=2^{|L_Q|}-1\). Reading from left to right, \Cref{prop:rewrite} gives
+ for \(C\) the list below, where \(\alpha_Q\) adjoins the singleton
+ image under the starting morphism of \(Q\) to \(\alpha\).
+ \[
+@@ -2368,8 +2390,8 @@
+ 
+ We decide \eqref{eq:groupcomparison},
+ assuming the languages of \Cref{thm:trace} are available in
+-each call. For \(t=(l,F)\) with \(F^2=F\) in \(Q\) and a middle
+-value \(m\) from \(S\), first require \(\delta_t\preceq \delta_m\). By \eqref{eq:identity}
++each call. Take \(t=(l,F)\) in the value monoid of \(Q\),
++with \(F^2=F\), and \(m\) in that of \(S\). First require \(\delta_t\preceq \delta_m\). By \eqref{eq:identity}
+ this checks the comparison \(h\leq_{\cC}z\) in the base \(\cC\)
+ as soon as both words agree with
+ \(\eps\) on \(\cG\). We compare \(h,z\), so we read \(\delta_t,\delta_m\)

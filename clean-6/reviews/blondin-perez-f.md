@@ -1,0 +1,13 @@
+# Joint Blondin–Pérez verification of clean-6 F
+
+**I retain A for precision and economy.** I prefer F to D for the overview. No blocking objection. I compared the E and F patches with the frozen D and F sources, checked the affected proofs and inspected the relevant rendered pages. This is a local follow-up to the earlier readings. The SHA-256 prefixes for F are 4dab6801c35d for the source and ed93eb652bda for the full PDF.
+
+* **p. 6, lines 396–406.** The premise is correctly dated at its word, including stage zero. If it had been available there earlier, the same middle word could already have given the same conclusion. Lemma 17 explains why closing under products and limits preserves the bound on new values.
+* **pp. 6–7, lines 428–487.** The extra space earns its keep. The reader now knows what each node must supply, how \(F\) reaches \(h\) via their common coarser image, and why the number of preimages stays bounded. In the ordinary case one may refine \(\beta\) further to isolate the letters and \(\varepsilon\). A finer idempotent image maps to an idempotent image, so the old choice of \(h\) still works. The last disjoint occurrence of length at most \(r\) excludes that product of bounds from future choices, even when the two blocks were adjacent. The argument correctly counts at most \(2r\) retained factors and at most one added preimage per step.
+* **Optional wording, lines 471–72.** To distinguish a word from the set covering it, write “If factors intervene, replace the product of their preimages by the whole preimage of the common image.” Section 4.3 already makes this precise. No extra case or example is needed.
+* **p. 12, lines 924–33 and pp. 29–30, lines 2391–99.** The two types are now clear. The word \(a\) supplies the value \(g=\mu(a)\), and \(F\{g\}F=\{g,g^3\}\). In the group calculation \(t\) and \(m\) range over their respective value monoids. The occurrence test still has to find witnesses for them. Only \(F\) is tested for idempotence and the comparison uses the original \(\delta\) coordinates.
+* **pp. 16 and 24.** The shorter question about finite images preserves the failure example. Example 27 now fits entirely on p. 24, with the correct \(2r+1\) count. In both editions Definition 14 remains intact on p. 14 and the two moves stay with their introduction on p. 24.
+
+**G, local check.** Lines 471–72 now specify that the replacement acts on a product of preimages only when factors intervene, exactly as in Section 4.3. I retain A for precision and economy.
+
+**H, local check.** On the rendered p. 5, the reminder that \(D(h)\) consists of the images above \(h\) preserves both hypotheses \(F^2=F\) and \(F\subseteq D(h)\), with the conclusion still at \(h^\omega\). I retain A for precision and economy.
