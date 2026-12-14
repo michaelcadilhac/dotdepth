@@ -1,0 +1,181 @@
+--- build/b/main.tex
++++ build/c/main.tex
+@@ -91,7 +91,9 @@
+ putting each idempotent \(e\) below \(eme\) if the preceding
+ preorder puts \(m\) below \(e\). We take the images above
+ a single refined image before projecting back to the original
+-monoid. We prove that the bounds eventually agree.
++monoid. We enumerate the morphisms into finite monoids. At
++each step we refine by the next morphism and allow one more
++level of nesting in the sets. We prove that the bounds eventually agree.
+ \end{abstract}
+ 
+ \clearpage
+@@ -403,16 +405,17 @@
+ Suppose we want to insert \(m\) into \(E\) obtained at \(h\).
+ We need a profinite word \(z\) of image \(m\) with
+ \(h\leq_{\Pi_{j-1}[<]}z\), i.e., \(z\leq_{\Sigma_{j-1}[<]}h\).
+-We have reversed the comparison. Write \(s=\hat\mu(h)\).
+-To keep both witnesses together, we seek
++For \(j=1\) the comparison is automatic. For \(j>1\) we have
++reversed the comparison. Write \(s=\hat\mu(h)\).
++Showing only the coordinates we need, we seek
+ \[
+          (m,F)\qquad\text{with}\qquad (s,E)\in F,
+ \]
+-where \(F\) consists of pairs obtainable above the same \(z\)
+-at level \(j-1\). We multiply the members of \(F\) in
+-\(M\times 2^M\) coordinatewise. At the next reversal we keep
+-sets of such pairs. Repeating this step gives tuples consisting
+-of an image and sets of earlier tuples.
++where \(F\) is a set of pairs obtainable above the same \(z\)
++at level \(j-1\). These pairs belong to \(M\times 2^M\)
++with coordinatewise multiplication. At the next reversal we
++keep sets of tuples such as \((m,F)\). Thus at each step we
++adjoin sets of earlier tuples.
+ 
+ Each reversal lowers the level of the comparison, but obtaining
+ \(E\) may again require insertions at level \(j\). How far must
+@@ -446,11 +449,13 @@
+ Thus once we enlarge \(E\) by insertion we can never return to
+ its count. We can therefore obtain \(E\) at \(h\) without using
+ any such insertion from \(E\).
+-To check the comparison we need one more set, at a lower level.
+-If the new comparison is missing too, we can follow the
+-failure one step further. In the example above we keep the rules
+-for obtaining \(m\) and add a set at the lower level to contain
+-\((s,E)\). We shall see why this cannot go on indefinitely.
++For \(j>1\), return to the comparison above. At \(z\) we can
++keep \(m\) and obtain in one set \(F\)
++all the pairs still available above \(z\), including \((s,E)\).
++\Cref{thm:add} proves this even when \(m\) is itself a tuple.
++If the insertion output is missing at every depth, the tuple
++containing \(m\) and \(F\) must also be missing at every depth. We shall see
++in \Cref{sec:reversals} why we cannot repeat this step indefinitely.
+ 
+ \mypar[]{Why can we obtain the whole set at one profinite word?}
+ For a word \(w\), obtaining \(D(w)\) by the rules of \Cref{def:word}
+@@ -1175,11 +1180,16 @@
+ 
+ \subsection{The stopping rule}
+ 
+-Algorithm~\ref{alg:compute} stops as soon as the two bounds
+-agree. To obtain the refinement \(\alpha_N\) at depth \(N\),
+-enumerate finite monoids by their multiplication tables and,
+-for each, all assignments of images to letters.
+-
++We increase the depth and refine the morphism together.
++Enumerate finite monoids by their multiplication tables and,
++for each, all assignments of images to letters. At depth \(N\)
++join the first \(N\) morphisms to \(\mu\) to obtain \(\alpha_N\).
++By \Cref{lem:upper,lem:lower-sound},
++\[
++                     L_N\subseteq\cT\subseteq B_{\alpha_N}.
++\]
++Algorithm~\ref{alg:compute} stops as soon as the two bounds agree.
++\newpage
+ \begin{algorithm}[H]
+ \caption{Computing \(\cT\) by upper and lower bounds}\label{alg:compute}
+ \begin{algorithmic}[1]
+@@ -1217,7 +1227,7 @@
+ \end{algorithmic}
+ \end{algorithm}
+ 
+-By \Cref{lem:upper,lem:lower-sound} the common value is \(\cT\).
++By \Cref{lem:upper} the upper bounds decrease to \(\cT\).
+ Since \(M\times 2^M\) is finite, termination will follow once
+ we prove \(\cT\subseteq\bigcup_N L_N\).
+ 
+@@ -1328,9 +1338,10 @@
+ This preserves the entire tuple at the very same profinite word.
+ To show that every tuple of \(P\) occurs in the computation, it suffices
+ to check the unit, the letters and the outputs of strict insertions.
+-Write \(B_P\) for the pairs \((\eps,1)\), \((a,\beta_n(a))\)
++The generators of \(P\) are the pairs \((\eps,1)\), \((a,\beta_n(a))\)
+ and all pairs \((h,r)\) obtained by a strict insertion in
+ \Cref{def:family} from an input in \(P(h)\).
++Write \(B_P\) for this set of generators.
+ 
+ \begin{lemma}\label{lem:generators}
+ The set \(B_P\) is compact. The pairs \((u,t)\) with \(t\in P(u)\)
+@@ -1338,8 +1349,8 @@
+ \end{lemma}
+ \begin{proof}
+ For fixed tuples the conditions on \(h,z\) for insertion are
+-closed by continuity of the preorder and the limit rules for
+-\(P\) and \(S_{k,i}\). There are finitely many choices of coordinates
++closed since the inequality and membership in \(P\) and \(S_{k,i}\)
++pass to limits. There are finitely many choices of coordinates
+ and tuples. This gives compactness. The limits of products belong
+ to the family. Conversely they are closed under products and
+ limits, and every strict insertion applicable to them has its
+@@ -1438,8 +1449,8 @@
+ at the very same \(h\). Hence \(t\in O_n\) and, since \(k<n\),
+ \(m\in O_k\). If \(i=1\), the computation would give \(r\).
+ 
+-For \(i>1\) we need \(t\) above the profinite word \(z\)
+-giving \(m\). We therefore keep \(P_0,\ldots,P_{n-1},P_n^-\)
++For \(i>1\) we need \(m\) at \(z\) together with a set containing
++\(t\). Keep \(P_0,\ldots,P_{n-1},P_n^-\)
+ and append the following family on \(M_{n+1}\).
+ Extend \(P_k\) by the coordinate \((n,i-1)\) for \(P_n^-\),
+ as in \Cref{thm:add}. Call the result \(P_{n+1}\).
+@@ -1467,8 +1478,8 @@
+ rules of \(P_k\) and enables inputs on just one new coordinate. Its row
+ therefore copies \(U_k\) and adds copies of \((n,i-1)\),
+ one per newly enabled input. Thus for \(i=3\) and \(k=0\)
+-we copy the empty row and add \((n,2)\)'s. Choosing one of
+-these next brings back \(U_n\) with one fewer \((0,3)\).
++we copy the empty row and add copies of \((n,2)\). Reversing
++on one of these next brings back \(U_n\) with one fewer \((0,3)\).
+ 
+ \begin{lemma}\label{lem:finite}
+ Let \(U_0,\ldots,U_n\) be finite rows, each \(U_d\) containing
+@@ -1481,8 +1492,8 @@
+ \begin{proof}
+ Call a sequence of rows terminating if it admits no infinite
+ continuation. First observe that if the prefix through \(U_k\)
+-is terminating, so is the sequence obtained by appending a copy
+-of \(U_k\) at any later position \(p\). Indeed the copy can refer
++is terminating, so is any sequence with that prefix and a copy
++of \(U_k\) as its last row at a later position \(p\). Indeed the copy can refer
+ only to indices below \(k\). All subsequent rows can refer only
+ to those indices or to indices at least \(p\). Subtracting \(p-k\)
+ from the latter indices would give the same continuation
+@@ -1498,11 +1509,12 @@
+ step choose an operation allowing an infinite continuation.
+ Whenever it removes \((n,i)\), we can insist on removal alone.
+ For \(i=1\) this is the only option. Otherwise let \(d\) be
+-the current last index. If removal alone gave termination,
+-so would be its extension by a copy of \(U_n\), by the observation
+-above. That copy has no reference to \(d\). By induction at
++the current last index. Suppose that after removal alone the
++sequence terminated. By the observation above it would still
++terminate after appending a copy of \(U_n\). That copy has no reference to \(d\). By induction at
+ \(i-1\), adding any number of pairs \((d,i-1)\) to it would
+-still give termination. This rules out both options.
++still give termination. Thus an infinite continuation must
++already be possible after removal alone.
+ 
+ Erase \((n,i)\) everywhere in the resulting continuation,
+ including in copies of earlier rows. After position \(n+1\)
+@@ -2476,14 +2488,11 @@
+ 
+ \subsection{Testing the lower bound by paths}
+ 
+-Start \eqref{eq:tower} with \(\beta_0=\theta\). At step \(k+1\)
+-we pass from \(M_k\) to \(M_k\times\prod_{i=1}^j 2^{M_k}\),
+-adding the singleton \(\{\beta_k(a)\}\) for each level to the image
+-of a letter \(a\). For \(t\in M_n\) write \(t_{k,i}\) for the set
+-added at that step for level \(i\), \(k<n\). Write \(\pi_k(t)\)
+-for the projection to \(M_k\) and \(\delta_t\) for the
+-\(\delta\)-component of \(\pi_0(t)\). In the interpretation of
+-tuples use \(\cP_i\) in place of \(\Sigma_i[<]\).
++Start \eqref{eq:tower} with \(\beta_0=\theta\) and use \(\cP_i\)
++in place of \(\Sigma_i[<]\) in the definition of realization.
++For \(t\in M_n\), recall that \(t_{k,i}\subseteq M_k\) is the set
++added at step \(k+1\) for level \(i\). Write \(\delta_t\) for the
++\(\delta\)-component of the first image \(\pi_0(t)\).
+ To insert \(m\in M_k\) at an idempotent tuple \(t\in M_n\)
+ on coordinate \((k,i)\), we will seek witnesses \(h,z\) with
+ \begin{equation}\label{eq:groupcomparison}

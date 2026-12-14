@@ -1,0 +1,478 @@
+--- build/a/main.tex
++++ build/b/main.tex
+@@ -403,20 +403,24 @@
+ Suppose we want to insert \(m\) into \(E\) obtained at \(h\).
+ We need a profinite word \(z\) of image \(m\) with
+ \(h\leq_{\Pi_{j-1}[<]}z\), i.e., \(z\leq_{\Sigma_{j-1}[<]}h\).
+-We have reversed the comparison. We seek the pair
+-\((\hat\mu(h),E)\) among the pairs obtainable above a common \(z\).
+-These pairs lie in the monoid \(M\times 2^M\) with coordinatewise
+-multiplication. We now keep a set of pairs, which we can in turn
+-multiply when we reverse another comparison.
+-
+-Each reversal lowers the level of the new comparison. But the
+-tuple still contains the earlier sets, and obtaining these may
+-again require insertions at higher levels. How far must we go?
+-In \Cref{sec:algorithm} we allow a fixed number of successive
+-products with power monoids. Within these monoids we make all
+-insertions we can justify, including any enabled by earlier ones.
+-Increasing the number of products can only give more pairs in
+-\(\cT\). How do we know when we have them all?
++We have reversed the comparison. Write \(s=\hat\mu(h)\).
++To keep both witnesses together, we seek
++\[
++         (m,F)\qquad\text{with}\qquad (s,E)\in F,
++\]
++where \(F\) consists of pairs obtainable above the same \(z\)
++at level \(j-1\). We multiply the members of \(F\) in
++\(M\times 2^M\) coordinatewise. At the next reversal we keep
++sets of such pairs. Repeating this step gives tuples consisting
++of an image and sets of earlier tuples.
++
++Each reversal lowers the level of the comparison, but obtaining
++\(E\) may again require insertions at level \(j\). How far must
++we go? In \Cref{sec:algorithm} we fix how many times we may
++adjoin sets. Within the resulting monoids we make all insertions
++we can justify, including any enabled by earlier ones.
++Allowing more steps can only give more pairs in \(\cT\).
++How do we know when we have them all?
+ 
+ \mypar[]{How do we rule out a pair?}
+ In \Cref{ex:aba}, the image \(0\) did not distinguish \(aa\)
+@@ -444,9 +448,9 @@
+ any such insertion from \(E\).
+ To check the comparison we need one more set, at a lower level.
+ If the new comparison is missing too, we can follow the
+-failure one step further. Each reversal keeps the rules for
+-obtaining the middle and adds a set at a lower level for the
+-input. We shall see why this cannot go on indefinitely.
++failure one step further. In the example above we keep the rules
++for obtaining \(m\) and add a set at the lower level to contain
++\((s,E)\). We shall see why this cannot go on indefinitely.
+ 
+ \mypar[]{Why can we obtain the whole set at one profinite word?}
+ For a word \(w\), obtaining \(D(w)\) by the rules of \Cref{def:word}
+@@ -897,7 +901,7 @@
+ \(D(a^{n!})=\{1\}\).
+ 
+ 
+-\section{Computing the common witnesses from both sides}\label{sec:algorithm}
++\section{Computing the pairs with a common first witness}\label{sec:algorithm}
+ 
+ Fix \(j>0\) and \(\mu\colon A^*\to M\) onto. We seek the pairs
+ \((s,E)\in\cT\) of \eqref{eq:source} for which every image in \(E\)
+@@ -1070,7 +1074,7 @@
+ changes. Denote the results by \(O_n^{(N)}\).
+ 
+ Take an idempotent tuple \(t\in M_n\), a coordinate \((k,i)\)
+-and a middle \(m\in M_k\). Put \(E=t_{k,i}\). Write
++and a tuple \(m\in M_k\) to insert. Put \(E=t_{k,i}\). Write
+ \(I_{k,i}(t,m)\) for \(t\) with just this set replaced by
+ \(E\cup E\{m\}E\).
+ We consider only \emph{strict} insertions, those for which the
+@@ -1172,7 +1176,7 @@
+ \subsection{The stopping rule}
+ 
+ Algorithm~\ref{alg:compute} stops as soon as the two bounds
+-agree. To obtain the refinement \(\alpha_N\) at depth limit \(N\),
++agree. To obtain the refinement \(\alpha_N\) at depth \(N\),
+ enumerate finite monoids by their multiplication tables and,
+ for each, all assignments of images to letters.
+ 
+@@ -1240,21 +1244,19 @@
+ \subsection{Which insertions does a tuple need?}
+ 
+ We shall reason at individual profinite words, as in \Cref{def:word}.
+-At depth \(n\) the middle of an insertion on coordinate \((k,i)\)
+-is a tuple in \(M_k\). In order to specify the rule it suffices to
+-say which of these tuples we can use at each profinite word \(z\).
+-For \(k=0\) we shall use just the image \(\hat\mu(z)\) under
+-the extension of the input morphism \(\mu\).
+-When we reverse a comparison we shall use all the tuples obtained
+-at \(z\) with the chosen input disabled.
++On coordinate \((k,i)\) we insert a tuple \(m\in M_k\).
++For \(k=0\) this is just \(\hat\mu(z)\). At greater depths
++we shall need the tuples obtainable at \(z\) by an earlier
++application of the same rules. This lets us specify exactly
++which insertions we allow in obtaining \(m\).
+ 
+ \begin{definition}\label{def:family}
++Define families on \(M_n\) by induction on \(n\).
+ For each coordinate \((k,i)\) of \(M_n\), specify which idempotent
+-sets in \(2^{M_k}\) are enabled as inputs to insertion. Also specify
+-the possible middle values \(W_{k,i}(z)\subseteq M_k\) for
+-\(z\in\hat{A^*}\), requiring that membership pass to limits.
+-That is, the set of pairs \((z,m)\) with
+-\(m\in W_{k,i}(z)\) is closed.
++sets in \(2^{M_k}\) are enabled as inputs to insertion.
++If any are enabled, choose a family \(S_{k,i}\) already defined
++on \(M_k\) to supply the tuples to insert. These choices are
++independent and remain fixed when we disable an input.
+ 
+ Use the morphism \(\beta_n\) of \eqref{eq:tower} and put
+ \(\cV_i=\Pi_{i-1}[<]\). Let \(P(u)\subseteq M_n\), for
+@@ -1264,7 +1266,7 @@
+ \item \(P(u)P(v)\subseteq P(uv)\), and \(t\in P(u)\) if
+ \(u_d\to u\) with \(t\in P(u_d)\) for all \(d\).
+ \item At \(h^2=h\) take \(t^2=t\in P(h)\) with \(E=t_{k,i}\)
+-enabled. For \(h\leq_{\cV_i}z\) and \(m\in W_{k,i}(z)\), put in
++enabled. For \(h\leq_{\cV_i}z\) and \(m\in S_{k,i}(z)\), put in
+ \(P(h)\) the tuple \(r\) obtained from \(t\) by replacing \(E\)
+ by \(G=E\cup E\{m\}E\).
+ \end{itemize}
+@@ -1276,7 +1278,7 @@
+ just \(\hat\mu(u)\) at \(u\), by density of \(A^*\). More generally
+ the first image of any \(t\in P(u)\) is \(\hat\mu(u)\).
+ The definition concerns the proof. No step of the algorithm asks
+-for \(P(u)\), or takes the sets \(W_{k,i}(z)\) as input.
++for \(P(u)\).
+ 
+ In \Cref{def:family} we only insert at idempotent profinite words.
+ These will suffice to produce every pair we seek. In contrast,
+@@ -1287,7 +1289,7 @@
+ For a finite monoid \(H\) put \(c(E)=|E2^H|\) for \(E\subseteq H\),
+ counting the distinct right products \(EF\), \(F\subseteq H\).
+ Then \(c(XEY)\leq c(E)\) for all \(X,Y\subseteq H\).
+-If \(E^2=E\) and \(G=E\cup E\{m\}E\supsetneq E\),
++If \(m\in H\), \(E^2=E\) and \(G=E\cup E\{m\}E\supsetneq E\),
+ then \(c(G)<c(E)\).
+ \end{lemma}
+ \begin{proof}
+@@ -1336,8 +1338,9 @@
+ \end{lemma}
+ \begin{proof}
+ For fixed tuples the conditions on \(h,z\) for insertion are
+-closed, and there are finitely many choices of coordinates and
+-tuples. This gives compactness. The limits of products belong
++closed by continuity of the preorder and the limit rules for
++\(P\) and \(S_{k,i}\). There are finitely many choices of coordinates
++and tuples. This gives compactness. The limits of products belong
+ to the family. Conversely they are closed under products and
+ limits, and every strict insertion applicable to them has its
+ output in \(B_P\). Thus they satisfy all the rules.
+@@ -1345,7 +1348,7 @@
+ 
+ \subsection{Adding a set of tuples above the same witness}
+ 
+-In \eqref{eq:reverse} we need the middle \(m\) at \(z\) together
++In \eqref{eq:reverse} we need the tuple \(m\) at \(z\) together
+ with a set containing \(t\). Can we obtain \(m\) together with
+ \emph{all} the tuples available above \(z\)?
+ 
+@@ -1355,8 +1358,8 @@
+ the tuples of \(S\) available above \(u\) at level \(i\).
+ Extend \(P\) to a family \(Q\) on \(M_{\ell+1}\) as follows.
+ Keep every old rule. Enable all idempotent inputs on
+-\((\ell,i)\), with middle values \(S(z)\). Leave every other
+-added coordinate inactive, with no enabled inputs and no middles.
++\((\ell,i)\), taking the tuples to insert from \(S(z)\). Leave
++every other added coordinate inactive, with no enabled inputs.
+ 
+ At \(u\) each inactive coordinate \((k,r)\) remains
+ \(\{\hat\beta_k(u)\}\). This follows directly from the rules.
+@@ -1400,19 +1403,17 @@
+ 
+ \subsection{What would a missing tuple require?}\label{sec:missing}
+ 
+-Return to \(\cV_i=\Pi_{i-1}[<]\). To obtain an insertion
+-on \((k,i)\) in \(M_n\), we need a middle in \(M_k\).
+-Let us use a family on \(M_k\) to supply it. This allows us to
+-apply \Cref{thm:add} when reversing the comparison.
++Return to \(\cV_i=\Pi_{i-1}[<]\). In \Cref{def:family} we
++could choose independently which family supplies each insertion.
++Here we use a single family at each earlier depth \(k\).
+ 
+-More precisely, take a sequence \(P_0,\ldots,P_n\), where
++Take a sequence \(P_0,\ldots,P_n\), where
+ \(P_0(u)=\{\hat\mu(u)\}\) and each \(P_d\) on \(M_d\)
+ is given by \Cref{def:family}. On each coordinate \((k,i)\)
+ of \(M_d\), with \(k<d\), enable any idempotent sets as inputs
+-and use \(P_k(z)\) for the possible middles at \(z\).
+-A coordinate with no enabled inputs never uses its middles.
++and take \(S_{k,i}=P_k\) whenever needed.
+ We shall show that every tuple in \(P_n(u)\) belongs to
+-\(O_n\), the union over all finite depth limits. We do not
++\(O_n\), the union over all \(N\geq\max(1,n)\). We do not
+ ask the algorithm to find \(u\).
+ 
+ \mypar{Following a missing tuple}
+@@ -1448,14 +1449,14 @@
+                    \pi_k(q)=m,\qquad t\in q_{n,i-1}.
+ \]
+ If \(q\) belonged to \(O_{n+1}\), rule \eqref{eq:reverse}
+-would give \(r\in O_n\). Thus we again have a missing tuple,
+-and all earlier families now have all their tuples in the
+-corresponding tables. We can repeat the argument.
++would give \(r\in O_n\). Thus we again have a missing tuple.
++All tuples at earlier depths \(d\) now belong to the corresponding
++\(O_d\), so we can repeat the argument.
+ 
+ \subsection{Why the reversals must end}\label{sec:reversals}
+ 
+ Which inputs could we use in the next reversal?
+-In a row \(R_d\) write \((k,i)\) once for each enabled input
++In a row \(U_d\) write \((k,i)\) once for each enabled input
+ on this coordinate of \(P_d\). For instance, two distinct
+ enabled sets on \((0,3)\) give two copies of \((0,3)\).
+ The order within a row is immaterial. The rows are used only
+@@ -1463,42 +1464,42 @@
+ 
+ In passing from \(P_n\) to \(P_n^-\) we remove one occurrence
+ of \((k,i)\) from the last row. The next family keeps the
+-rules of \(P_k\) and adds just one active coordinate. Its row
+-therefore copies \(R_k\) and adds copies of \((n,i-1)\),
++rules of \(P_k\) and enables inputs on just one new coordinate. Its row
++therefore copies \(U_k\) and adds copies of \((n,i-1)\),
+ one per newly enabled input. Thus for \(i=3\) and \(k=0\)
+ we copy the empty row and add \((n,2)\)'s. Choosing one of
+-these next brings back \(R_n\) with one fewer \((0,3)\).
++these next brings back \(U_n\) with one fewer \((0,3)\).
+ 
+ \begin{lemma}\label{lem:finite}
+-Let \(R_0,\ldots,R_n\) be finite rows, each \(R_d\) containing
++Let \(U_0,\ldots,U_n\) be finite rows, each \(U_d\) containing
+ only pairs \((k,i)\) with \(0\leq k<d\) and \(i>0\).
+ Remove one occurrence of a pair \((k,i)\) from the last row.
+ We may leave it as the last row or, if \(i>1\), append a copy
+-of \(R_k\) with any finite number of additional pairs \((n,i-1)\).
++of \(U_k\) with any finite number of additional pairs \((n,i-1)\).
+ No infinite sequence of these operations exists.
+ \end{lemma}
+ \begin{proof}
+ Call a sequence of rows terminating if it admits no infinite
+-continuation. First observe that if the prefix through \(R_k\)
++continuation. First observe that if the prefix through \(U_k\)
+ is terminating, so is the sequence obtained by appending a copy
+-of \(R_k\) at any later position \(p\). Indeed the copy can refer
++of \(U_k\) at any later position \(p\). Indeed the copy can refer
+ only to indices below \(k\). All subsequent rows can refer only
+ to those indices or to indices at least \(p\). Subtracting \(p-k\)
+ from the latter indices would give the same continuation
+-starting at \(R_k\).
++starting at \(U_k\).
+ 
+-Now suppose the prefix through \(R_n\) is terminating, and so
+-is the sequence through \(R_{n+1}\), where \(R_{n+1}\) contains
++Now suppose the prefix through \(U_n\) is terminating, and so
++is the sequence through \(U_{n+1}\), where \(U_{n+1}\) contains
+ no pair referring to \(n\). We claim that adding any finite number
+-of pairs \((n,i)\) to \(R_{n+1}\) preserves termination.
++of pairs \((n,i)\) to \(U_{n+1}\) preserves termination.
+ We prove this by induction on \(i\).
+ 
+ Suppose the additions allow an infinite continuation. At each
+ step choose an operation allowing an infinite continuation.
+ Whenever it removes \((n,i)\), we can insist on removal alone.
+ For \(i=1\) this is the only option. Otherwise let \(d\) be
+-the current last index. If the shortened sequence were terminating,
+-so would be its extension by a copy of \(R_n\), by the observation
++the current last index. If removal alone gave termination,
++so would be its extension by a copy of \(U_n\), by the observation
+ above. That copy has no reference to \(d\). By induction at
+ \(i-1\), adding any number of pairs \((d,i-1)\) to it would
+ still give termination. This rules out both options.
+@@ -1512,9 +1513,9 @@
+ the additions, a contradiction.
+ 
+ Finally induct on the last index \(n\), and for fixed \(n\)
+-on the length of \(R_n\). An empty last row admits no operation.
++on the length of \(U_n\). An empty last row admits no operation.
+ After a removal we have termination by the second induction.
+-The prefix through the chosen \(R_k\) terminates by the first.
++The prefix through the chosen \(U_k\) terminates by the first.
+ Thus we may append its copy and then apply the claim to the
+ additional pairs. Every possible first step leaves a terminating
+ sequence.
+@@ -1535,7 +1536,7 @@
+ \begin{proof}[Proof of \Cref{thm:main}]
+ Extend \(P_0(u)=\{\hat\mu(u)\}\) by \((0,j)\) for \(P_0\)
+ with all idempotent inputs enabled. By \Cref{thm:add,lem:complete}
+-the table \(O_1\) contains, for each \(u\), a tuple with
++\(O_1\) contains, for each \(u\), a tuple with
+ first image \(\hat\mu(u)\) and set \(D(u)\) of all images
+ above \(u\) at level \(j\). Taking subsets in \eqref{eq:lower}
+ gives \(\cT\subseteq\bigcup_N L_N\).
+@@ -1545,14 +1546,13 @@
+ \end{proof}
+ 
+ 
+-\subsection{What do the tables give at greater depths?}
++\subsection{Which tuples are realized at greater depths?}
+ 
+ At depth one we kept subsets of the sets obtained. At depth
+ two a set can itself contain tuples with set coordinates.
+-For instance, to request a pair \((s,\{a\})\) inside such a
+-set it suffices to obtain \((s,\{a,b\})\) there, writing
+-\(a,b\) for images and showing just one level.
+-We can take subsets in this way at every depth.
++For instance, showing just one level, the single member
++\((s,\{m,m'\})\) can supply both \((s,\{m\})\) and
++\((s,\{m'\})\) in a requested set. We apply this rule recursively.
+ 
+ For \(t,p\in M_n\) write \(t\sqsubseteq p\) if their first
+ images agree and, for each \((k,i)\), every member of \(t_{k,i}\)
+@@ -1560,6 +1560,7 @@
+ preorder by induction on \(n\), starting with equality in \(M_0\).
+ Write \(\downarrow X=\{t\mid t\sqsubseteq p\text{ for some }p\in X\}\).
+ 
++\begin{samepage}
+ \begin{corollary}\label{cor:all}
+ At each depth \(n\),
+ \[
+@@ -1569,6 +1570,7 @@
+ In fact, for each \(u\), some \(p\in O_n\) realized at \(u\)
+ satisfies \(t\sqsubseteq p\) for every \(t\) realized at \(u\).
+ \end{corollary}
++\end{samepage}
+ \begin{proof}
+ Realization at a fixed \(u\) passes down the preorder, by its
+ definition in \Cref{sec:algorithm}. Thus \Cref{lem:lower-sound}
+@@ -1576,9 +1578,9 @@
+ \(P_0,\ldots,P_n\) of \Cref{sec:missing} with all idempotent
+ inputs enabled throughout. Every tuple of \(P_d(u)\) is
+ realized at \(u\). Indeed, arguing by induction on \(d\),
+-the middles already have this property at their witnesses.
++the tuples we insert are already realized at their witnesses.
+ Products and limits preserve realization. For insertion at
+-\(h^2=h\) with middle at \(z\), we have
++\(h^2=h\) with a tuple realized at \(z\), we have
+ \(h\leq_{\Sigma_i[<]}hzh\). Multiplying the witnesses of the
+ two set members above \(h\) with \(z\) between them gives
+ the required witnesses for the new members.
+@@ -1601,7 +1603,7 @@
+ inactive. Call this family \(S\). Its projection to \(M_{n-1}\)
+ is \(P_{n-1}\), since the new sets are forced singletons.
+ Starting with \(S\), enable the new coordinates one at a time
+-with middles from \(P_{n-1}\).
++using \(P_{n-1}\) for the tuples to insert.
+ 
+ To fill \((n-1,i)\) while keeping all the other coordinates,
+ apply \Cref{thm:add} to the current family on \(M_n\), adding
+@@ -1617,14 +1619,14 @@
+ It preserves each old insertion, since the old rules leave
+ \((n-1,i)\) inactive. An insertion on \((n,i)\) projects to
+ an insertion on \((n-1,i)\), possibly leaving the set unchanged,
+-since the projection of each middle in \(S(z)\) belongs
++since the projection of each tuple in \(S(z)\) belongs
+ to \(P_{n-1}(z)\). Thus the inverse image of the family with
+ \((n-1,i)\) enabled satisfies all the rules of the extension,
+ including limits. Minimality gives the assertion.
+ After all \(j\) steps we have the required tuple in \(P_n(u)\).
+ \end{proof}
+ 
+-This describes the union over all depth limits. It gives
++This describes the union over all \(N\). It gives
+ no procedure for selecting the tuple at a prescribed profinite
+ word \(u\).
+ 
+@@ -1823,7 +1825,7 @@
+ The inclusion holds since all rules for \(Q^-\) are available
+ in \(Q\). Now \(t^2=t\) and \(D_S(h)^2=D_S(h^2)=D_S(h)\),
+ so the whole pair is idempotent. Repeat the old insertion
+-in \(Q\) with the very same witnesses and middle value.
++in \(Q\) with the same witnesses and the same tuple to insert.
+ It gives \((p,D_S(h))\) at \(h\).
+ \end{proof}
+ 
+@@ -2412,7 +2414,7 @@
+ 
+ In \eqref{eq:upperrule} we have an idempotent \(e\in H\).
+ It has an idempotent preimage under \(\hat\alpha\), by taking
+-an idempotent power. To permit a middle image \(m\in H\),
++an idempotent power. To insert an image \(m\in H\),
+ we now ask for a neutral preimage of \(m\) and compare the
+ two base images. Explicitly, take \(R_0=H\times H\) and for
+ \(1\leq i\leq j\) take the least compatible preorder \(R_i\) satisfying
+@@ -2497,9 +2499,10 @@
+ as in \Cref{lem:lower-sound}.
+ 
+ Knowing only which factors are neutral would lose information
+-about products. In the cyclic group of order three with
+-generator \(g\), both \(g\) and \(g^2\) differ from \(1\),
+-yet \(gg^2=1\) and \(gg\ne1\). We keep a regular language
++about products. For instance, let \(\cG\) consist of the languages
++recognized by \(a\mapsto g\) onto the cyclic group of order three.
++Neither \(a\) nor \(a^2\) is neutral, yet \(aa^2\) is neutral
++and \(aa\) is not. We keep a regular language
+ for each tuple. A word labeling a path to the tuple will
+ agree on \(\cG\) with a profinite word realizing it.
+ In particular we can label an insertion by \(\eps\), since
+@@ -2522,7 +2525,7 @@
+ products. We use \(Z_n^{(N)}\) in the insertion tests.
+ 
+ For each strict insertion from \(t^2=t\in M_n\) with
+-\(E=t_{k,i}\) and middle \(m\in M_k\), first require
++\(E=t_{k,i}\) and tuple \(m\in M_k\) to insert, first require
+ \(\delta_t\preceq\delta_m\). Then make the following test.
+ \begin{itemize}
+ \item For \(i=1\), require \(t\in Z_n^{(N)}\) and \(m\in Z_k^{(N)}\).
+@@ -2584,7 +2587,7 @@
+ with the input morphism \(\theta=(\mu,\delta)\) and the
+ lattices \(\cV_i\) of \Cref{lem:jump}.
+ Recall that \(O_n\) and \(Z_n\) are the unions over all
+-depth limits of the reachable tuples and of those passing
++\(N\geq\max(1,n)\) of the reachable tuples and of those passing
+ the test with \(\{\eps\}\), respectively.
+ 
+ \begin{lemma}\label{lem:groups-complete}
+@@ -2594,20 +2597,21 @@
+ \end{lemma}
+ \begin{proof}
+ Suppose a conclusion fails. Just as in \Cref{sec:missing},
+-choose the first failing depth \(n\) and minimize its enabled
+-inputs, keeping all earlier families fixed.
++choose the first failing depth \(n\). Keeping all earlier
++families fixed, retain a minimal collection of enabled inputs
++for which at least one inclusion still fails at some \(u\).
+ 
+ \mypar{A missing transition}
+-Some strict insertion giving a generator \((h,r)\) of \(P_n\)
+-must lack a transition \(s\xrightarrow{\eps}sr\) at every
+-depth limit. Otherwise, since \(M_n\) is finite and the
+-transitions persist, we could choose one depth limit at which
+-all these transitions are present for every \(s\) and every
+-such output \(r\).
++For some strict insertion giving a generator \((h,r)\) of \(P_n\)
++and some \(s\in M_n\), the transition \(s\xrightarrow{\eps}sr\)
++is absent for every \(N\geq\max(1,n)\). Otherwise, since \(M_n\)
++is finite and transitions persist, we could choose one \(N\)
++at which all these transitions are present for every \(s\)
++and every such output \(r\).
+ 
+-Indeed, at that limit take \(p\in P_n(u)\). By
++Indeed, for this \(N\) take \(p\in P_n(u)\). By
+ \Cref{lem:generators}, products of generators converge to
+-\((u,p)\), with tuple value eventually \(p\). Each such
++\((u,p)\), with tuple value eventually \(p\). Each sufficiently late
+ product gives a path to \(p\), reading letters and using
+ empty labels for insertion outputs. Its label agrees on
+ \(\cG\) with the profinite word of the product, since each
+@@ -2631,14 +2635,15 @@
+ \Cref{lem:delete} gives \(t\in P_n^-(h)\).
+ By minimality and the choice of \(n\), \(t\in Z_n\)
+ and \(m\in Z_k\). At level one both tests would therefore
+-succeed at a common finite depth limit.
++succeed for some common \(N\).
+ 
+ At a higher level \(z\leq_{\cP_{i-1}}h\) by \Cref{lem:jump}.
+ As in \Cref{sec:missing}, extend \(P_k\) by \((n,i-1)\)
+ for \(P_n^-\). By \Cref{thm:add} the extension contains at
+ the neutral \(z\) a tuple \(q\) projecting to \(m\) in \(M_k\)
+ with \(t\in q_{n,i-1}\). It cannot belong to \(Z_{n+1}\),
+-since this would supply every missing transition.
++since this would supply all transitions \(s\xrightarrow{\eps}sr\)
++for this output \(r\).
+ We again have a failure at the last depth and none earlier.
+ Repeating gives the same impossible sequence of reversals
+ as in \Cref{lem:finite}.
+@@ -2653,9 +2658,7 @@
+ Start with \(P_0(u)=\{\hat\theta(u)\}\).
+ Extend \(P_0\) by \((0,j)\) for itself with all idempotent
+ inputs enabled. By \Cref{lem:groups-complete,thm:add}
+-we obtain in \(O_1\), for every \(u\),
+-
+-the image \(\hat\theta(u)\) together with all images above
++we obtain in \(O_1\), for every \(u\), the image \(\hat\theta(u)\) together with all images above
+ \(u\) in \(\cP_j\). The lower bounds \(L_N\) of \eqref{eq:lower}, computed
+ with the reachable states \(O_1^{(N)}\), therefore exhaust the
+ relation of common witnesses, \(\bigcup_N L_N=\cT_\theta\).

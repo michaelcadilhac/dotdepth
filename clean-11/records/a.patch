@@ -1,0 +1,531 @@
+--- build/base.tex
++++ build/a/main.tex
+@@ -443,8 +443,10 @@
+ its count. We can therefore obtain \(E\) at \(h\) without using
+ any such insertion from \(E\).
+ To check the comparison we need one more set, at a lower level.
+-Counting the remaining insertion inputs at each level, highest
+-level first, gives an induction proving that some finite depth suffices.
++If the new comparison is missing too, we can follow the
++failure one step further. Each reversal keeps the rules for
++obtaining the middle and adds a set at a lower level for the
++input. We shall see why this cannot go on indefinitely.
+ 
+ \mypar[]{Why can we obtain the whole set at one profinite word?}
+ For a word \(w\), obtaining \(D(w)\) by the rules of \Cref{def:word}
+@@ -1233,7 +1235,7 @@
+ \(E\) is obtainable at some \(h\) above a witness for \(m\).
+ We shall prove that obtaining \(E\) never requires a strict insertion
+ from \(E\) itself. We must then show that with this one insertion
+-input disabled, the required comparison is still detected.
++input disabled, we can still obtain a tuple satisfying \eqref{eq:reverse}.
+ 
+ \subsection{Which insertions does a tuple need?}
+ 
+@@ -1396,113 +1398,236 @@
+ proving the theorem.
+ \end{proof}
+ 
+-\subsection{Which comparisons does the finite computation detect?}
++\subsection{What would a missing tuple require?}\label{sec:missing}
+ 
+-Return to \(\cV_i=\Pi_{i-1}[<]\). We now use \Cref{thm:add}
+-to show that \eqref{eq:reverse} succeeds whenever we need it.
+-To justify a level-two insertion we add to the middle value a
+-level-one set containing the input tuple. The tuples used as
+-middles in building that set must themselves occur in the computation.
+-At level three the added set is at level two. To build it we must
+-detect level-one comparisons for the family supplying its middles.
+-This explains why we need a statement about a whole family even
+-when we want to insert just one element.
+-
+-We distinguish finding a tuple from finding it together with a
+-specified tuple above its witness. Recall that \(O_n\) consists of
+-the tuples in \(M_n\) obtained at some finite depth.
+-For \(W(z)\subseteq M_n\) with closed graph put
+-\(W\in\mathcal A_0\) if \(W(z)\subseteq O_n\) for every \(z\).
+-For \(1\leq i<j\), put \(W\in\mathcal A_i\) if the following
+-holds for every \(\ell\geq n\) and every family \(S\) of
+-\Cref{def:family} on \(M_\ell\) belonging to \(\mathcal A_{i-1}\).
+-We use the projection \(\pi_n\) onto \(M_n\) and the level-\(i\)
+-set \(q_{\ell,i}\) added at step \(\ell+1\).
+-For all profinite words \(z,h\),
+-\begin{equation}\label{eq:classes}
+- \left.
+- \begin{gathered}
+-       m\in W(z),\qquad t\in S(h),\\
+-       z\leq_{\Sigma_i[<]}h
+- \end{gathered}
+- \right\}
+- \ \Longrightarrow\
+- \exists q\in O_{\ell+1}\quad
+-       \pi_n(q)=m,\quad t\in q_{\ell,i}.
+-\end{equation}
+-Thus for each such comparison the computation must give
+-one tuple \(q\) recording both \(m\) and \(t\).
+-The definition is by induction on \(i\), independently of the
+-depth \(n\). The classes are used only to prove completeness.
+-
+-\begin{lemma}\label{lem:complete}
+-Let \(P\) be a family of \Cref{def:family} on \(M_n\). If
+-\(W_{k,i}\in\mathcal A_{i-1}\) for each coordinate \((k,i)\),
+-then \(P\in\mathcal A_0\).
++Return to \(\cV_i=\Pi_{i-1}[<]\). To obtain an insertion
++on \((k,i)\) in \(M_n\), we need a middle in \(M_k\).
++Let us use a family on \(M_k\) to supply it. This allows us to
++apply \Cref{thm:add} when reversing the comparison.
++
++More precisely, take a sequence \(P_0,\ldots,P_n\), where
++\(P_0(u)=\{\hat\mu(u)\}\) and each \(P_d\) on \(M_d\)
++is given by \Cref{def:family}. On each coordinate \((k,i)\)
++of \(M_d\), with \(k<d\), enable any idempotent sets as inputs
++and use \(P_k(z)\) for the possible middles at \(z\).
++A coordinate with no enabled inputs never uses its middles.
++We shall show that every tuple in \(P_n(u)\) belongs to
++\(O_n\), the union over all finite depth limits. We do not
++ask the algorithm to find \(u\).
++
++\mypar{Following a missing tuple}
++Suppose that \(P_n(u)\) contains a tuple outside \(O_n\)
++for some \(u\). Take the first such depth \(n\) in the
++sequence. It is positive, since \(O_0=M\).
++Keeping all earlier families fixed, retain an inclusion-minimal
++collection of enabled inputs in \(P_n\) for which some tuple
++is still missing. We continue to call this family \(P_n\).
++
++By \Cref{lem:generators} a strict insertion must give a
++missing output \(r\). Indeed \(O_n\) contains the unit and letter
++images and is closed under products and limits.
++For some coordinate \((k,i)\) this insertion uses
++\[
++  h^2=h,\qquad t^2=t\in P_n(h),\qquad E=t_{k,i},\qquad
++  h\leq_{\Pi_{i-1}[<]}z,\qquad m\in P_k(z).
++\]
++Disable \(E\) on this coordinate to obtain \(P_n^-\).
++By minimality all tuples of \(P_n^-\) belong to \(O_n\).
++By \Cref{lem:delete} we still have \(t\in P_n^-(h)\),
++at the very same \(h\). Hence \(t\in O_n\) and, since \(k<n\),
++\(m\in O_k\). If \(i=1\), the computation would give \(r\).
++
++For \(i>1\) we need \(t\) above the profinite word \(z\)
++giving \(m\). We therefore keep \(P_0,\ldots,P_{n-1},P_n^-\)
++and append the following family on \(M_{n+1}\).
++Extend \(P_k\) by the coordinate \((n,i-1)\) for \(P_n^-\),
++as in \Cref{thm:add}. Call the result \(P_{n+1}\).
++Since \(z\leq_{\Sigma_{i-1}[<]}h\), that theorem gives
++\(q\in P_{n+1}(z)\) with
++\[
++                   \pi_k(q)=m,\qquad t\in q_{n,i-1}.
++\]
++If \(q\) belonged to \(O_{n+1}\), rule \eqref{eq:reverse}
++would give \(r\in O_n\). Thus we again have a missing tuple,
++and all earlier families now have all their tuples in the
++corresponding tables. We can repeat the argument.
++
++\subsection{Why the reversals must end}\label{sec:reversals}
++
++Which inputs could we use in the next reversal?
++In a row \(R_d\) write \((k,i)\) once for each enabled input
++on this coordinate of \(P_d\). For instance, two distinct
++enabled sets on \((0,3)\) give two copies of \((0,3)\).
++The order within a row is immaterial. The rows are used only
++in the proof.
++
++In passing from \(P_n\) to \(P_n^-\) we remove one occurrence
++of \((k,i)\) from the last row. The next family keeps the
++rules of \(P_k\) and adds just one active coordinate. Its row
++therefore copies \(R_k\) and adds copies of \((n,i-1)\),
++one per newly enabled input. Thus for \(i=3\) and \(k=0\)
++we copy the empty row and add \((n,2)\)'s. Choosing one of
++these next brings back \(R_n\) with one fewer \((0,3)\).
++
++\begin{lemma}\label{lem:finite}
++Let \(R_0,\ldots,R_n\) be finite rows, each \(R_d\) containing
++only pairs \((k,i)\) with \(0\leq k<d\) and \(i>0\).
++Remove one occurrence of a pair \((k,i)\) from the last row.
++We may leave it as the last row or, if \(i>1\), append a copy
++of \(R_k\) with any finite number of additional pairs \((n,i-1)\).
++No infinite sequence of these operations exists.
+ \end{lemma}
+ \begin{proof}
+-Suppose the conclusion fails. Count the enabled inputs
+-\(((k,i),E)\) at each level \(i\), counting the same set
+-separately on different coordinates. Among all counterexamples,
+-at all depths, minimize the vector of these counts
+-lexicographically, starting at level \(j\) and ending at level one.
+-
+-By \Cref{lem:generators}, some strict insertion has output
+-missing from \(O_n\). Indeed the unit and letters are there,
+-and products and limits introduce no missing value in this
+-finite monoid. Let the insertion use \(t\in P(h)\) on \((k,i)\),
+-with \(E=t_{k,i}\), middle \(m\in W_{k,i}(z)\) and
+-\(z\leq_{\Sigma_{i-1}[<]}h\).
+-Disable just this \(E\) on this coordinate. By \Cref{lem:delete}
+-we have \(t\in P^-(h)\), and by minimality \(P^-\in\mathcal A_0\).
+-The middle graphs are unchanged.
+-
+-If \(i=1\), we have \(t\in O_n\) and \(m\in O_k\) since
+-\(W_{k,1}\in\mathcal A_0\). This gives the missing insertion.
+-
+-For \(i>1\), we want to apply \eqref{eq:classes} to the middle
+-graph \(W_{k,i}\in\mathcal A_{i-1}\) with \(P^-\) as the upper
+-family. We need \(P^-\in\mathcal A_{i-2}\).
+-For \(i=2\) we have just proved this.
+-For \(i\geq3\), take any \(\ell\geq n\) and any family \(S\)
+-on \(M_\ell\) in \(\mathcal A_{i-3}\). Extend \(P^-\) by the
+-coordinate \((\ell,i-2)\) for \(S\) as in \Cref{thm:add}.
+-The new middle graph has exactly the required property, and
+-the empty graphs on inactive coordinates satisfy every condition
+-vacuously. This extension still has fewer inputs at level \(i\)
+-than \(P\), with no change above \(i\). All the new inputs are
+-at level \(i-2\). Thus every tuple in the extension occurs in
+-\(O_{\ell+1}\) by minimality. By \Cref{thm:add} each old tuple
+-occurs there together with the whole set of upper tuples of \(S\)
+-at level \(i-2\). This gives \eqref{eq:classes} for \(P^-\), as required.
+-
+-Now \eqref{eq:classes} for \(W_{k,i}\) gives a tuple
+-\(q\in O_{n+1}\) with \(\pi_k(q)=m\) and \(t\in q_{n,i-1}\).
+-Hence \eqref{eq:reverse} gives the missing insertion in this case
+-as well, a contradiction.
++Call a sequence of rows terminating if it admits no infinite
++continuation. First observe that if the prefix through \(R_k\)
++is terminating, so is the sequence obtained by appending a copy
++of \(R_k\) at any later position \(p\). Indeed the copy can refer
++only to indices below \(k\). All subsequent rows can refer only
++to those indices or to indices at least \(p\). Subtracting \(p-k\)
++from the latter indices would give the same continuation
++starting at \(R_k\).
++
++Now suppose the prefix through \(R_n\) is terminating, and so
++is the sequence through \(R_{n+1}\), where \(R_{n+1}\) contains
++no pair referring to \(n\). We claim that adding any finite number
++of pairs \((n,i)\) to \(R_{n+1}\) preserves termination.
++We prove this by induction on \(i\).
++
++Suppose the additions allow an infinite continuation. At each
++step choose an operation allowing an infinite continuation.
++Whenever it removes \((n,i)\), we can insist on removal alone.
++For \(i=1\) this is the only option. Otherwise let \(d\) be
++the current last index. If the shortened sequence were terminating,
++so would be its extension by a copy of \(R_n\), by the observation
++above. That copy has no reference to \(d\). By induction at
++\(i-1\), adding any number of pairs \((d,i-1)\) to it would
++still give termination. This rules out both options.
++
++Erase \((n,i)\) everywhere in the resulting continuation,
++including in copies of earlier rows. After position \(n+1\)
++all fresh pairs refer to indices greater than \(n\).
++Hence erasure preserves every other operation. Only finitely
++many successive removals can disappear, since they take place
++in one finite row. This gives an infinite continuation before
++the additions, a contradiction.
++
++Finally induct on the last index \(n\), and for fixed \(n\)
++on the length of \(R_n\). An empty last row admits no operation.
++After a removal we have termination by the second induction.
++The prefix through the chosen \(R_k\) terminates by the first.
++Thus we may append its copy and then apply the claim to the
++additional pairs. Every possible first step leaves a terminating
++sequence.
+ \end{proof}
+ 
+-\begin{proof}[Proof of \Cref{thm:main}]
+-At depth zero let \(W(u)=\{\hat\mu(u)\}\). We have
+-\(W\in\mathcal A_0\) by products of letter images.
+-For \(1\leq i<j\) take any upper family \(S\in\mathcal A_{i-1}\)
+-on \(M_\ell\) as in \eqref{eq:classes}.
+-Extend the depth-zero family by the coordinate \((\ell,i)\)
+-for \(S\). By \Cref{lem:complete} every tuple in the extension
+-occurs in \(O_{\ell+1}\). By \Cref{thm:add} this includes the
+-image of each \(u\) with the entire set of tuples of \(S\) above
+-it at level \(i\). Thus \(W\in\mathcal A_i\).
+-
+-In particular \(W\in\mathcal A_{j-1}\). Extend the depth-zero
+-family by \((0,j)\) with middle graph \(W\). For each \(u\in\hat{A^*}\),
+-\Cref{lem:complete,thm:add} now give \(t\in O_1\) with
+-\(\pi_0(t)=\hat\mu(u)\) and \(t_{0,j}=D(u)\), the set of all images above \(u\).
+-Taking subsets in the lower bounds of \eqref{eq:lower} gives
+-every pair with a common first witness, i.e.,
+-\(\cT\subseteq\bigcup_N L_N\).
+-The stopping rule of \Cref{sec:algorithm} therefore terminates.
++\begin{theorem}\label{lem:complete}
++For any sequence \(P_0,\ldots,P_n\) as in \Cref{sec:missing},
++\[
++           P_n(u)\subseteq O_n\qquad (u\in\hat{A^*}).
++\]
++\end{theorem}
++\begin{proof}
++A missing tuple would give infinitely many reversals by
++\Cref{sec:missing}. Minimizing the enabled inputs only removes
++further entries from the last row. This contradicts \Cref{lem:finite}.
+ \end{proof}
+ 
++\begin{proof}[Proof of \Cref{thm:main}]
++Extend \(P_0(u)=\{\hat\mu(u)\}\) by \((0,j)\) for \(P_0\)
++with all idempotent inputs enabled. By \Cref{thm:add,lem:complete}
++the table \(O_1\) contains, for each \(u\), a tuple with
++first image \(\hat\mu(u)\) and set \(D(u)\) of all images
++above \(u\) at level \(j\). Taking subsets in \eqref{eq:lower}
++gives \(\cT\subseteq\bigcup_N L_N\).
++By \Cref{lem:lower-sound,lem:upper} both bounds therefore
++converge to \(\cT\). Since there are finitely many pairs,
++Algorithm~\ref{alg:compute} terminates.
++\end{proof}
++
++
++\subsection{What do the tables give at greater depths?}
++
++At depth one we kept subsets of the sets obtained. At depth
++two a set can itself contain tuples with set coordinates.
++For instance, to request a pair \((s,\{a\})\) inside such a
++set it suffices to obtain \((s,\{a,b\})\) there, writing
++\(a,b\) for images and showing just one level.
++We can take subsets in this way at every depth.
++
++For \(t,p\in M_n\) write \(t\sqsubseteq p\) if their first
++images agree and, for each \((k,i)\), every member of \(t_{k,i}\)
++is \(\sqsubseteq\) some member of \(p_{k,i}\). This defines a
++preorder by induction on \(n\), starting with equality in \(M_0\).
++Write \(\downarrow X=\{t\mid t\sqsubseteq p\text{ for some }p\in X\}\).
++
++\begin{corollary}\label{cor:all}
++At each depth \(n\),
++\[
++ \downarrow O_n
++    =\{t\in M_n\mid t\text{ is realized at some profinite word}\}.
++\]
++In fact, for each \(u\), some \(p\in O_n\) realized at \(u\)
++satisfies \(t\sqsubseteq p\) for every \(t\) realized at \(u\).
++\end{corollary}
++\begin{proof}
++Realization at a fixed \(u\) passes down the preorder, by its
++definition in \Cref{sec:algorithm}. Thus \Cref{lem:lower-sound}
++gives one inclusion. For the converse take the sequence
++\(P_0,\ldots,P_n\) of \Cref{sec:missing} with all idempotent
++inputs enabled throughout. Every tuple of \(P_d(u)\) is
++realized at \(u\). Indeed, arguing by induction on \(d\),
++the middles already have this property at their witnesses.
++Products and limits preserve realization. For insertion at
++\(h^2=h\) with middle at \(z\), we have
++\(h\leq_{\Sigma_i[<]}hzh\). Multiplying the witnesses of the
++two set members above \(h\) with \(z\) between them gives
++the required witnesses for the new members.
++
++We show by induction on \(n\) that \(P_n(u)\) itself contains
++the desired \(p\). This suffices by \Cref{lem:complete}.
++At depth zero take \(\hat\mu(u)\). At positive depth start
++with the tuple given by induction in \(P_{n-1}(u)\).
++We must keep this tuple and obtain simultaneously, for \(1\leq i\leq j\),
++the sets
++\[
++                    \bigcup_{u\leq_{\Sigma_i[<]}v}P_{n-1}(v)
++                 \quad\text{on }(n-1,i).
++\]
++Indeed each member of a requested set at this coordinate is
++realized at some such \(v\), so induction puts it below a member
++of the displayed union.
++
++First extend \(P_{n-1}\) to \(M_n\) leaving all new coordinates
++inactive. Call this family \(S\). Its projection to \(M_{n-1}\)
++is \(P_{n-1}\), since the new sets are forced singletons.
++Starting with \(S\), enable the new coordinates one at a time
++with middles from \(P_{n-1}\).
++
++To fill \((n-1,i)\) while keeping all the other coordinates,
++apply \Cref{thm:add} to the current family on \(M_n\), adding
++\((n,i)\) for \(S\) on \(M_{n+1}\). The theorem keeps the
++current tuple and gives the union of \(S(v)\) above \(u\)
++at level \(i\). Project each member of this set to \(M_{n-1}\)
++and put the result in the previously inactive coordinate
++\((n-1,i)\). This gives exactly the desired union.
++
++Why is the resulting tuple available in the family with
++\((n-1,i)\) enabled? The map just described from \(M_{n+1}\)
++to \(M_n\) preserves multiplication and letter images.
++It preserves each old insertion, since the old rules leave
++\((n-1,i)\) inactive. An insertion on \((n,i)\) projects to
++an insertion on \((n-1,i)\), possibly leaving the set unchanged,
++since the projection of each middle in \(S(z)\) belongs
++to \(P_{n-1}(z)\). Thus the inverse image of the family with
++\((n-1,i)\) enabled satisfies all the rules of the extension,
++including limits. Minimality gives the assertion.
++After all \(j\) steps we have the required tuple in \(P_n(u)\).
++\end{proof}
++
++This describes the union over all depth limits. It gives
++no procedure for selecting the tuple at a prescribed profinite
++word \(u\).
++
+ 
+ \section{Why the greatest set occurs}\label{sec:forest}
+ 
+@@ -2455,101 +2580,81 @@
+ need not occur at neutral profinite words. We will use the
+ path labels of the whole products.
+ 
+-Use the families of \Cref{def:family} with the lattices
+-\(\cV_i\) of \Cref{lem:jump}. In adapting the classes
+-\(\mathcal A_i\) of \eqref{eq:classes}, require of every
+-closed graph \(W\) in any of these classes that
+-\[
+-             m\in W(z)\quad\Longrightarrow\quad
+-             \pi_0(m)=\hat\theta(z).
+-\]
+-This holds for every family of \Cref{def:family} since insertion leaves
+-the first coordinate unchanged. We require the same witnesses
+-as before, now using \(\cP_i\) in place of \(\Sigma_i[<]\),
+-and require neutral witnesses when \(z\) is neutral.
+-\begin{itemize}
+-\item For \(W\) on \(M_n\), membership in \(\mathcal A_0\) requires
+-\(W(z)\subseteq O_n\) for every \(z\) and \(W(z)\subseteq Z_n\)
+-when \(z\) is neutral.
+-\item For \(1\leq i<j\), suppose \(W\) is on \(M_n\),
+-\(S\) is a family of \Cref{def:family} on \(M_\ell\) in
+-\(\mathcal A_{i-1}\), \(\ell\geq n\), and
+-\(m\in W(z)\), \(t\in S(h)\), \(z\leq_{\cP_i}h\).
+-For \(W\in\mathcal A_i\) we require a joint witness \(q\in O_{\ell+1}\)
+-with \(\pi_n(q)=m,\ t\in q_{\ell,i}\). When \(z\) is neutral
+-we require such a \(q\) in \(Z_{\ell+1}\).
+-\end{itemize}
++Use the sequences \(P_0,\ldots,P_n\) of \Cref{sec:missing}
++with the input morphism \(\theta=(\mu,\delta)\) and the
++lattices \(\cV_i\) of \Cref{lem:jump}.
++Recall that \(O_n\) and \(Z_n\) are the unions over all
++depth limits of the reachable tuples and of those passing
++the test with \(\{\eps\}\), respectively.
+ 
+ \begin{lemma}\label{lem:groups-complete}
+-Let \(P\) be a family of \Cref{def:family} on \(M_n\). If
+-\(W_{k,i}\in\mathcal A_{i-1}\) for every coordinate \((k,i)\),
+-then \(P\in\mathcal A_0\).
++For every such sequence and every profinite word \(u\),
++we have \(P_n(u)\subseteq O_n\), and \(P_n(u)\subseteq Z_n\)
++if \(u\) is neutral.
+ \end{lemma}
+ \begin{proof}
+-As in \Cref{lem:complete}, suppose \(P\) is a counterexample
+-minimizing the numbers of enabled inputs lexicographically,
+-highest level first. Consider any strict insertion giving a generator
+-of \(P\). Write \(t\in P(h)\) for the input,
+-\(m\in W_{k,i}(z)\) for the middle, with \(h^2=h\),
+-\(t^2=t\) and \(h\leq_{\cV_i}z\).
+-Both witnesses are neutral and
++Suppose a conclusion fails. Just as in \Cref{sec:missing},
++choose the first failing depth \(n\) and minimize its enabled
++inputs, keeping all earlier families fixed.
++
++\mypar{A missing transition}
++Some strict insertion giving a generator \((h,r)\) of \(P_n\)
++must lack a transition \(s\xrightarrow{\eps}sr\) at every
++depth limit. Otherwise, since \(M_n\) is finite and the
++transitions persist, we could choose one depth limit at which
++all these transitions are present for every \(s\) and every
++such output \(r\).
++
++Indeed, at that limit take \(p\in P_n(u)\). By
++\Cref{lem:generators}, products of generators converge to
++\((u,p)\), with tuple value eventually \(p\). Each such
++product gives a path to \(p\), reading letters and using
++empty labels for insertion outputs. Its label agrees on
++\(\cG\) with the profinite word of the product, since each
++insertion occurs at an idempotent. Thus \(p\) is reachable.
++If \(u\) is neutral, every language in \(\cG\) containing
++\(\eps\) contains \(u\) and hence eventually those products'
++profinite words and their path labels. No such language
++separates \(\{\eps\}\) from \(K_{n,p}\). Thus \(p\in Z_n\)
++as well, contrary to the failure. This also settles depth
++zero, where there are no insertions.
++
++\mypar{Following the comparison}
++Take an insertion with a missing transition, with premises
++\[
++ h^2=h,\qquad t^2=t\in P_n(h),\qquad E=t_{k,i},\qquad
++ h\leq_{\cV_i}z,\qquad m\in P_k(z).
++\]
++Both \(h,z\) are neutral. Their first images give
+ \(\delta_t=\hat\delta(h)\preceq\hat\delta(z)=\delta_m\)
+-by \eqref{eq:identity}.
+-Disable \(t_{k,i}\) on this coordinate to get \(P^-\).
+-We still have \(t\in P^-(h)\) by \Cref{lem:delete},
+-and \(P^-\in\mathcal A_0\) by minimality.
+-
+-For \(i=1\), this gives \(t\in Z_n\), while
+-\(W_{k,1}\in\mathcal A_0\) gives \(m\in Z_k\).
+-For \(i>1\) we need \(P^-\in\mathcal A_{i-2}\).
+-This already holds if \(i=2\). For \(i>2\), extend \(P^-\)
+-by a coordinate \((\ell,i-2)\) for any family \(S\) of
+-\Cref{def:family} in \(\mathcal A_{i-3}\) on \(M_\ell\),
+-\(\ell\geq n\), as in \Cref{thm:add}. Empty middle graphs
+-on the other new coordinates satisfy the hypotheses vacuously.
+-The extension belongs to \(\mathcal A_0\) by minimality, since
+-the decrease at level \(i\) precedes all additions. By \Cref{thm:add}, at each
+-profinite word the extension gives every old tuple together
+-with all tuples of \(S\) above that profinite word in \(\cP_{i-2}\).
+-Thus each joint witness is in \(O_{\ell+1}\), and also
+-in \(Z_{\ell+1}\) when that profinite word is neutral.
+-This proves \(P^-\in\mathcal A_{i-2}\).
+-
+-Now for \(i>1\), \(z\leq_{\cP_{i-1}}h\)
+-by \Cref{lem:jump}. Applying \(W_{k,i}\in\mathcal A_{i-1}\)
+-with \(P^-\) gives \(q\in Z_{n+1}\) with
+-\(\pi_k(q)=m\) and \(t\in q_{n,i-1}\).
+-Thus in all cases the insertion test succeeds at some finite
+-depth, taking a common depth for the two tests at level one.
+-
+-There are only finitely many strict insertion outputs in
+-\(M_n\). Choose one depth at which all those giving generators
+-of \(P\) supply their transitions. By \Cref{lem:generators},
+-for \(p\in P(u)\) we can take products of generators tending
+-to \((u,p)\), with tuple value \(p\) throughout after discarding
+-a finite prefix. Each product gives a path to \(p\) at this
+-fixed depth. Its label agrees on \(\cG\) with the profinite
+-word of the product, since each insertion generator lies at
+-an idempotent. Thus \(p\in O_n\). If \(u\) is neutral,
+-every language in \(\cG\) containing \(\eps\) contains \(u\),
+-hence eventually the profinite words of the products and their
+-path labels. No such language separates \(\{\eps\}\) from
+-the language \(K_{n,p}\) of path labels to \(p\). Thus \(p\in Z_n\), contradicting the choice of
+-\(P\).
+-\end{proof}
++by \eqref{eq:identity}. After disabling \(E\) on \((k,i)\),
++\Cref{lem:delete} gives \(t\in P_n^-(h)\).
++By minimality and the choice of \(n\), \(t\in Z_n\)
++and \(m\in Z_k\). At level one both tests would therefore
++succeed at a common finite depth limit.
++
++At a higher level \(z\leq_{\cP_{i-1}}h\) by \Cref{lem:jump}.
++As in \Cref{sec:missing}, extend \(P_k\) by \((n,i-1)\)
++for \(P_n^-\). By \Cref{thm:add} the extension contains at
++the neutral \(z\) a tuple \(q\) projecting to \(m\) in \(M_k\)
++with \(t\in q_{n,i-1}\). It cannot belong to \(Z_{n+1}\),
++since this would supply every missing transition.
++We again have a failure at the last depth and none earlier.
++Repeating gives the same impossible sequence of reversals
++as in \Cref{lem:finite}.
++\end{proof}
++
++The proof of \Cref{cor:all} also applies here with \(\cP_i\)
++in place of \(\Sigma_i[<]\). In particular \(\downarrow Z_n\)
++consists exactly of the tuples realized at some neutral profinite
++word, by \Cref{lem:groups-paths,lem:groups-complete}.
+ 
+ \begin{proof}[Proof of \Cref{thm:extended,thm:base}]
+-The initial family \(u\mapsto\{\hat\theta(u)\}\) on \(M_0\)
+-belongs to \(\mathcal A_{j-1}\). For \(j=1\) apply the preceding
+-lemma with no enabled inputs. For \(j>1\) take any family \(S\)
+-of \Cref{def:family} in \(\mathcal A_{j-2}\) on \(M_\ell\).
+-Extend the initial family by \((\ell,j-1)\) for \(S\).
+-Then \Cref{lem:groups-complete,thm:add} give the joint witnesses,
+-including those in \(Z_{\ell+1}\) at neutral profinite words.
+-
+-Now add to the initial family the coordinate \((0,j)\)
+-for itself with every idempotent input enabled. Again
+-\Cref{lem:groups-complete,thm:add} give in \(O_1\), for every \(u\),
++Start with \(P_0(u)=\{\hat\theta(u)\}\).
++Extend \(P_0\) by \((0,j)\) for itself with all idempotent
++inputs enabled. By \Cref{lem:groups-complete,thm:add}
++we obtain in \(O_1\), for every \(u\),
++
+ the image \(\hat\theta(u)\) together with all images above
+ \(u\) in \(\cP_j\). The lower bounds \(L_N\) of \eqref{eq:lower}, computed
+ with the reachable states \(O_1^{(N)}\), therefore exhaust the

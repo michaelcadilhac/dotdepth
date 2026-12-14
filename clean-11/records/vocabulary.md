@@ -1,0 +1,25 @@
+# What changed since clean-7?
+
+We compared [clean-7](../../clean-7/main.tex) with [the first complete draft](a.patch) before making [the second pass](b.patch). The comparison covers the algorithms, the proof obligations, and the names given to them. The first independent readings by [James](../reviews/james.md) and [Blondin–Pérez](../reviews/blondin-perez.md) include their assessments of the differences. Section numbers below refer to clean-11.
+
+## Which notions does the computation need?
+
+| Notion | Decision and reason |
+| --- | --- |
+| Level \(i\), depth \(n\), depth of the computation \(N\) | Keep the three indices. \(i\) chooses a language class. \(n\) specifies the monoid containing a tuple. Increasing \(N\) can produce new tuples in the very same \(M_n\). Example 14 needs two reversals at level three. Drop the expression “depth limit” wherever \(N\) suffices, especially next to limits of sequences. |
+| Power monoid, coordinate, projection | Keep them in §3.2. The operations already occurred in clean-7. The fixed product makes the source and target of each projection explicit. In the overview show \((m,F)\) with \((s,E)\in F\) before giving the general product. |
+| Upper and lower bounds, refinement, \(R_i\), \(B_\alpha\) | Keep them. These give a finite test for stopping. Projecting before finding a common first image would combine the incompatible witnesses \(aa\) and \(bb\) of Example 2. The upper preorders are computed on finite images. |
+| “Table”, “middle” | Drop the aliases for \(O_n\) and for the tuple \(m\) to insert. Ordinary multiplication tables still have their usual meaning. |
+| \(O_n^{(N)}\), \(O_n\) | Keep both. The first set is computed. Its union over \(N\) is used in the proof. Agreement at depth one after taking subsets suffices for the algorithm. It does not certify that all computed sets have stabilized. |
+
+## Which notions does the proof need?
+
+* **Realized at \(u\)** states a witness condition. **Membership in \(P_n(u)\)** states that a tuple can be obtained under specified insertion rules. Generation preserves the precise tuple at the precise witness when an input is disabled. Realization passes to smaller requests. Even an empty set is realized in the appropriate coordinate, whereas generation starts with singletons and preserves nonemptiness. Identifying these two assertions would invalidate the proof.
+* **The preorder \(\sqsubseteq\)** belongs only to the stronger corollary. At depth one it takes subsets with the same first image. At greater depth one larger member can serve several smaller members. Thus distinct tuples can dominate each other. Plain inclusion would miss this. The [finite check](check-examples.py) enumerates all 2,048 tuples of one depth-two example. Nine are generated, and their downward closure comprises all 264 realized tuples.
+* **Strict insertion**, **enabled input**, **inactive coordinate** distinguish growth, permission to enlarge a particular set and absence of any such permission. Clean-7 had the strictness condition and the forbidden inputs. Keep these short descriptions, state what each means, and avoid a further classification of coordinates. An inactive set remains a prescribed singleton, which matters in §§4.2 and 4.5.
+* **Possible tuples to insert.** The first draft allowed an arbitrary assignment with closed graph for every coordinate. The proof only uses independently chosen earlier families. Definition 16 now uses these, obtaining closedness from the same limit rule. The choice stays fixed under deletion. In Theorem 20 the added family can be chosen independently. In §4.3 each depth supplies just one earlier family. Imposing that restriction throughout would require a new justification of the copying argument in §5.
+* **Rows \(U_d\)** are a local way to write multiplicities in Lemma 21. They forget the actual sets and the words. One occurrence per coordinate would be insufficient because two different inputs can be disabled separately. Rows are never computed. There are no recursive classes \(\mathcal A_i\), no auxiliary stopping counters, and no recursive computation on trees or safe edges. The factorization forests in §5 serve a different purpose.
+* **Words, profinite words, finite morphisms.** Clean-7 already used all three. Keep the distinction between a word and a profinite word, and explain “finite morphism” once. This allows the proofs to distinguish a letter image from a value of the continuous extension.
+* **Neutral** abbreviates agreement with the empty word on the specified group languages. Keep it local to §7. A path to a tuple gives reachability, while the additional test for \(Z_n\) gives a neutral witness. Clean-7 already used path languages. Working with agreement on the base lets us omit its separate syntactic morphisms. The cyclic group example specifies exactly which languages define neutrality.
+
+The only extra order used to describe the output at arbitrary depth is confined to the corollary. Neither the stopping test nor the main completeness argument depends on that characterization.

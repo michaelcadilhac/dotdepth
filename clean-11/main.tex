@@ -1,0 +1,2767 @@
+\documentclass[a4paper,USenglish]{lipics-v2021}
+\hideLIPIcs
+\nolinenumbers
+\usepackage{ifdraft}
+\usepackage{algorithm,algpseudocode}
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+\usepackage{contour}
+\usepackage{csquotes}
+\usepackage{stmaryrd,tikz,microtype}
+\SetSymbolFont{stmry}{bold}{U}{stmry}{m}{n}
+\usepackage{zref-clever,zref-vario}
+\zcsetup{cap}
+\let\Cref=\zcref
+\input{define.orgtex}
+\makeatletter
+\newcommand{\mypar}[2][.]{\par\vspace{.5em}\noindent\myuline{\em #2#1}\mbox{~~}\@ifnextchar\par\@gobble\relax}
+% This draft has no byline. Leave the author counter to biblatex.
+\let\@author\@empty
+\let\@authorrunning\@empty
+\let\c@author\relax
+\makeatother
+\usepackage[backend=biber,bibencoding=utf8,style=numeric,maxcitenames=99,maxbibnames=99]{biblatex}
+% Match the LIPIcs bibliography size and retain the running title.
+\renewcommand*{\bibfont}{\fontsize{9}{12}\selectfont}
+\defbibheading{bibliography}[\refname]{%
+  \section*{#1}\addcontentsline{toc}{section}{#1}}
+\DeclareSourcemap{\maps[datatype=bibtex]{\map{
+  \step[fieldsource=doi,final]\step[fieldset=url,null]}}}
+\addbibresource{bib.bib}
+\newcommand{\Bool}{\mathrm{Bool}}
+\newcommand{\Lat}{\mathrm{Lat}}
+\newcommand{\Co}{\mathrm{co}}
+\newcommand{\im}{\operatorname{im}}
+
+\title{Separation in the Alternation Hierarchy of First-Order Logic on Words}
+\titlerunning{Separation in the Alternation Hierarchy}
+\ccsdesc[500]{Theory of computation~Regular languages}
+\keywords{regular languages, first-order logic, alternation hierarchy,
+  concatenation hierarchy, profinite words}
+\begin{document}
+\hypersetup{pdfsubject={Separation of regular languages by first-order sentences}}
+\maketitle
+
+\begin{abstract}
+Given \(j>0\), do \(j\) alternating blocks of quantifiers suffice
+to distinguish two regular languages of nonempty words?
+We quantify over positions with order, equality and letter
+predicates. We ask for one sentence
+true on every word of the first language and false on every word of
+the second, with \(j\) alternating, possibly empty blocks of quantifiers
+starting existentially followed by a quantifier-free formula.
+We decide separation by such \(\Sigma_j[<]\) sentences with \(j\)
+part of the input and produce a sentence if one exists.
+
+Even in a nonempty word the factors before, between and after
+chosen positions can be empty. We therefore work over all words.
+Level zero consists of the empty language and the set of all words.
+At level \(i>0\) we take finite unions of products
+\(L_0a_1L_1\cdots a_kL_k\) with \(k\geq 0\), where the \(a_r\)
+are letters and the \(L_r\) are complements of languages at level
+\(i-1\). Restricted to nonempty words, level \(j\) gives exactly
+the languages defined by \(\Sigma_j[<]\) sentences.
+
+Fix a morphism into a finite monoid recognizing both inputs,
+so membership in each depends only on a word's image.
+Failure of separation may require \emph{profinite words}.
+These are limits of sequences of words whose images under each
+morphism into a finite monoid are ultimately constant.
+These eventual images form the tuple representing the limit.
+A regular language contains the limit exactly when it contains
+all sufficiently late terms.
+For profinite words \(u,v\), say that \(v\) lies above \(u\) at
+a level if every language at that level containing \(u\) also
+contains \(v\). Separation fails at level \(j\) exactly when
+some \(v\) in the second language lies above some \(u\) in the first.
+
+We compute the pairs \((s,E)\) for which some profinite word
+\(u\) of image \(s\) has, for each \(r\in E\), a profinite word
+of image \(r\) above it at level \(j\). Call \(u\) a witness for
+\((s,E)\). We multiply pairs componentwise, using setwise
+multiplication on the right. At an idempotent pair we can insert
+\(m\) by enlarging \(E\) to \(E\cup E\{m\}E\) if a witness for \((s,E)\) lies above
+a profinite word of image \(m\) at the preceding level.
+We therefore keep sets of pairs whose witnesses lie above a
+common profinite word at that level, and repeat the construction.
+
+This gives a lower bound. For an upper bound we refine the
+morphism so that each new image determines the old one.
+We compute a preorder on the refined images at each level,
+putting each idempotent \(e\) below \(eme\) if the preceding
+preorder puts \(m\) below \(e\). We take the images above
+a single refined image before projecting back to the original
+monoid. We enumerate the morphisms into finite monoids. At
+each step we refine by the next morphism and allow one more
+level of nesting in the sets. We prove that the bounds eventually agree.
+\end{abstract}
+
+\clearpage
+\pdfbookmark[1]{Contents}{contents}
+\begingroup
+\small
+\setlength{\baselineskip}{11pt}
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{Introduction}
+
+Over the alphabet \(A=\{a,b\}\), quantify over positions of
+a word with order \(<\), equality and a predicate for each letter.
+Can an existential sentence be true on all words ending in \(a\)
+and false on all words ending in \(b\)?
+Any tuple of positions witnessing an existential sentence in \(a\) still witnesses it in \(ab\).
+With one alternation, however, we can say that the last letter
+is \(a\). Writing \(\mathbf a(x)\) for the letter predicate, use
+\[
+ \exists x\,\forall y\,(\mathbf a(x)\land\neg(x<y)).
+\]
+
+Thus one existential block fails, and two alternating blocks
+suffice. How can we tell, given two regular languages, whether
+a prescribed number of blocks suffices?
+
+Fix a finite alphabet \(A\). We interpret sentences on the
+nonempty words \(A^+=A^*\setminus\{\eps\}\), where \(\eps\)
+denotes the empty word. Fix a class \(\cW\) of subsets of \(A^+\).
+Given regular languages \(L,L'\subseteq A^+\) by finite automata, we ask if
+there is a \(K\in\cW\) with \(L\subseteq K\) and
+\(K\cap L'=\emptyset\). We then say that \(L\) is
+\(\cW\)_\emph{separable} from \(L'\). The order of the two
+inputs matters. Taking \(L'=A^+\setminus L\) gives the
+membership problem for \(\cW\).
+
+For \(j>0\), a \(\Sigma_j[<]\) sentence is in prenex form with
+\(j\) alternating blocks of quantifiers starting with an existential
+block, followed by a quantifier-free formula. We allow empty blocks and the truth
+constants. We also write \(\Sigma_j[<]\) for the languages
+on \(A^+\) defined by one such sentence.
+
+For three blocks, decidability of separation follows from a
+result of Place~\cite[Thm.~3.7 and Cors.~3.9, 3.11]{Place18}.
+We give a procedure taking the number of blocks as part of the input.
+
+\begin{theorem}\label{thm:logic}
+Given \(j>0\), we can decide separation and membership for
+\(\Sigma_j[<]\), and construct a separating sentence whenever one exists.
+\end{theorem}
+
+Separation by one prenex \(\Sigma_j[<]\) sentence on \(A^*\)
+reduces to the case of nonempty words (\Cref{rem:empty-word}).
+
+\mypar{Adding a block of quantifiers}
+An existential block chooses positions in a word. Mark the
+letters at these positions.
+For instance, mark the last two letters of \(aba\).
+The prefix before the first mark is \(a\). The word between
+the marks and the suffix after the last mark are both \(\eps\).
+With \(k\) marked positions we thus have \(k+1\) words,
+each possibly empty. To specify which words may occur there
+we use languages \(L_0,\ldots,L_k\) over \(A^*\).
+For prescribed letters \(a_1,\ldots,a_k\in A\), the
+\emph{marked product} \(L_0a_1L_1\cdots a_kL_k\) consists
+of the words \(w_0a_1w_1\cdots a_kw_k\) with \(w_i\in L_i\).
+With no marks the product is simply \(L_0\).
+For a class \(\cV\) of languages, the \emph{polynomial closure}
+\(\pol(\cV)\) consists of finite unions of such products with
+\(L_0,\ldots,L_k\in\cV\).
+
+Since the factors may be empty, we now work over \(A^*\).
+To alternate quantifier types we take the \emph{dual}
+\(\Co\cW\) of a class \(\cW\), i.e., the class of complements
+in \(A^*\) of its languages. We keep the notation \(\Sigma_i[<]\)
+for the corresponding language classes. Starting with
+\(\Sigma_0[<]=\Pi_0[<]=\{\emptyset,A^*\}\), put for \(i>0\)
+\begin{equation}\label{eq:hierarchy}
+ \Sigma_i[<]=\pol(\Pi_{i-1}[<]),\qquad \Pi_i[<]=\Co\Sigma_i[<] .
+\end{equation}
+For the connection with quantifier alternation, see Perrin and
+Pin~\cite{perrin-pin86} and Pin and Weil~\cite{piwe97}.
+Restricting \(\Sigma_i[<]\) to \(A^+\) gives exactly the languages
+defined by one \(\Sigma_i[<]\) sentence (\Cref{prop:logic}).
+Thus for \(L,L'\subseteq A^+\) we can seek a separator on \(A^*\).
+We use the assumption that words are nonempty when passing
+to prenex form in \Cref{sec:logic}.
+
+For example, \(A^*a_1A^*\cdots a_kA^*\) consists of the words
+from which we can obtain \(a_1\cdots a_k\) by deleting zero or more
+letters. We call \(a_1\cdots a_k\) a \emph{scattered subword}
+of each such word. The class \(\Sigma_1[<]\) consists of finite
+unions of these languages.
+Excluding every letter gives \(\{\eps\}\in\Pi_1[<]\), so the
+language \(A^*a\{\eps\}\) of our example belongs to \(\Sigma_2[<]\).
+
+\subsection{Witnesses to failure of separation}
+
+We study separation after one step
+\(\cW=\pol(\cV)\).
+Suppose a factor \(xwy\) must belong to \(R\in\cV\).
+For fixed words \(x,y\), the word \(w\) must
+belong to the two-sided quotient \(\{w\mid xwy\in R\}\).
+To keep this language in \(\cV\) we take \(\cV\) to be a
+\emph{quotienting lattice} of regular languages. It contains
+\(\emptyset,A^*\) and is closed under finite unions, finite
+intersections and two-sided word quotients.
+
+The joint action of words on the states of deterministic
+automata for \(L,L'\) gives a surjective morphism
+\(\mu\colon A^*\to M\) onto a finite monoid recognizing both
+languages. A word maps to the product of the images of its
+letters, with \(\eps\) mapped to the neutral element \(1\). Write
+\(L=\mu^{-1}(I)\) and \(L'=\mu^{-1}(J)\). It suffices to separate
+\(\mu^{-1}(s)\) from \(\mu^{-1}(m)\) for each \(s\in I,m\in J\).
+Indeed, intersect the separators over \(m\), then take the union
+over \(s\). Both operations are available in \(\cW\)
+(\Cref{lem:pol}). Conversely, any separator of \(L\) from \(L'\)
+works for every such pair of preimages.
+
+Separation of two preimages fails if there are words of
+images \(s,m\) such that every language in \(\cW\) containing
+the first also contains the second. This is why \(a\) and \(ab\) ruled out an existential
+separator. Must two such words exist whenever separation fails?
+In the unary alphabet, for instance, \(\Sigma_2[<]\) can single out
+each word, yet it cannot separate the words of length
+divisible by four from all the others (\Cref{ex:cyclic}).
+We recover the equivalence by allowing \emph{profinite words},
+limits of sequences of words whose images under each morphism
+into a finite monoid (a \emph{finite morphism}) are ultimately
+constant. For \(u=\lim_n w_n\), write
+\(\hat\mu(u)\) for the eventual value of \(\mu(w_n)\).
+The limit is the tuple of these images. Write \(\hat{A^*}\) for the set of these tuples,
+with coordinatewise multiplication. We identify each word with
+the limit of its constant sequence. Distinct words give distinct
+tuples since singletons are regular. A regular language contains
+\(u\) exactly when it contains all sufficiently late terms
+(\Cref{sec:prelims}).
+
+The profinite inequality \(u\leq_{\cU}v\) means that every
+language in the class \(\cU\) containing \(u\) contains \(v\).
+By \Cref{lem:compact}, separation of the preimages of \(s,m\)
+fails exactly when some witnesses \(u\leq_{\cW}v\) satisfy
+\(\hat\mu(u)=s,\hat\mu(v)=m\).
+
+We say that \(v\) is \emph{above} \(u\) when \(u\leq_{\cW}v\).
+Why ask for several images above \(u\) at a time?
+Suppose inserting a profinite word \(z\) between two copies of \(u\) gives
+\(u\leq_{\cW}uzu\). We may replace those copies independently
+by any \(v_1,v_2\) above \(u\) and still have
+\(u\leq_{\cW}v_1zv_2\), by compatibility with concatenation
+(\Cref{sec:prof}).
+Knowing only the image \(s\) of \(u\) leaves open which
+replacements are possible together. Put
+\begin{align*}
+ D(u)&=\{\hat\mu(v)\mid u\leq_{\cW}v\},\\
+ \cT&=\{(\hat\mu(u),E)\mid u\in \hat{A^*},\ E\subseteq D(u)\}.
+\end{align*}
+The relation \(\cT\) contains \((s,E)\) exactly when there
+is a \emph{common first witness} \(u\in\hat{A^*}\), i.e.,
+\begin{equation}\label{eq:source}
+ \hat\mu(u)=s,\qquad
+ (\forall m\in E)(\exists v\in \hat{A^*})
+ [u\leq_{\cW}v,\ \hat\mu(v)=m].
+\end{equation}
+Here \(v\) may depend on \(m\).
+Thus \((s,\{m\})\in\cT\) means that \(\mu^{-1}(s)\) is not
+\(\cW\)_separable from \(\mu^{-1}(m)\).
+
+\begin{example}\label{ex:aba}
+Two pairs \((s,\{m\}),(s,\{m'\})\in\cT\) need not have
+a common first witness.
+Take \(\cW=\Sigma_1[<]\) and \(A=\{a,b\}\).
+Map every factor of \(aba\) or \(bab\) to itself and every other
+word to \(0\). This gives a morphism into
+\[
+          M=\{\eps,a,b,ab,ba,aba,bab,0\},
+\]
+with \(0\) absorbing and concatenation giving \(0\) whenever
+the result is no longer a factor. Indeed no context can turn a
+nonfactor into a factor.
+Both \(aa\) and \(bb\) have image \(0\), whereas \(aba\) and \(bab\)
+each have a singleton preimage.
+
+For words \(w,w'\), we have \(w\leq_{\Sigma_1[<]}w'\) exactly
+when \(w\) is a scattered subword of \(w'\). Thus \(aa\) and \(bb\) are first
+witnesses for \((0,\{aba\})\) and \((0,\{bab\})\), respectively.
+Any profinite word below \(aba\) or \(bab\) is finite. Indeed, the
+language of words of length at least four belongs to \(\Sigma_1[<]\)
+and contains neither word. Its finite complement is closed
+under limits. The common scattered subwords are
+\[
+                 \eps,\ a,\ b,\ ab,\ ba .
+\]
+All are factors of \(aba\) or \(bab\), so none has image \(0\).
+Hence \((0,\{aba,bab\})\notin\cT\).
+\end{example}
+
+\begin{theorem}\label{thm:main}
+Given \(j>0\) and a surjective morphism \(\mu\colon A^*\to M\)
+into a finite monoid, we can compute the relation \(\cT\)
+of common first witnesses for \(\cW=\Sigma_j[<]\).
+\end{theorem}
+
+We give finite monoids by multiplication tables and morphisms
+by their letter images. Once we have \(\cT\), separation of
+\(L=\mu^{-1}(I)\) from \(L'=\mu^{-1}(J)\) amounts to checking
+\begin{equation}\label{eq:separator}
+                  (s,\{m\})\notin\cT
+             \qquad(s\in I,\ m\in J).
+\end{equation}
+How do we obtain the larger sets needed in the computation?
+
+\subsection{The greatest set of images above a profinite word}
+We may always start with \(\{\hat\mu(u)\}\). We can multiply
+sets \(E,F\) obtained at \(u,v\), respectively, to obtain
+\(EF=\{xy\mid x\in E,\ y\in F\}\) at \(uv\). Indeed we may
+multiply witnesses, since closure of \(\cW\) under quotients
+makes \(\leq_{\cW}\) compatible with multiplication
+(\Cref{lem:pol,sec:prof}). What does polynomial closure allow
+us to add?
+
+Let \(\cW=\pol(\cV)\) for a quotienting lattice \(\cV\),
+and let \(h,z\in\hat{A^*}\) satisfy \(h\leq_{\cV}z\). Can we replace a copy of \(h\)
+by \(z\) while preserving membership in a language of \(\cW\)?
+Even for \(\cV=\{\emptyset,A^*\}\) we have \(a\leq_{\cV}\eps\),
+yet replacing the only \(a\) in \(a\) loses membership in \(A^*aA^*\).
+
+An element is \emph{idempotent} if it equals its square.
+Suppose \(h\) is idempotent and belongs to the marked product
+\(L_0a_1L_1\cdots a_kL_k\) with \(L_i\in\cV\).
+Take a morphism \(\alpha\) recognizing this product and all
+two-sided quotients of the \(L_i\). Choose words \(w,w'\) with
+\(\alpha(w)=\hat\alpha(h)\) and \(\alpha(w')=\hat\alpha(z)\).
+Every positive power of \(w\) has the image of \(h\).
+In a sufficiently long power a factorization witnessing membership
+leaves an interior copy without any of the \(k\) marked letters.
+Replacing that copy by \(w'\) requires only preserving membership
+in a quotient of one factor language. This is where we use
+\(h\leq_{\cV}z\). The resulting word has the image of \(hzh\)
+(\Cref{lem:insert}).
+
+Thus \(h\leq_{\cW}hzh\) when \(h^2=h\). If \(E\) is contained
+in \(D(h)\), the set of images above \(h\),
+we can replace the two copies of \(h\) in \(hzh\) independently
+by profinite words above \(h\). With \(m=\hat\mu(z)\) this gives
+\begin{equation}\label{eq:wordrule}
+                 E\cup E\{m\}E\subseteq D(h).
+\end{equation}
+We call the operation taking \(E\) to \(E\cup E\{m\}E\)
+an \emph{insertion}. We restrict the rule to \(E^2=E\) so that
+we can multiply the results of several insertions without losing
+any of them. Indeed, each result contains \(E\) and is unchanged
+by multiplication by \(E\) on either side. It need not itself be idempotent.
+
+We may also pass to limits. Write \(u_n\to u\) when, for each
+finite morphism \(\alpha\), we have \(\hat\alpha(u_n)=\hat\alpha(u)\)
+eventually. If \(E\subseteq D(u_n)\) for every \(n\), then
+\(E\subseteq D(u)\). Indeed, for each image in \(E\) we can
+pass to a convergent subsequence of its witnesses
+(\Cref{sec:prof,prop:sound}).
+
+\begin{samepage}
+\begin{definition}\label{def:word}
+Let \(\mu\colon A^*\to M\) be a morphism into a finite monoid
+and \(\cV\) a quotienting lattice. Take the least assignment of a
+family \(P(u)\subseteq 2^M\) to every \(u\in\hat{A^*}\)
+satisfying the following rules.
+\begin{itemize}
+\item \(\{\hat\mu(u)\}\in P(u)\).
+\item If \(E\in P(u)\) and \(F\in P(v)\), then \(EF\in P(uv)\).
+\item If \(u_n\to u\) and \(E\in P(u_n)\) for every \(n\),
+then \(E\in P(u)\).
+\item If \(h^2=h\), \(E^2=E\in P(h)\) and \(h\leq_{\cV}z\),
+then \(E\cup E\{\hat\mu(z)\}E\in P(h)\).
+\end{itemize}
+\end{definition}
+\end{samepage}
+
+Least means for pointwise inclusion. Intersecting all solutions
+gives the least one since each rule is preserved by intersection.
+
+\begin{theorem}[Stability at a profinite word]\label{thm:word}
+For \(\cW=\pol(\cV)\) and each \(u\in\hat{A^*}\), the family
+\(P(u)\) has a greatest member under inclusion, namely
+\[
+                   D(u)=\{\hat\mu(v)\mid u\leq_{\cW}v\}.
+\]
+\end{theorem}
+
+Thus all the possible images above \(u\) occur together in
+one member of \(P(u)\).
+
+\subsection{From profinite words to a finite computation}
+
+\mypar[]{What do we compute?}
+The input to \Cref{thm:main} consists of a level \(j\) and
+a morphism \(\mu\). No profinite word is given.
+We seek the finite relation \(\cT\). By \Cref{thm:word}, at
+each \(u\) it suffices to obtain the greatest set \(D(u)\)
+with \(\hat\mu(u)\) and then take subsets. We need not decide
+which smaller sets belong to \(P(u)\).
+For a given \(u\), even access to every finite coordinate
+\(\hat\alpha(u)\) need not let us compute \(D(u)\) (\Cref{ex:cyclic}).
+
+\mypar[]{How do we certify an insertion?}
+Suppose we want to insert \(m\) into \(E\) obtained at \(h\).
+We need a profinite word \(z\) of image \(m\) with
+\(h\leq_{\Pi_{j-1}[<]}z\), i.e., \(z\leq_{\Sigma_{j-1}[<]}h\).
+For \(j=1\) the comparison is automatic. For \(j>1\) we have
+reversed the comparison. Write \(s=\hat\mu(h)\).
+Showing only the coordinates we need, we seek
+\[
+         (m,F)\qquad\text{with}\qquad (s,E)\in F,
+\]
+where \(F\) is a set of pairs obtainable above the same \(z\)
+at level \(j-1\). These pairs belong to \(M\times 2^M\)
+with coordinatewise multiplication. At the next reversal we
+keep sets of tuples such as \((m,F)\). Thus at each step we
+adjoin sets of earlier tuples.
+
+Each reversal lowers the level of the comparison, but obtaining
+\(E\) may again require insertions at level \(j\). How far must
+we go? In \Cref{sec:algorithm} we fix how many times we may
+adjoin sets. Within the resulting monoids we make all insertions
+we can justify, including any enabled by earlier ones.
+Allowing more steps can only give more pairs in \(\cT\).
+How do we know when we have them all?
+
+\mypar[]{How do we rule out a pair?}
+In \Cref{ex:aba}, the image \(0\) did not distinguish \(aa\)
+from \(bb\). Giving \(aa\) and \(bb\) singleton preimages and
+sending the other nonfactors to a new zero lets us exclude
+\((0,\{aba,bab\})\) (\Cref{ex:refinement}).
+We shall refine the morphism to make more such distinctions.
+On each refinement we compute a preorder at every level. At an
+idempotent \(e\) we allow \(e\) to increase to \(eme\) if the
+preceding preorder puts \(m\) below \(e\).
+We keep \((s,E)\) if some refined image projecting to \(s\)
+has above it a representative of every image in \(E\).
+This permits too many
+comparisons when the images do not suffice to identify compatible
+witnesses. We prove that every unwanted pair is eventually excluded.
+We stop when the surviving pairs are exactly those already obtained.
+
+\mypar[]{Why does every true pair appear?}
+A comparison used to justify an insertion might itself seem to
+require that insertion. In \Cref{sec:meaning} we count the distinct
+right products \(EX\) for \(X\subseteq M\). Multiplication cannot increase
+this number and an insertion that enlarges \(E\) decreases it.
+Once the count drops we can never return to \(E\).
+Thus we can obtain \(E\) at \(h\) without any insertion from \(E\).
+For \(j>1\), return to the comparison above. At \(z\) we can
+keep \(m\) and obtain in one set \(F\)
+all the pairs still available above \(z\), including \((s,E)\).
+\Cref{thm:add} proves this even when \(m\) is itself a tuple.
+If the insertion output is missing at every depth, the tuple
+containing \(m\) and \(F\) must also be missing at every depth. We shall see
+in \Cref{sec:reversals} why we cannot repeat this step indefinitely.
+
+\mypar[]{Why can we obtain the whole set at one profinite word?}
+For a word \(w\), obtaining \(D(w)\) by the rules of \Cref{def:word}
+reduces to the letters and \(\eps\), since
+\(D(uv)=D(u)D(v)\) by \eqref{eq:multiply}. At \(\eps\)
+insert each image above \(\eps\) into \(\{1\}\) and multiply
+the results. Each set contains \(1\), so the product contains
+every inserted image. For a letter \(a\) we shall see that
+\(D(a)=D(\eps)\{\mu(a)\}D(\eps)\).
+
+The difficulty is that at a limit we may need more images
+than occur along the sequence. Fix the limit \(u\).
+By \Cref{lem:approx} we can enlarge the families of obtainable
+sets while preserving products and insertion and keeping \(P(u)\) unchanged,
+so that the enlarged family at \(v\) depends only on
+\(\hat\alpha(v)\) for some morphism \(\alpha\) into a finite monoid.
+The algorithm never has to find \(\alpha\).
+
+In \Cref{sec:forest} we cover \(A^*\) by finitely many
+closed subsets of \(\hat{A^*}\). On each set we find one bound \(E\)
+containing \(D(v)\) and belonging to the enlarged family at
+\emph{every} \(v\) in the set. One set contains infinitely
+many terms of a sequence of words tending to \(u\),
+hence \(u\) itself. There \(D(u)\subseteq E\in P(u)\).
+Every set obtained at \(u\) is contained in \(D(u)\)
+(\Cref{prop:sound}), so \(E=D(u)\).
+
+Simon's factorization forest theorem decomposes a word into
+products in a tree of bounded height. How do we deal with
+arbitrarily many factors at one node? If there are more than
+two, all nonempty blocks of consecutive factors have the same
+idempotent image \(e\) under a finite morphism. We choose
+this morphism so that one idempotent profinite word \(h\) has the same
+enlarged family as every \(v\) of image \(e\), with
+\(D(v)\subseteq D(h)\) for all such \(v\) (\Cref{lem:refine}).
+
+Suppose two disjoint blocks have the same idempotent product
+\(E\) of bounds. By multiplication \(E\) belongs to the enlarged
+family at either block, hence also at \(h\). Every profinite word above
+\(h\) in \(\cW=\pol(\cV)\) is also above
+it in \(\cV\). We can thus insert each image in \(D(h)\) from
+\(E\) at \(h\). Multiplying the results
+gives a set containing \(E\cup ED(h)E\) throughout the preimage
+of \(e\). We keep both blocks. If there are factors between
+them, we may now allow their product to be any \(v\) of image
+\(e\), since \(ED(v)E\subseteq ED(h)E\).
+
+Applied to bounds, the forest theorem gives a block with
+idempotent product in every sufficiently long prefix. Indeed,
+a binary tree of bounded height has boundedly many leaves.
+Search the entire suffix after this block for another block
+of the same product and of length at most that bound.
+If one exists, take one ending as far to the right as possible.
+No such block remains in the suffix. There are only finitely
+many products, so we repeat this step only a bounded number of times.
+This gives the desired finite cover. We
+return to separation by sentences in \Cref{sec:logic}.
+
+
+\mypar{Related work}
+We follow Almeida's profinite approach to
+inseparability~\cite{almeida99}. For the logical hierarchy see
+also Place and Zeitoun~\cite{place-zeitoun2019}.
+
+We can describe the pairs \((s,E)\in\cT\) with a common first
+witness in terms of \emph{covering}.
+Given a language \(L\) and a finite list of languages,
+one asks for a finite cover of \(L\) by members of a quotienting lattice \(\cW\),
+each disjoint from at least one language on the list. For a
+single language this is separation, by taking the union.
+For the morphism \(\mu\), take \(L=\mu^{-1}(s)\) and the list
+\((\mu^{-1}(m))_{m\in E}\). Such a cover exists exactly when
+\((s,E)\notin\cT\). We prove this after \Cref{lem:compact}.
+
+In a concatenation hierarchy, level \(1/2\) is the polynomial
+closure of the base. Each subsequent half-integer level is obtained
+by Boolean closure followed by polynomial closure.
+Place~\cite[Thm.~3.7 and Cors.~3.9, 3.11]{Place18} established
+decidability of covering at level \(3/2\) over
+finite quotienting Boolean bases, and at level \(5/2\)
+for the Straubing--Th\'erien and dot-depth hierarchies.
+Their respective bases on \(A^*\) are \(\{\emptyset,A^*\}\) and
+\(\{\emptyset,\{\eps\},A^+,A^*\}\).
+
+In the Straubing--Th\'erien hierarchy, the class \(\Sigma_j[<]\)
+of \eqref{eq:hierarchy} on \(A^*\) is level \(j-1/2\)
+(\Cref{sec:prelims}). Thus the result at level \(5/2\) gives
+the separation result for three blocks mentioned above.
+Our procedure decides separation for every \(j>0\).
+More generally, take as base a quotienting Boolean algebra
+of languages recognized by finite groups. To decide separation
+at every positive half-level, it suffices to decide, given
+any regular language \(L\), whether a language in the base
+contains \(\eps\) and misses \(L\) (\Cref{thm:base}).
+
+\section{Preliminaries}\label{sec:prelims}
+
+\subsection{Languages and finite monoids}
+Fix a finite alphabet \(A\). Throughout, a \emph{word} is an
+element of \(A^*\). We write \(w,w'\) for words, \(\eps\)
+for the empty word and \(a,b\) for letters. For a language
+\(L\), the left quotient \(w^{-1}L\) is \(\{w'\mid ww'\in L\}\).
+We write \(Lw^{-1}\) for the right quotient, defined symmetrically.
+All languages considered here are regular.
+
+We assume monoids finite unless otherwise specified. The free
+monoid \(A^*\) and the free profinite monoid \(\hat{A^*}\)
+of \Cref{sec:prof} are exceptions. Write \(1_M\) for the neutral element
+of \(M\), or \(1\) when \(M\) is clear.
+A morphism \(\mu\colon A^*\to M\) preserves concatenation
+and sends \(\eps\) to \(1_M\). It recognizes \(L\) if
+\(L=\mu^{-1}(E)\) for some \(E\subseteq M\). We may restrict \(\mu\)
+to its image. A deterministic automaton for \(L\) gives such a morphism
+by mapping words to their actions on its states, from left to right.
+Joining several morphisms means taking their tuple, again
+restricted to its image. We say that \(\alpha\) \emph{refines} \(\mu\)
+if equal \(\alpha\)_images imply equal \(\mu\)_images.
+Thus \(\mu=\pi\alpha\) for a morphism \(\pi\) on the image of \(\alpha\).
+If \(\mu\) recognizes \(L\), each quotient \(w^{-1}L(w')^{-1}\)
+is recognized by \(\mu\) and depends only on \(\mu(w),\mu(w')\).
+Thus \(L\) has only finitely many such quotients.
+
+\mypar{Intersecting marked products}
+When several marked products use the same part of a word, we
+must preserve the requirements of every factor containing that part.
+Given finitely many languages in a quotienting lattice \(\cV\),
+adjoin all their two-sided word quotients. For the resulting
+family \(\cL\), put
+\[
+           q(w)=\{L\in\cL\mid w\in L\},
+\]
+ordered by inclusion. If \(q(w)\subseteq q(w')\), then
+\(q(xwy)\subseteq q(xw'y)\), since \(xwy\in L\) amounts to
+\(w\in x^{-1}Ly^{-1}\) and this quotient belongs to \(\cL\).
+Thus equality under \(q\) is a congruence and inclusion is
+compatible with multiplication. \(q(A^*)\), ordered by inclusion,
+is a finite monoid with product \(q(w)q(w')=q(ww')\) and neutral element
+\(q(\eps)\). For each word \(w\), the words \(w'\) with
+\(q(w)\subseteq q(w')\) form the language
+\(\bigcap_{L\in q(w)}L\) in \(\cV\), with empty intersection \(A^*\).
+
+For the following closure properties see also
+Place and Zeitoun~\cite[Lem.~27 and Thm.~29]{pzGeneric19}.
+
+\begin{lemma}\label{lem:pol}
+If \(\cV\) is a quotienting lattice, so is \(\cW=\pol(\cV)\).
+Moreover, for \(L,R\in\cW\) and \(a\in A\), both the marked
+concatenation \(LaR\) and the concatenation \(LR\) belong to \(\cW\).
+\end{lemma}
+\begin{proof}
+In taking a left quotient by a letter of a marked product we may
+consume the letter in its first factor, or use it as the first mark
+if the first factor contains \(\eps\) and the letters agree. This gives
+a union of marked products. Right quotients are symmetric.
+Distributing \(LaR\) over unions puts the new mark \(a\)
+between the two lists of marks in each product.
+Write \(LR\) as
+\(\bigcup_{a\in A}La(a^{-1}R)\), adding \(L\) if \(\eps\in R\).
+
+To intersect two marked products, let \(q\) record membership
+in all their factor languages and the quotients of these languages.
+In a word belonging to both products, superimpose the two lists
+of marks, allowing marks to coincide. Keep the marked letters
+and replace each intervening word \(w\), including the prefix
+and suffix, by \(\bigcap_{L\in q(w)}L\). The resulting marked
+product contains the word and lies in both original products.
+Indeed the image of each original factor can only increase by
+compatibility, so the factor remains in the required language.
+There are finitely many alignments and images, so taking the
+union over the patterns
+that occur proves intersection closure.
+\end{proof}
+
+In particular all classes of \eqref{eq:hierarchy} are quotienting
+lattices, since complementation commutes with taking quotients
+and exchanges unions and intersections.
+
+In a concatenation hierarchy one usually takes Boolean closure
+\(\Bool\) before the next polynomial closure. Why do complements
+suffice in \eqref{eq:hierarchy}? We have
+\[
+ \pol(\Pi_i[<])=\pol(\Bool(\Sigma_i[<])).
+\]
+Indeed \(\pol(\Pi_i[<])\) contains \(\Sigma_i[<]\). For \(i=1\)
+it contains the two constants and their marked products.
+Inductively \(\Sigma_i[<]\) contains \(\Bool(\Sigma_{i-1}[<])\),
+hence so does \(\Pi_i[<]\). Taking marked products then gives
+\(\Sigma_i[<]\subseteq\pol(\Pi_i[<])\). Thus the left side contains
+both \(\Sigma_i[<]\) and its complements, and hence the right side
+by \Cref{lem:pol}. The other inclusion is immediate.
+
+\subsection{Profinite words and inequalities}\label{sec:prof}
+
+To obtain witnesses when no two words suffice, we use limits
+(see also~\cite{pin2009}). List all morphisms from \(A^*\) into finite
+monoids, up to renaming elements. Represent a word \(w\) by the tuple of all
+its images. Distinct words give distinct tuples, since singletons are
+regular. A sequence of tuples converges if in each coordinate the
+values are ultimately constant. The \emph{free profinite monoid}
+\(\hat{A^*}\) consists of the limits of sequences of words. Equivalently,
+a tuple belongs to \(\hat{A^*}\) if any finite number of its coordinates can
+be realized simultaneously by a word. For the converse, realize the
+first \(n\) coordinates for each \(n\) in turn.
+
+We call the elements of \(\hat{A^*}\) \emph{profinite words}
+and usually write \(u,v,h,z\) for them. We identify each word with
+the limit of the constant sequence it defines.
+Multiplication is coordinatewise and continuous, that is, it
+commutes with limits. Each morphism \(\mu\colon A^*\to M\) extends
+to a continuous morphism \(\hat\mu\colon \hat{A^*}\to M\) by reading its
+coordinate. By joining morphisms we can specify any finite
+collection of coordinate values at \(u\) by a single preimage
+\(\hat\mu^{-1}(\hat\mu(u))\).
+
+\mypar{Limits and finite images}
+A set is \emph{closed} if it contains the limits of its convergent
+sequences. Its closure consists of all limits of sequences from it.
+Indeed, if a sequence of such limits converges to \(u\), replace its
+\(n\)th term by a member of the set agreeing with it on the first
+\(n\) coordinates. The resulting sequence still converges to \(u\).
+In particular \(A^*\) is dense in \(\hat{A^*}\), i.e.,
+its closure is \(\hat{A^*}\).
+
+A set is \emph{compact} if every sequence in it has a subsequence
+converging to a point of the set. The monoid \(\hat{A^*}\) is compact.
+Indeed one can successively restrict to infinite subsequences constant
+on the first, second, and subsequent coordinates, then take the diagonal.
+The limit still satisfies the finite realizability condition.
+This also works in finite products of \(\hat{A^*}\) and finite monoids,
+where convergence in a finite monoid means eventual constancy.
+Thus every closed set in these products is compact. Conversely,
+in a compact set each convergent sequence has a subsequence whose
+limit belongs to the set, so the set is closed.
+In particular, if a condition on \((u,v)\) is preserved under
+limits, so is the existence of a witness \(v\) for \(u\).
+Indeed, given \(u_n\to u\) and witnesses \(v_n\), pass to a
+subsequence on which the \(v_n\) converge. Their limit works for \(u\).
+
+A subset of \(\hat{A^*}\) is \emph{recognizable} if it is
+the preimage of a subset of a finite monoid under a continuous
+morphism. By density this morphism is the unique continuous
+extension \(\hat\mu\) of its restriction \(\mu\) to \(A^*\).
+For tuples of profinite words and elements of finite monoids,
+membership must depend only on the images of the profinite
+words under one such \(\hat\mu\) and on the finite components.
+Joining morphisms gives closure under
+Boolean operations.
+
+Along a convergent sequence, membership in a recognizable set
+eventually agrees with membership of the limit. Thus recognizable
+sets are closed.
+
+The closure of a regular language \(L=\mu^{-1}(E)\) is
+\(\hat\mu^{-1}(E)\). Indeed, any sequence of words
+converging to a point of this preimage is eventually in \(L\).
+We identify a regular language with its closure whenever we
+consider profinite words. Thus for any finite morphism \(\alpha\),
+the image of this closure under \(\hat\alpha\) is \(\alpha(L)\).
+Passing to closures preserves Boolean operations and products.
+For products, the product of two closures is closed by compactness
+and continuity of multiplication,
+and each of its points is a limit of products from the two languages.
+Since regular languages are closed under concatenation, products
+of recognizable subsets of \(\hat{A^*}\) are recognizable.
+
+A sequence converging to a word \(w\) is eventually equal to
+\(w\), since \(\{w\}\) is recognizable. Hence every factorization
+of \(w\) into profinite words has all its factors in \(A^*\).
+Indeed, approximate the factors by words. Their product eventually
+equals \(w\). With the number of factors fixed, \(w\) has only
+finitely many factorizations, so one occurs on a subsequence.
+
+To obtain idempotents we shall take limits of powers. In a finite
+monoid the powers of an element are eventually periodic.
+For \(n\) large enough, \(n!\) and \(2n!\) are both
+in the periodic part and divisible by the period. Thus
+\(m^{n!}\) stabilizes at an idempotent \(m^\omega\). Taking this limit coordinatewise gives the
+idempotent profinite word \(u^\omega=\lim_n u^{n!}\) in \(\hat{A^*}\).
+The map \(u\mapsto u^\omega\) is continuous, since
+\(\hat\mu(u^\omega)=\hat\mu(u)^\omega\) for every finite morphism \(\mu\).
+For a letter \(a\), the singleton \(\{a^\omega\}\) is closed
+but cannot be recognizable. Indeed \(a^{n!}\to a^\omega\)
+and no term equals the limit, since
+convergence to a word implies eventual equality.
+
+\mypar{Inequalities}
+For a quotienting lattice \(\cV\), recall
+\[
+ u\leq_{\cV}v
+ \quad\Longleftrightarrow\quad
+ (\forall L\in\cV)\,[u\in L\ \Rightarrow\ v\in L].
+\]
+Inequalities are preserved under limits. If \(u_n\to u\),
+\(v_n\to v\) and \(u_n\leq_{\cV}v_n\) for all \(n\), then
+\(u\leq_{\cV}v\). Indeed a language violating the implication
+at \(u,v\) would eventually violate it at \(u_n,v_n\).
+The preorder is compatible with multiplication by words
+on either side by quotient closure, hence by profinite words
+by passing to limits.
+
+To pass from separating profinite words to separating sets we use the
+following consequence of compactness. A countable cover of a
+compact set by recognizable sets has a finite subcover. Otherwise
+take a point missing the first \(n\) sets for each \(n\), and pass
+to a convergent subsequence. The limit belongs to one of the sets,
+so the subsequence is eventually in it, a contradiction.
+This applies to regular languages, of which there are only countably many.
+
+\begin{lemma}[Compact separation]\label{lem:compact}
+For compact \(C,C'\subseteq \hat{A^*}\), there is an \(L\in\cV\) containing
+\(C\) and disjoint from \(C'\) if and only if there are no
+\(u\in C,v\in C'\) with \(u\leq_{\cV}v\).
+\end{lemma}
+\begin{proof}
+Necessity follows from the definition. Conversely, for fixed \(u\in C\)
+and each \(v\in C'\) choose a language in \(\cV\) containing
+\(u\) but excluding \(v\). Their complements cover \(C'\).
+Intersect the languages corresponding to a finite subcover.
+The resulting language contains \(u\) and misses \(C'\).
+Finitely many such languages cover \(C\), so take their union.
+\end{proof}
+
+For any quotienting lattice \(\cW\), let us apply this lemma
+to the relation \(\cT\) of common first witnesses for
+\(\mu\colon A^*\to M\). For \(s\in M\) and \(E\subseteq M\), can we
+cover \(\mu^{-1}(s)\) by finitely many languages in \(\cW\),
+each disjoint from \(\mu^{-1}(m)\) for some \(m\in E\)?
+If \((s,E)\in\cT\), let \(u\) be a common first witness.
+Any finite \(\cW\)_cover of \(\mu^{-1}(s)\) covers its closure,
+so one member contains \(u\). For each \(m\in E\) this member
+also contains a profinite word \(v\) above \(u\) of image \(m\).
+Approximating \(v\) by words gives a point of intersection with
+\(\mu^{-1}(m)\).
+Conversely, if \((s,E)\notin\cT\), each \(u\in\hat\mu^{-1}(s)\)
+has some \(m\in E\) with no \(v\) of image \(m\) satisfying \(u\leq_{\cW}v\).
+By \Cref{lem:compact} there is a language in \(\cW\) containing \(u\)
+and missing \(\mu^{-1}(m)\). Take a finite subcover of
+\(\hat\mu^{-1}(s)\).
+
+\subsection{Profinite inequalities for polynomial closure}
+
+Return to \(\cW=\pol(\cV)\).
+To compute the images above a product from those above its
+factors, we show how a factorization of \(u\) induces one of \(v\) when \(u\leq_{\cW}v\).
+We may also keep a specified letter between the factors.
+For the unmarked case see Almeida,
+Kl\'ima and Kunc~\cite[Thm.~3.1 and Cor.~3.2]{almeidaKK18}.
+
+\begin{lemma}\label{lem:cuts}
+Let \(\cW=\pol(\cV)\) for a quotienting lattice \(\cV\) and
+let \(c\) be a letter or \(\eps\). If \(u_1,u_2,v\in\hat{A^*}\) satisfy \(u_1 c u_2\leq_{\cW}v\),
+then \(v=v_1 c v_2\) with \(u_i\leq_{\cW}v_i\) for \(i=1,2\).
+\end{lemma}
+\begin{proof}
+List the languages in \(\cW\), repeating them if necessary.
+For \(i=1,2\) let \(L_{i,n}\) be the intersection of those
+among the first \(n\) containing \(u_i\), with empty intersection
+\(A^*\). Then \(u_1 c u_2\in L_{1,n} c L_{2,n}\in\cW\) by \Cref{lem:pol}.
+Thus \(v=v_{1,n} c v_{2,n}\) with \(v_{i,n}\in L_{i,n}\).
+Pass to a subsequence on which both factors converge, say to
+\(v_1,v_2\). Then \(v_1 c v_2=v\), and every language in
+\(\cW\) containing \(u_i\) contains \(v_{i,n}\) eventually,
+hence \(v_i\).
+\end{proof}
+
+For the set of images \(D(u)=\{\hat\mu(v)\mid u\leq_{\cW}v\}\)
+this gives
+\begin{equation}\label{eq:multiply}
+                         D(uv)=D(u)D(v).
+\end{equation}
+Indeed \Cref{lem:cuts} gives the forward inclusion, and
+compatibility with multiplication gives the reverse inclusion.
+The following special case of polynomial insertion suffices
+here. See Pin and Weil~\cite{piwe97} and the fixed-alphabet
+formulation of Place and Zeitoun~\cite[Thm.~54]{pzGeneric19}.
+
+\begin{lemma}[Polynomial insertion]\label{lem:insert}
+For every quotienting lattice \(\cV\), if \(h,z\in\hat{A^*}\) satisfy \(h^2=h\) and
+\(h\leq_{\cV}z\), then \(h\leq_{\pol(\cV)}hzh\).
+\end{lemma}
+\begin{proof}
+Consider a marked product with \(k\) marks containing \(h\).
+Choose a finite morphism recognizing the product and all
+two-sided quotients of its factor languages. Let the words \(w,w'\)
+represent the images of \(h,z\), respectively. Then \(w^{k+3}\)
+has the image of \(h\) and belongs to the product. In a witnessing
+factorization at least one interior copy of \(w\) contains
+no mark. It lies within a factor, so with its surroundings
+fixed it need only belong to a two-sided quotient of the factor
+language. This holds also for \(w=\eps\), taking the factor at
+the cut. The quotient contains \(w\), hence also \(h\)
+since the morphism recognizes it. As it belongs to \(\cV\),
+it contains \(z\), hence \(w'\). Substitution gives a word in the
+product with the image of \(hzh\). Hence \(hzh\) belongs to the product. Finite unions preserve the
+implication.
+\end{proof}
+
+\begin{proposition}\label{prop:sound}
+For the rules of \Cref{def:word} with \(\cW=\pol(\cV)\),
+each set in the least family \(P(u)\) generated at \(u\)
+is contained in \(D(u)\).
+\end{proposition}
+\begin{proof}
+We verify the rules for \(u\mapsto 2^{D(u)}\).
+Reflexivity gives \(\hat\mu(u)\in D(u)\) and products follow
+from \eqref{eq:multiply}. Suppose \(u_n\to u\) and
+\(E\subseteq D(u_n)\) for every \(n\). For each \(m\in E\),
+choose \(v_n\) above \(u_n\) with \(\hat\mu(v_n)=m\).
+Any subsequential limit lies above \(u\) and has image \(m\).
+Thus \(E\subseteq D(u)\).
+
+For insertion let \(h^2=h\), \(h\leq_{\cV}z\) and \(E\subseteq D(h)\).
+By \Cref{lem:insert}, \(h\leq_{\cW}hzh\). Thus
+\(E\{\hat\mu(z)\}E\subseteq D(hzh)\subseteq D(h)\)
+by \eqref{eq:multiply} and transitivity.
+\end{proof}
+
+\begin{example}\label{ex:cyclic}
+Why are products and limits alone insufficient? Take
+\(A=\{a\}\), \(\cW=\Sigma_2[<]\) and the morphism
+\(\mu(a)=g\) onto the cyclic group \(M=\{1,g,g^2,g^3\}\) of order four.
+Every word can be singled out in \(\cW\) by a marked product
+with all factors equal to \(\{\eps\}\). Thus \(D(a^n)=\{g^n\}\).
+At the limit \(a^\omega\) of \(a^{n!}\) we obtain only
+\(\{1\}\) by taking the limit of the sets \(D(a^{n!})\).
+
+How do we obtain more images at \(a^\omega\)?
+\(a\) is a scattered subword of every sufficiently large power
+of \(a\), so \(a\leq_{\Sigma_1[<]}a^\omega\).
+Thus \(a^\omega\leq_{\Pi_1[<]}a\). At \(a^\omega\)
+we may insert \(g\) into \(\{1\}\), obtaining \(\{1,g\}\).
+Products give
+\[
+                \{1,g\}^3=M=D(a^\omega).
+\]
+In particular the preimage of \(1\) cannot be separated from its
+complement, although each of its words can.
+\end{example}
+
+
+Computing the relation \(\cT\) of common first witnesses
+differs from finding the images \(D(u)\)
+above a given \(u\in\hat{A^*}\). Suppose an algorithm could
+return \(D(u)\) by asking for \(\hat\alpha(u)\) for any
+finite morphism \(\alpha\). At \(a^\omega\) it would ask only finitely
+many questions before returning \(M\). A sufficiently late
+\(a^{n!}\) gives the same answers to all these questions, yet
+\(D(a^{n!})=\{1\}\).
+
+
+\section{Computing the pairs with a common first witness}\label{sec:algorithm}
+
+Fix \(j>0\) and \(\mu\colon A^*\to M\) onto. We seek the pairs
+\((s,E)\in\cT\) of \eqref{eq:source} for which every image in \(E\)
+occurs above one common profinite word of image \(s\) at level \(j\).
+We first give a finite computation which can exclude pairs.
+We then give one which can establish that a pair belongs to \(\cT\).
+We shall improve both until they agree.
+
+\subsection{An upper bound by preorders on finite monoids}
+
+Let \(\alpha\colon A^*\to H\) be a finite refinement of \(\mu\),
+onto \(H\), with \(\mu=\pi\alpha\). If \(h^2=h\) and
+\(z\leq_{\Sigma_{i-1}[<]}h\), then \(h\leq_{\Pi_{i-1}[<]}z\),
+so \(h\leq_{\Sigma_i[<]}hzh\) by \Cref{lem:insert}.
+What comparisons does this force on \(H\)?
+
+Start with \(R_0=H\times H\). For \(1\leq i\leq j\), take
+the least preorder \(R_i\) on \(H\) compatible with multiplication
+and satisfying
+\begin{equation}\label{eq:upperrule}
+                 e^2=e,\quad m\,R_{i-1}\,e
+                 \quad\Longrightarrow\quad e\,R_i\,eme .
+\end{equation}
+Thus we include the pairs \((xey,xemey)\) for all \(x,y\in H\)
+and take the reflexive transitive closure. To keep the first
+witness common to every requested image, take the elements above
+\emph{one} \(s\in H\) before projecting. Our upper bound is
+\begin{equation}\label{eq:upper}
+ B_\alpha=\{(\pi(s),E)\mid s\in H,\quad
+                 E\subseteq\{\pi(m)\mid s\,R_j\,m\}\}.
+\end{equation}
+
+\begin{example}\label{ex:refinement}
+Return to the factors of \(aba,bab\) in \Cref{ex:aba} at level one.
+For \(\alpha=\mu\), the rule at \(1\) gives \(1\,R_1\,m\)
+for every \(m\). In particular \(aa\) is below \(aba\) on taking
+images, by inserting \(b\), and \(bb\) is below \(bab\).
+Since \(aa,bb\) have the same image \(0\), the upper bound
+still contains \((0,\{aba,bab\})\).
+
+Instead keep every scattered subword of \(aba\) or \(bab\)
+and send all other words to a zero. This adds just \(aa,bb\)
+to the seven nonzero elements. Concatenation is again well defined,
+since if \(xwy\) is a scattered subword of \(aba\) or \(bab\), so is \(w\).
+The only idempotents are \(1\) and the new zero. Thus the rule
+allows insertion of words at arbitrary cuts, with the new zero
+remaining zero. The three images projecting to the old \(0\)
+are \(aa,bb\) and the new zero. Their respective sets of upper
+images project to \(\{0,aba\},\{0,bab\},\{0\}\).
+This excludes the unwanted pair.
+\end{example}
+
+\begin{lemma}\label{lem:upper}
+The sets \(B_\alpha\) decrease under refinement, and
+\(\cT=\bigcap_\alpha B_\alpha\).
+\end{lemma}
+\begin{proof}
+Write \(R_i^\alpha\) when comparing different morphisms.
+Projection to a coarser image preserves \eqref{eq:upperrule},
+products and transitivity. Thus it preserves every comparison
+by induction on \(i\), and the sets decrease.
+
+Let \(\alpha_d\) join \(\mu\) to the first \(d\) morphisms of
+\Cref{sec:prof}. We prove by induction on \(i\) that
+\begin{equation}\label{eq:preorders}
+ u\leq_{\Sigma_i[<]}v
+ \quad\Longleftrightarrow\quad
+ \hat\alpha_d(u)\,R_i^{\alpha_d}\,\hat\alpha_d(v)
+                 \quad\text{for all }d .
+\end{equation}
+This holds at level zero. For the forward implication at level \(i>0\),
+fix \(\alpha=\alpha_d\). Apply \Cref{thm:word} to \(\alpha\)
+with \(\cV=\Pi_{i-1}[<]\). All sets obtained at \(u\) consist of
+elements above \(\hat\alpha(u)\) in \(R_i^\alpha\).
+Indeed this holds for singletons initially and is preserved by
+products and limits. For insertion at \(h^2=h\), put
+\(e=\hat\alpha(h)\), \(m=\hat\alpha(z)\). By induction
+\(m\,R_{i-1}^\alpha\,e\). If \(e\) is below both \(x,y\), then
+\(e\,R_i^\alpha\,eme\,R_i^\alpha\,xmy\).
+This proves the assertion, hence the implication by the greatest
+set in \Cref{thm:word}.
+
+Conversely, fix \(L\in\Sigma_i[<]\). For all sufficiently large
+\(d\), \(\alpha_d\) recognizes \(L\) and every two-sided quotient
+of \(L\). We claim that eventually \(R_i^{\alpha_d}\) preserves
+membership in each of these languages in the forward direction.
+Indeed preservation of all the quotients defines a compatible
+preorder on the images, as in \Cref{sec:prelims}. If the claim
+fails, then for infinitely many \(d\) some generating pair
+\((e_d,e_dm_de_d)\) violates it. Take an idempotent profinite
+word \(h_d\) of image \(e_d\), by raising a representative to
+its idempotent power, and a representative \(z_d\) of \(m_d\).
+
+Pass to a subsequence with one fixed quotient witnessing failure,
+\(h_d\to h\) and \(z_d\to z\). We have \(h^2=h\). For every fixed
+\(b\), projecting the comparison of \(m_d,e_d\) to \(\alpha_b\)
+for \(d\geq b\) gives
+\(\hat\alpha_b(z)\,R_{i-1}^{\alpha_b}\,\hat\alpha_b(h)\)
+in the limit. Thus \(z\leq_{\Sigma_{i-1}[<]}h\) by induction.
+By \Cref{lem:insert}, \(h\leq_{\Sigma_i[<]}hzh\).
+Yet the chosen quotient belongs to \(\Sigma_i[<]\), contains
+\(h\) and omits \(hzh\), a contradiction. This proves the claim
+and the converse in \eqref{eq:preorders}.
+
+Every refinement is refined by some \(\alpha_d\). Hence genuine
+witnesses give membership in every \(B_\alpha\).
+For the reverse inclusion suppose \((s,E)\in B_{\alpha_d}\)
+for every \(d\). Choose a representative \(u_d\) of the common
+first image in \eqref{eq:upper} and, for each \(m\in E\), a
+representative \(v_{m,d}\) of an upper image projecting to \(m\).
+Pass to a subsequence on which all these representatives converge.
+Their limits have the prescribed \(\mu\)_images. Projecting to each
+fixed \(\alpha_b\) as above and using \eqref{eq:preorders} gives
+a single first witness for all of \(E\). Since the bounds
+decrease and there are only finitely many pairs, some
+\(\alpha_d\) excludes all false pairs at once.
+\end{proof}
+
+\subsection{A lower bound by products and power monoids}
+
+In \eqref{eq:upperrule} we checked the reversed comparison on
+finite images. To establish that a pair belongs to \(\cT\), we
+need one witness for both the input set and the comparison.
+For instance, to apply \Cref{def:word} at level \(j\) with
+\(h^2=h\) and \(E^2=E\), we seek
+\begin{equation}\label{eq:ordinarycomparison}
+       z\leq_{\Sigma_{j-1}[<]}h,\qquad
+       \hat\mu(z)=m,\qquad \hat\mu(h)=s,\qquad E\in P(h)
+\end{equation}
+with \(P\) as in \Cref{def:word}. Thus we want \((s,E)\)
+among the pairs above a profinite word of image \(m\).
+In turn, to insert such a pair we shall need comparisons
+involving sets of pairs. We provide space for each successive
+set as follows.
+
+For any finite monoid \(H\), the \emph{power monoid} \(2^H\)
+uses setwise multiplication with unit \(\{1_H\}\).
+Starting with \(M_0=M,\ \beta_0=\mu\), put
+\begin{equation}\label{eq:tower}
+ M_{n+1}=M_n\times\prod_{i=1}^j 2^{M_n},\qquad
+ \beta_{n+1}(a)=
+   \bigl(\beta_n(a),\{\beta_n(a)\},\ldots,\{\beta_n(a)\}\bigr).
+\end{equation}
+Here \(\beta_n\colon A^*\to M_n\) is specified by its letter
+images. Each new set records tuples above a common first witness
+at one of the \(j\) levels. In \(M_n\) we write \(\pi_k\)
+for projection onto \(M_k\), \(0\leq k\leq n\), and
+\(t_{k,i}\subseteq M_k\) for the set added at step \(k+1\)
+for level \(i\), where \(0\leq k<n\).
+
+We explain the intended meaning before giving the rules.
+Say that \(t\in M_n\) is \emph{realized} at \(u\in\hat{A^*}\) if
+\(\pi_0(t)=\hat\mu(u)\) and for each coordinate \((k,i)\),
+\[
+  (\forall m\in t_{k,i})(\exists v\in\hat{A^*})\quad
+       u\leq_{\Sigma_i[<]}v\quad\text{and }m
+       \text{ is realized at }v .
+\]
+This is inductive since \(m\in M_k\) with \(k<n\).
+In particular, the first image and all sets of \(t\) refer to
+the same \(u\). Every projection \(\pi_k(t)\) is realized there too.
+At depth one, the set \(E=t_{0,j}\) need only be contained
+in \(D(u)\), the set of images above \(u\) at level \(j\). This suffices for soundness, even if
+we do not know that \(E\in P(u)\) as in \eqref{eq:ordinarycomparison}.
+
+\mypar{Computation to depth \(N\geq1\)}
+Start in each \(M_n\), \(0\leq n\leq N\), with the unit and the
+images of letters under \(\beta_n\). Close the sets simultaneously
+under multiplication and the following insertions until no set
+changes. Denote the results by \(O_n^{(N)}\).
+
+Take an idempotent tuple \(t\in M_n\), a coordinate \((k,i)\)
+and a tuple \(m\in M_k\) to insert. Put \(E=t_{k,i}\). Write
+\(I_{k,i}(t,m)\) for \(t\) with just this set replaced by
+\(E\cup E\{m\}E\).
+We consider only \emph{strict} insertions, those for which the
+set grows. Include the output in the set for \(M_n\) in the following cases.
+\begin{itemize}
+\item For \(i=1\), we have obtained \(t\) in \(M_n\) and \(m\)
+in \(M_k\).
+\item For \(i>1\) and \(n<N\), we have obtained a tuple
+\(q\in M_{n+1}\) with
+\begin{equation}\label{eq:reverse}
+                     \pi_k(q)=m,\qquad t\in q_{n,i-1}.
+\end{equation}
+At \(n=N\) we omit this second kind of insertion.
+\end{itemize}
+Indeed, if \(q\) is realized at \(z\), the first condition
+gives \(m\) at \(z\) and the second gives \(t\) at some \(h\)
+above \(z\) at level \(i-1\). Only the projection of \(q\) and this one set enter the comparison.
+We need not have obtained \(t\) separately.
+
+Every set being computed is finite and the rules only add elements.
+Increasing \(N\) preserves all previous derivations. We obtain
+the increasing sets
+\begin{equation}\label{eq:lower}
+        L_N=\{(\pi_0(t),E)\mid t\in O_1^{(N)},\ E\subseteq t_{0,j}\}.
+\end{equation}
+In particular, we take subsets separately for each tuple.
+
+\begin{example}\label{ex:twice}
+Take \(j=3\) and \(\mu(a)=g\) generating the cyclic group of
+order four of \Cref{ex:cyclic}. We shall obtain
+\((1,\{1,g\})\) using two successive reversals. Write
+\(x=\beta_1(a)\), \(y=\beta_2(a)\) and \(d=\beta_3(a)\).
+All three have fourth power the unit of the corresponding monoid.
+
+To insert \(g\) into the unit of \(M_1\) on coordinate \((0,3)\),
+we need a tuple of \(M_2\) projecting to \(g\) with \(1_{M_1}\)
+in its \((1,2)\) set. The letter gives \(y\) with set \(\{x\}\).
+As \(xx^3=1_{M_1}\), it suffices to insert \(x^3\) at the
+unit of \(M_2\) on this coordinate, then multiply by \(y\) on the left.
+
+For this second insertion we need a tuple of \(M_3\) projecting
+to \(x^3\) with \(1_{M_2}\) in its \((2,1)\) set. At depth three
+we can insert \(y\) at the unit of \(M_3\) on this coordinate,
+since the unit and \(y\) are already available. Multiplying on
+the left by \(d^3\) gives the required tuple. Here are the sets
+in the three steps, writing \(1\) for each unit.
+\[
+\begin{array}{ccll}
+ \text{Monoid}&\text{Coordinate}&\text{After insertion}&
+                  \text{After multiplication}\\ \hline
+ M_3 &(2,1)& \{1,y\}& \{y^3\}\{1,y\}=\{y^3,1\}\\
+ M_2 &(1,2)& \{1,x^3\}& \{x\}\{1,x^3\}=\{x,1\}\\
+ M_1 &(0,3)& \{1,g\}&
+\end{array}
+\]
+Thus the two reversals succeed. Cubing \(\{1,g\}\) gives \(M\),
+and multiplication by powers of \(x\) gives this set with
+any first image. Hence \(L_3=M\times 2^M\).
+
+Depth two would not suffice. In \(M_2\) the \((1,2)\) set would
+remain the singleton of the corresponding power of \(x\), since
+insertion there requires \(M_3\). Thus to insert \(g^r\) on
+\((0,3)\) we would need \(t=x^r\) idempotent, forcing \(t=1\)
+and \(g^r=1\). This gives no strict insertion.
+\end{example}
+
+\subsection{Why an insertion in the computation is sound}
+
+\begin{lemma}\label{lem:lower-sound}
+Every tuple in \(O_n^{(N)}\) is realized at some profinite word.
+In particular, \(L_N\) is contained in the relation \(\cT\)
+of common first witnesses.
+\end{lemma}
+\begin{proof}
+Realization is preserved under products and limits. This follows
+by induction on \(n\), multiplying the witnesses of set members
+and, for limits, passing to convergent subsequences of those
+witnesses. The initial tuples are realized at \(\eps\) and the
+corresponding letters by reflexivity.
+
+Consider insertion into an idempotent \(t\) on coordinate \((k,i)\).
+Both cases of the rule give \(t\) at \(h\) and \(m\) at \(z\)
+with \(h\leq_{\Pi_{i-1}[<]}z\). For \(i=1\) any two witnesses
+suffice. For \(i>1\) use the witness of \(q\) in \eqref{eq:reverse}.
+Although \(t^2=t\), we need not have \(h^2=h\).
+We shall realize the output at \(u=h^\omega\).
+
+Let \(v\) be a limit of a subsequence of \(h^{d!-1}\) as
+\(d\to\infty\). Then \(vh=u\). Since every positive power of
+\(t\) equals \(t\), it is realized at both \(u\) and \(v\).
+In particular all its unchanged coordinates work at \(u\).
+By compatibility \(u=vh\leq_{\Pi_{i-1}[<]}vz\).
+Thus \(u\leq_{\Sigma_i[<]}u(vz)u\) by \Cref{lem:insert}.
+Put \(E=t_{k,i}\). Every member of
+\(E\{m\}E=EE\{m\}E\) is realized above \(u(vz)u\) by multiplying
+witnesses above \(u,v,z,u\), respectively. This proves the assertion.
+\end{proof}
+
+\subsection{The stopping rule}
+
+We increase the depth and refine the morphism together.
+Enumerate finite monoids by their multiplication tables and,
+for each, all assignments of images to letters. At depth \(N\)
+join the first \(N\) morphisms to \(\mu\) to obtain \(\alpha_N\).
+By \Cref{lem:upper,lem:lower-sound},
+\[
+                     L_N\subseteq\cT\subseteq B_{\alpha_N}.
+\]
+Algorithm~\ref{alg:compute} stops as soon as the two bounds agree.
+\newpage
+\begin{algorithm}[H]
+\caption{Computing \(\cT\) by upper and lower bounds}\label{alg:compute}
+\begin{algorithmic}[1]
+\Require \(j>0\) and \(\mu\colon A^*\to M\) onto a finite monoid
+\Ensure The relation \(\cT\) of \eqref{eq:source} for \(\Sigma_j[<]\)
+\Statex \(I_{k,i}(t,m)\) replaces \(E=t_{k,i}\) in \(t\) by \(E\cup E\{m\}E\).
+\For{\(N=1,2,\ldots\)}
+  \State Build \(M_n,\beta_n\) for \(0\leq n\leq N\) by \eqref{eq:tower}.
+  \State \(O_n^{(N)}\gets\{1_{M_n}\}\cup\{\beta_n(a)\mid a\in A\}\) for \(0\leq n\leq N\)
+  \Repeat
+    \State \(O_n^{(N)}\gets O_n^{(N)}\cup O_n^{(N)} O_n^{(N)}\) for \(0\leq n\leq N\)
+    \ForAll{\(0\leq k<n\leq N\), \(t^2=t\in O_n^{(N)}\) and \(m\in O_k^{(N)}\)}
+      \State If \(I_{k,1}(t,m)\ne t\), add \(I_{k,1}(t,m)\) to \(O_n^{(N)}\).
+    \EndFor
+    \ForAll{\(0\leq k<n<N\), \(2\leq i\leq j\) and \(q\in O_{n+1}^{(N)}\)}
+      \ForAll{\(t^2=t\in q_{n,i-1}\)}
+        \State \(r\gets I_{k,i}(t,\pi_k(q))\)
+        \State If \(r\ne t\), add \(r\) to \(O_n^{(N)}\).
+      \EndFor
+    \EndFor
+  \Until{no \(O_n^{(N)}\) changes}
+  \State \(L_N\gets\{(\pi_0(t),E)\mid t\in O_1^{(N)},\ E\subseteq t_{0,j}\}\)
+  \State Join \(\mu\) to the first \(N\) morphisms to obtain \(\alpha_N\colon A^*\to H\) onto its image.
+  \State Let \(\pi\colon H\to M\) be the projection with \(\pi\alpha_N=\mu\).
+  \State \(R_0\gets H\times H\)
+  \For{\(i=1,\ldots,j\)}
+    \State \(R_i\gets\{(xey,xemey)\mid x,y,e,m\in H,\ e^2=e,\ m\,R_{i-1}\,e\}\)
+    \State Replace \(R_i\) by its reflexive transitive closure.
+  \EndFor
+  \State \(B_{\alpha_N}\gets\{(\pi(s),E)\mid s\in H,\ E\subseteq\{\pi(m)\mid s\,R_j\,m\}\}\)
+  \If{\(L_N=B_{\alpha_N}\)}
+    \State \Return \(L_N\)
+  \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+By \Cref{lem:upper} the upper bounds decrease to \(\cT\).
+Since \(M\times 2^M\) is finite, termination will follow once
+we prove \(\cT\subseteq\bigcup_N L_N\).
+
+\section{Why a finite depth suffices}\label{sec:meaning}
+
+We must show that every pair with a common first witness is
+eventually found by the computation on the monoids \(M_n\).
+For this proof alone put
+\[
+                        O_n=\bigcup_{N\geq\max(1,n)} O_n^{(N)}.
+\]
+The sets \(O_n\) satisfy every rule of the computation, including
+\eqref{eq:reverse} at every depth. Indeed, any finitely many
+premises hold together at some finite depth, which we can
+increase by one if necessary.
+
+The comparison in \eqref{eq:ordinarycomparison} illustrates the
+difficulty. To insert \(m\) from \(E\) we want to know whether
+\(E\) is obtainable at some \(h\) above a witness for \(m\).
+We shall prove that obtaining \(E\) never requires a strict insertion
+from \(E\) itself. We must then show that with this one insertion
+input disabled, we can still obtain a tuple satisfying \eqref{eq:reverse}.
+
+\subsection{Which insertions does a tuple need?}
+
+We shall reason at individual profinite words, as in \Cref{def:word}.
+On coordinate \((k,i)\) we insert a tuple \(m\in M_k\).
+For \(k=0\) this is just \(\hat\mu(z)\). At greater depths
+we shall need the tuples obtainable at \(z\) by an earlier
+application of the same rules. This lets us specify exactly
+which insertions we allow in obtaining \(m\).
+
+\begin{definition}\label{def:family}
+Define families on \(M_n\) by induction on \(n\).
+For each coordinate \((k,i)\) of \(M_n\), specify which idempotent
+sets in \(2^{M_k}\) are enabled as inputs to insertion.
+If any are enabled, choose a family \(S_{k,i}\) already defined
+on \(M_k\) to supply the tuples to insert. These choices are
+independent and remain fixed when we disable an input.
+
+Use the morphism \(\beta_n\) of \eqref{eq:tower} and put
+\(\cV_i=\Pi_{i-1}[<]\). Let \(P(u)\subseteq M_n\), for
+\(u\in\hat{A^*}\), be the least family given by the following rules.
+\begin{itemize}
+\item \(1\in P(\eps)\) and \(\beta_n(a)\in P(a)\) for each letter \(a\).
+\item \(P(u)P(v)\subseteq P(uv)\), and \(t\in P(u)\) if
+\(u_d\to u\) with \(t\in P(u_d)\) for all \(d\).
+\item At \(h^2=h\) take \(t^2=t\in P(h)\) with \(E=t_{k,i}\)
+enabled. For \(h\leq_{\cV_i}z\) and \(m\in S_{k,i}(z)\), put in
+\(P(h)\) the tuple \(r\) obtained from \(t\) by replacing \(E\)
+by \(G=E\cup E\{m\}E\).
+\end{itemize}
+For the results about these families
+alone we allow any quotienting lattices \(\cV_i\).
+\end{definition}
+
+Least families exist by intersection. At \(M_0\) we obtain
+just \(\hat\mu(u)\) at \(u\), by density of \(A^*\). More generally
+the first image of any \(t\in P(u)\) is \(\hat\mu(u)\).
+The definition concerns the proof. No step of the algorithm asks
+for \(P(u)\).
+
+In \Cref{def:family} we only insert at idempotent profinite words.
+These will suffice to produce every pair we seek. In contrast,
+the computation can check idempotence only of the tuple. This is
+why \Cref{lem:lower-sound} had to allow an arbitrary witness \(h\).
+
+\begin{lemma}\label{lem:drop}
+For a finite monoid \(H\) put \(c(E)=|E2^H|\) for \(E\subseteq H\),
+counting the distinct right products \(EF\), \(F\subseteq H\).
+Then \(c(XEY)\leq c(E)\) for all \(X,Y\subseteq H\).
+If \(m\in H\), \(E^2=E\) and \(G=E\cup E\{m\}E\supsetneq E\),
+then \(c(G)<c(E)\).
+\end{lemma}
+\begin{proof}
+We have \((XEY)2^H\subseteq X(E2^H)\). For insertion,
+\(EG=GE=G\), so \(G2^H\subseteq E2^H\). Equality would make
+left multiplication by \(G\) a permutation of \(E2^H\), since
+\(G(E2^H)=G2^H\). Yet it sends \(E\in E2^H\) to \(G\supsetneq E\).
+Multiplication preserves inclusion, so the orbit cannot return to \(E\).
+\end{proof}
+
+In particular every insertion \(t\mapsto r\) of \Cref{def:family}
+satisfies
+\begin{equation}\label{eq:absorb}
+                     EG=GE=G,\qquad tr=rt=r .
+\end{equation}
+
+\begin{lemma}\label{lem:delete}
+Disable just the input \(E\) on coordinate \((k,i)\), obtaining
+the family \(P^-\) from \(P\). For every \(u\in\hat{A^*}\),
+\[
+     t_{k,i}=E\quad\Longrightarrow\quad
+     \bigl(t\in P(u)\ \Longleftrightarrow\ t\in P^-(u)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+One inclusion follows by monotonicity. Enlarge \(P^-(u)\) at
+every \(u\) by all tuples with \(c(t_{k,i})<c(E)\).
+Products preserve this enlargement by \Cref{lem:drop}, as do
+limits. Insertion cannot increase the count and each disabled
+strict insertion has output of count less than \(c(E)\).
+Thus the enlarged family satisfies the original rules. It contains
+\(P\) by minimality, and no tuple added has \(E\) on the chosen
+coordinate.
+\end{proof}
+
+This preserves the entire tuple at the very same profinite word.
+To show that every tuple of \(P\) occurs in the computation, it suffices
+to check the unit, the letters and the outputs of strict insertions.
+The generators of \(P\) are the pairs \((\eps,1)\), \((a,\beta_n(a))\)
+and all pairs \((h,r)\) obtained by a strict insertion in
+\Cref{def:family} from an input in \(P(h)\).
+Write \(B_P\) for this set of generators.
+
+\begin{lemma}\label{lem:generators}
+The set \(B_P\) is compact. The pairs \((u,t)\) with \(t\in P(u)\)
+are exactly the limits of finite products of elements of \(B_P\).
+\end{lemma}
+\begin{proof}
+For fixed tuples the conditions on \(h,z\) for insertion are
+closed since the inequality and membership in \(P\) and \(S_{k,i}\)
+pass to limits. There are finitely many choices of coordinates
+and tuples. This gives compactness. The limits of products belong
+to the family. Conversely they are closed under products and
+limits, and every strict insertion applicable to them has its
+output in \(B_P\). Thus they satisfy all the rules.
+\end{proof}
+
+\subsection{Adding a set of tuples above the same witness}
+
+In \eqref{eq:reverse} we need the tuple \(m\) at \(z\) together
+with a set containing \(t\). Can we obtain \(m\) together with
+\emph{all} the tuples available above \(z\)?
+
+Let \(P\) be a family of \Cref{def:family} on \(M_n\), and \(S\)
+another such family on \(M_\ell\), where \(\ell\geq n\).
+At \(u\), together with a tuple of \(P(u)\), we want to obtain
+the tuples of \(S\) available above \(u\) at level \(i\).
+Extend \(P\) to a family \(Q\) on \(M_{\ell+1}\) as follows.
+Keep every old rule. Enable all idempotent inputs on
+\((\ell,i)\), taking the tuples to insert from \(S(z)\). Leave
+every other added coordinate inactive, with no enabled inputs.
+
+At \(u\) each inactive coordinate \((k,r)\) remains
+\(\{\hat\beta_k(u)\}\). This follows directly from the rules.
+We may therefore suppress these coordinates and work in
+\(M_n\times 2^{M_\ell}\). Indeed the omitted singletons respect
+products and limits, and at \(h^2=h\) they are idempotent.
+Thus restoring them preserves every insertion. In the other
+direction projection preserves the rules, giving the same least
+family with the forced coordinates omitted.
+
+\begin{theorem}\label{thm:add}
+For each \(u\in\hat{A^*}\), the first components of \(Q(u)\)
+are exactly \(P(u)\). For each \(p\in P(u)\) the family
+\[
+                       \{E\mid(p,E)\in Q(u)\}
+\]
+has greatest member
+\[
+            D_S(u)=\bigcup_{u\leq_{\cW}v} S(v),
+            \qquad \cW=\pol(\cV_i).
+\]
+\end{theorem}
+
+We prove this in \Cref{sec:forest}. Here is the first application.
+
+\begin{proof}[Proof of \Cref{thm:word} from \Cref{thm:add}]
+Take \(n=\ell=0\) and \(\cV_i=\cV\). Both old families give
+only \(\hat\mu(u)\) at \(u\). We have
+\[
+           Q(u)=\{(\hat\mu(u),E)\mid E\in P(u)\},
+\]
+where here \(P\) is the family of sets in \Cref{def:word}.
+Indeed the right side satisfies the rules for \(Q\), since
+\(\hat\mu(h)\) is idempotent whenever \(h\) is.
+Conversely forgetting the first image in \(Q\) gives a family
+satisfying \Cref{def:word}, including the initial singleton
+at each \(u\) by products and limits. Minimality gives equality.
+Now \(D_S(u)\) is the set \(D(u)\) of all images above \(u\),
+proving the theorem.
+\end{proof}
+
+\subsection{What would a missing tuple require?}\label{sec:missing}
+
+Return to \(\cV_i=\Pi_{i-1}[<]\). In \Cref{def:family} we
+could choose a separate family for each coordinate. Here we
+use a single family at each earlier depth \(k\).
+
+Take a sequence \(P_0,\ldots,P_n\), where
+\(P_0(u)=\{\hat\mu(u)\}\) and each \(P_d\) on \(M_d\)
+is given by \Cref{def:family}. On each coordinate \((k,i)\)
+of \(M_d\), with \(k<d\), enable any idempotent sets as inputs
+and take \(S_{k,i}=P_k\) whenever needed.
+We shall show that every tuple in \(P_n(u)\) belongs to
+\(O_n\), the union over all \(N\geq\max(1,n)\). We do not
+ask the algorithm to find \(u\).
+
+\mypar{Following a missing tuple}
+Suppose that \(P_n(u)\) contains a tuple outside \(O_n\)
+for some \(u\). Take the first such depth \(n\) in the
+sequence. It is positive, since \(O_0=M\).
+Keeping all earlier families fixed, retain an inclusion-minimal
+collection of enabled inputs in \(P_n\) for which some tuple
+is still missing. We continue to call this family \(P_n\).
+
+By \Cref{lem:generators} a strict insertion must give a
+missing output \(r\). Indeed \(O_n\) contains the unit and letter
+images and is closed under products and limits.
+For some coordinate \((k,i)\) this insertion uses
+\[
+  h^2=h,\qquad t^2=t\in P_n(h),\qquad E=t_{k,i},\qquad
+  h\leq_{\Pi_{i-1}[<]}z,\qquad m\in P_k(z).
+\]
+Disable \(E\) on this coordinate to obtain \(P_n^-\).
+By minimality all tuples of \(P_n^-\) belong to \(O_n\).
+By \Cref{lem:delete} we still have \(t\in P_n^-(h)\),
+at the very same \(h\). Hence \(t\in O_n\) and, since \(k<n\),
+\(m\in O_k\). If \(i=1\), the computation would give \(r\).
+
+For \(i>1\) we need \(m\) at \(z\) together with a set containing
+\(t\). Keep \(P_0,\ldots,P_{n-1},P_n^-\)
+and append the following family on \(M_{n+1}\).
+Extend \(P_k\) by the coordinate \((n,i-1)\) for \(P_n^-\),
+as in \Cref{thm:add}. Call the result \(P_{n+1}\).
+Since \(z\leq_{\Sigma_{i-1}[<]}h\), that theorem gives
+\(q\in P_{n+1}(z)\) with
+\[
+                   \pi_k(q)=m,\qquad t\in q_{n,i-1}.
+\]
+If \(q\) belonged to \(O_{n+1}\), rule \eqref{eq:reverse}
+would give \(r\in O_n\). Thus we again have a missing tuple.
+At each earlier depth \(d\), all tuples of the family now belong
+to \(O_d\), so we can repeat the argument.
+
+\subsection{Why the reversals must end}\label{sec:reversals}
+
+Which inputs could we use in the next reversal?
+In a row \(U_d\) write \((k,i)\) once for each enabled input
+on this coordinate of \(P_d\). For instance, two distinct
+enabled sets on \((0,3)\) give two copies of \((0,3)\).
+The order within a row is immaterial. The rows are used only
+in the proof.
+
+In passing from \(P_n\) to \(P_n^-\) we remove one occurrence
+of \((k,i)\) from the last row. The next family keeps the
+rules of \(P_k\) and enables inputs on just one new coordinate. Its row
+therefore copies \(U_k\) and adds copies of \((n,i-1)\),
+one per newly enabled input. Thus for \(i=3\) and \(k=0\)
+we copy the empty row and add copies of \((n,2)\). Reversing
+on one of these next brings back \(U_n\) with one fewer \((0,3)\).
+
+\begin{lemma}\label{lem:finite}
+Let \(U_0,\ldots,U_n\) be finite rows, each \(U_d\) containing
+only pairs \((k,i)\) with \(0\leq k<d\) and \(i>0\).
+Remove one occurrence of a pair \((k,i)\) from the last row.
+We may leave it as the last row or, if \(i>1\), append a copy
+of \(U_k\) with any finite number of additional pairs \((n,i-1)\).
+No infinite sequence of these operations exists.
+\end{lemma}
+\begin{proof}
+Call a sequence of rows terminating if it admits no infinite
+continuation. First observe that if the prefix through \(U_k\)
+is terminating, so is any sequence with that prefix and a copy
+of \(U_k\) as its last row at a later position \(p\). Indeed the copy can refer
+only to indices below \(k\). All subsequent rows can refer only
+to those indices or to indices at least \(p\). Subtracting \(p-k\)
+from the latter indices would give the same continuation
+starting at \(U_k\).
+
+Now suppose the prefix through \(U_n\) is terminating, and so
+is the sequence through \(U_{n+1}\), where \(U_{n+1}\) contains
+no pair referring to \(n\). We claim that adding any finite number
+of pairs \((n,i)\) to \(U_{n+1}\) preserves termination.
+We prove this by induction on \(i\).
+
+Suppose the additions allow an infinite continuation. At each
+step choose an operation allowing an infinite continuation.
+Whenever it removes \((n,i)\), we can insist on removal alone.
+For \(i=1\) this is the only option. Otherwise let \(d\) be
+the current last index. Suppose that after removal alone the
+sequence terminated. By the observation above it would still
+terminate after appending a copy of \(U_n\). That copy has no reference to \(d\). By induction at
+\(i-1\), adding any number of pairs \((d,i-1)\) to it would
+still give termination. Thus an infinite continuation must
+already be possible after removal alone.
+
+Erase \((n,i)\) everywhere in the resulting continuation,
+including in copies of earlier rows. After position \(n+1\)
+all fresh pairs refer to indices greater than \(n\).
+Hence erasure preserves every other operation. Only finitely
+many successive removals can disappear, since they take place
+in one finite row. This gives an infinite continuation before
+the additions, a contradiction.
+
+Finally induct on the last index \(n\), and for fixed \(n\)
+on the length of \(U_n\). An empty last row admits no operation.
+After a removal we have termination by the second induction.
+The prefix through the chosen \(U_k\) terminates by the first.
+Thus we may append its copy and then apply the claim to the
+additional pairs. Every possible first step leaves a terminating
+sequence.
+\end{proof}
+
+\begin{theorem}\label{lem:complete}
+For any sequence \(P_0,\ldots,P_n\) as in \Cref{sec:missing},
+\[
+           P_n(u)\subseteq O_n\qquad (u\in\hat{A^*}).
+\]
+\end{theorem}
+\begin{proof}
+A missing tuple would give infinitely many reversals by
+\Cref{sec:missing}. Minimizing the enabled inputs only removes
+further entries from the last row. This contradicts \Cref{lem:finite}.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:main}]
+Extend \(P_0(u)=\{\hat\mu(u)\}\) by \((0,j)\) for \(P_0\)
+with all idempotent inputs enabled. By \Cref{thm:add,lem:complete}
+\(O_1\) contains, for each \(u\), a tuple with
+first image \(\hat\mu(u)\) and set \(D(u)\) of all images
+above \(u\) at level \(j\). Taking subsets in \eqref{eq:lower}
+gives \(\cT\subseteq\bigcup_N L_N\).
+By \Cref{lem:lower-sound,lem:upper} both bounds therefore
+converge to \(\cT\). Since there are finitely many pairs,
+Algorithm~\ref{alg:compute} terminates.
+\end{proof}
+
+
+\subsection{Which tuples are realized at greater depths?}\label{sec:alltuples}
+
+At depth one we kept subsets of the sets obtained. At depth
+two a set can itself contain tuples with set coordinates.
+For instance, showing just one level, the single member
+\((s,\{m,m'\})\) can supply both \((s,\{m\})\) and
+\((s,\{m'\})\) in a requested set. We apply this rule recursively.
+
+For \(t,p\in M_n\) write \(t\sqsubseteq p\) if their first
+images agree and, for each \((k,i)\), every member of \(t_{k,i}\)
+is \(\sqsubseteq\) some member of \(p_{k,i}\). This defines a
+preorder by induction on \(n\), starting with equality in \(M_0\).
+Write \(\downarrow X=\{t\mid t\sqsubseteq p\text{ for some }p\in X\}\).
+
+\begin{samepage}
+\begin{corollary}\label{cor:all}
+At each depth \(n\),
+\[
+ \downarrow O_n
+    =\{t\in M_n\mid t\text{ is realized at some profinite word}\}.
+\]
+In fact, for each \(u\), some \(p\in O_n\) realized at \(u\)
+satisfies \(t\sqsubseteq p\) for every \(t\) realized at \(u\).
+\end{corollary}
+\end{samepage}
+\begin{proof}
+Realization at a fixed \(u\) passes down the preorder, by its
+definition in \Cref{sec:algorithm}. Thus \Cref{lem:lower-sound}
+gives one inclusion. For the converse take the sequence
+\(P_0,\ldots,P_n\) of \Cref{sec:missing} with all idempotent
+inputs enabled throughout. Every tuple of \(P_d(u)\) is
+realized at \(u\). Indeed, arguing by induction on \(d\),
+the tuples we insert are already realized at their witnesses.
+Products and limits preserve realization. For insertion at
+\(h^2=h\) with a tuple realized at \(z\), we have
+\(h\leq_{\Sigma_i[<]}hzh\). Multiplying the witnesses of the
+two set members above \(h\) with \(z\) between them gives
+the required witnesses for the new members.
+
+We show by induction on \(n\) that \(P_n(u)\) itself contains
+the desired \(p\). This suffices by \Cref{lem:complete}.
+At depth zero take \(\hat\mu(u)\). At positive depth start
+with the tuple given by induction in \(P_{n-1}(u)\).
+We must keep this tuple and obtain simultaneously, for \(1\leq i\leq j\),
+the sets
+\[
+                    \bigcup_{u\leq_{\Sigma_i[<]}v}P_{n-1}(v)
+                 \quad\text{on }(n-1,i).
+\]
+Indeed each member of a requested set at this coordinate is
+realized at some such \(v\), so induction puts it below a member
+of the displayed union.
+
+First extend \(P_{n-1}\) to \(M_n\) leaving all new coordinates
+inactive. Call this family \(S\). Its projection to \(M_{n-1}\)
+is \(P_{n-1}\), since the new sets are forced singletons.
+Starting with \(S\), enable the new coordinates one at a time
+using \(P_{n-1}\) for the tuples to insert.
+
+To fill \((n-1,i)\) while keeping all the other coordinates,
+apply \Cref{thm:add} to the current family on \(M_n\), adding
+\((n,i)\) for \(S\) on \(M_{n+1}\). The theorem keeps the
+current tuple and gives the union of \(S(v)\) above \(u\)
+at level \(i\). Project each member of this set to \(M_{n-1}\)
+and put the result in the previously inactive coordinate
+\((n-1,i)\). This gives exactly the desired union.
+
+Why is the resulting tuple available in the family with
+\((n-1,i)\) enabled? The map just described from \(M_{n+1}\)
+to \(M_n\) preserves multiplication and letter images.
+It preserves each old insertion, since the old rules leave
+\((n-1,i)\) inactive. An insertion on \((n,i)\) projects to
+an insertion on \((n-1,i)\), possibly leaving the set unchanged,
+since the projection of each tuple in \(S(z)\) belongs
+to \(P_{n-1}(z)\). Thus the inverse image of the family with
+\((n-1,i)\) enabled satisfies all the rules of the extension,
+including limits. Minimality gives the assertion.
+After all \(j\) steps we have the required tuple in \(P_n(u)\).
+\end{proof}
+
+This describes the union over all \(N\). It gives
+no procedure for selecting the tuple at a prescribed profinite
+word \(u\).
+
+
+\section{Why the greatest set occurs}\label{sec:forest}
+
+We return to \Cref{thm:add}, again allowing arbitrary quotienting
+lattices \(\cV_i\) as in \Cref{def:family}.
+We have generated families \(P\) on \(M_n\) and
+\(S\) on \(M_\ell\), with \(\ell\geq n\). We extend \(P\) to
+\(Q\) by adding the set coordinate \((\ell,i)\) for \(S\),
+with every idempotent input enabled. Suppressing the inactive
+coordinates added in this extension, we work in
+\(M_n\times 2^{M_\ell}\). At an idempotent profinite word
+\(h\), every suppressed singleton \(\{\hat\beta_k(h)\}\)
+is itself idempotent, where \(\beta_k\) is the morphism into \(M_k\)
+of \eqref{eq:tower}. For \(\cW=\pol(\cV_i)\), we seek
+at each \(u\) the set
+\[
+                   D_S(u)=\bigcup_{u\leq_{\cW}v}S(v)
+\]
+together with \emph{each} old tuple \(p\in P(u)\).
+We shall first obtain this set for the generators of \(P\).
+To pass to products we need a product formula for \(D_S\).
+To pass to limits we will need uniform bounds on the sets
+of values above whole products of profinite words.
+
+\subsection{Splitting a tuple at a prescribed cut}
+
+The rules give \(P(u)P(v)\subseteq P(uv)\). For the
+reverse inclusion, we must split a tuple at \emph{any} cut
+\(uv\) of its profinite witness. How can we do this when the
+tuple was obtained by an insertion?
+
+\begin{lemma}\label{lem:split}
+Every generated family \(P\) satisfies \(P(uv)=P(u)P(v)\)
+\newline for all profinite words \(u,v\).
+\end{lemma}
+\begin{proof}
+Keep in \(P(x)\) the tuples \(t\) that split at every cut
+of \(x\). That is, for every \(x=uv\) we require
+\(t\in P(u)P(v)\). The two pieces need only belong to
+the original family. We show that the tuples we keep
+satisfy all the rules of \Cref{def:family}.
+
+We shall compare two cuts of the same profinite word.
+If \(x_1x_2=uv\), then for some \(z\)
+\[
+    x_1=uz,\quad v=zx_2 \qquad\text{or}\qquad
+    u=x_1z,\quad x_2=zv.
+\]
+Indeed the assertion holds in \(A^*\). Approximate
+\(uv\) by words, keeping both factorizations in the
+limit as follows. Whenever \(q_n\to x\) and we fix finitely
+many factorizations of \(x\), we can factor the terms of a
+common subsequence in as many ways, with the factors converging
+to the respective factors of \(x\). For each \(k\), prescribe
+the first \(k\) coordinates of every factor. Each product of
+the corresponding preimages is recognizable and contains \(x\).
+Thus we can choose successively later terms in all these
+products. Apply this to \(x_1x_2=uv\), fixing the order of
+the two cuts along a subsequence. A limit of the words between
+them gives \(z\).
+
+The unit and letter images split at every cut. For a product,
+compare the prescribed cut with the cut between its factors.
+Split the factor containing the prescribed cut and multiply
+one piece by the other factor. This proves closure under
+products. For a sequence tending to \(uv\), use the same
+approximation of cuts to split a subsequence at profinite words
+\(u_n,v_n\) tending to \(u,v\). Pass to a further subsequence
+with both tuple values fixed. The limit rule in the original
+family gives the split at \(u,v\).
+
+Finally suppose we keep \(t\) at \(h\), and an insertion gives
+\(r\) there. Then \(r\in P(h)\). Compare a cut \(h=uv\)
+with \(h=hh\). If \(h=uz\) and \(v=zh\), split
+\(t=t't''\) at \(u,z\) and leave the insertion on the
+second copy. By \eqref{eq:absorb},
+\[
+          r=tr=t'(t''r),\qquad
+          t'\in P(u),\quad t''r\in P(v).
+\]
+In the other case \(u=hz\), \(h=zv\). Split \(t=t't''\)
+at \(z,v\) and use \(r=rt=(rt')t''\). Thus we keep \(r\)
+as well. By minimality we keep every tuple.
+\end{proof}
+
+\begin{lemma}\label{lem:support}
+For the set \(D_S(u)\) of tuples of \(S\) above \(u\) in
+\(\cW=\pol(\cV_i)\), we have
+\[
+                  D_S(uv)=D_S(u)D_S(v).
+\]
+For each \(m\in M_\ell\), the set of \(u\) with
+\(m\in D_S(u)\) is closed.
+\end{lemma}
+\begin{proof}
+By \Cref{lem:cuts} and compatibility, the profinite words
+above \(uv\) are exactly the products \(u'v'\) with
+\(u\leq_{\cW}u'\) and \(v\leq_{\cW}v'\). Apply \Cref{lem:split}
+to \(S\). For closedness, take a convergent subsequence
+of upper witnesses. Both the inequality and membership in
+\(S\) pass to the limit.
+\end{proof}
+
+For the extension \(Q\) of \(P\) this gives one direction
+of \Cref{thm:add}, namely
+\begin{equation}\label{eq:bound}
+        (p,E)\in Q(u)\quad\Longrightarrow\quad
+        p\in P(u),\qquad E\subseteq D_S(u).
+\end{equation}
+Indeed the right side satisfies the unit and letter rules,
+and is preserved by products and limits by \Cref{lem:support}.
+An insertion on an old coordinate is allowed in \(P\) and
+leaves \(E\) unchanged. An insertion on the new coordinate
+leaves \(p\) unchanged. It uses an idempotent \(h\) and a
+profinite word \(z\) with \(h\leq_{\cV_i}z\) and \(m\in S(z)\).
+By \Cref{lem:insert}, \(h\leq_{\cW}hzh\). Thus if
+\(E\subseteq D_S(h)\), then
+\[
+       E\{m\}E\subseteq D_S(h)D_S(z)D_S(h)
+       =D_S(hzh)\subseteq D_S(h),
+\]
+where the last inclusion follows by transitivity.
+This proves \eqref{eq:bound} by minimality.
+
+\subsection{Obtaining the greatest set at letters and insertions}
+
+For the converse we want \((p,D_S(u))\in Q(u)\) for each
+\(p\in P(u)\). We induct on the number of enabled inputs in
+\(P\), counting a set once for each old coordinate at which
+it is enabled. To repeat an old insertion we shall first
+disable its input on that coordinate. By \Cref{lem:delete}
+the premise remains available at the same profinite word.
+Induction will then give us the greatest new set together
+with that premise.
+
+\mypar{The empty word and letters}
+Put \(I=D_S(\eps)\). At \(\eps\) the unit gives
+\((1_{M_n},\{1_{M_\ell}\})\). For every \(m\in I\) we can
+insert \(m\) into \(\{1_{M_\ell}\}\) on the new coordinate.
+Indeed its witness above \(\eps\) in \(\cW\) lies above \(\eps\)
+also in \(\cV_i\). Multiply all the resulting pairs. Each set
+contains \(1_{M_\ell}\), so the product contains every \(m\in I\),
+giving \((1_{M_n},I)\) by \eqref{eq:bound}.
+
+\begin{lemma}\label{lem:letter-support}
+For each letter \(a\) with image \(\beta_\ell(a)\) in \(M_\ell\),
+\[
+                 D_S(a)=I\{\beta_\ell(a)\}I.
+\]
+\end{lemma}
+\begin{proof}
+First \(S(a)=S(\eps)\{\beta_\ell(a)\}S(\eps)\).
+Indeed by \Cref{lem:generators} a tuple at \(a\) is obtained
+by a finite product of generators, since a sequence tending
+to \(a\) is eventually \(a\). All factors but one lie at
+\(\eps\). The factor at \(a\) must be the letter generator,
+since all insertion outputs lie at idempotent profinite words.
+Products give the reverse inclusion.
+
+If \(\eps a\eps\leq_{\cW}v\), then \(v=xay\) with \(x,y\)
+above \(\eps\) by \Cref{lem:cuts}. By \Cref{lem:split},
+\(S(v)\subseteq I S(a) I\). As \(I^2=I\) and
+\(S(\eps)\subseteq I\), this gives the required inclusion.
+Conversely use \(\beta_\ell(a)\in D_S(a)\) and
+multiplicativity of \(D_S\) at \(\eps a\eps\).
+\end{proof}
+
+Multiply the letter image \((\beta_n(a),\{\beta_\ell(a)\})\)
+on the left and on the right by \((1_{M_n},I)\).
+We obtain \((\beta_n(a),D_S(a))\).
+
+\mypar{Repeating an insertion}
+The key point is that the old insertion takes place at an
+idempotent profinite word \(h\). The greatest new set there
+is itself idempotent by \Cref{lem:support}.
+
+\begin{lemma}\label{lem:lift}
+Suppose \Cref{thm:add} holds after disabling any one enabled
+input on one old coordinate of \(P\), keeping \(S\) and the
+new coordinate fixed. Then for each generator \((u,p)\in B_P\)
+we have \((p,D_S(u))\in Q(u)\).
+\end{lemma}
+\begin{proof}
+Only an old insertion remains. Suppose \(p\) at \(h\) comes
+from \(t\in P(h)\) by insertion from the set \(E\) on
+coordinate \((k,i')\). Let \(P^-\) be obtained by disabling
+\(E\) on this coordinate and let \(Q^-\) extend \(P^-\) by
+the same new coordinate. By \Cref{lem:delete}, \(t\in P^-(h)\).
+Our hypothesis therefore gives
+\[
+               (t,D_S(h))\in Q^-(h)\subseteq Q(h).
+\]
+The inclusion holds since all rules for \(Q^-\) are available
+in \(Q\). Now \(t^2=t\) and \(D_S(h)^2=D_S(h^2)=D_S(h)\),
+so the whole pair is idempotent. Repeat the old insertion
+in \(Q\) with the same witnesses and the same tuple to insert.
+It gives \((p,D_S(h))\) at \(h\).
+\end{proof}
+
+Multiplicativity of \(D_S\) now gives the greatest set at
+every finite product of generators. Taking limits of these
+sets may miss tuples, as the increase from \(\{1\}\) to the
+whole cyclic group of order four in \Cref{ex:cyclic} illustrates. We shall find a single bound
+that works for a whole set of products and at their limits.
+
+\subsection{Approximating a stable submonoid by finite morphisms}
+
+Fix the profinite word \(u_0\) at which we want the greatest set.
+To have only finitely many preimages to work with, we want
+the available tuples to depend on a finite morphism. We may
+enlarge \(Q\) away from \(u_0\), provided we preserve products
+and insertion on the new coordinate.
+
+For \(m\in M_\ell\), let \(H_m\) consist of the idempotent
+profinite words permitting insertion of \(m\) on this coordinate,
+\[
+       H_m=\{h\in\hat{A^*}\mid h^2=h,\quad
+        \exists z\in\hat{A^*}\ [h\leq_{\cV_i}z,\ m\in S(z)]\}.
+\]
+This set is closed by taking a convergent subsequence of
+witnesses. For a submonoid \(T\) of
+\(\hat{A^*}\times (M_n\times 2^{M_\ell})\), write
+\(T(u)=\{t\mid (u,t)\in T\}\). Call \(T\) \emph{stable}
+if for each \(m\in M_\ell\) and each \(h\in H_m\),
+\[
+     (p,E)^2=(p,E)\in T(h)\quad\Longrightarrow\quad
+     (p,E\cup E\{m\}E)\in T(h).
+\]
+In particular the graph of \(Q\) is a closed stable submonoid.
+
+Can we simply allow at \(u\) all the tuples available at
+profinite words with the same finite image? A profinite word
+giving a tuple and one permitting an insertion may have the
+same image without coinciding. We show how to find a common
+witness if we only ask to preserve a coarser image.
+Recall that \(\gamma\) refines \(\alpha\) if equal
+\(\gamma\)_images imply equal \(\alpha\)_images. By density
+the same holds for their extensions.
+
+\begin{lemma}\label{lem:refine}
+Given a finite morphism \(\alpha\) on \(A^*\) and finitely many
+closed subsets of \(\hat{A^*}\), there is a finite refinement
+\(\gamma\colon A^*\to N\), onto \(N\), with the following property.
+For each \(x\in N\) there is a profinite word \(v_x\) belonging
+to every one of the closed sets meeting \(\hat\gamma^{-1}(x)\)
+and satisfying
+\[
+        \hat\alpha(v_x)=\hat\alpha(z)
+                        \qquad(z\in\hat\gamma^{-1}(x)).
+\]
+\end{lemma}
+\begin{proof}
+Join \(\alpha\) to the first \(n\) morphisms in the enumeration
+of \Cref{sec:prof}. If each join fails, choose a profinite word \(z_n\)
+in a preimage witnessing failure and pass to a subsequence with
+\(z_n\to z\). Eventually \(\hat\alpha(z_n)=\hat\alpha(z)\).
+Any one of the given closed sets meeting infinitely many of
+these preimages contains \(z\). Indeed, profinite words chosen
+in those intersections agree with \(z_n\) on the first \(n\)
+coordinates and hence converge to \(z\). Since there are
+finitely many sets, eventually \(z\) belongs to every one
+meeting the preimage in question, a contradiction.
+\end{proof}
+
+We may lose one refinement when we pass from the two
+witnesses to a common one. A strict insertion decreases
+the number of right products of its input set. Thus if we
+use a finer morphism for a set with more right products, the
+coarser image will suffice for the output.
+
+\begin{lemma}[Finite approximation]\label{lem:approx}
+For every closed stable submonoid \(T\) and every
+\(u_0\in\hat{A^*}\), there is a recognizable stable
+submonoid \(R\supseteq T\) with \(R(u_0)=T(u_0)\).
+\end{lemma}
+\begin{proof}
+For each tuple \(t\in M_n\times 2^{M_\ell}\) put
+\(C_t=\{v\mid t\in T(v)\}\), a closed set. Choose a finite
+morphism \(\alpha_0\) such that the preimage of
+\(\hat\alpha_0(u_0)\) under \(\hat\alpha_0\) misses every
+\(C_t\) not containing \(u_0\). Indeed, for each such \(C_t\),
+prescribing sufficiently many initial coordinates of \(u_0\)
+excludes \(C_t\). Otherwise a sequence in \(C_t\) would
+converge to \(u_0\). There are only finitely many tuples.
+
+As in \Cref{lem:drop}, let \(c(E)=|E2^{M_\ell}|\) count
+the right products of \(E\), and put
+\(b=|2^{M_\ell}|\). For \(d=1,\ldots,b\), apply
+\Cref{lem:refine} to \(\alpha_{d-1}\) and all the closed
+sets \(C_t,H_m\), obtaining a refinement \(\alpha_d\).
+For \(t=(p,E)\) put
+\[
+    t\in R(u)\quad\Longleftrightarrow\quad
+    \hat\alpha_{c(E)}(u)=\hat\alpha_{c(E)}(v)
+                         \quad\text{for some }v\in C_t.
+\]
+Then \(R\) contains \(T\), agrees with it at \(u_0\) by
+the choice of \(\alpha_0\), and is recognizable by
+\(\alpha_b\). It contains the unit. To multiply pairs
+with sets \(E,F\), observe that
+\(c(EF)\leq\min\{c(E),c(F)\}\) by \Cref{lem:drop}.
+Thus both witnesses in the definition of \(R\) agree with
+the respective profinite words under \(\hat\alpha_{c(EF)}\).
+Their product witnesses membership of the product in \(R\)
+since \(T\) is a submonoid.
+
+For stability take \(h\in H_m\) and an idempotent
+\(t=(p,E)\in R(h)\). Suppose \(G=E\cup E\{m\}E\)
+strictly contains \(E\), the only case to check.
+Put \(d=c(E)\). The preimage of \(\hat\alpha_d(h)\)
+meets both \(C_t\) and \(H_m\). Thus there is an
+\(h'\in C_t\cap H_m\) with
+\(\hat\alpha_{d-1}(h')=\hat\alpha_{d-1}(h)\).
+Stability of \(T\) gives \((p,G)\in T(h')\).
+By \Cref{lem:drop}, \(c(G)\leq d-1\), so \(h'\) and
+\(h\) also agree under \(\hat\alpha_{c(G)}\).
+Hence \((p,G)\in R(h)\).
+\end{proof}
+
+\subsection{From generators to limits of products}
+
+\begin{proof}[Proof of \Cref{thm:add}]
+We extended \(P\) to \(Q\) to obtain the set \(D_S(u)\) of
+all tuples of \(S\) above \(u\). By \eqref{eq:bound} it remains
+to show that \((p,D_S(u))\in Q(u)\) whenever \(p\in P(u)\).
+Induct on the number of enabled inputs on the old coordinates.
+With no such input, the only generators are the unit and
+letter images. In general, assume the assertion at all
+profinite words after disabling any one old input.
+In both cases \Cref{lem:lift} gives \((p,D_S(v))\in Q(v)\)
+for every generator \((v,p)\in B_P\).
+
+Fix \(u_0\) and \(p_0\in P(u_0)\).
+By \Cref{lem:approx} enlarge the graph of \(Q\) to a
+recognizable stable submonoid \(R\) with \(R(u_0)=Q(u_0)\).
+It suffices to obtain \((p_0,E)\in R(u_0)\) with
+\(D_S(u_0)\subseteq E\), since \eqref{eq:bound} then gives
+equality. Elsewhere \(R\) may contain extra tuples, so we
+shall only seek bounds containing \(D_S(z)\) at each \(z\).
+
+\mypar{One profinite word for a whole preimage}
+Let \(\alpha\) recognize \(R\).
+For each finer preimage we seek a witness with the same
+\(\hat\alpha\)_image at which \(D_S\) contains every \(D_S(z)\)
+for \(z\) in the preimage. We use it
+both at generators and for insertion. Apply
+\Cref{lem:refine} to \(\alpha\) and the closed sets
+\[
+ \{h\mid h^2=h\},\qquad
+ \{u\mid (u,p)\in B_P\}\ (p\in M_n),\qquad
+ \{u\mid m\in D_S(u)\}\ (m\in M_\ell).
+\]
+These are closed by continuity of multiplication, compactness
+of \(B_P\) and \Cref{lem:support}, respectively. For the resulting
+morphism \(\gamma\colon A^*\to N\) write \(K_x=\hat\gamma^{-1}(x)\).
+For the witness \(v_x\) of \Cref{lem:refine} we have
+\[
+       R(z)=R(v_x),\qquad D_S(z)\subseteq D_S(v_x)
+                       \qquad(z\in K_x).
+\]
+The equality uses only the common \(\hat\alpha\)_image. We need not have
+\(v_x\in K_x\).
+If \((u,p)\in B_P\) with \(u\in K_x\), then \((v_x,p)\in B_P\).
+If \(e=e^2\in N\), then \(v_e\) is idempotent since
+\(K_e\) contains an idempotent profinite word, namely \(z^\omega\)
+for any \(z\in K_e\).
+
+\mypar{Factorization forests}
+We use Simon's factorization forest theorem~\cite{simon90}
+with the height bound of Kufleitner~\cite[Sec.~2]{KufleitnerForest}.
+Every nonempty finite sequence in a finite monoid \(T\) is the
+sequence of leaves, in order, of a tree of height at most
+\(3|T|\), with leaves at height zero. Each internal node has
+at least two children. If it has at least three, the products
+below its children are all the same idempotent.
+
+Apply the theorem in \(N\times M_n\) to the pairs
+\((\hat\gamma(u),p)\) of a sequence of generators \((u,p)\in B_P\).
+At a node whose generators have product \((v,p)\), we seek
+a product \(K_{x_1}\cdots K_{x_k}\) containing \(v\) and a
+single bound \(E\subseteq M_\ell\) such that
+\begin{equation}\label{eq:forest-bound}
+ D_S(z)\subseteq E,\qquad (p,E)\in R(z)
+          \qquad\text{for every }z\in K_{x_1}\cdots K_{x_k}.
+\end{equation}
+Since all points of this product have the same
+\(\hat\gamma\)_image, it lies in \(K_{\hat\gamma(v)}\).
+We shall bound the length \(k\) in terms of the height and
+the finite monoids. This leaves only finitely many products
+of preimages to consider when we pass to limits.
+
+For a leaf \((u,p)\) with \(u\in K_x\), use \(K_x\) itself.
+Indeed \((v_x,p)\in B_P\), so \((p,D_S(v_x))\in R(v_x)\) by
+\Cref{lem:lift} and the enlargement. Thus \(E=D_S(v_x)\) works throughout \(K_x\).
+For a binary node concatenate the two products of preimages
+and multiply the bounds. This preserves \eqref{eq:forest-bound}
+by multiplicativity of \(D_S\) and closure of \(R\) under products.
+We keep the product of preimages since it may be strictly
+smaller than the preimage of the product. For instance, two
+odd lengths add to an even length but cannot give length zero.
+
+\mypar{Compressing a product by insertion}
+At a node with at least three children, the products below
+the children give the same idempotent pair \((e,p)\). Thus
+each nonempty interval of children has this same pair.
+Its product of preimages lies in \(K_e\).
+Suppose two disjoint intervals have the same idempotent
+product \(E\) of their bounds. We keep the products of
+preimages of the two intervals. If there are children between
+them, replace their entire product of preimages by \(K_e\).
+For adjacent intervals concatenate the two products directly.
+
+The resulting product still lies in \(K_e\) and contains the
+original product of preimages. To bound \(D_S(z)\) throughout
+this larger set, use the idempotent profinite word \(v_e\) of
+\Cref{lem:refine}.
+Multiplying along the first interval gives
+\((p,E)\in R(z)=R(v_e)\) for some \(z\in K_e\).
+For each \(m\in D_S(v_e)\) we have \(m\in S(v)\) for some
+\(v\) above \(v_e\) in \(\cW=\pol(\cV_i)\), hence also in \(\cV_i\).
+Thus \(v_e\in H_m\), so \(v_e\) permits insertion of \(m\). Since \(p^2=p\) and \(E^2=E\), stability
+gives \((p,E\cup E\{m\}E)\in R(v_e)\) for each such \(m\).
+Multiply \((p,E)\) by all these pairs. Both \(v_e\) and the
+tuple \(p\) stay fixed. We obtain \((p,G)\in R(v_e)\) with
+\(G\supseteq E\cup ED_S(v_e)E\). Indeed we can choose \(E\)
+in all but one factor and use \eqref{eq:absorb}. The pair
+\((p,G)\) is available throughout \(K_e\).
+For \(z_1 y z_2\) in the resulting product, with \(y\in K_e\)
+between the two retained blocks, \eqref{eq:forest-bound} gives
+\[
+ D_S(z_1 y z_2)=D_S(z_1)D_S(y)D_S(z_2)\subseteq ED_S(v_e)E.
+\]
+Adjacent blocks give \(EE=E\). In either case \(G\) is a bound.
+
+\mypar{Bounding the length}
+In the monoid \(H=2^{M_\ell}\) of bounds, put \(r=2^{3|H|}+1\).
+Every sequence of \(r\) bounds has a nonempty interval with
+idempotent product. Indeed apply the forest theorem in \(H\).
+A binary tree of the given height has fewer than \(r\) leaves,
+so some node has at least three children. The leaves below
+one of these children suffice.
+
+While at least \(r\) children remain, find such an interval
+among the first \(r\), with product \(E\). Keep the children
+preceding the interval. Look strictly after the interval for
+another interval of at most \(r\) children with product \(E\).
+If there is none, keep the first interval and continue after it.
+Otherwise use the preceding insertion argument with the first
+interval and one ending as far to the right as possible,
+then continue after the second interval.
+
+In either case the suffix has no interval of length at most
+\(r\) with product \(E\). Thus there are at most \(|H|\)
+steps, each retaining the products of preimages of at most
+\(2r\) children and adding at most one preimage. Concatenate
+in order, including the fewer than \(r\) children left at the
+end. If each child's product has at most \(k\) preimages,
+the number of preimages in the parent's product is therefore at most
+\[
+                    |H|(2rk+1)+(r-1)k .
+\]
+Multiplying the bounds in the same order gives
+\eqref{eq:forest-bound}. This completes the induction on height.
+
+\mypar{Limits}
+For the fixed \(u_0\) and \(p_0\in P(u_0)\), take finite products
+of generators in \(B_P\) converging to \((u_0,p_0)\) by
+\Cref{lem:generators}. Use \((\eps,1)\) for the empty product.
+Eventually their tuple value is \(p_0\). The height bound
+for the pairs of \(\hat\gamma\)_images and generator values
+leaves only finitely many possible products of preimages.
+Pass to a subsequence with one fixed product of preimages
+and one bound \(E\) in \eqref{eq:forest-bound}.
+The product of preimages is closed, so it contains \(u_0\).
+Although \(D_S(u_0)\) may contain values absent along the
+sequence, \eqref{eq:forest-bound} holds for \emph{every}
+\(z\) in this product. At \(u_0\), the enlargement \(R\)
+agrees with \(Q\). Thus \(D_S(u_0)\subseteq E\) and
+\((p_0,E)\in Q(u_0)\), giving \(E=D_S(u_0)\) by
+\eqref{eq:bound}. This completes the induction.
+\end{proof}
+
+
+\section{From common witnesses to separating sentences}\label{sec:logic}
+
+\subsection{Which pairs rule out separation?}
+
+By \Cref{thm:main} we can compute the relation \(\cT\) of
+pairs with a common first witness. For separation we use the pairs with a
+singleton second coordinate, as in \eqref{eq:separator}.
+Taking subsets of the union for each first image would give
+the same singletons. What would this get wrong about \(\cT\)?
+
+\begin{example}\label{ex:output}
+Return to the monoid \(M\) of factors of \(aba\) and \(bab\) in
+\Cref{ex:aba}, with neutral element \(1=\eps\). What does
+the computation give for \(0\), the absorbing image of words
+that are factors of neither \(aba\) nor \(bab\)?
+At level one and depth one we start with the unit
+\((1,\{1\})\) in \(M_1=M\times 2^M\). The letter images \(a,b\) are
+already available in \(M_0=M\), so we can insert each separately
+at this unit. Multiplying the two pairs and squaring the product
+gives first image \(1\) and set
+\[
+               (\{1,a\}\{1,b\})^2=\{1,a,b,ab\}^2=M,
+\]
+since the square adds \(ba,aba,bab\) and \(a\cdot a=0\) in \(M\).
+Alternating this pair with two copies of \((a,\{a\})\)
+gives first image \(0\) and set
+\[
+                    M\{a\}M\{a\}M=\{0,aba\}.
+\]
+Indeed \(aba\) is the only factor of \(aba\) or \(bab\) containing
+two \(a\)'s. With \(b\) in place of \(a\) we get \(\{0,bab\}\).
+Every value with first coordinate \(0\) has its set contained
+in one of these two sets. Indeed, if a profinite word above the first witness has nonzero image,
+it is a factor of \(aba\) or \(bab\). The first witness must
+be a scattered subword of this factor by \Cref{ex:aba}.
+Among such subwords only \(aa\) and \(bb\) have image \(0\).
+The last step therefore outputs the subsets of the two sets
+separately. In particular the pair \((0,\{aba,bab\})\)
+is absent, as required.
+\end{example}
+
+\subsection{Quantifier alternation on words}
+
+We return to the logical question of \Cref{thm:logic}.
+The following correspondence translates a separator in the
+hierarchy \eqref{eq:hierarchy} into a sentence. See
+Pin~\cite[Thm.~4.1(3)]{pin17} for the half-level formulation.
+We give the proof with our convention for the empty word.
+
+\begin{proposition}\label{prop:logic}
+For \(i>0\), a language \(L\subseteq A^+\) is defined by one
+prenex \(\Sigma_i[<]\) sentence if and only if \(L=K\cap A^+\)
+for some \(K\in\Sigma_i[<]\) over \(A^*\).
+\end{proposition}
+\begin{proof}
+Even on a nonempty word, two consecutive positions can be
+marked, leaving the factor \(\eps\) between them. We therefore
+translate marked products without first moving quantifiers
+to the front. We show by induction on \(i\) that \(\Sigma_i[<]\)
+consists of the languages on \(A^*\) defined by sentences in
+negation normal form whose quantifiers along each branch fit
+\(i\) alternating, possibly empty blocks starting existentially.
+By negation, the same pattern starting universally gives
+\(\Pi_i[<]\). At \(i=0\) we have just the two truth constants.
+
+For a marked product with factor languages in \(\Pi_{i-1}[<]\),
+choose the marked positions existentially and specify their
+order and letters. In the sentence for each factor restrict
+the quantifiers to the positions of that factor. For example,
+between marks \(x,x'\) use \(I(y)=(x<y\land y<x')\) and write
+\(\exists y\,(I(y)\land\varphi)\) or
+\(\forall y\,(I(y)\Rightarrow\varphi)\).
+For the prefix or suffix only one inequality is needed.
+This adds no quantifiers. Taking disjunctions gives all of \(\Sigma_i[<]\).
+
+Conversely, collect the existential quantifiers preceding the
+first universal quantifier on each branch. This gives a
+disjunction of formulas \(\exists\bar x\,\psi\) with \(\psi\)
+following the dual pattern of \(i-1\) blocks. Indeed, start
+with empty tuples at literals, truth constants and universal quantifiers.
+Distribute existential quantifiers over disjunctions. At a
+conjunction take all pairs of disjuncts and concatenate their
+tuples after renaming bound variables apart. These operations
+are valid even on the empty word.
+
+Fix the equality and order type of \(\bar x\) and the letters
+at its distinct positions. Take as components the marked
+positions individually and the factors before, between and
+after them. With the tuple fixed, \(\psi\)
+is a positive Boolean combination of formulas with the same
+dual pattern on the individual components.
+
+To see this, assign each free variable to a component and induct on
+the formula. Atoms within a component stay there and comparisons
+across components have fixed truth values. Boolean connectives
+preserve the assertion. Split an existential quantifier into the
+disjunction of its possible components. Put the combination for
+its scope in disjunctive normal form and, in each conjunction, bind
+only the part in that component. Use the local constant true if
+this part is absent, so that the quantifier still requires a nonempty component.
+Dually split a universal quantifier into a conjunction, use conjunctive
+normal form and the local constant false for a missing disjunct.
+These operations preserve the allowed blocks on each branch.
+
+The formulas on marked positions now have fixed truth values.
+On each factor we have sentences defining languages in
+\(\Pi_{i-1}[<]\). Disjunctive normal form gives marked products,
+since \(\Pi_{i-1}[<]\) is closed under intersection. Taking the union
+over all disjuncts, types and letters, with zero marks for an
+empty tuple, gives a language in \(\Sigma_i[<]\).
+
+On a nonempty word we can move quantifiers past independent
+operands of conjunctions and disjunctions. Rename bound variables
+apart and merge corresponding blocks in prefix order to obtain
+one \(\Sigma_i[<]\) sentence. Conversely every such sentence
+already satisfies the branch condition.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:logic}]
+Take automata for the input languages \(L,L'\subseteq A^+\)
+that reject \(\eps\). Join their recognizing morphisms and
+restrict to the image to obtain \(\mu\colon A^*\to M\).
+For the requested number \(j\) of blocks, \Cref{prop:logic}
+lets us seek a separator in \(\Sigma_j[<]\) over \(A^*\).
+Compute the relation \(\cT\) of common first witnesses by
+\Cref{thm:main}. By \eqref{eq:separator}, separation fails
+exactly when \((s,\{m\})\in\cT\) for some \(s\in\mu(L)\)
+and \(m\in\mu(L')\). For membership take
+\(L'=A^+\setminus L\).
+
+If separation is possible, enumerate prenex \(\Sigma_j[<]\)
+sentences until one separates \(L\) from \(L'\). Each check is
+effective. Encode variable assignments by one marked position
+per variable on separate tracks. Atomic formulas are regular
+conditions, Boolean operations act on automata within the valid assignments and existential
+quantification projects away a track, with universal quantification
+obtained by duality. Thus inclusion of \(L\) and disjointness
+from \(L'\) can both be checked by finite automata.
+\end{proof}
+
+\begin{samepage}
+\begin{remark}\label{rem:empty-word}
+Let \(L,L'\subseteq A^*\) be disjoint regular languages.
+If \(\eps\notin L\) and a \(\Sigma_j[<]\) sentence \(\varphi\)
+separates \(L\) from \(L'\cap A^+\), then \(\exists x\,\varphi\)
+with \(x\) fresh separates \(L\) from \(L'\).
+If \(\eps\in L\), any separating prenex \(\Sigma_j[<]\) sentence \(\psi\)
+has an empty first block since \(\eps\) has no positions.
+For \(j=1\) only \(A^*\) can separate them. For \(j>1\), pushing the negation of \(\psi\)
+through its quantifiers gives a
+\(\Sigma_{j-1}[<]\) sentence separating \(L'\) from \(L\cap A^+\).
+Conversely, given such a separator \(\theta\), the sentence
+\(\forall x\,\neg\theta\) with \(x\) fresh accepts \(\eps\)
+and separates \(L\) from \(L'\). Push the negation into \(\theta\) as above.
+\end{remark}
+\end{samepage}
+
+\section{Extension to bases of group languages}\label{sec:extension}
+
+How does the computation change if we start with languages
+recognized by finite groups? A \emph{group} is a monoid in
+which every element has an inverse. We call a language recognized
+by a morphism into a finite group a \emph{group language}.
+
+In the logical hierarchy, any two profinite words \(h,z\)
+satisfy the comparison needed for insertion at level one.
+Over a Boolean base of group languages they must agree on
+every language in the base. How can we test this when the base is infinite?
+We will use the fact that an idempotent profinite word agrees
+with \(\eps\) on every group language.
+
+\subsection{The first alternation}
+
+For a quotienting lattice \(\cC\) we now write \(\cP_i\) for
+the positive half-levels over \(\cC\), defined by
+\[
+ \cP_1=\pol(\cC),\qquad
+ \cP_{i+1}=\pol(\Bool(\cP_i)),
+\]
+where \(\Bool\) denotes Boolean closure. To reverse inequalities
+write \(\Lat\) for closure under finite unions and intersections
+and put
+\[
+ \cV_1=\cC,\qquad
+ \cV_{i+1}=\Lat(\Co\cP_i\cup\cC).
+\]
+All these classes are quotienting lattices by \Cref{lem:pol} and
+the fact that quotients commute with Boolean operations.
+
+\begin{lemma}\label{lem:jump}
+For \(i\geq1\), \(\cP_i=\pol(\cV_i)\). For \(i>1\)
+and profinite words \(h,z\),
+\[
+ h\leq_{\cV_i}z
+ \ \Longleftrightarrow\
+ z\leq_{\cP_{i-1}}h\ \text{ and }\ h\leq_{\cC}z .
+\]
+The last inequality is redundant if \(i\geq3\), or if \(i=2\)
+and \(\cC\) is Boolean.
+\end{lemma}
+\begin{proof}
+The equivalence follows by checking the generators. For \(i\geq3\),
+\(\Bool(\cP_{i-2})\subseteq\Co\cP_{i-1}\) since the Boolean class
+and all its complements already lie in \(\cP_{i-1}\). It contains
+\(\cC\). The same argument uses \(\cC\) at \(i=2\) if it is Boolean.
+
+For \(i>1\), \(\cV_i\subseteq\Bool(\cP_{i-1})\), giving one
+inclusion after polynomial closure. Conversely \(\pol(\cV_i)\)
+contains \(\cP_{i-1}\), by the preceding Boolean class for \(i\geq3\)
+and by \(\cC\) for \(i=2\). It also contains \(\Co\cP_{i-1}\),
+hence \(\Bool(\cP_{i-1})\) by lattice closure. Now apply closure
+under marked concatenation. The case \(i=1\) is the definition.
+\end{proof}
+
+Thus at level \(i\) we use \(\cP_i\) in place of \(\Sigma_i[<]\)
+and \(\cV_i\) in place of \(\Pi_{i-1}[<]\) in the insertion rules.
+At level two, omitting \(h\leq_{\cC}z\) can authorize an
+insertion contradicted by a separator in \(\cC\)
+(\Cref{ex:jump}).
+
+\subsection{The hypotheses and the result}
+
+Let \(\cG\) be a quotienting Boolean algebra of group languages.
+We assume that, given a regular language \(B\), we can decide whether
+\(\{\eps\}\) is \(\cG\)_separable from~\(B\).
+
+For a quotienting Boolean algebra of group languages with decidable
+separation, Place and Zeitoun~\cite[Thm.~8]{place2019separation}
+obtained decidability of covering at levels \(1/2,1,3/2\), that is,
+\(\cP_1,\Bool(\cP_1),\cP_2\).
+
+We will use just the separation procedure for the empty word and
+will treat separation at all positive half-levels.
+
+\begin{theorem}\label{thm:base}
+Take for \(\cC\) either \(\cG\) or the lattice generated by \(\cG\)
+and an effectively given finite quotienting lattice of regular languages.
+For every \(j>0\), separation and membership are decidable for \(\cP_j\).
+\end{theorem}
+
+Write \(u\equiv_{\cG}v\) when \(u,v\) agree on every language
+in \(\cG\). Since \(\cG\) is Boolean, this is precisely
+\(u\leq_{\cG}v\), hence a closed congruence by \Cref{sec:prof}.
+Call \(u\) \emph{neutral} if \(u\equiv_{\cG}\eps\).
+Every idempotent \(h\) is neutral. Indeed, under any morphism
+into a finite group its image is idempotent, hence equal to \(1\).
+By \Cref{lem:compact}, for any regular language \(B\) we can test
+whether its closure contains a neutral profinite word, since
+\begin{equation}\label{eq:emptyword}
+  (\exists u\in\hat{A^*})\ [u\in B,\ u\equiv_{\cG}\eps]
+  \quad\Longleftrightarrow\quad
+  \{\eps\}\text{ is not }\cG\text{-separable from }B.
+\end{equation}
+
+For \(\cC\supseteq\cG\), every inequality in \(\cV_i\)
+or \(\cP_i\) implies agreement on \(\cG\). Thus when inserting
+at \(h^2=h\), the comparison \(h\leq_{\cV_i}z\)
+forces \(z\) to be neutral too. This explains the scope of
+our more general hypothesis on the base.
+
+For the rest of this section we allow
+any quotienting lattice \(\cC\supseteq\cG\), with a given finite morphism
+\(\delta\colon A^*\to F\) and a decidable relation \(\preceq\) on
+\(\delta(A^*)\) such that
+\begin{equation}\label{eq:identity}
+ \eps\equiv_{\cG}h\equiv_{\cG}z\quad\Longrightarrow\quad
+ (h\leq_{\cC}z\ \Longleftrightarrow\
+       \hat\delta(h)\preceq\hat\delta(z)).
+\end{equation}
+We retain the separation assumption on \(\cG\).
+
+\begin{theorem}\label{thm:extended}
+Under these hypotheses, given \(j>0\) and a surjective morphism
+\(\mu\colon A^*\to M\) into a finite monoid, we can compute
+the relation \(\cT\) of common first witnesses for
+\(\cW=\cP_j\).
+Consequently separation and membership are decidable for \(\cP_j\).
+\end{theorem}
+
+When \(\cC\) is generated by \(\cG\) and the finite lattice
+of \Cref{thm:base}, take for \(\delta\)
+the morphism recording membership in the languages of the
+finite lattice, ordered by inclusion. On profinite words agreeing with
+\(\eps\) on \(\cG\), only the languages of the finite
+lattice remain to be compared. Inequalities on the generators
+extend to unions and intersections, giving \eqref{eq:identity}.
+For \(\cC=\cG\) take the trivial morphism. Thus \Cref{thm:base}
+will follow from \Cref{thm:extended}.
+
+\subsection{The upper bound}
+
+Join \(\mu\) and \(\delta\) to obtain
+\(\theta=(\mu,\delta)\colon A^*\to M_0\) onto its image.
+We compute the relation of common first witnesses for
+\(\theta\), denoted by \(\cT_\theta\), and project to \(M\)
+at the end. For a refinement \(\alpha\colon A^*\to H\) of
+\(\theta\) onto a finite monoid, write \(\delta_x\) for the
+projection of \(x\in H\) to \(\delta(A^*)\).
+
+In \eqref{eq:upperrule} we have an idempotent \(e\in H\).
+It has an idempotent preimage under \(\hat\alpha\), by taking
+an idempotent power. To insert an image \(m\in H\),
+we now ask for a neutral preimage of \(m\) and compare the
+two base images. Explicitly, take \(R_0=H\times H\) and for
+\(1\leq i\leq j\) take the least compatible preorder \(R_i\) satisfying
+\[
+   e^2=e,\quad m\,R_{i-1}\,e,\quad
+   \delta_e\preceq\delta_m,\quad
+   (\exists z\equiv_{\cG}\eps)\ \hat\alpha(z)=m
+   \quad\Longrightarrow\quad e\,R_i\,eme .
+\]
+The last test uses \eqref{eq:emptyword} for
+\(B=\alpha^{-1}(m)\). Use the upper bound \(B_\alpha\)
+of \eqref{eq:upper}. For each \(s\in H\), project \(s\) and
+all the images above it under \(R_j\) to \(M_0\), then take
+subsets of the latter set.
+
+\begin{lemma}\label{lem:groups-upper}
+The sets \(B_\alpha\) decrease under refinement, and
+\(\cT_\theta=\bigcap_\alpha B_\alpha\).
+\end{lemma}
+\begin{proof}
+The two added tests pass to coarser images. We check how
+they affect the induction proving \eqref{eq:preorders} in
+\Cref{lem:upper}, now for \(\cP_i\) at \(i\geq1\).
+Let \(\alpha_d\) join \(\theta\) to the first \(d\) finite morphisms.
+
+First suppose \(u\leq_{\cP_i}v\). For \(\alpha=\alpha_d\),
+apply \Cref{thm:word} with \(\cV=\cV_i\). In an insertion
+at \(h^2=h\) with \(h\leq_{\cV_i}z\), both witnesses are
+neutral and \(h\leq_{\cC}z\). Thus \(e=\hat\alpha(h)\),
+\(m=\hat\alpha(z)\) pass the added tests by \eqref{eq:identity}.
+For \(i>1\) we have \(z\leq_{\cP_{i-1}}h\)
+by \Cref{lem:jump}, so \(m\,R_{i-1}\,e\) by induction.
+For \(i=1\) this last test is automatic. Hence
+\(e\,R_i\,eme\), and the same argument as in \Cref{lem:upper}
+gives \(\hat\alpha(u)\,R_i\,\hat\alpha(v)\).
+
+Conversely, fix \(L\in\cP_i\). If the preorders fail to
+preserve some two-sided quotient for infinitely many \(d\),
+take a subsequence of generating pairs \((e_d,e_dm_de_d)\)
+violating one fixed quotient \(J\), as in \Cref{lem:upper}.
+Choose an idempotent \(h_d\) of image \(e_d\) and now a
+\emph{neutral} \(z_d\) of image \(m_d\). For subsequential
+limits \(h,z\) taken together we have
+\[
+     h^2=h,\qquad h\equiv_{\cG}\eps\equiv_{\cG}z,\qquad
+     \hat\delta(h)\preceq\hat\delta(z).
+\]
+For \(i>1\), projecting the comparisons of \(m_d,e_d\)
+to each fixed \(\alpha_b\) gives \(z\leq_{\cP_{i-1}}h\)
+by induction. Thus \(h\leq_{\cV_i}z\) by \eqref{eq:identity}
+and \Cref{lem:jump}, using just the base comparison if \(i=1\).
+By \Cref{lem:insert}, \(h\leq_{\cP_i}hzh\).
+Yet \(h\in J\) and \(hzh\notin J\), a contradiction.
+This proves eventual preservation and hence the reverse
+implication in \eqref{eq:preorders}. Taking simultaneous limits
+for the common first image and the upper images gives the
+conclusion as in \Cref{lem:upper}.
+\end{proof}
+
+\subsection{Testing the lower bound by paths}
+
+Use the morphisms \(\beta_n\colon A^*\to M_n\) of \eqref{eq:tower},
+starting with \(\beta_0=\theta\). In the definition of realization
+replace \(\Sigma_i[<]\) by \(\cP_i\). For \(t\in M_n\), recall that
+\(t_{k,i}\subseteq M_k\) is the set added at step \(k+1\) for level
+\(i\). Write \(\pi_k(t)\) for the projection to \(M_k\) and
+\(\delta_t\) for the \(\delta\)-component of \(\pi_0(t)\).
+To insert \(m\in M_k\) at an idempotent tuple \(t\in M_n\)
+on coordinate \((k,i)\), we will seek witnesses \(h,z\) with
+\begin{equation}\label{eq:groupcomparison}
+ \begin{gathered}
+   t\text{ realized at }h,\qquad m\text{ realized at }z,\\
+   h\equiv_{\cG}\eps\equiv_{\cG}z,\qquad h\leq_{\cV_i}z .
+ \end{gathered}
+\end{equation}
+The families of \Cref{def:family} only need insertions
+at idempotent \(h\), so both witnesses in every insertion they
+use are indeed neutral. For soundness we can allow any \(h\)
+in \eqref{eq:groupcomparison}, obtaining the output at \(h^\omega\)
+as in \Cref{lem:lower-sound}.
+
+Knowing only which factors are neutral would lose information
+about products. For instance, let \(\cG\) consist of the languages
+recognized by \(a\mapsto g\) onto the cyclic group of order three.
+Neither \(a\) nor \(a^2\) is neutral, yet \(aa^2\) is neutral
+and \(aa\) is not. We keep a regular language
+for each tuple. A word labeling a path to the tuple will
+agree on \(\cG\) with a profinite word realizing it.
+In particular we can label an insertion by \(\eps\), since
+the output is realized at an idempotent.
+
+Fix the depth \(N\geq 1\). For \(0\leq n\leq N\) take an automaton
+with state set \(M_n\), initial state \(1_{M_n}\) and transitions
+\(s\xrightarrow{a}s\beta_n(a)\) for every \(s\in M_n\) and
+\(a\in A\). At any stage let \(K_{n,t}\) consist of the labels
+of paths from \(1_{M_n}\) to \(t\), including the empty path
+for the unit. As we add transitions we recompute two sets of states
+\[
+ \begin{aligned}
+ O_n^{(N)}&=\{t\in M_n\mid K_{n,t}\ne\emptyset\},\\
+ Z_n^{(N)}&=\{t\in M_n\mid
+    \{\eps\}\text{ is not }\cG\text{-separable from }K_{n,t}\}.
+ \end{aligned}
+\]
+Thus \(Z_n^{(N)}\subseteq O_n^{(N)}\). Reachability accounts for all
+products. We use \(Z_n^{(N)}\) in the insertion tests.
+
+For each strict insertion from \(t^2=t\in M_n\) with
+\(E=t_{k,i}\) and tuple \(m\in M_k\) to insert, first require
+\(\delta_t\preceq\delta_m\). Then make the following test.
+\begin{itemize}
+\item For \(i=1\), require \(t\in Z_n^{(N)}\) and \(m\in Z_k^{(N)}\).
+\item For \(i>1\), require \(n<N\) and, as in \eqref{eq:reverse},
+\[
+       \pi_k(q)=m,\qquad t\in q_{n,i-1}
+               \quad\text{for some }q\in Z_{n+1}^{(N)}.
+\]
+\end{itemize}
+If the test succeeds, let \(r\) be \(t\) with \(E\) replaced
+by \(E\cup E\{m\}E\) and add \(s\xrightarrow{\eps}sr\)
+for every \(s\in M_n\). Repeat until no transition can be added.
+The tests persist when the path languages grow. Since the
+automata are finite this terminates, and increasing \(N\)
+preserves all transitions obtained at smaller depths.
+Write \(O_n,Z_n\) for the unions of the final \(O_n^{(N)},Z_n^{(N)}\)
+over \(N\geq\max(1,n)\).
+
+\begin{lemma}\label{lem:groups-paths}
+At every stage, each \(t\in O_n^{(N)}\) is realized at some
+profinite word, and each \(t\in Z_n^{(N)}\) is realized at a
+neutral profinite word.
+\end{lemma}
+\begin{proof}
+We maintain that every path from the unit to \(t\) with label
+\(w\) gives a realization of \(t\) at some \(u\equiv_{\cG}w\).
+Initially take \(u=w\). This property gives the first assertion.
+For the second, \eqref{eq:emptyword} gives a neutral limit of
+words in \(K_{n,t}\). Take a convergent subsequence of the
+associated realizations. Agreement on \(\cG\) and realization
+are closed, so the limit realizes \(t\) and is neutral.
+
+To preserve the property, consider a successful test. At level
+one take neutral witnesses \(h,z\) for \(t,m\) separately.
+At higher levels realize \(q\) at a neutral \(z\).
+Its projection gives \(m\) there and \(t\in q_{n,i-1}\)
+gives a realization of \(t\) at some \(h\) with
+\(z\leq_{\cP_{i-1}}h\). Thus \(h\equiv_{\cG}z\).
+In both cases \(\delta_t\preceq\delta_m\) gives
+\(h\leq_{\cC}z\) by \eqref{eq:identity}. By \Cref{lem:jump}
+we have \eqref{eq:groupcomparison}. The proof of
+\Cref{lem:lower-sound} now realizes \(r\) at \(h^\omega\),
+which agrees with the label \(\eps\). Every path multiplies
+letter images and insertion outputs. Multiplying their
+realizations proves the property, since \(\equiv_{\cG}\)
+is a congruence.
+\end{proof}
+
+\subsection{Why the paths suffice}
+
+We must show that the tests succeed for every strict insertion
+needed in the proof of \Cref{lem:complete}. This requires
+finding a tuple in \(Z_n\) whenever it occurs at a neutral
+profinite word in such a family. For products the factors
+need not occur at neutral profinite words. We will use the
+path labels of the whole products.
+
+Use the sequences \(P_0,\ldots,P_n\) of \Cref{sec:missing}
+with the input morphism \(\theta=(\mu,\delta)\) and the
+lattices \(\cV_i\) of \Cref{lem:jump}.
+Recall that \(O_n\) and \(Z_n\) are the unions over all
+\(N\geq\max(1,n)\) of the reachable tuples and of those passing
+the test with \(\{\eps\}\), respectively.
+
+\begin{lemma}\label{lem:groups-complete}
+For every such sequence and every profinite word \(u\),
+we have \(P_n(u)\subseteq O_n\), and \(P_n(u)\subseteq Z_n\)
+if \(u\) is neutral.
+\end{lemma}
+\begin{proof}
+Suppose a conclusion fails. Just as in \Cref{sec:missing},
+choose the first failing depth \(n\). Keeping all earlier
+families fixed, retain a minimal collection of enabled inputs
+for which at least one inclusion still fails at some \(u\).
+
+\mypar{A missing transition}
+For some strict insertion giving a generator \((h,r)\) of \(P_n\)
+and some \(s\in M_n\), the transition \(s\xrightarrow{\eps}sr\)
+is absent for every \(N\geq\max(1,n)\). Otherwise, since \(M_n\)
+is finite and transitions persist, we could choose one \(N\)
+at which all these transitions are present for every \(s\)
+and every such output \(r\).
+
+Indeed, for this \(N\) take \(p\in P_n(u)\). By
+\Cref{lem:generators}, products of generators converge to
+\((u,p)\), with tuple value eventually \(p\). Each sufficiently late
+product gives a path to \(p\), reading letters and using
+empty labels for insertion outputs. Its label agrees on
+\(\cG\) with the profinite word of the product, since each
+insertion occurs at an idempotent. Thus \(p\) is reachable.
+If \(u\) is neutral, every language in \(\cG\) containing
+\(\eps\) contains \(u\) and hence eventually those products'
+profinite words and their path labels. No such language
+separates \(\{\eps\}\) from \(K_{n,p}\). Thus \(p\in Z_n\)
+as well, contrary to the failure. This also settles depth
+zero, where there are no insertions.
+
+\mypar{Following the comparison}
+Take an insertion with a missing transition, with premises
+\[
+ h^2=h,\qquad t^2=t\in P_n(h),\qquad E=t_{k,i},\qquad
+ h\leq_{\cV_i}z,\qquad m\in P_k(z).
+\]
+Both \(h,z\) are neutral. Their first images give
+\(\delta_t=\hat\delta(h)\preceq\hat\delta(z)=\delta_m\)
+by \eqref{eq:identity}. After disabling \(E\) on \((k,i)\),
+\Cref{lem:delete} gives \(t\in P_n^-(h)\).
+By minimality and the choice of \(n\), \(t\in Z_n\)
+and \(m\in Z_k\). At level one both tests would therefore
+succeed for some common \(N\).
+
+At a higher level \(z\leq_{\cP_{i-1}}h\) by \Cref{lem:jump}.
+As in \Cref{sec:missing}, extend \(P_k\) by \((n,i-1)\)
+for \(P_n^-\). By \Cref{thm:add} the extension contains at
+the neutral \(z\) a tuple \(q\) projecting to \(m\) in \(M_k\)
+with \(t\in q_{n,i-1}\). It cannot belong to \(Z_{n+1}\),
+since this would supply all transitions \(s\xrightarrow{\eps}sr\)
+for this output \(r\).
+We again have a failure at the last depth and none earlier.
+Repeating gives the same impossible sequence of reversals
+as in \Cref{lem:finite}.
+\end{proof}
+
+The proof of \Cref{cor:all} also applies here with \(\cP_i\)
+in place of \(\Sigma_i[<]\). In particular the downward closure \(\downarrow Z_n\)
+under the tuple preorder \(\sqsubseteq\) of \Cref{sec:alltuples}
+consists exactly of the tuples realized at some neutral profinite
+word, by \Cref{lem:groups-paths,lem:groups-complete}.
+
+\begin{proof}[Proof of \Cref{thm:extended,thm:base}]
+Start with \(P_0(u)=\{\hat\theta(u)\}\).
+Extend \(P_0\) by \((0,j)\) for itself with all idempotent
+inputs enabled. By \Cref{lem:groups-complete,thm:add}
+we obtain in \(O_1\), for every \(u\), the image \(\hat\theta(u)\) together with all images above
+\(u\) in \(\cP_j\). The lower bounds \(L_N\) of \eqref{eq:lower}, computed
+with the reachable states \(O_1^{(N)}\), therefore exhaust the
+relation of common witnesses, \(\bigcup_N L_N=\cT_\theta\).
+Indeed \Cref{lem:groups-paths} gives \(L_N\subseteq\cT_\theta\).
+We use reachability here since
+the common first witness need not be neutral.
+
+Join \(\theta\) to the first \(N\) finite morphisms to obtain
+\(\alpha_N\). Stop when \(L_N\) equals the upper bound \(B_{\alpha_N}\).
+By \Cref{lem:groups-upper} and finiteness the bounds eventually agree. Projecting by \(\rho\colon M_0\to M\) to the original monoid
+gives the requested relation
+\[
+       \cT=\{(\rho(s),\rho(E))\mid(s,E)\in\cT_\theta\},
+\]
+since we can project witnesses' images or take their images
+under \(\hat\theta\). Apply \eqref{eq:separator} for separation
+and take the second input to be the complement of the first
+for membership. The bases of \Cref{thm:base} satisfy
+\eqref{eq:identity} as shown after \Cref{thm:extended}.
+\end{proof}
+
+For \(\cG=\cC=\{\emptyset,A^*\}\) take \(\delta\) trivial.
+Then every profinite word is neutral, and \(\{\eps\}\) is
+\(\cG\)_separable only from \(\emptyset\), so
+\(Z_n^{(N)}=O_n^{(N)}\). We recover the tests of \Cref{sec:algorithm}.
+
+\subsection{When reversal alone fails at level two}
+
+\begin{example}\label{ex:jump}
+\begin{samepage}
+We exhibit a base \(\cC\) with first level
+\(\cP_1=\pol(\cC)\), a finite morphism \(\mu\), an idempotent \(h\)
+and a profinite word \(z\) such that \(z\leq_{\cP_1}h\), yet a language
+in \(\cC\) separates \(\mu^{-1}(\hat\mu(h))\) from
+\(\mu^{-1}(\hat\mu(hzh))\).\par
+\end{samepage}
+Consider the monotone maps of \(0<1<2\) fixing \(0\), writing
+a map as the list of its three values. On \(A=\{a,b\}\) take
+\(\mu(a)=022\), \(\mu(b)=001\), multiplying from left to right.
+\par
+All six maps occur.
+\[
+\begin{array}{c|cccccc}
+ w&\eps&a&b&ab&ba&bb\\ \hline
+ \mu(w)&012&022&001&011&002&000
+\end{array}
+\]
+Order the maps pointwise. The order is compatible on both sides
+by monotonicity. An upward closed set contains every map above any one of its members.
+Hence preimages of upward closed sets give a finite
+quotienting lattice. Let \(\cC\) be the lattice generated by
+these languages and the group languages in \(\cG\).
+
+Since \(012\leq022\), \(022\) is idempotent and
+\(a^\omega\equiv_{\cG}\eps\), we have \(\eps\leq_{\cC}a^\omega\).
+Now \Cref{lem:insert} at \(\eps\)
+gives \(\eps\leq_{\cP_1}a^\omega\).
+Multiply on the right by \(b\) and take idempotent powers,
+which preserves the inequality by compatibility and passage to limits.
+Putting \(z=b^\omega\) and \(h=(a^\omega b)^\omega\), we obtain
+\(z\leq_{\cP_1}h\).
+But \(\hat\mu(h)=011\) and
+\(\hat\mu(z)=\hat\mu(hzh)=000\). The preimage of the
+set of maps at least \(011\) separates these preimages in \(\cC\).
+
+If reversal alone sufficed, we could insert \(000\) into
+\(\{011\}\) at \(h\). Since \(011\) is idempotent, this would
+give a profinite word of image \(000\) above \(h\) in \(\cP_2\),
+contradicting the separating language in \(\cC\subseteq\cP_2\). Thus the forward
+inequality in \Cref{lem:jump} is needed in general at \(i=2\).
+\end{example}
+
+
+
+\section{Perspectives}
+
+We can decide separation and membership for \(\Sigma_j[<]\)
+with the number \(j>0\) of blocks as part of the input.
+For every quotienting lattice \(\cV\) and \(u\in\hat{A^*}\),
+the greatest set given by \Cref{def:word} consists of all images
+above \(u\) for \(\pol(\cV)\). To compute which images can occur
+together above a single profinite word of a prescribed image
+in the logical hierarchy, we can now compare two finite sets.
+One grows with the number of power monoids, the other shrinks
+as we refine the morphism. How large must these monoids be
+before the two sets agree? For the bases of \Cref{thm:extended}, we also used
+separation of the empty word in the Boolean algebra \(\cG\)
+of group languages and a finite description
+of \(\leq_{\cC}\) on profinite words agreeing with \(\eps\) on \(\cG\).
+For an arbitrary quotienting lattice \(\cC\), does
+decidable separation in \(\cC\) suffice for decidable separation
+at every positive half-level over \(\cC\)? For a single step, does polynomial closure preserve
+decidability of separation for quotienting lattices?
+
+\printbibliography
+\end{document}
