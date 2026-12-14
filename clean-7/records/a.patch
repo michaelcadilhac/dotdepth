@@ -1,0 +1,2478 @@
+--- a/main.tex
++++ b/main.tex
+@@ -29,8 +29,6 @@
+ \newcommand{\Bool}{\mathrm{Bool}}
+ \newcommand{\Lat}{\mathrm{Lat}}
+ \newcommand{\Co}{\mathrm{co}}
+-\newcommand{\Init}{\mathsf{I}}
+-\newcommand{\suppW}{D_{\cW}^{S}}
+ \newcommand{\im}{\operatorname{im}}
+ 
+ \title{Separation in the Alternation Hierarchy of First-Order Logic on Words}
+@@ -88,16 +86,14 @@
+ Further insertions of the same image follow by multiplication
+ since \(h^\omega h^\omega=h^\omega\).
+ The greatest set so obtained at a word consists
+-of all images above it. We bound the number of rounds needed, making all
+-available insertions in parallel and closing under products
+-and limits in each round.
+-To decide whether to insert \(m\), we ask one level lower
+-whether some word of image \(m\) has above it a word of image \(s\)
+-at which we obtained \(F\). Each positive answer gives the pair
+-\((s^\omega,F\cup F\{m\}F)\), where \(s^\omega\) is the eventual
+-value of \(s^{n!}\). We close the resulting pairs under products.
+-This reversal leads to a terminating recursion
+-on finite monoids.
++of all images above it. We compute the pairs \((s,F)\) obtained
++at some word of image \(s\). A strict insertion from \(F\)
++decreases the number of distinct right products of \(F\).
++Hence in looking for \(F\) we can forbid insertion from this
++very set. To insert \(m\), we ask one level lower whether a
++word of image \(m\) has above it a word giving \((s,F)\)
++under this restriction. This reversal gives a terminating
++recursion on finite monoids.
+ \end{abstract}
+ 
+ \clearpage
+@@ -308,7 +304,7 @@
+ \end{equation}
+ How do we obtain the larger sets needed in the computation?
+ 
+-\subsection{Stability at a word}
++\subsection{The greatest set of images above a word}
+ We may always start with \(\{\hat\mu(u)\}\). We can multiply
+ sets \(F,G\) obtained at \(u,v\), respectively, to obtain
+ \(FG=\{fg\mid f\in F,\ g\in G\}\) at \(uv\). Indeed we may
+@@ -360,9 +356,9 @@
+ \begin{samepage}
+ \begin{definition}\label{def:word}
+ Let \(\mu\colon A^*\to M\) be a morphism into a finite monoid
+-and \(\cV\) a quotienting lattice. Write \(P\) for the least
+-relation assigning to each \(u\in\hat{A^*}\) a family
+-\(P(u)\subseteq 2^M\) with the following properties.
++and \(\cV\) a quotienting lattice. For \(u\in\hat{A^*}\)
++let \(P(u)\subseteq 2^M\) be the least families, taken
++simultaneously at all words, satisfying the following rules.
+ \begin{itemize}
+ \item \(\{\hat\mu(u)\}\in P(u)\).
+ \item If \(F\in P(u)\) and \(G\in P(v)\), then \(FG\in P(uv)\).
+@@ -392,120 +388,79 @@
+ which pairs \((\hat\mu(u),F)\) occur with \(F\in P(u)\), then
+ take all subsets of their second coordinates.
+ 
++
+ \subsection{From words to a finite computation}
+ 
+-\mypar[]{How many rounds are needed?}
+-At \(u\) start with \(P_0(u)=\{\{\hat\mu(u)\}\}\).
+-To obtain \(P_{n+1}\), keep \(P_n\), make all insertions
+-allowed by \(P_n\) and close under products and limits.
+-We call this one \emph{round}. The number of elements in a set
+-can decrease under multiplication. Instead we count its distinct
+-right products \(FY\), with \(Y\subseteq M\). Their number never
+-increases under multiplication and drops at every strict enlargement
+-by insertion. If \(P_{n+1}\ne P_n\), some insertion must use
+-a set first obtained at its word at stage \(n\).
+-This bounds the number of rounds (\Cref{lem:bound}).
+-
+-\mypar[]{Why do the rules suffice?}
+-For finite words it suffices to obtain \(D(\eps)\) and
+-\(D(a)\) for each letter \(a\). Indeed \(D(uv)=D(u)D(v)\) by
+-\eqref{eq:multiply}. At \(\eps\) we can insert every image
+-in \(D(\eps)\) into \(\{1\}\) and multiply the results.
+-Indeed \(\eps\leq_{\cW}z\) implies \(\eps\leq_{\cV}z\)
+-since \(\cV\subseteq\cW\).
+-Each resulting set contains \(1\) and the inserted image, so their product
+-contains all of \(D(\eps)\).
+-For a letter \(a\), we shall see in \Cref{lem:letter-support}
+-that \(D(a)=D(\eps)\{\mu(a)\}D(\eps)\).
+-
+-What if \(u_n\to u\) and every \(D(u_n)\) is strictly
+-contained in \(D(u)\), as in \Cref{ex:cyclic}?
+-To obtain \(D(u)\) we may enlarge the families at the other
+-words. Indeed, we show in \Cref{lem:approx} that we can keep
+-\(P(u)\) unchanged and preserve the rules while making the
+-enlarged families depend only on a finite morphism \(\alpha\).
+-The morphism may depend on \(u\).
+-
+-Can we cover the finite words by finitely many sets closed
+-under limits, each with one bound \(F\) belonging to the enlarged
+-family at every word \(w\) in the set and containing \(D(w)\)?
+-Some set contains infinitely many terms of a sequence of finite
+-words tending to \(u\), hence \(u\) itself. Its bound satisfies
+-\(D(u)\subseteq F\in P(u)\), so \(F=D(u)\) by \Cref{prop:sound}.
+-
+-We find these bounds using a finer morphism \(\beta\).
+-For each idempotent
+-\(\beta\)_image we find one idempotent word \(h\) such that,
+-for every \(w\) of that image,
+-\[
+-          \hat\alpha(h)=\hat\alpha(w),\qquad D(w)\subseteq D(h).
+-\]
+-Thus \(h\) has the same enlarged family as these words, even
+-though its \(\beta\)_image may differ.
+-
+-Simon's factorization forest theorem for \(\beta\) decomposes
+-each finite word into products in a tree of bounded height.
+-At each node we seek a product of \(\beta\)_preimages containing
+-its word, with one bound as above. For the leaves we may take
+-\(\beta\) fine enough to distinguish each letter and \(\eps\)
+-from every other word, since their singletons are regular.
+-At a binary node concatenate the products of preimages
+-and multiply their bounds.
+-
+-At a node with more than two factors, all have the same
+-idempotent image. Suppose two disjoint blocks of factors
+-have the same idempotent product \(F\) of their bounds.
+-Multiplication gives \(F\) at the first block, hence also at
+-the word \(h\) chosen for the common image.
+-The word \(y\) between the blocks,
+-if they are not adjacent, still has the common image. Thus
+-\(D(y)\subseteq D(h)\). By multiplicativity, for the entire
+-word \(w\) from the start of the first block to the end of the
+-second we get \(D(w)\subseteq FD(h)F\). Adjacent blocks give
+-the bound \(FF=F\).
+-Each image in \(D(h)\) comes from a word above \(h\) in \(\cW\),
+-hence also in \(\cV\subseteq\cW\). Multiplying the results
+-of the separate insertions into \(F\) at \(h\) gives, in one
+-round, a member of the enlarged family containing
+-\(F\cup FD(h)F\) (\Cref{lem:combine-values}).
+-
+-If factors intervene, we may therefore replace the product of
+-their preimages by the whole preimage of the common image.
+-How many factors must we retain? By the forest theorem applied
+-to the monoid of subsets of \(M\), for some \(r\) any \(r\)
+-consecutive factors contain a block whose bounds have idempotent
+-product (\Cref{sec:forest}). Choose such a block among the first
+-\(r\) factors and keep everything through it. If a later disjoint
+-block of length at most \(r\) has the same product \(F\), keep the
+-last such block and make the replacement between the two.
+-
+-Continue after the last block kept. No block of length at most
+-\(r\) in the remaining suffix has product of bounds \(F\). Each step thus
+-uses a different \(F\), keeps at most \(2r\) factors and adds at
+-most one preimage. When fewer than \(r\) factors remain, keep them all.
+-The bounded tree height now bounds the number of preimages in
+-each product. Only finitely many such products are possible,
+-all closed under limits, giving the desired cover.
+-
+-\mypar[]{How do we compute which pairs occur?}
+-At level \(i\), consider inserting \(m\) into
+-an idempotent set \(F\) at a word of image \(s\).
+-After \(n\) rounds we seek a word \(h\) of image \(s\)
+-with \(F\in P_n(h)\), and a
+-middle word \(z\) of image \(m\) with \(h\leq_{\Pi_{i-1}[<]}z\),
+-where \(\Pi_{i-1}[<]\) is the class used to form the marked products
+-at level \(i\). Such witnesses give
+-\((s^\omega,F\cup F\{m\}F)\) at \(h^\omega\). Thus we ask
+-about the image \(s\) of \(h\) before taking its idempotent power.
+-When \(i>1\), taking complements gives \(z\leq_{\Sigma_{i-1}[<]}h\).
+-Above \(z\) we now seek the pair \((s,F)\) at one word \(h\).
+-Thus we need the values of a relation above a word, just as
+-we needed the images of a morphism in \(D(u)\). In
+-\Cref{sec:parameter,sec:identities} we show that the same
+-insertion rules suffice. In \Cref{sec:eval} we turn the
+-reversal into a terminating recursion.
+-This computes the pairs in \(\cT\) with a common first witness.
+-We return to sentences in \Cref{sec:logic}.
++\mypar[]{What do we compute?}
++The input to \Cref{thm:main} consists of a level \(j\) and
++a morphism \(\mu\). There is no word \(u\) in the input.
++We ask which pairs \((s,F)\) occur \emph{somewhere}, i.e., which
++satisfy \(\hat\mu(u)=s\) and \(F\in P(u)\) for some \(u\).
++There are only finitely many candidates. Taking subsets of the
++second coordinates of the answers gives \(\cT\) by \Cref{thm:word}.
++In contrast, even knowing how to obtain the image of a given
++\(u\) under any finite morphism need not let us compute \(D(u)\)
++(\Cref{ex:cyclic}).
++
++\mypar[]{Can we use the insertion rule to compute these pairs?}
++Products of pairs that occur give pairs that occur, and limits
++introduce no new pair in a finite monoid. For insertion from
++\((s,F)\), where \(F^2=F\), we must determine if \emph{one} word
++\(h\) of image \(s\) both gives \(F\) and permits the insertion
++of the desired image \(m\). How can we ask where \(F\) occurs
++while still computing the pairs?
++
++Count the distinct right products \(FY\) with \(Y\subseteq M\).
++A strict enlargement by insertion decreases this number.
++Multiplication on either side can never increase it. Thus to
++obtain \(F\) we may forbid strict insertion \emph{from} \(F\)
++everywhere. This gives a smaller problem without losing a single
++word at which \(F\) occurs.
++
++To permit \(m\) we need \(h\leq_{\Pi_{j-1}[<]}z\) with
++\(\hat\mu(z)=m\). Taking complements reverses the inequality.
++We now ask whether a word of image \(m\) has above it in
++\(\Sigma_{j-1}[<]\) a word giving the pair \((s,F)\) in
++the smaller problem. Thus we seek sets of pairs just as we
++first sought sets of images. In \Cref{sec:algorithm} we follow
++two such reversals and give the terminating finite recursion.
++
++\mypar[]{Why does the computation work?}
++After a second reversal, the lower word may already have a set
++that we must keep. We prove that we can obtain the set of
++\emph{all} values above a word while retaining any given value
++at that word. This single assertion gives both \Cref{thm:word}
++and the justification of reversal (\Cref{sec:meaning}).
++
++For the word rules, obtaining the whole set \(D(u)\) for
++finite \(u\) reduces to the letters and \(\eps\), since
++\(D(uv)=D(u)D(v)\) by \eqref{eq:multiply}. At \(\eps\)
++insert each image above \(\eps\) into \(\{1\}\) and multiply
++the results. Each set contains \(1\), so the product contains
++every inserted image. For a letter \(a\) we shall see that
++\(D(a)=D(\eps)\{\mu(a)\}D(\eps)\).
++
++The difficulty is that at a limit we may need more images than
++occur along the sequence. We show in \Cref{sec:forest} how to cover
++the finite words by finitely many sets closed under limits, each
++with one bound on the images above \emph{every} word in it.
++To do so we may enlarge the families of obtainable sets away
++from the word of interest, preserving insertion and making the
++families depend on a finite morphism. The proof needs the existence
++of this morphism only.
++
++Simon's factorization forest theorem decomposes a word into
++products in a tree of bounded height. How do we deal with a
++product of arbitrarily many factors at one node? When two
++blocks have the same idempotent product of bounds, insertion
++lets us treat everything between them as a single factor.
++We find a short such block near the start and pair it with its
++last disjoint short match, if any. No short block of the
++remaining suffix has that product of bounds. There are only
++finitely many possible products, which bounds the number of
++factors retained. This gives the desired finite cover. We
++return to separation by sentences in \Cref{sec:logic}.
++
+ 
+ \mypar{Related work}
+ We follow Almeida's profinite approach to
+@@ -893,358 +848,808 @@
+ other preimage, although each of its finite words can.
+ \end{example}
+ 
+-\section{Which values occur together above a word?}\label{sec:parameter}
+ 
+-\subsection{The first inequality in the recursion}
+-
+-To compute the relation \(\cT\) of common first witnesses,
+-we seek the pairs \((\hat\mu(u),F)\)
+-that occur at some word \(u\) with \(F\in P_n(u)\) after
+-\(n\) rounds at level \(i\). We can multiply these pairs
+-directly, and limits add no new pair since the monoid is
+-finite. Which pairs should we adjoin for the next round?
+-
+-Fix \(s\in M\), \(F^2=F\subseteq M\) and \(m\in M\).
+-To insert \(m\) into \(F\) at a word of image \(s\), we ask
+-whether there are profinite words \(h,z\) with
++The same example distinguishes computing \(\cT\) from evaluating
++\(D\) at a word. Suppose an algorithm could return \(D(u)\)
++for every profinite word \(u\) by asking for its images under
++finite morphisms. At \(a^\omega\) it would ask only finitely
++many questions before returning \(M\). A sufficiently late
++\(a^{n!}\) gives the same answers to all these questions, yet
++\(D(a^{n!})=\{1\}\).
++
++\section{A finite algorithm for the pairs with a common witness}\label{sec:algorithm}
++
++Fix the input morphism \(\mu\colon A^*\to M\) and the level \(j>0\)
++of \Cref{thm:main}. We first compute which pairs \((s,F)\)
++occur, i.e., which are obtained at some word of image \(s\)
++by the rules of \Cref{def:word}. We take subsets of \(F\)
++only at the end. In particular, an insertion from \(F\)
++requires the very set \(F\) at its first word.
++
++\subsection{Can obtaining a set require a strict insertion from it?}
++
++Consider a possible insertion of \(m\) from \(F^2=F\), with
++\(s,m\in M\) and \(F\subseteq M\). It gives the pair
++\((s^\omega,F\cup F\{m\}F)\) if
+ \begin{equation}\label{eq:ordinarycomparison}
+- \begin{gathered}
+- \hat\mu(h)=s,\quad F\in P_n(h),\quad
+- \hat\mu(z)=m,\qquad h\leq_{\Pi_{i-1}[<]}z .
+- \end{gathered}
+-\end{equation}
+-These are exactly the premises of the word rule. The pair
+-we adjoin is \((s^\omega,F\cup F\{m\}F)\), since the new set
+-is obtained at \(h^\omega\).
+-For \(i=1\) the inequality \(h\leq_{\Pi_0[<]}z\) always holds.
+-We still need \(h,z\) with the prescribed images and
+-\(F\in P_n(h)\). For \(i>1\) the inequality says
+-\(z\leq_{\Sigma_{i-1}[<]}h\). Thus we must decide if \((s,F)\)
+-occurs above some \(z\) of image \(m\) in the preceding level.
+-
+-Why keep \(F\) with the image? Return to the cyclic monoid
+-\(M=\{1,g,g^2,g^3\}\) of \Cref{ex:cyclic}, with \(\mu(a)=g\).
+-Take \(i=2\), \(z=a\) and \(F=\{1,g^2\}\).
+-Both \(a^4\) and \(a^\omega\) have image \(1\) and lie above
+-\(a\) in \(\Sigma_1[<]\). Yet \(F\in P_1(a^\omega)\) by inserting the image of \(a^2\) at \(a^4\),
+-whereas \(F\notin P_1(a^4)\) since \(D(a^4)=\{1\}\). Here \(F^2=F\) and the
+-proposed insertion of \(g=\mu(a)\) enlarges this particular set,
+-\[
+-                  F\{g\}F=\{g,g^3\},\qquad F\cup F\{g\}F=M.
+-\]
+-The whole of \(M\) was already available at \(a^\omega\)
+-by cubing \(\{1,g\}\) as in \Cref{ex:cyclic}. The point is that the image \(1\)
+-alone does not tell us whether the chosen
+-word \(h\) satisfies \(F\in P_1(h)\). In general we must retain the relation
+-\[
+-             h\longmapsto\{(\hat\mu(h),F)\mid F\in P_n(h)\},
+-\]
+-which can have several values at one word. We need the values of this relation above \(z\), keeping
+-the image \(m\) of \(z\). For \(i\geq3\), suppose we now
+-generate sets of these pairs by insertion at level \(i-1\).
+-The middle value is itself a pair \((s,F)\) at some word \(z'\). For insertion at \(h'\), reversing \(h'\leq_{\Pi_{i-2}[<]}z'\)
+-gives \(z'\leq_{\Sigma_{i-2}[<]}h'\). We must retain \((s,F)\)
+-at \(z'\) while finding the values above it. Thus both the
+-values at a word and those above it can come from relations.
+-
+-\subsection{What must be kept at the same word?}
+-
+-By a \emph{relation} with values in a finite monoid \(L\) we
+-mean a closed subset \(R\subseteq\hat{A^*}\times L\). Write
+-\mbox{\(R(u)=\{l\mid (u,l)\in R\}\)} and \(R[U]=\bigcup_{u\in U}R(u)\).
+-Thus if \(u_n\to u\) and \(l\in R(u_n)\) for all \(n\),
+-then \(l\in R(u)\). Recognizability asks more, namely that
+-\(R(u)\) depend only on \(\hat\alpha(u)\) for some finite morphism
+-\(\alpha\).
+-
+-To close a round under products and limits, write \([B]\)
+-for the least closed submonoid containing a given set \(B\)
+-of pairs. We obtain it by taking all finite products of
+-pairs in \(B\), including \((\eps,1)\), and then their limits.
+-Indeed the closure of a submonoid is a submonoid by continuity.
+-
+-For a relation \(S\) with values in a finite monoid \(H\), the set of values
+-of \(S\) above \(u\) in \(\cW=\pol(\cV)\) is
+-\[
+-                      \suppW(u)=\bigcup_{u\leq_{\cW}v}S(v).
+-\]
+-Here and below \(\cV\) is a quotienting lattice.
+-Taking \(S(u)=\{\hat\mu(u)\}\) gives back \(D(u)\).
+-To obtain the same product formula \eqref{eq:multiply} we
+-require
+-\begin{equation}\label{eq:cuts}
+-                  1\in S(\eps),\qquad S(uv)=S(u)S(v).
+-\end{equation}
+-If \(S\) is a submonoid then \(S(u)S(v)\subseteq S(uv)\).
+-The reverse inclusion is the \emph{factorization property}.
+-At \emph{each} cut \(uv\), every
+-\(m\in S(uv)\) must split as \(m_1m_2\) with \(m_1\in S(u)\)
+-and \(m_2\in S(v)\). We prove this for the relations obtained by
+-rounds in \Cref{lem:split}.
+-
+-\begin{lemma}\label{lem:support}
+-If \(S\) satisfies \eqref{eq:cuts}, then for all \(u,v\),
+-\[
+-          \suppW(uv)=\suppW(u)\suppW(v).
+-\]
+-For each \(m\in H\), the set of \(u\) with \(m\in\suppW(u)\) is closed.
++ \exists h,z\in\hat{A^*}\qquad
++ \hat\mu(h)=s,\quad F\in P(h),\quad
++ \hat\mu(z)=m,\quad h\leq_{\Pi_{j-1}[<]}z .
++\end{equation}
++When \(F\cup F\{m\}F=F\), we already obtain the conclusion at
++\(h^\omega\) by products and limits. Otherwise, can we test
++the premise \(F\in P(h)\) without using this insertion?
++
++\begin{lemma}\label{lem:drop}
++Let \(H\) be a finite monoid, \(E=2^H\), and put
++\(c(F)=|FE|\), the number of distinct products \(FY\) with
++\(Y\in E\). Then \(c(AFB)\leq c(F)\) for \(A,F,B\in E\).
++If \(F^2=F\) and \(G=F\cup F\{m\}F\) strictly contains \(F\),
++then \(c(G)<c(F)\).
+ \end{lemma}
+ \begin{proof}
+-The words above \(uv\) are precisely the products of a word
+-above \(u\) and one above \(v\), by \Cref{lem:cuts} and
+-compatibility. Now use \eqref{eq:cuts}. For closedness,
+-the conditions \(u\leq_{\cW}v\) and \(m\in S(v)\) are preserved
+-under limits, so the same holds for the existence of such a \(v\).
+-\end{proof}
+-
+-By \Cref{thm:word}, \(D(u)\) is the greatest member of the
+-family \(P(u)\) generated by the word rules.
+-We now want the same conclusion for the values of \(S\) above \(u\),
+-while keeping a prescribed value \(l\) of another relation \(R\)
+-at \(u\). What does this tell us about a set \(J\) of values
+-that we want to find together above \(u\)?
+-
+-\begin{lemma}\label{def:collect}
+-Let \(R,S,C\) be relations with values in \(L,H,L\times 2^H\),
+-respectively. The following conditions are equivalent.
++We have \((AFB)E\subseteq A(FE)\). For insertion,
++\(FG=GF=G\), so \(GE\subseteq FE\). Equality would make
++left multiplication by \(G\) a permutation of \(FE\), since
++\(G(FE)=GE\). Yet it sends \(F\in FE\) to \(G\supsetneq F\).
++As multiplication preserves inclusion, the orbit could never
++return to \(F\).
++\end{proof}
++
++Thus once we have enlarged \(F\), no further products or
++insertions on the result can give \(F\) again. We may forbid
++all strict insertions from \(F\) while testing \eqref{eq:ordinarycomparison}.
++We still allow \(F\) to occur. We prove in \Cref{lem:delete}
++that the words at which it occurs are unchanged, even taking
++limits into account.
++
++\subsection{The first two reversals of a comparison}
++
++At level one any \(h,z\) satisfy the inequality
++in \eqref{eq:ordinarycomparison}. We can ask independently
++whether \((s,F)\) occurs with the restriction just imposed
++and whether \(m\) is an image of \(\mu\).
++
++For \(j>1\), taking complements gives
++\(z\leq_{\Sigma_{j-1}[<]}h\). Thus we need the pair \((s,F)\)
++above one word of image \(m\). We will compute pairs
++\((m,K)\) where \(K\) is a set of pairs available above that
++word in the restricted problem. We test whether some such
++\(K\) contains \((s,F)\). Why should the rules for obtaining
++sets of images work also for these sets of pairs? We shall
++prove this in \Cref{thm:add}. First let us see the computation.
++
++\begin{example}\label{ex:reversal}
++Take \(\mu(a)=g\) of order four as in \Cref{ex:cyclic}.
++At level two we want to insert \(g\) from the unit pair
++\(e=(1,\{1\})\). Write \(x=(g,\{g\})\) for the pair given
++by the letter. Even when we forbid insertion from \(\{1\}\),
++all the powers of \(x\) occur, with \(x^4=e\).
++
++On reversal we seek \((g,K)\) with \(e\in K\) at level one.
++The letter now gives \((g,\{x\})\), and the unit is
++\((1,\{e\})\). Can we insert \(x^3\) from this unit?
++The unit is available even with insertion from \(\{e\}\)
++forbidden, and \(x^3\) occurs by multiplication in the original
++restricted problem. These are the two independent tests at
++level one. Inserting and then multiplying by the letter on the
++left gives
++\[
++             (g,\{x\})(1,\{e,x^3\})=(g,\{x,e\}).
++\]
++Thus we find \(e\) in the set, so the level-two insertion
++gives \((1,\{1,g\})\). The witnesses in
++\eqref{eq:ordinarycomparison} are \(h=a^4\) and \(z=a\).
++\end{example}
++
++What happens if we start one level higher? At level two we
++now have to decide whether to insert a pair \((s',F')\)
++into a set \(K'\) obtained with image \(m'\). The middle
++pair need not be the original pair sought above a word.
++After reversal we need a word giving \((s',F')\) with
++\((m',K')\) above it. Thus at the lower word we must keep
++the set \(F'\) and obtain a second set, this time of pairs
++such as \((m',K')\).
++
++\begin{example}\label{ex:twice}
++Seek the same \((1,\{1,g\})\) at level three.
++As above forbid insertion from \(\{1\}\) in the original
++problem and seek \((g,K)\) with \(e\in K\), now at level two.
++Write \(y=(g,\{x\})\) for the letter at this level and
++\(f=y^4=(1,\{e\})\) for the unit.
++
++To insert \(x^3\) from \(f\), forbid insertion from \(\{e\}\)
++on this second set and reverse once more. At level one we
++seek \((x^3,J)\) with \(f\in J\). Here \(x^3\) is the old
++pair, still subject to the original restriction. Our letter
++is now \((x,\{y\})\) and our unit is \((e,\{f\})\).
++Insert \(y\) from \(\{f\}\). Indeed the unit remains available
++with this insertion forbidden, and \(y\) is a letter value.
++The old pair stays \(e\) since we insert on the new set.
++Multiplication gives
++\[
++                 (x,\{y\})^3(e,\{f,y\})=(x^3,\{y^3,f\}).
++\]
++Hence we can insert \(x^3\) from \(f\) at level two.
++Multiplying the result by \(y\) on the left again gives
++\((g,\{x,e\})\). The level-three insertion follows.
++\end{example}
++
++\subsection{The recursive computation on finite monoids}\label{sec:finite}
++
++Each reversal keeps the old value at the lower word and adds
++one set of values sought above it. To specify what the members
++of each set look like, draw an edge to the problem supplying
++them. This gives a finite rooted tree. For instance, the
++successive problems of \Cref{ex:twice} have the shapes below,
++with the levels on the edges. The dots at the top are the roots.
++\[
++\begin{tikzpicture}[baseline=-3pt,x=1cm,y=.68cm,
++ every node/.style={font=\small},dot/.style={circle,fill,inner sep=1.6pt}]
++\node[dot] (a) at (0,0) {};
++\node[dot] (b) at (0,-1) {};
++\draw (a)--node[right]{3}(b);
++\node[dot] (c) at (3,0) {};
++\node[dot] (d) at (3,-1) {};
++\node[dot] (e) at (3,-2) {};
++\draw (c)--node[right]{2}(d)--node[right]{3}(e);
++\node[dot] (f) at (6,0) {};
++\node[dot] (k) at (5.35,-1) {};
++\node[dot] (l) at (6.65,-1) {};
++\node[dot] (n) at (6.65,-2) {};
++\node[dot] (p) at (6.65,-3) {};
++\draw (f)--node[left]{3}(k) (f)--node[right]{1}(l)
++ (l)--node[right]{2}(n)--node[right]{3}(p);
++\node at (0,-3.65) {\(x\)};
++\node at (3,-3.65) {\(y\)};
++\node at (6,-3.65) {\((x,\{y\})\)};
++\end{tikzpicture}
++\]
++Below each tree we have given its letter value. In the last
++tree the edge of level one leads to a copy of the middle tree.
++The restrictions on insertions must be kept in the copy.
++
++\begin{definition}\label{def:tree}
++For a finite rooted tree \(X\) and the fixed morphism
++\(\mu\colon A^*\to M\), define a finite monoid \(M_X\)
++and a morphism \(\beta_X\colon A^*\to M_X\) from the leaves up.
++For each edge \(e\) out of the root, write \(Y_e\) for the
++tree below it. Put
++\[
++ M_X=M\times\prod_e 2^{M_{Y_e}},\qquad
++ \beta_X(a)=(\mu(a),(\{\beta_{Y_e}(a)\})_e)\qquad(a\in A).
++\]
++At a leaf take \(M_X=M\) and \(\beta_X=\mu\).
++Each edge \(e\) has a level \(i_e>0\) and a set \(I_e\) of
++idempotents of \(2^{M_{Y_e}}\) from which we allow insertion.
++\end{definition}
++
++Edges to identical trees have separate set coordinates.
++Write \(t_e\) for the coordinate of \(t\in M_X\) on edge \(e\).
++For \(F=t_e\in I_e\) and \(m\in M_{Y_e}\), write \(r_e(t,m)\)
++for \(t^\omega\) with coordinate \(e\) replaced by
++\(G=F\cup F\{m\}F\). Thus on every other coordinate we take
++the idempotent power, just as we did for the image \(s\) of
++the first word in \eqref{eq:ordinarycomparison}.
++
++\mypar{Algorithm}
++Given \(X\), compute a subset \(O(X)\) of \(M_X\) as follows.
++\begin{enumerate}
++\item Start with \(1\) and the values \(\beta_X(a)\) for \(a\in A\).
++\item For each edge \(e\) out of the root let \(i=i_e\) and
++\(Y=Y_e\). Try all \(t\in M_X\) with \(F=t_e\in I_e\)
++and all \(m\in M_Y\) with \(F\cup F\{m\}F\ne F\).
++Form \(X^-\) by deleting \(F\) from \(I_e\). Keep the edge,
++even if \(I_e\) becomes empty.
++Include \(r_e(t,m)\) if the following test succeeds.
+ \begin{itemize}
+-\item At each \(u\), the first coordinates in \(C(u)\) are exactly
+-\(R(u)\). For every \(l\in R(u)\), the family
+-\(\{F\mid(l,F)\in C(u)\}\) has greatest member \(\suppW(u)\)
+-under inclusion.
+-\item For all \(u\in\hat{A^*}\), \(l\in L\) and \(J\subseteq H\),
+-\begin{equation}\label{eq:collect}
+- \exists F\ [(l,F)\in C(u)\ \land\ J\subseteq F]
+- \quad\Longleftrightarrow\quad l\in R(u)\ \land\ J\subseteq\suppW(u).
++\item If \(i=1\), require \(t\in O(X^-)\) and \(m\in O(Y)\).
++\item If \(i>1\), form \(Z\) by adding to the root of \(Y\)
++an edge of level \(i-1\) to a copy of \(X^-\). Allow all
++idempotent sets on this new edge. Thus \(M_Z=M_Y\times 2^{M_X}\),
++since deletion leaves the monoid unchanged. Require
++\begin{equation}\label{eq:reverse}
++                  (m,K)\in O(Z)\quad\text{for some }K\ni t .
+ \end{equation}
+ \end{itemize}
++\item Return the submonoid generated by all included values.
++\end{enumerate}
++
++For the requested level \(j\), take \(X\) with just one edge
++of level \(j\) to a leaf, allowing all idempotent subsets of
++\(M\). For each \((s,G)\in O(X)\) output \((s,F)\) for all
++\(F\subseteq G\). We show in \Cref{sec:meaning} that this
++computes \(\cT\).
++
++\subsection{Why the recursion terminates}
++
++The tree can grow on reversal, and a copy of the old tree
++can still contain high levels. We must therefore consider
++what can be added to the root of a tree in a recursive call.
++
++Say that a tree terminates if the computation of \(O\) on it
++terminates. Call an edge of level \(i\) \emph{safe} if its
++child tree terminates even after adding at that child's root
++any finite number of safe edges of levels strictly below \(i\),
++with their child trees. This defines safety by induction on
++\(i\). We may add no edges, so at level one we ask simply
++that the child tree terminate. Safety does not depend on which
++idempotents the edge itself allows.
++
++\begin{lemma}\label{lem:termination}
++The computation terminates on every finite tree.
+ \end{lemma}
+ \begin{proof}
+-Under the first condition both sides fail for \(l\notin R(u)\).
+-For \(l\in R(u)\), every such \(F\) is contained in
+-\(\suppW(u)\), and we can take \(F=\suppW(u)\).
+-Conversely, taking \(J=F\) for any \((l,F)\in C(u)\) gives
+-\(l\in R(u)\) and \(F\subseteq\suppW(u)\). For \(l\in R(u)\)
+-take \(J=\suppW(u)\) to obtain this very set.
+-\end{proof}
+-
+-For \(R(u)=S(u)=\{\hat\mu(u)\}\) and
+-\(C(u)=\{(\hat\mu(u),F)\mid F\in P(u)\}\), the assertion about
+-the greatest member is exactly \Cref{thm:word}. Notice that
+-\eqref{eq:collect} does not require \((l,J)\) itself to occur.
+-
+-To test insertion of \(m\) into \(F=F^2\) at image \(s\)
+-and level \(i>1\) in \eqref{eq:ordinarycomparison}, take
+-\[
+- R(z)=\{\hat\mu(z)\},\qquad
+- S(h)=\{(\hat\mu(h),G)\mid G\in P_n(h)\},
+-\]
+-where \(P_n\) gives the sets obtained after \(n\) rounds.
+-We prove \eqref{eq:cuts} for this \(S\) in \Cref{lem:split}.
+-Suppose \(C\) satisfies \eqref{eq:collect} at level \(i-1\),
+-i.e., for \(\cW=\Sigma_{i-1}[<]\). With \(J=\{(s,F)\}\)
+-we see that \eqref{eq:ordinarycomparison} holds exactly when
+-some \(C(z)\) contains a pair \((m,K)\) with \((s,F)\in K\).
+-How can we construct such a relation \(C\)?
+-
+-\subsection{One round of insertions}
+-
+-Let \(Q\) be a relation with values in \(L\times 2^H\). To enlarge one
+-set coordinate write \(t=(l,F)\), grouping all other coordinates
+-in \(l\).
+-If we use \(F\) at \(h\) for insertion, \eqref{eq:wordrule}
+-gives a set at \(h^\omega\). What value should accompany it?
+-For \(t=(l,F)\in Q(h)\) with \(F^2=F\), products and limits
+-give \((l^\omega,F)\in[Q](h^\omega)\).
+-We therefore keep \(l^\omega\) with the enlarged set.
++First suppose some tree with only safe edges out of the root
++does not terminate. Fix an upper bound \(n\) on its root
++levels. Among such counterexamples with root levels at most
++\(n\), minimize lexicographically the numbers
++\[
++             \sum_{e:\,i_e=i}|I_e|\qquad(i=n,n-1,\ldots,1)
++\]
++at the root, counting the highest level first.
++
++All local computations are finite. Thus some test on a root
++edge \(e\) of level \(i\) makes a nonterminating call.
++Its child \(Y\) terminates by safety. Deleting the chosen
++\(F\) on \(e\) gives \(X^-\) with one fewer choice at level
++\(i\) and unchanged counts above \(i\). By minimality \(X^-\)
++terminates, even if we add any finite number of safe edges
++of levels below \(i\) at its root. Indeed the count at \(i\)
++still decreased and every root edge is safe. For \(i>1\)
++this proves in particular that the new edge of level \(i-1\)
++to \(X^-\) is safe. Adding it to the root of \(Y\) therefore
++gives a terminating tree by safety of \(e\). This exhausts
++the calls, a contradiction.
++
++Finally every edge is safe by induction on the height of its
++child tree. The edges out of the child's root are safe by
++induction. Any additions in the definition of safety are safe
++as well, so the first part applies to the resulting tree.
++Applying it once more to the input proves the lemma.
++\end{proof}
+ 
+-\begin{samepage}
+-\begin{definition}\label{def:round}
+-Let \(S\) satisfy \eqref{eq:cuts} and \(\cW=\pol(\cV)\) for a
+-quotienting lattice \(\cV\). For every \(h,z\) and \(t=(l,F),m\)
+-satisfying
+-\begin{equation}\label{eq:insertion}
+- t\in Q(h),\qquad F^2=F,\qquad h\leq_{\cV}z,\qquad m\in S(z),
++
++\section{What the computed tuples mean}\label{sec:meaning}
++
++Our algorithm on a tree \(X\) uses only finite monoids.
++To prove it correct we attach a word to each occurrence of a
++tuple. We shall prove
++\begin{equation}\label{eq:occ}
++                   O(X)=\bigcup_{u\in\hat{A^*}}P_X(u),
++\end{equation}
++where \(P_X(u)\) is the family of tuples obtainable at \(u\)
++by the following extension of the word rules.
++
++\subsection{The least family at a word}
++
++Fix the morphism \(\mu\colon A^*\to M\). At a leaf we want
++just the image \(\hat\mu(u)\). On a single edge we want the
++same image together with a set obtained at \(u\) by insertion.
++On each further edge the inserted elements are themselves
++tuples, given by the child tree. We define the families for
++the children first.
++
++\begin{definition}\label{def:family}
++For a tree \(X\) as in \Cref{def:tree}, take the least
++assignment of a family \(P_X(u)\subseteq M_X\) to every
++\(u\in\hat{A^*}\) satisfying the following rules.
++\begin{itemize}
++\item \(1\in P_X(\eps)\) and \(\beta_X(a)\in P_X(a)\)
++for each letter \(a\).
++\item \(P_X(u)P_X(v)\subseteq P_X(uv)\).
++\item If \(u_n\to u\) and \(t\in P_X(u_n)\) for every \(n\),
++then \(t\in P_X(u)\).
++\item For an edge \(e\) out of the root of level \(i\) to
++\(Y\), if \(F=t_e\in I_e\) and
++\begin{equation}\label{eq:comparison}
++           t\in P_X(h),\qquad h\leq_{\Pi_{i-1}[<]}z,\qquad
++           m\in P_Y(z),
+ \end{equation}
+-insert the value \(r=(l^\omega,F\cup F\{m\}F)\) at \(h^\omega\).
+-Add all such pairs to \(Q\) to form \(B\). One round gives
+-the closed submonoid \(\Phi(Q,S)=[B]\) generated by \(B\).
+-We say \(Q\) is \emph{stable under insertion} if \(B=Q\). At level \(i\) we write \(\Phi_i(Q,S)\)
+-for this round with \(\cV=\Pi_{i-1}[<]\).
++then \(r_e(t,m)\in P_X(h^\omega)\).
++\end{itemize}
++Here \(r_e(t,m)\) replaces coordinate \(e\) of \(t^\omega\)
++by \(G=F\cup F\{m\}F\).
+ \end{definition}
+-\end{samepage}
+ 
+-The pairs supplied by insertion form a compact set. Indeed
+-\eqref{eq:insertion} defines a closed set of choices of
+-\(h,z,t,m\), and the map taking them to \((h^\omega,r)\)
+-is continuous by \Cref{sec:prof}.
+-
+-Write \(G=F\cup F\{m\}F\). Although \(r\) need not be idempotent,
+-multiplication by the old value raised to its idempotent power
+-leaves \(r\) unchanged. Indeed \(F^2=F\) gives
++As for the word rules, intersection gives the least family.
++Without insertions we get exactly \(\{\hat\beta_X(u)\}\) at
++each \(u\), by density of finite words and continuity. In
++particular this proves the assertion about a leaf.
++The first coordinate of every tuple at \(u\) remains
++\(\hat\mu(u)\), since insertion powers both the word and the
++first coordinate. The other coordinates are powered too,
++except for \(F\). As \(F^2=F\), we have
+ \begin{equation}\label{eq:absorb}
+-          FG=GF=G,\qquad t^\omega r=rt^\omega=r .
++   FG=GF=G,\qquad
++   t^\omega r_e(t,m)=r_e(t,m)t^\omega=r_e(t,m).
+ \end{equation}
+-If \(Q\) is a submonoid, then \(t^\omega\in Q(h^\omega)\) by
+-products and limits. Thus only a strict enlargement of \(F\)
+-can give a new pair.
+-
+-To obtain a greatest member as in \Cref{def:collect} we must
+-avoid introducing values that do not occur above \(u\).
+-If \(Q\) satisfies
++If \(G=F\), the output \(t^\omega\) is already available
++at \(h^\omega\) by products and limits.
++
++The assertions concerning \(P_X\) alone will also be used
++for \(\cW=\pol(\cV)\) with an arbitrary quotienting lattice
++\(\cV\), as in \Cref{thm:word}. On an edge for this step
++we simply use \(h\leq_{\cV}z\) in \eqref{eq:comparison}.
++We make no claim that the algorithm can decide this comparison
++for an arbitrary \(\cV\).
++
++\subsection{Deleting an insertion preserves its premises}
++
++\begin{lemma}\label{lem:delete}
++Let \(X^-\) be obtained from \(X\) by forbidding insertion
++from \(F\) on one root edge \(e\). At every word \(u\),
++for every \(t\) with \(t_e=F\),
++\[
++                 t\in P_X(u)\quad\Longleftrightarrow\quad
++                 t\in P_{X^-}(u).
++\]
++\end{lemma}
++\begin{proof}
++Clearly \(P_{X^-}(u)\subseteq P_X(u)\).
++To prove the other implication, enlarge \(P_{X^-}(u)\) at
++every word by all tuples with \(c(t_e)<c(F)\), where \(c\)
++counts right products on this coordinate as in \Cref{lem:drop}.
++This preserves products by that lemma, and limits since the
++additional tuples are the same at every word.
++
++The enlarged families satisfy all insertion rules of \(X\).
++Indeed a strict use of the forbidden insertion gives one of
++the additional tuples. Starting from any additional tuple,
++insertion on \(e\) cannot increase the count. Insertion on
++another edge takes a positive power on \(e\), so again the
++count cannot increase. By minimality the enlarged families
++contain \(P_X(u)\). No tuple added in the enlargement has
++coordinate \(F\), proving the claim.
++\end{proof}
++
++We can now describe all the generators needed at the root.
++A pair \((u,t)\) records a tuple \(t\) at its word \(u\).
++Take the following set \(B_X\) of pairs:
++\begin{itemize}
++\item \((\eps,1)\) and \((a,\beta_X(a))\) for \(a\in A\),
++\item \((h^\omega,r_e(t,m))\) for each strict insertion in
++\eqref{eq:comparison}, using \(t\in P_{X^-}(h)\) in place of
++\(t\in P_X(h)\), where we delete \(F=t_e\) on \(e\).
++\end{itemize}
++
++\begin{lemma}\label{lem:generators}
++The set \(B_X\) is compact. The pairs \((u,t)\) with
++\(t\in P_X(u)\) are exactly the limits of finite products
++of pairs in \(B_X\).
++\end{lemma}
++\begin{proof}
++For fixed finite choices of the edge and tuples, the conditions
++on \(h,z\) are preserved under limits. The output word
++\(h^\omega\) depends continuously on \(h\), so the inserted
++pairs form a compact set. There are only finitely many such
++choices.
++
++Products and limits of these generators give pairs of \(P_X\).
++Conversely the limits of products are closed under multiplication
++by continuity. Every strict insertion applicable to them has
++its output in \(B_X\) by \Cref{lem:delete}. The other insertions
++follow by powers. Thus the limits of products satisfy all the
++rules, as required.
++\end{proof}
++
++\begin{remark}\label{rem:rounds}
++We also recover a bound for the ordinary word rules. Start
++with the singletons \(\{\hat\mu(u)\}\) at all words. In one
++round make all possible insertions, keeping the old pairs,
++then close under products and limits. After \(n>0\) rounds
++a new set \(F\) at its word has \(c(F)\leq 2^{|M|}-n\).
++Indeed a new insertion must be strict, and after the first
++round its premise must have been new in the preceding round.
++Otherwise the same middle word would already have given the
++conclusion. Apply \Cref{lem:drop} inductively. A new product
++has a new factor, and a sequence converging outside the old
++closed set is eventually outside it with constant set coordinate.
++Thus at most \(2^{|M|}-1\) rounds suffice, since \(c(F)\geq1\).
++This bounds a construction at all words simultaneously.
++The finite algorithm never performs such a round.
++\end{remark}
++
++\subsection{Adding a set while keeping the same first witness}
++
++Suppose we already have a tuple at \(u\) and now need to know
++which tuples of a tree \(X\) can occur above \(u\).
++For \(\cW=\pol(\cV)\) put
++\[
++                 D_X(u)=\bigcup_{u\leq_{\cW}v}P_X(v).
++\]
++At a leaf this is exactly the set of images \(D(u)\).
++A single new edge will suffice even when the old tuple already
++contains sets.
++
++\begin{theorem}\label{thm:add}
++Add to the root of a tree \(Y\) an edge to \(X\) for
++\(\cW=\pol(\cV)\), allowing insertion from every idempotent
++set on this edge. Let \(Z\) be the resulting tree.
++At each word \(u\), the first components of \(P_Z(u)\) in
++\(M_Z=M_Y\times 2^{M_X}\) are exactly \(P_Y(u)\).
++For each \(m\in P_Y(u)\), the family
++\[
++                       \{K\mid (m,K)\in P_Z(u)\}
++\]
++has greatest member \(D_X(u)\) under inclusion.
++\end{theorem}
++
++We prove the theorem in \Cref{sec:forest}. Let us see both
++uses of the assertion. With two leaves it gives all the images
++we seek. In a recursive call we only have to find a particular
++tuple among the members of the new set.
++
++\begin{proof}[Proof of \Cref{thm:word} from \Cref{thm:add}]
++Take \(X,Y\) both leaves. Then
++\[
++            P_Z(u)=\{(\hat\mu(u),F)\mid F\in P(u)\}.
++\]
++Indeed the right side satisfies the tree rules, and forgetting
++the forced first coordinate on the left gives a family satisfying
++the word rules. In particular all singleton images are available
++by products and limits. Minimality on both sides gives equality.
++The greatest set is therefore \(D(u)\) by \Cref{thm:add}.
++\end{proof}
++
++\subsection{From occurrences to common witnesses}
++
++\begin{proof}[Proof of \eqref{eq:occ} and \Cref{thm:main} from \Cref{thm:add}]
++Induct on the terminating recursive calls of \Cref{sec:finite}.
++We show that the algorithm includes exactly the tuple values
++of the generators \(B_X\) before taking products.
++The unit and letters are immediate.
++
++For a strict insertion on an edge of level \(i\) to \(Y\),
++the generator requires words \(h,z\) with
++\[
++      t\in P_{X^-}(h),\qquad h\leq_{\Pi_{i-1}[<]}z,\qquad
++      m\in P_Y(z).
++\]
++At level one any two words satisfy the inequality. By induction
++the two membership tests on \(O(X^-)\) and \(O(Y)\) therefore
++suffice in both directions.
++
++For \(i>1\) the inequality means \(z\leq_{\Sigma_{i-1}[<]}h\).
++At the same \(z\) we thus need \(m\in P_Y(z)\) and
++\(t\in D_{X^-}(z)\), taking \(\cW=\Sigma_{i-1}[<]\).
++Add the edge to \(X^-\) at the root of \(Y\), as in the
++algorithm. By \Cref{thm:add}, these conditions are equivalent to
++\[
++              (m,K)\in P_Z(z)\quad\text{for some } K\ni t .
++\]
++Indeed every such \(K\) is contained in \(D_{X^-}(z)\), and
++we may take the greatest one. Asking whether such a \(z\)
++exists gives exactly \eqref{eq:reverse} by induction.
++
++Every product of generator values occurs, by choosing a word
++for each factor. Limits add no value in the finite monoid.
++Thus \Cref{lem:generators} proves \eqref{eq:occ}.
++For the tree with just one edge of level \(j\) and all
++insertions allowed, the proof of \Cref{thm:word} above gives
++the greatest set \(D(u)\) with \(\hat\mu(u)\) at each \(u\).
++Taking subsets at the output therefore gives exactly the
++relation \(\cT\) of common first witnesses.
++\end{proof}
++
++
++\section{Why the greatest set occurs}\label{sec:forest}
++
++Recall \Cref{thm:add}. We add to the root of \(Y\) an edge to
++\(X\) for \(\cW=\pol(\cV)\), allowing all idempotent sets,
++and call the new tree \(Z\). At each \(u\) we seek, together
++with \emph{each} old tuple \(l\in P_Y(u)\), the set
++\[
++                   D_X(u)=\bigcup_{u\leq_{\cW}v}P_X(v).
++\]
++We shall first obtain this set for the generators of \(Y\).
++To pass to products we need a product formula for \(D_X\).
++To pass to limits we will need uniform bounds on the sets
++of values above whole products of words.
++
++\subsection{Cutting a product at a prescribed position}
++
++The rules give \(P_X(u)P_X(v)\subseteq P_X(uv)\). For the
++reverse inclusion, we must split a tuple at \emph{any} cut
++\(uv\) of its word. How can we do this when the tuple was
++obtained by an insertion?
++
++\begin{lemma}\label{lem:split}
++For every tree \(X\) and all profinite words \(u,v\),
++\(P_X(uv)=P_X(u)P_X(v)\).
++\end{lemma}
++\begin{proof}
++Induct on the number \(\sum_e|I_e|\) of allowed choices at
++the root. With none, the assertion is multiplicativity of the
++initial morphism \(\hat\beta_X\).
++
++Splitting a product of \(n>0\) words amounts to splitting one factor.
++If \(u_1\cdots u_n=vz\) for profinite words, then for some
++index \(j\) and profinite words \(x,y\),
++\[
++ u_j=xy,\quad v=u_1\cdots u_{j-1}x,\quad
++ z=yu_{j+1}\cdots u_n.
++\]
++Indeed the assertion holds for finite words. Approximate
++\(vz\) by finite words, keeping both factorizations in the
++limit as follows. Whenever \(w_n\to w\) and we fix finitely
++many factorizations of \(w\), we can factor the terms of a
++common subsequence in as many ways, with the factors converging
++to the respective factors of \(w\). For each \(k\), prescribe the first \(k\) coordinates
++of every factor. Each product of the corresponding preimages is
++recognizable and contains \(w\). Thus we can choose successively
++later terms in all these products. Apply this to the two
++factorizations of \(vz\), then take a subsequence with \(j\)
++fixed and the two parts of the \(j\)th factor converging.
++Their limits give the assertion.
++
++Consider now the generators \(B_X\) of \Cref{lem:generators}.
++A letter can only be cut next to \(\eps\). For an insertion
++at \(w=h^\omega\) from \(t\in P_{X^-}(h)\), we have
++\(t^\omega\in P_{X^-}(w)\). Write \(r\) for the output.
++Compare the cut \(w=uv\) with \(w=ww\).
++If the cut is in the first copy, \(w=uz\) and \(v=zw\)
++for some \(z\). By induction on \(X^-\) we can split
++\(t^\omega=ab\) with \(a\in P_{X^-}(u)\), \(b\in P_{X^-}(z)\).
++Leave the insertion on the intact copy. By \eqref{eq:absorb},
++\[
++             r=t^\omega r=a(br),\qquad
++             a\in P_X(u),\quad br\in P_X(v).
++\]
++In the other case \(u=wz\), \(w=zv\). Split \(t^\omega=ab\)
++at \(z,v\) and use \(r=rt^\omega=(ra)b\).
++
++In a nonempty product of generators split the indicated factor
++and multiply the pieces by the preceding and following values,
++respectively. The empty product can only be cut as \(\eps\eps\).
++Finally, for a sequence of products tending to \((uv,r)\)
++take a subsequence with words \(u_n v_n\) where \(u_n\to u\)
++and \(v_n\to v\), as above. The values eventually equal \(r\).
++Split them at these cuts and pass to a subsequence with both
++values fixed. The limit rule gives the required split of \(r\).
++\end{proof}
++
++\begin{lemma}\label{lem:support}
++For the set \(D_X(u)\) of values of \(X\) above \(u\) in
++\(\cW=\pol(\cV)\), we have
++\[
++                  D_X(uv)=D_X(u)D_X(v).
++\]
++For each \(m\in M_X\), the set of \(u\) with \(m\in D_X(u)\)
++is closed.
++\end{lemma}
++\begin{proof}
++The words above \(uv\) are precisely the products of one
++word above \(u\) and one above \(v\), by \Cref{lem:cuts}
++and compatibility. Apply \Cref{lem:split}. For closedness,
++take a convergent subsequence of upper witnesses. Both the
++inequality and membership in \(P_X\) pass to the limit.
++\end{proof}
++
++This already proves one direction of \Cref{thm:add}.
++For the tree \(Z\) with the added edge to \(X\), we have
+ \begin{equation}\label{eq:bound}
+-            (l,F)\in Q(u)\quad\Longrightarrow\quad F\subseteq\suppW(u),
++        (l,F)\in P_Z(u)\quad\Longrightarrow\quad
++        l\in P_Y(u),\qquad F\subseteq D_X(u).
+ \end{equation}
+-then so does \(\Phi(Q,S)\). Apply the proof of \Cref{prop:sound}
+-with \(\suppW\) in place of \(D\). We have products and limits
+-by \Cref{lem:support}, and \(m\in S(z)\subseteq\suppW(z)\).
+-As before, \(u\leq_{\cW}w\) implies \(\suppW(w)\subseteq\suppW(u)\)
+-by transitivity. The empty product satisfies \eqref{eq:bound}
+-since \(1\in S(\eps)\).
+-Suppose another set coordinate \(K\) is bounded at each \(u\)
+-by a set \(D(u)\) of values above \(u\) as in \Cref{lem:support}.
+-Taking powers preserves this bound, since \(K\subseteq D(u)\)
+-gives \(K^{n!}\subseteq D(u^{n!})\), hence \(K^\omega\subseteq D(u^\omega)\).
+-
+-Can we include the contributions of several middle values in a
+-single set? The comparison must use the same \(h\) for all of
+-them, but the word \(z\) may depend on the middle value.
+-
+-\begin{lemma}[Simultaneous insertion]\label{lem:combine-values}
+-Let \((l,F)\in Q(h)\) with \(F^2=F\), and let \(J\subseteq H\).
+-If for each \(m\in J\) there is a \(z\) with \(h\leq_{\cV}z\)
+-and \(m\in S(z)\), then for some \(G\)
++Indeed the right side satisfies the unit and letter rules,
++and is preserved by products and limits by \Cref{lem:support}.
++An insertion on an old edge is allowed in \(Y\) and takes
++a power on the new coordinate. This preserves the bound
++since \(F\subseteq D_X(h)\) implies
++\(F^{n!}\subseteq D_X(h^{n!})\) for all \(n\).
++
++An insertion on the new edge takes a power on the old tuple.
++For the bound use the proof of \Cref{prop:sound} with \(D_X\)
++in place of \(D\). Indeed let \(w=h^\omega\) and let \(v\)
++be a limit of \(h^{n!-1}\), so \(vh=hv=w\). For \(F^2=F\)
++with \(F\subseteq D_X(h)\), both \(D_X(v)\) and \(D_X(w)\)
++contain \(F\). If \(h\leq_{\cV}z\) and \(m\in P_X(z)\), then
++\(w\leq_{\cW}w(vz)w\) as before, whence
++\[
++       F\{m\}F=FF\{m\}F
++       \subseteq D_X(w)D_X(v)D_X(z)D_X(w)
++       =D_X(w(vz)w)\subseteq D_X(w).
++\]
++This proves \eqref{eq:bound} by minimality.
++
++\subsection{Obtaining the greatest set at letters and insertions}
++
++For the converse we want \((l,D_X(u))\in P_Z(u)\) for each
++\(l\in P_Y(u)\). We will induct on the number of allowed
++choices at the root of \(Y\). At each step, consider first
++the generators \((u,l)\in B_Y\) of \Cref{lem:generators}.
++
++\mypar{The empty word and letters}
++Put \(I=D_X(\eps)\). At \(\eps\) the unit gives
++\((1,\{1\})\). For every \(m\in I\) we can insert \(m\)
++into \(\{1\}\) on the new edge. Indeed its witness above
++\(\eps\) in \(\cW\) lies above \(\eps\) also in \(\cV\).
++Multiply all the resulting pairs. Each set contains \(1\),
++so the product contains every \(m\in I\), giving \((1,I)\)
++by \eqref{eq:bound}.
++
++\begin{lemma}\label{lem:letter-support}
++For each letter \(a\),
+ \[
+-     (l^\omega,G)\in\Phi(Q,S)(h^\omega),\qquad F\cup FJF\subseteq G.
++                 D_X(a)=I\{\beta_X(a)\}I.
+ \]
+ \end{lemma}
+ \begin{proof}
+-For \(J=\emptyset\) take the idempotent power of the old pair.
+-Otherwise multiply the inserted pairs once each, in any order.
+-The word \(h^\omega\) and the value \(l^\omega\) stay fixed.
+-The product \(G\) of the sets \(F\cup F\{m\}F\) contains each
+-factor, since we can choose \(F\) in all the other factors and
+-apply \eqref{eq:absorb}.
+-\end{proof}
+-
+-\section{From the generators to all words}\label{sec:forest}
+-
+-How can we obtain all the values above a limit of products,
+-as in \Cref{ex:cyclic}?
+-Let \(L,H\) be finite monoids, \(S\) a relation with values in \(H\) satisfying
+-\eqref{eq:cuts}, and \(\cW=\pol(\cV)\) for a quotienting lattice
+-\(\cV\). Write \(E=2^H\) for the monoid of subsets of \(H\) and
+-\(D(u)=\suppW(u)\) for the set of values of \(S\) above \(u\).
+-We use the round \(\Phi(Q,S)\) on the set coordinate of a relation
+-\(Q\) with values in \(L\times E\).
+-
+-In \eqref{eq:collect} take \(R=[B]\), the closed submonoid
+-generated by a compact set \(B\) containing \((\eps,1)\).
+-For a morphism we can take its pairs at the letters and \(\eps\).
+-For each \(l\in[B](u)\) we want \(D(u)\) to be the greatest
+-\(F\) with \((l,F)\in Q(u)\). We know how to keep
+-\(F\subseteq D(u)\) by \eqref{eq:bound}. How do we obtain
+-\(D(u)\) itself?
+-
+-Suppose \((l,D(u))\in Q(u)\) for every \((u,l)\in B\).
+-Since \(D(uv)=D(u)D(v)\), the same holds for finite products
+-of generators if \(Q\) is a submonoid. At a limit \(u_n\to u\),
+-however, we may have \(D(u_n)=F\) for all \(n\) and
+-\(F\subsetneq D(u)\). We shall enlarge \(Q\) to make it depend
+-on a finite morphism. This may introduce extra values, so we
+-first ask only for a set containing \(D(u)\), for each
+-\(l\in[B](u)\). This assertion places no restriction on other
+-first coordinates in \(Q(u)\).
+-
+-\begin{theorem}\label{thm:parameter}
+-Let \(B\subseteq\hat{A^*}\times L\) be compact with
+-\((\eps,1)\in B\). Let \(Q\) be a closed submonoid of
+-\(\hat{A^*}\times L\times E\), stable under insertion, with
+-\((l,D(u))\in Q(u)\) for every \((u,l)\in B\).
+-Then for every \(u\) and \(l\in[B](u)\) there is a \(G\in E\) with
+-\[
+-                    (l,G)\in Q(u),\qquad D(u)\subseteq G .
+-\]
+-In particular, if \(Q\) satisfies \eqref{eq:bound}, then \(D(u)\) is the
+-greatest member under inclusion of
+-\(\{F\mid (l,F)\in Q(u)\}\) for each \(l\in[B](u)\).
+-\end{theorem}
++First \(P_X(a)=P_X(\eps)\{\beta_X(a)\}P_X(\eps)\).
++Indeed by \Cref{lem:generators} a value at \(a\) is obtained
++by a finite product, since a sequence tending to \(a\) is
++eventually \(a\). All factors but one lie at \(\eps\).
++The factor at \(a\) must be the letter generator, since all
++insertion outputs lie at idempotent words. Products give the
++reverse inclusion.
++
++If \(\eps a\eps\leq_{\cW}v\), then \(v=xay\) with \(x,y\)
++above \(\eps\) by \Cref{lem:cuts}. By \Cref{lem:split},
++\(P_X(v)\subseteq I P_X(a) I\). As \(I^2=I\) and
++\(1\in P_X(\eps)\subseteq I\), this gives the required
++inclusion. Conversely use \(\beta_X(a)\in D_X(a)\) and
++multiplicativity of \(D_X\) at \(\eps a\eps\).
++\end{proof}
++
++Multiplying the letter value
++\((\beta_Y(a),\{\beta_X(a)\})\) on both sides by
++\((1,I)\) gives \((\beta_Y(a),D_X(a))\), as desired.
++
++\mypar{An insertion on an old edge}
++Suppose we have an old generator \(r\) at \(u=h^\omega\).
++If we start its insertion with the greatest new set \(D_X(h)\),
++the result comes with \(D_X(h)^\omega\). This may be too small.
++
++For example take \(X\) a leaf, \(\mu(a)=g\) of order four,
++and both the old edge of \(Y\) and the new edge of \(Z\)
++of level two. For \(h=a^4\) and \(z=a\), the insertion
++from \(\{1\}\) on the old edge gives
++\((1,\{1,g\},\{1\})\) since \(D_X(a^4)=\{1\}\).
++Yet \(D_X(a^\omega)=M\) by \Cref{ex:cyclic}.
++At \(a^\omega\) the old unit pair \((1,\{1\})\) can be
++obtained even with insertion from \(\{1\}\) forbidden on the
++old edge. If we can obtain it with \(M\) on the new edge,
++then we can multiply
++\[
++             (1,\{1,g\},\{1\})(1,\{1\},M)
++                   =(1,\{1,g\},M).
++\]
++
++\begin{lemma}\label{lem:lift}
++Suppose \Cref{thm:add} holds for every tree obtained by deleting
++one allowed choice at the root of \(Y\), with the same new edge
++to \(X\). Then \((l,D_X(u))\in P_Z(u)\) for each
++\((u,l)\in B_Y\).
++\end{lemma}
++\begin{proof}
++Only an old insertion remains. Let \(r\) at \(u=h^\omega\)
++come from \(t\in P_{Y^-}(h)\) as in \Cref{lem:generators}.
++Products and limits give \(t^\omega\in P_{Y^-}(u)\).
++Apply the hypothesis to \(Y^-\) with the new edge.
++Restoring the deleted choice can only enlarge the families.
++Thus \(P_Z\) gives \((t,D_X(h))\) at \(h\) and
++\((t^\omega,D_X(u))\) at \(u\).
++Apply the same old insertion to the first tuple.
++Only the old set being enlarged must be idempotent, so we
++obtain \((r,D_X(h)^\omega)\) at \(u\).
++
++Choose \(n>0\) with \(D_X(h)^n=D_X(h)^\omega\).
++As above write \(u=hv=vh\) with \(v\) a limit of powers
++\(h^{j!-1}\). Then \(u=u^n=h^nv^n\), so
++\(D_X(u)=D_X(h)^\omega D_X(v)^n\).
++Left multiplication by \(D_X(h)^\omega\) therefore fixes
++\(D_X(u)\). By \eqref{eq:absorb}, \(rt^\omega=r\), hence
++at \(u^2=u\) we obtain
++\[
++        (r,D_X(h)^\omega)(t^\omega,D_X(u))=(r,D_X(u)).
++\]
++\end{proof}
++
++The assertion for generators passes to finite products by
++multiplicativity of \(D_X\). It need not pass directly to a
++limit, as the increase from \(\{1\}\) to \(M\) in the cyclic
++example illustrates. We shall find a single bound that works
++for a whole set of products and at their limits.
++
++
++\subsection{Approximating a stable submonoid by finite morphisms}
++
++Recall the tree \(Z\) obtained by adding an edge to \(X\)
++at the root of \(Y\). We shall use the closed submonoid
++\[
++      \{(u,t)\mid t\in P_Z(u)\}
++       \ \subseteq\ \hat{A^*}\times M_Z .
++\]
++Fix the word at which we want the greatest set.
++We may enlarge this submonoid away from the chosen word.
++We only need to preserve insertion on the new edge.
++
++Call a submonoid of \(\hat{A^*}\times M_Z\) \emph{stable}
++here if it admits insertion on this edge. Thus for
++\(t=(l,F)\), \(F^2=F\), a pair \((h,t)\) allows the insertion
++of \(m\) provided
++\[
++           h\in U_m=\{v\mid\exists z\in\hat{A^*},\
++                         v\leq_{\cV}z,\ m\in P_X(z)\}.
++\]
++The set \(U_m\) is closed by taking a convergent subsequence
++of witnesses. A submonoid is recognizable if membership of
++\((u,t)\) depends only on \((\hat\alpha(u),t)\) for some
++morphism \(\alpha\) into a finite monoid.
+ 
+-To use factorization forests we shall reduce the theorem to
+-recognizable \(Q\). The same count of right
+-products that bounds the number of rounds will let us preserve
+-stability when passing to finite images.
+-
+-\subsection{A bound on the number of rounds}
+-
+-Throughout this section insertion acts on the set coordinate
+-in \(L\times E\), with the relation \(S\) and the quotienting
+-lattice \(\cV\) fixed. We write \emph{stable} for stable under
+-this insertion.
+-
+-\begin{lemma}\label{lem:bound}
+-Start with any closed submonoid \(Q_0\) of
+-\(\hat{A^*}\times L\times E\) and put \(Q_{i+1}=\Phi(Q_i,S)\).
+-For \(b=|E|-1=2^{|H|}-1\), the relation \(Q_b\) is the least
+-closed stable submonoid containing \(Q_0\).
++\begin{lemma}[Finite approximation]\label{lem:approx}
++Every closed stable submonoid is the intersection of the
++recognizable stable submonoids containing it. At any one word
++we can choose such an enlargement with exactly the original
++tuples at that word.
+ \end{lemma}
+ \begin{proof}
+-The size of \(F\in E\) can fall when we multiply by another set.
+-Instead count the distinct right products
+-\(FE=\{FY\mid Y\in E\}\), and put
+-\[
+-                       d(F)=|E|-|FE|.
+-\]
+-Then \(0\leq d(F)\leq b\). For \(X,Y\in E\) we have
+-\((XFY)E\subseteq\{XZ\mid Z\in FE\}\), so \(d(XFY)\geq d(F)\).
+-For an insertion with \(F\subsetneq G=F\cup F\{m\}F\),
+-\eqref{eq:absorb} gives \(FG=GF=G\), so \(GE\subseteq FE\).
+-If equality held, left multiplication by \(G\) would permute
+-the finite set \(FE\), since \(G(FE)=GE\). Yet the orbit of
+-\(F\in FE\) begins with \(F\subsetneq GF=G\). As multiplication
+-preserves inclusion, the orbit could never return to \(F\).
+-Thus \(GE\subsetneq FE\) and \(d(G)>d(F)\).
+-
+-We claim that \((u,l,F)\in Q_{i+1}\setminus Q_i\) implies
+-\(d(F)\geq i+1\). It suffices to check the insertions giving
+-triples outside \(Q_i\). Indeed a product outside \(Q_i\) has
+-a factor outside it, and a sequence converging outside \(Q_i\)
+-is eventually outside it with constant set coordinate.
+-An insertion giving a new triple must enlarge the set strictly.
+-This proves the claim for \(i=0\). For \(i>0\)
+-the triple to which we apply insertion must be in
+-\(Q_i\setminus Q_{i-1}\). Otherwise the very same middle word
+-and value would already give the result in \(Q_i\). By induction
+-its set coordinate has \(d\) at least \(i\), proving the claim.
+-
+-Thus \(Q_{b+1}=Q_b\). Every closed stable submonoid containing
+-\(Q_0\) contains all the \(Q_i\) by induction.
+-\end{proof}
+-
+-\subsection{Finite approximation}
+-
+-The number of rounds is now bounded, but each round still
+-acts at every profinite word. Why not give each word all the
+-values of words with the same finite image? This may destroy stability.
+-For instance, let \(\cV\) consist of all regular languages,
+-so that \(\leq_{\cV}\) is equality. Take \(A=\{a\}\),
+-\(H=\{1,0\}\) with \(0\) absorbing and \(S\) the graph of
+-the morphism sending \(a\) to \(0\). With \(L\) trivial,
+-give each word \(u\) just one set, the singleton \(S(u)\).
+-This is stable, since
+-at each word the only possible middle value is
+-its own image. Using the trivial morphism to identify words
+-gives every word both \(\{1\}\) and \(\{0\}\). Now at \(a^\omega\)
+-we can insert \(0\) into \(\{1\}\), but \(\{1,0\}\) is missing.
+-
+-In general we need the \emph{same} word \(h\)
+-to satisfy \(t\in Q(h)\) and to allow the middle value \(m\),
+-i.e., \(m\in S(z)\) for some \(z\) with \(h\leq_{\cV}z\).
+-How can we bring two witnesses together if we know only their
+-finite images? We shall require agreement under a finer morphism
+-to obtain a common witness of the original image. A morphism
+-\(\beta\) \emph{refines} \(\alpha\) if equal \(\beta\)_images
+-imply equal \(\alpha\)_images.
++Let \(Q\) be closed and stable. For a finite morphism \(\alpha\),
++write \(\alpha Q\) for its image on replacing each word \(u\)
++by \(\hat\alpha(u)\). Can we simply allow at \(u\) all the
++tuples at this image? The word supplying a tuple and the
++word permitting a middle value might be different. We close
++under these extra insertions, then show how to exclude unwanted
++tuples by refining \(\alpha\).
++
++For a set \(J\) of idempotents of \(2^{M_X}\), let \(Q_\alpha^J\)
++be the least submonoid containing \(\alpha Q\) and admitting
++the following insertions. At \((s,(l,F))\) with \(F\in J\),
++if \(s\in\hat\alpha(U_m)\), include
++\[
++            (s^\omega,(l^\omega,F\cup F\{m\}F)).
++\]
++A morphism \(\alpha\) refines \(\gamma\) if equal \(\alpha\)_images
++imply equal \(\gamma\)_images. The projection to \(\gamma\)_images
++then maps \(Q_\alpha^J\) into \(Q_\gamma^J\), since it preserves
++the initial pairs and all insertion steps.
++
++We claim that for any prescribed finite \(\gamma\), a sufficiently
++fine \(\alpha\) refining it makes this projection equal to
++\(\gamma Q\). Induct on \(|J|\). For \(J=\emptyset\) the
++claim holds immediately. For the induction step take a sequence
++\(\alpha_n\) joining \(\gamma\) with the first \(n\) finite
++morphisms of \Cref{sec:prof}. If the claim fails, for each
++\(n\) some strict insertion in \(Q_{\alpha_n}^J\) has an
++output projecting outside \(\gamma Q\), since \(\gamma Q\)
++is a submonoid. On a subsequence fix its premise \(t=(l,F)\),
++middle \(m\) and output tuple \(r\). Choose \(h_n\in U_m\)
++with the required \(\alpha_n\)_image. By the proof of
++\Cref{lem:delete} on this finite monoid,
++\[
++      (\hat\alpha_n(h_n),t)\in Q_{\alpha_n}^{J\setminus\{F\}},
++      \qquad (\hat\gamma(h_n)^\omega,r)\notin\gamma Q.
++\]
++Indeed the right-product count only concerns the set coordinate
++and applies with any initial submonoid.
++
++Pass again to a subsequence with \(h_n\to h\in U_m\).
++We have \((h,t)\in Q\). To see this, fix any finite morphism
++\(\delta\). By induction for \(J\setminus\{F\}\), some
++refinement projects onto \(\delta Q\). All sufficiently late
++\(\alpha_n\) refine it. Thus \((\hat\delta(h_n),t)\in\delta Q\)
++eventually, giving \((\hat\delta(h),t)\in\delta Q\).
++Agreement in every finite image suffices by closedness of
++\(Q\), taking successively the joins of the first \(n\) morphisms.
++Stability now gives \((h^\omega,r)\in Q\), contradicting
++the exclusion from \(\gamma Q\) since
++\(\hat\gamma(h_n)=\hat\gamma(h)\) eventually.
++
++Take \(J\) to contain all idempotent sets. The preimage of
++\(Q_\alpha^J\) on profinite words is then recognizable and
++stable. For a fixed \(u\), each missing pair \((u,t)\notin Q\)
++is excluded in some finite image by closedness. Join these
++finitely many morphisms for \(\gamma\) and apply the claim.
++The resulting preimage agrees with \(Q\) at \(u\).
++\end{proof}
++
++\subsection{From generators to limits of products}
++
++We still have to show that a bound obtained at a generator
++works throughout a suitable preimage. The following observation
++lets us choose one word satisfying all the closed conditions
++needed on that preimage, while keeping a prescribed coarser image.
+ 
+ \begin{lemma}\label{lem:refine}
+ Given a finite morphism \(\alpha\) on \(A^*\) and finitely many
+@@ -1271,118 +1676,48 @@
+ question, a contradiction.
+ \end{proof}
+ 
+-In particular a point outside a closed set can be separated
+-from it by a finite morphism. Take \(\alpha\) trivial and use
+-the closed set and the singleton consisting of the point.
+-Can we still separate a point from a closed stable submonoid
+-if we require the separating set itself to be a stable submonoid?
++\begin{proof}[Proof of \Cref{thm:add}]
++Recall that \(Z\) adds to \(Y\) an unrestricted edge to \(X\)
++for \(\cW=\pol(\cV)\). We already have \eqref{eq:bound}.
++Induct on the number of allowed choices at the root of \(Y\).
++By \Cref{lem:lift} we have \((l,D_X(v))\in P_Z(v)\)
++for every \((v,l)\in B_Y\), including in the base case
++where there are only letter and unit generators.
++
++Fix \(u\) and \(l\in P_Y(u)\).
++By \Cref{lem:approx} enlarge the closed submonoid of pairs
++of \(P_Z\) to a recognizable submonoid \(Q\), stable on the
++new edge and agreeing with \(P_Z\) at \(u\). Write
++\(Q(w)=\{t\mid(w,t)\in Q\}\).
++It suffices to obtain \((l,F)\in Q(u)\) with \(D_X(u)\subseteq F\),
++since \eqref{eq:bound} then gives equality.
++Elsewhere \(Q\) may contain extra tuples, so we shall only
++seek bounds containing all the values above each word.
+ 
+-\begin{lemma}[Finite approximation]\label{lem:approx}
+-Every closed submonoid of \(\hat{A^*}\times L\times E\) stable
+-under insertion is the intersection of the recognizable
+-submonoids containing it that are stable under insertion.
+-In particular, for any one word \(u\) we may choose such a
+-submonoid agreeing with the given one at \(u\).
+-\end{lemma}
+-\begin{proof}
+-Let \(Q\) be such a closed stable submonoid. We will enlarge
+-\(Q\) to a recognizable stable submonoid without changing its
+-image under
+-\((u,t)\mapsto(\hat\alpha(u),t)\) for any prescribed finite
+-morphism \(\alpha\). This suffices. Given \(t\notin Q(u)\),
+-choose \(\alpha\) separating \(u\) from the closed set
+-\(\{v\mid t\in Q(v)\}\). The enlargement will still exclude \((u,t)\).
+-For agreement at \(u\), join these morphisms for all
+-\(t\notin Q(u)\), of which there are only finitely many.
+-
+-We must keep track of the two requirements for insertion.
+-For each value \(t\in L\times E\) and each middle value
+-\(m\in H\) of the relation \(S\), consider the closed sets
+-\[
+- \{u\mid t\in Q(u)\},\qquad
+- \{h\mid \exists z\in\hat{A^*}\quad
+-             h\leq_{\cV}z,\ m\in S(z)\}.
+-\]
+-For the second set, pass to a convergent subsequence of
+-witnesses \(z\). Both conditions hold at the limit.
+-
+-\mypar{One refinement per strict increase}
+-Starting with \(\alpha_b=\alpha\), where \(b=|E|-1\) as in
+-\Cref{lem:bound}, take \(\alpha_i\) to refine \(\alpha_{i+1}\)
+-by \Cref{lem:refine} for all the sets above, working backwards
+-to \(i=0\). Put
+-\[
+- t\in R_i(u)\quad\Longleftrightarrow\quad
+- \exists v\in\hat{A^*}\qquad
+- \hat\alpha_i(v)=\hat\alpha_i(u),\quad t\in Q(v).
+-\]
+-Each \(R_i\) is a recognizable submonoid since it is the preimage
+-of the image of \(Q\) under \((u,t)\mapsto(\hat\alpha_i(u),t)\).
+-Refinement gives \(Q\subseteq R_0\subseteq\cdots\subseteq R_b\).
+-
+-For \(i<b\), suppose \eqref{eq:insertion} holds with \(R_i\)
+-in place of \(Q\), for \(t=(l,F),m\) and words \(h,z\).
+-The preimage of \(\hat\alpha_i(h)\) meets both sets for \(t,m\). By \Cref{lem:refine} there is one word
+-\(v\) with \(t\in Q(v)\) permitting the same \(m\) and with
+-\(\hat\alpha_{i+1}(v)=\hat\alpha_{i+1}(h)\).
+-Stability gives the inserted value \(r\) in \(Q(v^\omega)\).
+-Taking idempotent powers in the common image gives
+-\(\hat\alpha_{i+1}(v^\omega)=\hat\alpha_{i+1}(h^\omega)\),
+-so \(r\in R_{i+1}(h^\omega)\).
+-
+-\mypar{Choosing a refinement}
+-For a set coordinate \(F\in E\), use
+-\(d(F)=|E|-|FE|\) from the proof of \Cref{lem:bound}. Put
+-\[
+-        (l,F)\in R(u)\quad\Longleftrightarrow\quad
+-        (l,F)\in R_{d(F)}(u).
+-\]
+-The finest morphism \(\alpha_0\) recognizes \(R\), and
+-\(Q\subseteq R\subseteq R_b\), giving the required image under
+-\((u,t)\mapsto(\hat\alpha(u),t)\).
+-In particular \(R\) contains the unit. Take two members of \(R\)
+-with set coordinates \(F,G\). Since \(d(FG)\) is at least
+-both \(d(F)\) and \(d(G)\), we can multiply them in \(R_{d(FG)}\). An insertion strictly enlarging \(F\) to
+-\(G\) gives a member of \(R_{d(F)+1}\subseteq R_{d(G)}\).
+-If \(G=F\), the conclusion already follows by powers and
+-limits in the recognizable submonoid \(R\).
+-Thus \(R\) is stable.
+-\end{proof}
+-
+-\subsection{A single bound on a product of preimages}
+-
+-\begin{proof}[Proof of \Cref{thm:parameter}]
+-Let \([B]\) be the closed submonoid generated by \(B\).
+-Fix \(u\) and \(l\in[B](u)\). We seek \((l,G)\in Q(u)\)
+-with \(G\) containing the set \(D(u)\) of values of \(S\)
+-above \(u\). By \Cref{lem:approx} we may enlarge \(Q\) to
+-a recognizable stable submonoid without changing \(Q(u)\).
+-It still contains \((l',D(v))\) for each generator \((v,l')\in B\).
+-Thus it suffices to find \(G\) for recognizable \(Q\).
+-If the original \(Q\) satisfies \eqref{eq:bound}, then \(G=D(u)\).
+ 
+ \mypar{One word for a whole preimage}
+ Let \(\alpha\) recognize \(Q\).
+ For each preimage under a finer morphism, we seek a word
+ with the same \(\hat\alpha\)_image at which \(D\) contains
+-every \(D(w)\) for \(w\) in the preimage. We shall use this
++every \(D_X(w)\) for \(w\) in the preimage. We shall use this
+ word both at generators and for insertion. Apply
+ \Cref{lem:refine} to \(\alpha\) and the closed sets
+ \[
+  \{h\mid h^2=h\},\qquad
+- \{u\mid (u,l)\in B\}\ (l\in L),\qquad
+- \{u\mid m\in D(u)\}\ (m\in H).
++ \{u\mid (u,l)\in B_Y\}\ (l\in L),\qquad
++ \{u\mid m\in D_X(u)\}\ (m\in H).
+ \]
+ These are closed by continuity of multiplication, compactness
+-of \(B\) and \Cref{lem:support}, respectively. For the resulting
++of \(B_Y\) and \Cref{lem:support}, respectively. For the resulting
+ morphism \(\beta\colon A^*\to N\) write \(P_x=\hat\beta^{-1}(x)\).
+ The word \(v_x\) of \Cref{lem:refine} satisfies
+ \[
+-       Q(w)=Q(v_x),\qquad D(w)\subseteq D(v_x)
++       Q(w)=Q(v_x),\qquad D_X(w)\subseteq D_X(v_x)
+                        \qquad(w\in P_x).
+ \]
+-The equality uses only the common \(\hat\alpha\)_image.
+-If \((u,l)\in B\) with \(u\in P_x\), then \((v_x,l)\in B\).
++The equality uses only the common \(\hat\alpha\)_image. We need not have
++\(v_x\in P_x\).
++If \((u,l)\in B_Y\) with \(u\in P_x\), then \((v_x,l)\in B_Y\).
+ If \(e=e^2\in N\), then \(v_e\) is idempotent since
+ \(P_e\) contains an idempotent word, namely \(w^\omega\)
+ for any \(w\in P_e\).
+@@ -1396,13 +1731,13 @@
+ at least two children. If it has at least three, the products
+ below its children are all the same idempotent.
+ 
+-Apply the theorem in \(N\times L\) to the pairs
+-\((\hat\beta(u),l)\) of a sequence of generators \((u,l)\in B\).
++Apply the theorem in \(N\times M_Y\) to the pairs
++\((\hat\beta(u),l)\) of a sequence of generators \((u,l)\in B_Y\).
+ At a node whose generators have product \((v,l)\), we seek
+ a product \(P_{x_1}\cdots P_{x_k}\) containing \(v\) and a
+-single bound \(F\subseteq H\) such that
++single bound \(F\subseteq M_X\) such that
+ \begin{equation}\label{eq:forest-bound}
+- D(w)\subseteq F,\qquad (l,F)\in Q(w)
++ D_X(w)\subseteq F,\qquad (l,F)\in Q(w)
+           \qquad\text{for every }w\in P_{x_1}\cdots P_{x_k}.
+ \end{equation}
+ We shall bound the length \(k\) in terms of the height and
+@@ -1410,8 +1745,8 @@
+ of preimages to consider when we pass to limits.
+ 
+ For a leaf \((u,l)\) with \(u\in P_x\), use \(P_x\) itself.
+-Indeed \((v_x,l)\in B\), so \((l,D(v_x))\in Q(v_x)\) by
+-hypothesis. Thus \(F=D(v_x)\) works throughout \(P_x\).
++Indeed \((v_x,l)\in B_Y\), so \((l,D_X(v_x))\in Q(v_x)\) by
++\Cref{lem:lift} and the enlargement. Thus \(F=D_X(v_x)\) works throughout \(P_x\).
+ For a binary node concatenate the two products of preimages
+ and multiply the bounds. This preserves \eqref{eq:forest-bound}
+ by multiplicativity of \(D\) and closure of \(Q\) under products.
+@@ -1429,26 +1764,26 @@
+ them, replace their entire product of preimages by \(P_e\).
+ For adjacent intervals concatenate the two products directly.
+ 
+-The resulting product still lies in \(P_e\). To bound \(D(w)\)
++The resulting product still lies in \(P_e\). To bound \(D_X(w)\)
+ for every word \(w\) in it, we use the idempotent word \(v_e\) of \Cref{lem:refine}.
+ Multiplying along the first interval gives
+ \((l,F)\) at a word of \(P_e\), hence in \(Q(v_e)\).
+-Each \(m\in D(v_e)\) occurs in \(S\) at a word above \(v_e\)
++Each \(m\in D_X(v_e)\) is a value of \(X\) at a word above \(v_e\)
+ in the polynomial closure \(\cW=\pol(\cV)\), hence also
+ above it in the underlying lattice \(\cV\).
+ At the idempotent \(v_e\), stability thus allows simultaneous
+-insertion of \(D(v_e)\) by \Cref{lem:combine-values}.
+-Since \(l^2=l\), this gives a set \(G\supseteq F\cup FD(v_e)F\)
++insertion of \(D_X(v_e)\) by \Cref{lem:combine-values}.
++Since \(l^2=l\), this gives a set \(G\supseteq F\cup FD_X(v_e)F\)
+ with \((l,G)\in Q(v_e)\), hence throughout \(P_e\).
+ For a word \(w_1 y w_2\) in the resulting product, with \(y\in P_e\)
+ between the two retained blocks, \eqref{eq:forest-bound} gives
+ \[
+- D(w_1 y w_2)=D(w_1)D(y)D(w_2)\subseteq FD(v_e)F.
++ D_X(w_1 y w_2)=D_X(w_1)D_X(y)D_X(w_2)\subseteq FD_X(v_e)F.
+ \]
+ Adjacent blocks give \(FF=F\). In either case \(G\) is a bound.
+ 
+ \mypar{Bounding the length}
+-In the monoid \(E=2^H\) of bounds, put \(r=2^{3|E|}+1\).
++In the monoid \(E=2^{M_X}\) of bounds, put \(r=2^{3|E|}+1\).
+ Every sequence of \(r\) bounds has a nonempty interval with
+ idempotent product. Indeed apply the forest theorem in \(E\).
+ A binary tree of the given height has fewer than \(r\) leaves,
+@@ -1477,547 +1812,41 @@
+ This completes the induction.
+ 
+ \mypar{Limits}
+-For \(l\in[B](u)\), take a sequence of finite products from
+-the given set \(B\) of generators converging to \((u,l)\). Use the generator
++For the chosen \(l\in P_Y(u)\), take finite products of
++generators in \(B_Y\) converging to \((u,l)\) by
++\Cref{lem:generators}. Use the generator
+ \((\eps,1)\) for the empty product. The height bound for the pairs of
+ \(\beta\)_images and generator values leaves only finitely
+ many possible products of preimages. Pass to a subsequence with old value \(l\), one
+ fixed product of preimages and one bound \(F\) in
+ \eqref{eq:forest-bound}. The product of preimages is closed, so
+-it contains \(u\). Although \(D(u)\) may contain values absent
++it contains \(u\). Although \(D_X(u)\) may contain values absent
+ along the sequence, \eqref{eq:forest-bound} holds for \emph{every}
+-word in this product. In particular \(D(u)\subseteq F\) and
+-\((l,F)\in Q(u)\).
+-\end{proof}
+-
+-\section{Obtaining the greatest sets by rounds}\label{sec:identities}
+-
+-To apply \Cref{thm:parameter} we need all the values of \(S\)
+-above each generator. How can we obtain them without first
+-evaluating \(S\)? For a morphism the generators lie at the
+-letters and \(\eps\). Adding one round introduces new generators
+-at idempotent words.
+-
+-\subsection{Starting with a morphism}
+-
+-Start with a morphism \(\alpha\colon A^*\to L\) into a finite
+-monoid and take the relation
+-\[
+-                 \Init(\alpha)(u)=\{\hat\alpha(u)\}.
+-\]
+-Equivalently we generate this relation from \((\eps,1)\) and
+-the pairs \((a,\alpha(a))\) by products and limits. Indeed every
+-finite word gives its image by multiplication, and the assertion
+-follows by density and continuity.
+-
+-Apply a finite sequence of rounds, possibly empty. Each round
+-replaces the relation \(Q\) obtained so far by the result
+-\(\Phi_i(Q,S)\) of an insertion round at level \(i\).
+-We give the index \(i>0\) and specify \(S\) by its own
+-sequence of rounds starting from a morphism. If \(S\) has
+-values in \(H\), we specify which coordinate of \(Q\) with
+-values in \(2^H\) to enlarge. Thus the instructions form a
+-finite tree. We name coordinates so that we can display them in any order.
+-
+-Different sequences can give the same relation. Whenever we
+-compute with such a relation, the input includes the starting
+-morphism and all the instructions for the rounds.
+-Until we come to the computation, we
+-can equally well specify any \(\cW=\pol(\cV)\) at a round,
+-with \(\cV\) a quotienting lattice.
+-
+-To recover the word rules of \Cref{def:word}, take the input
+-morphism \(\mu\colon A^*\to M\) and put
+-\[
+- \alpha(w)=(\mu(w),\{\mu(w)\})\in M\times 2^M.
+-\]
+-At \(\cW=\pol(\cV)\), start with \(Q_0=\Init(\alpha)\) and set
+-\(Q_{n+1}=\Phi(Q_n,\Init(\mu))\). For the family \(P_n(u)\)
+-at \(u\) after \(n\) rounds of the word rules, we have
+-\begin{equation}\label{eq:ordinary}
+-             Q_n(u)=\{(\hat\mu(u),F)\mid F\in P_n(u)\}.
+-\end{equation}
+-Indeed an insertion at \(h^\omega\) gives first coordinate
+-\(\hat\mu(h)^\omega=\hat\mu(h^\omega)\), and products and limits
+-also preserve the first coordinate prescribed by the word. \Cref{prop:sound}
+-gives \eqref{eq:bound}.
+-
+-\subsection{The factorization property after a round}
+-
+-We want to find the values of any such relation \(R\) above a word.
+-To use \Cref{thm:parameter} we must be able to split each
+-\(r\in R(uv)\) into \(r_1r_2\) with \(r_1\in R(u)\) and
+-\(r_2\in R(v)\). Where can we cut a word at which we have
+-just made an insertion?
+-
+-\begin{lemma}\label{lem:split}
+-Every relation obtained by rounds from a morphism satisfies
+-\eqref{eq:cuts}.
+-\end{lemma}
+-\begin{proof}
+-For \(\Init(\alpha)\) this follows by multiplicativity.
+-Suppose \(R=\Phi(Q,S)\) with \eqref{eq:cuts} true for \(Q\).
+-\(R\) is a submonoid, so it suffices to prove
+-\(R(uv)\subseteq R(u)R(v)\).
+-
+-Splitting a product of \(n>0\) words amounts to splitting one factor.
+-If \(u_1\cdots u_n=vz\) for profinite words, then for some
+-index \(j\) and profinite words \(x,y\),
+-\[
+- u_j=xy,\quad v=u_1\cdots u_{j-1}x,\quad
+- z=yu_{j+1}\cdots u_n.
+-\]
+-Indeed the assertion holds for finite words. Approximate
+-\(vz\) by finite words, keeping both factorizations in the
+-limit as follows. Whenever \(w_n\to w\) and we fix finitely
+-many factorizations of \(w\), we can factor the terms of a
+-common subsequence in as many ways, with the factors converging
+-to the respective factors of \(w\). For each \(k\), prescribe the first \(k\) coordinates
+-of every factor. Each product of the corresponding preimages is
+-recognizable and contains \(w\). Thus we can choose successively
+-later terms in all these products. Apply this to the two
+-factorizations of \(vz\), then take a subsequence with \(j\)
+-fixed and the two parts of the \(j\)th factor converging.
+-Their limits give the assertion.
+-
+-Consider a generator of \(R\). For a pair in \(Q\) the
+-factorization property holds by induction. Suppose instead we insert
+-\(r\) at \(h^\omega\) using a value of \(Q(h)\). Write
+-\(w=h^\omega\) and let \(t\) be the idempotent power of that
+-old value. Then \(t\in Q(w)\) and \(tr=rt=r\) by
+-\eqref{eq:absorb}. Compare the factorization
+-\(w=uv\) with \(w=ww\). If the cut is in the first copy, then
+-\(w=uz\) and \(v=zw\) for some \(z\). Split \(t=st'\) with
+-\(s\in Q(u),t'\in Q(z)\). Leave the insertion on the intact copy
+-of \(w\). This gives
+-\[
+- r=tr=s(t'r),\qquad s\in R(u),\quad t'r\in R(v).
+-\]
+-If the cut is in the second copy, \(u=wz\) and \(w=zv\).
+-Split \(t=t's\) at \(z,v\) and use \(r=rt=(rt')s\).
+-
+-For a nonempty product of generators, split the indicated factor
+-as above and multiply the two resulting values on the left and
+-right by the values of the preceding and following factors,
+-respectively. The empty product admits only the factorization
+-\(\eps=\eps\eps\).
+-
+-Finally let \((uv,r)\in R\) be a limit of finite products
+-of generators. As above, on a subsequence we can factor the
+-words of these products as \(u_n v_n\) with \(u_n\to u\) and
+-\(v_n\to v\). Their values eventually equal \(r\). Split \(r\)
+-at each such cut and pass to a subsequence with the two
+-values fixed. They belong to \(R(u),R(v)\) by closedness and
+-have product \(r\).
+-\end{proof}
+-
+-\subsection{Values above the empty word and the letters}
+-
+-Let \(T\) be given by rounds starting from
+-\(\tau\colon A^*\to H\). Given any morphism \(\alpha\colon A^*\to L\),
+-we want the values of \(T\) above the letters and \(\eps\),
+-where the generators of \(\Init(\alpha)\) lie. Can we start with the
+-letter images under \(\tau\), without evaluating \(T\) in advance?
+-We first determine what the rounds can change at a letter \(a\).
+-
+-\begin{lemma}\label{lem:letter}
+-For every letter \(a\),
+-\[
+-                 T(a)=T(\eps)\{\tau(a)\}T(\eps).
+-\]
+-\end{lemma}
+-\begin{proof}
+-The assertion holds initially since \(\Init(\tau)(\eps)=\{1\}\).
+-Products give the inclusion from right to left throughout. Conversely
+-a sequence converging to \(a\) is eventually \(a\), so any value
+-obtained there by closed generation comes from a finite product. In a factorization of \(a\), exactly
+-one word is \(a\) and the others are \(\eps\). In a round the
+-letter factor must be old, since a letter is not idempotent.
+-Apply induction on the number of rounds to that factor and
+-absorb the values of the other factors into \(T(\eps)\) on each side.
++word in this product. In particular \(D_X(u)\subseteq F\) and
++\((l,F)\in Q(u)=P_Z(u)\). Thus \(F=D_X(u)\) by
++\eqref{eq:bound}. This proves the induction step and the
++theorem.
+ \end{proof}
+ 
+-To pass from the values at a letter to those above it,
+-we use the marked case of \Cref{lem:cuts}.
+-
+-\begin{lemma}\label{lem:letter-support}
+-Let \(\cV\) be a quotienting lattice and \(\cW=\pol(\cV)\).
+-Let \(T\) be a relation with values in \(H\) satisfying \eqref{eq:cuts}. Write
+-\(I_0=D_{\cW}^T(\eps)\) for the set of values above \(\eps\).
+-For every letter~\(a\),
+-\[
+-                  D_{\cW}^T(a)= I_0 T(a) I_0.
+-\]
+-For any finite monoid \(L\), if \((1,\{1\})\) is available
+-at \(\eps\) in a relation with values in \(L\times 2^H\), a round on the
+-set coordinate with second argument \(T\) gives \((1,I_0)\) there.
+-\end{lemma}
+-\begin{proof}
+-If \(\eps a\eps\leq_{\cW}v\), then \(v=xay\) with
+-\(\eps\leq_{\cW}x\) and \(\eps\leq_{\cW}y\) by \Cref{lem:cuts}. Thus
+-\[
+-             T(v)=T(x)T(a)T(y)\subseteq I_0 T(a) I_0.
+-\]
+-For the reverse inclusion use \(a=\eps a\eps\),
+-\Cref{lem:support} and \(T(a)\subseteq D_{\cW}^T(a)\).
+-
+-Each \(m\in I_0\) occurs at some \(z\) above \(\eps\) in
+-\(\cW\), hence also in \(\cV\subseteq\cW\). By
+-\Cref{lem:combine-values} at \(\eps\), the product of the
+-sets \(\{1,m\}\) for \(m\in I_0\) contains \(I_0\).
+-It is also contained in \(I_0\), since \(1\in T(\eps)\subseteq I_0\)
+-and \(I_0^2=I_0\) by \Cref{lem:support}. Thus we obtain \((1,I_0)\).
+-\end{proof}
+-
+-Since \(I_0 T(\eps)=T(\eps)I_0=I_0\), substitution from
+-\Cref{lem:letter} gives \(D_{\cW}^T(a)=I_0\{\tau(a)\}I_0\)
+-when \(T\) is obtained by rounds from \(\tau\). Thus the
+-starting morphism can be taken to be
+-\[
+- \alpha_T\colon A^*\to L\times 2^H,\qquad
+- w\mapsto(\alpha(w),\{\tau(w)\}).
+-\]
+-Write \(\Phi^b\) for \(b\) rounds on the new coordinate,
+-iterating in the first argument. We use \(b=2^{|H|}-1\)
+-from \Cref{lem:bound}.
+-
+-\begin{lemma}\label{lem:start}
+-For \(T\) given by rounds from \(\tau\), the relation
+-\begin{equation}\label{eq:start}
+-                  \Phi^b(\Init(\alpha_T),T)
+-\end{equation}
+-has first coordinate \(\hat\alpha(u)\) at each \(u\). Its greatest
+-second coordinate under inclusion is the set \(D^T_{\cW}(u)\)
+-of values of \(T\) above \(u\) in \(\cW=\pol(\cV)\).
+-Thus it satisfies \eqref{eq:collect} with \(R=\Init(\alpha)\) and \(S=T\).
+-\end{lemma}
+-\begin{proof}
+-Let \(B\) consist of the pairs of \(\Init(\alpha)\) at the letters
+-and \(\eps\). They generate the closed submonoid \([B]=\Init(\alpha)\).
+-The first coordinate stays equal to \(\hat\alpha(u)\) at
+-each \(u\). The second starts with
+-\(\{\hat\tau(u)\}\subseteq T(u)\subseteq D_{\cW}^T(u)\)
+-and stays within \(D_{\cW}^T(u)\) by \eqref{eq:bound}. By \Cref{lem:split}, \(T\) satisfies
+-\eqref{eq:cuts}. The relation in \eqref{eq:start} is stable by
+-\Cref{lem:bound}, so by \Cref{thm:parameter} it suffices to
+-obtain \(D_{\cW}^T(u)\) for the words \(u\) of the generators in \(B\).
+-
+-At \(\eps\) we have \((1,\{1\})\), hence \((1,I_0)\) by
+-\Cref{lem:letter-support}. For each letter \(a\), multiply
+-\((\alpha(a),\{\tau(a)\})\) on both sides by this pair to
+-obtain exactly \((\alpha(a),D_{\cW}^T(a))\).
+-\end{proof}
+-
+-\begin{proof}[Proof of \Cref{thm:word}]
+-For the given morphism \(\mu\colon A^*\to M\), take
+-\(\alpha=\tau=\mu\) and \(T=\Init(\mu)\) in \Cref{lem:start}.
+-This gives exactly the relation \(Q_b\) obtained by
+-\(b=2^{|M|}-1\) ordinary rounds in \eqref{eq:ordinary}.
+-Thus at each \(u\) the family \(P_b(u)\) generated by these rounds
+-has greatest member \(D(u)\), the set of \(\hat\mu\)_images above \(u\).
+-Every round is contained in the least family \(P\) of
+-\Cref{def:word}. Conversely, stability of \(Q_b\) implies
+-that \(P_b\) satisfies all the word rules, so \(P=P_b\).
+-\end{proof}
+-
+-\subsection{Adding one set coordinate}
+-
+-Suppose now that \(R,T\) are both given by rounds.
+-At level \(k\) write \(\cW=\Sigma_k[<]=\pol(\Pi_{k-1}[<])\)
+-and \(D(u)=D^T_{\cW}(u)\). We want a relation \(C\) with
+-first coordinates exactly \(R(u)\) at each \(u\), such that
+-for each \(l\in R(u)\) the greatest \(F\) with \((l,F)\in C(u)\)
+-is \(D(u)\). This is \eqref{eq:collect} with \(S=T\).
+-
+-Let \(\alpha,\tau\) be the starting morphisms for \(R,T\),
+-respectively, and keep \(b=2^{|H|}-1\) for the value monoid
+-\(H\) of \(T\). Start with \eqref{eq:start} at level \(k\).
+-Read the outer rounds of \(R\) from left to right. In a round
+-\(\Phi_i(Q,S)\), \(Q\) is the relation obtained so far in \(R\)
+-and \(S\) supplies the middle values. Suppose \(C\) already has
+-the required greatest sets for \(Q\). We copy this round on
+-\(C\), inserting on the old set coordinate with the same \(S\).
+-
+-What becomes of the new coordinate? If the old round uses
+-\(t\in Q(h)\), we can use \((t,D(h))\in C(h)\) in the copy,
+-since only the set being enlarged must be idempotent.
+-The new generator at \(h^\omega\) then comes with \(D(h)^\omega\).
+-This may be smaller than \(D(h^\omega)\).
+-
+-Recall \(\mu(a)=g\) in the cyclic group \(M=\{1,g,g^2,g^3\}\)
+-of \Cref{ex:cyclic}. Copy the first ordinary round with
+-\(i=k=2\) and \(S=T=\Init(\mu)\). Using \(h=a^4\) and
+-\(z=a\) gives \((1,\{1,g\},\{1\})\) at \(a^\omega\) in the
+-copy, since \(D(a^4)=\{1\}\). Yet \(D(a^\omega)=M\).
+-The old value \((1,\{1\})\) at \(a^\omega\) already comes with
+-\(M\) in \(C\). Multiplying the two triples gives
+-\((1,\{1,g\},M)\).
+-
+-We show that this multiplication recovers the greatest set
+-at every new generator. To obtain the greatest sets also
+-at limits of products of generators, we then apply \(b\) rounds
+-on the new coordinate with second argument \(T\).
+-Thus for each old round replace \(C\) by
+-\begin{equation}\label{eq:old}
+-                     \Phi_k^b(\Phi_i(C,S),T).
+-\end{equation}
+-
+-\begin{proposition}\label{prop:rewrite}
+-Given \(k>0\) and the starting morphisms and rounds for \(R,T\),
+-we can compute a starting morphism and sequence of rounds for
+-a relation \(C\) satisfying \eqref{eq:collect} for \(R,T\)
+-at level \(k\).
+-The construction uses \eqref{eq:start} followed by \eqref{eq:old}
+-for each outer round of \(R\).
+-\end{proposition}
+-\begin{proof}
+-By \Cref{lem:start} it remains to show that \eqref{eq:old}
+-preserves the assertion when \(Q\) is replaced by \(\Phi_i(Q,S)\). Take \(B\) to be \(Q\) together with all pairs
+-supplied by insertion in this round, so \([B]=\Phi_i(Q,S)\).
+-Thus \(B\) is compact and contains the neutral element of \(Q\).
+-
+-First project away the new set coordinate. Each copied insertion
+-projects to an insertion in \(B\), since projection commutes with
+-taking idempotent powers and preserves the premises on the
+-old coordinate. The last \(b\) rounds act on the new coordinate,
+-so their insertions project to idempotent powers of pairs
+-already in \([B]\). Products and limits also stay in \([B]\).
+-Throughout, the new coordinate stays within \(D\) by the
+-preservation of \eqref{eq:bound}, first under powering and then
+-under insertion. The last \(b\) rounds give stability on this
+-coordinate by \Cref{lem:bound}.
+-
+-By \Cref{thm:parameter}, it suffices to obtain every value in
+-\(B\) at its word \(u\) paired with \(D(u)\).
+-For the pairs of \(Q\) this already holds in \(C\).
+-Let \(r\) be inserted at \(u=h^\omega\) using \(t\in Q(h)\).
+-Copying with \((t,D(h))\) gives
+-\((r,D(h)^\omega)\in\Phi_i(C,S)(u)\).
+-We also have \(t^\omega\in Q(u)\), hence
+-\((t^\omega,D(u))\in C(u)\).
+-
+-Why does multiplying these pairs recover \(D(u)\)?
+-Choose \(n>0\) with \(D(h)^n=D(h)^\omega\).
+-As in \Cref{prop:sound}, write \(u=hv=vh\) by taking a
+-limit of powers \(h^{j!-1}\). Thus \(u=u^n=h^nv^n\), so
+-\(D(u)=D(h)^\omega D(v)^n\). By idempotence of its first
+-factor, \(D(h)^\omega D(u)=D(u)\).
+-Since \(rt^\omega=r\) by \eqref{eq:absorb}, multiplication
+-at \(u^2=u\) gives
+-\[
+-         (r,D(h)^\omega)(t^\omega,D(u))=(r,D(u)).
+-\]
+-Even when \(i=k\) and \(S=T\), this insertion acts on the
+-old set coordinate and the following \(b\) rounds act on the
+-new one. The result follows by induction on the number of
+-copied rounds.
+-\end{proof}
+-
+-The construction uses the given instructions and the size of
+-\(H\), without evaluating any round. In particular, we do not
+-have to compute \(T(\eps)\) to start the new sequence.
+-
+-\section{Which values occur?}\label{sec:eval}
+-
+-For a relation \(R\) given by rounds we now compute
+-\(R[\hat{A^*}]=\bigcup_{u\in\hat{A^*}}R(u)\), the set of values
+-occurring at some word. \Cref{prop:rewrite} applies to any
+-polynomial closure of a quotienting lattice. Here we use the
+-levels of the logical hierarchy \eqref{eq:hierarchy}.
+-
+-\begin{theorem}\label{thm:occ}
+-Given a starting morphism and a finite sequence of rounds
+-as in \Cref{sec:identities} at the levels of \eqref{eq:hierarchy},
+-we can compute \(R[\hat{A^*}]\)
+-for the resulting relation \(R\).
+-\end{theorem}
+-
+-With no rounds, take the submonoid generated by the letter
+-images of the starting morphism. Indeed finite words give all
+-the products, and limits introduce no new value in the finite
+-monoid. More generally, the values occurring in \([B]\) form
+-the submonoid generated by the values in \(B\). Each product of
+-values lifts by choosing one witnessing word per factor.
+-
+-\subsection{Witnesses for one round}
+-
+-To compute \((\Phi_i(Q,S))[\hat{A^*}]\) after one more round
+-we need the new generators. Take \(t=(l,F)\) in the monoid
+-of \(Q\), with \(F^2=F\), and \(m\) in that of \(S\).
+-For the class \(\Pi_{i-1}[<]\) used to form the marked products
+-at level~\(i\), we ask whether
+-\begin{equation}\label{eq:comparison}
+-       \exists h,z\in \hat{A^*}\quad
+-       t\in Q(h),\quad m\in S(z),\quad h\leq_{\Pi_{i-1}[<]}z .
+-\end{equation}
+-For the ordinary rounds of \eqref{eq:ordinary}, \(t\) records
+-the image of \(h\) and a set \(F\) obtained there by round~\(n\).
+-Thus we recover \eqref{eq:ordinarycomparison}.
+-
+-\begin{lemma}\label{lem:table}
+-For a round \(\Phi_i(Q,S)\) as in \Cref{sec:identities},
+-start with \(Q[\hat{A^*}]\). For each \(t=(l,F)\) with \(F^2=F\)
+-and each \(m\), adjoin
+-\[
+-                     (l^\omega,F\cup F\{m\}F)
+-\]
+-if \eqref{eq:comparison} holds. The submonoid generated by these
+-old and new values is \((\Phi_i(Q,S))[\hat{A^*}]\).
+-\end{lemma}
+-\begin{proof}
+-The comparison asks exactly for the witnesses of
+-\eqref{eq:insertion}. Each positive answer gives the displayed
+-value at \(h^\omega\), and every new generator arises this way.
+-Products of values lift to products of pairs, and limits add
+-no finite value.
+-\end{proof}
+-
+-\mypar{Level one}
+-Since \(\Pi_0[<]=\{\emptyset,A^*\}\), any witnesses for
+-\(t\in Q[\hat{A^*}]\) and \(m\in S[\hat{A^*}]\) satisfy
+-\eqref{eq:comparison}. Thus we decide these two memberships independently.
+-
+-\mypar{Higher levels}
+-For \(i>1\), we have \(\Pi_{i-1}[<]=\Co\Sigma_{i-1}[<]\), so
+-\(h\leq_{\Pi_{i-1}[<]}z\) if and only if \(z\leq_{\Sigma_{i-1}[<]}h\).
+-Thus at \(z\) we need \(m\in S(z)\) and
+-\(t\in D^Q_{\Sigma_{i-1}[<]}(z)\). Use \Cref{prop:rewrite}
+-with \(S\) at the first word and \(Q\) above it to construct
+-rounds for \(C\) at level \(i-1\). By \eqref{eq:collect}
+-with \(J=\{t\}\), these two conditions at \(z\) say precisely
+-that \((m,K)\in C(z)\) for some \(K\) containing \(t\).
+-Hence \eqref{eq:comparison} is equivalent to
+-\begin{equation}\label{eq:reverse}
+-          (\exists K)\;[(m,K)\in C[\hat{A^*}]\ \text{ and }\ t\in K].
+-\end{equation}
+-We compute \(C[\hat{A^*}]\) recursively.
+-
+-\begin{example}\label{ex:rewrite}
+-The recursive call keeps the rounds of \(S\). Where does it
+-add new ones? Suppose \(i=3\) and \(S\) is given by one
+-round \(Y\) starting from a morphism \(\alpha\).
+-Write \(X\) for a level-two round with second argument \(Q\).
+-For the value monoid \(L_Q\) of~\(Q\), put \(r=2^{|L_Q|}-1\). Reading from left to right, \Cref{prop:rewrite} gives
+-for \(C\) the list below, where \(\alpha_Q\) adjoins the singleton
+-image under the starting morphism of \(Q\) to \(\alpha\).
+-\[
+-                 \Init(\alpha_Q)\quad X^r\ Y\ X^r .
+-\]
+-If \(Y\) has index three, the recursive call still has a
+-round of index three. It has \(2r+1\) outer rounds, even
+-when \(Q\) itself starts from a morphism with no rounds.
+-\end{example}
+-
+-\subsection{Why all calls terminate}
+-
+-Reversal adds lower-level rounds, but can leave higher-level rounds
+-in place. In particular the total number of rounds can increase.
+-To track the recursive calls it suffices to retain the levels
+-and the lists of rounds for the second arguments. Erase the starting morphisms and coordinate names from the
+-instructions. Each round now gives a list entry \((i,P')\), where
+-\(i\) is its index and \(P'\) denotes the list obtained by the
+-same erasure from the instructions for its second argument.
+-With no rounds we get the empty list.
+-
+-\begin{samepage}
+-From a list \(P\,(i,P')\) with prefix \(P\) and last round
+-\((i,P')\), allow the following moves.\nopagebreak
+-\begin{itemize}
+-\item Move to \(P\) or \(P'\).
+-\item If \(i>1\), move to \(P'\) with any finite number of copies
+-of \((i-1,P)\) added anywhere in its outer list, possibly none.
+-\end{itemize}
+-\end{samepage}
+-All lists already attached to rounds of \(P'\) stay unchanged.
+-These moves include every recursive call. Indeed, for a round
+-\(\Phi_i(Q,S)\), let \(P,P'\) be the lists for \(Q,S\), respectively.
+-To construct \(C\) in \eqref{eq:reverse}, \Cref{prop:rewrite} adds only
+-rounds \((i-1,P)\) to \(P'\).
+-
+-Say that a list terminates if no infinite sequence of moves
+-starts there. To deal with the last move we need termination
+-even after adding rounds of lower index to \(P'\).
+-
+-Call a round \((i,P')\) \emph{safe} if every list obtained from
+-\(P'\) by adding finitely many safe rounds of indices strictly
+-less than \(i\) anywhere in its outer list terminates. This is a
+-definition by induction on \(i\). Adding zero rounds is allowed,
+-so for \(i=1\) we ask just that \(P'\) terminate.
+ 
+-\begin{lemma}\label{lem:termination}
+-Every finite list of rounds terminates.
+-\end{lemma}
+-\begin{proof}
+-We first prove that a list terminates if all its outer rounds
+-are safe. Fix a bound \(n\) on the outer indices. Count the
+-outer rounds of each index in order \(n,n-1,\ldots,1\) and
+-induct on this vector in lexicographic order. The empty list
+-has no move. Consider \(P\,(i,P')\). Its prefix \(P\) terminates
+-by induction, having one fewer round of index \(i\) and the
+-same counts at higher indices. Also \(P'\) terminates by safety
+-of \((i,P')\).
+-
+-For \(i>1\) we show that \((i-1,P)\) is safe. Add to \(P\)
+-any finite number of safe rounds of indices less than \(i-1\).
+-All outer rounds are still safe, their indices are bounded by
+-\(n\), and compared with \(P\,(i,P')\) we still have one fewer
+-round of index \(i\) and the same counts above \(i\). Hence
+-every such list terminates by induction. This proves safety of
+-\((i-1,P)\). Now safety of \((i,P')\) gives termination of \(P'\)
+-with any number of copies of \((i-1,P)\) added. This covers
+-every possible first move, irrespective of the indices in \(P'\).
+-
+-Finally every round \((i,P')\) is safe by structural induction.
+-Indeed the outer rounds of \(P'\) are safe by induction. After
+-adding the rounds allowed in the definition, all outer rounds
+-are still safe. Thus the resulting list terminates by the first part, taking a
+-bound on its outer indices. Applying the first part once more
+-proves the lemma.
+-\end{proof}
+-
+-\begin{proof}[Proof of \Cref{thm:occ}]
+-By \Cref{lem:termination} there is no infinite branch of
+-recursive calls. Each call does finite local work and has
+-finitely many children, so its call tree is finite. Induction on this
+-tree now justifies the calculation. With no rounds we take finite
+-products of the initial values. At a round, the recursive answers
+-decide \eqref{eq:comparison} by the two cases just proved, and
+-\Cref{lem:table} gives all values that occur after the round.
+-\end{proof}
++\section{From common witnesses to separating sentences}\label{sec:logic}
+ 
++\subsection{Which pairs rule out separation?}
+ 
+-\section{Separation and quantifier alternation}\label{sec:logic}
+-
+-\subsection{Computing the pairs with a common first witness}
+-
+-\begin{proof}[Proof of \Cref{thm:main}]
+-To compute the relation \(\cT\) of common first witnesses for
+-\(\mu\colon A^*\to M\) at level \(j>0\), start with
+-\(w\mapsto(\mu(w),\{\mu(w)\})\) and make \(b=2^{|M|}-1\)
+-rounds at level \(j\), inserting images under \(\mu\).
+-Compute the values occurring after these rounds by \Cref{thm:occ}.
+-For each value \((s,G)\) output \((s,F)\) for every \(F\subseteq G\).
+-
+-Indeed by \eqref{eq:ordinary} the sets \(G\) paired with
+-\(\hat\mu(u)\) at \(u\) are exactly those obtained at \(u\)
+-in \(b\) rounds of the word rules. Their greatest member is
+-\(D(u)\), the set of \(\hat\mu\)_images above \(u\), by
+-\Cref{thm:word,lem:bound}.
+-Thus \eqref{eq:collect} with \(J=F\) says that we output
+-\((s,F)\) exactly when some \(u\) of image \(s\) satisfies
+-\(F\subseteq D(u)\), as required.
+-\end{proof}
++By \Cref{thm:main} we can compute the pairs with a common
++first witness. For separation we use the pairs with a
++singleton second coordinate, as in \eqref{eq:separator}.
++Why take the subsets of each set separately?
+ 
+ \begin{example}\label{ex:output}
+ Return to the monoid of factors of \(aba\) and \(bab\) in
+ \Cref{ex:aba}, with neutral element \(1=\eps\). What does
+ the computation give for \(0\), the absorbing image of words
+ that are factors of neither \(aba\) nor \(bab\)?
+-At level one the inequality in \eqref{eq:comparison} always holds
++At level one the inequality in \eqref{eq:ordinarycomparison} always holds
+ for any two words. At \(\eps\) we start with
+ \(\{1\}\). The letters have images \(a,b\), so we may
+-insert each at \(\eps\) in one round. Products in the same
+-round give
++insert each at \(\eps\). Products give
+ \[
+                (\{1,a\}\{1,b\})^2=\{1,a,b,ab\}^2=M,
+ \]
+@@ -2163,7 +1992,7 @@
+ by a morphism into a finite group a \emph{group language}.
+ 
+ In \eqref{eq:comparison} we seek words \(h,z\) with
+-\(t\in Q(h)\) and \(m\in S(z)\) for a given old value \(t\)
++\(t\in P_X(h)\) and \(m\in P_Y(z)\) on an edge from \(X\) to \(Y\) for a given old value \(t\)
+ and middle value \(m\). The trivial
+ base of \eqref{eq:hierarchy} let us choose them independently
+ at level one. At higher levels
+@@ -2214,7 +2043,7 @@
+ \end{proof}
+ 
+ Thus at level \(i\) we use \(\cP_i\) in place of \(\Sigma_i[<]\)
+-and \(\cV_i\) in place of \(\Pi_{i-1}[<]\) in the rounds.
++and \(\cV_i\) in place of \(\Pi_{i-1}[<]\) in the insertion rules.
+ At level two, omitting \(h\leq_{\cC}z\) can authorize an
+ insertion contradicted by a separator in \(\cC\)
+ (\Cref{ex:jump}).
+@@ -2299,73 +2128,65 @@
+ For \(\cC=\cG\) take the trivial morphism. Thus \Cref{thm:base}
+ will follow from \Cref{thm:extended}.
+ 
+-\subsection{Which values occur at words agreeing with the empty word?}
+ 
+-For the rest of the construction, in the word rule and in
+-\emph{every} round, require in addition that the word \(h\)
+-in \eqref{eq:insertion} satisfy \(h\equiv_{\cG}\eps\).
+-The inequality \(h\leq_{\cV_i}z\) then gives \(z\equiv_{\cG}\eps\)
+-as well. The conclusion still lies at \(h^\omega\).
+-Do the restricted rounds still suffice for computing \(\cT\)?
+-
+-The added condition on \(h\) is closed, so the generators
+-remain compact. In \Cref{lem:approx} include the condition in
+-the closed set of words permitting the middle value \(m\).
+-The common word given by \Cref{lem:refine} then satisfies it.
+-The proof of \Cref{lem:bound} still applies, and stability
+-now refers to these restricted insertions.
+-Every insertion needed in the forest proof of \Cref{thm:parameter}
+-and at \(\eps\) in \Cref{lem:letter-support} uses an idempotent
+-\(h\), hence is allowed. The proof of \Cref{lem:split} uses only
+-the form of the output. In \Cref{prop:rewrite} we copy each
+-insertion with the very same \(h,z\). Thus we still obtain
+-the greatest sets of \Cref{thm:word} and the relations required
+-by \eqref{eq:collect}.
+-
+-For a round \(\Phi_i(Q,S)\), take \(t=(l,F)\) in the monoid
+-of \(Q\), with \(F^2=F\), and \(m\) in that of \(S\).
+-The comparison giving \((l^\omega,F\cup F\{m\}F)\) is now
++\subsection{Which comparisons require agreement with the empty word?}
++
++Use the single morphism \(\theta=(\mu,\delta)\) onto its image
++\(N\) in place of \(\mu\) throughout the trees.
++On an edge of level \(i\) use \(\cV_i\) from \Cref{lem:jump}.
++In \emph{every} insertion require in addition that the first
++word \(h\) agree with \(\eps\) on \(\cG\). Since
++\(\cG\subseteq\cV_i\), the middle word \(z\) must then agree
++as well. Thus for a strict insertion on a root edge from \(X\)
++to \(Y\), deleting the input set on that edge as before, we seek
+ \begin{equation}\label{eq:groupcomparison}
+  \begin{gathered}
+- \exists h,z\in \hat{A^*}\qquad t\in Q(h),\quad m\in S(z),\\
+- \eps\equiv_{\cG}h\equiv_{\cG}z,\qquad h\leq_{\cV_i}z .
++    h,z\in\hat{A^*},\qquad t\in P_{X^-}(h),\quad m\in P_Y(z),\\
++    \eps\equiv_{\cG}h\equiv_{\cG}z,\qquad h\leq_{\cV_i}z .
+  \end{gathered}
+ \end{equation}
+-We now have to detect occurrences at words agreeing with
+-\(\eps\) on \(\cG\). Knowing only whether each factor has
+-group image \(1\) need not tell us this for the product.
+-In a cyclic group of order three with generator \(g\), both
+-\(g\) and \(g^2\) differ from \(1\), yet \(gg^2=1\) and \(gg\ne1\).
+-We keep the possible images
+-under every syntactic morphism of a language of \(\cG\),
+-using one regular language for each value.
+-
+-To check \eqref{eq:identity} we also need the images of the
+-two words under \(\delta\). We require every starting morphism
+-in the input, including those of second arguments, to have
+-\(\delta\) as a coordinate outside all sets. Thus the value monoid projects onto
+-\(\im\delta\) and this projection of the starting morphism is
+-\(\delta\). Write \(\delta_t\) for this coordinate of \(t\).
+-Whenever \(t\in Q(h)\) we have \(\delta_t=\hat\delta(h)\).
+-Indeed insertion raises this coordinate to
+-\(\delta_t^\omega=\hat\delta(h^\omega)\), and products and
+-limits preserve the equality.
+-The construction in \Cref{prop:rewrite} keeps the
+-\(\delta\)_image of the first word outside the new set.
++
++Does this suffice to obtain all the images above a word?
++The additional condition is closed, so \Cref{lem:generators}
++still gives compact sets of generators. Deletion and splitting
++are unchanged. In \Cref{lem:approx} intersect \(U_m\) with
++the closed set of words agreeing with \(\eps\) on \(\cG\).
++All insertions needed at \(\eps\) and in the forest argument
++have idempotent first word, so are allowed. In \Cref{lem:lift}
++we repeat an allowed insertion at the very same first word.
++Thus \Cref{thm:add} holds with this restriction on every edge,
++with the new edge giving all values above the word in \(\cP_k\)
++when its level is \(k\).
++
++The first coordinate of a tuple \(t\in P_X(h)\) is
++\(\hat\theta(h)\). Write \(\delta_t\) for its projection on
++the image of \(\delta\). Once \(h,z\) agree with \(\eps\)
++on \(\cG\), we can check \(h\leq_{\cC}z\) by comparing
++\(\delta_t,\delta_m\) before taking powers. How can we
++detect occurrences at words agreeing with \(\eps\) on \(\cG\)?
++
++\subsection{Regular languages for the possible group images}
++
++Knowing only whether each factor has group image \(1\)
++is insufficient. In a cyclic group of order three with generator
++\(g\), both \(g\) and \(g^2\) differ from \(1\), yet \(gg^2=1\)
++and \(gg\ne1\). We keep the possible images under every
++syntactic morphism of a language in \(\cG\), using one regular
++language per tuple.
+ 
+ \begin{theorem}\label{thm:trace}
+-Under the hypotheses of \Cref{thm:extended}, let \(R\) be given
+-by a starting morphism and rounds as in \Cref{sec:identities},
+-with the restriction on \(h\) and the coordinate \(\delta\)
+-specified above. For every value \(r\)
+-we can compute a regular language \(K_r\) such that for each
+-syntactic morphism \(\sigma\) of a language in \(\cG\),
++Under the hypotheses of \Cref{thm:extended}, use
++\(\theta=(\mu,\delta)\) and the restriction of
++\eqref{eq:groupcomparison} throughout a tree \(X\).
++For every \(r\in M_X\) we can compute a regular language
++\(K_r\) such that for each syntactic morphism \(\sigma\) of
++a language in \(\cG\),
+ \begin{equation}\label{eq:trace}
+-            \sigma(K_r)=\{\hat\sigma(u)\mid r\in R(u)\}.
++           \sigma(K_r)=\{\hat\sigma(u)\mid r\in P_X(u)\}.
+ \end{equation}
+ \end{theorem}
+ 
+-A word \(w\in K_r\) need not satisfy \(r\in R(w)\). An
++A word \(w\in K_r\) need not satisfy \(r\in P_X(w)\). An
+ idempotent word at which we insert may be represented by
+ \(\eps\), since both have group image \(1\). The equality
+ \eqref{eq:trace} does imply that \(r\) occurs in \(R\) exactly when
+@@ -2373,117 +2194,91 @@
+ of \(A^*\). For the additional condition we have
+ \begin{equation}\label{eq:emptyword}
+  \begin{gathered}
+- (\exists u\in \hat{A^*})\ [r\in R(u),\ u\equiv_{\cG}\eps]\\
++ (\exists u\in \hat{A^*})\ [r\in P_X(u),\ u\equiv_{\cG}\eps]\\
+  \Longleftrightarrow\
+  \{\eps\}\text{ is not }\cG\text{-separable from }K_r .
+  \end{gathered}
+ \end{equation}
+-Indeed let \(X_r=\{u\mid r\in R(u)\}\), a compact set.
++Indeed let \(U_r=\{u\mid r\in P_X(u)\}\), a compact set.
+ For \(J\in\cG\) write \(J=\sigma^{-1}(F)\) for its syntactic
+ morphism \(\sigma\). Intersecting the two sides of
+ \eqref{eq:trace} with \(F\) shows that \(J\) meets \(K_r\)
+-if and only if its closure meets \(X_r\).
++if and only if its closure meets \(U_r\).
+ Thus a language in \(\cG\) separates \(\{\eps\}\) from
+-\(K_r\) exactly when it separates \(\{\eps\}\) from \(X_r\).
++\(K_r\) exactly when it separates \(\{\eps\}\) from \(U_r\).
+ Now \eqref{eq:emptyword} follows from \Cref{lem:compact}
+-applied to \(\{\eps\},X_r\), since \(\leq_{\cG}\) is
++applied to \(\{\eps\},U_r\), since \(\leq_{\cG}\) is
+ \(\equiv_{\cG}\).
+ 
+-\subsection{Deciding whether the witnesses exist}
+-
+-We decide \eqref{eq:groupcomparison},
+-assuming the languages of \Cref{thm:trace} are available in
+-each call. Take \(t=(l,F)\) in the value monoid of \(Q\),
+-with \(F^2=F\), and \(m\) in that of \(S\). First require \(\delta_t\preceq \delta_m\). By \eqref{eq:identity}
+-this checks the comparison \(h\leq_{\cC}z\) in the base \(\cC\)
+-as soon as both words agree with
+-\(\eps\) on \(\cG\). We compare \(h,z\), so we read \(\delta_t,\delta_m\)
+-before taking powers. The representatives
+-in the regular languages need preserve only group images.
+-
+-\mypar{Level one}
+-Use \eqref{eq:emptyword} for \(t\) in \(Q\) and \(m\) in \(S\)
+-independently. The two failures of separation give the two
+-witnesses with the required group images. The comparison of
+-their \(\delta\)_images suffices since \(\cV_1=\cC\).
+-Conversely any witnesses of \eqref{eq:groupcomparison} give
+-both failures and the required comparison.
+-
+-\mypar{Higher levels}
+-For \(i>1\), \Cref{lem:jump} also requires \(z\leq_{\cP_{i-1}}h\)
+-at the preceding level. As in \eqref{eq:reverse}, apply
+-\Cref{prop:rewrite} with \(S\) at the first word and \(Q\)
+-above it, now for \(\cP_{i-1}\). By \eqref{eq:collect} with
+-\(J=\{t\}\), some \((m,K)\) with \(t\in K\) occurs at \(z\)
+-exactly when \(m\in S(z)\) and there is an \(h\) above \(z\)
+-in \(\cP_{i-1}\) with \(t\in Q(h)\). Use \eqref{eq:emptyword}
+-to require \(z\equiv_{\cG}\eps\) for this occurrence.
+-Then \(h\equiv_{\cG}z\), so together with
+-\(\delta_t\preceq\delta_m\) this is equivalent to
+-\eqref{eq:groupcomparison}.
+-
+-\subsection{From generators to regular languages}
++\subsection{The finite changes to the recursion}
+ 
+ \begin{proof}[Proof of \Cref{thm:trace}]
+-The recursion terminates by \Cref{lem:termination}. Recording
+-\(\delta\) introduces no new kind of recursive call. At level
+-\(i>1\), to evaluate the round \(\Phi_i(Q,S)\) we still add to the rounds
+-of \(S\) only rounds of index \(i-1\). Their second argument
+-is \(Q\), given by the prefix preceding this last round. We can thus
+-reason by induction on the call tree.
+-
+-To construct the language \(K_r\) preserving the group images
+-at which \(r\) occurs, use the elements of the value monoid \(L\)
+-of the given relation \(R\)
+-as states, with initial state \(1\) and sole accepting state \(r\). For a starting morphism \(\alpha\) include
+-\(s\xrightarrow{a}s\alpha(a)\) for each letter \(a\) and \(s\in L\).
+-For a round \(\Phi_i(Q,S)\) keep the previous transitions.
+-For each \(t=(l,F)\) with \(F^2=F\) and each \(m\) satisfying
+-\eqref{eq:groupcomparison}, add the transitions
+-\[
+-          s\xrightarrow{\eps} s\,(l^\omega,F\cup F\{m\}F)
+-                     \qquad(s\in L).
+-\]
+-The recursive answers decide which transitions to add by the
+-two cases just proved.
+-
+-Fix a syntactic morphism \(\sigma\) as in the statement.
+-Track the value in \(L\) and the \(\sigma\)_image of the input
+-along each path. Initially the reachable pairs are precisely
+-\((\hat\alpha(u),\hat\sigma(u))\) for profinite words \(u\),
+-since taking limits adds no finite pair.
+-For a new transition take witnesses \(h,z\) in
+-\eqref{eq:groupcomparison}. The insertion gives the multiplier
+-\((l^\omega,F\cup F\{m\}F)\) at \(h^\omega\), of group image \(1\)
+-just as for the label \(\eps\). Conversely every insertion in
+-the restricted round supplies such a transition. Thus the new
+-paths give exactly the products of the old pairs and the new
+-values paired with \(1\). These are all the pairs for the new
+-relation, since again limits add no finite pair.
+-This proves \eqref{eq:trace}.
++Use the same recursive calls as in \Cref{sec:finite}.
++They terminate by \Cref{lem:termination}. Assume inductively
++that the languages in \eqref{eq:trace} are available for the
++trees in the calls. For each candidate strict insertion with
++input \(t\) and middle \(m\) at level \(i\), first require
++\(\delta_t\preceq\delta_m\). This compares the base images
++of the witnesses in \eqref{eq:groupcomparison} by
++\eqref{eq:identity}.
++
++At level one use \eqref{eq:emptyword} independently for \(t\)
++in \(X^-\) and \(m\) in \(Y\). If both occur at words
++agreeing with \(\eps\) on \(\cG\), the comparison of base images
++suffices since \(\cV_1=\cC\).
++
++At higher levels we also need \(z\leq_{\cP_{i-1}}h\)
++by \Cref{lem:jump}. As in \eqref{eq:reverse}, add to the root
++of \(Y\) an unrestricted edge of level \(i-1\) to \(X^-\),
++obtaining \(Z\). Here unrestricted means all idempotent sets
++are allowed, still with the condition on the first word.
++Use \eqref{eq:emptyword} on this tree to ask whether some
++\((m,K)\) with \(t\in K\) occurs at a word \(z\) agreeing
++with \(\eps\) on \(\cG\). By \Cref{thm:add} this is equivalent
++to finding such a \(z\) with \(m\in P_Y(z)\) and an \(h\)
++above it in \(\cP_{i-1}\) with \(t\in P_{X^-}(h)\).
++Then \(h\equiv_{\cG}z\), since \(\cG\subseteq\cP_{i-1}\).
++Together with the base comparison these tests therefore give
++exactly \eqref{eq:groupcomparison}.
++
++It remains to construct the languages for \(X\).
++Use \(M_X\) as the states of an automaton with initial state
++\(1\). From every state \(s\), include the transitions
++\[
++ s\xrightarrow{a}s\beta_X(a)\quad(a\in A),\qquad
++ s\xrightarrow{\eps}sr_e(t,m)
++      \quad\text{for each successful insertion on an edge }e .
++\]
++Let \(K_r\) be the language with sole final state \(r\).
++For any syntactic group morphism \(\sigma\) in \eqref{eq:trace},
++an insertion at \(h^\omega\) has group image \(1\), just like
++its transition label \(\eps\). The letter transitions give
++the other generators of \Cref{lem:generators}. Thus every path
++from \(1\) gives a product of generators with the same tuple
++and group image, and every such product gives a path.
++Limits add no pair in this finite product of monoids.
++This proves \eqref{eq:trace}, including the case of a leaf.
+ \end{proof}
+ 
+ \begin{proof}[Proof of \Cref{thm:extended,thm:base}]
+-Join the input morphism \(\mu\colon A^*\to M\) to the finite
+-morphism \(\delta\) for the base comparison, obtaining \(\theta=(\mu,\delta)\)
+-with image \(N\), and let \(\pi\colon N\to M\) be the first
+-projection. For the requested level \(j>0\) run the computation of
+-\Cref{thm:main} on \(\theta\)
+-with \(2^{|N|}-1\) rounds for \(\cP_j\). Both the starting
+-morphism \(w\mapsto(\theta(w),\{\theta(w)\})\) and the second
+-argument \(\theta\) retain the required coordinate.
+-Use \Cref{thm:trace} to find which values occur by testing
+-\(K_r\ne\emptyset\). For each such value \((s,G)\) output
++Use the tree with one edge of level \(j\) to a leaf, with all
++idempotent sets allowed. Apply \Cref{thm:trace} with
++\(\theta=(\mu,\delta)\) of image \(N\), and let
++\(\pi\colon N\to M\) be the first projection.
++For each \((s,G)\) with \(K_{(s,G)}\ne\emptyset\), output
+ \((\pi(s),F)\) for every \(F\subseteq\pi(G)\).
+-Indeed at each \(u\) the images under \(\hat\mu\) of the words
+-above \(u\) are precisely the projections of their images
+-under \(\hat\theta\). This gives the relation \(\cT\) of common first witnesses, so
+-\eqref{eq:separator} decides separation, and taking the second
++Here we need occurrence at any word, since the restriction
++to words agreeing with \(\eps\) concerns insertion premises only.
++By \Cref{thm:add}, at each word we obtain the whole set of
++\(\hat\theta\)_images above it. Projecting gives exactly the
++\(\hat\mu\)_images above it. This gives \(\cT\), so
++\eqref{eq:separator} decides separation and taking the second
+ input to be the complement of the first decides membership.
+ The bases of \Cref{thm:base} satisfy \eqref{eq:identity}
+ as shown after \Cref{thm:extended}.
+ \end{proof}
+ 
++
+ For \(\cG=\cC=\{\emptyset,A^*\}\) take \(\delta\) trivial.
+ Then \(\{\eps\}\) is \(\cG\)_separable only from \(\emptyset\).
+ Every word agrees with \(\eps\) on \(\cG\), so

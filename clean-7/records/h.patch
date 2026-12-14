@@ -1,0 +1,233 @@
+--- a/main.tex
++++ b/main.tex
+@@ -459,15 +459,30 @@
+ \(F=D(u)\) by \Cref{prop:sound}.
+ 
+ Simon's factorization forest theorem decomposes a word into
+-products in a tree of bounded height. How do we deal with a
+-product of arbitrarily many factors at one node? When two
+-blocks have the same idempotent product of bounds, insertion
+-lets us treat everything between them as a single factor.
+-We find a short such block near the start and pair it with its
+-last disjoint short match, if any. No short block of the
+-remaining suffix has that product of bounds. There are only
+-finitely many possible products, which bounds the number of
+-factors retained. This gives the desired finite cover. We
++products in a tree of bounded height. How do we deal with
++arbitrarily many factors at one node? If there are more than
++two, all nonempty blocks of consecutive factors have the same
++idempotent image \(e\) under a finite morphism. We choose
++this morphism so that one idempotent word \(h\) has the same
++enlarged family as every word \(w\) of image \(e\), with
++\(D(w)\subseteq D(h)\) for all such \(w\) (\Cref{lem:refine}).
++
++Suppose two disjoint blocks have the same idempotent product
++\(F\) of bounds. Then \(F\) belongs to the enlarged family at
++\(h\). Every word above \(h\) in \(\cW=\pol(\cV)\) is also above
++it in \(\cV\). We can thus insert each image in \(D(h)\) from
++\(F\) at \(h\). Since \(h^\omega=h\), multiplying the results
++gives a set containing \(F\cup FD(h)F\) throughout the preimage
++of \(e\). This bounds the two blocks together with any intervening
++block, which we may now replace by a single factor of image \(e\).
++
++To bound the number of factors retained, we find a short
++block with idempotent product of bounds near the start.
++We pair it with the last disjoint short block having the
++same product, if any. No short block in the remaining suffix
++has that product. There are only finitely many possible products,
++so we repeat this step only a bounded number of times.
++This gives the desired finite cover. We
+ return to separation by sentences in \Cref{sec:logic}.
+ 
+ 
+@@ -478,7 +493,7 @@
+ 
+ We can ask for a common first witness in terms of \emph{covering}.
+ Given a language \(X\) and a finite list of languages,
+-one asks for a finite cover of \(X\) by languages in \(\cW\),
++one asks for a finite cover of \(X\) by members of a given class \(\cW\),
+ each disjoint from at least one language on the list. For a
+ single language this is separation, by taking the union.
+ For the morphism \(\mu\), take \(X=\mu^{-1}(s)\) and the list
+@@ -506,6 +521,7 @@
+ at every positive half-level, it suffices to decide, given
+ any regular language \(Y\), whether a language in the base
+ contains \(\eps\) and misses \(Y\) (\Cref{thm:base}).
++\clearpage
+ \fi
+ 
+ \section{Preliminaries}\label{sec:prelims}
+@@ -906,8 +922,7 @@
+ \(FG=GF=G\), so \(GE\subseteq FE\). Equality would make
+ left multiplication by \(G\) a permutation of \(FE\), since
+ \(G(FE)=GE\). Yet it sends \(F\in FE\) to \(G\supsetneq F\).
+-As multiplication preserves inclusion, the orbit could never
+-return to \(F\).
++Multiplication preserves inclusion, so the orbit cannot return to \(F\).
+ \end{proof}
+ 
+ Thus once we have enlarged \(F\) by insertion, no further products or
+@@ -1165,21 +1180,22 @@
+ assignment of a family \(P_X(u)\subseteq M_X\) to every
+ \(u\in\hat{A^*}\) satisfying the following rules.
+ \begin{itemize}
+-\item \(1\in P_X(\eps)\) and \(\beta_X(a)\in P_X(a)\)
+-for each letter \(a\).
++\item \(1\in P_X(\eps)\) and the letter value \(\beta_X(a)\)
++belongs to \(P_X(a)\) for each \(a\in A\).
+ \item \(P_X(u)P_X(v)\subseteq P_X(uv)\).
+ \item If \(u_n\to u\) and \(t\in P_X(u_n)\) for every \(n\),
+ then \(t\in P_X(u)\).
+ \item For an edge \(e\) out of the root of level \(i\) to
+-\(Y\), if \(F=t_e\in I_e\) and
++\(Y\), if the coordinate \(F=t_e\) belongs to the allowed
++set \(I_e\) and
+ \begin{equation}\label{eq:comparison}
+            t\in P_X(h),\qquad h\leq_{\Pi_{i-1}[<]}z,\qquad
+            m\in P_Y(z),
+ \end{equation}
+-then \(r_e(t,m)\in P_X(h^\omega)\).
++then \(r_e(t,m)\in P_X(h^\omega)\), where \(r_e(t,m)\)
++replaces coordinate \(e\) of \(t^\omega\) by
++\(G=F\cup F\{m\}F\).
+ \end{itemize}
+-Here \(r_e(t,m)\) replaces coordinate \(e\) of \(t^\omega\)
+-by \(G=F\cup F\{m\}F\).
+ \end{definition}
+ 
+ As for the word rules, intersection gives the least family.
+@@ -1311,7 +1327,8 @@
+ tuple among the members of the new set.
+ 
+ \begin{proof}[Proof of \Cref{thm:word} from \Cref{thm:add}]
+-Take \(X,Y\) both leaves. Then
++Take \(X,Y\) both leaves. For the family \(P(u)\) given by
++the word rules of \Cref{def:word}, we have
+ \[
+             P_Z(u)=\{(\hat\mu(u),F)\mid F\in P(u)\}.
+ \]
+@@ -1473,8 +1490,9 @@
+ \(F^{n!}\subseteq D_X(h^{n!})\) for all \(n\).
+ 
+ An insertion on the new edge takes a power on the old tuple.
+-For the bound use the proof of \Cref{prop:sound} with \(D_X\)
+-in place of \(D\). Indeed let \(w=h^\omega\) and let \(v\)
++For the bound use the proof of \Cref{prop:sound} with the sets
++of tuples \(D_X\) in place of the sets of images \(D\).
++Indeed let \(w=h^\omega\) and let \(v\)
+ be a limit of \(h^{n!-1}\), so \(vh=hv=w\). For \(F^2=F\)
+ with \(F\subseteq D_X(h)\), both \(D_X(v)\) and \(D_X(w)\)
+ contain \(F\). If \(h\leq_{\cV}z\) and \(m\in P_X(z)\), then
+@@ -1577,7 +1595,7 @@
+ \(D_X(u)\). By \eqref{eq:absorb}, \(rt^\omega=r\), hence
+ at \(u^2=u\) we obtain
+ \[
+-        (r,D_X(h)^\omega)(t^\omega,D_X(u))=(r,D_X(u)).
++        (r,D_X(h)^\omega)(t^\omega,D_X(u))=(r,D_X(u)).\qedhere
+ \]
+ \end{proof}
+ 
+@@ -1716,13 +1734,16 @@
+ 
+ \begin{proof}[Proof of \Cref{thm:add}]
+ Recall that \(Z\) adds to \(Y\) an unrestricted edge to \(X\)
+-for \(\cW=\pol(\cV)\). We already have \eqref{eq:bound}.
++for \(\cW=\pol(\cV)\). By \eqref{eq:bound}, each tuple in
++\(P_Z(u)\) consists of a tuple of \(P_Y(u)\) and a subset of
++\(D_X(u)\), the set of values of \(X\) above \(u\). We must
++obtain every tuple of \(P_Y(u)\) together with this whole set.
+ Induct on the number of allowed choices at the root of \(Y\).
+ By \Cref{lem:lift} we have \((l,D_X(v))\in P_Z(v)\)
+-for every \((v,l)\in B_Y\), including in the base case
++for every generator \((v,l)\in B_Y\), including in the base case
+ where there are only letter and unit generators.
+ 
+-Fix \(u\) and \(l\in P_Y(u)\).
++Fix a word \(u\) and an old tuple \(l\in P_Y(u)\).
+ By \Cref{lem:approx} enlarge the closed submonoid of pairs
+ of \(P_Z\) to a recognizable submonoid \(Q\), stable on the
+ new edge and agreeing with \(P_Z\) at \(u\). Write
+@@ -1852,7 +1873,7 @@
+ This completes the induction.
+ 
+ \mypar{Limits}
+-For the chosen \(l\in P_Y(u)\), take finite products of
++For the chosen old tuple \(l\in P_Y(u)\), take finite products of
+ generators in \(B_Y\) converging to \((u,l)\) by
+ \Cref{lem:generators}. Use the generator
+ \((\eps,1)\) for the empty product. The height bound for the pairs of
+@@ -1862,8 +1883,9 @@
+ \eqref{eq:forest-bound}. The product of preimages is closed, so
+ it contains \(u\). Although \(D_X(u)\) may contain values absent
+ along the sequence, \eqref{eq:forest-bound} holds for \emph{every}
+-word in this product. In particular \(D_X(u)\subseteq F\) and
+-\((l,F)\in Q(u)=P_Z(u)\). Thus \(F=D_X(u)\) by
++word in this product. At the chosen word \(u\), the enlargement
++\(Q\) agrees with the original family \(P_Z\). Thus
++\(D_X(u)\subseteq F\) and \((l,F)\in P_Z(u)\), giving \(F=D_X(u)\) by
+ \eqref{eq:bound}. This proves the induction step and the
+ theorem.
+ \end{proof}
+@@ -1879,7 +1901,7 @@
+ Why take the subsets of each set separately?
+ 
+ \begin{example}\label{ex:output}
+-Return to the monoid of factors of \(aba\) and \(bab\) in
++Return to the monoid \(M\) of factors of \(aba\) and \(bab\) in
+ \Cref{ex:aba}, with neutral element \(1=\eps\). What does
+ the computation give for \(0\), the absorbing image of words
+ that are factors of neither \(aba\) nor \(bab\)?
+@@ -2180,7 +2202,8 @@
+ \(\cG\subseteq\cV_i\), the middle word \(z\) must then agree
+ as well. Thus for a strict insertion on a root edge from \(X\)
+ to \(Y\), let \(X^-\) forbid insertion from the input set on
+-that edge. We seek
++that edge. For the families of tuples now generated with
++\(\theta\) and the additional restriction, we seek
+ \begin{equation}\label{eq:groupcomparison}
+  \begin{gathered}
+     h,z\in\hat{A^*},\qquad t\in P_{X^-}(h),\quad m\in P_Y(z),\\
+@@ -2258,23 +2281,22 @@
+ Use the same recursive calls as in \Cref{sec:finite}.
+ They terminate by \Cref{lem:termination}. Assume inductively
+ that the languages in \eqref{eq:trace} are available for the
+-trees in the calls. For each candidate strict insertion with
+-input \(t\) and middle \(m\) at level \(i\), first require
+-\(\delta_t\preceq\delta_m\). This compares the base images
+-of the witnesses in \eqref{eq:groupcomparison} by
++trees in the calls. For each candidate strict insertion
++on an edge \(e\) of level \(i\) to \(Y\), with input \(t\) and middle
++\(m\), first require \(\delta_t\preceq\delta_m\). This compares
++the base images of the witnesses in \eqref{eq:groupcomparison} by
+ \eqref{eq:identity}.
+ 
+-At level one use \eqref{eq:emptyword} independently for \(t\)
+-in \(X^-\) and \(m\) in \(Y\). If both occur at words
+-agreeing with \(\eps\) on \(\cG\), the comparison of base images
+-suffices since \(\cV_1=\cC\).
++In \(X^-\) forbid insertion from the set \(t_e\) on \(e\).
++At level one apply \eqref{eq:emptyword} separately to \(t\)
++in \(X^-\) and \(m\) in \(Y\). The base comparison then suffices
++since \(\cV_1=\cC\).
+ 
+ At higher levels we also need \(z\leq_{\cP_{i-1}}h\)
+-by \Cref{lem:jump}. As in \eqref{eq:reverse}, add to the root
+-of \(Y\) an unrestricted edge of level \(i-1\) to \(X^-\),
+-obtaining \(Z\). Here unrestricted means all idempotent sets
+-are allowed, still with the condition on the first word.
+-Use \eqref{eq:emptyword} on this tree to ask whether some
++by \Cref{lem:jump}. As in \eqref{eq:reverse}, form \(Z\) by
++adding to the root of \(Y\) an edge of level \(i-1\) to \(X^-\).
++Allow all idempotent sets, keeping the condition on the first word.
++Use \eqref{eq:emptyword} to ask whether some
+ \((m,K)\) with \(t\in K\) occurs at a word \(z\) agreeing
+ with \(\eps\) on \(\cG\). By \Cref{thm:add} this is equivalent
+ to finding such a \(z\) with \(m\in P_Y(z)\) and an \(h\)
+@@ -2283,7 +2305,6 @@
+ Together with the base comparison these tests therefore give
+ exactly \eqref{eq:groupcomparison}.
+ 
+-\clearpage
+ It remains to construct the languages for \(X\).
+ Use the tuple monoid \(M_X\) as the states of an automaton
+ with initial state \(1\). Recall the letter values \(\beta_X(a)\)

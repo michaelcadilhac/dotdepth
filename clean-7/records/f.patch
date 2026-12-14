@@ -1,0 +1,122 @@
+--- a/main.tex
++++ b/main.tex
+@@ -859,8 +859,8 @@
+ \end{example}
+ 
+ 
+-The same example distinguishes computing \(\cT\) from evaluating
+-\(D\) at a word. Suppose an algorithm could return \(D(u)\)
++Computing the pairs \(\cT\) with a common first witness
++differs from finding the images \(D(u)\) above a given word. Suppose an algorithm could return \(D(u)\)
+ for every profinite word \(u\) by asking for its images under
+ finite morphisms. At \(a^\omega\) it would ask only finitely
+ many questions before returning \(M\). A sufficiently late
+@@ -897,12 +897,12 @@
+ \begin{lemma}\label{lem:drop}
+ Let \(H\) be a finite monoid, \(E=2^H\), and put
+ \(c(F)=|FE|\), the number of distinct products \(FY\) with
+-\(Y\in E\). Then \(c(AFB)\leq c(F)\) for \(A,F,B\in E\).
++\(Y\in E\). Then \(c(UFV)\leq c(F)\) for \(U,F,V\in E\).
+ If \(F^2=F\) and \(G=F\cup F\{m\}F\) strictly contains \(F\),
+ then \(c(G)<c(F)\).
+ \end{lemma}
+ \begin{proof}
+-We have \((AFB)E\subseteq A(FE)\). For insertion,
++We have \((UFV)E\subseteq U(FE)\). For insertion,
+ \(FG=GF=G\), so \(GE\subseteq FE\). Equality would make
+ left multiplication by \(G\) a permutation of \(FE\), since
+ \(G(FE)=GE\). Yet it sends \(F\in FE\) to \(G\supsetneq F\).
+@@ -1089,7 +1089,7 @@
+ of level \(j\) to a leaf, allowing all idempotent subsets of
+ \(M\). For each \((s,G)\in O(X)\) output \((s,F)\) for all
+ \(F\subseteq G\). We show in \Cref{sec:meaning} that this
+-computes \(\cT\).
++computes the pairs \(\cT\) with a common first witness.
+ 
+ \subsection{Why the recursion terminates}
+ 
+@@ -1325,13 +1325,15 @@
+ \subsection{From occurrences to common witnesses}
+ 
+ \begin{proof}[Proof of \eqref{eq:occ} and \Cref{thm:main} from \Cref{thm:add}]
+-Induct on the terminating recursive calls of \Cref{sec:finite}.
+-We show that the algorithm includes exactly the tuple values
+-of the generators \(B_X\) before taking products.
++Induct on the terminating calls of \Cref{sec:finite}.
++For the output \(O(X)\) of a tree \(X\), we show that the
++algorithm includes exactly the tuple values of the generators
++\(B_X\) before taking products.
+ The unit and letters are immediate.
+ 
+-For a strict insertion on an edge of level \(i\) to \(Y\),
+-the generator requires words \(h,z\) with
++For a strict insertion from \(t\) on an edge \(e\) of level
++\(i\) to \(Y\), recall that \(X^-\) forbids insertion from
++\(t_e\) on \(e\). The generator requires words \(h,z\) with
+ \[
+       t\in P_{X^-}(h),\qquad h\leq_{\Pi_{i-1}[<]}z,\qquad
+       m\in P_Y(z).
+@@ -1343,8 +1345,8 @@
+ For \(i>1\) the inequality means \(z\leq_{\Sigma_{i-1}[<]}h\).
+ At the same \(z\) we thus need \(m\in P_Y(z)\) and
+ \(t\in D_{X^-}(z)\), taking \(\cW=\Sigma_{i-1}[<]\).
+-Add the edge to \(X^-\) at the root of \(Y\), as in the
+-algorithm. By \Cref{thm:add}, these conditions are equivalent to
++Form \(Z\) by adding the edge to \(X^-\) at the root of \(Y\)
++as in the algorithm. By \Cref{thm:add}, these conditions are equivalent to
+ \[
+               (m,K)\in P_Z(z)\quad\text{for some } K\ni t .
+ \]
+@@ -1415,7 +1417,8 @@
+ 
+ Consider now the generators \(B_X\) of \Cref{lem:generators}.
+ A letter can only be cut next to \(\eps\). For an insertion
+-at \(w=h^\omega\) from \(t\in P_{X^-}(h)\), we have
++at \(w=h^\omega\) from \(t\in P_{X^-}(h)\), where \(X^-\)
++forbids the insertion in question, we have
+ \(t^\omega\in P_{X^-}(w)\). Write \(r\) for the output.
+ Compare the cut \(w=uv\) with \(w=ww\).
+ If the cut is in the first copy, \(w=uz\) and \(v=zw\)
+@@ -1500,7 +1503,7 @@
+ by \eqref{eq:bound}.
+ 
+ \begin{lemma}\label{lem:letter-support}
+-For each letter \(a\),
++For each letter \(a\) of initial value \(\beta_X(a)\),
+ \[
+                  D_X(a)=I\{\beta_X(a)\}I.
+ \]
+@@ -1551,11 +1554,12 @@
+ Suppose \Cref{thm:add} holds for every tree obtained by deleting
+ one allowed choice at the root of \(Y\), with the same new edge
+ to \(X\). Then \((l,D_X(u))\in P_Z(u)\) for each
+-\((u,l)\in B_Y\).
++generator \((u,l)\in B_Y\).
+ \end{lemma}
+ \begin{proof}
+ Only an old insertion remains. Let \(r\) at \(u=h^\omega\)
+-come from \(t\in P_{Y^-}(h)\) as in \Cref{lem:generators}.
++come from \(t\in P_{Y^-}(h)\), where \(Y^-\) forbids the
++use of this input set on the old edge (\Cref{lem:generators}).
+ Products and limits give \(t^\omega\in P_{Y^-}(u)\).
+ Apply the hypothesis to \(Y^-\) with the new edge.
+ Restoring the deleted choice can only enlarge the families.
+@@ -2175,7 +2179,8 @@
+ word \(h\) agree with \(\eps\) on \(\cG\). Since
+ \(\cG\subseteq\cV_i\), the middle word \(z\) must then agree
+ as well. Thus for a strict insertion on a root edge from \(X\)
+-to \(Y\), deleting the input set on that edge as before, we seek
++to \(Y\), let \(X^-\) forbid insertion from the input set on
++that edge. We seek
+ \begin{equation}\label{eq:groupcomparison}
+  \begin{gathered}
+     h,z\in\hat{A^*},\qquad t\in P_{X^-}(h),\quad m\in P_Y(z),\\
+@@ -2310,7 +2315,7 @@
+ to words agreeing with \(\eps\) concerns insertion premises only.
+ By \Cref{thm:add}, at each word we obtain the whole set of
+ \(\hat\theta\)_images above it. Projecting gives exactly the
+-\(\hat\mu\)_images above it. This gives \(\cT\), so
++\(\hat\mu\)_images above it. This gives the pairs \(\cT\) with a common first witness, so
+ \eqref{eq:separator} decides separation and taking the second
+ input to be the complement of the first decides membership.
+ The bases of \Cref{thm:base} satisfy \eqref{eq:identity}

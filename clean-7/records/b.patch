@@ -1,0 +1,154 @@
+--- a/main.tex
++++ b/main.tex
+@@ -7,6 +7,7 @@
+ \usepackage{contour}
+ \usepackage{csquotes}
+ \usepackage{stmaryrd,tikz,microtype}
++\SetSymbolFont{stmry}{bold}{U}{stmry}{m}{n}
+ \usepackage{zref-clever,zref-vario}
+ \zcsetup{cap}
+ \let\Cref=\zcref
+@@ -356,9 +357,9 @@
+ \begin{samepage}
+ \begin{definition}\label{def:word}
+ Let \(\mu\colon A^*\to M\) be a morphism into a finite monoid
+-and \(\cV\) a quotienting lattice. For \(u\in\hat{A^*}\)
+-let \(P(u)\subseteq 2^M\) be the least families, taken
+-simultaneously at all words, satisfying the following rules.
++and \(\cV\) a quotienting lattice. Take the least assignment of a
++family \(P(u)\subseteq 2^M\) to each \(u\in\hat{A^*}\)
++satisfying the following rules.
+ \begin{itemize}
+ \item \(\{\hat\mu(u)\}\in P(u)\).
+ \item If \(F\in P(u)\) and \(G\in P(v)\), then \(FG\in P(uv)\).
+@@ -973,6 +974,16 @@
+ Hence we can insert \(x^3\) from \(f\) at level two.
+ Multiplying the result by \(y\) on the left again gives
+ \((g,\{x,e\})\). The level-three insertion follows.
++
++Which words realize the last comparison? At level one we used
++\(a^3\) below \(a^4\). Put \(w=a^\omega=(a^4)^\omega\)
++and let \(v\) be a limit of \((a^4)^{n!-1}\), so \(va^4=a^4v=w\).
++Then \(w\leq_{\Pi_1[<]}va^3\). By \Cref{lem:insert},
++\(w\leq_{\Sigma_2[<]}w(va^3)w\). Multiplying by \(a\) on
++the left gives \(aw\leq_{\Sigma_2[<]}aw(va^3)w=w\),
++since these powers and their limits commute.
++Thus the word \(aw\) of image \(g\) has \(w\) above it,
++and \(w\) gives \(e\) by products and limits alone.
+ \end{example}
+ 
+ \subsection{The recursive computation on finite monoids}\label{sec:finite}
+@@ -1698,29 +1709,29 @@
+ \mypar{One word for a whole preimage}
+ Let \(\alpha\) recognize \(Q\).
+ For each preimage under a finer morphism, we seek a word
+-with the same \(\hat\alpha\)_image at which \(D\) contains
++with the same \(\hat\alpha\)_image at which \(D_X\) contains
+ every \(D_X(w)\) for \(w\) in the preimage. We shall use this
+ word both at generators and for insertion. Apply
+ \Cref{lem:refine} to \(\alpha\) and the closed sets
+ \[
+  \{h\mid h^2=h\},\qquad
+- \{u\mid (u,l)\in B_Y\}\ (l\in L),\qquad
+- \{u\mid m\in D_X(u)\}\ (m\in H).
++ \{u\mid (u,l)\in B_Y\}\ (l\in M_Y),\qquad
++ \{u\mid m\in D_X(u)\}\ (m\in M_X).
+ \]
+ These are closed by continuity of multiplication, compactness
+ of \(B_Y\) and \Cref{lem:support}, respectively. For the resulting
+-morphism \(\beta\colon A^*\to N\) write \(P_x=\hat\beta^{-1}(x)\).
++morphism \(\beta\colon A^*\to N\) write \(K_x=\hat\beta^{-1}(x)\).
+ The word \(v_x\) of \Cref{lem:refine} satisfies
+ \[
+        Q(w)=Q(v_x),\qquad D_X(w)\subseteq D_X(v_x)
+-                       \qquad(w\in P_x).
++                       \qquad(w\in K_x).
+ \]
+ The equality uses only the common \(\hat\alpha\)_image. We need not have
+-\(v_x\in P_x\).
+-If \((u,l)\in B_Y\) with \(u\in P_x\), then \((v_x,l)\in B_Y\).
++\(v_x\in K_x\).
++If \((u,l)\in B_Y\) with \(u\in K_x\), then \((v_x,l)\in B_Y\).
+ If \(e=e^2\in N\), then \(v_e\) is idempotent since
+-\(P_e\) contains an idempotent word, namely \(w^\omega\)
+-for any \(w\in P_e\).
++\(K_e\) contains an idempotent word, namely \(w^\omega\)
++for any \(w\in K_e\).
+ 
+ \mypar{Factorization forests}
+ We use Simon's factorization forest theorem~\cite{simon90}
+@@ -1734,22 +1745,22 @@
+ Apply the theorem in \(N\times M_Y\) to the pairs
+ \((\hat\beta(u),l)\) of a sequence of generators \((u,l)\in B_Y\).
+ At a node whose generators have product \((v,l)\), we seek
+-a product \(P_{x_1}\cdots P_{x_k}\) containing \(v\) and a
++a product \(K_{x_1}\cdots K_{x_k}\) containing \(v\) and a
+ single bound \(F\subseteq M_X\) such that
+ \begin{equation}\label{eq:forest-bound}
+  D_X(w)\subseteq F,\qquad (l,F)\in Q(w)
+-          \qquad\text{for every }w\in P_{x_1}\cdots P_{x_k}.
++          \qquad\text{for every }w\in K_{x_1}\cdots K_{x_k}.
+ \end{equation}
+ We shall bound the length \(k\) in terms of the height and
+ the finite monoids. This leaves only finitely many products
+ of preimages to consider when we pass to limits.
+ 
+-For a leaf \((u,l)\) with \(u\in P_x\), use \(P_x\) itself.
++For a leaf \((u,l)\) with \(u\in K_x\), use \(K_x\) itself.
+ Indeed \((v_x,l)\in B_Y\), so \((l,D_X(v_x))\in Q(v_x)\) by
+-\Cref{lem:lift} and the enlargement. Thus \(F=D_X(v_x)\) works throughout \(P_x\).
++\Cref{lem:lift} and the enlargement. Thus \(F=D_X(v_x)\) works throughout \(K_x\).
+ For a binary node concatenate the two products of preimages
+ and multiply the bounds. This preserves \eqref{eq:forest-bound}
+-by multiplicativity of \(D\) and closure of \(Q\) under products.
++by multiplicativity of \(D_X\) and closure of \(Q\) under products.
+ We keep the product of preimages since it may be strictly
+ smaller than the preimage of the product. For instance, two
+ odd lengths add to an even length but cannot give length zero.
+@@ -1757,25 +1768,28 @@
+ \mypar{Compressing a product by insertion}
+ At a node with more children, they have a common idempotent
+ pair \((e,l)\). Thus each nonempty interval of children has
+-this same pair. Its product of preimages lies in \(P_e\).
++this same pair. Its product of preimages lies in \(K_e\).
+ Suppose two disjoint intervals have the same idempotent
+ product \(F\) of their bounds. We keep the products of
+ preimages of the two intervals. If there are children between
+-them, replace their entire product of preimages by \(P_e\).
++them, replace their entire product of preimages by \(K_e\).
+ For adjacent intervals concatenate the two products directly.
+ 
+-The resulting product still lies in \(P_e\). To bound \(D_X(w)\)
++The resulting product still lies in \(K_e\). To bound \(D_X(w)\)
+ for every word \(w\) in it, we use the idempotent word \(v_e\) of \Cref{lem:refine}.
+ Multiplying along the first interval gives
+-\((l,F)\) at a word of \(P_e\), hence in \(Q(v_e)\).
++\((l,F)\) at a word of \(K_e\), hence in \(Q(v_e)\).
+ Each \(m\in D_X(v_e)\) is a value of \(X\) at a word above \(v_e\)
+ in the polynomial closure \(\cW=\pol(\cV)\), hence also
+ above it in the underlying lattice \(\cV\).
+-At the idempotent \(v_e\), stability thus allows simultaneous
+-insertion of \(D_X(v_e)\) by \Cref{lem:combine-values}.
+-Since \(l^2=l\), this gives a set \(G\supseteq F\cup FD_X(v_e)F\)
+-with \((l,G)\in Q(v_e)\), hence throughout \(P_e\).
+-For a word \(w_1 y w_2\) in the resulting product, with \(y\in P_e\)
++At \(v_e\), stability on the new edge therefore gives
++\((l,F\cup F\{m\}F)\) for each such \(m\), since \(l^2=l\).
++Multiply these pairs. The word \(v_e\) and the tuple \(l\)
++stay fixed. We obtain \((l,G)\in Q(v_e)\) with
++\(G\supseteq F\cup FD_X(v_e)F\). Indeed we can choose \(F\)
++in all but one factor and use \eqref{eq:absorb}. For an empty
++list keep \(F\). The pair \((l,G)\) is available throughout \(K_e\).
++For a word \(w_1 y w_2\) in the resulting product, with \(y\in K_e\)
+ between the two retained blocks, \eqref{eq:forest-bound} gives
+ \[
+  D_X(w_1 y w_2)=D_X(w_1)D_X(y)D_X(w_2)\subseteq FD_X(v_e)F.
+@@ -2189,7 +2203,7 @@
+ A word \(w\in K_r\) need not satisfy \(r\in P_X(w)\). An
+ idempotent word at which we insert may be represented by
+ \(\eps\), since both have group image \(1\). The equality
+-\eqref{eq:trace} does imply that \(r\) occurs in \(R\) exactly when
++\eqref{eq:trace} does imply that \(r\) occurs in \(P_X\) exactly when
+ \(K_r\neq\emptyset\), using the trivial syntactic morphism
+ of \(A^*\). For the additional condition we have
+ \begin{equation}\label{eq:emptyword}

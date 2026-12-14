@@ -1,0 +1,103 @@
+--- a/main.tex
++++ b/main.tex
+@@ -870,8 +870,8 @@
+ 
+ Fix the input morphism \(\mu\colon A^*\to M\) and the level \(j>0\)
+ of \Cref{thm:main}. We first compute which pairs \((s,F)\)
+-occur, i.e., which are obtained at some word of image \(s\)
+-by the rules of \Cref{def:word}. We take subsets of \(F\)
++occur, i.e., which have \(F\) in the least family \(P(h)\)
++of \Cref{def:word} at some word \(h\) of image \(s\). We take subsets of \(F\)
+ only at the end. In particular, an insertion from \(F\)
+ requires the very set \(F\) at its first word.
+ 
+@@ -1034,6 +1034,7 @@
+ edge. Both level-three edges retain the original restriction
+ on \(\{1\}\).
+ 
++\begin{samepage}
+ \begin{definition}\label{def:tree}
+ For a finite rooted tree \(X\) and the fixed morphism
+ \(\mu\colon A^*\to M\), define a finite monoid \(M_X\)
+@@ -1048,6 +1049,7 @@
+ Each edge \(e\) has a level \(i_e>0\) and a set \(I_e\) of
+ idempotents of \(2^{M_{Y_e}}\) from which we allow insertion.
+ \end{definition}
++\end{samepage}
+ 
+ Edges to identical trees have separate set coordinates.
+ Write \(t_e\) for the coordinate of \(t\in M_X\) on edge \(e\).
+@@ -1153,9 +1155,9 @@
+ Fix the morphism \(\mu\colon A^*\to M\). At a leaf we want
+ just the image \(\hat\mu(u)\). On a single edge we want the
+ same image together with a set obtained at \(u\) by insertion.
+-On each further edge the inserted elements are themselves
+-tuples, given by the child tree. We define the families for
+-the children first.
++On each edge the inserted values come from the child tree.
++When that tree has edges of its own, these values are tuples.
++We define the families for the children first.
+ 
+ \begin{definition}\label{def:family}
+ For a tree \(X\) as in \Cref{def:tree}, take the least
+@@ -1597,8 +1599,8 @@
+ 
+ Call a submonoid of \(\hat{A^*}\times M_Z\) \emph{stable}
+ here if it admits insertion on this edge. Thus for
+-\(t=(l,F)\), \(F^2=F\), a pair \((h,t)\) allows the insertion
+-of \(m\) provided
++\(t=(l,F)\), \(F^2=F\), membership of \((h,t)\) implies
++membership of \((h^\omega,(l^\omega,F\cup F\{m\}F))\) whenever
+ \[
+            h\in U_m=\{v\mid\exists z\in\hat{A^*},\
+                          v\leq_{\cV}z,\ m\in P_X(z)\}.
+@@ -1651,8 +1653,9 @@
+       (\hat\alpha_n(h_n),t)\in Q_{\alpha_n}^{J\setminus\{F\}},
+       \qquad (\hat\gamma(h_n)^\omega,r)\notin\gamma Q.
+ \]
+-Indeed the right-product count only concerns the set coordinate
+-and applies with any initial submonoid.
++Indeed the number of right products \(c(F)\) only concerns
++the set coordinate, so the same proof applies with any
++initial submonoid.
+ 
+ Pass again to a subsequence with \(h_n\to h\in U_m\).
+ We have \((h,t)\in Q\). To see this, fix any finite morphism
+@@ -2023,9 +2026,10 @@
+ which every element has an inverse. We call a language recognized
+ by a morphism into a finite group a \emph{group language}.
+ 
+-In \eqref{eq:comparison} we seek words \(h,z\) with
+-\(t\in P_X(h)\) and \(m\in P_Y(z)\) on an edge from \(X\) to \(Y\) for a given old value \(t\)
+-and middle value \(m\). The trivial
++Recall the families \(P_X(u)\) of tuples obtainable at a word
++\(u\) in a tree \(X\). For an insertion on an edge from \(X\)
++to \(Y\), \eqref{eq:comparison} asks for words \(h,z\) giving
++the input \(t\in P_X(h)\) and the middle value \(m\in P_Y(z)\). The trivial
+ base of \eqref{eq:hierarchy} let us choose them independently
+ at level one. At higher levels
+ the reversed inequality alone sufficed. We now have to account
+@@ -2181,8 +2185,8 @@
+ Does this suffice to obtain all the images above a word?
+ The additional condition is closed, so \Cref{lem:generators}
+ still gives compact sets of generators. Deletion and splitting
+-are unchanged. In \Cref{lem:approx} intersect \(U_m\) with
+-the closed set of words agreeing with \(\eps\) on \(\cG\).
++are unchanged. In \Cref{lem:approx} intersect \(U_m\), the set
++of first words permitting insertion of \(m\), with the closed set of words agreeing with \(\eps\) on \(\cG\).
+ All insertions needed at \(\eps\) and in the forest argument
+ have idempotent first word, so are allowed. In \Cref{lem:lift}
+ we repeat an allowed insertion at the very same first word.
+@@ -2274,8 +2278,10 @@
+ exactly \eqref{eq:groupcomparison}.
+ 
+ It remains to construct the languages for \(X\).
+-Use \(M_X\) as the states of an automaton with initial state
+-\(1\). From every state \(s\), include the transitions
++Use the tuple monoid \(M_X\) as the states of an automaton
++with initial state \(1\). Recall the letter values \(\beta_X(a)\)
++of \Cref{def:tree} and the insertion outputs \(r_e(t,m)\).
++From every state \(s\), include the transitions
+ \[
+  s\xrightarrow{a}s\beta_X(a)\quad(a\in A),\qquad
+  s\xrightarrow{\eps}sr_e(t,m)

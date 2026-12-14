@@ -72,3 +72,13 @@ quantifiers. Ask a fresh reader to describe the objects, why they differ
 and what the main theorem says **before** explaining the intended reading.
 If the reader can reproduce the algorithm but cannot explain what it
 constructs, revisit the structure.
+
+## Reviewing revisions
+
+Use a fresh student for the first reading and for substantive changes
+to the mathematics or the way the proof unfolds. For minor edits, keep
+the student and check the affected passages in context, including any
+changed page breaks. A complete reading plus these checks can establish
+acceptance. Carry the [student review rule](clean-7/harness/STUDENT.md#choose-the-scope-of-the-reading)
+into later drafts. It overrides the upstream writing harness on when
+to restart a student review.
