@@ -1,0 +1,77 @@
+--- a/main.tex
++++ b/main.tex
+@@ -50,16 +50,18 @@
+ alternating, possibly empty blocks of quantifiers starting
+ with the existential type. We decide separation for every \(j\).
+ 
+-The words before, between and after quantified positions can be
++Quantifiers range over positions. Even in a nonempty word,
++the factors before, between and after chosen positions can be
+ empty. We therefore work with language classes over all words.
+ Level zero consists of the empty language and the set of all words. At level \(i>0\)
+ we take finite unions of products \(L_0a_1L_1\cdots a_kL_k\),
+-with \(k\geq 0\), where the \(a_i\) are letters and the \(L_i\) are complements
++with \(k\geq 0\), where the \(a_r\) are letters and the \(L_r\) are complements
+ of languages at level \(i-1\). Restricted to nonempty words,
+ level \(j\) gives exactly the languages defined by
+ \(\Sigma_j[<]\) sentences.
+ 
+-Fix a morphism into a finite monoid recognizing both inputs.
++Fix a morphism into a finite monoid recognizing both inputs,
++so that membership in each language depends only on a word's image.
+ Say that \(v\) lies above \(u\) at a level if every language
+ at that level containing \(u\) also contains \(v\).
+ At level \(j\) separation fails exactly when a word with an image from the second
+@@ -361,7 +363,7 @@
+ \subsection{From words to a finite computation}
+ 
+ \mypar[]{How many rounds are needed?}
+-Let \(P_0(u)=\{\{\hat\mu(u)\}\}\).
++At \(u\) start with \(P_0(u)=\{\{\hat\mu(u)\}\}\).
+ To obtain \(P_{n+1}\), keep \(P_n\), make all insertions
+ allowed by \(P_n\) and close under products and limits.
+ We call this one \emph{round}. The number of elements in a set
+@@ -376,11 +378,14 @@
+ insertion supplies all these images together. We first show that
+ a failure to obtain a set by the last round would still be
+ visible under a suitable finite morphism. We then use Simon's
+-factorization forest theorem for this morphism. When arbitrarily many factors have the same idempotent
+-image, we account for all the factors between two short products
+-in one round. Indeed, multiplying the sets obtained by separate
+-insertions at the same idempotent word allows several choices
+-of middle value in that round (\Cref{lem:combine-values,sec:forest}).
++factorization forest theorem for this morphism. The difficult case is a
++product of arbitrarily many factors with the same idempotent
++image. In a sufficiently long product, two short disjoint
++blocks of factors give the same idempotent set when we multiply
++the sets obtained at their factors. In one round we can then account for the entire
++product between the blocks. Indeed, multiplying the sets obtained
++by separate insertions at the same idempotent word allows several
++middle values in that round (\Cref{lem:combine-values,sec:forest}).
+ 
+ \mypar[]{How do we compute which pairs occur?}
+ At level \(i\), consider inserting \(m\) into
+@@ -963,8 +968,9 @@
+ \(\{F\mid (l,F)\in Q(u)\}\) for each \(l\in[B](u)\).
+ \end{theorem}
+ 
+-Why allow \(G\) to contain extra values? We will work in
+-larger relations where soundness need no longer hold. Only
++Why ask first for a set containing \(D(u)\)? Even when \(Q\)
++is sound, enlarging \(Q\) to work with a finite morphism may
++introduce extra values. Only
+ when we return to \(Q\) will we use soundness to get equality.
+ 
+ We first show that we can enlarge \(Q\) to a clopen submonoid,
+@@ -1733,8 +1739,9 @@
+ 
+ \begin{example}\label{ex:output}
+ What does the computation give for the image \(0\) of \Cref{ex:aba}?
+-At level one the comparison in \eqref{eq:comparison} always holds
+-for any two words. Starting at \(\eps\) with \(\{1\}\), we may
++At level one the inequality in \eqref{eq:comparison} always holds
++for any two words. The set \(\{1\}\) occurs at \(\eps\),
++and the two letters have images \(a,b\). Thus we may
+ insert each of \(a,b\). Simultaneous insertion gives
+ \(\{1\}[\{a,b\}]=M\) there. Multiplying with the starting
+ singletons for the letters of \(aa\), we obtain at \(aa\)

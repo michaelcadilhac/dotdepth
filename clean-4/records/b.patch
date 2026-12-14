@@ -1,0 +1,219 @@
+--- a/main.tex
++++ b/main.tex
+@@ -50,23 +50,34 @@
+ alternating, possibly empty blocks of quantifiers starting
+ with the existential type. We decide separation for every \(j\).
+ 
+-Fix a morphism into a finite monoid recognizing both languages.
+-Say that a word lies above another if it belongs to every language
+-at the requested level containing the other. Separation fails
+-exactly when a word with an image from the second language lies
+-above one with an image from the first. For this equivalence we
+-allow profinite words, i.e., limits of sequences whose images under
+-each finite monoid morphism are ultimately constant.
++The words before, between and after quantified positions can be
++empty. We therefore work with language classes over all words.
++Level zero consists of the empty language and the set of all words. At level \(i>0\)
++we take finite unions of products \(L_0a_1L_1\cdots a_kL_k\),
++with \(k\geq 0\), where the \(a_i\) are letters and the \(L_i\) are complements
++of languages at level \(i-1\). Restricted to nonempty words,
++level \(j\) gives exactly the languages defined by
++\(\Sigma_j[<]\) sentences.
++
++Fix a morphism into a finite monoid recognizing both inputs.
++Say that \(v\) lies above \(u\) at a level if every language
++at that level containing \(u\) also contains \(v\).
++At level \(j\) separation fails exactly when a word with an image from the second
++language lies above one with an image from the first. For this
++equivalence we allow profinite words, i.e., limits of sequences
++whose images under each finite monoid morphism are ultimately constant.
+ 
+ We compute which sets of images can occur above a common first
+-word of given image. At each word, start with its own image as a
+-singleton. We multiply sets when concatenating words and pass to
+-limits of words carrying the same set. At a word \(h\) with \(hh=h\), we may
+-also insert a word \(z\) between copies of \(h\) if \(h\) lies
+-above \(z\) at the preceding level. We prove that the greatest set so obtained at a
+-word consists of all images above it. A bound on the number of
+-successive insertions and a reversal of the inequality at each
+-alternation give a terminating recursion on finite monoids.
++word of given image. At each word start with its own image as a
++singleton. Multiply sets when concatenating words and pass to
++limits of sequences of words carrying the same set. At a word \(h\) with \(h^2=h\) carrying a set
++\(F\) with \(F^2=F\), enlarge \(F\) to all products
++\(f_0 m f_1\cdots m f_k\) with \(k\geq 0\) and each \(f_i\in F\)
++if \(m\) is the image of a word \(z\) such that \(h\) lies above \(z\)
++at the preceding level. We prove that the greatest set obtained at a word consists
++of all images above it. A bound on the number of rounds of insertion
++and the reversal of the inequality at each alternation give
++a terminating recursion on finite monoids.
+ \end{abstract}
+ 
+ \clearpage
+@@ -150,7 +161,7 @@
+  \Sigma_i[<]=\pol(\Pi_{i-1}[<]),\qquad \Pi_i[<]=\Co\Sigma_i[<] .
+ \end{equation}
+ Restricting \(\Sigma_i[<]\) to \(A^+\) gives exactly the languages
+-defined by one \(\Sigma_i[<]\) sentence~\cite{perrin-pin86,piwe97}.
++defined by one \(\Sigma_i[<]\) sentence~\cite{perrin-pin86}.
+ Thus for \(X,Y\subseteq A^+\) we can seek a separator on \(A^*\).
+ We use the assumption that words are nonempty when passing
+ to prenex form in \Cref{sec:logic}.
+@@ -349,7 +360,7 @@
+ 
+ \subsection{From words to a finite computation}
+ 
+-\mypar{How many insertions are needed?}
++\mypar[]{How many rounds are needed?}
+ Let \(P_0(u)=\{\{\hat\mu(u)\}\}\).
+ To obtain \(P_{n+1}\), keep \(P_n\), make all insertions
+ allowed by \(P_n\) and close under products and limits.
+@@ -359,23 +370,23 @@
+ increases under multiplication and drops at every strict enlargement
+ by insertion. This gives a uniform bound on the number of rounds.
+ 
+-\mypar{Why do the rules suffice?}
++\mypar[]{Why do the rules suffice?}
+ At a limit \(u\) new images may occur above \(u\) that occurred
+ above none of the words tending to it. We have to prove that
+ insertion supplies all these images together. We first show that
+ a failure to obtain a set by the last round would still be
+ visible under a suitable finite morphism. We then use Simon's
+-factorization forest theorem for this morphism. Where a word
+-has arbitrarily many factors of the same idempotent image,
+-one insertion with several possible middle values will account
+-for all the factors between two short products
+-(\Cref{sec:forest}).
++factorization forest theorem for this morphism. When arbitrarily many factors have the same idempotent
++image, we account for all the factors between two short products
++in one round. Indeed, multiplying the sets obtained by separate
++insertions at the same idempotent word allows several choices
++of middle value in that round (\Cref{lem:combine-values,sec:forest}).
+ 
+-\mypar{How do we compute which pairs occur?}
++\mypar[]{How do we compute which pairs occur?}
+ At level \(i\), consider inserting \(m\) into
+ an idempotent set \(F\) at a word of idempotent image \(s\).
+-By a word carrying \(F\) after \(n\) rounds we mean a word \(u\) with \(F\in P_n(u)\). We seek a word \(h\) of image \(s\) already carrying \(F\)
+-after a prescribed number of rounds, and a
++After \(n\) rounds we seek a word \(h\) of image \(s\)
++carrying \(F\), i.e., with \(F\in P_n(h)\), and a
+ middle word \(z\) of image \(m\) with \(h\leq_{\Pi_{i-1}[<]}z\),
+ where \(\Pi_{i-1}[<]\) is the class used to form the marked products
+ at level \(i\). We only need the enlargement at \emph{some}
+@@ -640,7 +651,7 @@
+ Kl\'ima and Kunc~\cite[Thm.~3.1 and Cor.~3.2]{almeidaKK18}.
+ 
+ \begin{lemma}\label{lem:cuts}
+-Let \(\cW=\pol(\cV)\). If \(u_1u_2\leq_{\cW}v\), then
++Let \(\cW=\pol(\cV)\) for a quotienting lattice \(\cV\). If \(u_1u_2\leq_{\cW}v\), then
+ \(v=v_1v_2\) with \(u_i\leq_{\cW}v_i\) for \(i=1,2\).
+ \end{lemma}
+ \begin{proof}
+@@ -915,7 +926,7 @@
+ so replacing all but one of them by \(F\) shows that \(G\)
+ contains the remaining one by \eqref{eq:absorb}. The other
+ inclusion follows from \(F[J]^2=F[J]\).
+-Thus \(G^n\) contains \(F(JF)^k\) for \(0\leq k\leq n\), by
++Thus for \(n>0\), \(G^n\) contains \(F(JF)^k\) for \(0\leq k\leq n\), by
+ \(F^2=F\). As \(H\) is finite, \(G^n=F[J]\) for all sufficiently
+ large \(n\). Take this power at \(h\), where \(h^n=h\) and \(l^n=l\) for \(n>0\).
+ \end{proof}
+@@ -952,6 +963,10 @@
+ \(\{F\mid (l,F)\in Q(u)\}\) for each \(l\in[B](u)\).
+ \end{theorem}
+ 
++Why allow \(G\) to contain extra values? We will work in
++larger relations where soundness need no longer hold. Only
++when we return to \(Q\) will we use soundness to get equality.
++
+ We first show that we can enlarge \(Q\) to a clopen submonoid,
+ preserving stability and excluding any prescribed point outside \(Q\).
+ This will allow us to work with a finite morphism while still
+@@ -1161,7 +1176,7 @@
+ In either case the suffix has no interval of length at most
+ \(r\) with product \(F\). Thus there are at most \(|E|\)
+ steps, each using at most \(2r\) sets from the preceding list
+-and at most one insertion. Multiply the sets kept in order,
++and at most one simultaneous insertion. Multiply the sets kept in order,
+ including the fewer than \(r\) children left at the end.
+ Only finitely many compact sets with their data can result.
+ This completes the induction.
+@@ -1700,6 +1715,8 @@
+ 
+ \section{Separation and quantifier alternation}\label{sec:logic}
+ 
++\subsection{Computing the pairs with a common first witness}
++
+ \begin{proof}[Proof of \Cref{thm:main}]
+ Given \(\mu\colon A^*\to M\) and the level \(j>0\), start with
+ \(w\mapsto(\mu(w),\{\mu(w)\})\) and make \(b=2^{|M|}-1\)
+@@ -1731,16 +1748,19 @@
+ first word must be a scattered subword of its unique preimage.
+ Among such subwords only \(aa\) and \(bb\) have image \(0\).
+ The last step therefore outputs the subsets of the two sets
+-separately.
++separately. In particular the pair \((0,\{aba,bab\})\)
++is absent, as required.
+ \end{example}
+ 
+ \subsection{Quantifier alternation on words}
+ 
+ We return to the logical question of \Cref{thm:logic}.
+ The following correspondence translates a separator in the
+-hierarchy \eqref{eq:hierarchy} into a sentence.
++hierarchy \eqref{eq:hierarchy} into a sentence. See
++Pin~\cite[Thm.~4.1(3)]{pin17} for the half-level formulation.
++We give the proof with our convention for the empty word.
+ 
+-\begin{proposition}[{\cite{perrin-pin86,piwe97}}]\label{prop:logic}
++\begin{proposition}\label{prop:logic}
+ For \(i>0\), a language \(L\subseteq A^+\) is defined by one
+ \(\Sigma_i[<]\) sentence if and only if \(L=K\cap A^+\)
+ for some \(K\in\Sigma_i[<]\) over \(A^*\).
+@@ -1823,7 +1843,7 @@
+ sentences until one separates \(X\) from \(Y\). Each check is
+ effective. Encode variable assignments by one marked position
+ per variable on separate tracks. Atomic formulas are regular
+-conditions, Boolean operations act on automata and existential
++conditions, Boolean operations act on automata within the valid assignments and existential
+ quantification projects away a track, with universal quantification
+ obtained by duality. Thus inclusion of \(X\) and disjointness
+ from \(Y\) can both be checked by finite automata.
+@@ -1901,7 +1921,9 @@
+ 
+ Thus at level \(i\) we use \(\cP_i\) in place of \(\Sigma_i[<]\)
+ and \(\cV_i\) in place of \(\Pi_{i-1}[<]\) in the rounds.
+-\Cref{lem:jump} tells us what to check when reversing the order.
++At level two, omitting \(h\leq_{\cC}z\) can authorize an
++insertion contradicted by a separator in \(\cC\)
++(\Cref{ex:jump}).
+ 
+ \subsection{The hypotheses and the result}
+ 
+@@ -2019,7 +2041,9 @@
+ To check the finite comparison in \eqref{eq:identity}, we
+ keep the image under \(\delta\) throughout. In every starting
+ morphism, including those of second arguments, reserve one
+-coordinate for \(\delta\), outside any set. Rounds never change
++coordinate for \(\delta\) outside any set. More precisely the
++value monoid has a projection onto \(\im\delta\) giving \(\delta\)
++on the starting morphism. Insertions never change
+ this coordinate. Thus for a value \(t\) at \(h\) its reserved
+ coordinate, written \(\delta_t\), is \(\hat\delta(h)\), by products
+ and limits. In \Cref{prop:rewrite} the starting morphism for the
+@@ -2098,10 +2122,10 @@
+ \subsection{From generators to regular languages}
+ 
+ \begin{proof}[Proof of \Cref{thm:trace}]
+-The recursion terminates by \Cref{lem:termination}. The reserved
+-coordinate changes no list of rounds, and the comparison at
+-higher levels adds only rounds of index \(i-1\) to the second
+-argument, with the prefix as their second argument. We can thus
++The recursion terminates by \Cref{lem:termination}. Recording
++\(\delta\) introduces no new kind of recursive call. At level
++\(i>1\) we still add only rounds of index \(i-1\) to the
++second argument, each with the prefix as its second argument. We can thus
+ reason by induction on the call tree.
+ 
+ Use an automaton with the elements of the value monoid \(L\)
