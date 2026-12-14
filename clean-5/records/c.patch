@@ -1,0 +1,169 @@
+--- a/main.tex
++++ b/main.tex
+@@ -88,10 +88,12 @@
+ of all images above it. We bound the number of rounds needed, making all
+ available insertions in parallel and closing under products
+ and limits in each round.
+-To decide which enlargements occur at a given idempotent image, we ask
++For a proposed insertion at an idempotent image \(s\), we ask
+ one level lower whether some word of image \(m\) has above it
+-a word with that idempotent image carrying \(F\). This reversal leads
+-to a terminating recursion on finite monoids.
++a word of image \(s\) carrying \(F\). We adjoin the pairs of
++images and enlarged sets supplied by positive answers and close
++under products. This reversal leads to a terminating recursion
++on finite monoids.
+ \end{abstract}
+ 
+ \clearpage
+@@ -397,7 +399,8 @@
+ For finite words it suffices to obtain the full supports of
+ \(\eps\) and the letters. Indeed \(D(uv)=D(u)D(v)\) by
+ \eqref{eq:multiply}. At \(\eps\) we can insert every image
+-in \(D(\eps)\) into \(\{1\}\) and multiply the results.
++in \(D(\eps)\) into \(\{1\}\) and take a sufficiently high
++power of the product of the results (\Cref{lem:combine-values}).
+ For a letter \(a\), we shall see in \Cref{lem:letter-support}
+ that \(D(a)=D(\eps)\{\mu(a)\}D(\eps)\).
+ 
+@@ -432,9 +435,10 @@
+ between them, a bound on the full support is \(F\cup FD(h)F\), where \(F^2=F\) accounts for
+ adjacent blocks.
+ Each image in \(D(h)\) comes from a word above \(h\) in \(\cW\),
+-hence also in \(\cV\subseteq\cW\). Thus we can insert all
+-these images into \(F\) at \(h\) in one round by multiplying
+-the results of separate insertions (\Cref{lem:combine-values}).
++hence also in \(\cV\subseteq\cW\). Multiplying the results
++of the separate insertions into \(F\) at \(h\) gives, in one
++round, a member of the enlarged family containing
++\(F\cup FD(h)F\) (\Cref{lem:combine-values}).
+ 
+ In \Cref{sec:forest} we use this insertion to replace arbitrarily
+ many intervening factors by a single preimage. Thus each finite
+@@ -499,9 +503,9 @@
+ \ifdefined\logiconly\else
+ More generally, take as base a quotienting Boolean algebra
+ of languages recognized by finite groups. To decide separation
+-at every positive half-level, it suffices to decide separation
+-of \(\{\eps\}\) from a regular language in the base
+-(\Cref{thm:base}).
++at every positive half-level, it suffices to decide, given
++any regular language \(Y\), whether a language in the base
++contains \(\eps\) and misses \(Y\) (\Cref{thm:base}).
+ \fi
+ 
+ \section{Preliminaries}\label{sec:prelims}
+@@ -831,7 +835,7 @@
+ that occur at some word \(u\) with \(F\in P_n(u)\) after
+ \(n\) rounds at level \(i\). We can multiply these pairs
+ directly, and limits add no new pair since the monoid is
+-finite. Which insertions will the next round allow?
++finite. Which pairs should we adjoin for the next round?
+ 
+ Fix \(s^2=s\) in \(M\), \(F^2=F\subseteq M\) and \(m\in M\).
+ To insert \(m\) into \(F\) at a word of image \(s\), we ask
+@@ -881,8 +885,8 @@
+ 
+ \subsection{What must be kept at the same word?}
+ 
+-For a finite monoid \(L\) we consider relations
+-\(R\subseteq\hat{A^*}\times L\) with closed graph. Write
++By a \emph{relation with values in} a finite monoid \(L\) we
++mean a closed subset \(R\subseteq\hat{A^*}\times L\). Write
+ \mbox{\(R(u)=\{l\mid (u,l)\in R\}\)} and \(R[U]=\bigcup_{u\in U}R(u)\).
+ Closedness means that a value available along a converging
+ sequence of words is also available at the limit.
+@@ -899,7 +903,7 @@
+ pairs in \(B\), including \((\eps,1)\), and then their limits.
+ Indeed the closure of a submonoid is a submonoid by continuity.
+ 
+-For a relation \(S\) on a finite monoid \(H\), the set of values
++For a relation \(S\) with values in a finite monoid \(H\), the set of values
+ of \(S\) above \(u\) in \(\cW=\pol(\cV)\) is its \emph{full support}
+ \[
+                       \suppW(u)=\bigcup_{u\leq_{\cW}v}S(v).
+@@ -941,8 +945,8 @@
+ obtain the whole support at once.
+ 
+ \begin{definition}\label{def:collect}
+-Let \(R,S\) be relations on \(L,H\), respectively, with \(S\)
+-satisfying \eqref{eq:cuts}. A relation \(C\) on \(L\times 2^H\)
++Let \(R,S\) be relations with values in \(L,H\), respectively, with \(S\)
++satisfying \eqref{eq:cuts}. A relation \(C\) with values in \(L\times 2^H\)
+ \emph{collects \(S\) above \(R\)} in \(\cW\) if at each word \(u\)
+ \begin{equation}\label{eq:collect}
+  \{(l,\suppW(u))\mid l\in R(u)\}
+@@ -974,7 +978,7 @@
+ 
+ \subsection{One round of insertions}
+ 
+-Let \(Q\) be a relation on \(L\times 2^H\). To enlarge one
++Let \(Q\) be a relation with values in \(L\times 2^H\). To enlarge one
+ set coordinate write \(t=(l,F)\), grouping all other coordinates
+ in \(l\). The coordinate is \emph{sound} for \(S,\cW\) if
+ \(F\subseteq\suppW(u)\) whenever \(t\in Q(u)\).
+@@ -1043,12 +1047,12 @@
+ 
+ How can we obtain the full support at a limit of products,
+ as in \Cref{ex:cyclic}?
+-Let \(L,H\) be finite monoids, \(S\) a relation on \(H\) satisfying
++Let \(L,H\) be finite monoids, \(S\) a relation with values in \(H\) satisfying
+ \eqref{eq:cuts}, and \(\cW=\pol(\cV)\) for a quotienting lattice
+ \(\cV\). Write \(E=2^H\) for the monoid of subsets of \(H\) and
+ \(D(u)=\suppW(u)\) for the full support of \(u\).
+ We use the round \(\Phi(Q,S)\) on the set coordinate of a relation
+-\(Q\) on \(L\times E\). We identify relations with their graphs.
++\(Q\) with values in \(L\times E\).
+ 
+ In \eqref{eq:collect} take \(R=[B]\). For a morphism we can
+ take as generators its pairs at the letters and \(\eps\).
+@@ -1303,7 +1307,7 @@
+ \mypar{Factorization forests}
+ We use Simon's factorization forest theorem~\cite{simon90}
+ with the height bound of Kufleitner~\cite[Sec.~2]{KufleitnerForest}.
+-Every nonempty sequence in a finite monoid \(T\) is the
++Every nonempty finite sequence in a finite monoid \(T\) is the
+ sequence of leaves, in order, of a tree of height at most
+ \(3|T|\), with leaves at height zero. Each internal node has
+ at least two children. If it has at least three, the products
+@@ -1347,7 +1351,8 @@
+ Multiplying along the first interval gives
+ \((l,F)\) at a word of \(P_e\), hence in \(Q(v_e)\).
+ Each \(m\in D(v_e)\) occurs in \(S\) at a word above \(v_e\)
+-in \(\cW=\pol(\cV)\), hence also above it in \(\cV\).
++in the polynomial closure \(\cW=\pol(\cV)\), hence also
++above it in the underlying lattice \(\cV\).
+ Since \(v_e\) is idempotent, stability and \Cref{lem:combine-values}
+ give \((l,F[D(v_e)])\in Q(v_e)\), hence throughout \(P_e\).
+ For a word \(w_1 y w_2\) in the resulting product, with \(y\in P_e\)
+@@ -1547,14 +1552,14 @@
+ 
+ \begin{lemma}\label{lem:letter-support}
+ Let \(\cV\) be a quotienting lattice and \(\cW=\pol(\cV)\).
+-Let \(T\) on \(H\) satisfy \eqref{eq:cuts}. Write
++Let \(T\) with values in \(H\) satisfy \eqref{eq:cuts}. Write
+ \(I_0=D_{\cW}^T(\eps)\) for the full support of the empty word.
+ For every letter \(a\),
+ \[
+                   D_{\cW}^T(a)= I_0 T(a) I_0.
+ \]
+ For any finite monoid \(L\), if \((1,\{1\})\) is available
+-at \(\eps\) in a relation on \(L\times 2^H\), a round on the
++at \(\eps\) in a relation with values in \(L\times 2^H\), a round on the
+ set coordinate with second argument \(T\) gives \((1,I_0)\) there.
+ \end{lemma}
+ \begin{proof}
+@@ -2447,9 +2452,10 @@
+ a prescribed image, we reversed the comparison at successive levels. For the bases of \Cref{thm:extended}, we
+ also used separation of the empty word in \(\cG\) and a finite
+ description of the preorder on words agreeing with \(\eps\) on
+-\(\cG\). Can we use separation in \(\cC\) alone? More generally,
+-does polynomial closure preserve decidability of separation
+-for quotienting lattices?
++\(\cG\). Does decidable separation in the base \(\cC\) alone
++suffice for decidable separation at every positive half-level
++over \(\cC\)? For a single step, does polynomial closure preserve
++decidability of separation for quotienting lattices?
+ 
+ \printbibliography
+ \end{document}

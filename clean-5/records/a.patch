@@ -1,0 +1,713 @@
+--- a/main.tex
++++ b/main.tex
+@@ -402,15 +402,18 @@
+ these finitely many supersets at \(u\), so that the enlarged
+ families depend only on the image under one finite morphism.
+ 
+-For this finite morphism, Simon's factorization forest theorem
+-gives a decomposition of each finite word into products in a
+-tree of bounded height. At a node with more than two factors,
+-all factors have the same idempotent image. Within this preimage
+-the enlarged family is constant. By recording enough information
+-in the morphism we can choose an idempotent word \(h\) with
+-this same family and with \(D(h)\) containing the support of
+-every word of the preimage.
+-
++Why does this help? We can now vary a word within a preimage
++without changing its enlarged family. By recording a little more
++information we can also control the full supports. For each
++idempotent image under the finer morphism we find one idempotent
++word \(h\) with the same enlarged family as the words of the
++preimage and with \(D(h)\) containing all their full supports.
++Only the original image of \(h\) needs to agree with theirs.
++
++For the finer morphism, Simon's factorization forest theorem
++decomposes each finite word into products in a tree of bounded
++height. At a node with more than two factors, all factors have
++the same idempotent image.
+ At each factor we seek a set in the enlarged family containing
+ its full support. Among sufficiently many factors we can find
+ two short disjoint blocks for which the products of these sets
+@@ -426,11 +429,12 @@
+ these images into \(F\) at \(h\) in one round by multiplying
+ the results of separate insertions (\Cref{lem:combine-values}).
+ 
+-In \Cref{sec:forest} we thereby cover the finite words by finitely
+-many sets closed under limits. On each, a single member of the
+-enlarged family contains the full support at every word.
+-Their union is closed, so it contains every limit of finite
+-words, including \(u\), a contradiction.
++In \Cref{sec:forest} we use this insertion to replace arbitrarily
++many intervening factors by a single preimage. Thus each finite
++word belongs to a product of boundedly many preimages on which
++one member of the enlarged family contains all the full supports.
++Only finitely many such products occur, and each is closed under
++limits. One of them must therefore contain \(u\), a contradiction.
+ 
+ \mypar[]{How do we compute which pairs occur?}
+ At level \(i\), consider inserting \(m\) into
+@@ -605,45 +609,51 @@
+ collection of coordinate values at \(u\) by a single preimage
+ \(\hat\mu^{-1}(\hat\mu(u))\).
+ 
+-Here are the elementary topological facts behind our arguments.
+-A set is open if each point lies in such a preimage contained in the set,
+-closed if its complement is open, and clopen if both hold.
+-The closure of a set consists of all limits of sequences from it,
+-as one sees by prescribing successively more coordinates. In particular
+-\(A^*\) is dense in \(\hat{A^*}\). Every sequence has a convergent subsequence.
++\mypar{Limits and finite images}
++A set is \emph{closed} if it contains the limits of its convergent
++sequences. Its closure consists of all limits of sequences from it.
++Indeed, if a sequence of such limits converges to \(u\), replace its
++\(n\)th term by a member of the set agreeing with it on the first
++\(n\) coordinates. The resulting sequence still converges to \(u\).
++In particular \(A^*\) is dense in \(\hat{A^*}\).
++
++A set is \emph{compact} if every sequence in it has a subsequence
++converging to a point of the set. The monoid \(\hat{A^*}\) is compact.
+ Indeed one can successively restrict to infinite subsequences constant
+ on the first, second, and subsequent coordinates, then take the diagonal.
+-The limit still satisfies the finite realizability condition. This
+-also works in finite products of \(\hat{A^*}\) and finite discrete spaces.
+-
+-We shall use \emph{compactness} in two ways. First, a closed subset
+-of any of these spaces has a finite subcover from any open cover.
+-Otherwise, refining by the first \(n\) coordinates in turn, we could
+-choose nested preimages whose intersections with the closed set admit no
+-finite subcover. Choose a point of the closed set in each
+-preimage. These points converge since each coordinate is
+-ultimately constant. Their limit belongs to the closed set, so
+-some member of the cover contains the limit and hence one
+-of the nested preimages, a contradiction. Second,
+-continuous images of closed subsets in these spaces are compact and
+-closed. For closedness, if \(f(x_n)\) converges, take a subsequence
+-of \((x_n)\) converging in the closed set and apply continuity.
+-
+-The closure of a regular language \(L=\mu^{-1}(F)\) in \(\hat{A^*}\) is
+-\(\hat\mu^{-1}(F)\), by density. Thus it is clopen. Conversely a clopen
+-set is a finite union of such preimages by compactness. We identify a regular
+-language with its clopen extension whenever we consider profinite
+-words. For any finite morphism \(\mu\), the extension of \(L\)
+-has the same image as \(L\) itself, since each preimage under
+-\(\hat\mu\) is open. Passing to the extension also preserves
+-Boolean operations and products. Indeed the
+-product of two closures is closed by compactness, and each of its
+-points is a limit of products of finite words from the two languages.
+-In particular products of clopen sets are clopen. Finite words
+-are isolated, and every factorization of one into profinite words is an
+-ordinary word factorization. To see this, approximate the factors by
+-words. Their product is eventually the prescribed finite word, which
+-has only finitely many factorizations of the given length.
++The limit still satisfies the finite realizability condition.
++This also works in finite products of \(\hat{A^*}\) and finite monoids,
++where convergence in a finite monoid means eventual constancy.
++In these spaces the compact sets are exactly the closed sets.
++Continuous images of compact sets are compact, by taking a
++convergent subsequence before applying the map.
++
++A subset of any of these monoids is \emph{recognizable} if it is
++the preimage of a subset of a finite monoid under a continuous
++morphism. On \(\hat{A^*}\) every such morphism is the extension of
++its restriction to \(A^*\), by density. Membership in a recognizable
++set along a convergent sequence therefore eventually agrees with
++membership of the limit. In particular recognizable sets are closed.
++They are closed under Boolean operations by joining morphisms.
++
++The closure of a regular language \(L=\mu^{-1}(F)\) is
++\(\hat\mu^{-1}(F)\). Indeed, any sequence of finite words
++converging to a point of this preimage is eventually in \(L\).
++We identify a regular language with its closure whenever we
++consider profinite words. Thus for any finite morphism \(\alpha\),
++the image of this closure under \(\hat\alpha\) is \(\alpha(L)\).
++Passing to closures preserves Boolean operations and products.
++For products, the product of two closures is closed by compactness,
++and each of its points is a limit of products from the two languages.
++Since regular languages are closed under concatenation, products
++of recognizable subsets of \(\hat{A^*}\) are recognizable.
++
++A sequence converging to a finite word is eventually that word,
++since singletons of finite words are recognizable. Thus every
++factorization of a finite word into profinite words is an ordinary
++word factorization. Approximate the factors by finite words. Their
++product is eventually the prescribed word, which has only finitely
++many factorizations of the given length.
+ 
+ To apply insertion we need idempotent words. In a finite
+ monoid the powers of an element are eventually periodic.
+@@ -659,11 +669,20 @@
+  \quad\Longleftrightarrow\quad
+  (\forall L\in\cV)\,[u\in L\ \Rightarrow\ v\in L].
+ \]
+-This preorder is closed, since a language violating the implication
+-continues to do so in a neighborhood of \((u,v)\). It is compatible
++The preorder is closed. A language violating the implication at
++a limit of pairs also violates it eventually along the sequence.
++The preorder is compatible
+ with multiplication by finite words on either side by quotient
+ closure, hence by profinite words by density and closedness.
+ 
++To pass from separating words to separating sets we use the
++following consequence of compactness. A countable cover of a
++compact set by recognizable sets has a finite subcover. Otherwise
++take a point missing the first \(n\) sets for each \(n\), and pass
++to a convergent subsequence. The limit belongs to one of the sets,
++so the subsequence is eventually in it, a contradiction.
++This applies to regular languages, of which there are only countably many.
++
+ \begin{lemma}[Compact separation]\label{lem:compact}
+ For compact \(X,Y\subseteq \hat{A^*}\), there is an \(L\in\cV\) containing
+ \(X\) and disjoint from \(Y\) if and only if there are no
+@@ -712,7 +731,9 @@
+ the languages on each side and concatenate the two intersections. By
+ \Cref{lem:pol} the result belongs to \(\cW\), hence contains \(v\).
+ Compactness gives a factorization meeting all requirements, since otherwise
+-their open complements would have a finite subcover.
++the complements of the requirements would cover the set of
++factorizations. They are recognizable by reading a finite image
++of one factor, so finitely many would suffice.
+ \end{proof}
+ 
+ For the full support \(D(u)=\{\hat\mu(v)\mid u\leq_{\cW}v\}\)
+@@ -853,6 +874,13 @@
+ \mbox{\(R(u)=\{l\mid (u,l)\in R\}\)} and \(R[U]=\bigcup_{u\in U}R(u)\).
+ Closedness means that a value available along a converging
+ sequence of words is also available at the limit.
++Such a relation is recognizable precisely when \(R(u)\) depends
++only on \(\hat\alpha(u)\) for some finite morphism \(\alpha\).
++Indeed for a continuous morphism \(\rho\) recognizing the graph,
++\(\rho(u,l)=\rho(u,1)\rho(\eps,l)\), so take
++\(\hat\alpha(u)=\rho(u,1)\). Conversely
++one can recognize the graph by \((u,l)\mapsto(\hat\alpha(u),l)\).
++
+ To close a round under products and limits, write \([B]\)
+ for the least closed submonoid containing a given set \(B\)
+ of pairs. We obtain it by taking all finite products of
+@@ -1024,28 +1052,26 @@
+ \(\{F\mid (l,F)\in Q(u)\}\) for each \(l\in[B](u)\).
+ \end{theorem}
+ 
+-We first show that we can enlarge \(Q\) to a clopen submonoid,
+-preserving stability and excluding any prescribed point outside \(Q\).
+-This will allow us to work with a finite morphism while still
+-applying the insertion rule at words. The same argument bounds
+-the number of rounds needed to reach stability.
+-
+-\subsection{A bound on rounds and clopen approximations}
++To use factorization forests we would like \(Q(u)\) to depend
++only on a finite image of \(u\). We shall see that it suffices to
++prove the theorem for recognizable \(Q\). The same count of right
++products that bounds the number of rounds will let us preserve
++stability when passing to finite images.
++
++\subsection{A bound on the number of rounds}
++
++Throughout this section insertion acts on the set coordinate
++in \(L\times E\), with the relation \(S\) and the quotienting
++lattice \(\cV\) fixed. We write \emph{stable} for stable under
++this insertion.
+ 
+ \begin{lemma}\label{lem:bound}
+ Start with any closed submonoid \(Q_0\) of
+ \(\hat{A^*}\times L\times E\) and put \(Q_{i+1}=\Phi(Q_i,S)\).
+-For \(b=|E|-1=2^{|H|}-1\), the relation \(Q_b\) is the
+-intersection of all clopen submonoids containing \(Q_0\) and
+-stable under insertion. In particular \(Q_b\) is stable and is
+-the least closed submonoid containing \(Q_0\) with this property.
++For \(b=|E|-1=2^{|H|}-1\), the relation \(Q_b\) is the least
++closed stable submonoid containing \(Q_0\).
+ \end{lemma}
+ \begin{proof}
+-Every closed stable submonoid containing \(Q_0\) contains all the
+-\(Q_i\) by induction. We shall find inside any open neighborhood
+-of \(Q_b\) a clopen stable submonoid containing \(Q_0\).
+-
+-\mypar{Counting strict insertions}
+ The size of \(F\) can fall when we multiply by another set.
+ Instead count the distinct right products
+ \(FE=\{FY\mid Y\in E\}\), and put
+@@ -1060,133 +1086,173 @@
+ forcing \(G=F\). Since \(F\in FE\), every strict insertion
+ therefore gives \(d(G)>d(F)\).
+ 
+-\mypar{Approximating successive rounds}
+-For a closed submonoid \(C\) and an open neighborhood \(U\) of
+-\(C\), we can always find a clopen submonoid between them.
+-Indeed, cover \(C\) inside \(U\) by prescribing finitely many
+-word coordinates and the value in \(L\times E\) at each point.
+-Take a finite subcover and let \(\pi\) record all the coordinates
+-used, including the value. Then \(\pi\) is a morphism into a
+-finite monoid, and \(C\subseteq\pi^{-1}(\pi(C))\subseteq U\).
+-The middle set is a clopen submonoid.
+-
+-Choose such a clopen submonoid \(R_b\) around \(Q_b\) inside the
+-given neighborhood. Working backwards, we choose a clopen
+-submonoid \(R_i\) with \(Q_i\subseteq R_i\subseteq R_{i+1}\) so that
+-each insertion from \(R_i\) gives a value in \(R_{i+1}\)
+-at the same word. For the quotienting lattice \(\cV\) used
+-in the insertion rule, exclude all pairs \((h,t)\) satisfying
++We claim that \((u,l,F)\in Q_{i+1}\setminus Q_i\) implies
++\(d(F)\geq i+1\). It suffices to check the insertions giving
++triples outside \(Q_i\). Indeed a product outside \(Q_i\) has
++a factor outside it, and a sequence converging outside \(Q_i\)
++is eventually outside it with constant set coordinate.
++For \(i=0\) the claim follows from strict increase. For \(i>0\)
++the triple to which we apply insertion must be in
++\(Q_i\setminus Q_{i-1}\). Otherwise the very same middle word
++and value would already give the result in \(Q_i\). By induction
++the set coordinate starts with \(d\) at least \(i\), proving the claim.
++
++Thus \(Q_{b+1}=Q_b\). Every closed stable submonoid containing
++\(Q_0\) contains all the \(Q_i\) by induction.
++\end{proof}
++
++\subsection{Finite approximation}
++
++To insert at an idempotent word we need both the old value
++and a possible middle value there. Knowing that each is
++available somewhere in the same preimage need not suffice.
++We shall ask for agreement under a finer morphism, so as to
++obtain \emph{one} word of the original image meeting both
++requirements. Say that \(\beta\) \emph{refines} \(\alpha\) if
++the \(\alpha\)_image is determined by the \(\beta\)_image.
++
++\begin{lemma}\label{lem:refine}
++Given a finite morphism \(\alpha\) on \(A^*\) and finitely many
++closed subsets of \(\hat{A^*}\), there is a finite refinement
++\(\beta\colon A^*\to N\), onto \(N\), with the following property.
++For each \(x\in N\) there is a profinite word \(v_x\) belonging
++to every one of the closed sets meeting \(\hat\beta^{-1}(x)\)
++and satisfying
+ \[
+- \begin{gathered}
+- h^2=h,\qquad t^2=t,\qquad
+- \text{there exist }z\in\hat{A^*},\ m\in S(z)\text{ with}\\
+- h\leq_{\cV}z,\qquad t[\{m\}]\ne t,\qquad
+-                    (h,t[\{m\}])\notin R_{i+1}.
+- \end{gathered}
++        \hat\alpha(v_x)=\hat\alpha(w)
++                        \qquad(w\in\hat\beta^{-1}(x)).
+ \]
+-This set is compact. The preorder and the graph of \(S\)
+-are closed, the last condition is clopen, and we project
+-over \(z\) and the finite choice of \(m\).
+-No point of \(Q_i\) is excluded, since \(Q_{i+1}\subseteq R_{i+1}\).
+-We may therefore choose \(R_i\) inside the open set left in
+-\(R_{i+1}\).
+-
+-\mypar{Choosing the round from the set}
+-To make one submonoid stable under insertion, take each \(F\)
+-from the approximation at round \(d(F)\). Put
+-\[
+-             (l,F)\in R(u)
+-             \quad\Longleftrightarrow\quad
+-             (l,F)\in R_{d(F)}(u).
+-\]
+-This relation is clopen and \(Q_0\subseteq R\subseteq R_b\).
+-It contains the unit. Since \(d(FG)\) is at least both \(d(F)\)
+-and \(d(G)\), we can take the product of two members in the
+-submonoid \(R_{d(FG)}\). A strict insertion from \(F\) to \(G\)
+-gives a member of \(R_{d(F)+1}\subseteq R_{d(G)}\). Thus
+-\(R\) is a stable submonoid.
+-
+-This proves the intersection assertion, since we may take
+-the neighborhood to exclude any point outside \(Q_b\).
+-Intersections preserve stability, and the initial induction gives
+-leastness.
++\end{lemma}
++\begin{proof}
++Join \(\alpha\) to the first \(n\) morphisms in the enumeration
++of \Cref{sec:prof}. If this fails for every \(n\), choose for
++each \(n\) a preimage witnessing failure. Pass to a subsequence
++on which the \(\hat\alpha\)_image and the list of sets met are
++fixed. The list is nonempty since otherwise any word of the
++preimage would do.
++
++For each set on the list choose a word of that set in each
++preimage. Pass to a further subsequence on which all these
++sequences of words converge. They have the same limit since
++the words chosen at step \(n\) agree on the first \(n\)
++coordinates. This limit belongs to every set on the list by
++closedness and has the prescribed \(\hat\alpha\)_image, a
++contradiction.
++\end{proof}
++
++In particular a point outside a closed set can be separated
++from it by a finite morphism. Take \(\alpha\) trivial and use
++the closed set and the singleton consisting of the point.
++Can we still separate a point from a closed stable submonoid
++if we require the separating set itself to be a stable submonoid?
++
++\begin{lemma}[Finite approximation]\label{lem:approx}
++Every closed submonoid of \(\hat{A^*}\times L\times E\) stable
++under insertion is the intersection of the recognizable
++submonoids containing it that are stable under insertion.
++\end{lemma}
++\begin{proof}
++Let \(Q\) be such a closed stable submonoid. We will enlarge
++\(Q\) to a recognizable stable submonoid without changing its image under
++\((u,t)\mapsto(\hat\alpha(u),t)\) for any prescribed finite
++morphism \(\alpha\). This suffices. Given \(t\notin Q(u)\),
++choose \(\alpha\) separating \(u\) from the closed set of words
++carrying \(t\) in \(Q\). The enlargement will still exclude \((u,t)\).
++
++If we merely keep every value carried at a word of the same
++image, we may allow an insertion whose two premises hold at
++different words. To bring them together, consider the closed sets
++\[
++ \{u\mid t\in Q(u)\},\qquad
++ \{h\mid h^2=h,\ \exists z\in\hat{A^*}\quad
++             h\leq_{\cV}z,\ m\in S(z)\}
++ \qquad(t\in L\times E,\ m\in H).
++\]
++The second set is a compact projection since the preorder
++and the graph of \(S\) are closed.
++
++\mypar{One refinement per strict increase}
++Starting with \(\alpha_b=\alpha\), where \(b=|E|-1\) as in
++\Cref{lem:bound}, take \(\alpha_i\) to refine \(\alpha_{i+1}\)
++by \Cref{lem:refine} for all the sets above, working backwards
++to \(i=0\). Put
++\[
++ t\in R_i(u)\quad\Longleftrightarrow\quad
++ \exists v\in\hat{A^*}\qquad
++ \hat\alpha_i(v)=\hat\alpha_i(u),\quad t\in Q(v).
++\]
++Each \(R_i\) is a recognizable submonoid since it is the preimage
++of the image of \(Q\) under \((u,t)\mapsto(\hat\alpha_i(u),t)\).
++Refinement gives \(Q\subseteq R_0\subseteq\cdots\subseteq R_b\).
++
++Every insertion from \(R_i\) at \(h\) lands in \(R_{i+1}\)
++at \(h\) for \(i<b\). Indeed, let \(t=t^2\in R_i(h)\) and
++let \(m\) be permitted at the idempotent word \(h\) by
++\eqref{eq:insertion}. The preimage of \(\hat\alpha_i(h)\)
++meets both sets for \(t,m\). By \Cref{lem:refine} there is
++one idempotent word \(v\) with
++\(\hat\alpha_{i+1}(v)=\hat\alpha_{i+1}(h)\) carrying \(t\)
++in \(Q\) and permitting \(m\). Hence \(t[\{m\}]\in Q(v)\)
++by stability, giving \(t[\{m\}]\in R_{i+1}(h)\).
++
++\mypar{Which refinement to use for \(F\)}
++To obtain a single stable submonoid use the count
++\(d(F)=|E|-|FE|\) from the proof of \Cref{lem:bound}. Put
++\[
++        (l,F)\in R(u)\quad\Longleftrightarrow\quad
++        (l,F)\in R_{d(F)}(u).
++\]
++The finest morphism \(\alpha_0\) recognizes \(R\), and
++\(Q\subseteq R\subseteq R_b\), giving the required image under
++\((u,t)\mapsto(\hat\alpha(u),t)\).
++In particular \(R\) contains the unit. Since \(d(FG)\) is at
++least both \(d(F)\) and \(d(G)\), we can multiply two members
++in the submonoid \(R_{d(FG)}\). An insertion from \(F\) to
++\(G\) gives a member of \(R_{d(F)+1}\subseteq R_{d(G)}\).
++Thus \(R\) is a stable submonoid.
+ \end{proof}
+ 
+-\subsection{Covering products by finitely many compact sets}
++\subsection{Bounding supports on products of preimages}
+ 
+ \begin{proof}[Proof of \Cref{thm:parameter}]
+-Let \(B\) be the given compact set of generators.
+-Fix any clopen stable submonoid \(R\) containing the
+-closed stable submonoid \(Q\) of the theorem.
+-First we seek a bound containing the full support in \(R\).
+-For each old value \(l\in L\), we seek a finite cover of the
+-words \(u\) with \((u,l)\) a finite product of pairs in \(B\).
+-On each compact set \(K\) of the cover we want a single bound
+-\(F\) on the full supports \(D(w)\) of \(S\) such that
+-\[
+-         D(w)\subseteq F,\qquad (l,F)\in R(w)
+-                       \qquad\text{for every }w\in K .
+-\]
+-Finiteness and compactness will then give the same bounds
+-at limits of products.
+-
+-\mypar{A finite morphism}
+-For each idempotent word \(h\), choose a clopen neighborhood
+-\(U_h\) of \(h\) such that
+-\[
+-              R(w)=R(h),\qquad D(w)\subseteq D(h)
+-                       \qquad(w\in U_h).
+-\]
+-Indeed \(R\) is clopen. For each \(m\) in the value monoid
+-\(H\) of \(S\) with \(m\notin D(h)\),
+-we can exclude the closed set \(\{w\mid m\in D(w)\}\).
+-The set of idempotent words is
+-closed, so finitely many \(U_h\) cover it. Choose a morphism
+-\(\beta\colon A^*\to N\) onto a finite monoid recognizing
+-these neighborhoods and all the clopen sets
+-\(\{w\mid (l,F)\in R(w)\}\).
+-
+-Write \(P_x=\hat\beta^{-1}(x)\) for \(x\in N\).
+-For each \(e=e^2\in N\), the set \(P_e\) contains an idempotent
+-word, since \(w^\omega\in P_e\) for \(w\in P_e\).
+-Thus \(P_e\) meets some selected \(U_h\), and recognition
+-gives \(P_e\subseteq U_h\). Fix such an \(h\) for each \(e\).
+-We shall use insertion at \(h\) to bound a whole product
+-whose middle word may be anywhere in \(P_e\).
+-
+-\mypar{Multiplication and insertion}
+-Keep with each nonempty compact set \(K\) its common image \(x\), its value
+-\(l\) and its bound \(F\). Thus \(K\subseteq P_x\) and the
+-two requirements on \(F\) hold throughout \(K\). Multiplying
+-two compact sets multiplies their data \((x,l,F)\), by
+-continuity of multiplication, multiplicativity of \(D\) and
+-closure of \(R\) under products.
+-
+-Suppose two nonempty compact sets \(K,K'\) have the same data
+-\((e,l,F)\), with all three entries idempotent. Then
+-\(t=(l,F)\in R(h)\) for the word \(h\) fixed at \(e\).
+-Each \(m\in D(h)\) gives a word \(z\) above \(h\) in the
+-class \(\cW=\pol(\cV)\), i.e.,
+-\(h\leq_{\cW}z\) and \(m\in S(z)\). Since \(\cV\subseteq\cW\),
+-we have \(h\leq_{\cV}z\). By \Cref{lem:combine-values}
+-and stability, \(t[D(h)]\in R(h)\), hence also in \(R(w)\)
+-for every \(w\in P_e\). We may therefore use
+-\[
+-                KK'\ \cup\ K P_e K'
+-              \qquad\text{with data } (e,l,F[D(h)]) .
+-\]
+-Indeed this compact set lies in \(P_e\), and the full supports
+-on it are contained in \(FF\cup FD(h)F\subseteq F[D(h)]\).
+-The first term \(KK'\) allows the two factors to be adjacent.
+-
+-\mypar{The generators}
+-For \((u,l)\in B\), take \(x=\hat\beta(u)\) and \(F=D(u)\).
+-By hypothesis \((l,F)\in Q(u)\subseteq R(u)\), so
+-\((l,F)\in R(w)\) for every \(w\in P_x\).
+-As above, choose a clopen neighborhood \(K\) of \(u\) in
+-\(P_x\) with \(D(w)\subseteq F\) for every \(w\in K\).
+-The sets \(K\times\{l\}\) cover \(B\). By compactness a finite
+-list of these sets suffices.
++It suffices to prove the first assertion for recognizable \(Q\).
++Indeed fix a profinite word \(u\) and an old value \(l\in[B](u)\),
++where \(B\) is the compact set of generators. If the closed stable
++submonoid \(Q\) contained none of the triples \((u,l,G)\) with
++\(G\supseteq D(u)\), we could exclude all of them from one
++recognizable stable submonoid containing \(Q\). Apply
++\Cref{lem:approx} to each of the finitely many triples and
++intersect the resulting submonoids. The intersection still
++contains the full supports at the generators, so the first
++assertion would give a contradiction. Once proved for the
++original \(Q\), this assertion gives \(G=D(u)\) whenever the
++set coordinate is sound.
++
++\mypar{One word for a whole preimage}
++Let \(\alpha\) recognize \(Q\). To bound the full supports
++\(D(w)\) of \(S\) throughout a preimage, we seek a word
++carrying all the same values of \(Q\) and having all the
++images occurring above any word in the preimage. We shall
++use this word both at generators and for insertion. Apply
++\Cref{lem:refine} to \(\alpha\) and the closed sets
++\[
++ \{h\mid h^2=h\},\qquad
++ \{u\mid (u,l)\in B\}\ (l\in L),\qquad
++ \{u\mid m\in D(u)\}\ (m\in H).
++\]
++These are closed by continuity of multiplication, compactness
++of \(B\) and \Cref{lem:support}, respectively. For the resulting
++morphism \(\beta\colon A^*\to N\) write \(P_x=\hat\beta^{-1}(x)\).
++The word \(v_x\) of \Cref{lem:refine} satisfies
++\[
++       Q(w)=Q(v_x),\qquad D(w)\subseteq D(v_x)
++                       \qquad(w\in P_x).
++\]
++The equality uses only the common \(\hat\alpha\)_image.
++If \((u,l)\in B\) with \(u\in P_x\), then \((v_x,l)\in B\).
++If \(e=e^2\in N\), then \(v_e\) is idempotent since
++\(P_e\) contains an idempotent word, namely \(w^\omega\)
++for any \(w\in P_e\).
+ 
+ \mypar{Factorization forests}
+ We use Simon's factorization forest theorem~\cite{simon90}
+@@ -1198,68 +1264,89 @@
+ below its children are all the same idempotent.
+ 
+ Apply the theorem in \(N\times L\) to the pairs
+-\((\hat\beta(u),l)\) of a sequence of generators \((u,l)\).
+-At each height we keep a finite list of compact sets with
+-their data, common to all these trees. If the generators below
+-a node have product \((v,l)\), some set on the list must
+-contain \(v\) and have data \((\hat\beta(v),l,F)\) for some
+-\(F\). The list for the generators
+-starts the induction. Retain previous lists and use products
+-of two sets for binary nodes.
+-
+-At a node with more children, the children have a common
+-idempotent pair \((e,l)\). Choose sets covering them, with
+-bounds \(F_1,\ldots,F_n\) from the preceding list. The number
+-\(n\) is unbounded. To use insertion we seek two disjoint
+-intervals of children with the same idempotent product of
+-bounds. We can then cover everything between them at once,
+-since any nonempty block of intervening children still has
+-pair \((e,l)\).
+-
+-\mypar{Finding the intervals}
+-In the monoid \(E=2^H\) of bounds, put \(r=2^{3|E|}+1\). Every sequence of \(r\) bounds
+-has a nonempty interval with idempotent product. Indeed apply
+-the forest theorem in \(E\). A binary tree of the given height
+-has fewer than \(r\) leaves, so some node has at least three
+-children. The leaves below one of these children suffice.
++\((\hat\beta(u),l)\) of a sequence of generators \((u,l)\in B\).
++For a node whose generators have product \((v,l)\), we seek
++a product of preimages containing \(v\) and a single bound
++\(F\subseteq H\) such that
++\begin{equation}\label{eq:forest-bound}
++ D(w)\subseteq F,\qquad (l,F)\in Q(w)
++          \qquad\text{for every }w\in P_{x_1}\cdots P_{x_k}.
++\end{equation}
++We shall bound the length \(k\) in terms of the height and
++the finite monoids. This leaves only finitely many products
++of preimages to consider when we pass to limits.
++
++For a leaf \((u,l)\) with \(u\in P_x\), use \(P_x\) itself.
++Indeed \((v_x,l)\in B\), so \((l,D(v_x))\in Q(v_x)\) by
++hypothesis. Thus \(F=D(v_x)\) works throughout \(P_x\).
++For a binary node concatenate the two products of preimages
++and multiply the bounds. This preserves \eqref{eq:forest-bound}
++by multiplicativity of \(D\) and closure of \(Q\) under products.
++We keep the product of preimages since it may be strictly
++smaller than the preimage of the product. For instance, two
++odd lengths add to an even length but cannot give length zero.
++
++\mypar{Compressing a product by insertion}
++At a node with more children, they have a common idempotent
++pair \((e,l)\). Thus each nonempty interval of children has
++this same pair. Its product of preimages lies in \(P_e\).
++Suppose two disjoint intervals have the same idempotent
++product \(F\) of their bounds. We keep the products of
++preimages of the two intervals. If there are children between
++them, replace their entire product of preimages by \(P_e\).
++For adjacent intervals concatenate the two products directly.
++
++Why does one bound suffice throughout the resulting product?
++It lies in \(P_e\), so it suffices to obtain a suitable value
++in \(Q(v_e)\). Multiplying along the first interval gives
++\((l,F)\) at a word of \(P_e\), hence in \(Q(v_e)\).
++Each \(m\in D(v_e)\) occurs in \(S\) at a word above \(v_e\)
++in \(\cW=\pol(\cV)\), hence also above it in \(\cV\).
++Since \(v_e\) is idempotent, stability and \Cref{lem:combine-values}
++give \((l,F[D(v_e)])\in Q(v_e)\). This suffices since
++\(D(w)\subseteq D(v_e)\) on \(P_e\), so the full supports
++in the resulting product are contained in
++\[
++           FD(v_e)F\ \cup\ FF\ \subseteq\ F[D(v_e)].
++\]
++Here \(FF=F\) accounts for adjacent intervals.
++
++\mypar{Bounding the length}
++In the monoid \(E=2^H\) of bounds, put \(r=2^{3|E|}+1\).
++Every sequence of \(r\) bounds has a nonempty interval with
++idempotent product. Indeed apply the forest theorem in \(E\).
++A binary tree of the given height has fewer than \(r\) leaves,
++so some node has at least three children. The leaves below
++one of these children suffice.
+ 
+ While at least \(r\) children remain, find such an interval
+-among the first \(r\), with product \(F\). Keep the sets
+-preceding the interval and multiply the sets in the interval
+-to obtain \(K\). Look strictly after the interval for another
+-interval of at most \(r\) children with product \(F\).
+-If there is none, keep \(K\) and continue after it.
+-Otherwise take the rightmost such interval and form its
+-product \(K'\). Both \(K,K'\) have data \((e,l,F)\).
+-Use \(KK'\cup K P_e K'\) for the two intervals and all
+-children between them, and continue after the second interval.
++among the first \(r\), with product \(F\). Keep the children
++preceding the interval. Look strictly after the interval for
++another interval of at most \(r\) children with product \(F\).
++If there is none, keep the first interval and continue after it.
++Otherwise use the preceding insertion argument with the first
++interval and the rightmost such interval, then continue after
++the second interval.
+ 
+ In either case the suffix has no interval of length at most
+ \(r\) with product \(F\). Thus there are at most \(|E|\)
+-steps, each using at most \(2r\) sets from the preceding list
+-and at most one simultaneous insertion. Multiply the sets kept in order,
+-including the fewer than \(r\) children left at the end.
+-Only finitely many compact sets with their data can result.
+-This completes the induction.
++steps, each retaining the products of preimages of at most
++\(2r\) children and adding at most one preimage. Concatenate
++in order, including the fewer than \(r\) children left at the
++end. The bound on length for the children therefore gives
++one for the parent. This completes the induction.
+ 
+ \mypar{Limits}
+-At height \(3|N\times L|\) the lists cover all finite products,
+-including the empty product since \((\eps,1)\in B\).
+-For each \(l\), the union of the sets with value \(l\) is
+-closed. Thus for \(l\in[B](u)\) some such set contains \(u\),
+-giving \(G\supseteq D(u)\) with \((l,G)\in R(u)\).
+-
+-Finally fix \(u,l\) as above. If the original submonoid \(Q\)
+-contained none of the
+-finitely many triples \((u,l,G)\) with \(G\supseteq D(u)\),
+-we could exclude them all from one clopen stable submonoid
+-containing \(Q\). Indeed apply \Cref{lem:bound} with \(Q_0=Q\),
+-so \(Q_b=Q\), and intersect finitely many such submonoids.
+-This contradicts the assertion just proved for \(R\).
+-Soundness forces \(G=D(u)\), as claimed.
++For \(l\in[B](u)\), take a sequence of finite products from
++the given set \(B\) of generators converging to \((u,l)\). Use the generator
++\((\eps,1)\) for the empty product. By the height bound
++\(3|N\times L|\) only finitely many products of preimages
++are needed. Pass to a subsequence with old value \(l\), one
++fixed product of preimages and one bound \(F\) in
++\eqref{eq:forest-bound}. The product is closed, so it contains
++\(u\). Thus \(D(u)\subseteq F\) and \((l,F)\in Q(u)\).
+ \end{proof}
+ 
+-
+ \section{Collecting values by rounds}\label{sec:identities}
+ 
+ To apply \Cref{thm:parameter} we need the full supports at
+@@ -1341,8 +1428,8 @@
+ \]
+ Indeed prescribe the first \(k\) finite coordinates of all factors
+ on both sides. The two products of the corresponding preimages are
+-clopen and intersect at \(vz\), so their intersection contains a
+-finite word. Its two factorizations are ordinary factorizations
++recognizable and intersect at \(vz\). Hence a sequence of finite
++words tending to \(vz\) eventually lies in both products. Choose such a word. Its two factorizations are ordinary factorizations
+ and the assertion holds for them. Let \(k\) tend to infinity and
+ take a subsequence with \(j\) fixed and the two parts of
+ the \(j\)th factor converging. Their limits give the assertion.
+@@ -1368,9 +1455,10 @@
+ \(\eps=\eps\eps\).
+ 
+ Finally let \(r\in R(uv)\). Prescribe successively more coordinates
+-of \(u,v\). Each product of the two preimages is a neighborhood of
+-\(uv\). By closed generation there is a finite product of generators
+-whose word lies in this neighborhood and whose value is \(r\).
++of \(u,v\). The product of the two preimages is recognizable and
++contains \(uv\). Thus a sequence of finite products of generators
++converging to \((uv,r)\) eventually has word in this product of
++preimages and value \(r\). Choose one such finite product.
+ Factor its word according to the two prescribed preimages and
+ split \(r\) at this cut. The two values can be taken constant
+ along a subsequence. By closedness they lie in \(R(u),R(v)\),
+@@ -1395,8 +1483,8 @@
+ \begin{proof}
+ The assertion holds initially since \(\Init(\tau)(\eps)=\{1\}\).
+ Products give the inclusion from right to left throughout. Conversely
+-\(a\) is isolated, so any value from closed generation there already
+-comes from a finite product. In a factorization of \(a\), exactly
++a sequence converging to \(a\) is eventually \(a\), so any value
++obtained there by closed generation comes from a finite product. In a factorization of \(a\), exactly
+ one word is \(a\) and the others are \(\eps\). In a round the
+ letter factor must be old, since a letter is not idempotent.
+ Apply induction on the number of rounds to that factor and
+@@ -2151,8 +2239,8 @@
+ For \(J\in\cG\) write \(J=\sigma^{-1}(F)\) for its syntactic
+ morphism \(\sigma\). Intersecting the two sides of
+ \eqref{eq:trace} with \(F\) shows that \(J\) meets \(K_r\)
+-if and only if its clopen extension meets \(X_r\).
+-Thus the clopen extension of \(K_r\) and the set \(X_r\)
++if and only if its closure meets \(X_r\).
++Thus the closure of \(K_r\) and the set \(X_r\)
+ meet exactly the same \(\equiv_{\cG}\)_classes. Otherwise,
+ by \Cref{lem:compact} a language in \(\cG\) would separate a
+ word in one set from the other, since \(\leq_{\cG}\) is

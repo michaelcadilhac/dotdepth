@@ -1,0 +1,387 @@
+--- a/main.tex
++++ b/main.tex
+@@ -43,14 +43,15 @@
+ \maketitle
+ 
+ \begin{abstract}
+-How many blocks of quantifiers suffice to distinguish two regular
+-languages of nonempty words? We quantify over positions with order,
+-equality and letter predicates. For \(j>0\) we ask for one sentence
++Given \(j>0\), do \(j\) alternating blocks of quantifiers suffice
++to distinguish two regular languages of nonempty words?
++We quantify over positions with order, equality and letter
++predicates. We ask for one sentence
+ true on every word of the first language and false on every word of
+ the second, with \(j\) alternating, possibly empty blocks of quantifiers
+ starting existentially followed by a quantifier-free formula.
+ We decide separation by such \(\Sigma_j[<]\) sentences with \(j\)
+-part of the input.
++part of the input and produce a sentence if one exists.
+ 
+ Even in a nonempty word the factors before, between and after
+ chosen positions can be empty. We therefore work over all words.
+@@ -393,6 +394,13 @@
+ by insertion. This gives a uniform bound on the number of rounds.
+ 
+ \mypar[]{Why do the rules suffice?}
++For finite words it suffices to obtain the full supports of
++\(\eps\) and the letters. Indeed \(D(uv)=D(u)D(v)\) by
++\eqref{eq:multiply}. At \(\eps\) we can insert every image
++in \(D(\eps)\) into \(\{1\}\) and multiply the results.
++For a letter \(a\), we shall see in \Cref{lem:letter-support}
++that \(D(a)=D(\eps)\{\mu(a)\}D(\eps)\).
++
+ A limit \(u\) can have a larger full support than every word
+ in a sequence tending to it (\Cref{ex:cyclic}). How do we
+ obtain all of \(D(u)\) at once? Since the rules give only
+@@ -400,17 +408,18 @@
+ obtained at \(u\) contains it. We show that we can enlarge
+ the families, preserving the rules and still excluding all
+ these finitely many supersets at \(u\), so that the enlarged
+-families depend only on the image under one finite morphism.
++families depend only on the image under a finite morphism
++\(\alpha\) (\Cref{lem:approx}).
+ 
+-Why does this help? We can now vary a word within a preimage
+-without changing its enlarged family. By recording a little more
+-information we can also control the full supports. For each
+-idempotent image under the finer morphism we find one idempotent
+-word \(h\) with the same enlarged family as the words of the
+-preimage and with \(D(h)\) containing all their full supports.
+-Only the original image of \(h\) needs to agree with theirs.
++We also need to control the full supports. For this we record
++more information in a second morphism \(\beta\).
++For each idempotent image under \(\beta\) we find one
++idempotent word \(h\) with the same \(\alpha\)_image as the
++words of the preimage and with \(D(h)\) containing all their
++full supports. Thus \(h\) has their enlarged family, even
++though its \(\beta\)_image may differ.
+ 
+-For the finer morphism, Simon's factorization forest theorem
++For the finer morphism \(\beta\), Simon's factorization forest theorem
+ decomposes each finite word into products in a tree of bounded
+ height. At a node with more than two factors, all factors have
+ the same idempotent image.
+@@ -419,10 +428,8 @@
+ two short disjoint blocks for which the products of these sets
+ are the same idempotent \(F\). The word between the blocks,
+ if any, still has the common image. Its support is therefore
+-contained in \(D(h)\). We show in \eqref{eq:multiply} that
+-the full support of a product is the product of the full
+-supports. Thus for both blocks and everything between them,
+-a bound is \(F\cup FD(h)F\), where \(F^2=F\) accounts for
++contained in \(D(h)\). Thus for both blocks and everything
++between them, a bound on the full support is \(F\cup FD(h)F\), where \(F^2=F\) accounts for
+ adjacent blocks.
+ Each image in \(D(h)\) comes from a word above \(h\) in \(\cW\),
+ hence also in \(\cV\subseteq\cW\). Thus we can insert all
+@@ -459,10 +466,6 @@
+ reversal into a terminating recursion.
+ This computes the pairs in \(\cT\) with a common first witness.
+ We return to sentences in \Cref{sec:logic}.
+-\ifdefined\logiconly\else
+-We finally ask how to start the recursion with languages recognized
+-by finite groups in place of \(\emptyset,A^*\).
+-\fi
+ 
+ \mypar{Related work}
+ We follow Almeida's profinite approach to
+@@ -493,6 +496,13 @@
+ (\Cref{sec:prelims}). Thus the result at level \(5/2\) gives
+ the separation result for three blocks mentioned above.
+ Our procedure decides separation for every \(j>0\).
++\ifdefined\logiconly\else
++More generally, take as base a quotienting Boolean algebra
++of languages recognized by finite groups. To decide separation
++at every positive half-level, it suffices to decide separation
++of \(\{\eps\}\) from a regular language in the base
++(\Cref{thm:base}).
++\fi
+ 
+ \section{Preliminaries}\label{sec:prelims}
+ 
+@@ -704,8 +714,10 @@
+ each disjoint from \(\mu^{-1}(m)\) for some \(m\in F\)?
+ If \((s,F)\in\cT\), let \(u\) be a common first witness.
+ Any finite \(\cW\)_cover of \(\mu^{-1}(s)\) covers its closure,
+-so one member contains \(u\). By density it meets every
+-\(\mu^{-1}(m)\) for \(m\in F\).
++so one member contains \(u\). For each \(m\in F\) this member
++also contains a word above \(u\) of image \(m\). Approximating
++that word by finite words gives a point of intersection with
++\(\mu^{-1}(m)\).
+ Conversely, if \((s,F)\notin\cT\), each \(u\in\hat\mu^{-1}(s)\)
+ has some \(m\in F\) with no \(v\) of image \(m\) satisfying \(u\leq_{\cW}v\).
+ By \Cref{lem:compact} there is a language in \(\cW\) containing \(u\)
+@@ -944,8 +956,21 @@
+ right side consists of the pairs in \(\cT\) with common
+ first witness \(u\).
+ The left side requires the greatest of these sets to occur in
+-\(C(u)\). We will use both inclusions when reversing
+-\eqref{eq:ordinarycomparison}.
++\(C(u)\).
++
++For the insertion question \eqref{eq:ordinarycomparison} at
++level \(i>1\), take
++\[
++ R(z)=\{\hat\mu(z)\},\qquad
++ S(h)=\{(\hat\mu(h),G)\mid G\in P_n(h)\},
++\]
++where \(P_n\) gives the sets obtained after \(n\) rounds.
++We prove \eqref{eq:cuts} for this \(S\) in \Cref{lem:split}.
++To insert \(m\) into \(F\) at image \(s\), collect \(S\) above
++\(R\) at level \(i-1\) and seek a value \((m,K)\) with
++\((s,F)\in K\). The left inclusion in \eqref{eq:collect}
++gives such a value from the witnesses \(h,z\), and the right
++inclusion recovers witnesses from such a value.
+ 
+ \subsection{One round of insertions}
+ 
+@@ -1025,8 +1050,12 @@
+ We use the round \(\Phi(Q,S)\) on the set coordinate of a relation
+ \(Q\) on \(L\times E\). We identify relations with their graphs.
+ 
+-Suppose we have obtained the full support at each generator
+-\((u,l)\) of a relation \([B]\), keeping \(l\) at the same word \(u\).
++In \eqref{eq:collect} take \(R=[B]\). For a morphism we can
++take as generators its pairs at the letters and \(\eps\).
++Suppose \(Q\) is a closed submonoid stable under insertion and
++satisfies the right inclusion in \eqref{eq:collect}. The next
++theorem reduces the left inclusion to the generators. Suppose, then, that for each
++\((u,l)\in B\) we have \((l,D(u))\in Q(u)\).
+ Since \(D(uv)=D(u)D(v)\), products give the full support at every
+ finite product of generators. What happens at a limit?
+ If \(u_n\to u\) and \(D(u_n)=F\) for all \(n\), closedness of
+@@ -1072,7 +1101,7 @@
+ closed stable submonoid containing \(Q_0\).
+ \end{lemma}
+ \begin{proof}
+-The size of \(F\) can fall when we multiply by another set.
++The size of \(F\in E\) can fall when we multiply by another set.
+ Instead count the distinct right products
+ \(FE=\{FY\mid Y\in E\}\), and put
+ \[
+@@ -1095,7 +1124,7 @@
+ the triple to which we apply insertion must be in
+ \(Q_i\setminus Q_{i-1}\). Otherwise the very same middle word
+ and value would already give the result in \(Q_i\). By induction
+-the set coordinate starts with \(d\) at least \(i\), proving the claim.
++its set coordinate has \(d\) at least \(i\), proving the claim.
+ 
+ Thus \(Q_{b+1}=Q_b\). Every closed stable submonoid containing
+ \(Q_0\) contains all the \(Q_i\) by induction.
+@@ -1103,13 +1132,29 @@
+ 
+ \subsection{Finite approximation}
+ 
+-To insert at an idempotent word we need both the old value
+-and a possible middle value there. Knowing that each is
+-available somewhere in the same preimage need not suffice.
+-We shall ask for agreement under a finer morphism, so as to
+-obtain \emph{one} word of the original image meeting both
+-requirements. Say that \(\beta\) \emph{refines} \(\alpha\) if
+-the \(\alpha\)_image is determined by the \(\beta\)_image.
++The number of rounds is now bounded, but each round still
++acts at every profinite word. Why can we not simply give
++every word all the values carried
++by words of the same finite image? This may destroy stability.
++For instance, let \(\cV\) consist of all regular languages,
++so that \(\leq_{\cV}\) is equality. Take \(A=\{a\}\),
++\(H=\{1,0\}\) with \(0\) absorbing and \(S\) the graph of
++the morphism sending \(a\) to \(0\). With \(L\) trivial,
++give each word \(u\) just one set, the singleton \(S(u)\).
++This is stable, since
++at each idempotent word the only possible middle value is
++its own image. Using the trivial morphism to identify words
++gives every word both \(\{1\}\) and \(\{0\}\). Now at \(a^\omega\)
++we can insert \(0\) into \(\{1\}\), but \(\{1,0\}\) is missing.
++
++In general, the same idempotent word \(h\) must carry the
++old value \(t\) and allow the middle value \(m\), i.e.,
++\(m\in S(z)\) for some \(z\) with \(h\leq_{\cV}z\).
++How can we bring two witnesses together if we know only their
++finite images? We shall require agreement under a finer morphism
++to obtain a common witness of the original image. A morphism
++\(\beta\) \emph{refines} \(\alpha\) if equal \(\beta\)_images
++imply equal \(\alpha\)_images.
+ 
+ \begin{lemma}\label{lem:refine}
+ Given a finite morphism \(\alpha\) on \(A^*\) and finitely many
+@@ -1153,20 +1198,20 @@
+ \end{lemma}
+ \begin{proof}
+ Let \(Q\) be such a closed stable submonoid. We will enlarge
+-\(Q\) to a recognizable stable submonoid without changing its image under
++\(Q\) to a recognizable stable submonoid without changing its
++image under
+ \((u,t)\mapsto(\hat\alpha(u),t)\) for any prescribed finite
+ morphism \(\alpha\). This suffices. Given \(t\notin Q(u)\),
+ choose \(\alpha\) separating \(u\) from the closed set of words
+ carrying \(t\) in \(Q\). The enlargement will still exclude \((u,t)\).
+ 
+-If we merely keep every value carried at a word of the same
+-image, we may allow an insertion whose two premises hold at
+-different words. To bring them together, consider the closed sets
++We must keep track of the two requirements for insertion.
++For each value \(t\in L\times E\) and each middle value
++\(m\in H\) of the relation \(S\), consider the closed sets
+ \[
+  \{u\mid t\in Q(u)\},\qquad
+  \{h\mid h^2=h,\ \exists z\in\hat{A^*}\quad
+-             h\leq_{\cV}z,\ m\in S(z)\}
+- \qquad(t\in L\times E,\ m\in H).
++             h\leq_{\cV}z,\ m\in S(z)\}.
+ \]
+ The second set is a compact projection since the preorder
+ and the graph of \(S\) are closed.
+@@ -1195,8 +1240,8 @@
+ in \(Q\) and permitting \(m\). Hence \(t[\{m\}]\in Q(v)\)
+ by stability, giving \(t[\{m\}]\in R_{i+1}(h)\).
+ 
+-\mypar{Which refinement to use for \(F\)}
+-To obtain a single stable submonoid use the count
++\mypar{Choosing a refinement}
++For a set coordinate \(F\in E\), use
+ \(d(F)=|E|-|FE|\) from the proof of \Cref{lem:bound}. Put
+ \[
+         (l,F)\in R(u)\quad\Longleftrightarrow\quad
+@@ -1205,9 +1250,9 @@
+ The finest morphism \(\alpha_0\) recognizes \(R\), and
+ \(Q\subseteq R\subseteq R_b\), giving the required image under
+ \((u,t)\mapsto(\hat\alpha(u),t)\).
+-In particular \(R\) contains the unit. Since \(d(FG)\) is at
+-least both \(d(F)\) and \(d(G)\), we can multiply two members
+-in the submonoid \(R_{d(FG)}\). An insertion from \(F\) to
++In particular \(R\) contains the unit. Take two members of \(R\)
++with set coordinates \(F,G\). Since \(d(FG)\) is at least
++both \(d(F)\) and \(d(G)\), we can multiply them in \(R_{d(FG)}\). An insertion from \(F\) to
+ \(G\) gives a member of \(R_{d(F)+1}\subseteq R_{d(G)}\).
+ Thus \(R\) is a stable submonoid.
+ \end{proof}
+@@ -1215,11 +1260,12 @@
+ \subsection{Bounding supports on products of preimages}
+ 
+ \begin{proof}[Proof of \Cref{thm:parameter}]
+-It suffices to prove the first assertion for recognizable \(Q\).
+-Indeed fix a profinite word \(u\) and an old value \(l\in[B](u)\),
+-where \(B\) is the compact set of generators. If the closed stable
+-submonoid \(Q\) contained none of the triples \((u,l,G)\) with
+-\(G\supseteq D(u)\), we could exclude all of them from one
++It suffices to prove the first assertion when the closed stable
++submonoid \(Q\) is recognizable. Indeed fix a profinite word \(u\)
++and an old value \(l\in[B](u)\), where \(B\) is the compact set
++of generators. If no triple \((u,l,G)\) in \(Q\) had \(G\)
++containing the full support \(D(u)\), we could exclude all
++triples \((u,l,G)\) with \(G\supseteq D(u)\) from one
+ recognizable stable submonoid containing \(Q\). Apply
+ \Cref{lem:approx} to each of the finitely many triples and
+ intersect the resulting submonoids. The intersection still
+@@ -1229,11 +1275,11 @@
+ set coordinate is sound.
+ 
+ \mypar{One word for a whole preimage}
+-Let \(\alpha\) recognize \(Q\). To bound the full supports
+-\(D(w)\) of \(S\) throughout a preimage, we seek a word
+-carrying all the same values of \(Q\) and having all the
+-images occurring above any word in the preimage. We shall
+-use this word both at generators and for insertion. Apply
++Let \(\alpha\) recognize \(Q\).
++For each preimage under a finer morphism, we seek a word
++with the same \(\hat\alpha\)_image whose full support contains
++all the supports of \(S\) on that preimage. We shall use this
++word both at generators and for insertion. Apply
+ \Cref{lem:refine} to \(\alpha\) and the closed sets
+ \[
+  \{h\mid h^2=h\},\qquad
+@@ -1265,9 +1311,9 @@
+ 
+ Apply the theorem in \(N\times L\) to the pairs
+ \((\hat\beta(u),l)\) of a sequence of generators \((u,l)\in B\).
+-For a node whose generators have product \((v,l)\), we seek
+-a product of preimages containing \(v\) and a single bound
+-\(F\subseteq H\) such that
++At a node whose generators have product \((v,l)\), we seek
++a product \(P_{x_1}\cdots P_{x_k}\) containing \(v\) and a
++single bound \(F\subseteq H\) such that
+ \begin{equation}\label{eq:forest-bound}
+  D(w)\subseteq F,\qquad (l,F)\in Q(w)
+           \qquad\text{for every }w\in P_{x_1}\cdots P_{x_k}.
+@@ -1296,20 +1342,21 @@
+ them, replace their entire product of preimages by \(P_e\).
+ For adjacent intervals concatenate the two products directly.
+ 
+-Why does one bound suffice throughout the resulting product?
+-It lies in \(P_e\), so it suffices to obtain a suitable value
+-in \(Q(v_e)\). Multiplying along the first interval gives
++The resulting product still lies in \(P_e\). To bound all its
++supports we use the idempotent word \(v_e\) of \Cref{lem:refine}.
++Multiplying along the first interval gives
+ \((l,F)\) at a word of \(P_e\), hence in \(Q(v_e)\).
+ Each \(m\in D(v_e)\) occurs in \(S\) at a word above \(v_e\)
+ in \(\cW=\pol(\cV)\), hence also above it in \(\cV\).
+ Since \(v_e\) is idempotent, stability and \Cref{lem:combine-values}
+-give \((l,F[D(v_e)])\in Q(v_e)\). This suffices since
+-\(D(w)\subseteq D(v_e)\) on \(P_e\), so the full supports
+-in the resulting product are contained in
++give \((l,F[D(v_e)])\in Q(v_e)\), hence throughout \(P_e\).
++For a word \(w_1 y w_2\) in the resulting product, with \(y\in P_e\)
++between the two retained blocks, \eqref{eq:forest-bound} gives
+ \[
+-           FD(v_e)F\ \cup\ FF\ \subseteq\ F[D(v_e)].
++ D(w_1 y w_2)=D(w_1)D(y)D(w_2)\subseteq FD(v_e)F.
+ \]
+-Here \(FF=F\) accounts for adjacent intervals.
++Adjacent blocks give \(FF=F\). Both bounds are contained in
++\(F[D(v_e)]\).
+ 
+ \mypar{Bounding the length}
+ In the monoid \(E=2^H\) of bounds, put \(r=2^{3|E|}+1\).
+@@ -1429,7 +1476,8 @@
+ Indeed prescribe the first \(k\) finite coordinates of all factors
+ on both sides. The two products of the corresponding preimages are
+ recognizable and intersect at \(vz\). Hence a sequence of finite
+-words tending to \(vz\) eventually lies in both products. Choose such a word. Its two factorizations are ordinary factorizations
++words tending to \(vz\) eventually lies in both products.
++Choose such a word. Its two factorizations are ordinary factorizations
+ and the assertion holds for them. Let \(k\) tend to infinity and
+ take a subsequence with \(j\) fixed and the two parts of
+ the \(j\)th factor converging. Their limits give the assertion.
+@@ -1454,13 +1502,12 @@
+ respectively. The empty product admits only the factorization
+ \(\eps=\eps\eps\).
+ 
+-Finally let \(r\in R(uv)\). Prescribe successively more coordinates
+-of \(u,v\). The product of the two preimages is recognizable and
+-contains \(uv\). Thus a sequence of finite products of generators
+-converging to \((uv,r)\) eventually has word in this product of
+-preimages and value \(r\). Choose one such finite product.
+-Factor its word according to the two prescribed preimages and
+-split \(r\) at this cut. The two values can be taken constant
++Finally let \(r\in R(uv)\). For each \(k\), prescribe the first
++\(k\) coordinates of \(u\) and of \(v\). The product of the two
++preimages is recognizable and contains \(uv\). Since \((uv,r)\)
++is a limit of finite products of generators, one such product
++has value \(r\) and its word lies in this product of preimages.
++Factor the word accordingly and split \(r\) at this cut. The two values can be taken constant
+ along a subsequence. By closedness they lie in \(R(u),R(v)\),
+ respectively, and their product is \(r\).
+ \end{proof}
+@@ -2347,7 +2394,6 @@
+ Every word agrees with \(\eps\) on \(\cG\), so
+ \eqref{eq:groupcomparison} reduces to \eqref{eq:comparison}.
+ 
+-\clearpage
+ \subsection{When reversal alone fails at level two}
+ 
+ \begin{example}\label{ex:jump}
+@@ -2397,8 +2443,8 @@
+ with the number \(j>0\) of blocks as part of the input.
+ Insertion gives the greatest set of images above each word
+ for every polynomial closure of a quotienting lattice.
+-To compute which sets occur, we used reversal of the comparison
+-at successive levels. For the bases of \Cref{thm:extended}, we
++To compute which images can occur together above one word of
++a prescribed image, we reversed the comparison at successive levels. For the bases of \Cref{thm:extended}, we
+ also used separation of the empty word in \(\cG\) and a finite
+ description of the preorder on words agreeing with \(\eps\) on
+ \(\cG\). Can we use separation in \(\cC\) alone? More generally,

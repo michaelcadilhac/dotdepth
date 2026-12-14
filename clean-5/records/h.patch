@@ -1,0 +1,222 @@
+--- a/main.tex
++++ b/main.tex
+@@ -223,7 +223,8 @@
+ divisible by four from all the others (\Cref{ex:cyclic}).
+ We recover the equivalence by allowing \emph{profinite words},
+ limits of sequences of words whose images under each finite
+-morphism are ultimately constant. Write \(\hat{A^*}\) for the
++morphism are ultimately constant. How far we must go may
++depend on the morphism. Write \(\hat{A^*}\) for the
+ set of these limits. Each limit is the tuple of eventual
+ images, with multiplication defined coordinatewise. Write \(\hat\mu(u)\) for the
+ eventual image of \(u\) under \(\mu\). A regular language
+@@ -405,7 +406,7 @@
+ in \(D(\eps)\) into \(\{1\}\) and multiply the results.
+ Indeed \(\eps\leq_{\cW}z\) implies \(\eps\leq_{\cV}z\)
+ since \(\cV\subseteq\cW\).
+-Each contains \(1\) and the inserted image, so their product
++Each resulting set contains \(1\) and the inserted image, so their product
+ contains all of \(D(\eps)\).
+ For a letter \(a\), we shall see in \Cref{lem:letter-support}
+ that \(D(a)=D(\eps)\{\mu(a)\}D(\eps)\).
+@@ -418,9 +419,10 @@
+ enlarged families depend only on a finite morphism \(\alpha\).
+ The morphism may depend on \(u\).
+ 
+-At another word \(w\) we now seek a member of the enlarged
+-family containing \(D(w)\). To do this for many words at once,
+-we use a finer morphism \(\beta\). For each idempotent
++Our aim is to cover the finite words by finitely many sets
++closed under limits. On each set we want one \(F\) belonging to
++the enlarged family at every word \(w\) in the set and containing
++\(D(w)\). To find these bounds we use a finer morphism \(\beta\). For each idempotent
+ \(\beta\)_image we find one idempotent word \(h\) such that,
+ for every \(w\) of that image,
+ \[
+@@ -449,13 +451,11 @@
+ \(F\cup FD(h)F\) (\Cref{lem:combine-values}).
+ 
+ In \Cref{sec:forest} we use this insertion to replace arbitrarily
+-many intervening factors by a single preimage. Thus each finite
+-word belongs to a product of boundedly many preimages on which
+-one set \(F\) belongs to the enlarged family at every word \(w\)
+-and contains \(D(w)\). Only finitely many such products occur,
+-and each is closed under limits. One therefore contains \(u\).
+-There we have \(D(u)\subseteq F\in P(u)\), so \(F=D(u)\)
+-by the word rules.
++many intervening factors by a single preimage. This gives the desired cover by products of boundedly many
++preimages. Only finitely many such products occur, and each is
++closed under limits. One therefore contains \(u\).
++Its bound \(F\) satisfies \(D(u)\subseteq F\in P(u)\), so \(F=D(u)\)
++by \Cref{prop:sound}.
+ 
+ \mypar[]{How do we compute which pairs occur?}
+ At level \(i\), consider inserting \(m\) into
+@@ -649,7 +649,9 @@
+ The limit still satisfies the finite realizability condition.
+ This also works in finite products of \(\hat{A^*}\) and finite monoids,
+ where convergence in a finite monoid means eventual constancy.
+-In these products the closed sets are exactly the compact sets.
++Thus every closed set in these products is compact. Conversely,
++in a compact set each convergent sequence has a subsequence whose
++limit belongs to the set, so the set is closed.
+ In particular, if a condition on \((u,v)\) is preserved under
+ limits, so is the existence of a witness \(v\) for \(u\).
+ Indeed, given \(u_n\to u\) and witnesses \(v_n\), pass to a
+@@ -657,8 +659,8 @@
+ 
+ A subset of \(\hat{A^*}\) is \emph{recognizable} if it is
+ the preimage of a subset of a finite monoid under a continuous
+-morphism \(\hat\mu\). Every such morphism extends its restriction
+-to \(A^*\) by density. For tuples of words and elements of
++morphism. By density this morphism is the unique continuous
++extension \(\hat\mu\) of its restriction \(\mu\) to \(A^*\). For tuples of words and elements of
+ finite monoids, we likewise ask that membership depend only
+ on the images of the words under one finite morphism and on
+ the finite components. Joining morphisms gives closure under
+@@ -966,20 +968,23 @@
+ 
+ \begin{lemma}\label{def:collect}
+ Let \(R,S,C\) be relations with values in \(L,H,L\times 2^H\),
+-respectively. At each \(u\), require that the family
+-\[
+-                        \{F\mid(l,F)\in C(u)\}
+-\]
+-be empty for \(l\notin R(u)\) and have greatest member
+-\(\suppW(u)\) under inclusion for \(l\in R(u)\).
+-Equivalently, for all \(u,l\) and \(J\subseteq H\),
++respectively. The following conditions are equivalent.
++\begin{itemize}
++\item At each \(u\), the first coordinates in \(C(u)\) are exactly
++\(R(u)\). For every \(l\in R(u)\), the family
++\(\{F\mid(l,F)\in C(u)\}\) has greatest member \(\suppW(u)\)
++under inclusion.
++\item For all \(u\), \(l\in L\) and \(J\subseteq H\),
+ \begin{equation}\label{eq:collect}
+- \exists F\ \big[(l,F)\in C(u),\ J\subseteq F\big]
+- \quad\Longleftrightarrow\quad l\in R(u),\quad J\subseteq\suppW(u).
++ \exists F\ \big[(l,F)\in C(u)\ \land\ J\subseteq F\big]
++ \quad\Longleftrightarrow\quad l\in R(u)\ \land\ J\subseteq\suppW(u).
+ \end{equation}
++\end{itemize}
+ \end{lemma}
+ \begin{proof}
+-If the family has the stated greatest member, use it for \(F\).
++Under the first condition both sides fail for \(l\notin R(u)\).
++For \(l\in R(u)\), every such \(F\) is contained in
++\(\suppW(u)\), and we can take \(F=\suppW(u)\).
+ Conversely, taking \(J=F\) for any \((l,F)\in C(u)\) gives
+ \(l\in R(u)\) and \(F\subseteq\suppW(u)\). For \(l\in R(u)\)
+ take \(J=\suppW(u)\) to obtain this very set.
+@@ -1102,7 +1107,9 @@
+ however, we may have \(D(u_n)=F\) for all \(n\) and
+ \(F\subsetneq D(u)\). We shall enlarge \(Q\) to make it depend
+ on a finite morphism. This may introduce extra values, so we
+-first ask only for a set containing \(D(u)\).
++first ask only for a set containing \(D(u)\), for each
++\(l\in[B](u)\). This assertion places no restriction on other
++first coordinates in \(Q(u)\).
+ 
+ \begin{theorem}\label{thm:parameter}
+ Let \(B\subseteq\hat{A^*}\times L\) be compact with
+@@ -1148,8 +1155,8 @@
+ For \(F^2=F\) and \(J\subseteq H\), the set \(G=F[J]\) satisfies
+ \(FG=GF=G^2=G\). Thus \(GE\subseteq FE\).
+ If \(F\in GE\), then \(GF=F\) by idempotence of \(G\),
+-forcing \(G=F\). Since \(F\in FE\), if insertion enlarges \(F\) strictly,
+-we have \(d(G)>d(F)\).
++forcing \(G=F\). As \(F\in FE\), this gives \(d(G)>d(F)\)
++whenever \(F\subsetneq G\).
+ 
+ We claim that \((u,l,F)\in Q_{i+1}\setminus Q_i\) implies
+ \(d(F)\geq i+1\). It suffices to check the insertions giving
+@@ -1171,7 +1178,7 @@
+ 
+ The number of rounds is now bounded, but each round still
+ acts at every profinite word. Why can we not simply give
+-every word all the values carried by words of the same finite image? This may destroy stability.
++every word all the values occurring at words of the same finite image? This may destroy stability.
+ For instance, let \(\cV\) consist of all regular languages,
+ so that \(\leq_{\cV}\) is equality. Take \(A=\{a\}\),
+ \(H=\{1,0\}\) with \(0\) absorbing and \(S\) the graph of
+@@ -1426,9 +1433,9 @@
+ 
+ \section{Obtaining the greatest sets by rounds}\label{sec:identities}
+ 
+-To apply \Cref{thm:parameter} we need all the values above
+-each generator. How can we obtain them without first computing
+-the relation itself? For a morphism the generators lie at the
++To apply \Cref{thm:parameter} we need all the values of \(S\)
++above each generator. How can we obtain them without first
++evaluating \(S\)? For a morphism the generators lie at the
+ letters and \(\eps\). Adding one round introduces new generators
+ at idempotent words.
+ 
+@@ -1506,9 +1513,9 @@
+ Indeed the assertion holds for finite words. Approximate
+ \(vz\) by finite words, keeping both factorizations in the
+ limit as follows. Whenever \(w_n\to w\) and we fix finitely
+-many factorizations of \(w\), a common subsequence admits
+-those factorizations with the factors converging to the prescribed
+-ones. For each \(k\), prescribe the first \(k\) coordinates
++many factorizations of \(w\), we can factor the terms of a
++common subsequence in as many ways, with the factors converging
++to the respective factors of \(w\). For each \(k\), prescribe the first \(k\) coordinates
+ of every factor. Each product of the corresponding preimages is
+ recognizable and contains \(w\). Thus we can choose successively
+ later terms in all these products. Apply this to the two
+@@ -1550,7 +1557,7 @@
+ Let \(T\) be given by rounds starting from
+ \(\tau\colon A^*\to H\). Given any morphism \(\alpha\colon A^*\to L\),
+ we want the values of \(T\) above the letters and \(\eps\),
+-the words generating \(\Init(\alpha)\). Can we start with the
++where the generators of \(\Init(\alpha)\) lie. Can we start with the
+ letter images under \(\tau\), without evaluating \(T\) in advance?
+ We first determine what the rounds can change at a letter \(a\).
+ 
+@@ -1588,7 +1595,7 @@
+ \end{lemma}
+ \begin{proof}
+ If \(\eps a\eps\leq_{\cW}v\), then \(v=xay\) with
+-\(\eps\leq_{\cW}x,y\) by \Cref{lem:cuts}. Thus
++\(\eps\leq_{\cW}x\) and \(\eps\leq_{\cW}y\) by \Cref{lem:cuts}. Thus
+ \[
+              T(v)=T(x)T(a)T(y)\subseteq I_0 T(a) I_0.
+ \]
+@@ -1606,8 +1613,7 @@
+ Since \(I_0 T(\eps)=T(\eps)I_0=I_0\), substitution from
+ \Cref{lem:letter} gives \(D_{\cW}^T(a)=I_0\{\tau(a)\}I_0\)
+ when \(T\) is obtained by rounds from \(\tau\). Thus the
+-following starting morphism gives the required singletons
+-at the letters while keeping the image under \(\alpha\)
++starting morphism can be taken to be
+ \[
+  \alpha_T\colon A^*\to L\times 2^H,\qquad
+  w\mapsto(\alpha(w),\{\tau(w)\}).
+@@ -1683,7 +1689,7 @@
+ \end{equation}
+ 
+ \begin{proposition}\label{prop:rewrite}
+-Given the starting morphisms and sequences of rounds for \(R,T\),
++Given \(k>0\) and the starting morphisms and rounds for \(R,T\),
+ we can compute a starting morphism and sequence of rounds for
+ a relation \(C\) satisfying \eqref{eq:collect} for \(R,T\)
+ at level \(k\).
+@@ -1774,7 +1780,7 @@
+ \begin{lemma}\label{lem:power}
+ Let \(\cV\) be a quotienting lattice, \(\cW=\pol(\cV)\)
+ and let \(S\) satisfy \eqref{eq:cuts}.
+-Suppose \(Q\) is a submonoid satisfying \eqref{eq:bound}
++Suppose \(Q\) is a closed submonoid satisfying \eqref{eq:bound}
+ for \(S,\cW\). If
+ \(t=t^2\in Q(h)\), \(h\leq_{\cV}z\) and \(m\in S(z)\),
+ then \(t[\{m\}]\in\Phi(Q,S)(h^\omega)\).
+@@ -2364,7 +2370,7 @@
+ as states, with initial state \(1\) and sole accepting state \(r\). For a starting morphism \(\alpha\) include
+ \(s\xrightarrow{a}s\alpha(a)\) for each letter \(a\) and \(s\in L\).
+ For a round \(\Phi_i(Q,S)\) keep the previous transitions.
+-For each \(t,m\) satisfying
++For each idempotent \(t\) and each \(m\) satisfying
+ \eqref{eq:groupcomparison}, add
+ \[
+                      s\xrightarrow{\eps}s\,t[\{m\}]
