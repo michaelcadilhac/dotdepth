@@ -1,0 +1,459 @@
+--- a/main.tex
++++ b/main.tex
+@@ -65,7 +65,8 @@
+ gives exactly the languages defined by \(\Sigma_j[<]\) sentences.
+ 
+ Fix a morphism from \(A^*\) onto a finite monoid \(M\)
+-recognizing the input languages. For each \(m\in M\) we
++recognizing the input languages, meaning that membership in
++each depends only on the image of the word. For each \(m\in M\) we
+ construct a language \(B_m\) at level \(j\) disjoint from the
+ preimage of \(m\). For any two languages recognized by the
+ same morphism, intersect the \(B_m\) for the images \(m\)
+@@ -90,10 +91,12 @@
+ we can adjoin to \(F\) all products of two of its elements
+ with the image of \(z\) between them.
+ 
+-Starting at each word with its own image as a singleton,
+-we generate exactly these sets by insertion, products at
+-concatenated words, passage to subsets and limits. We bound
+-the number of successive rounds of insertion in terms of the monoid.
++At each word \(u\), including limits, start with the singleton
++consisting of its image. Besides insertion, we may multiply sets
++when concatenating words, take subsets, and pass to a limit of
++words carrying the same set. This gives exactly the subsets of
++the images of words above \(u\). We bound the number of rounds
++of insertion in terms of \(|M|\).
+ Above level one, the condition on \(h,z\) says that every
+ language at the preceding level containing \(z\) contains \(h\).
+ This reversal lets us compute recursively which sets occur
+@@ -322,7 +325,7 @@
+ The same \(B_m\) must serve for all \(s,F\).
+ In \Cref{ex:aba}, neither \(B_{aba}\) nor \(B_{bab}\) can
+ contain \(\mu^{-1}(0)\), but together they must cover it.
+-For this pair of images take
++Take
+ \[
+  B_{aba}=A^*bA^*bA^*,\qquad B_{bab}=A^*aA^*aA^*.
+ \]
+@@ -407,9 +410,11 @@
+ 
+ \mypar{From finite monoids to words}
+ To prove that the rules generate the full support at \(u\),
+-we first apply them using only the image of \(u\) under a finite
+-morphism \(\lambda\) that records the image under \(\mu\)
+-and possibly more information.
++we first use a finite morphism \(\lambda\) recording the image
++under \(\mu\) and membership in a finite list of languages in \(\cV\).
++We apply the rules to \(\lambda\)_images, checking idempotence
++there and the implication from \(h\) to \(z\) only for the
++languages on the list.
+ We keep a family of sets at each image. For instance with
+ \(\lambda=\mu\) in \Cref{ex:aba}, taking the union at \(0\)
+ would put \(aba\) and \(bab\) together.
+@@ -438,14 +443,17 @@
+ after a prescribed number of rounds, and a
+ middle word \(z\) of image \(m\) with \(h\leq_{\Pi_{i-1}[<]}z\),
+ where \(\Pi_{i-1}[<]\) is the class used to form the marked products
+-at level \(i\). The word \(h\) need not be idempotent.
+-We obtain the enlarged set at an idempotent limit of powers
+-of \(h\), still of image \(s\) (\Cref{lem:power}).
++at level \(i\). Why not require \(h^2=h\) as in \eqref{eq:wordrule}?
++We only need the enlarged set at \emph{some} word of image \(s\).
++An idempotent limit of powers of \(h\) still has image \(s\)
++and carries \(F\), since both are idempotent.
++\Cref{lem:power} shows how to insert the images in \(J=F\{m\}F\)
++at that limit, even if \(z\) itself cannot be used there.
++As \(FJF=J\), this gives \(F\cup J\) in one round.
+ When \(i>1\), taking complements gives \(z\leq_{\Sigma_{i-1}[<]}h\).
+-The word \(h\) above \(z\) must carry
+-the entire set \(F\) and have the prescribed image. This leads
+-us to collect values of relations above a word, just as we
+-collected images of a morphism in \(D(u)\). In
++Above \(z\) we now seek the pair \((s,F)\) at one word \(h\).
++Thus we have to collect the values of a relation above a word,
++just as we collected the images of a morphism in \(D(u)\). In
+ \Cref{sec:parameter,sec:identities} we show that the same
+ insertion rules suffice. In \Cref{sec:eval} we turn the
+ reversal into a terminating recursion.
+@@ -483,7 +491,8 @@
+ Their respective bases on \(A^*\) are \(\{\emptyset,A^*\}\) and
+ \(\{\emptyset,\{\eps\},A^+,A^*\}\).
+ 
+-In the Straubing--Th\'erien hierarchy \(\Sigma_j[<]\) is level \(j-1/2\)
++In the Straubing--Th\'erien hierarchy, the class \(\Sigma_j[<]\)
++of \eqref{eq:hierarchy} on \(A^*\) is level \(j-1/2\)
+ (\Cref{sec:prelims}). Thus the result at level \(5/2\) gives
+ the separation result for three blocks mentioned above.
+ Our procedure decides separation for every \(j>0\).
+@@ -757,11 +766,8 @@
+ \begin{proof}
+ We verify the rules for \(u\mapsto 2^{D(u)}\).
+ Reflexivity gives \(\hat\mu(u)\in D(u)\), weakening is immediate
+-and products follow from \eqref{eq:multiply}. For each image \(m\) in the input monoid \(M\),
+-\[
+-                    \{u\mid m\in D(u)\}
+-\]
+-is closed. It is the projection of the compact set of \((u,v)\)
++and products follow from \eqref{eq:multiply}. For each \(m\in M\),
++the set \(\{u\mid m\in D(u)\}\) is closed. It is the projection of the compact set of \((u,v)\)
+ with \(u\leq_{\cW}v\) and \(\hat\mu(v)=m\). Intersecting these
+ sets for \(m\in F\) proves closure under limits.
+ 
+@@ -967,7 +973,8 @@
+ \section{From finite monoids back to words}\label{sec:convergence}
+ 
+ By \Cref{lem:forest} we obtain \(D(u)\) at \(\hat\lambda(u)\)
+-for every finite choice of \(\lambda,\cL\). Can we recover a derivation
++for every refinement \(\lambda\) of \(\mu\) and finite list
++\(\cL\) of languages in \(\cV\) recognized by \(\lambda\). Can we recover a derivation
+ at \(u\) itself? A derivation could use more and more insertions
+ as we refine. We first bound the number of rounds uniformly.
+ Then we can take the limit one round at a time.
+@@ -983,7 +990,8 @@
+ the sets along a converging sequence are ultimately constant.
+ We include the empty product \((\eps,\{1\})\).
+ 
+-On \(N\) use \eqref{eq:finiterule} instead, starting at \(x\)
++On \(N\), with \(\eta\) the projection to \(M\), use
++\eqref{eq:finiterule} instead, starting at \(x\)
+ with \(2^{\{\eta(x)\}}\) and omitting limits. Write
+ \(P_n^{\lambda,\cL}\) for the resulting families. Both sequences
+ increase with \(n\).
+@@ -997,9 +1005,8 @@
+ shall see that the number of distinct right products \(FY\) with \(Y\subseteq M\)
+ never increases under multiplication and falls at each strict insertion.
+ 
+-To count the insertions, put \(E=2^M\), ordered by inclusion.
+-In a graph on \(E\) give multiplication weight zero and strict
+-insertion weight one. For all \(A',B',J\in E\) take the edges
++Put \(E=2^M\), ordered by inclusion. Form a graph on \(E\).
++For \(F,A',B',J\in E\) take the edges
+ \begin{align*}
+  F&\longrightarrow A'FB' &&\text{of weight }0,\\
+  F&\longrightarrow G=F\cup FJF>F &&\text{of weight }1
+@@ -1076,9 +1083,11 @@
+ 
+ \subsection{Convergence at a fixed round}
+ 
+-Choose increasing finite lists \(\cL_k\) exhausting \(\cV\).
++Choose increasing finite lists \(\cL_k\) exhausting the
++quotienting lattice \(\cV\).
+ Such lists exist since regular languages are countable.
+-For \(\lambda_k\colon A^*\to N_k\) join \(\mu\), morphisms
++For \(\lambda_k\colon A^*\to N_k\) join the input morphism \(\mu\),
++morphisms
+ recognizing the languages in \(\cL_k\), and the first \(k\)
+ finite morphisms in the enumeration of \Cref{sec:prof}.
+ Keep the earlier coordinates so that \(\lambda_{k+1}\) refines
+@@ -1131,7 +1140,8 @@
+  e^2=e,\qquad F^2=F\in R_{n,k}(u),\qquad
+  z\in U_e,\qquad \hat\mu(z)=m,
+ \]
+-where \(U_e\) is formed from \(\cL_k\). The sets of tuples
++where \(U_e\) is the intersection of the languages in
++\(\cL_k\) containing \(\lambda_k^{-1}(e)\). The sets of tuples
+ \((u,F,z,m)\) satisfying these conditions are compact and
+ decrease with \(k\). In the intersection we have \(u^2=u\)
+ by agreement under every finite morphism, and \(F\in P_n(u)\)
+@@ -1158,7 +1168,7 @@
+ By \Cref{lem:forest,lem:bound}, at the uniform bound \(b\)
+ the full support \(D(u)\) belongs to \(R_{b,k}(u)\) for
+ all \(k\). By \Cref{lem:convergence}, \(D(u)\in P_b(u)\).
+-Now use weakening and \Cref{prop:sound}. Moreover, by
++Now use weakening and~\Cref{prop:sound}. Moreover, by
+ \Cref{lem:bound} some \(G\supseteq D(u)\) occurs at \(u\)
+ by round \(d(G)\), the depth of \(G\). Soundness forces equality. Thus
+ \begin{equation}\label{eq:depth}
+@@ -1167,9 +1177,10 @@
+ \end{proof}
+ 
+ What does convergence give us in a finite monoid? Write
+-\(\eta_k\) for the projection from \(N_k\) to \(M\). Applying
+-\Cref{lem:convergence} with \(\beta=\mu\) at round \(b\) gives,
+-for all sufficiently large \(k\),
++\(\eta_k\) for the projection from \(N_k\) to \(M\). To recover
++the relation \(\cT\) of common first witnesses in \eqref{eq:source},
++apply \Cref{lem:convergence} with \(\beta=\mu\) at round \(b\).
++For all sufficiently large \(k\),
+ \begin{equation}\label{eq:projected}
+  \cT=\{(\eta_k(x),F)\mid x\in N_k,\ F\in P_b^{\lambda_k,\cL_k}(x)\}.
+ \end{equation}
+@@ -1543,7 +1554,8 @@
+ At round zero the pullbacks of the finite images of \(Q_0\)
+ intersect in \(Q_0\) by closedness. Apply the proof of
+ \Cref{lem:convergence} keeping the whole value \(t\) in place
+-of \(F\) and requiring \(m\in S(z)\) in place of \(\hat\mu(z)=m\).
++of \(F\) and requiring \(m\in S(z)\) in place of the condition
++\(\hat\mu(z)=m\) on the image under the input morphism.
+ Here \(S[U_e]\) uses all profinite words in the clopen extension
+ of \(U_e\). The insertion conditions still define decreasing
+ compact sets since the graph of \(S\) is closed. The projection
+@@ -1734,8 +1746,8 @@
+ \subsection{Recovering the full supports of the letters}
+ 
+ For the initial relation \(R=\Init(\alpha)\) the generators
+-lie at letters and \(\eps\). To collect values of \(T\) above
+-them at level \(k\), \Cref{thm:parameter} asks us to supply
++lie at letters and \(\eps\). Let \(T\) be a second relation given by rounds.
++To collect its values above these words at level \(k\), \Cref{thm:parameter} asks us to supply
+ their full supports. Can we start with the letter images
+ under the starting morphism \(\tau\) of \(T\) and recover
+ these supports by rounds with \(T\), without evaluating \(T\)
+@@ -2022,32 +2034,32 @@
+ in place. In particular the total number of rounds can increase.
+ To track the recursive calls it suffices to retain the levels
+ and the lists of rounds for the second arguments. Erase the starting morphisms and coordinate names from the
+-instructions. Each round now gives a list entry \((i,S)\), where
+-\(i\) is its index and \(S\) denotes the list obtained by the
++instructions. Each round now gives a list entry \((i,P')\), where
++\(i\) is its index and \(P'\) denotes the list obtained by the
+ same erasure from the instructions for its second argument.
+ With no rounds we get the empty list.
+-From a list \(P\,(i,S)\) with prefix \(P\) and last round
+-\((i,S)\), allow the following moves.
++From a list \(P\,(i,P')\) with prefix \(P\) and last round
++\((i,P')\), allow the following moves.
+ \begin{itemize}
+-\item Move to \(P\) or \(S\).
+-\item If \(i>1\), move to \(S\) with any finite number of copies
++\item Move to \(P\) or \(P'\).
++\item If \(i>1\), move to \(P'\) with any finite number of copies
+ of \((i-1,P)\) added anywhere in its outer list, possibly none.
+ \end{itemize}
+-All lists already attached to rounds of \(S\) stay unchanged.
+-These moves include every recursive call. Indeed \(P\) is the list
+-for the preceding rounds giving \(Q\), and \Cref{prop:rewrite}
+-adds precisely rounds \((i-1,P)\) to the list for \(S\)
+-when forming \(S\req_{i-1}Q\).
++All lists already attached to rounds of \(P'\) stay unchanged.
++These moves include every recursive call. Indeed, for a round
++\(\Phi_i(Q,S)\), let \(P,P'\) be the lists for \(Q,S\), respectively.
++When forming \(S\req_{i-1}Q\), \Cref{prop:rewrite} adds only
++rounds \((i-1,P)\) to \(P'\).
+ 
+ Say that a list terminates if no infinite sequence of moves
+ starts there. To deal with the last move we need termination
+-even after adding rounds of lower index to \(S\).
++even after adding rounds of lower index to \(P'\).
+ 
+-Call a round \((i,S)\) \emph{safe} if every list obtained from
+-\(S\) by adding finitely many safe rounds of indices strictly
++Call a round \((i,P')\) \emph{safe} if every list obtained from
++\(P'\) by adding finitely many safe rounds of indices strictly
+ less than \(i\) anywhere in its outer list terminates. This is a
+ definition by induction on \(i\). Adding zero rounds is allowed,
+-so for \(i=1\) we ask just that \(S\) terminate.
++so for \(i=1\) we ask just that \(P'\) terminate.
+ 
+ \begin{lemma}\label{lem:termination}
+ Every finite list of rounds terminates.
+@@ -2057,23 +2069,23 @@
+ are safe. Fix a bound \(n\) on the outer indices. Count the
+ outer rounds of each index in order \(n,n-1,\ldots,1\) and
+ induct on this vector in lexicographic order. The empty list
+-has no move. Consider \(P\,(i,S)\). Its prefix \(P\) terminates
++has no move. Consider \(P\,(i,P')\). Its prefix \(P\) terminates
+ by induction, having one fewer round of index \(i\) and the
+-same counts at higher indices. Also \(S\) terminates by safety
+-of \((i,S)\).
++same counts at higher indices. Also \(P'\) terminates by safety
++of \((i,P')\).
+ 
+ For \(i>1\) we show that \((i-1,P)\) is safe. Add to \(P\)
+ any finite number of safe rounds of indices less than \(i-1\).
+ All outer rounds are still safe, their indices are bounded by
+-\(n\), and compared with \(P\,(i,S)\) we still have one fewer
++\(n\), and compared with \(P\,(i,P')\) we still have one fewer
+ round of index \(i\) and the same counts above \(i\). Hence
+ every such list terminates by induction. This proves safety of
+-\((i-1,P)\). Now safety of \((i,S)\) gives termination of \(S\)
++\((i-1,P)\). Now safety of \((i,P')\) gives termination of \(P'\)
+ with any number of copies of \((i-1,P)\) added. This covers
+-every possible first move, irrespective of the indices in \(S\).
++every possible first move, irrespective of the indices in \(P'\).
+ 
+-Finally every round \((i,S)\) is safe by structural induction.
+-Indeed the outer rounds of \(S\) are safe by induction. After
++Finally every round \((i,P')\) is safe by structural induction.
++Indeed the outer rounds of \(P'\) are safe by induction. After
+ adding the rounds allowed in the definition, all outer rounds
+ are still safe. Thus the resulting list terminates by the first part, taking a
+ bound on its outer indices. Applying the first part once more
+@@ -2118,8 +2130,10 @@
+ 
+ Thus \Cref{thm:occ} gives
+ \(\{(t,\hat\beta(u))\mid t\in Q(u),\ u\in \hat{A^*}\}\).
+-For instance take \(Q=Q_b\) in \eqref{eq:ordinary} at the
+-round bound \(b=b(2^M)\). By \Cref{thm:word,lem:bound} we can
++For instance, for the input morphism \(\mu\colon A^*\to M\)
++take \(Q_b\) of \eqref{eq:ordinary}, which records the image
++under \(\mu\) and a set obtained in \(b=b(2^M)\) ordinary rounds.
++By \Cref{thm:word,lem:bound} we can
+ then decide which pairs in \(\cT\) have a common first witness
+ in a prescribed regular language recognized by \(\beta\).
+ 
+@@ -2132,7 +2146,9 @@
+ the languages of \Cref{thm:main}? We first compute the relation
+ \(\cT\) itself. Take the rounds \(Q_n\) of \eqref{eq:ordinary}
+ and the bound \(b=b(2^M)\) of \Cref{lem:bound}. By
+-\Cref{thm:word}, \(P_b(u)=2^{D(u)}\), so
++\Cref{thm:word,lem:bound}, the family \(P_b(u)\) after \(b\)
++word rounds consists of all subsets of the full support \(D(u)\).
++Thus
+ \begin{equation}\label{eq:compute}
+        \cT=\bigcup_{u\in\hat{A^*}}Q_b(u)=Q_b[\hat{A^*}].
+ \end{equation}
+@@ -2145,9 +2161,9 @@
+ \(\cT\) occurs among the projected pairs in \eqref{eq:projected}
+ at every stage, since the word rules project. It remains to
+ check that each projected pair belongs to \(\cT\). When equality holds, the cover of
+-\Cref{lem:forest} supplies the languages we need. Each member
+-\(L\) of the cover can be included in \(B_m\) for every image
+-\(m\) it misses.
++\Cref{lem:forest} supplies the languages we need. To form the
++language \(B_m\) avoiding \(\mu^{-1}(m)\), take all members
++\(L\) of the cover with \(m\notin\mu(L)\).
+ 
+ \begin{algorithm}
+ \caption{Constructing the languages \(B_m\)}\label{alg:languages}
+@@ -2157,7 +2173,7 @@
+ \State Compute \(b=b(2^M)\) and \(\cT\) by \eqref{eq:compute}
+ \For{\(k=1,2,\ldots\)}
+   \State Form \(\cL_k\subseteq\Pi_{j-1}[<]\) and \(\lambda_k\colon A^*\to N_k\) as in \Cref{sec:convergence}
+-  \State Compute \(P_b^{\lambda_k,\cL_k}\) by \eqref{eq:finiterule}
++  \State Compute the finite families \(P_b^{\lambda_k,\cL_k}\) by \(b\) rounds of \eqref{eq:finiterule}
+   \State If some \(x\in N_k\) and \(F\in P_b^{\lambda_k,\cL_k}(x)\) have \((\eta_k(x),F)\notin\cT\), continue
+   \State Construct the list \(\cH\) of \Cref{lem:forest}
+   \For{\(m\in M\)}
+@@ -2245,8 +2261,8 @@
+ Algorithm~\ref{alg:languages}? For a quotienting lattice
+ \(\cW\), suppose we can compute
+ \(\cT\) for every input morphism. This alone suffices to
+-construct automata for the \(B_m\). Indeed singleton sets in
+-\(\cT\) decide separation, hence membership by taking the
++construct automata for the \(B_m\). Indeed the pairs \((s,\{m\})\)
++in \(\cT\) decide separation, hence membership by taking the
+ complement as the second input. Enumerate all finite automata
+ and retain the languages in \(\cW\). Starting from \(B_m=\emptyset\),
+ add each retained language \(L\) to \(B_m\) for every
+@@ -2335,10 +2351,14 @@
+ \begin{proof}[Proof of \Cref{thm:logic}]
+ Take automata for the input languages \(X,Y\subseteq A^+\)
+ that reject \(\eps\). Join their recognizing morphisms and
+-restrict to the image. By \Cref{prop:logic} we can equivalently
++restrict to the image to obtain \(\mu\colon A^*\to M\). By \Cref{prop:logic} we can equivalently
+ seek a separator in \(\Sigma_j[<]\) over \(A^*\).
+-Apply Algorithm~\ref{alg:languages} and test whether
+-\(X\subseteq L_Y\) in \eqref{eq:separator}. To obtain the sentence,
++Apply Algorithm~\ref{alg:languages}. By \eqref{eq:separator} it
++suffices to test
++\[
++                  X\subseteq L_Y=\bigcap_{m\in\mu(Y)}B_m .
++\]
++To obtain the sentence,
+ keep the marked products throughout the algorithm. The operations
+ in \Cref{lem:pol} are effective on these expressions, since
+ quotients are taken letter by letter and each alignment of marks
+@@ -2359,16 +2379,17 @@
+ For \(j=1\) only \(A^*\) can separate them. For \(j>1\), pushing the negation of \(\psi\)
+ through its quantifiers gives a
+ \(\Sigma_{j-1}[<]\) sentence separating \(Y\) from \(X\cap A^+\).
+-Conversely, for such a \(\varphi\), the sentence
+-\(\forall x\,\neg\varphi\) with \(x\) fresh accepts \(\eps\)
+-and separates \(X\) from \(Y\). Push the negation into \(\varphi\) as above.
++Conversely, given such a separator \(\theta\), the sentence
++\(\forall x\,\neg\theta\) with \(x\) fresh accepts \(\eps\)
++and separates \(X\) from \(Y\). Push the negation into \(\theta\) as above.
+ \end{remark}
+ \end{samepage}
+ 
+ \section{Extension to bases of group languages}\label{sec:extension}
+ 
+-In the algorithm for \eqref{eq:hierarchy} the trivial base let us
+-choose the witnesses \(h,z\) in \eqref{eq:comparison} independently
++In \eqref{eq:comparison} we seek a word \(h\) carrying the old
++value and a word \(z\) carrying the middle value. The trivial
++base of \eqref{eq:hierarchy} let us choose them independently
+ at level one. At higher levels
+ the reversed inequality alone sufficed. How can we decide
+ which values occur when the base imposes further constraints
+@@ -2428,7 +2449,7 @@
+ group.
+ Let \(\cG\) be a quotienting Boolean algebra of group languages.
+ We assume that, given a regular language \(B\), we can decide whether
+-\(\{\eps\}\) is \(\cG\)_separable from \(B\).
++\(\{\eps\}\) is \(\cG\)_separable from~\(B\).
+ 
+ For a quotienting Boolean algebra of group languages with decidable
+ separation, Place and Zeitoun~\cite[Thm.~8]{place2019separation}
+@@ -2444,8 +2465,9 @@
+ For every \(j>0\), separation and membership are decidable for \(\cP_j\).
+ \end{theorem}
+ 
+-Why should separation of the empty word suffice? Insertion takes
+-place at an idempotent. Under morphisms into finite groups
++Why should separation of the empty word suffice? To obtain a
++necessary condition we return to the insertion rule
++\eqref{eq:insertion}, which applies at an idempotent word. Under morphisms into finite groups
+ all idempotents have the same image as \(\eps\), since the only
+ idempotent of a group is its neutral element.
+ 
+@@ -2487,7 +2509,8 @@
+ \begin{theorem}\label{thm:extended}
+ Under these hypotheses, given \(j>0\) and a surjective morphism
+ \(\mu\colon A^*\to M\) into a finite monoid, we can compute
+-\(\cT\) for \(\cW=\cP_j\) and construct automata for the
++the relation \(\cT\) of common first witnesses for
++\(\cW=\cP_j\) and construct automata for the
+ languages \(B_m\in\cP_j\) of \eqref{eq:cover}, each disjoint
+ from \(\mu^{-1}(m)\).
+ Consequently separation and membership are decidable for \(\cP_j\).
+@@ -2669,13 +2692,16 @@
+ \end{proof}
+ 
+ \begin{proof}[Proof of \Cref{thm:extended,thm:base}]
+-Take \(b=b(2^M)\) ordinary rounds for \(\mu\) at level \(j\)
++For the input morphism \(\mu\colon A^*\to M\) form \(Q_b\) by
++\(b=b(2^M)\) ordinary rounds at the requested level \(j\)
+ with the classes \(\cP_j,\cV_j\) of \Cref{lem:jump}.
+ By \eqref{eq:ordinary} and \Cref{thm:word,lem:bound}, the
+-values occurring in \(Q_b\) form precisely \(\cT\).
++values occurring in \(Q_b\) form precisely the relation \(\cT\)
++of common first witnesses.
+ By \Cref{thm:trace} these values are the \(r\) with
+ \(K_r\neq\emptyset\). We can do this for every input morphism,
+-so \Cref{rem:automata} gives the languages \(B_m\) and
++so \Cref{rem:automata} gives the languages \(B_m\) avoiding
++\(\mu^{-1}(m)\) and
+ \eqref{eq:separator} gives separation. For the two bases of
+ \Cref{thm:base} we verified \eqref{eq:identity} after
+ \Cref{thm:extended}.
+@@ -2723,7 +2749,7 @@
+ 
+ If reversal alone sufficed, we could insert \(000\) into
+ \(\{011\}\) at \(h\). Since \(011\) is idempotent, this would
+-give \(000\in D(h)\) for \(\cW=\cP_2\), contradicting the
++put \(000\) in the full support \(D(h)\) for \(\cW=\cP_2\), contradicting the
+ separating language in \(\cC\subseteq\cP_2\). Thus the forward
+ inequality in \Cref{lem:jump} is needed in general at \(i=2\).
+ \end{example}
+@@ -2745,11 +2771,13 @@
+ for a quotienting lattice imply decidability of separation for
+ its polynomial closure?
+ 
+-For a morphism \(\mu\colon A^*\to M\), the \(|M|\) languages
+-\(B_m\) answer all the questions in \eqref{eq:cover}. How large
+-a monoid is needed to recognize them simultaneously? Can one
+-give a smaller bound if only \eqref{eq:separator} is required
+-for all pairs of languages recognized by \(\mu\)?
++Given \(j\) and \(\mu\colon A^*\to M\), how small a monoid
++can recognize simultaneously some family \((B_m)_{m\in M}\)
++satisfying \eqref{eq:cover} for all \(s,F\) as in \Cref{thm:main}?
++What is the worst case as a function of \(j,|A|,|M|\)?
++Does the bound improve if we only require
++\(\bigcap_{m\in\mu(Y)}B_m\) to separate \(X\) from \(Y\)
++whenever possible for languages recognized by \(\mu\)?
+ 
+ \printbibliography
+ \end{document}

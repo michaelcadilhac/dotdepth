@@ -1,0 +1,331 @@
+--- a/main.tex
++++ b/main.tex
+@@ -64,11 +64,12 @@
+ preceding level. Restricted to nonempty words, level \(j\)
+ gives exactly the languages defined by \(\Sigma_j[<]\) sentences.
+ 
+-For each element \(m\) of a finite monoid recognizing the
+-input languages, we construct one language \(B_m\) at level \(j\)
+-disjoint from the preimage of \(m\). For any two languages
+-recognized by the same morphism, intersect the \(B_m\) for
+-the images \(m\) of words in the second language.
++Fix a morphism from \(A^*\) onto a finite monoid \(M\)
++recognizing the input languages. For each \(m\in M\) we
++construct a language \(B_m\) at level \(j\) disjoint from the
++preimage of \(m\). For any two languages recognized by the
++same morphism, intersect the \(B_m\) for the images \(m\)
++of words in the second language.
+ This gives a separator whenever one exists.
+ 
+ To witness failure we may need limits of words. A sequence
+@@ -294,7 +295,6 @@
+ Hence \((0,\{aba,bab\})\notin\cT\).
+ \end{example}
+ 
+-
+ \subsection{One language for each image}
+ 
+ A language \(B_m\in\cW\) disjoint from \(\mu^{-1}(m)\)
+@@ -322,7 +322,7 @@
+ The same \(B_m\) must serve for all \(s,F\).
+ In \Cref{ex:aba}, neither \(B_{aba}\) nor \(B_{bab}\) can
+ contain \(\mu^{-1}(0)\), but together they must cover it.
+-We can already see how to do this. Take
++For this pair of images take
+ \[
+  B_{aba}=A^*bA^*bA^*,\qquad B_{bab}=A^*aA^*aA^*.
+ \]
+@@ -351,12 +351,13 @@
+ 
+ Take an \emph{idempotent} word \(h\), that is, \(h^2=h\).
+ For \(\cW=\pol(\cV)\), if \(h\leq_{\cV}z\), then \(h\leq_{\cW}hzh\).
+-Indeed a marked product containing \(h\) can single out only
+-finitely many positions. Write \(h\) as a long product of copies
+-of itself. In an interior copy containing none of these positions,
+-the only constraint comes from a quotient of a factor language
+-in \(\cV\). Thus we may substitute \(z\) for that copy
+-(\Cref{lem:insert}).
++The idea is to work with finite words representing \(h,z\)
++in a monoid recognizing a given marked product.
++Repeat the representative of \(h\) so often that in any
++factorization witnessing membership, some interior copy
++contains no marked position. Replacing that copy only requires
++preserving membership in a quotient of one factor language.
++This is where we use \(h\leq_{\cV}z\) (\Cref{lem:insert}).
+ Now if \(F\subseteq D(h)\), we can replace
+ the two outside copies of \(h\) independently by words above \(h\)
+ in the preorder of \(\cW\) with any two prescribed images in \(F\).
+@@ -398,7 +399,8 @@
+ 
+ In particular, the rules produce \(D(u)\) as a single member
+ of \(P(u)\), although none allows arbitrary unions.
+-\subsection{How to compute the common witnesses}
++
++\subsection{Which sets have a common first witness?}
+ 
+ The rules of \Cref{thm:word} concern infinitely many words.
+ We use finite monoids in two ways.
+@@ -407,9 +409,9 @@
+ To prove that the rules generate the full support at \(u\),
+ we first apply them using only the image of \(u\) under a finite
+ morphism \(\lambda\) that records \(\mu\) and possibly more information.
+-For instance \(\lambda\) might distinguish \(aa\) and \(bb\)
+-in \Cref{ex:aba}. We keep a family of sets at each image.
+-Taking their union could put \(aba\) and \(bab\) together at \(0\).
++We keep a family of sets at each image. For instance with
++\(\lambda=\mu\) in \Cref{ex:aba}, taking the union at \(0\)
++would put \(aba\) and \(bab\) together.
+ 
+ Using Simon's factorization forest theorem, we cover each
+ preimage under \(\lambda\) by finitely many languages in \(\cW\).
+@@ -426,7 +428,7 @@
+ image of \(u\) decrease in each fixed round to the family at
+ \(u\) (\Cref{sec:convergence}).
+ 
+-\mypar{Computing which sets occur}
++\mypar{Recursion on the rounds}
+ To know when the finite families give exactly \(\cT\) after
+ projection to \(M\), we compute \(\cT\) independently by recursion
+ on the rounds. At level \(i\), consider inserting \(m\) into
+@@ -445,10 +447,16 @@
+ collected images of a morphism in \(D(u)\). In
+ \Cref{sec:parameter,sec:identities} we show that the same
+ insertion rules suffice. In \Cref{sec:eval} we turn the
+-reversal into a terminating recursion and in \Cref{sec:logic}
+-we use the finite covers to construct the \(B_m\) and prove \Cref{thm:logic}.
++reversal into a terminating recursion.
++Once the projected pairs give exactly \(\cT\), every set
++obtained over \(s\) must omit some \(m\in F\) if \((s,F)\)
++is absent. In \Cref{sec:logic} we therefore take for \(B_m\)
++the union of the covering languages disjoint from \(\mu^{-1}(m)\),
++then translate the separator into a sentence.
++\ifdefined\logiconly\else
+ We finally ask how to start the recursion with languages recognized
+ by finite groups in place of \(\emptyset,A^*\).
++\fi
+ 
+ \mypar{Related work}
+ We follow Almeida's profinite approach to
+@@ -514,7 +522,7 @@
+ \mypar{Comparing words by finitely many languages}
+ Given finitely many languages in a quotienting lattice \(\cV\),
+ adjoin all their two-sided word quotients. For the resulting
+-finite family \(\cL\subseteq\cV\) put
++family \(\cL\), put
+ \[
+            q(w)=\{L\in\cL\mid w\in L\},
+ \]
+@@ -674,8 +682,9 @@
+ Finitely many such languages cover \(X\), so take their union.
+ \end{proof}
+ 
+-Return to the surjective morphism \(\mu\colon A^*\to M\) and
+-\(\cW=\pol(\cV)\). For \(s\in M\) and \(F\subseteq M\), can we
++For any quotienting lattice \(\cW\), let us apply this lemma
++to the relation \(\cT\) of common first witnesses for
++\(\mu\colon A^*\to M\). For \(s\in M\) and \(F\subseteq M\), can we
+ cover \(\mu^{-1}(s)\) by finitely many languages in \(\cW\),
+ each disjoint from \(\mu^{-1}(m)\) for some \(m\in F\)?
+ If \((s,F)\in\cT\), let \(u\) be a common first witness.
+@@ -690,6 +699,7 @@
+ 
+ \subsection{Profinite inequalities for polynomial closure}
+ 
++Return to \(\cW=\pol(\cV)\).
+ To compute the images above a product from those above its
+ factors, we show how a factorization of \(u\) induces one of \(v\) when \(u\leq_{\cW}v\).
+ For the corresponding factorization property see Almeida,
+@@ -736,8 +746,7 @@
+ language. This holds also for \(w=\eps\), taking the factor at
+ the cut. The quotient belongs to \(\cV\), hence contains \(h\),
+ then \(z\), and thus \(w'\). Substitution gives a word in the
+-product with the image of \(hzh\). As the morphism recognizes
+-the product, it contains \(hzh\). Finite unions preserve the
++product with the image of \(hzh\). Hence \(hzh\) belongs to the product. Finite unions preserve the
+ implication.
+ \end{proof}
+ \begin{proposition}\label{prop:sound}
+@@ -845,6 +854,7 @@
+ \(\{0,aba\}\) and \(\{0,bab\}\) at \(0\).
+ Their union has no common first witness of image \(0\).
+ \end{example}
++
+ \subsection{A finite cover of each preimage}
+ 
+ To obtain the full support \(D(u)\) at \(\hat\lambda(u)\), it
+@@ -1063,7 +1073,6 @@
+ Conversely every round is contained in the least solution.
+ \end{proof}
+ 
+-
+ \subsection{Convergence at a fixed round}
+ 
+ Choose increasing finite lists \(\cL_k\) exhausting \(\cV\).
+@@ -1143,6 +1152,7 @@
+ \(F\in P_{n+1}(v)\). These preimages form a neighborhood basis
+ at \(u\). By closedness \(F\in P_{n+1}(u)\), as required.
+ \end{proof}
++
+ \begin{proof}[Proof of \Cref{thm:word}]
+ By \Cref{lem:forest,lem:bound}, at the uniform bound \(b\)
+ the full support \(D(u)\) belongs to \(R_{b,k}(u)\) for
+@@ -1189,10 +1199,11 @@
+ 
+ At any stage write \(\lambda=\lambda_k\) and choose \(n>0\)
+ with \(e=\lambda(a^n)\) idempotent. Then \(4\mid n\) and
+-\(D(a^n)=\{1\}\). But \(h=a^\omega\) also has image \(e\).
+-We have \(h\leq_{\Pi_1[<]}a^k\) for
+-\(0\leq k\leq3\) by closedness. Inserting \(a^k\) gives
+-\(h\leq_{\cW}ha^kh\) with \(\hat\mu(ha^kh)=g^k\). Thus \(D(h)=M\),
++\(D(a^n)=\{1\}\). But \(h=a^\omega\) also has image \(e\),
++the unique idempotent power of \(\lambda(a)\).
++Only \(A^*\) in \(\Pi_1[<]\) contains \(h\), so
++\(h\leq_{\Pi_1[<]}a^i\) for \(0\leq i\leq3\). Inserting \(a^i\)
++gives \(h\leq_{\cW}ha^ih\) with \(\hat\mu(ha^ih)=g^i\). Thus \(D(h)=M\),
+ and we recover the whole support in round one at \(h\).
+ The words \(a^n,h\) have the same image \(e\) and different supports.
+ 
+@@ -1434,7 +1445,6 @@
+ This also proves simultaneous insertion at an idempotent \(e\)
+ of a finite monoid when \(t\) is idempotent.
+ 
+-
+ \subsection{From the supports at the generators to all supports}
+ 
+ We now prove the analogue of \Cref{thm:word} that will let us
+@@ -1603,7 +1613,6 @@
+ at depth \(d(\suppW(u))\).
+ \end{proof}
+ 
+-
+ \section{Collecting values by rounds}\label{sec:identities}
+ 
+ The left side of \eqref{eq:parameter} starts from a relation
+@@ -1872,7 +1881,6 @@
+ we do not have to compute \(T(\eps)\) to start the new sequence.
+ \end{proof}
+ 
+-
+ \section{Which values occur?}\label{sec:eval}
+ 
+ The identities in \Cref{prop:rewrite} operate on finite
+@@ -2110,6 +2118,10 @@
+ 
+ Thus \Cref{thm:occ} gives
+ \(\{(t,\hat\beta(u))\mid t\in Q(u),\ u\in \hat{A^*}\}\).
++For instance take \(Q=Q_b\) in \eqref{eq:ordinary} at the
++round bound \(b=b(2^M)\). By \Cref{thm:word,lem:bound} we can
++then decide which pairs in \(\cT\) have a common first witness
++in a prescribed regular language recognized by \(\beta\).
+ 
+ \section{Constructing the separators}\label{sec:logic}
+ 
+@@ -2126,8 +2138,12 @@
+ \end{equation}
+ The last set is computable by \Cref{thm:occ}.
+ 
+-We can now recognize when the finite families give exactly
+-\(\cT\) in \eqref{eq:projected}. At that stage the cover of
++Recall that \(\lambda_k\colon A^*\to N_k\) records \(\mu\)
++and membership in the languages of \(\cL_k\subseteq\Pi_{j-1}[<]\),
++among other finite images. Write \(\eta_k\)
++for the projection to \(M\). We can now check
++\eqref{eq:projected} by comparing the projected pairs with
++\(\cT\). At that stage the cover of
+ \Cref{lem:forest} supplies the languages we need. Each member
+ \(L\) of the cover can be included in \(B_m\) for every image
+ \(m\) it misses.
+@@ -2159,8 +2175,7 @@
+ entries if necessary. All the operations on languages are
+ effective on automata. In particular, we can compute \(\mu(L)\)
+ by testing which preimages meet \(L\).
+-The projection \(\eta_k\) takes the first coordinate of
+-\(\lambda_k\). By \eqref{eq:projected} the algorithm terminates.
++By \eqref{eq:projected} the algorithm terminates.
+ 
+ Each \(B_m\) is a finite union of languages in \(\cW\) missing
+ \(\mu^{-1}(m)\). If \((s,F)\in\cT\), let \(u\) be a common
+@@ -2182,8 +2197,9 @@
+ \end{proof}
+ 
+ \begin{example}\label{ex:separator}
+-Return to \Cref{ex:aba}. We can complete the two choices
+-of \(B_{aba},B_{bab}\) made there by taking \(B_0=\emptyset\)
++In the monoid of \Cref{ex:aba} we chose \(B_{aba}\) and
++\(B_{bab}\) to require \(bb\) and \(aa\), respectively, as
++scattered subwords. Complete the family by taking \(B_0=\emptyset\)
+ and, for \(t=\eps,a,b,ab,ba\), letting \(B_t\) consist of words
+ that are not scattered subwords of \(t\). These languages belong
+ to \(\Sigma_1[<]\). Indeed a word failing to be a scattered
+@@ -2194,12 +2210,14 @@
+ a word \(w\) lies outside \(B_m\). If \(w\) is a factor of
+ \(aba\) or \(bab\), these are exactly \(0\) and the nonzero
+ images containing \(w\) as a scattered subword. They all occur
+-above \(w\). If \(\mu(w)=0\), then \(w\) has \(aa\) or \(bb\)
+-as a scattered subword. In the first case only \(0,aba\) can
+-remain, with common first witness \(aa\). In the second only
+-\(0,bab\) can remain, with witness \(bb\).
+-Thus in both cases all the remaining images have a common
+-first witness of the required image.
++above \(w\), since we can extend \(w\) to a nonfactor.
++If \(\mu(w)=0\), then \(w\) has \(aa\) or \(bb\)
++as a scattered subword. In the first case \(\{m\mid w\notin B_m\}\subseteq\{0,aba\}\),
++with common first witness \(aa\). In the second it is a subset
++of \(\{0,bab\}\), with witness \(bb\).
++Thus if \(w\) lies outside \(\bigcup_{m\in F}B_m\), then
++\((\mu(w),F)\in\cT\). A common first witness in turn precludes a cover, as in the
++proof of \Cref{thm:main}.
+ 
+ For \(X=\mu^{-1}(0)\) and \(Y=\{ab,ba\}\), formula
+ \eqref{eq:separator} now gives
+@@ -2221,19 +2239,22 @@
+ As usual an empty intersection denotes \(A^*\).
+ 
+ \begin{remark}\label{rem:automata}
+-For a quotienting lattice \(\cW\), suppose we can compute
++What if we cannot enumerate the factor languages used in
++Algorithm~\ref{alg:languages}? For a quotienting lattice
++\(\cW\), suppose we can compute
+ \(\cT\) for every input morphism. This alone suffices to
+ construct automata for the \(B_m\). Indeed singleton sets in
+ \(\cT\) decide separation, hence membership by taking the
+ complement as the second input. Enumerate all finite automata
+ and retain the languages in \(\cW\). Starting from \(B_m=\emptyset\),
+-add each retained language to every \(B_m\) whose preimage
+-\(\mu^{-1}(m)\) it misses. Stop when the inclusion in
++add each retained language \(L\) to \(B_m\) for every
++\(m\notin\mu(L)\). Stop when the inclusion in
+ \eqref{eq:cover} holds for every absent pair. Each such pair
+ has a finite cover by the argument following \Cref{lem:compact}.
+ There are finitely many pairs, so the procedure terminates.
+ For a present pair its common first witness precludes the inclusion.
+ \end{remark}
++
+ \subsection{Quantifier alternation on words}
+ 
+ We return to the logical question of \Cref{thm:logic}.
+@@ -2479,6 +2500,7 @@
+ extend to unions and intersections, giving \eqref{eq:identity}.
+ For \(\cC=\cG\) take the trivial morphism. Thus \Cref{thm:base}
+ will follow from \Cref{thm:extended}.
++
+ \subsection{Which values occur at words agreeing with the empty word?}
+ 
+ To apply \eqref{eq:identity}, we restrict the witnesses
+@@ -2588,7 +2610,6 @@
+ \((t,d)\) in the support at \(z\). Weaken the new coordinate
+ to \(\downset(t,d)\), keeping \((m,d')\) at that same word.
+ 
+-
+ \subsection{From generators to regular languages}
+ 
+ \begin{proof}[Proof of \Cref{thm:trace}]
+@@ -2646,7 +2667,7 @@
+ \end{proof}
+ 
+ \begin{proof}[Proof of \Cref{thm:extended,thm:base}]
+-Take the ordinary rounds \(Q_b\) for \(\mu\) at level \(j\)
++Take \(b=b(2^M)\) ordinary rounds for \(\mu\) at level \(j\)
+ with the classes \(\cP_j,\cV_j\) of \Cref{lem:jump}.
+ By \eqref{eq:ordinary} and \Cref{thm:word,lem:bound}, the
+ values occurring in \(Q_b\) form precisely \(\cT\).

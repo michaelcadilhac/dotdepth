@@ -1,0 +1,113 @@
+--- a/main.tex
++++ b/main.tex
+@@ -527,7 +527,7 @@
+ \(\eps\) for the empty word and \(a,b\) for letters. For a language
+ \(L\), the left quotient \(w^{-1}L\) is \(\{w'\mid ww'\in L\}\).
+ We write \(Lw^{-1}\) for the right quotient, defined symmetrically.
+-All language classes considered below consist of regular languages.
++We consider only regular languages.
+ 
+ A morphism \(\mu\colon A^*\to M\) into a finite monoid preserves
+ concatenation and the neutral element \(1\). It recognizes \(L\) if
+@@ -1492,8 +1492,6 @@
+ since the omitted updates add nothing. If none is
+ strict use \(t\) itself.
+ \end{proof}
+-This also proves simultaneous insertion at an idempotent \(e\)
+-of a finite monoid when \(t\) is idempotent.
+ 
+ \subsection{From the supports at the generators to all supports}
+ 
+@@ -1578,8 +1576,9 @@
+  U_e=\bigcap_{\substack{V\in\cL_k\\\lambda^{-1}(e)\subseteq V}} V .
+ \]
+ Keep the old values, take products and weaken to obtain
+-\(Q_{n+1}^\lambda\). Thus \(Q_n(u)\subseteq
+-Q_n^\lambda(\hat\lambda(u))\) by projection.
++\(Q_{n+1}^\lambda\). The proof of \Cref{lem:combine-values}
++applies at \(e\) as well, so \(t[J_e]\in Q_{n+1}^\lambda(e)\).
++By projection \(Q_n(u)\subseteq Q_n^\lambda(\hat\lambda(u))\).
+ 
+ \mypar{The bound and convergence}
+ The proof of \Cref{lem:depth} applies to the downset monoid
+@@ -1874,7 +1873,15 @@
+ neutral element is \((1,\downset1)\). Write \(\Phi_k^b\) for \(b\) rounds
+ on the new set coordinate, iterating in the first argument.
+ 
+-Why return to the new coordinate after copying a round?
++To obtain \(R\req_k T\), start with \(\Init(\alpha_T)\) and
++apply \(b\) rounds of index \(k\) with second argument \(T\).
++Read the outer rounds of \(R\) from left to right. In a round
++\(\Phi_i(Q,S)\), \(Q\) is the relation obtained so far in \(R\)
++and \(S\) supplies the middle values. Copy this round with
++\(S\) unchanged, then apply another \(b\) rounds on the new
++coordinate with second argument \(T\).
++
++Why return to the new coordinate after each copied round?
+ Collecting the values of \(T\) commutes with taking the strict
+ insertions on the old coordinate and their weakenings.
+ But a round also takes limits, where the full support may grow,
+@@ -1884,8 +1891,7 @@
+ \begin{proposition}\label{prop:rewrite}
+ Given the starting morphisms and sequences of rounds for \(R,T\),
+ we can compute a starting morphism and sequence of rounds for
+-\(R\req_k T\). To start the sequence and to copy a round
+-\(\Phi_i(Q,S)\), respectively, use these identities up to coordinate order.
++\(R\req_k T\). Up to coordinate order, the two steps satisfy
+ \begin{align}
+  \Init(\alpha)\req_k T&=\Phi_k^b(\Init(\alpha_T),T),\label{eq:start}\\
+  \Phi_i(Q,S)\req_k T&=\Phi_k^b(\Phi_i(Q\req_k T,S),T).\label{eq:old}
+@@ -1934,13 +1940,8 @@
+ Even if \(i=k\) and \(S=T\), the copied round acts on the
+ old coordinate and the following \(b\) rounds act on the new one.
+ 
+-Read the outer sequence of rounds given for \(R\) from left to right.
+-Start with
+-\(\Init(\alpha_T)\) and append \(b\) rounds of index \(k\) with
+-second argument \(T\). Copy each old round with its second argument
+-unchanged, appending another such block \emph{after each copied round}.
+-The two identities give \(R\req_k T\) by induction on the number of
+-copied rounds. We use the given instructions and the bound
++The two identities therefore give \(R\req_k T\) by induction
++on the number of copied rounds of \(R\). We use the given instructions and the bound
+ \(b\) of \Cref{lem:depth} without evaluating any round.
+ In particular, by \Cref{lem:letter}
+ we do not have to compute \(T(\eps)\) to start the new sequence.
+@@ -2398,8 +2399,9 @@
+ that reject \(\eps\). Join their recognizing morphisms and
+ restrict to the image to obtain \(\mu\colon A^*\to M\). By \Cref{prop:logic} we can equivalently
+ seek a separator in \(\Sigma_j[<]\) over \(A^*\).
+-Apply Algorithm~\ref{alg:languages}. By \eqref{eq:separator} it
+-suffices to test
++For the requested number \(j\) of blocks, Algorithm~\ref{alg:languages}
++gives the languages \(B_m\) avoiding \(\mu^{-1}(m)\).
++By \eqref{eq:separator} it suffices to test
+ \[
+                   X\subseteq L_Y=\bigcap_{m\in\mu(Y)}B_m .
+ \]
+@@ -2805,8 +2807,9 @@
+ 
+ For a single polynomial closure the word rules generate every
+ full support. In the logical hierarchy, reversing the comparison
+-at each alternation lets us compute \(\cT\) and thus recognize
+-when the projected families are exact.
++at each alternation lets us compute the relation \(\cT\) of
++pairs with a common first witness and thus recognize when the projected
++families are exact.
+ 
+ For a base \(\cC\) as in \Cref{thm:extended}, we use separation
+ of the empty word in \(\cG\) and a finite description of the
+@@ -2815,9 +2818,10 @@
+ polynomial closure preserve decidability of separation for
+ quotienting lattices?
+ 
+-Given \(j\) and \(\mu\colon A^*\to M\), how small a monoid
+-can recognize simultaneously some family \((B_m)_{m\in M}\)
+-satisfying \eqref{eq:cover} for all \(s,F\) as in \Cref{thm:main}?
++For level \(j\) and a morphism \(\mu\colon A^*\to M\), how small
++a monoid admits a single morphism recognizing all the languages
++\(B_m\) of \Cref{thm:main}? We may choose any family detecting
++every failure to find a common first witness by \eqref{eq:cover}.
+ What is the worst case as a function of \(j,|A|,|M|\)?
+ Does the bound improve if we only require
+ \(\bigcap_{m\in\mu(Y)}B_m\) to separate \(X\) from \(Y\)

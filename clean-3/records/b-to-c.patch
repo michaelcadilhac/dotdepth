@@ -1,0 +1,112 @@
+--- a/main.tex
++++ b/main.tex
+@@ -70,7 +70,7 @@
+ preimage of \(m\). For any two languages recognized by the
+ same morphism, intersect the \(B_m\) for the images \(m\)
+ of words in the second language.
+-This gives a separator whenever one exists.
++This gives a separator whenever one exists at level \(j\).
+ 
+ To witness failure we may need limits of words. A sequence
+ converges if its images under each finite monoid morphism
+@@ -352,7 +352,7 @@
+ Take an \emph{idempotent} word \(h\), that is, \(h^2=h\).
+ For \(\cW=\pol(\cV)\), if \(h\leq_{\cV}z\), then \(h\leq_{\cW}hzh\).
+ The idea is to work with finite words representing \(h,z\)
+-in a monoid recognizing a given marked product.
++in a monoid recognizing a given marked product and its factor languages.
+ Repeat the representative of \(h\) so often that in any
+ factorization witnessing membership, some interior copy
+ contains no marked position. Replacing that copy only requires
+@@ -408,25 +408,26 @@
+ \mypar{From finite monoids to words}
+ To prove that the rules generate the full support at \(u\),
+ we first apply them using only the image of \(u\) under a finite
+-morphism \(\lambda\) that records \(\mu\) and possibly more information.
++morphism \(\lambda\) that records the image under \(\mu\)
++and possibly more information.
+ We keep a family of sets at each image. For instance with
+ \(\lambda=\mu\) in \Cref{ex:aba}, taking the union at \(0\)
+ would put \(aba\) and \(bab\) together.
+ 
+ Using Simon's factorization forest theorem, we cover each
+ preimage under \(\lambda\) by finitely many languages in \(\cW\).
+-For each covering language \(L\), the rules give a set containing
+-\(\mu(L)\) at the image being covered. If \(u\in L\), then
+-\(D(u)\subseteq\mu(L)\), as every word above \(u\) also belongs
+-to \(L\) (\Cref{sec:forest}).
++For each profinite word \(u\), some language \(L\) in this cover
++contains \(u\) and the rules give a set containing \(\mu(L)\)
++at \(\hat\lambda(u)\). Then \(D(u)\subseteq\mu(L)\), as every
++word above \(u\) also belongs to \(L\) (\Cref{sec:forest}).
+ 
+ What prevents the finite rules from giving too much?
+ We count rounds, each making all available insertions and
+ closing again under products and weakening. We bound the number
+-of rounds in terms of \(M\) alone. As we record more finite
+-morphisms and more languages of \(\cV\), the families at the
+-image of \(u\) decrease in each fixed round to the family at
+-\(u\) (\Cref{sec:convergence}).
++of rounds in terms of \(M\) alone. We record finite morphisms
++and languages of \(\cV\) in turn, eventually including each one.
++In any fixed round the families at the image of \(u\) then
++decrease to the family at \(u\) (\Cref{sec:convergence}).
+ 
+ \mypar{Recursion on the rounds}
+ To know when the finite families give exactly \(\cT\) after
+@@ -936,8 +937,8 @@
+ 
+ Otherwise take the rightmost such interval. The concatenations
+ \(L,L'\) for the two intervals both have pair \((e,F)\).
+-If there are children between the intervals, their combined
+-word has image \(e\), so we may cover the two intervals
++If there are children between the intervals, their concatenation
++has image \(e\), so we may cover the two intervals
+ and everything between them by \(LU_eL'\).
+ If the intervals are adjacent use \(LL'\).
+ Continue after the second interval.
+@@ -1573,9 +1574,8 @@
+ \]
+ For each fixed \((x,l)\) the words \(v\) with
+ \(\hat\lambda(v)=x\) and \(l\in B(v)\) form a compact set.
+-For each such \(v\) choose \(V\in\cW\) containing \(v\) with
+-\(S[V]=\suppW(v)\), again forbidding the other values by
+-compact separation. We have
++For each such \(v\) choose \(V\) as above with
++\(v\in V\) and \(S[V]=\suppW(v)\). We have
+ \[
+            (l,\suppW(v))\in Q_b(v)\subseteq Q_b^\lambda(x)
+ \]
+@@ -2141,9 +2141,10 @@
+ Recall that \(\lambda_k\colon A^*\to N_k\) records \(\mu\)
+ and membership in the languages of \(\cL_k\subseteq\Pi_{j-1}[<]\),
+ among other finite images. Write \(\eta_k\)
+-for the projection to \(M\). We can now check
+-\eqref{eq:projected} by comparing the projected pairs with
+-\(\cT\). At that stage the cover of
++for the projection to \(M\). Every pair in
++\(\cT\) occurs among the projected pairs in \eqref{eq:projected}
++at every stage, since the word rules project. It remains to
++check that each projected pair belongs to \(\cT\). When equality holds, the cover of
+ \Cref{lem:forest} supplies the languages we need. Each member
+ \(L\) of the cover can be included in \(B_m\) for every image
+ \(m\) it misses.
+@@ -2177,7 +2178,7 @@
+ by testing which preimages meet \(L\).
+ By \eqref{eq:projected} the algorithm terminates.
+ 
+-Each \(B_m\) is a finite union of languages in \(\cW\) missing
++Each \(B_m\) is a finite union of languages in \(\cW\) disjoint from
+ \(\mu^{-1}(m)\). If \((s,F)\in\cT\), let \(u\) be a common
+ first witness. Then \(u\) belongs to none of the \(B_m\) for
+ \(m\in F\). A finite union covering \(\mu^{-1}(s)\) would
+@@ -2185,7 +2186,8 @@
+ 
+ Conversely suppose \((s,F)\notin\cT\) and let \(w\in\mu^{-1}(s)\).
+ At the successful stage put \(x=\lambda_k(w)\).
+-By \Cref{lem:forest,lem:bound}, some \(L\in\cH\) satisfies
++By \Cref{lem:forest,lem:bound}, some \(L\) on the list
++\(\cH\) constructed at this stage satisfies
+ \[
+         w\in L,\qquad \mu(L)\subseteq G
+           \quad\text{for some }G\in P_b^{\lambda_k,\cL_k}(x).
