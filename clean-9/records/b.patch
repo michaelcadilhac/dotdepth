@@ -1,0 +1,166 @@
+--- main.tex
++++ main.tex
+@@ -387,7 +387,7 @@
+ For a given \(u\), even access to every finite coordinate
+ \(\hat\alpha(u)\) need not let us compute \(D(u)\) (\Cref{ex:cyclic}).
+ 
+-\mypar{How do we certify an insertion?}
++\mypar[]{How do we certify an insertion?}
+ Suppose we want to insert \(m\) into \(E\) obtained at \(h\).
+ We need a profinite word \(z\) of image \(m\) with
+ \(h\leq_{\Pi_{j-1}[<]}z\), i.e., \(z\leq_{\Sigma_{j-1}[<]}h\).
+@@ -396,17 +396,20 @@
+ Thus where we kept a set of images we now keep a set of pairs.
+ Another reversal calls for a set of tuples of this larger monoid.
+ 
+-We do not know in advance how many reversals we shall need.
++Each reversal lowers the level of the new comparison. But the
++tuple still contains the earlier sets, and obtaining these may
++again require insertions at higher levels. How far must we go?
+ In \Cref{sec:algorithm} we allow a fixed number of successive
+ products with power monoids. Within these monoids we make all
+ insertions we can justify, including any enabled by earlier ones.
+ Increasing the number of products can only give more pairs in
+ \(\cT\). How do we know when we have them all?
+ 
+-\mypar{How do we rule out a pair?}
++\mypar[]{How do we rule out a pair?}
+ In \Cref{ex:aba}, the image \(0\) did not distinguish \(aa\)
+-from \(bb\). Keeping them distinct lets us rule out \(aba\) and
+-\(bab\) occurring together above a first witness of image \(0\).
++from \(bb\). Giving \(aa\) and \(bb\) singleton preimages and
++sending the other nonfactors to a new zero lets us exclude
++\((0,\{aba,bab\})\) (\Cref{ex:refinement}).
+ We shall refine the morphism to make more such distinctions.
+ On each refinement we compute a preorder at every level. At an
+ idempotent \(e\) we allow \(e\) to increase to \(eme\) if the
+@@ -415,17 +418,17 @@
+ witnesses. We prove that every unwanted pair is eventually excluded.
+ We stop when the surviving pairs are exactly those already obtained.
+ 
+-\mypar{Why does every true pair appear?}
++\mypar[]{Why does every true pair appear?}
+ A comparison used to justify an insertion might itself seem to
+ require that insertion. In \Cref{sec:meaning} we count the distinct
+ right products \(EF\) as \(F\) varies. Multiplication cannot increase
+ this number and an insertion that enlarges \(E\) decreases it.
+ Hence we can recover the input without inserting from \(E\).
+ To check the comparison we need one more set, at a lower level.
+-These two observations give an induction, starting with the
+-highest level, which proves that some finite depth suffices.
++Counting the remaining insertion inputs at each level, highest
++level first, gives an induction proving that some finite depth suffices.
+ 
+-\mypar{Why can we obtain the whole set at one profinite word?}
++\mypar[]{Why can we obtain the whole set at one profinite word?}
+ For a word \(w\), obtaining \(D(w)\) by the rules of \Cref{def:word}
+ reduces to the letters and \(\eps\), since
+ \(D(uv)=D(u)D(v)\) by \eqref{eq:multiply}. At \(\eps\)
+@@ -924,7 +927,7 @@
+ Instead keep every scattered subword of \(aba\) or \(bab\)
+ and send all other words to a zero. This adds just \(aa,bb\)
+ to the seven nonzero elements. Concatenation is again well defined,
+-since no context can restore a missing scattered subword.
++since if \(xwy\) is a scattered subword of \(aba\) or \(bab\), so is \(w\).
+ The only idempotents are \(1\) and the new zero. Thus the rule
+ allows insertion of words at arbitrary cuts, with the new zero
+ remaining zero. The three images projecting to the old \(0\)
+@@ -999,10 +1002,11 @@
+ 
+ \subsection{A lower bound by products and power monoids}
+ 
+-The upper bound allowed us to insert whenever two finite images
+-were comparable. To justify an insertion from a set \(E\), we
+-must keep track of the profinite word at which we obtained \(E\).
+-At level \(j\) the comparison we need is
++In \eqref{eq:upperrule} we checked the reversed comparison on
++finite images. To establish that a pair belongs to \(\cT\), we
++need one witness for both the input set and the comparison.
++For instance, to apply \Cref{def:word} at level \(j\) with
++\(h^2=h\) and \(E^2=E\), we seek
+ \begin{equation}\label{eq:ordinarycomparison}
+        z\leq_{\Sigma_{j-1}[<]}h,\qquad
+        \hat\mu(z)=m,\qquad \hat\mu(h)=s,\qquad E\in P(h)
+@@ -1038,8 +1042,10 @@
+ \]
+ This is inductive since \(m\in M_k\) with \(k<n\).
+ In particular, the first image and all sets of \(t\) refer to
+-the same \(u\). Our finite computation need only find enough
+-realized tuples to give every pair of \(\cT\).
++the same \(u\). Every projection \(\pi_k(t)\) is realized there too.
++At depth one, realization on the \((0,j)\) coordinate asks only
++for \(E\subseteq D(u)\). This suffices for soundness, even if
++we do not know that \(E\in P(u)\) as in \eqref{eq:ordinarycomparison}.
+ 
+ \mypar{Computation to depth \(N\geq1\)}
+ Start in each \(M_n\), \(0\leq n\leq N\), with the unit and the
+@@ -1172,7 +1178,7 @@
+ premises hold together at some finite depth, which we can
+ increase by one if necessary.
+ 
+-The comparison in \Cref{def:word} illustrates the
++The comparison in \eqref{eq:ordinarycomparison} illustrates the
+ difficulty. To insert \(m\) from \(E\) we want to know whether
+ \(E\) is obtainable at some \(h\) above a witness for \(m\).
+ We shall prove that obtaining \(E\) never requires a strict insertion
+@@ -1336,13 +1342,16 @@
+ 
+ Return to \(\cV_i=\Pi_{i-1}[<]\). We now use \Cref{thm:add}
+ to show that \eqref{eq:reverse} succeeds whenever we need it.
+-Consider an insertion at level two. Its middle must occur below
+-the input at level one. To detect this we adjoin a set of
+-level-one upper tuples to the middle. Inserting into this new
+-set requires only that the tuples used as middles there have
+-already been found. At level three we need one more comparison.
+-We make this induction precise.
++To justify a level-two insertion we add to the middle value a
++level-one set containing the input tuple. The tuples used as
++middles in building that set must themselves occur in the computation.
++At level three the added set is at level two. To build it we must
++detect level-one comparisons for the family supplying its middles.
++This explains why we need a statement about a whole family even
++when we want to insert just one element.
+ 
++We distinguish finding a tuple from finding it together with a
++specified tuple above its witness.
+ For \(W(z)\subseteq M_n\) with closed graph put
+ \(W\in\mathcal A_0\) if \(W(z)\subseteq O_n\) for every \(z\).
+ For \(1\leq i<j\), put \(W\in\mathcal A_i\) if the following
+@@ -1915,28 +1924,29 @@
+ By \Cref{thm:main} we can compute the pairs with a common
+ first witness. For separation we use the pairs with a
+ singleton second coordinate, as in \eqref{eq:separator}.
+-Why take subsets separately?
++Taking subsets of the union for each first image would give
++the same singletons. What would this get wrong about \(\cT\)?
+ 
+ \begin{example}\label{ex:output}
+ Return to the monoid \(M\) of factors of \(aba\) and \(bab\) in
+ \Cref{ex:aba}, with neutral element \(1=\eps\). What does
+ the computation give for \(0\), the absorbing image of words
+ that are factors of neither \(aba\) nor \(bab\)?
+-At level one any \(h,z\in\hat{A^*}\) satisfy
+-\(h\leq_{\Pi_0[<]}z\) in \Cref{def:word}. At \(\eps\) we start with
+-\(\{1\}\). The letters have images \(a,b\), so we may
+-insert each at \(\eps\). Products give
++At level one and depth one we start with the unit
++\((1,\{1\})\) in \(M_1\). Since \(a,b\) occur in \(M_0\),
++we can insert each separately at this unit. Multiplying the
++resulting pairs gives first image \(1\) and set
+ \[
+                (\{1,a\}\{1,b\})^2=\{1,a,b,ab\}^2=M,
+ \]
+ since the square adds \(ba,aba,bab\) and \(a\cdot a=0\) in \(M\).
+-Multiplying with the starting
+-singletons for the letters of \(aa\), we obtain at \(aa\)
++Alternating this pair with two copies of \((a,\{a\})\)
++gives first image \(0\) and set
+ \[
+                     M\{a\}M\{a\}M=\{0,aba\}.
+ \]
+ Indeed \(aba\) is the only factor of \(aba\) or \(bab\) containing
+-two \(a\)'s. Similarly we get \(\{0,bab\}\) at \(bb\).
++two \(a\)'s. With \(b\) in place of \(a\) we get \(\{0,bab\}\).
+ Every value with first coordinate \(0\) has its set contained
+ in one of these two sets. Indeed, if a profinite word above the first witness has nonzero image,
+ it is a factor of \(aba\) or \(bab\). The first witness must

@@ -1,0 +1,120 @@
+--- main.tex
++++ main.tex
+@@ -83,7 +83,7 @@
+ 
+ For a lower bound we multiply pairs \((s,E)\) componentwise,
+ using setwise multiplication for the second component.
+-At an idempotent pair we enlarge \(E\) to \(E\cup E\{m\}E\) if a
++At an idempotent pair we can enlarge \(E\) to \(E\cup E\{m\}E\) if a
+ profinite word of image \(m\) has a witness for \((s,E)\) above it
+ at the preceding level. We therefore
+ keep sets of pairs above a common witness, just as we kept sets of images.
+@@ -398,7 +398,7 @@
+ \(h\leq_{\Pi_{j-1}[<]}z\), i.e., \(z\leq_{\Sigma_{j-1}[<]}h\).
+ We have reversed the comparison. We seek the pair
+ \((\hat\mu(h),E)\) among the pairs obtainable above a common \(z\).
+-These pairs form the monoid \(M\times 2^M\) with coordinatewise
++These pairs lie in the monoid \(M\times 2^M\) with coordinatewise
+ multiplication. We now keep a set of pairs, which we can in turn
+ multiply when we reverse another comparison.
+ 
+@@ -530,7 +530,6 @@
+ any regular language \(L\), whether a language in the base
+ contains \(\eps\) and misses \(L\) (\Cref{thm:base}).
+ \fi
+-\clearpage
+ 
+ \section{Preliminaries}\label{sec:prelims}
+ 
+@@ -1046,8 +1045,8 @@
+ This is inductive since \(m\in M_k\) with \(k<n\).
+ In particular, the first image and all sets of \(t\) refer to
+ the same \(u\). Every projection \(\pi_k(t)\) is realized there too.
+-At depth one, realization on the \((0,j)\) coordinate asks only
+-for \(E\subseteq D(u)\). This suffices for soundness, even if
++At depth one, the set \(E=t_{0,j}\) need only be contained
++in \(D(u)\), the set of images above \(u\) at level \(j\). This suffices for soundness, even if
+ we do not know that \(E\in P(u)\) as in \eqref{eq:ordinarycomparison}.
+ 
+ \mypar{Computation to depth \(N\geq1\)}
+@@ -1088,7 +1087,7 @@
+ Take \(j=3\) and \(\mu(a)=g\) generating the cyclic group of
+ order four of \Cref{ex:cyclic}. We shall obtain
+ \((1,\{1,g\})\) using two successive reversals. Write
+-\(x=\beta_1(a),\ y=\beta_2(a),\ d=\beta_3(a)\).
++\(x=\beta_1(a)\), \(y=\beta_2(a)\) and \(d=\beta_3(a)\).
+ All three have fourth power the unit of the corresponding monoid.
+ 
+ To insert \(g\) into the unit of \(M_1\) on coordinate \((0,3)\),
+@@ -1127,7 +1126,8 @@
+ 
+ \begin{lemma}\label{lem:lower-sound}
+ Every tuple in \(O_n^{(N)}\) is realized at some profinite word.
+-In particular, \(L_N\subseteq\cT\).
++In particular, \(L_N\) is contained in the relation \(\cT\)
++of common first witnesses.
+ \end{lemma}
+ \begin{proof}
+ Realization is preserved under products and limits. This follows
+@@ -1275,7 +1275,7 @@
+ \end{proof}
+ 
+ This preserves the entire tuple at the very same profinite word.
+-To show that every tuple occurs in the computation, it will suffice
++To show that every tuple of \(P\) occurs in the computation, it suffices
+ to check the unit, the letters and the outputs of strict insertions.
+ Write \(B_P\) for the pairs \((\eps,1)\), \((a,\beta_n(a))\)
+ and all pairs \((h,r)\) obtained by a strict insertion in
+@@ -1341,7 +1341,8 @@
+ Conversely forgetting the first image in \(Q\) gives a family
+ satisfying \Cref{def:word}, including the initial singleton
+ at each \(u\) by products and limits. Minimality gives equality.
+-Now \(D_S(u)=D(u)\), proving the theorem.
++Now \(D_S(u)\) is the set \(D(u)\) of all images above \(u\),
++proving the theorem.
+ \end{proof}
+ 
+ \subsection{Which comparisons does the finite computation detect?}
+@@ -1444,7 +1445,7 @@
+ In particular \(W\in\mathcal A_{j-1}\). Extend the depth-zero
+ family by \((0,j)\) with middle graph \(W\). For each \(u\in\hat{A^*}\),
+ \Cref{lem:complete,thm:add} now give \(t\in O_1\) with
+-\(\pi_0(t)=\hat\mu(u)\) and \(t_{0,j}=D(u)\). Thus we have all images above \(u\) together with its image.
++\(\pi_0(t)=\hat\mu(u)\) and \(t_{0,j}=D(u)\), the set of all images above \(u\).
+ Taking subsets in the lower bounds of \eqref{eq:lower} gives
+ every pair with a common first witness, i.e.,
+ \(\cT\subseteq\bigcup_N L_N\).
+@@ -1552,7 +1553,8 @@
+ \(S\) pass to the limit.
+ \end{proof}
+ 
+-This already proves one direction of \Cref{thm:add}, namely
++For the extension \(Q\) of \(P\) this gives one direction
++of \Cref{thm:add}, namely
+ \begin{equation}\label{eq:bound}
+         (p,E)\in Q(u)\quad\Longrightarrow\quad
+         p\in P(u),\qquad E\subseteq D_S(u).
+@@ -1947,9 +1949,10 @@
+ the computation give for \(0\), the absorbing image of words
+ that are factors of neither \(aba\) nor \(bab\)?
+ At level one and depth one we start with the unit
+-\((1,\{1\})\) in \(M_1=M\times 2^M\). Since \(a,b\) occur in \(M_0=M\),
+-we can insert each separately at this unit. Multiplying the
+-resulting pairs gives first image \(1\) and set
++\((1,\{1\})\) in \(M_1=M\times 2^M\). The letter images \(a,b\) are
++already available in \(M_0=M\), so we can insert each separately
++at this unit. Multiplying the two pairs and squaring the product
++gives first image \(1\) and set
+ \[
+                (\{1,a\}\{1,b\})^2=\{1,a,b,ab\}^2=M,
+ \]
+@@ -2504,7 +2507,8 @@
+ 
+ Join \(\theta\) to the first \(N\) finite morphisms to obtain
+ \(\alpha_N\). Stop when \(L_N\) equals the upper bound \(B_{\alpha_N}\).
+-By \Cref{lem:groups-upper} and finiteness the bounds eventually agree. For the projection \(\rho\colon M_0\to M\) we have
++By \Cref{lem:groups-upper} and finiteness the bounds eventually agree. Projecting by \(\rho\colon M_0\to M\) to the original monoid
++gives the requested relation
+ \[
+        \cT=\{(\rho(s),\rho(E))\mid(s,E)\in\cT_\theta\},
+ \]

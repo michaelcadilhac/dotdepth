@@ -1,0 +1,424 @@
+--- main.tex
++++ main.tex
+@@ -75,17 +75,19 @@
+ contains \(v\). Separation fails at level \(j\) exactly when
+ some \(v\) in the second language lies above some \(u\) in the first.
+ 
+-We compute which sets of images occur above a common first witness.
+-We approach this finite relation from both sides. To bound it from
+-above we distinguish more and more words by finite morphisms.
+-On each finite monoid we compute a preorder per level by closing
+-under multiplication, transitivity and insertion at idempotents.
+-To obtain witnesses we keep the image of the first profinite word
+-together with a set of images above it. An insertion requires
+-a comparison in the opposite direction one level lower. We
+-therefore keep sets of such pairs, and repeat this construction
+-using products and power monoids. We prove that the two computations
+-eventually agree.
++For each image \(s\) we compute the sets \(E\) of images that occur above
++one and the same profinite word of image \(s\). We approach this finite relation
++from both sides. For an upper bound we refine the morphism, computing a
++preorder at each level on its finite image. At an idempotent \(e=e^2\)
++we put \(e\) below \(eme\) if the preceding preorder puts \(m\) below \(e\).
++
++For a lower bound we multiply pairs \((s,E)\) componentwise,
++using setwise multiplication for the second component.
++At an idempotent pair we enlarge \(E\) to \(E\cup E\{m\}E\) if a
++profinite word of image \(m\) has a witness for \((s,E)\) above it
++at the preceding level. We therefore
++keep sets of pairs above a common witness, just as we kept sets of images.
++We repeat this construction with these larger monoids. We prove that the bounds eventually agree.
+ \end{abstract}
+ 
+ \clearpage
+@@ -328,15 +330,17 @@
+ \(h\leq_{\cV}z\). The resulting word has the image of \(hzh\)
+ (\Cref{lem:insert}).
+ 
+-Thus \(h\leq_{\cW}hzh\) when \(h^2=h\). If \(E^2=E\subseteq D(h)\),
++Thus \(h\leq_{\cW}hzh\) when \(h^2=h\). If \(E\subseteq D(h)\),
+ we can replace the two copies of \(h\) in \(hzh\) independently
+ by profinite words above \(h\). With \(m=\hat\mu(z)\) this gives
+ \begin{equation}\label{eq:wordrule}
+                  E\cup E\{m\}E\subseteq D(h).
+ \end{equation}
+ We call the operation taking \(E\) to \(E\cup E\{m\}E\)
+-an \emph{insertion}. The resulting set need not be idempotent.
+-Since \(h^2=h\), multiplying the set by itself allows two insertions.
++an \emph{insertion}. We restrict the rule to \(E^2=E\) so that
++we can multiply the results of several insertions without losing
++any of them. Indeed, each result contains \(E\) and is unchanged
++by multiplication by \(E\) on either side. It need not itself be idempotent.
+ 
+ We may also pass to limits. Write \(u_n\to u\) when, for each
+ finite morphism \(\alpha\), we have \(\hat\alpha(u_n)=\hat\alpha(u)\)
+@@ -345,6 +349,7 @@
+ pass to a convergent subsequence of its witnesses
+ (\Cref{sec:prof,prop:sound}).
+ 
++\begin{samepage}
+ \begin{definition}\label{def:word}
+ Let \(\mu\colon A^*\to M\) be a morphism into a finite monoid
+ and \(\cV\) a quotienting lattice. Take the least assignment of a
+@@ -359,7 +364,7 @@
+ then \(E\cup E\{\hat\mu(z)\}E\in P(h)\).
+ \end{itemize}
+ \end{definition}
+-
++\end{samepage}
+ 
+ Least means for pointwise inclusion. Intersecting all solutions
+ gives the least one since each rule is preserved by intersection.
+@@ -393,8 +398,9 @@
+ \(h\leq_{\Pi_{j-1}[<]}z\), i.e., \(z\leq_{\Sigma_{j-1}[<]}h\).
+ We have reversed the comparison. We seek the pair
+ \((\hat\mu(h),E)\) among the pairs obtainable above a common \(z\).
+-Thus where we kept a set of images we now keep a set of pairs.
+-Another reversal calls for a set of tuples of this larger monoid.
++These pairs form the monoid \(M\times 2^M\) with coordinatewise
++multiplication. We now keep a set of pairs, which we can in turn
++multiply when we reverse another comparison.
+ 
+ Each reversal lowers the level of the new comparison. But the
+ tuple still contains the earlier sets, and obtaining these may
+@@ -423,7 +429,9 @@
+ require that insertion. In \Cref{sec:meaning} we count the distinct
+ right products \(EF\) as \(F\) varies. Multiplication cannot increase
+ this number and an insertion that enlarges \(E\) decreases it.
+-Hence we can recover the input without inserting from \(E\).
++Thus once we enlarge \(E\) by insertion we can never return to
++its count. We can therefore obtain \(E\) at \(h\) without using
++any such insertion from \(E\).
+ To check the comparison we need one more set, at a lower level.
+ Counting the remaining insertion inputs at each level, highest
+ level first, gives an induction proving that some finite depth suffices.
+@@ -546,14 +554,10 @@
+ Joining several morphisms means taking their tuple, again
+ restricted to its image. We say that \(\alpha\) \emph{refines} \(\mu\)
+ if equal \(\alpha\)_images imply equal \(\mu\)_images.
+-Thus \(\mu=\pi\alpha\) for a morphism \(\pi\) on the image of \(\alpha\). To retain just the distinctions
+-needed for a single language \(L\) in all contexts, the
+-\emph{syntactic morphism} of \(L\) identifies
+-two words exactly when they belong to the same two-sided word quotients of \(L\).
+-For any morphism \(\mu\) recognizing \(L\), the quotient
+-\(w^{-1}L(w')^{-1}\) depends only on \(\mu(w),\mu(w')\). Thus there are
+-finitely many quotients, and the syntactic morphism is computable
+-and factors through \(\mu\) restricted to its image.
++Thus \(\mu=\pi\alpha\) for a morphism \(\pi\) on the image of \(\alpha\).
++If \(\mu\) recognizes \(L\), each quotient \(w^{-1}L(w')^{-1}\)
++is recognized by \(\mu\) and depends only on \(\mu(w),\mu(w')\).
++Thus \(L\) has only finitely many such quotients.
+ 
+ \mypar{Intersecting marked products}
+ When several marked products use the same part of a word, we
+@@ -570,8 +574,7 @@
+ Thus equality under \(q\) is a congruence and inclusion is
+ compatible with multiplication. \(q(A^*)\), ordered by inclusion,
+ is a finite monoid with product \(q(w)q(w')=q(ww')\) and neutral element
+-\(q(\eps)\). For one initial language we
+-recover its syntactic morphism. For each word \(w\), the words \(w'\) with
++\(q(\eps)\). For each word \(w\), the words \(w'\) with
+ \(q(w)\subseteq q(w')\) form the language
+ \(\bigcap_{L\in q(w)}L\) in \(\cV\), with empty intersection \(A^*\).
+ 
+@@ -1070,8 +1073,8 @@
+ \end{itemize}
+ Indeed, if \(q\) is realized at \(z\), the first condition
+ gives \(m\) at \(z\) and the second gives \(t\) at some \(h\)
+-above \(z\) at level \(i-1\). We can use \eqref{eq:reverse}
+-without having obtained \(t\) separately.
++above \(z\) at level \(i-1\). Only the projection of \(q\) and this one set enter the comparison.
++We need not have obtained \(t\) separately.
+ 
+ Every set being computed is finite and the rules only add elements.
+ Increasing \(N\) preserves all previous derivations. We obtain
+@@ -1153,8 +1156,9 @@
+ 
+ \subsection{The stopping rule}
+ 
+-For \(N=1,2,\ldots\), compute \(L_N\) of \eqref{eq:lower} and
+-\(B_{\alpha_N}\) of \eqref{eq:upper}, joining \(\mu\) to the
++For \(N=1,2,\ldots\), compute the lower bound \(L_N\) of
++\eqref{eq:lower} and the upper bound \(B_{\alpha_N}\) of
++\eqref{eq:upper}, joining \(\mu\) to the
+ first \(N\) finite morphisms. We may list these by enumerating
+ multiplication tables and letter images. Stop as soon as
+ \[
+@@ -1203,8 +1207,9 @@
+ That is, the set of pairs \((z,m)\) with
+ \(m\in W_{k,i}(z)\) is closed.
+ 
+-Let \(P(u)\subseteq M_n\), for \(u\in\hat{A^*}\), be the least
+-family given by the following rules.
++Use the morphism \(\beta_n\) of \eqref{eq:tower} and put
++\(\cV_i=\Pi_{i-1}[<]\). Let \(P(u)\subseteq M_n\), for
++\(u\in\hat{A^*}\), be the least family given by the following rules.
+ \begin{itemize}
+ \item \(1\in P(\eps)\) and \(\beta_n(a)\in P(a)\) for each letter \(a\).
+ \item \(P(u)P(v)\subseteq P(uv)\), and \(t\in P(u)\) if
+@@ -1214,7 +1219,7 @@
+ \(P(h)\) the tuple \(r\) obtained from \(t\) by replacing \(E\)
+ by \(G=E\cup E\{m\}E\).
+ \end{itemize}
+-Here \(\cV_i=\Pi_{i-1}[<]\). For the results about these families
++For the results about these families
+ alone we allow any quotienting lattices \(\cV_i\).
+ \end{definition}
+ 
+@@ -1270,7 +1275,8 @@
+ \end{proof}
+ 
+ This preserves the entire tuple at the very same profinite word.
+-We shall also need to know which tuples suffice to generate the family.
++To show that every tuple occurs in the computation, it will suffice
++to check the unit, the letters and the outputs of strict insertions.
+ Write \(B_P\) for the pairs \((\eps,1)\), \((a,\beta_n(a))\)
+ and all pairs \((h,r)\) obtained by a strict insertion in
+ \Cref{def:family} from an input in \(P(h)\).
+@@ -1351,12 +1357,15 @@
+ when we want to insert just one element.
+ 
+ We distinguish finding a tuple from finding it together with a
+-specified tuple above its witness.
++specified tuple above its witness. Recall that \(O_n\) consists of
++the tuples in \(M_n\) obtained at some finite depth.
+ For \(W(z)\subseteq M_n\) with closed graph put
+ \(W\in\mathcal A_0\) if \(W(z)\subseteq O_n\) for every \(z\).
+ For \(1\leq i<j\), put \(W\in\mathcal A_i\) if the following
+ holds for every \(\ell\geq n\) and every family \(S\) of
+ \Cref{def:family} on \(M_\ell\) belonging to \(\mathcal A_{i-1}\).
++We use the projection \(\pi_n\) onto \(M_n\) and the level-\(i\)
++set \(q_{\ell,i}\) added at step \(\ell+1\).
+ For all profinite words \(z,h\),
+ \begin{equation}\label{eq:classes}
+  \left.
+@@ -1433,10 +1442,12 @@
+ it at level \(i\). Thus \(W\in\mathcal A_i\).
+ 
+ In particular \(W\in\mathcal A_{j-1}\). Extend the depth-zero
+-family by \((0,j)\) with middle graph \(W\). Again
+-\Cref{lem:complete,thm:add} give a tuple in \(O_1\) with
+-\(\hat\mu(u)\) and \(D(u)\) for every \(u\). Taking subsets in
+-\eqref{eq:lower} gives \(\cT\subseteq\bigcup_N L_N\).
++family by \((0,j)\) with middle graph \(W\). For each \(u\in\hat{A^*}\),
++\Cref{lem:complete,thm:add} now give \(t\in O_1\) with
++\(\pi_0(t)=\hat\mu(u)\) and \(t_{0,j}=D(u)\). Thus we have all images above \(u\) together with its image.
++Taking subsets in the lower bounds of \eqref{eq:lower} gives
++every pair with a common first witness, i.e.,
++\(\cT\subseteq\bigcup_N L_N\).
+ The stopping rule of \Cref{sec:algorithm} therefore terminates.
+ \end{proof}
+ 
+@@ -1450,7 +1461,8 @@
+ coordinates added in this extension, we work in
+ \(M_n\times 2^{M_\ell}\). At an idempotent profinite word
+ \(h\), every suppressed singleton \(\{\hat\beta_k(h)\}\)
+-is itself idempotent. For \(\cW=\pol(\cV_i)\), we seek
++is itself idempotent, where \(\beta_k\) is the morphism into \(M_k\)
++of \eqref{eq:tower}. For \(\cW=\pol(\cV_i)\), we seek
+ at each \(u\) the set
+ \[
+                    D_S(u)=\bigcup_{u\leq_{\cW}v}S(v)
+@@ -1469,8 +1481,8 @@
+ tuple was obtained by an insertion?
+ 
+ \begin{lemma}\label{lem:split}
+-For every generated family \(P\) and all profinite
+-words \(u,v\), we have \(P(uv)=P(u)P(v)\).
++Every generated family \(P\) satisfies \(P(uv)=P(u)P(v)\)
++for all profinite words \(u,v\).
+ \end{lemma}
+ \begin{proof}
+ Keep in \(P(x)\) the tuples \(t\) that split at every cut
+@@ -1480,7 +1492,7 @@
+ satisfy all the rules of \Cref{def:family}.
+ 
+ We shall compare two cuts of the same profinite word.
+-If \(x_1x_2=uv\), then for some \(z\) we have
++If \(x_1x_2=uv\), then for some \(z\)
+ \[
+     x_1=uz,\quad v=zx_2 \qquad\text{or}\qquad
+     u=x_1z,\quad x_2=zv.
+@@ -1581,7 +1593,7 @@
+ giving \((1_{M_n},I)\) by \eqref{eq:bound}.
+ 
+ \begin{lemma}\label{lem:letter-support}
+-For each letter \(a\),
++For each letter \(a\) with image \(\beta_\ell(a)\) in \(M_\ell\),
+ \[
+                  D_S(a)=I\{\beta_\ell(a)\}I.
+ \]
+@@ -1637,8 +1649,8 @@
+ 
+ Multiplicativity of \(D_S\) now gives the greatest set at
+ every finite product of generators. Taking limits of these
+-sets may miss tuples, as the increase from \(\{1\}\) to \(M\)
+-in \Cref{ex:cyclic} illustrates. We shall find a single bound
++sets may miss tuples, as the increase from \(\{1\}\) to the
++whole cyclic group of order four in \Cref{ex:cyclic} illustrates. We shall find a single bound
+ that works for a whole set of products and at their limits.
+ 
+ \subsection{Approximating a stable submonoid by finite morphisms}
+@@ -1721,7 +1733,8 @@
+ excludes \(C_t\). Otherwise a sequence in \(C_t\) would
+ converge to \(u_0\). There are only finitely many tuples.
+ 
+-Count right products in \(2^{M_\ell}\), and put
++As in \Cref{lem:drop}, let \(c(E)=|E2^{M_\ell}|\) count
++the right products of \(E\), and put
+ \(b=|2^{M_\ell}|\). For \(d=1,\ldots,b\), apply
+ \Cref{lem:refine} to \(\alpha_{d-1}\) and all the closed
+ sets \(C_t,H_m\), obtaining a refinement \(\alpha_d\).
+@@ -1757,8 +1770,9 @@
+ \subsection{From generators to limits of products}
+ 
+ \begin{proof}[Proof of \Cref{thm:add}]
+-By \eqref{eq:bound} it remains to show that
+-\((p,D_S(u))\in Q(u)\) whenever \(p\in P(u)\).
++We extended \(P\) to \(Q\) to obtain the set \(D_S(u)\) of
++all tuples of \(S\) above \(u\). By \eqref{eq:bound} it remains
++to show that \((p,D_S(u))\in Q(u)\) whenever \(p\in P(u)\).
+ Induct on the number of enabled inputs on the old coordinates.
+ With no such input, the only generators are the unit and
+ letter images. In general, assume the assertion at all
+@@ -1854,7 +1868,7 @@
+ \((p,E)\in R(z)=R(v_e)\) for some \(z\in K_e\).
+ For each \(m\in D_S(v_e)\) we have \(m\in S(v)\) for some
+ \(v\) above \(v_e\) in \(\cW=\pol(\cV_i)\), hence also in \(\cV_i\).
+-Thus \(v_e\in H_m\). Since \(p^2=p\) and \(E^2=E\), stability
++Thus \(v_e\in H_m\), so \(v_e\) permits insertion of \(m\). Since \(p^2=p\) and \(E^2=E\), stability
+ gives \((p,E\cup E\{m\}E)\in R(v_e)\) for each such \(m\).
+ Multiply \((p,E)\) by all these pairs. Both \(v_e\) and the
+ tuple \(p\) stay fixed. We obtain \((p,G)\in R(v_e)\) with
+@@ -1921,8 +1935,8 @@
+ 
+ \subsection{Which pairs rule out separation?}
+ 
+-By \Cref{thm:main} we can compute the pairs with a common
+-first witness. For separation we use the pairs with a
++By \Cref{thm:main} we can compute the relation \(\cT\) of
++pairs with a common first witness. For separation we use the pairs with a
+ singleton second coordinate, as in \eqref{eq:separator}.
+ Taking subsets of the union for each first image would give
+ the same singletons. What would this get wrong about \(\cT\)?
+@@ -1933,7 +1947,7 @@
+ the computation give for \(0\), the absorbing image of words
+ that are factors of neither \(aba\) nor \(bab\)?
+ At level one and depth one we start with the unit
+-\((1,\{1\})\) in \(M_1\). Since \(a,b\) occur in \(M_0\),
++\((1,\{1\})\) in \(M_1=M\times 2^M\). Since \(a,b\) occur in \(M_0=M\),
+ we can insert each separately at this unit. Multiplying the
+ resulting pairs gives first image \(1\) and set
+ \[
+@@ -2181,11 +2195,9 @@
+ \(\delta\colon A^*\to F\) and a decidable relation \(\preceq\) on
+ \(\delta(A^*)\) such that
+ \begin{equation}\label{eq:identity}
+- \begin{gathered}
+- \eps\equiv_{\cG}h\equiv_{\cG}z\quad\Longrightarrow\\
++ \eps\equiv_{\cG}h\equiv_{\cG}z\quad\Longrightarrow\quad
+  (h\leq_{\cC}z\ \Longleftrightarrow\
+        \hat\delta(h)\preceq\hat\delta(z)).
+- \end{gathered}
+ \end{equation}
+ We retain the separation assumption on \(\cG\).
+ 
+@@ -2231,7 +2243,9 @@
+ \]
+ The last test uses \eqref{eq:emptyword} for
+ \(B=\alpha^{-1}(m)\). Use the upper bound \(B_\alpha\)
+-of \eqref{eq:upper}, projecting from \(H\) to \(M_0\).
++of \eqref{eq:upper}. For each \(s\in H\), project \(s\) and
++all the images above it under \(R_j\) to \(M_0\), then take
++subsets of the latter set.
+ 
+ \begin{lemma}\label{lem:groups-upper}
+ The sets \(B_\alpha\) decrease under refinement, and
+@@ -2279,9 +2293,13 @@
+ 
+ \subsection{Testing the lower bound by paths}
+ 
+-Use \(\theta\) at the bottom of \eqref{eq:tower}.
+-For a tuple \(t\in M_n\) let \(\delta_t\) be the projection
+-of \(\pi_0(t)\) to \(\delta(A^*)\). In the interpretation of
++Start \eqref{eq:tower} with \(\beta_0=\theta\). At step \(k+1\)
++we pass from \(M_k\) to \(M_k\times\prod_{i=1}^j 2^{M_k}\),
++adding the singleton \(\{\beta_k(a)\}\) for each level to the image
++of a letter \(a\). For \(t\in M_n\) write \(t_{k,i}\) for the set
++added at that step for level \(i\), \(k<n\). Write \(\pi_0(t)\)
++for the projection to \(M_0\) and \(\delta_t\) for its component
++in \(\delta(A^*)\). In the interpretation of
+ tuples use \(\cP_i\) in place of \(\Sigma_i[<]\).
+ To insert \(m\in M_k\) at an idempotent tuple \(t\in M_n\)
+ on coordinate \((k,i)\), we will seek witnesses \(h,z\) with
+@@ -2390,18 +2408,20 @@
+              \pi_0(m)=\hat\theta(z).
+ \]
+ This holds for every family of \Cref{def:family} since insertion leaves
+-the first coordinate unchanged. Keep the requirements on
+-\(\mathcal A_0\) and in \eqref{eq:classes}, using \(\cP_i\)
+-in place of \(\Sigma_i[<]\), and add the following conditions.
++the first coordinate unchanged. We require the same witnesses
++as before, now using \(\cP_i\) in place of \(\Sigma_i[<]\),
++and require neutral witnesses when \(z\) is neutral.
+ \begin{itemize}
+-\item At level zero, require \(W(z)\subseteq Z_n\) whenever
+-\(W\) is on \(M_n\) and \(z\) is neutral.
++\item For \(W\) on \(M_n\), membership in \(\mathcal A_0\) requires
++\(W(z)\subseteq O_n\) for every \(z\) and \(W(z)\subseteq Z_n\)
++when \(z\) is neutral.
+ \item For \(1\leq i<j\), suppose \(W\) is on \(M_n\),
+ \(S\) is a family of \Cref{def:family} on \(M_\ell\) in
+ \(\mathcal A_{i-1}\), \(\ell\geq n\), and
+ \(m\in W(z)\), \(t\in S(h)\), \(z\leq_{\cP_i}h\).
+-When \(z\) is neutral, require the joint witness
+-\(\pi_n(q)=m,\ t\in q_{\ell,i}\) in \(Z_{\ell+1}\).
++For \(W\in\mathcal A_i\) we require a joint witness \(q\in O_{\ell+1}\)
++with \(\pi_n(q)=m,\ t\in q_{\ell,i}\). When \(z\) is neutral
++we require such a \(q\) in \(Z_{\ell+1}\).
+ \end{itemize}
+ 
+ \begin{lemma}\label{lem:groups-complete}
+@@ -2458,7 +2478,7 @@
+ every language in \(\cG\) containing \(\eps\) contains \(u\),
+ hence eventually the profinite words of the products and their
+ path labels. No such language separates \(\{\eps\}\) from
+-\(K_{n,p}\). Thus \(p\in Z_n\), contradicting the choice of
++the language \(K_{n,p}\) of path labels to \(p\). Thus \(p\in Z_n\), contradicting the choice of
+ \(P\).
+ \end{proof}
+ 
+@@ -2475,13 +2495,15 @@
+ for itself with every idempotent input enabled. Again
+ \Cref{lem:groups-complete,thm:add} give in \(O_1\), for every \(u\),
+ the image \(\hat\theta(u)\) together with all images above
+-\(u\) in \(\cP_j\). Thus \(\bigcup_N L_N=\cT_\theta\), using
+-\eqref{eq:lower} with the reachable states \(O_1^{(N)}\).
++\(u\) in \(\cP_j\). The lower bounds \(L_N\) of \eqref{eq:lower}, computed
++with the reachable states \(O_1^{(N)}\), therefore exhaust the
++relation of common witnesses, \(\bigcup_N L_N=\cT_\theta\).
+ Indeed \Cref{lem:groups-paths} gives \(L_N\subseteq\cT_\theta\).
+ We use reachability here since
+ the common first witness need not be neutral.
+ 
+-As in \Cref{sec:algorithm}, stop when \(L_N=B_{\alpha_N}\).
++Join \(\theta\) to the first \(N\) finite morphisms to obtain
++\(\alpha_N\). Stop when \(L_N\) equals the upper bound \(B_{\alpha_N}\).
+ By \Cref{lem:groups-upper} and finiteness the bounds eventually agree. For the projection \(\rho\colon M_0\to M\) we have
+ \[
+        \cT=\{(\rho(s),\rho(E))\mid(s,E)\in\cT_\theta\},
+@@ -2501,11 +2523,13 @@
+ \subsection{When reversal alone fails at level two}
+ 
+ \begin{example}\label{ex:jump}
++\begin{samepage}
+ We exhibit a base \(\cC\) with first level
+ \(\cP_1=\pol(\cC)\), a finite morphism \(\mu\), an idempotent \(h\)
+ and a profinite word \(z\) such that \(z\leq_{\cP_1}h\), yet a language
+ in \(\cC\) separates \(\mu^{-1}(\hat\mu(h))\) from
+-\(\mu^{-1}(\hat\mu(hzh))\).
++\(\mu^{-1}(\hat\mu(hzh))\).\par
++\end{samepage}
+ Consider the monotone maps of \(0<1<2\) fixing \(0\), writing
+ a map as the list of its three values. On \(A=\{a,b\}\) take
+ \(\mu(a)=022\), \(\mu(b)=001\), multiplying from left to right.
