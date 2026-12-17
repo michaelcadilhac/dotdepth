@@ -11,7 +11,8 @@ For a fixed finite alphabet and a quotienting Boolean algebra of regular languag
 ## Sources and boundaries
 
 - The accepted mathematical baseline is [the source](../clean-13/paperman-uniformity.tex) and [its eight-page PDF](../clean-13/paperman-uniformity.pdf) at [commit eeb8153](https://github.com/michaelcadilhac/dotdepth/commit/eeb8153fa80a6f4132cde05e31952d4311da4b3a). Use the source for statements and notation and the PDF for the reading order. Acceptance fixes the starting point. Each expanded argument still requires verification.
-- Follow [CHARLES.md](../CHARLES.md) for mathematical structure and economy. Use [the old draft](../src/main.tex) for the authors' voice and compatible notation only. Its proof is flawed. Do not consult its arXiv version.
+- Follow the [architect brief](../.agents/skills/mathematical-structure/references/ARCHITECT.md) to expose the proof structure and the [simplifier brief](../.agents/skills/mathematical-structure/references/SIMPLIFICATION.md) to assess mathematical economy.
+- Use [the old draft](../src/main.tex) for the authors' voice and compatible notation only. Its proof is flawed. Do not consult its arXiv version.
 - Protect the baseline, earlier drafts and PDFs, annotations, bibliography sources and [research records](../proof-search/). Earlier approaches may help recover a justification. Check it against Paperman V before use. Keep the history of the search outside the manuscript.
 - Put future authorized sources, rendered versions, build products and review records under this directory. Give each stage a distinct source and PDF. Build the new source explicitly with LaTeX and latexmk. Leave all earlier versions untouched. No submission format or page limit has been selected.
 
