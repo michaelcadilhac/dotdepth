@@ -1,0 +1,484 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Separation by simultaneous transitions}}
+\newcommand{\arr}[1]{\xrightarrow{#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Pol}{\operatorname{Pol}}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\W}{\mathcal W}
+\newcommand{\G}{\mathcal G}
+\newcommand{\C}{\mathcal C}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1}\quad\ignorespaces}
+\titleformat{\section}{\large\bfseries}{\thesection.}{.6em}{}
+\titlespacing*{\section}{0pt}{1.4ex plus .3ex}{.7ex}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{.6em}{}
+\titlespacing*{\subsection}{0pt}{1.2ex plus .3ex}{.5ex}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+{\centering\Large Separation by simultaneous transitions\par}
+
+\section{Separation asks for one simultaneous transition}
+\noindent
+Put \(\W_0=\{\varnothing,A^*\}\), \(\W_k=\Pol(\co\W_{k-1})\) for \(k\ge1\).
+Work in \(\widehat{A^*}\), omitting hats on morphisms.
+Write \(u\le_\V v\) if \(u\in\overline L\) implies \(v\in\overline L\)
+for every \(L\in\V\), abbreviating \(\le_{\W_k}\) to \(\le_k\).
+
+\head{Input.}
+Two NFAs over \(A\) with nonempty state sets, no \(\eps\)-transitions, and \(j\ge 1\).
+Write \(p\arr{u}q\) for a transition under a profinite word \(u\),
+using the continuous extension of the transition morphism.
+Relations compose in reading order. By compactness the first language
+is \emph{not} \(\W_j\)-separable from the second iff
+\[
+ p\arr{u}q,\qquad r\arr{v}s,\qquad u\le_j v
+\]
+for some initial states \(p,r\) and final states \(q,s\) of the respective automata.
+We compute all such transitions \((p,r)\to(q,s)\) before testing the endpoints.
+On \(A^+\) this decides \(\Sigma_j[<]\)-separation.
+
+\head{Trees of comparisons.}
+Represent \(u\le_j v\) by an edge of level \(j\) from the first automaton to the second.
+More generally take a finite rooted tree \(T\), an automaton at each vertex
+and a label \((k,n)\) on each edge from parent to child.
+Here \(k\ge1\) is the level and \(n\ge1\) the multiplicity, initially one.
+Unfold such an edge into \(n\) copies of the whole subtree \(S\) below it,
+sharing the parent. Each copy occupies one \emph{position} on that edge.
+
+A realization at \(u\) assigns profinite words to the unfolded vertices,
+with \(u\) at the root and \(v\le_k w\) from parent to child at level \(k\).
+It gives an arrow on the product \(X_T\) of the state sets if each
+assigned word gives the corresponding transition. For instance,
+\[
+ \underbrace{
+ \begin{tikzpicture}[baseline=(a.base),>=stealth,inner sep=1.8pt]
+ \node (a) at (0,0) {\(\mathcal A\)};
+ \node (b) at (1.55,0) {\(\mathcal B\)};
+ \draw[->] (a) -- node[above] {\(\scriptstyle(k,2)\)} (b);
+ \end{tikzpicture}}_{\text{tree}}
+ \qquad
+ \underbrace{\begin{tikzpicture}[baseline=(a.base),>=stealth,inner sep=1.8pt]
+ \node (a) at (0,0) {\(u\)};
+ \node (b) at (1.25,.34) {\(v_1\)};
+ \node (c) at (1.25,-.34) {\(v_2\)};
+ \draw[->] (a) -- node[above] {\(\scriptstyle k\)} (b);
+ \draw[->] (a) -- node[below] {\(\scriptstyle k\)} (c);
+ \end{tikzpicture}}_{\text{realization}}
+ \qquad
+ \underbrace{(p,r_1,r_2)\longrightarrow(q,s_1,s_2)}_
+ {p\arr{u}q,\ \ r_i\arr{v_i}s_i\ (i=1,2)} .
+\]
+The two copies of \(\mathcal B\) may use different words. Both comparisons use the same \(u\).
+
+\head{Theorem.}
+We can compute all realization arrows. Start with multiplicities one
+(unfold first if necessary). On each edge to \(S\) fix the bound
+\[
+                        n\le |X_S|. \tag{*}
+\]
+Use the subtree as it stands when the edge is introduced.
+Copies keep all inherited bounds. For separation the bound
+is the number of states of the second automaton. Recursive calls
+can involve much larger products of state sets.
+
+\head{Monoid pairs.}
+For a finite quotient \(\mu\colon A^*\to M\) use \(x\arr{a}x\mu(a)\) twice.
+From \((1,1)\) we reach exactly the \(\W_j\)-pairs \((\mu(u),\mu(v))\) with \(u\le_j v\).
+
+\section{Generating arrows at a prescribed root}\label{sec:roots}
+\noindent
+Write \(A_T(b)\) for the simultaneous action of \(b\in A\cup\{\eps\}\)
+at every vertex of the unfolded tree. Thus \(A_T(\eps)\) is the identity.
+We shall generate relations \(P_T(u)\) on \(X_T\) at fixed roots.
+For a root edge \(\rho\) of level \(k\) to \(S\), put
+\[
+               R_\rho(u)=\bigcup_{u\le_k z} P_S(z).
+\]
+This is what one position on \(\rho\) may do above \(u\).
+
+\head{Merge.}
+At an idempotent root \(h\) we have \(h=h^3\).
+Thus three paths above \(h\) can be concatenated above \(h\).
+Use a loop at the source, the desired arrow, and a loop at the target.
+The two loops must already coexist with the other coordinates.
+
+\head{Rules.}
+Take the least family, over all trees satisfying \((*)\), with
+\(A_T(b)\subseteq P_T(b)\), closed under products and limits of rooted arrows
+and the following merge. Products mean \(P_T(v)P_T(w)\subseteq P_T(vw)\).
+On a root edge \(\rho\) to \(S\), replace two consecutive positions of \(Q\)
+by one to get \(T\). Write \(c\) for the states on all untouched coordinates,
+including the root, and \(x,y\in X_S\) for the states on the two positions.
+\[
+ \frac{h^2=h\qquad (c,x,y)\arr{P_Q(h)}(c,x,y)\qquad x\arr{R_\rho(h)}y}
+      {(c,x)\arr{P_T(h)}(c,y)} .
+\]
+The premise asks for one simultaneous loop in \(Q\). The middle arrow
+comes separately from \(S\).
+
+\head{Soundness.}
+The graph of each \(R_\rho\) is closed by compactness. By compatibility,
+\(R_\rho(v)R_\rho(w)\subseteq R_\rho(vw)\).
+In each arrow of \(P_T(u)\) the root transition is under \(u\), and each position
+on \(\rho\) gives an arrow in \(R_\rho(u)\). These conditions are preserved
+by the rules. Induction on height gives a realization.
+
+\head{Deletion and splitting.}
+Retain any subsequence of positions on each root edge, dropping an edge
+if none remain. Every projected arrow, including the original, belongs
+to \(P_C(u)\) for the resulting tree \(C\) and splits at any cut,
+\[
+ u=vbw,\quad b\in A\cup\{\eps\}
+ \quad\Longrightarrow\quad
+ P_C(u)=P_C(v)A_C(b)P_C(w).
+\]
+Indeed retain only the arrows satisfying both properties with respect to
+the original family. Unit and letters qualify. Products use equidivisibility,
+since a marked letter occurs in one factor. Limits use compactness and openness
+of \((v,w)\mapsto vbw\) by regular concatenation.
+
+If a projection omits the merged position, drop both positions in the premise.
+Otherwise retain both and merge again, obtaining an arrow \(q\).
+Retaining just the left or just the right position instead gives loops
+\(L,R\) at the source and target of \(q\). Thus \(Lq=q=qR\).
+Compare the cut \(h=vbw\) with \(h=hh\). If \(h=vbr,\ w=rh\), split
+\(L\) at \(vbr\) and append \(q\). If \(h=rbw,\ v=hr\), split \(R\)
+and prepend \(q\). Leastness proves the assertions.
+
+\head{Attainment theorem.}
+Attach \(S\) to the root of \(T\) by a new edge \(\rho\) of level \(k\)
+and multiplicity one, obtaining \(T'\). For every \(u\),
+\[
+            \boxed{P_{T'}(u)=P_T(u)\times R_\rho(u).}
+\]
+The product is coordinatewise. Deletion and soundness give inclusion
+from left to right. Section~\ref{sec:attain} proves the converse.
+On a leaf we have the given transition morphism by density and continuity.
+Attaching the subtrees one by one thus gives all realization arrows
+when the input multiplicities are one.
+
+\head{Why only one?}
+Take a level-one edge to a two-state automaton where \(a\) interchanges
+\(0,1\). At \(\eps\) both \(0\to1\) and \(1\to0\) are possible above
+the root via \(\eps\le_1 a\). At multiplicity two the bound is exhausted,
+so no merge is possible into this tree. Only simultaneous actions of
+the same word remain, giving just loops at \(\eps\).
+
+\section{Computing the arrows without their roots}\label{sec:algo}
+\noindent
+To compute \(U_T=\bigcup_u P_T(u)\), start with the letter transitions
+\(A_T(b)\), \(b\in A\). For each root edge \(\rho\) of level \(k\) to \(S\)
+with \(n<|X_S|\), expand each position in turn into two consecutive
+positions, obtaining \(Q\). For every \(c,x,y\) as in the merge rule
+add \((c,x)\to(c,y)\) as follows.
+\begin{itemize}
+\setlength\itemsep{2pt}
+\item For \(k=1\) ask for \(x\to y\) in \(U_S\).
+\item For \(k>1\) attach \(Q\) to the root of \(S\) by one edge of level
+\(k-1\), multiplicity one and bound \(|X_Q|\), giving \(S'\).
+Ask for the single arrow
+\[
+           \bigl(x,(c,x,y)\bigr)\arr{U_{S'}}
+           \bigl(y,(c,x,y)\bigr).
+\]
+\end{itemize}
+Return reflexive transitive closure. In particular, separation fails
+iff this relation for the input edge connects a pair of initial states
+to a pair of final states.
+
+\head{Why reachability?}
+The rooted arrows are limits of composable products of letter arrows,
+identities at \(\eps\) and merge outputs. Indeed restricting the family
+to these limits preserves the rules. Forgetting the root commutes with
+closure by compactness, and the set of arrows is finite.
+It remains to identify exactly the merge outputs.
+
+At level one use the identity at \(\eps\) as the premise since
+\(\eps\le_1 z\) for every \(z\). At higher levels attainment on
+the new edge of \(S'\) says the test gives exactly
+\[
+              x\arr{P_S(z)}y,\qquad z\le_{k-1}v,\qquad
+              (c,x,y)\arr{P_Q(v)}(c,x,y)
+\]
+for some \(z,v\). Every merge at \(h\) supplies \(v=h\) since \(h\le_k z\) implies \(z\le_{k-1}h\).
+Conversely we must recover an idempotent root, keeping the middle arrow.
+
+\newpage
+\head{Inserting the middle.}
+Put \(h=v^\omega,\ r=v^{\omega-1},\ q=rzh\).
+Then \(q\le_{k-1}rvh=h\), so \(h\le_{\co\W_{k-1}}q\).
+This gives \(h\le_k hqh=q\). Indeed in a marked product over \(\co\W_{k-1}\)
+whose closure contains \(h\), write \(h\) as enough copies of itself to
+leave a whole interior copy unmarked. Replace that copy by \(q\).
+The surrounding factor remains in the closure of its language by quotient closure.
+
+The loop persists at \(r,h\) by powers and limits. Its two flank loops
+compose with the middle to give
+\[
+       (x,y)\in R_\rho(r)R_\rho(z)R_\rho(h)
+                   \subseteq R_\rho(q)\subseteq R_\rho(h).
+\]
+Thus we can merge at \(h\).
+
+\head{Termination.}
+Keep only the folded tree, levels and counts \(|X_S|-n\) of remaining increases.
+For this proof
+allow arbitrary nonnegative counts, including on new edges.
+A root edge with positive count permits moves to \(S\), \(Q\)
+(decrement, retaining the edge) and, for \(k>1\), \(S'\)
+(attach \(Q\) to \(S\) at level \(k-1\)).
+
+Induct on the maximum allowed level, zero being immediate.
+Call a tree bad if it admits an infinite run. Start with a bad tree
+with fewest vertices and keep all proper subtrees good.
+Choose an edge allowing a bad successor. Take \(Q\) if bad.
+Otherwise take \(S'\), since \(S\) is good. The only new proper subtree
+is then \(Q\), also good. Thus we never move directly to \(S\).
+
+Erase level-one edges with their subtrees and lower surviving levels
+by one, keeping their counts. For \(k=2\) the new edge disappears, so a
+move to \(S'\) becomes a direct child move. For \(k>2\) the attachment
+keeps its fresh count.
+Only level-one decrements disappear, and these alone cannot continue
+forever. The surviving run is infinite, contradicting induction.
+The actual recursion is finitely branching, hence terminates.
+
+\section{Proof of attainment}\label{sec:attain}
+\noindent
+For attainment alone the levels may be unrelated, \(\W_k=\Pol(\V_k)\) for arbitrary
+quotienting lattices \(\V_k\) of regular languages.
+
+\head{Merging paths.}
+Recall that \(Q\) has two consecutive positions on the root edge \(\rho\)
+where \(T\) has one. At \(h^2=h\) we can merge \emph{any} arrow \(p\in P_Q(h)\), replacing
+its two consecutive components \(p_j,p_{j+1}\) on \(\rho\) by
+the path \(p_j\,m\,p_{j+1}\) whenever \(m\in R_\rho(h)\) joins them.
+Indeed \(E=P_Q(h)=E^2\) by splitting. Factor \(p\) into enough \(E\)-steps
+to repeat an interior state. Compress the three nonempty pieces, giving
+\(p=L\,i\,V\) with \(i\) a loop and \(L,i,V\in E\).
+Merge \(i\) around \(V_j\,m\,L_{j+1}\), in \(R_\rho(h)\) since \(h^3=h\).
+Prepend \(L\) dropping \(j+1\) and append \(V\) dropping \(j\).
+
+\subsection{Which arrows must coexist?}
+\noindent
+Attach the new edge of level \(k\) from the root of \(T\) to \(S\) with
+multiplicity \(n\). Write \(P_n\) for the enlarged family, \(R\) for
+the relation above the root on that edge and \(N=|X_S|\).
+Given \(p\in P_T(u)\) and arrows \(x_i\to y_i\) in \(R(u)\), we claim
+\[
+ (p,(x_i\to y_i)_{i=1}^n)\in P_n(u)
+ \quad\text{if}\quad
+ (x_i,y_j)\notin R(u)\text{ for }i<j .
+\]
+A \emph{forward shortcut} \(x_i\to y_j\) would skip part of the list.
+In its absence the targets are distinct, hence \(n\le N\).
+Take \(n=1\) for attainment.
+
+\head{Expansion.}
+Let \(F\subseteq B\) be relations with \(B^2\subseteq B\).
+Suppose the list lies in \(F\cup FBF\) with no forward shortcut in \(B\).
+Keep each arrow in \(F\), splitting every other arrow into two \(F\)-steps
+around a \(B\)-step. The resulting list of \(F\)-steps has no forward
+shortcut in \(F\). Within a split pair this follows by the choice to split.
+Between expansions the earlier prefix, shortcut and later suffix
+would give a \(B\)-shortcut.
+
+\subsection{Attainment modulo a finite quotient}
+\noindent
+Induct on the sum of the remaining increases on the root edges, including
+\(N-n\) on the new one. For smaller sums we have the exact claim at every root.
+Near each \(z\) choose a clopen neighborhood on which \(R(w)\subseteq R(z)\)
+and \(P_r(w)\subseteq P_r(z)\) for \(1\le r\le N\).
+This uses closed graphs and finiteness. Fix a finite quotient \(\alpha\)
+recognizing such a neighborhood of \(u\).
+
+For \((v,p)\) with \(p\in P_T(v)\), require that for every list of \(n\)
+arrows in \(R(v)\), some \(w\) with \(\alpha(w)=\alpha(v)\) gives either a
+forward shortcut in \(R(w)\) or the combined arrow with \(p\) in \(P_n(w)\).
+A shortcut suffices even if the list ceases to be feasible there.
+At \(v=u\) both conclusions transfer back to \(u\).
+
+\head{Composing paths.}
+Make the graph of \(P_T\) a profinite monoid \(X\) by multiplying roots
+and composing arrows. Send mismatched endpoints to an absorbing zero
+and adjoin an identity, both isolated. Compactness and finite quotients
+recording endpoints and a finite image of the root suffice.
+Let \(G\) consist of these two elements and all pairs satisfying the
+requirement modulo \(\alpha\). It is open since nearby pairs keep their
+arrow and quotient image and can only lose arrows in \(R\).
+
+\head{Products.}
+Join two such pairs with roots \(v,w\) by an \(A_T(b)\)-arrow,
+\(b\in A\cup\{\eps\}\). Then
+\[
+                       R(vbw)=R(v)A_S(b)R(w).
+\]
+Indeed for \(vbw\le_k q\), compactness applied to \(LbL'\) for finite
+intersections of languages in \(\W_k\) containing the respective flanks
+in their closures gives \(q=v'bw'\) with \(v\le_k v',w\le_k w'\).
+Here \(\W_k\) is closed under marked and unmarked products.
+Split at \(b\). The converse uses compatibility and products.
+
+Split each arrow along \(x_i\arr{R(v)}z_i\arr{A_S(b)}z'_i\arr{R(w)}y_i\).
+Apply the requirement to the two lists on the flanks.
+A shortcut \(x_i\to z_j\) extends by the original suffix of step \(j\),
+and \(z'_i\to y_j\) by the original prefix of step \(i\).
+Otherwise compose the joint arrows around the chosen letter transitions.
+This proves closure under products for \(b=\eps\).
+
+\head{Generators.}
+Take any shortcut at the given root if available.
+At \(\eps\) expand with \(F=I_S\), the identity relation on \(X_S\),
+and \(B=R(\eps)\). For each old identity arrow start with the identity
+on the expanded states and merge the split pairs. This also gives the
+letters by the marked product argument. At an old merge use exact
+induction on its premise, spending one old increase, then merge paths
+as above, preserving the new arrows. Thus \(G\) contains the generators
+of Section~\ref{sec:algo} and the isolated zero and identity. Together these
+generate \(X\) topologically and form a compact set by the closed merge
+conditions. It remains to handle limits of products.
+
+\subsection{A local criterion for an open submonoid}\label{sec:local}
+\noindent
+Let \(X\) be any profinite monoid topologically generated by a compact set
+\(P\), and \(G\) an open submonoid containing \(P\). Then \(G=X\) iff
+every idempotent has a neighborhood \(N\) such that
+\[
+             a,b\in N,\quad a\in G \qquad\Longrightarrow\qquad aba\in G .\qquad\text{Only the repeated factor need belong to \(G\).}
+\]
+
+\head{Proof of sufficiency.}
+Include the unit in \(P\). Cover the idempotents by finitely many clopen
+neighborhoods as above and choose a finite quotient recognizing them.
+Each class \(C\) of idempotent image lies in one such neighborhood
+since it contains the idempotent power of each member.
+
+Apply Simon's theorem to products over \(P\), using the finite alphabet
+of their factors' quotient images. Induct on the height bound to show
+that all products admitting such forests lie in \(G\) together with their
+limits. Leaves and binary products follow by compactness.
+
+\head{Higher arity.}
+The children have a common idempotent image. In its class \(C\) the
+lower-height products and their limits form a compact subset of \(G\).
+Put \(B=C\cup\{1\}\). For each such \(a\) we have \(aBa\subseteq G\)
+by the local condition and \(a^2\in G\). By compactness of \(B\) and
+openness of \(G\), both ends can vary independently near \(a\).
+Thus finitely many compact \(F_i\subseteq G\cap C\) with \(F_i B F_i\subseteq G\)
+cover this subset.
+
+Assign each child one covering index. Cut after the last occurrence of
+the first index and repeat on the suffix. Each block exhausts an index
+and lies in the compact subset \(\bigcup_i(F_i\cup F_i B F_i)\) of \(G\),
+since even the empty interior product belongs to \(B\).
+Thus bounded products of this compact set contain all node products
+and their limits. Simon's height bound gives \(X=G\).
+
+\head{Application.}
+The two isolated elements are immediate. At any other idempotent of \(X\) we have
+a loop \(p\) at \(h^2=h\). Keep \(p,\alpha(h)\) fixed and restrict roots to
+the neighborhood of \(h\) above. Let \(a=(v,p)\in G\), \(b=(w,p)\) lie there.
+For a list at \(aba=(vwv,p)\) put \(F=R(v),\ B=R(h)\).
+A \(B\)-shortcut suffices since \(\alpha(vwv)=\alpha(h)=\alpha(v)\).
+Otherwise
+\[
+                   R(vwv)\subseteq FBF,\qquad F\subseteq B,\qquad B^2\subseteq B.
+\]
+Expand the list. Without a split use \(a\in G\). With a split the
+longer list has no \(F\)-shortcut and fits within \(N\). Exact induction
+at \(v\) gives the combined arrow, hence also at \(h\) by the neighborhood
+choice. Merge the split pairs there. This proves the local condition,
+whence \(G=X\) and attainment follows.
+
+\newpage
+\section{Extension to group bases}
+\noindent
+Let \(\G\) be a quotienting Boolean algebra of group languages.
+Put \(\W_0=\G\) and keep \(\W_k=\Pol(\co\W_{k-1})\) for \(k\ge1\).
+Call a root neutral if it agrees with \(\eps\) on \(\G\).
+Assume we can decide \(\G\)-separation of \(\{\eps\}\) from a regular language.
+
+At level one the middle arrow must occur at a neutral root, since it
+occurs above an idempotent. Conversely the identity premise at \(\eps\)
+works for any such middle by the unmarked-copy argument in
+Section~\ref{sec:algo}. Higher levels use the same joint arrow as before.
+
+\head{Detecting a neutral root.}
+In the graph of Section~\ref{sec:algo} label letter arrows by their
+letters and added merge arrows by \(\eps\). For states \(x,y\) let
+\(L_{x,y}\) be the language of labels of paths from \(x\) to \(y\).
+Every such path lifts to a product of rooted generators, choosing
+a witnessing idempotent root for each silent step. Conversely each
+product gives such a path by taking an \(\eps\)-edge for each merge. The product root
+and path label agree in every finite group. By compactness the closure
+of these pairs projects onto the roots of \(x\to y\) and onto
+\(\overline{L_{x,y}}\). Thus \(x\to y\) has a neutral root iff
+\(\G\)-separation of \(\{\eps\}\) from \(L_{x,y}\) fails.
+Return this labeled graph with its reachability relation.
+
+\subsection{An additional finite comparison}
+\noindent
+More generally let \(\C\supseteq\G\) be a quotienting lattice of regular languages.
+Keep \(\W_0=\G\) and take
+\[
+       \V_k=\C\vee\co\W_{k-1},\qquad \W_k=\Pol(\V_k).
+\]
+For \(\C=\G\) this gives the preceding hierarchy. Suppose a known
+morphism \(\delta\colon A^*\to D\) into a finite monoid and a relation
+\(\preceq\) satisfy
+\[
+ h\le_\C q\iff\delta(h)\preceq\delta(q)
+ \qquad (h^2=h,\ q=hqh,\ q\text{ neutral}).
+\]
+Then separation is still decidable. The test of Section~\ref{sec:algo}
+must now recover the \(\delta\)-images of the two roots it compares.
+
+\head{Reading a root image.}
+Multiply the automaton at the root of any tree by the right action of
+\(D\) via \(\delta\), keeping all existing bounds. At each \(u\) the new
+relation is exactly \(P_T(u)\) times the action of \(\delta(u)\).
+Projection gives one inclusion. For the converse, retain those original
+arrows which lift with every transition \(d\to d\delta(u)\).
+Letters, identities, products and limits qualify.
+At a merge the old premise loop lifts with \(d\to d\delta(h)\).
+This extra transition need not be a loop, but we can merge paths at
+\(h\) by Section~\ref{sec:attain}, preserving the whole root transition.
+Leastness proves the assertion. Thus asking for \(1\to s\) on this
+extra coordinate prescribes the root image \(s\).
+
+\head{Modified calls.}
+Use this action in addition to the existing ones at the roots of
+the expanded tree \(Q\) and the middle tree \(S\).
+Keep the loop on the original \(Q\)-coordinates and the arrow on the
+original \(S\)-coordinates. Ask for \(1\to s\) on the extra coordinate
+of \(Q\) and \(1\to t\) on that of \(S\), with
+\[
+                         s^2=s,\qquad s\preceq sts .
+\]
+For \(k>1\) use the same joint call as before, computing the fresh
+bound from the enlarged \(X_Q\). At \(k=1\) query \(Q\) separately
+and require a neutral root for the arrow of \(S\).
+The move to \(Q\) spends one increase, as allowed in the termination proof.
+
+\head{Verification.}
+An actual merge at \(h\) with middle root \(z\) gives \(h\le_k z\).
+Thus \(z\) is neutral and \(h\le_\C hzh\), so the test passes.
+Conversely let \(v,z\) witness the tests for \(Q,S\).
+At level one first replace \(v\) by \(v^\omega\), preserving the
+original loop and the image \(s\). Then \(z\le_{k-1}v\) at every level.
+As in Section~\ref{sec:algo}, \(h=v^\omega\) and \(q=v^{\omega-1}zh=hqh\)
+give \(q\le_{k-1}h\). Thus \(q\) is neutral, and
+\(\delta(q)=sts\) gives \(h\le_\C q\).
+Hence \(h\le_{\V_k}q\) and the same insertion proves the merge.
+Only the original coordinates enter its output. All added arrows
+still have idempotent roots, so the path-language test remains valid.
+\end{document}

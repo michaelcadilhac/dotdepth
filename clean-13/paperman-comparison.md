@@ -1,5 +1,8 @@
 # Three proofs of the common-witness theorem
 
+This comparison describes the original versions of I–III. For the revised
+third note and the direct automaton proof see [III and IV](paperman-iii-iv.md).
+
 I would base the full paper on **III**. The first note has the most elegant
 individual argument for descent. The third has the clearest account of what
 the algorithm computes and why a finite budget suffices.

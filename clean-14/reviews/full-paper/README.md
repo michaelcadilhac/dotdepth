@@ -1,0 +1,53 @@
+# Full paper using sequences and finite tests
+
+[Current PDF](../../paper.pdf) · [Current source](../../paper.tex) · [Project brief](../../PROJECT-BRIEF.md) · [Scientific record](../../science/README.md) · [Standing authorial preference](../../../AGENTS.md)
+
+The [v47 full paper](../../versions/v47/paper.pdf) is ready for assessment. The [student recheck](overview-v47.md) and [scientific verification](../../science/overview-v47.md) cover the repairs through v46 and v47.
+
+The [v45 review copy](../../versions/v45/paper.pdf) follows the [independent reading of v44](independent-v44.md). See the [focused review](overview-v45.md) and [scientific check](../../science/overview-v45.md).
+
+For the [v44 full paper](../../versions/v44/paper.pdf) see the [final review](final-v44.md), [references and length comparison](references-v44.md) and [mathematical checks](../../science/check-v43.md).
+
+The [v42 review copy](../../versions/v42/paper.pdf) has [new preliminaries](structure-v42.md), [an appendix](../../versions/v42/paper.tex#L2943) and [numbered references](references-v42.md). See the [mathematical analysis](../../science/check-v42.md).
+
+The [v41 full paper](../../versions/v41/paper.pdf) follows the [v40 review](final-v40.md). See the [v41 notation and language check](notation-v41.md).
+
+The [v32 archive](../../versions/v32/) preserves the manuscript, brief and records before the revision for a general TCS readership. The [v36 archive](../../versions/v36/) preserves the corresponding material before the author specified that the paper should assume no background in topology. Earlier verdicts below apply to the versions named.
+
+| Version | Manuscript and checks |
+| --- | --- |
+| [v33](../../versions/v33/) and [v34](../../versions/v34/) | [Plan and structural reconstruction](plan-v33.md) · [Examples and scientific assessment](../../science/paper-v33.md) · [Entry points and initial review](entry-v34.md) |
+| [v35](../../versions/v35/) and [v36](../../versions/v36/) | [Recheck and remaining questions](recheck-v36.md) |
+| [v37](../../versions/v37/) | [Elementary arguments](../../science/sequences-v37.md) · [Architect, simplifier, developmental student and independent audit](sequences-v37.md) · [Scientific verification](../../science/check-v37.md) · [First readings](readings-v37.md) · [Length and build](build-v37.md) |
+| [v38](../../versions/v38/) | [Headings in isolation and in the article](structure-v38.md) · [Scientific assessment](../../science/check-v38.md) · [Contents links, statement numbers and length](build-v38.md) · [Independent student](student-v38.md) · [Language editor](language-v38.md) |
+| [v39](../../versions/v39/) | [Numbered introduction and preliminaries](numbering-v39.md) · [Mathematical review](../../science/check-v39.md) · [Rechecks](recheck-v39.md) · [Section lengths and layout](build-v39.md) |
+| [v40](../../versions/v40/) | [Final assessment, abstract and build verification](final-v40.md) · [Scientific verdict](../../science/check-v39.md#final-check-of-the-abstract-in-v40) |
+| [v41](../../versions/v41/) | [Numerical predicates, terminology and PDF check](notation-v41.md) |
+| [v42](../../versions/v42/) | [Structure](structure-v42.md) · [Mathematics](../../science/check-v42.md) · [Independent readings](review-v42.md) · [References](references-v42.md) |
+| [v43](../../versions/v43/) | [Rechecks](review-v43.md) · [Scope of the corrections](../../science/check-v43.md) · [References](references-v43.md) |
+| [v44](../../versions/v44/) | [Final review and build](final-v44.md) · [Statement numbers, uses and section lengths](references-v44.md) · [Fresh student reading](independent-v44.md) |
+| [v45](../../versions/v45/) | [Proof overview, attribution and student recheck](overview-v45.md) · [Scientific check](../../science/overview-v45.md) |
+| [v46](../../versions/v46/) and [v47](../../versions/v47/) | [Overview, student verdict and build](overview-v47.md) · [Scientific recheck](../../science/overview-v47.md) |
+
+# Full paper through v32
+
+[Paper](../../versions/v32/paper.pdf) · [LaTeX](../../versions/v32/paper.tex) · [Final checks](recheck-v32.md) · [Comparison and build](build-v32.md) · [Project brief](../../PROJECT-BRIEF.md) · [Scientific record](../../science/README.md)
+
+**First full-paper review.** The author accepted the [v27 complete proof](../../versions/v27/complete.pdf). Its [archive](../../versions/v27/) contains the original manuscript pair, project brief and complete scientific and review records as they stood before the expansion. The full paper has its own files. No submission venue or page limit was assumed.
+
+The full paper adds the abstract, related work and overview, preliminary material for a first-year TCS doctoral student and a conclusion. The introduction on pp. 2–3 draws on the [prepared comparison with Thomas Place](../../science/place-introduction-v24.md). The proof on p. 7 passes from witnesses at all ranks to one realization with the same vertex images. The proof of the finite-word formulation of the hypothesis is on p. 9. The main statements, separation procedures and effective inputs are preserved. The paper is 25 pages against 17 in the same format.
+
+## Record by revision
+
+| Version | Material | Review |
+| --- | --- | --- |
+| Before writing | [Plan and architectural reconstruction](plan-v28.md) · [Scientific plan](../../science/full-plan-v28.md) | [Independent bridge checks](plan-v28.md#new-explanations) · [Sources](sources-v28.md) |
+| [v28](../../versions/v28/) | [Developmental student and simplifier](opening-v28.md) · [Full scientific reading](../../science/paper-v28.md) | [Independent narrative readings, architect, auditor and language editor](readings-v28.md) |
+| [v29](../../versions/v29/) | [Repairs](changes-v29.md) · [Scientific recheck](../../science/paper-v29.md) · [Place's convention](ranks-v29.md) | [Fresh independent student reading](student-v29.md) · [Adversarial review and editorial rechecks](readings-v29.md) |
+| [v30](../../versions/v30/) | [Abstract, overview and rank argument](recheck-v30.md) | [Architect, scientist and reviewer](recheck-v30.md) |
+| [v31](../../versions/v31/) | [V30–31 scientific record](../../science/paper-v31.md) | [Student follow-up and remaining notation repairs](recheck-v32.md#scope-of-the-repairs) |
+| [v32](../../versions/v32/) | [Final source](../../versions/v32/paper.tex) · [PDF](../../versions/v32/paper.pdf) · [Lengths and checksums](build-v32.md) | [Verdicts and scope](recheck-v32.md#verdicts) |
+
+The scientist, independent student and adversarial reviewer approved the final manuscript under the installed scope rule. The isolated full student and reviewer readings used v29, followed by documented focused checks. The two independent narrative readers and the language editor found their concerns resolved. No unresolved proof obligation or blocking objection is recorded.
+
+The [external input record](sources-v28.md) includes inherited checks for unchanged results. The paper states its own unit convention for relational morphisms. The original wording of Tilson's convention was not verified. For Gehrke, Grigorieff and Pin, the relevant section was available as indexed text. The paper proves its pair criterion directly. These checks concern citation scope and use, without independently re-proving the cited literature.

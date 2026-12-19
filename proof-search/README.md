@@ -1,6 +1,14 @@
 # Proof search
 
 For new research, read the [proof-search guidelines](../CHARLES.md).
+The main goal is to simplify the general decidability proof for
+concatenation hierarchies in [Paperman III](../clean-13/paperman-ideals.tex).
+[FUTURE.md](FUTURE.md#separate-research-on-the-ideal-structure-of-finite-monoids)
+lists the sharper multiplicity bound and the DS result as separate
+questions about the ideal structure of finite monoids.
+
+## Earlier work on stable expansions
+
 The [mathematical skeleton](stability-skeleton.md) develops a new
 organization around the least stable relation at a word and the least
 stable expansion on a finite refinement. It separates the finite forest
@@ -41,7 +49,7 @@ on all 45 monoids of size at most four with equality order, run
 
 ## Research index
 
-Start with [FUTURE.md](FUTURE.md) for the current proof status, the results of the upstream continuation, and the next tasks. The revised manuscript is in [clean-1](../clean-1/README.md). Earlier manuscripts in [main-fix.tex](../src/main-fix.tex) and [main-stability.tex](../src/main-stability.tex) give the integrated proof and the separate stability argument. The notes below describe particular proofs, variants, and examples.
+See [FUTURE.md](FUTURE.md) for the current goal and the earlier stability search. The manuscript from that search is in [clean-1](../clean-1/README.md). Earlier manuscripts in [main-fix.tex](../src/main-fix.tex) and [main-stability.tex](../src/main-stability.tex) give the integrated proof and the separate stability argument. The notes below describe particular proofs, variants, and examples.
 
 The [agentic proof-search prompt](agentic-search-prompt.md) specifies the direct stability target, the roles and their reading packets, and the rules for auditing and resuming work.
 

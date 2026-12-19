@@ -1,0 +1,11 @@
+# Review of the full paper through v36
+
+[Plan](plan-v33.md) · [First readings](entry-v34.md) · [Scientific record](../../science/paper-v33.md) · [v35](../../versions/v35/) · [Frozen v36](../../versions/v36/paper.pdf) · [Source](../../versions/v36/paper.tex)
+
+The writer retained the five numbered sections, separated the preliminaries into run-in paragraphs and gave supporting arguments explicit statements and proofs. The introduction now starts with the three-letter example and introduces the half-levels without relying on the abstract. The body starts anew at Preliminaries. The abstract gives a finite-word hypothesis, both alternatives for separation and the applications. It contains no profinite machinery.
+
+The scientist and adversarial reviewer read v34, checked the changes through v36 and inspected the reflow of all 28 pages. The scientist approved the revised argument. The adversarial reviewer accepted the correction of the overstatement about keeping the root, the roles of the generated entries, the premise and actual middle, the weaker comparison, the use of powers at level one and the multiplicity explanation. Two requests remained in the overview. Specify which multipliers are available on lines 358–360 and avoid the unexplained closed sets and basic neighborhoods on lines 364–369. Both pass to the revision requested by the author.
+
+The v34 student reading was interrupted. Work on a new reading of v36 stopped when the author changed the prerequisites. Neither reading gives a whole-paper verdict. A fresh, isolated reading of the resulting paper is required.
+
+The v36 source starts with hash `f1d9414e` and its PDF with `88730774`. The pair, project brief and then-current records were copied to [the archive](../../versions/v36/) before work on the new request. The source has 18,813 whitespace-delimited fields within the document, including TeX and formulas, against 17,330 in v32. The PDF grew from 25 to 28 pages. All 30 labeled statements remain, with the reassembly step now explicit in the expansion lemma. The 48 labels, 168 reference uses, 21 citation uses and 13 bibliography entries checked out. Builds omitting the abstract and omitting both front sections succeeded.

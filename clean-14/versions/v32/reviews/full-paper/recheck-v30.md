@@ -1,0 +1,11 @@
+# Full paper v30 · recheck
+
+[Source](../../versions/v30/paper.tex) · [PDF](../../versions/v30/paper.pdf) · [Findings on v29](readings-v29.md) · [Source convention](ranks-v29.md)
+
+The identifiers are SHA-256 30a5f45f58b21b86495d6869fdf4b577c594f4d0319a92b3cb4664b094316836 for the source and acda2a70374752c3031b23ce096115a64cb26eb81ed39ca325ac5c4648672db6 for the 25-page rendering. The same article preamble, numbering and 13 bibliography entries remain. A new citation points to Place's precise convention in §II.
+
+* **Scientific author.** Every change and all pages were checked against the [v29 scientific reading](../../science/paper-v29.md). In the abstract the simultaneous automaton transformations are Theorem 1.4 with the transition monoid. Its quotient hypothesis quantifies over every base test and arbitrary words, including empty words. In the overview, start with a single equation \(1p_1=m\) for an entry. If a shortcut starts after \(ed\), prepend \(ed\). If it ends at the first target in the next split, append \(d'f'\). The shortcut itself is in \(F\subseteq B\), so only closure of \(B\) under nonempty products is used. The discussion of rank handles renaming, a possible rank increase and the empty word. In the product of groups the eventual threshold depends on the coordinate. The scientific verdict is positive. None of these changes alters the proof dependencies.
+* **Architect.** The recheck compared the implementation with the earlier structural reading. The link from finite idempotent index to regular approximation, the restriction to \(k=1\) in the power criterion and the role of the premise in coverage are explicit. The historical discussion on pp. 2–3 leads to the simultaneous limit on p. 7. No reordering is recommended.
+* **Adversarial reviewer.** The original reviewer checked the changed passages and their dependencies, including the [source check](ranks-v29.md), and all 25 rendered pages. The reviewer approved the revised paper within the scope of the earlier full reading and this recheck. The fragment in Definition 1.3 and the break inside Lemma 3.7 have cleared. Reflow now splits Lemma 3.5 between the two guarantees. Check that break in the next build.
+
+The independent student read the fixed v29, with a separate reading record. The student's verdict must also cover the revisions.

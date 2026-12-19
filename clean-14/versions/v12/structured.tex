@@ -1,0 +1,1099 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage{amsthm}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Separation in concatenation hierarchies over bases of finite idempotent index}}
+\DeclareMathOperator{\mrg}{merge}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Pol}{\operatorname{Pol}}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\W}{\mathcal W}
+\newcommand{\G}{\mathcal G}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\im}{Im}
+\newcommand{\relto}{\rightsquigarrow}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\titleformat{\section}{\large\bfseries}{\thesection.}{.6em}{}
+\titlespacing*{\section}{0pt}{1.4ex plus .3ex}{.7ex}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{.6em}{}
+\titlespacing*{\subsection}{0pt}{1.2ex plus .3ex}{.5ex}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+{\centering\Large Separation in concatenation hierarchies\\
+over bases of finite idempotent index\par}
+
+\section{Separation and tuples of witnesses}\label{sec:trees}
+\noindent
+Fix a finite alphabet \(A\) and a quotienting Boolean algebra \(\V\) of regular languages.
+Let \(\pi\colon\widehat{A^*}\twoheadrightarrow P\) be the quotient by agreement on \(\V\).
+Put
+\[
+   \W_1=\Pol(\V),\qquad \W_{j+1}=\Pol(\co\W_j)\quad(j\ge1).
+\]
+Thus \(\W_j\) is level \(j-\tfrac12\) over \(\V\). Indeed \(\V\subseteq\co\W_1\)
+gives \(\W_1\subseteq\W_2\), hence \(\W_j\subseteq\W_{j+1}\) by induction.
+So \(\W_{j+1}\) contains the Boolean closure of \(\W_j\) and is the polynomial
+closure of that Boolean algebra.
+
+The base has \emph{finite idempotent index} if \(P\) has finitely many idempotents.
+A language \(X\) is \(\mathcal L\)-separable from \(Y\) if some language in
+\(\mathcal L\) contains \(X\) and is disjoint from \(Y\).
+
+\begin{theorem}[Transfer]\label{thm:transfer}
+Suppose \(\V\) has finite idempotent index. If \(\V\)-separation is decidable,
+a single algorithm, given \(j\ge1\) and two regular languages over \(A\),
+decides whether the first is \(\W_j\)-separable from the second.
+Decidable \(\W_1\)-separation also suffices.
+\end{theorem}
+
+Work in \(\widehat{A^*}\), omitting hats on morphisms.
+For a quotienting lattice \(\mathcal L\) of regular languages, write
+\(u\le_{\mathcal L}v\) if \(u\in\overline H\) implies \(v\in\overline H\)
+for every \(H\in\mathcal L\). Write \(\le_j\) for \(\le_{\W_j}\).
+In particular \(u\le_\V v\) iff \(\pi(u)=\pi(v)\).
+
+\begin{lemma}[Pairs]\label{lem:pairs}
+For regular languages \(X\) and \(Y\), \(X\) is inseparable from \(Y\)
+by \(\mathcal L\) iff \(u\le_{\mathcal L}v\) for some \(u\in\overline X\)
+and \(v\in\overline Y\).
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Such a pair precludes a separator. In the absence of a pair, use compactness
+of \(\overline Y\) to take a finite intersection for each \(u\in\overline X\),
+then compactness of \(\overline X\) to take a finite union.
+\end{proof}
+
+For a common recognizing morphism \(\mu\colon A^*\twoheadrightarrow M\)
+into a finite monoid, it thus suffices to compute the pairs
+\((\mu(u),\mu(v))\) with \(u\le_j v\). Separate pairs can use different
+profinite words with the same image. To form products of profinite words
+above a common idempotent, we need several comparisons with the same
+first profinite word.
+
+\begin{definition}[Trees and realizations]\label{def:tree}
+In a finite rooted tree \(T\), each edge points from parent to child
+and has label \((k,n)\)
+with level \(k\ge1\) and multiplicity \(n\ge1\). An \emph{input tree}
+has \(n=1\) throughout. The recursion will use extra copies to form products.
+
+Unfold each edge of multiplicity \(n\) into \(n\) copies of the entire subtree
+below it, with a common parent. A \emph{realization at \(u\)} assigns profinite
+words to the vertices of the unfolded tree, independently in each copy,
+with \(u\) at the root and \(x\le_k y\) along each level-\(k\) edge from \(x\) to \(y\).
+Apply \(\mu\) vertex by vertex to get its \emph{image}.
+\[
+\underbrace{\begin{tikzpicture}[baseline=(a.base),>=stealth,inner sep=1.5pt]
+  \node (a) at (0,0) {\(\bullet\)};
+  \node (b) at (1.55,0) {\(\bullet\)};
+  \node (c) at (3.1,0) {\(\bullet\)};
+  \draw[->] (a) -- node[above] {\(\scriptstyle(j,2)\)} (b);
+  \draw[->] (b) -- node[above] {\(\scriptstyle(k,1)\)} (c);
+\end{tikzpicture}}_{\text{tree}}
+\qquad
+\underbrace{\begin{tikzpicture}[baseline=(u.base),>=stealth,inner sep=1.5pt]
+  \node (u) at (0,0) {\(u\)};
+  \foreach \i/\y in {1/0.36,2/-0.36}{
+    \node (v\i) at (1.45,\y) {\(v_{\i}\)};
+    \node (w\i) at (2.9,\y) {\(w_{\i}\)};
+    \draw[->] (u) -- node[fill=white] {\(\scriptstyle j\)} (v\i);
+    \draw[->] (v\i) -- node[fill=white] {\(\scriptstyle k\)} (w\i);
+  }
+\end{tikzpicture}}_{\text{one realization}}
+\quad\xrightarrow{\ \mu\ }\quad
+\underbrace{(\mu(u),(\mu(v_1),\mu(w_1)),(\mu(v_2),\mu(w_2)))}_{\text{image}}.
+\]
+For root edges \((k_i,n_i)\) to \(S_i\) the image lies in the finite monoid
+\(K_T=M\times\prod_i K_{S_i}^{n_i}\) with coordinatewise multiplication.
+Each of the \(n_i\) \emph{positions} on that edge holds an entire element of \(K_{S_i}\).
+\end{definition}
+
+\begin{theorem}[Common witnesses]\label{thm:witnesses}
+Under the hypotheses of Theorem~\ref{thm:transfer}, given \(\mu\) and an input
+tree \(T\), we can compute the set of all realization images over all profinite roots.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer} from Theorem~\ref{thm:witnesses}]
+Given regular languages \(X,Y\), take a common recognizing morphism
+\(\mu\colon A^*\twoheadrightarrow M\) into a finite monoid. Apply
+Theorem~\ref{thm:witnesses} to a single level-\(j\) edge.
+By Lemma~\ref{lem:pairs} we have nonseparation iff some image pair
+lies in \(\mu(X)\times\mu(Y)\).
+\end{proof}
+
+We prove Theorem~\ref{thm:witnesses} in Section~\ref{sec:algorithm},
+using the attainment theorem proved in Section~\ref{sec:proof}.
+
+For \(h^2=h\) and \(h\le_k v_1,z,v_2\), compatibility gives
+\(h=h^3\le_k v_1zv_2\). Keep the two flanks \(v_1,v_2\) above the same \(h\)
+and supply the middle \(z\) separately.
+
+\begin{definition}[Merge]\label{def:merge}
+On a root edge \(\rho\) of \(T\) to \(S\), decrease the multiplicity
+from \(n\ge2\) to \(n-1\) to obtain \(T'\). For \(1\le i<n\) define
+\[
+                 \mrg_{\rho,i}\colon K_T\times K_S\longrightarrow K_{T'}.
+\]
+In \(\mrg_{\rho,i}(p,m)\) replace the entries \(e,f\) of \(p\) at \(i,i+1\)
+on \(\rho\) by \(emf\) at \(i\), keeping the other entries in order.
+\end{definition}
+
+\begin{remark}
+We generate tuples from diagonal tuples (all coordinates equal) by products,
+limits and merges. Products and limits preserve diagonality. Three entries
+from one idempotent diagonal tuple also give \(eee=e\). With a separate
+middle, for the trivial base we have \(\eps\le_1 a\) for a letter \(a\),
+giving \((1,\mu(a))\) by inserting \(a\) between empty flanks.
+\end{remark}
+
+For a merge the middle is available above an idempotent root \(h\).
+The same tuple supplying the flanks may occur at another root \(v\).
+To obtain the output we shall replace \(v\) by \(vh\) inside a product,
+preserving the \((\omega+1)\)-power of the product's image in \(P\).
+For this we shall record a finite image of each profinite word \(w\)
+that determines \(\pi(w^\omega)\).
+
+\begin{lemma}[Recording idempotent roots]\label{lem:delta}
+For a base of finite idempotent index there is a morphism
+\(\delta\colon A^*\to N\) into a finite monoid such that, for all
+idempotent profinite words \(g,h\),
+\[
+                \delta(g)=\delta(h)\implies\pi(g)=\pi(h).
+\]
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Since \(\V\) is quotienting, the syntactic morphisms of its languages
+factor through \(P\) and separate its points. Thus \(P\) is profinite.
+For each pair of distinct idempotents take a finite quotient separating them.
+Compose their product with \(\pi\) on words to get \(\delta\),
+trivial for a single idempotent.
+\end{proof}
+
+Assume henceforth that \(\V\) has finite idempotent index and fix such
+a \(\delta\) for \(A,\V\). We return to the effective choice of
+\(\delta\) in Section~\ref{sec:uniform}.
+
+\section{Generating tuples at a prescribed root}\label{sec:rooted}
+\noindent
+Replace \(\mu\) by \((\mu,\delta)\) onto its image,
+still denoted by \(\mu\colon A^*\twoheadrightarrow M\), before forming
+\(K_T\). We consider trees satisfying
+\begin{equation*}\tag{*}\label{eq:bound}
+  n\le |K_S|\qquad\text{on every edge \((k,n)\) to \(S\)}.
+\end{equation*}
+This includes all input trees. Section~\ref{sec:proof} justifies the bound.
+
+We use Tilson's notion of a \emph{relational morphism} (Chapter~XII of
+Eilenberg, 1976). For monoids \(M,N\), a relational morphism
+\(\tau\colon M\relto N\) assigns to each \(m\in M\) a nonempty subset
+\(\tau(m)\subseteq N\) so that its graph is a submonoid of \(M\times N\).
+Thus \(1_N\in\tau(1_M)\) and \(\tau(m)\tau(m')\subseteq\tau(mm')\).
+Write \(\im\tau=\bigcup_{m\in M}\tau(m)\).
+
+Let \(\diag_T\colon\widehat{A^*}\to K_T\) be the continuous morphism
+whose value at \(u\) has \(\mu(u)\) at every vertex of the unfolded tree.
+To describe merges \emph{into} \(T\), take a root edge \(\rho\) labelled
+\((k,n)\) to \(S\) with \(n<|K_S|\). Write \(T^+\) for \(T\) with
+\(n\) increased by one. At any \(1\le i\le n\) we can merge from
+\(T^+\) into \(T\) on this edge.
+
+\begin{definition}[Tuples at a prescribed root]\label{def:family}
+Define \(D_T\colon\widehat{A^*}\relto K_T\) recursively.
+Its graph is the closed submonoid generated by the diagonal letter pairs
+\((a,\diag_T(a))\), \(a\in A\), and all \emph{rooted merge outputs}
+\((h,g)\) given by
+\begin{equation}\label{eq:rooted}
+ g=\mrg_{\rho,i}(p,m),\qquad
+ h^2=h,\quad p^2=p\in D_{T^+}(h),\quad h\le_k z,\quad m\in D_S(z),
+\end{equation}
+over all \(\rho,i\) as above and profinite words \(h,z\).
+\end{definition}
+
+Order the trees first by height and then by the sum of the remaining
+increases \(|K_S|-n\) over their root edges. The child \(S\) has smaller
+height, and \(T^+\) has the same height with one fewer increase left.
+Thus the definition is well-founded. The graph consists of limits of
+finite products of generators, including the empty product. By density
+of words it contains every diagonal pair, hence defines a relational
+morphism.
+
+\begin{corollary}\label{cor:projection}
+The finite monoid \(\im D_T\) is generated by \(\diag_T(A)\) and the
+tuples \(g\) in~\eqref{eq:rooted}, forgetting the profinite roots.
+\end{corollary}
+
+\begin{proof}
+Each finite product lifts by choosing a root for each factor. Conversely,
+in a convergent sequence of products the tuple coordinate is eventually constant.
+\end{proof}
+
+For a root edge \(\rho\) of level \(k\) to \(S\), put
+\[
+                    R_\rho(u)=\bigcup_{u\le_k v}D_S(v).
+\]
+A projection retains any subsequence of positions on each root edge,
+erasing the edge for an empty subsequence.
+
+\begin{lemma}[Deletion]\label{lem:deletion}
+Let \(t\in D_T(u)\). Every projection to a tree \(Q\), including the
+identity, gives a tuple in \(D_Q(u)\) with root entry \(\mu(u)\) and
+each entry on a root edge \(\rho\) in \(R_\rho(u)\). In particular
+\(t\) is a realization image at \(u\).
+\end{lemma}
+
+\begin{proof}
+Induct on the source tree \(T\) in the order of Definition~\ref{def:family}.
+The graph of \(R_\rho\) is compact by projection from
+\(u\le_k v,\ m\in D_S(v)\). It respects products by compatibility
+of \(\le_k\) and contains the diagonal of \(S\) by reflexivity.
+Thus the entry conditions pass to products and limits. So do the
+projection assertions since the coordinate projections are continuous
+morphisms and the graphs of the \(D_Q\) are closed submonoids.
+Diagonal pairs qualify.
+
+For a generator~\eqref{eq:rooted}, induction on \(T^+\) gives the
+root entry and the conditions on untouched entries. The flanks \(e,f\)
+and the middle \(m\) belong to \(R_\rho(h)\), so
+\(emf\in R_\rho(h^3)=R_\rho(h)\). If a projection to \(Q\) omits
+this position, drop both flanks from \(p\) and use induction.
+
+Otherwise retain both flanks in the projection of \(p\). They remain
+consecutive, the child \(S\) is unchanged, and the multiplicity is at
+most that in \(T^+\), hence at most \(|K_S|\). By induction this gives
+an idempotent tuple in \(D_{Q^+}(h)\). Merging at the projected position
+with the same \(z,m\) gives the required tuple in \(D_Q(h)\).
+The realization assertion follows from the entry conditions by induction
+on height.
+\end{proof}
+
+For a merge~\eqref{eq:rooted} let \(L,R\) be the projections of \(p\)
+keeping respectively the left or the right flank and all untouched entries.
+By idempotence of \(p\),
+\[
+                           Lg=g=gR .
+\]
+
+\begin{lemma}[Splitting]\label{lem:split}
+At every marked or unmarked cut,
+\[
+ u=xby,\quad b\in A\cup\{\eps\}
+ \qquad\Longrightarrow\qquad
+ D_T(u)\subseteq D_T(x)\diag_T(b)D_T(y).
+\]
+In particular \(D_T(xy)=D_T(x)D_T(y)\).
+\end{lemma}
+
+\begin{proof}
+Induct again on \(T\). The property of admitting all the required splits
+is closed on pairs \((u,t)\). Indeed, for fixed \(t,b\) the pairs
+\((x,y)\) with \(t\in D_T(x)\diag_T(b)D_T(y)\) form a finite union
+of closed rectangles. The failing cuts have open image under
+\((x,y)\mapsto xby\), an open map since regular languages are closed
+under concatenation.
+
+Diagonal pairs split. For products compare \(vw=xby\).
+Equidivisibility gives \(v=xbr,\ y=rw\) or \(w=rby,\ x=vr\),
+since a marked letter occurs in one of the two factors. In the first
+case split the tuple at \(v\) and append the tuple at \(w\) to its
+last factor. In the second split at \(w\) and prepend the tuple at
+\(v\) to the first factor.
+
+For a rooted merge output \((h,g)\), compare \(h=xby=hh\).
+If \(h=xbr,\ y=rh\), split the premise \(p\) at \(xbr\) by induction
+on \(T^+\). Project the factors onto \(T\) keeping the left flank.
+By Lemma~\ref{lem:deletion} this splits \(L\) at \(xbr\), since
+projection preserves the diagonal. Append \(g\in D_T(h)\) to the last
+factor to split \(Lg=g\) at \(xby\). If \(h=rby,\ x=hr\), split \(p\)
+at \(rby\), project keeping the right flank and prepend \(g\) to the
+first factor, using \(gR=g\). For \(b=\eps\) the reverse inclusion
+holds by products.
+\end{proof}
+
+To cover the roots justifying a merge from a fixed premise \(p\),
+we shall use all roots of \(p\). If the merge is justified at \(h\)
+and \(p\) also occurs at \(v\), we can obtain its output at \(vh\).
+Here \(\pi\) is the quotient by agreement on the base \(\V\).
+
+\begin{lemma}[Appending an idempotent root]\label{lem:append}
+For a merge~\eqref{eq:rooted} with rooted output \((h,g)\) and any
+\(v\) with \(p\in D_{T^+}(v)\),
+\[
+ g\in D_T(vh),\qquad
+ \pi(xvhy)^{\omega+1}=\pi(xvy)^{\omega+1}
+ \quad(x,y\in\widehat{A^*}).
+\]
+\end{lemma}
+
+\begin{proof}
+The projection keeping the left flank gives \(L\in D_T(v)\)
+by Lemma~\ref{lem:deletion}. Thus \(g=Lg\in D_T(vh)\).
+The root entry of \(p\) gives \(\mu(v)=\mu(h)\), hence
+\(\mu(vh)=\mu(v)\). Since \(\mu\) records \(\delta\), idempotents
+with equal \(\mu\)-images agree on the base by Lemma~\ref{lem:delta}.
+Applying this to both rotations and omitting \(\pi\), we get in \(P\)
+\[
+ (xvhy)^\omega=(xvy)^\omega,\qquad (yxvh)^\omega=(yxv)^\omega.
+\]
+Thus \((yxv)^\omega h=(yxv)^\omega\) since \(h^2=h\). Hence
+\[
+ (xvhy)^{\omega+1}=(xvy)^\omega xvhy
+ =xv(yxv)^\omega hy=xv(yxv)^\omega y=(xvy)^{\omega+1}.
+\]
+\end{proof}
+
+\section{Computing the image}\label{sec:algorithm}
+
+\begin{proposition}\label{prop:compute}
+Under the hypotheses of Theorem~\ref{thm:transfer}, given \(\mu\) and
+any tree \(T\) satisfying~\eqref{eq:bound}, we can compute \(\im D_T\).
+\end{proposition}
+
+For input trees and comparisons at levels \(k>1\), we must append any
+entry available above a prescribed root to a tuple at that root.
+We derive this from Definition~\ref{def:family}. Taking it as a rule
+would already ask for all pairs \((\mu(u),\mu(v))\) with \(u\le_k v\)
+upon forgetting the root when \(T,S\) are single vertices.
+
+\begin{theorem}[Attainment]\label{thm:attain}
+Let \(T,S\) be any trees satisfying~\eqref{eq:bound} and let \(k\ge1\).
+Attach \(S\) to the root of \(T\) by a new level-\(k\) edge \(\rho\)
+of multiplicity one, giving \(T'\). For every \(u\in\widehat{A^*}\),
+\[
+ \boxed{D_{T'}(u)=D_T(u)\times R_\rho(u)},\qquad
+ R_\rho(u)=\bigcup_{u\le_k v}D_S(v).
+\]
+\end{theorem}
+
+\begin{proof}
+Deletion and the entry condition of Lemma~\ref{lem:deletion}
+give the forward inclusion at \(u\). Section~\ref{sec:proof} proves the converse.
+\end{proof}
+
+\begin{corollary}[Input trees]\label{cor:input}
+For an input tree \(T\) and every \(u\in\widehat{A^*}\), \(D_T(u)\)
+is exactly the set of realization images at \(u\).
+\end{corollary}
+
+\begin{proof}
+At a leaf \(D_T(u)=\{\mu(u)\}\) by the diagonal and root condition.
+Induct on height, attaching the subtrees one by one at \(u\) by
+Theorem~\ref{thm:attain} since all multiplicities are one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:witnesses} from Proposition~\ref{prop:compute}]
+For an input tree compute \(\im D_T\). By Corollary~\ref{cor:input}
+this gives all realization images. Project away the \(\delta\)-coordinates
+to recover the images under the original morphism.
+\end{proof}
+
+\begin{example}[One edge with two positions]
+Take the trivial base with \(\delta\) trivial and let \(\mu\) record
+nonemptiness in \((\{0,1\},\max)\). Let \(T\) have just one edge
+\((1,2)\) to a leaf. The root \(\eps\) and children \(a,a\) realize
+\((0,1,1)\) since \(\eps\le_1 a\). But~\eqref{eq:bound} allows only
+\(|M|=2\) positions. A merge into \(T\) would need three.
+Thus only diagonal pairs generate the graph, so \(\im D_T\) contains
+only diagonal tuples.
+Two separate \((1,1)\) edges to leaves have the same unfolded realizations.
+Now at \(\eps\) we can merge on either edge around \(\mu(a)\), obtaining
+\((0,1,0)\) and \((0,0,1)\). Their product is \((0,1,1)\).
+\end{example}
+
+\subsection{A recognizable neighborhood of the roots}\label{sec:roots}
+\noindent
+The image forgets which roots give a tuple. At level one, to compare
+roots by separation we need a regular language for each requested
+tuple \(t\in K_T\). We shall cover the closed set
+\[
+             D_T^{-1}(t)=\{u\in\widehat{A^*}:t\in D_T(u)\}
+\]
+by a recognizable set. Membership in this set need not give a root
+for \(t\), but we shall be able to replace each member by a genuine
+root even inside products.
+
+We give a recognizable subset of \(\widehat{A^*}\) by a continuous morphism
+to a finite monoid (multiplication table and letter images) and an
+accepting subset. It is clopen, hence the closure of its regular trace
+on \(A^*\). Conversely, the closure of a regular language uses the same
+recognizer as the language.
+
+\begin{lemma}\label{lem:roots}
+Under the hypotheses of Proposition~\ref{prop:compute}, given also
+\(t\in K_T\), we can construct a recognizable set \(C\supseteq D_T^{-1}(t)\)
+such that
+\begin{equation}\label{eq:contexts}
+ \forall u\in C\quad\exists v\in D_T^{-1}(t)\quad
+ \forall x,y\in\widehat{A^*}\qquad
+ \pi(xuy)^{\omega+1}=\pi(xvy)^{\omega+1}.
+\end{equation}
+In particular \(C\ne\varnothing\) iff \(t\in\im D_T\), since an empty
+preimage forces \(C=\varnothing\).
+\end{lemma}
+
+\subsection{The recursive calls}\label{sec:construction}
+\noindent
+We prove Proposition~\ref{prop:compute} and Lemma~\ref{lem:roots} together.
+For either task we first find the possible merge outputs into \(T\).
+For each root edge \(\rho\) labelled \((k,n)\) to \(S\) with \(n<|K_S|\),
+recall that \(T^+\) increases \(n\) by one. Compare each idempotent
+\(p\in K_{T^+}\) with each \(m\in K_S\).
+\begin{itemize}
+\setlength\itemsep{2pt}
+\item For \(k=1\), use Lemma~\ref{lem:roots} recursively for \(p\) on
+\(T^+\) and \(m\) on \(S\). Test whether the regular trace of the
+first neighborhood is inseparable from that of the second by the base
+\(\V\), or by its polynomial closure \(\W_1\) if that is the procedure supplied.
+\item For \(k>1\), attach \(T^+\) to the root of \(S\) by a new edge
+\((k-1,1)\), giving \(S'\) with all old labels unchanged.
+Compute \(\im D_{S'}\) recursively and test \((m,p)\in\im D_{S'}\).
+\end{itemize}
+On success use \(g=\mrg_{\rho,i}(p,m)\) for every \(1\le i\le n\).
+To construct a neighborhood we also request one for \(p\) on \(T^+\)
+for each success, even when \(k>1\). Its trace supplies words to
+substitute for \(g\) in Section~\ref{sec:substitution}. At level one
+we may reuse the neighborhood from the comparison.
+
+The attachment can increase height, so the order in Section~\ref{sec:rooted}
+no longer suffices for termination.
+
+\begin{lemma}[Termination]\label{lem:termination}
+For every \(T\) satisfying~\eqref{eq:bound}, the recursion terminates.
+\end{lemma}
+
+\begin{proof}
+For this proof only, allow more moves. Record each edge by its level and
+its remaining count \(|K_S|-n\). Erasing edges changes the subtree monoids,
+so allow arbitrary nonnegative counts, even on new edges.
+At a root edge of positive count allow descent to \(S\) and decrement
+to \(T^+\) at every level. For \(k>1\) also allow attachment to \(S'\),
+obtained by joining \(T^+\) to \(S\) at level \(k-1\).
+
+Induct on the maximum level, zero being immediate. Call a tree bad if
+it admits an infinite sequence of moves. If any exist, choose one with the
+fewest vertices. Every proper subtree (a nonroot vertex with all its
+descendants) admits only finite sequences.
+
+Choose a root edge allowing a bad successor. Descent is excluded since
+\(S\) is a proper subtree. If \(T^+\) is bad, take it. Its proper subtrees
+are unchanged. Otherwise \(k>1\) and \(S'\) is bad. Take it. Its only new proper
+subtree \(T^+\) admits only finite sequences. Thus we maintain the property
+and obtain an infinite sequence without descents.
+
+Erase level-one edges with their subtrees, lowering surviving levels
+by one and retaining counts. Level-two attachments become descents.
+Higher attachments and surviving decrements remain legal. Only level-one
+decrements disappear, and these cannot continue forever on their own.
+An infinite sequence one level lower contradicts induction.
+The actual recursion branches finitely, hence terminates.
+\end{proof}
+
+\subsection{The merge outputs}\label{sec:outputs}
+\noindent
+Induct on the calls by Lemma~\ref{lem:termination}. Assume the recursive
+calls give the images and neighborhoods requested. Recall that \(\pi\)
+is the quotient by agreement on \(\V\). At level one equality of the
+\((\omega+1)\)-powers of the images under \(\pi\) will suffice to
+realize the proposed merge output.
+
+\begin{lemma}\label{lem:outputs}
+Under this induction hypothesis, fix an edge \(\rho\) as in
+Section~\ref{sec:construction}, a position \(1\le i\le n\) and an
+idempotent \(p\in K_{T^+}\).
+As \(m\) ranges over the elements of \(K_S\) for which the comparison
+with \(p\) succeeds, the tuples \(\mrg_{\rho,i}(p,m)\) are exactly the
+outputs of merges~\eqref{eq:rooted} from \(p\) at \(\rho,i\), forgetting
+the profinite root.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Take the actual witnesses \(p\in D_{T^+}(h)\), \(h^2=h\), \(h\le_k z\)
+and \(m\in D_S(z)\). For \(k=1\), the two neighborhoods contain \(h,z\),
+respectively. By Lemma~\ref{lem:pairs} these roots witness nonseparation
+of the traces both by \(\W_1\) and by \(\V\).
+
+For \(k>1\), complementation gives \(z\le_{k-1}h\).
+Theorem~\ref{thm:attain} on the new edge gives
+\[
+        D_{S'}(z)=D_S(z)\times\bigcup_{z\le_{k-1}v} D_{T^+}(v).
+\]
+Thus \((m,p)\in D_{S'}(z)\) and the comparison succeeds.
+
+Conversely, a successful comparison gives profinite words \(v,z\) with
+\[
+ p\in D_{T^+}(v),\quad m\in D_S(z),\quad
+ \begin{cases}
+       \pi(v)^{\omega+1}=\pi(z)^{\omega+1} & k=1,\\
+       z\le_{k-1}v & k>1.
+ \end{cases}
+\]
+Indeed at level one either nonseparation gives profinite words in the
+two neighborhoods agreeing on \(\V\), since \(\V\) is Boolean and
+contained in \(\W_1\). Apply~\eqref{eq:contexts} separately to these
+words at the empty contexts to obtain \(v,z\). At higher levels use membership in
+\(\im D_{S'}\) and the formula for \(D_{S'}(z)\) above.
+
+Put \(h=v^\omega\), \(r=v^{\omega-1}=\lim_{\ell\to\infty}v^{\ell!-1}\).
+Replace \(v\) in \(h=rvh\) by \(z\), giving \(q=rzh=hqh\).
+Write \(\W_k=\Pol(\mathcal L)\). We have \(h\le_{\mathcal L}q\).
+For \(k>1\) take \(\mathcal L=\co\W_{k-1}\) and use
+\(v\le_{\mathcal L}z\) and compatibility. For \(k=1\), \(\mathcal L=\V\).
+Put \(a=\pi(v)\), \(b=\pi(z)\). Powering \(a^{\omega+1}=b^{\omega+1}\)
+gives \(a^\omega=b^\omega\), so
+\(\pi(q)=a^{\omega-1}b^{\omega+1}=a^\omega=\pi(h)\).
+
+We sketch the passage to \(\le_k\).
+In any marked product over \(\mathcal L\) whose closure contains \(h\),
+write \(h\) as enough copies of itself that one interior copy contains no mark.
+Replace it by \(q\). The enclosing factor stays in the closure of its
+language by quotient closure. Thus \(h\le_k hqh=q\).
+
+Since \(p^2=p\), products and limits give
+\(p\in D_{T^+}(r)\cap D_{T^+}(h)\). Take the flanks \(e,f\) of \(p\)
+at \(i,i+1\) from \(r,h\), respectively. Recall \(R_\rho(x)=\bigcup_{x\le_k y}D_S(y)\).
+By Lemma~\ref{lem:deletion} and reflexivity,
+\[
+ emf\in R_\rho(r)R_\rho(z)R_\rho(h)\subseteq R_\rho(q)\subseteq R_\rho(h).
+\]
+The inclusions use compatibility and products, then transitivity with
+\(h\le_k q\). Merge from \(p\) at \(h\) around \(emf\). Since \(e(emf)f=emf\),
+we obtain the proposed tuple without requiring \(m\in R_\rho(h)\).
+
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:compute}]
+Generate the submonoid of \(K_T\) from the diagonal letters and all
+tuples obtained by successful comparisons. Lemma~\ref{lem:outputs} and
+Corollary~\ref{cor:projection} give exactly \(\im D_T\).
+\end{proof}
+
+\subsection{Regular substitution}\label{sec:substitution}
+\begin{proof}[Proof of Lemma~\ref{lem:roots}]
+For the requested \(t\in K_T\), regard \(K_T\) as a finite alphabet.
+Take the regular language of sequences \((g_1,\ldots,g_d)\) with product
+\(g_1\cdots g_d=t\), recognized by multiplication into \(K_T\).
+For each symbol \(g\) substitute the union of
+\begin{itemize}
+\setlength\itemsep{2pt}
+\item \(\{a\}\) for each \(a\in A\) with \(\diag_T(a)=g\),
+\item the regular trace of a neighborhood of \(D_{T^+}^{-1}(p)\)
+given by Lemma~\ref{lem:roots} for each successful comparison of \(p,m\)
+and each position \(i\) giving \(g=\mrg_{\rho,i}(p,m)\) on an edge \(\rho\).
+\end{itemize}
+Include every contribution to \(g\). The neighborhood choices may be
+independent and are fixed for the substitution. Write \(L\subseteq A^*\)
+for the resulting language and take \(C=\overline L\). This is effective
+by substitution in regular expressions and conversion back to finite
+monoid recognizers.
+
+\emph{Covering the roots.}
+For every generating pair, the closure of the language substituted for
+its tuple contains its root. This holds for letters by construction.
+For a rooted merge output \((h,g)\), the comparison with its actual
+premise and middle succeeds, and the neighborhood for that premise
+contains \(h\). Thus for any finite product of generators with tuple
+product \(t\), the root lies in \(C\) by continuity of multiplication.
+In a sequence of products tending to \((u,t)\) the tuple coordinate
+eventually equals \(t\). Definition~\ref{def:family} now gives
+\(D_T^{-1}(t)\subseteq C\).
+
+\emph{One root for all contexts.}
+For \(w\in L\) choose a sequence with product \(t\) and a factorization
+\(w=w_1\cdots w_d\) through the substituted languages. The empty sequence
+gives \(\eps\) for \(t=1\), witnessed by the unit pair. In a nonempty
+sequence a factor may itself be \(\eps\).
+
+For each occurrence \(g_j\) choose a contribution containing \(w_j\).
+If the contribution comes from a diagonal letter \(a\), take \(v_j=w_j=a\).
+Otherwise \(w_j\) lies in the neighborhood chosen for a premise \(p\).
+By induction, \eqref{eq:contexts} gives \(v'_j\in D_{T^+}^{-1}(p)\)
+with the same \((\omega+1)\)-power under \(\pi\) as \(w_j\) in every context.
+Lemma~\ref{lem:outputs} gives a rooted merge output \((h_j,g_j)\)
+from this same \(p\), possibly with a different middle. Apply
+Lemma~\ref{lem:append} and take \(v_j=v'_jh_j\). In either case
+\[
+ g_j\in D_T(v_j),\qquad
+ \pi(xw_jy)^{\omega+1}=\pi(xv_jy)^{\omega+1}
+ \quad(x,y\in\widehat{A^*}).
+\]
+Put \(v=v_1\cdots v_d\). Products give \(t\in D_T(v)\).
+For arbitrary \(x,y\), replace the factors successively using left context
+\(xv_1\cdots v_{j-1}\) and right context \(w_{j+1}\cdots w_dy\).
+Thus \(\pi(xwy)^{\omega+1}=\pi(xvy)^{\omega+1}\).
+
+For \(u\in C\) take words of \(L\) tending to \(u\) and a convergent
+subsequence of their witnessing roots, with limit \(v\). Closedness
+gives \(t\in D_T(v)\). For every \(x,y\) the equalities along this same
+subsequence pass to the limit by continuity. This proves~\eqref{eq:contexts}
+and completes the induction.
+\end{proof}
+
+\begin{example}[Strict inclusion at a prescribed root]
+Take the finite and cofinite languages over \(A=\{a,b\}\) as base.
+In the quotient \(P\) by agreement on this base, singletons distinguish
+the words and all profinite words outside \(A^*\) have the same image
+\(\infty\). The idempotents are \(\eps,\infty\),
+so \(\delta\) need only record nonemptiness. Let \(\mu\) record the set
+of letters, with union as product. This already determines \(\delta\).
+
+Let \(T\) have one edge \((1,1)\) to a leaf. Put \(h=a^\omega\).
+Since \(\pi(h)=\pi(hbh)=\infty\), replacing an unmarked interior copy
+of \(h\) by \(hbh\) as in the proof of Lemma~\ref{lem:outputs} gives
+\(h\le_1 hbh\). On the doubled edge the diagonal tuple
+\(p=(\{a\},\{a\},\{a\})\) occurs at both \(h\) and \(a\).
+Merging from \(p\) at \(h\) around \(\mu(hbh)\) gives
+\(t=(\{a\},\{a,b\})\). Thus the substitution for the one-symbol
+sequence \((t)\) includes a trace for \(p\) containing \(a\).
+Yet \(a\le_1 z\) forces \(z=a\) since \(\{a\}\in\V\), so
+\(a\in C\setminus D_T^{-1}(t)\). Here \(ah\) is a witnessing root
+by Lemma~\ref{lem:append}.
+\end{example}
+
+\section{Proof of the attainment theorem}\label{sec:proof}
+
+\begin{remark}
+Here each \(\W_k=\Pol(\V_k)\) may use any quotienting lattice \(\V_k\)
+of regular languages. No comparison between levels is needed.
+\end{remark}
+
+Fix \(k\ge1\) and a tree \(S\) satisfying~\eqref{eq:bound}. Write \(K=K_S\).
+For a tree \(T\) satisfying~\eqref{eq:bound} and \(1\le n\le |K|\), write
+\(D_n\colon\widehat{A^*}\relto K_T\times K^n\) for the relational morphism
+obtained by adding \emph{one} new level-\(k\) edge \(\rho\) from the root
+of \(T\) to \(S\) with multiplicity \(n\).
+Write \(R(u)=R_\rho(u)=\bigcup_{u\le_k v}D_S(v)\).
+Its graph is compact by closedness
+of \(\le_k\) and of the graph of \(D_S\).
+We have to prove the reverse inclusion of Theorem~\ref{thm:attain},
+\[
+                t\in D_T(u),\quad m\in R(u)
+                \quad\Longrightarrow\quad (t,m)\in D_1(u).
+\]
+
+\subsection{Merging arbitrary tuples at an idempotent root}\label{sec:split}
+\noindent
+We shall merge two positions while preserving all other entries of a
+tuple. The tuple may fail the idempotence requirement of~\eqref{eq:rooted}.
+
+\begin{lemma}\label{lem:arbitrary}
+Let \(h^2=h\) and let \(T^+\) have one extra position on a root edge
+\(\rho\) of \(T\), within~\eqref{eq:bound}. For any \(p\in D_{T^+}(h)\),
+\(m\in R_\rho(h)\) and consecutive positions \(j,j+1\) on that edge,
+\(\mrg_{\rho,j}(p,m)\in D_T(h)\).
+\end{lemma}
+
+\begin{proof}
+Splitting at \(h=hh\) by Lemma~\ref{lem:split} gives
+\(B=D_{T^+}(h)=B^2\). Write \(p=L i V\) with \(L,i,V\in B\) and \(i^2=i\).
+Indeed, factor \(p\) into enough elements of \(B\) to get equal nonempty
+prefix products before the end, giving \(p=xyz=xy^\omega z\) with \(xy=x\).
+
+By Lemma~\ref{lem:deletion}, \(V_j,L_{j+1}\in R_\rho(h)\).
+Since \(R_\rho(h)^2\subseteq R_\rho(h)\), we can merge \(i\) around
+\(V_j m L_{j+1}\). Multiply on the left by \(L\) with position
+\(j+1\) deleted and on the right by \(V\) with \(j\) deleted, using
+Lemma~\ref{lem:deletion}. All other entries are restored,
+and the merged entry is
+\[
+             L_j i_j(V_j m L_{j+1})i_{j+1}V_{j+1}=p_j m p_{j+1}.
+\]
+\end{proof}
+
+\subsection{Which equations must one tuple solve?}\label{sec:attach}
+\noindent
+We want one new entry \(p\) with \(1p=m\). More generally, after a prefix
+with product \(x\in K\), we want \(xp=y\) for a given \(y\in K\).
+When does a merge force us to ask for two entries?
+
+Fix \(h^2=h\) and put \(B=R(h)\), so \(B^2\subseteq B\).
+Suppose we have entries in \(F\subseteq B\) and can insert middles from \(B\).
+Write \(x\xrightarrow{F}y\) if \(y\in xF\).
+Given \(y\in xFBF\), keep the equation if \(y\in xF\).
+Otherwise write \(y=xadb\) with \(a,b\in F\), \(d\in B\).
+\[
+  \underbrace{x\xrightarrow{F}xa}_{x_1\to y_1}
+  \xrightarrow{\ d\ }
+  \underbrace{xad\xrightarrow{F}y}_{x_2\to y_2}
+\]
+For the two outer steps we need consecutive entries \(p,q\) of
+\emph{one tuple} satisfying
+\[
+                  xp=xa,\qquad (xad)q=y .
+\]
+At \(h\) merge these entries around \(d\) by Lemma~\ref{lem:arbitrary}.
+Indeed \(x(pdq)=(xa)dq=y\).
+
+We split precisely because \(y\notin xF\), or equivalently
+\(y_2\notin x_1F\). In a list of equations \(x_ip_i=y_i\), a
+\emph{forward shortcut} in \(F\) is a step \(x_i\xrightarrow{F}y_j\)
+with \(i<j\). If every equation is solvable in \(F\) and there is no
+such shortcut, the targets are distinct, since \(y_i=y_j\) would give
+a shortcut from \(x_i\) to \(y_j\).
+
+\begin{lemma}[Expansion]\label{lem:expand}
+Let \(F\subseteq B=R(h)\) with \(h^2=h\). Given a list of equations in \(K\)
+individually solvable in \(FBF\) with no forward shortcut in \(B\),
+keep or split each equation as above, preserving the order. The expanded
+list is individually solvable in \(F\), has no forward shortcut in \(F\)
+and has length \(r\le |K|\).
+\end{lemma}
+
+\begin{proof}
+Each new step is in \(F\) by construction. Within a split pair the
+decision to split excludes a shortcut in \(F\). Between different equations
+a shortcut would extend by the original prefix and suffix to a shortcut
+in \(B\), since \(F\subseteq B\) and \(B^2\subseteq B\).
+Thus the expanded list has distinct targets in \(K\).
+\end{proof}
+
+This bound lets us use one position per equation within~\eqref{eq:bound}.
+
+\begin{proposition}[Simultaneous solution of the equations]\label{prop:joint}
+Let \(t\in D_T(u)\), \(1\le n\le |K|\), and \(x_i,y_i\in K\) with
+\[
+  y_i\in x_iR(u)\quad(1\le i\le n),\qquad
+  y_j\notin x_iR(u)\quad(1\le i<j\le n).
+\]
+Some tuple \((t,p_1,\ldots,p_n)\in D_n(u)\)
+satisfies \(x_ip_i=y_i\) for every \(i\).
+\end{proposition}
+
+The equation \(1p=m\) gives attainment. We prove
+Proposition~\ref{prop:joint} in Sections~\ref{sec:precision} and~\ref{sec:local}.
+
+\subsection{Attainment modulo a finite quotient}\label{sec:precision}
+\noindent
+Keep the level \(k\) and subtree \(S\) of the new edge fixed.
+Induct simultaneously for all \(T,n,u\) on the sum
+of the remaining increases on the root edges. A root edge of \(T\) to
+\(S_i\) of multiplicity \(n_i\) contributes \(|K_{S_i}|-n_i\), and
+the new edge contributes \(|K|-n\). For smaller sums we have the exact
+statement of Proposition~\ref{prop:joint} at every root.
+
+At a limit, \(R\) may acquire new entries, so the approaching products
+may never have had to solve the corresponding equations. We shall allow
+a joint solution at a nearby root from which we can transfer the tuple
+back. For the present \(T,n\), choose around each \(z\in\widehat{A^*}\)
+a clopen neighborhood on which
+\begin{equation}\label{eq:neighborhood}
+ R(w)\subseteq R(z),\qquad D_r(w)\subseteq D_r(z)
+ \quad(1\le r\le |K|).
+\end{equation}
+Each excluded value occurs on a closed set missing \(z\).
+Fix a finite quotient \(\alpha\) of \(\widehat{A^*}\) recognizing such
+a neighborhood of the prescribed root \(u\).
+
+\begin{definition}[Goodness modulo \(\alpha\)]\label{def:good}
+Call \((v,t)\), \(t\in D_T(v)\), \emph{good} if every list of \(n\)
+equations individually solvable in \(R(v)\) with no forward shortcut
+anywhere in the \(\alpha\)-class of \(v\) has a joint solution there.
+Explicitly, for every \(x_i,y_i\in K\) satisfying
+\[
+ y_i\in x_iR(v)\quad(1\le i\le n),\qquad y_j\notin x_iR(w)
+ \quad(1\le i<j\le n,\ \alpha(w)=\alpha(v)),
+\]
+we require one \(w\) in this class and one tuple
+\((t,p_1,\ldots,p_n)\in D_n(w)\) with \(x_ip_i=y_i\) for all \(i\).
+\end{definition}
+
+At \(u\), goodness gives the exact statement. Throughout its class,
+\(R(w)\subseteq R(u)\) excludes every shortcut already excluded at \(u\),
+and \(D_n(w)\subseteq D_n(u)\) brings the joint tuple back to \(u\).
+We prove goodness for products and for the generators (the unit pair,
+diagonal letter pairs and rooted merge outputs into \(T\)), then for
+limits of their products.
+
+\begin{lemma}[Products]\label{lem:products}
+For profinite words \(v,w\) and \(b\in A\cup\{\eps\}\),
+\[
+                    R(vbw)=R(v)\diag_S(b)R(w).
+\]
+If \((v,t),(w,s)\) are good, so is \((vbw,t\diag_T(b)s)\).
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Put \(a=\diag_S(b)\). For the equality we use closure of
+\(\W_k=\Pol(\V_k)\) under marked and unmarked products.
+If \(vbw\le_k q\), apply compactness to the products \(LbL'\)
+where \(L,L'\) range over finite intersections of languages in \(\W_k\)
+containing the respective flanks in their closures. This gives
+\(q=v'bw'\) with \(v\le_k v',w\le_k w'\). Split the tuple at \(b\)
+by Lemma~\ref{lem:split}. The converse uses compatibility
+and products.
+
+For a list as in Definition~\ref{def:good} at \(vbw\), choose
+\(z_i\in x_iR(v)\) with \(y_i\in z_i aR(w)\). Consider the two lists
+\(x_ip_i=z_i\) and \(z_i a q_i=y_i\). Neither admits a shortcut
+anywhere in its respective class. A shortcut from \(x_i\) to
+\(z_j\) at \(x\) with \(\alpha(x)=\alpha(v)\) extends by the original
+suffix to \(y_j\) at \(xbw\). A shortcut from \(z_i a\) to \(y_j\) at
+\(y\) with \(\alpha(y)=\alpha(w)\) extends by the original prefix from
+\(x_i\) at \(vby\). Both roots are in the class of \(vbw\).
+
+By goodness solve the two lists at roots in the classes of \(v\)
+and \(w\), respectively. Multiply the two tuples
+around the diagonal of \(b\). The resulting root is in the class of
+\(vbw\), and \(x_i(p_i a q_i)=y_i\)~for~all~\(i\).
+\end{proof}
+
+\begin{lemma}[Generators]\label{lem:generators}
+The unit pair, the diagonal letter pairs and all rooted merge outputs
+into \(T\) are good. They form a compact set.
+\end{lemma}
+
+\begin{proof}
+At \(\eps\) expand by Lemma~\ref{lem:expand} with \(F=\{1\}\),
+\(B=R(\eps)\), so \(FBF=B\). Start with the unit at the expanded
+multiplicity and merge each split pair around its prescribed middle
+by Lemma~\ref{lem:arbitrary}. This gives goodness of the unit pair.
+Take two unit pairs in Lemma~\ref{lem:products} to obtain the letters.
+
+For a rooted merge output at \(h\) on an old edge of \(T\), apply
+exact induction to the premise tuple at \(h\). Indeed the premise
+has one extra old position, and the exclusions throughout the class
+hold in particular at \(h\). The joint tuple given by induction may
+fail to be idempotent. Apply Lemma~\ref{lem:arbitrary} on the old edge
+with the original middle, preserving all new entries.
+Compactness follows from the closed merge conditions and the finitely
+many choices of edge and position.
+\end{proof}
+
+Taking \(b=\eps\) in Lemma~\ref{lem:products} gives goodness of products.
+
+\subsection{Limits of products}\label{sec:local}
+\noindent
+For nodes of arity greater than two in Simon's factorization forest
+we need the following case.
+
+\begin{lemma}[Products near an idempotent]\label{lem:many}
+Let \(h^2=h\) and let \(V\) be a clopen neighborhood of \(h\)
+inside its \(\alpha\)-class satisfying~\eqref{eq:neighborhood} at \(z=h\).
+Fix an idempotent \(t\in K_T\). Let \(L\) be a compact set of roots
+\(v\) with \((v,t)\) good. If \(L^+\subseteq V\), then \((w,t)\) is good
+for all \(w\in C=\overline{L^+}\).
+\end{lemma}
+
+\begin{proof}
+Cover \(L\) by finitely many relatively clopen pieces \(U\) about
+\(v\in L\) with \(R(x)\subseteq R(v)\) on each piece.
+Throughout \(C\) we retain \(t\) by idempotence and closedness.
+
+\emph{The equations.}
+For \(w\in UCU\), put \(F=R(v)\), \(B=R(h)\).
+Since \(C\subseteq V\), we have \(F\subseteq B\) and
+\(R(w)\subseteq FBF\) by Lemma~\ref{lem:products}.
+Take \(n\) equations individually solvable in \(R(w)\) without a shortcut
+anywhere in its \(\alpha\)-class. This class contains \(h\) and \(v\),
+so there is no shortcut in \(B\). Expand by Lemma~\ref{lem:expand}.
+If \(r=n\), nothing splits and the equations are solvable individually
+in \(F\). Use goodness at \(v\) on the original list.
+
+If \(r>n\), the expanded list has no shortcut in \(F\).
+The increase on the new edge lowers the induction parameter.
+Exact induction at \(v\) supplies a joint tuple in \(D_r(v)\).
+Since \(D_r(v)\subseteq D_r(h)\) by the choice of \(V\), merge the
+split pairs at \(h\) with their prescribed middles in \(B\) by
+Lemma~\ref{lem:arbitrary}. This gives a joint solution at \(h\)
+in the class of \(w\).
+
+\emph{The products.}
+Thus all roots in \(U\cup (UU)\cup (UCU)\) are good with \(t\), using
+ordinary multiplication for \(UU\).
+In a nonempty product over \(L\), assign each factor one piece containing it.
+If the first factor is assigned \(U\), cut after the last factor assigned
+\(U\) and repeat on the suffix. The block belongs to \(U\cup (UU)\cup (UCU)\).
+With \(d\) pieces there are at most \(d\) blocks. Take all products of
+one to \(d\) elements of the union of \(U\cup (UU)\cup (UCU)\) over
+the pieces \(U\). This compact set contains \(L^+\), hence all of \(C\).
+All its roots are good with \(t\) by Lemma~\ref{lem:products} and
+idempotence of \(t\).
+\end{proof}
+
+\begin{lemma}[Limits of products of generators]\label{lem:forest}
+Every limit of products of the pairs in Lemma~\ref{lem:generators} is good.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Choose a finite quotient \(\beta\) of \(\widehat{A^*}\) recognizing finitely
+many neighborhoods \(V\) as in Lemma~\ref{lem:many} covering all idempotent
+profinite words. Apply
+\href{https://doi.org/10.1016/0304-3975(90)90047-L}{Simon's factorization forest theorem}
+to products of generators labelled by \((\beta(v),t)\).
+Induct on height to prove goodness including limits. For leaves use
+compactness of the generators. For binary products take limits of the
+two factors by compactness and apply Lemma~\ref{lem:products}.
+
+At higher arity the children share an idempotent label \((c,t)\).
+Take \(L\) to be the closure of the roots of products of smaller height
+with this label. Then \(L^+\subseteq\beta^{-1}(c)\). For \(v\in L\),
+\(\beta(v^\omega)=c\). A neighborhood \(V\) in the cover containing
+\(v^\omega\) contains all of \(\beta^{-1}(c)\) since \(\beta\) recognizes \(V\).
+Lemma~\ref{lem:many} applies. There are finitely many labels.
+Simon's height bound gives the result for all products and their limits.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:joint}]
+By Definition~\ref{def:family} every pair \((u,t)\) with \(t\in D_T(u)\)
+is a limit of products of the pairs in Lemma~\ref{lem:generators},
+with the unit covering the empty product. Hence it is good by
+Lemma~\ref{lem:forest}. Now~\eqref{eq:neighborhood} at the prescribed
+root \(u\) gives the exact joint solution, completing the induction.
+\end{proof}
+
+\begin{proof}[Reverse inclusion in Theorem~\ref{thm:attain}]
+For \(t\in D_T(u)\) and \(m\in R(u)\), take \(n=1\), \(x_1=1\)
+and \(y_1=m\) in Proposition~\ref{prop:joint}. Then \(p_1=m\), so
+\((t,m)\in D_1(u)\).
+\end{proof}
+
+\section{Uniformity and applications}\label{sec:uniform}
+\noindent
+For a fixed alphabet \(A\) and base \(\V\) the algorithm is uniform
+in the level, the tree and the input morphism. For varying \(A,\V\)
+we use a separation procedure for the base or its polynomial closure
+\(\W_1\), together with \(\delta\) to distinguish the base images of
+idempotent roots.
+
+\begin{proposition}[Varying the alphabet and base]\label{prop:vary}
+For bases of finite idempotent index, the algorithms of
+Theorems~\ref{thm:transfer} and~\ref{thm:witnesses} are uniform in
+\(A,\V\) as well, given effectively a procedure for \(\V\)-separation
+or \(\W_1\)-separation and, in either case, a morphism \(\delta\) as
+in Lemma~\ref{lem:delta} (multiplication table and letter images).
+\end{proposition}
+
+\begin{proof}
+The dependence on \(A,\V\) consists of adjoining \(\delta\) to the input
+morphism and using the separation procedure in Section~\ref{sec:construction}.
+The quotients \(\alpha,\beta\) of Section~\ref{sec:proof} enter only
+in the proof of attainment.
+\end{proof}
+
+Recall that \(\pi\colon\widehat{A^*}\twoheadrightarrow P\) is the
+quotient by agreement on \(\V\).
+
+\begin{proposition}[An exact count suffices]\label{prop:count}
+Given the exact number \(k=|E(P)|\) of idempotents in \(P\) and a
+procedure for \(\V\)-separation, we can compute such a \(\delta\).
+\end{proposition}
+
+\begin{proof}
+Enumerate morphisms \(\eta\colon A^*\twoheadrightarrow N\) onto finite
+monoids with exactly \(k\) idempotents. Stop at the first for which every
+preimage \(\eta^{-1}(s)\) belongs to \(\V\), testing membership by
+separation from the complement.
+
+Such an \(\eta\) factors through \(P\) since agreement on \(\V\) forces
+agreement on all these preimages. Every idempotent in \(N\) lifts to
+one in \(P\) by powering any lift. Equality of the counts thus makes
+\(P\twoheadrightarrow N\) injective on idempotents.
+
+For termination take the product quotient of Lemma~\ref{lem:delta}
+restricted to its image. It distinguishes all idempotents of \(P\),
+so by lifting it has exactly \(k\) idempotents. Compose with \(\pi\)
+and restrict to words. The morphism remains onto by density, and the
+clopens of \(P\) pull back to languages of \(\V\) on words by compactness
+and Boolean closure. Thus this morphism occurs and passes the tests.
+\end{proof}
+
+Let \(\mathrm{ST}\) be the trivial base \(\{\varnothing,A^*\}\),
+\(\mathrm{MOD}\) the languages determined by length modulo an integer,
+\(\mathrm{AMT}\) those determined by the letter counts modulo an integer,
+and \(\mathrm{GR}\) all group languages. For a quotienting Boolean algebra
+\(\G\) of group languages, the well-suited extension \(\G^+\) allows
+insertion or removal of \(\eps\) from each language in \(\G\).
+
+\begin{corollary}[Eight standard hierarchies]\label{cor:eight}
+Separation is decidable at every positive half-level over each of
+\[
+\begin{array}{cccc}
+ \mathrm{ST}&\mathrm{MOD}&\mathrm{AMT}&\mathrm{GR}\\
+ \mathrm{ST}^+&\mathrm{MOD}^+&\mathrm{AMT}^+&\mathrm{GR}^+ .
+\end{array}
+\]
+\end{corollary}
+
+\begin{proof}
+The group bases in the first row have decidable separation.\footnote{See T.~Place and
+M.~Zeitoun, \emph{A generic characterization of Boolean polynomial closure
+and application to the dot-depth hierarchy},
+\href{https://arxiv.org/abs/2612.08408}{arXiv:2612.08408}, introduction,
+pp.~2--3, for the bases and references to their separation algorithms.}
+For any quotienting Boolean algebra \(\G\) of group languages,
+all idempotent profinite words agree with \(\eps\)
+on \(\G\) since their images in finite groups are the identity.
+Take \(\delta\) trivial.
+
+For \(\G^+\) only emptiness can distinguish idempotents.
+Take \(\delta\) recording nonemptiness. For separation of \(X\) from \(Y\),
+reject if both contain \(\eps\). Otherwise test \(\G\)-separability of
+\(X\setminus\{\eps\}\) from \(Y\setminus\{\eps\}\), since membership
+of \(\eps\) in the separator can be set independently.
+Apply Theorem~\ref{thm:transfer} to both rows.
+\end{proof}
+
+In particular \(\mathrm{ST}\) gives the Straubing--Th\'erien hierarchy
+and \(\mathrm{ST}^+=\{\varnothing,\{\eps\},A^+,A^*\}\) gives dot-depth.
+
+\begin{corollary}[A finite Boolean base]\label{cor:finite}
+For an effectively given finite quotienting Boolean algebra \(\mathcal F\),
+separation is decidable at every positive half-level over \(\mathcal F\).
+The same holds over \(\G\vee\mathcal F\) for any quotienting Boolean algebra
+\(\G\) of group languages with decidable separation.
+\end{corollary}
+
+\begin{proof}
+Take the joint recognizing morphism of the languages of \(\mathcal F\).
+Separation for \(\mathcal F\) is immediate by enumeration. The morphism
+serves as \(\delta\) for both bases since all idempotent profinite words
+agree on \(\G\). On each atom of \(\mathcal F\) a language of the join
+agrees with a language of \(\G\). Conversely, intersect the individual
+\(\G\)-separators with their respective atoms and take the union.
+Thus \(\G\)-separation suffices for the join. Apply Theorem~\ref{thm:transfer}.
+\end{proof}
+
+\begin{corollary}[Two further bases]\label{cor:other}
+Separation is decidable at every positive half-level over the piecewise
+testable languages and over the commutative regular languages.
+\end{corollary}
+
+\begin{proof}
+In both cases apply Theorem~\ref{thm:transfer} with \(\delta\) mapping
+a word to its set of letters.
+
+For piecewise testable languages, an idempotent profinite word \(h\)
+has precisely the words in \(\delta(h)^*\) as scattered subwords.
+Indeed use one copy of \(h\) per letter. Separation is decidable by
+\href{https://www.labri.fr/perso/zeitoun/research/pdf/mfcs13.pdf}{Place,
+van Rooijen and Zeitoun (MFCS 2013, Theorem~1)}.
+
+For commutative regular languages, every morphism \(\eta\) to a finite
+commutative monoid satisfies
+\(\eta(h)=\prod_{a\in\delta(h)}\eta(a)^\omega\) for \(h^2=h\),
+since one can choose a word matching both images and take its idempotent
+power. Commutative regular languages are precisely the inverse images of
+recognizable sets under the Parikh map. Thus it suffices to test whether
+the first Parikh image is separable from the second by a recognizable
+subset of \(\mathbb N^A\). Both images are effectively semilinear, so
+this is decidable by
+\href{https://doi.org/10.4230/LIPIcs.MFCS.2025.38}{Elias Rojas Collins, Chris K\"ocher
+and Georg Zetzsche (MFCS 2025, Corollary~3.4)}.
+\end{proof}
+
+\end{document}

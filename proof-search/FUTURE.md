@@ -1,10 +1,34 @@
 # Proof status and next tasks
 
-The current proof is in [clean-1/main.tex](../clean-1/main.tex) ([PDF](../clean-1/main.pdf)). This page records the results of the proof search and the questions that remain open, including whether ordinary separation suffices for a general polynomial step.
-
 ## Goal of the current proof search
 
-**Construct a sound, stable finite expansion effectively from lower-level information, ideally an ordinary separation algorithm for the lower class. Then deduce completeness from stability.** First construct the expansion and prove stability, then apply the forest lemma.
+**Simplify the proof of decidability of separation throughout concatenation hierarchies.**
+Use [Paperman III](../clean-13/paperman-ideals.tex) as the reference.
+Check each proposed simplification against both the ordinary hierarchy
+and the hypotheses on the base in §5. Preserve intrinsic termination
+and avoid a separate upper approximation. Count a construction as
+eliminated only when both the algorithm and its proof dispense with it.
+
+## Separate research on the ideal structure of finite monoids
+
+Neither result below is needed for the general decidability theorem.
+Both concern the ordinary hierarchy. Retain them for more precise
+statements about particular monoids.
+
+- [Comparison edges and principal left ideals](paperman-tree-divisibility.md).
+  When is the bound from the number of $\mathcal L$-classes in a regular
+  $\mathcal J$-class sharp?
+- [Minimal ideals and DS](paperman-minimal-ideal.md).
+  Which monoids outside $\mathbf{DS}$ also have the same directed pairs
+  at every level from two onwards? Can one localize the need for
+  comparisons to regular $\mathcal J$-classes that fail to be subsemigroups?
+
+## Earlier search for a stable expansion
+
+The following sections record the work around [clean-1/main.tex](../clean-1/main.tex)
+([PDF](../clean-1/main.pdf)). The aim was to construct a sound, stable
+finite expansion from lower-level information and deduce completeness
+from stability.
 
 **Latest round.** Start with the [proof by counting strict insertions](insertion-quotient-proof.md) ([PDF](insertion-quotient-proof.pdf)) and its [audit](insertion-quotient-audit.md). The pointwise theorem now gives completeness of any stable expansion directly. One forest argument proves that theorem. Its height bound $(b+1)(h+2)$ uses the least depth satisfying the product and strict insertion inequalities. It counts successive enlargements along a branch. The hypotheses are unchanged. Whether fewer rounds suffice for the actual comparisons on a given input remains a separate question.
 
@@ -74,7 +98,7 @@ The [strict-refinement note](raffinement-expansions-stables.tex) gives a more di
 - **Unconstrained pairs forget compatibility.** At one idempotent, locally stable supports can each pass the triangle while their union misses a mixed sandwich. The integrated manuscript gives a finite-band theorem and an explicit 288-element example. Its 956-element example additionally shows why a successful rule for scalar rows or chains entering zero cannot just be multiplied to obtain two successors sharing one zero source. Taking the union over the eventual cycle of powers of a *single* witnessed support recovers the relevant nine images in that example. [Mixed flanks and zero branching](../src/main-fix.tex) · [Mixed-corner check](verify-mixed-corners.py) · [Zero-branching check](verify-zero-branching.py)
 - **The identity `x²=x³` calls for its own test cases.** The largest quotients satisfying the identity collapse the disputed pair on M8953 and the screened pair on M1157. A separate graded block construction does preserve the identity and refutes replacing pairs in a stable expansion by pairs between their images, even at a nonzero idempotent. There are also fixed-alphabet lower bounds on the rank of ground witnesses under this identity. These results address distinct claims. [Quotient screen](sigma4-index-two-screen.md) · [Graded block obstruction](stabilite-par-extension-de-blocs.tex) · [Rank bounds](sigma4-square-stable-fixed-alphabet.md)
 
-## Tasks in priority order
+## Earlier priorities for the stable expansion
 
 1. **Remove the extra positive test or identify its precise scope.** For the strict comparisons in [Section 1](direct-proof.md), can ordinary separation alone certify that a lower successor exists at a source in the prescribed row and cell? The pure-order proof uses lower family computations. Test whether those computations can be replaced by ordinary separation or propagated from a broader class of bases. The restriction on the queries alone does not prove a strict weakening of `X_e`.
 2. **Weaken the effective input on a single polynomial step.** The integrated manuscript isolates the positive question for an idempotent row intersected with a finite morphism fibre, with a specified target image. Its negative side can be enumerated from regular lower separators. Seek a positive semidecision from ordinary lower separation, or isolate an additional hypothesis that provides it and survives the polynomial step. A proof should work on generated rows and preserve the specified source fibre. A clopen approximation that changes the comparison, or separate witnesses for the arms of a support, does not establish this. This is the remaining issue in propagation from ordinary lower separation alone. [Single-step hypothesis](../src/main-fix.tex) · [Earlier constraints](localized-simplification-search.md)
