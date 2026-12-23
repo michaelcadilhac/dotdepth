@@ -1,6 +1,6 @@
 # Writing brief for clean-2
 
-Use the [paper narrative review](../.agents/skills/mathematical-exposition/SKILL.md) alongside tcs-writer. Keep [CHARLES.md](../CHARLES.md) as the mathematical brief for every pass. Ask the two readers to follow one example from the common first witness through the finite refinement to an actual separator. For a fresh student reading, withhold the diagnoses and the proof notes until the reader has recorded an independent verdict.
+Use the [paper narrative review](../.agents/skills/tcs-writer/mathematical-exposition/SKILL.md) alongside tcs-writer. Keep [CHARLES.md](../CHARLES.md) as the mathematical brief for every pass. Ask the two readers to follow one example from the common first witness through the finite refinement to an actual separator. For a fresh student reading, withhold the diagnoses and the proof notes until the reader has recorded an independent verdict.
 
 Use the [project student harness](harness/STUDENT.md) with the pinned tcs-writer [writing requirements](https://github.com/michaelcadilhac/tcs-writer/blob/72c834e3cb38755985bda9aec516070f9fd87274/WRITER.md). The [sentence and column checks](harness/STUDENT.md#check-every-sentence-as-you-reach-it) take precedence wherever the general writing requirements allow several lines to explain a purpose. Supply the rendered PDF alongside its source. Repeat the distance check after reflow.
 

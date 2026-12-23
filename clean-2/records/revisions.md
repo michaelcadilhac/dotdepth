@@ -34,7 +34,7 @@ The [scientist's final check](science.md#c12-final-check-of-the-repairs) accepte
 
 ## Review 3
 
-[James](../reviews/james-3.md) at Max and [joint Blondin–Pérez](../reviews/blondin-perez-3.md) at Ultra read the entire second manuscript independently. These names refer to the editorial briefs in the [narrative review skill](../../.agents/skills/mathematical-exposition/SKILL.md). They reread the entire revision at `3798f9b9`. Both found the argument followable. All readers in this pass used GPT‑6.3 Astra in separate contexts.
+[James](../reviews/james-3.md) at Max and [joint Blondin–Pérez](../reviews/blondin-perez-3.md) at Ultra read the entire second manuscript independently. These names refer to the editorial briefs in the [narrative review skill](../../.agents/skills/tcs-writer/mathematical-exposition/SKILL.md). They reread the entire revision at `3798f9b9`. Both found the argument followable. All readers in this pass used GPT‑6.3 Astra in separate contexts.
 
 The reviewers agreed on the missing step from the automata to individual preimages. The text now gives both directions, then explains the two outside choices in insertion before asking for several upper images together. The [mathematical brief](../../CHARLES.md) determines the order of the results. We characterize the least relation at words and compare it to the least expansion at finite states before asking how to construct a sufficient refinement.
 
@@ -100,7 +100,7 @@ The [release reader](../reviews/student-5-release.md) at Extra High read all 22 
 
 ### Final editorial verdicts
 
-The release student checked the last clarification and reflow on pages 21–22 and found the issue resolved. This was a local check. Both independent editorial readers then confirmed the whole release at TeX `ab173eb8` and PDF `71ca8817` under the [narrative review skill](../../.agents/skills/mathematical-exposition/SKILL.md). [James](../reviews/james-5.md) accepted the argument as written, including the motivation for the move from morphisms to relations. [Joint Blondin–Pérez](../reviews/blondin-perez-5.md) accepted the terminology, quantifiers and algorithm output. Neither requested further changes. These assessments are internal.
+The release student checked the last clarification and reflow on pages 21–22 and found the issue resolved. This was a local check. Both independent editorial readers then confirmed the whole release at TeX `ab173eb8` and PDF `71ca8817` under the [narrative review skill](../../.agents/skills/tcs-writer/mathematical-exposition/SKILL.md). [James](../reviews/james-5.md) accepted the argument as written, including the motivation for the move from morphisms to relations. [Joint Blondin–Pérez](../reviews/blondin-perez-5.md) accepted the terminology, quantifiers and algorithm output. Neither requested further changes. These assessments are internal.
 
 ## Review 6
 

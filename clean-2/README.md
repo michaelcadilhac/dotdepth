@@ -14,7 +14,7 @@ Run `./build.sh` in this folder with latexmk, pdfLaTeX and Biber. Both PDFs use 
 
 The [mathematical skeleton](../proof-search/stability-skeleton.md) and [audit](../proof-search/stability-skeleton-audit.md) precede this draft. See the [writing brief](brief.md), [scientific record](records/science.md) and [review record](records/revisions.md) for the checks that apply to the manuscript itself. The [previous version](../clean-1/README.md) is unchanged.
 
-The [fourth review](records/revisions.md#review-4) introduced the [sentence and column checks](harness/STUDENT.md#check-every-sentence-as-you-reach-it) alongside the [narrative review skill](../.agents/skills/mathematical-exposition/SKILL.md), tcs-writer and [CHARLES.md](../CHARLES.md). A reader should be able to explain the purpose of each sentence upon reaching it. A variable returning after a column away needs a local reminder.
+The [fourth review](records/revisions.md#review-4) introduced the [sentence and column checks](harness/STUDENT.md#check-every-sentence-as-you-reach-it) alongside the [narrative review skill](../.agents/skills/tcs-writer/mathematical-exposition/SKILL.md), tcs-writer and [CHARLES.md](../CHARLES.md). A reader should be able to explain the purpose of each sentence upon reaching it. A variable returning after a column away needs a local reminder.
 
 The [fifth review](records/revisions.md#review-5) asks [what each new name distinguishes](harness/STUDENT.md#ask-what-each-new-name-distinguishes). Algorithm 1 now gives the finite family of languages explicitly. Examples 2, 15 and 25 follow the same two words through the proof, from the need for a common first witness to the construction of a separator.
 
