@@ -141,7 +141,7 @@ with the structured note. Stop before writing the full paper.
 ## 4. Write the full paper
 
 ```text
-Use $tcs-writing and $paper-narrative-review with the installed research
+Use $tcs-writing and $mathematical-exposition with the installed research
 profiles. Read clean-14/PROJECT-BRIEF.md and the accepted clean-14/proof.tex
 and PDF. Have the scientist recover the current scientific record and check
 for outstanding dependencies before presenting the theorem as established.
@@ -181,7 +181,7 @@ the complete proof. Stop for my assessment before final independent review.
 ## 5. Review and finalize the paper
 
 ```text
-Use $tcs-writing, $paper-narrative-review and $mathematical-typesetting
+Use $tcs-writing, $mathematical-exposition and $mathematical-typesetting
 with the installed research profiles. Read clean-14/PROJECT-BRIEF.md.
 Review and finalize clean-14/main.tex and main.pdf. Preserve a recoverable
 copy of the starting revision under clean-14/ and leave earlier stages
