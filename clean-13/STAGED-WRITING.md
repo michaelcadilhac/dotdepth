@@ -2,7 +2,7 @@
 
 Open Codex at the root of `dotdepth` with **GPT-6.3 Astra, Extra High** as coordinator. Copy **one prompt at a time**. Review each deliverable before issuing the next prompt. Each block can start a fresh session. The scientific record carries the argument across sessions.
 
-[Paperman V](paperman-uniformity.tex) ([PDF](paperman-uniformity.pdf)) is the accepted expert note, the first of the [four manuscript stages](../.agents/skills/tcs-writing/references/STAGES.md). The five requests below cover the three remaining stages and two separate reviews. The [project brief](../clean-14/PROJECT-BRIEF.md) identifies the protected sources, reader and mathematical scope.
+[Paperman V](paperman-uniformity.tex) ([PDF](paperman-uniformity.pdf)) is the accepted expert note, the first of the [four manuscript stages](../.agents/skills/tcs-writer/tcs-writing/references/STAGES.md). The five requests below cover the three remaining stages and two separate reviews. The [project brief](../clean-14/PROJECT-BRIEF.md) identifies the protected sources, reader and mathematical scope.
 
 | Request | Result in `clean-14/` |
 | --- | --- |
@@ -12,7 +12,7 @@ Open Codex at the root of `dotdepth` with **GPT-6.3 Astra, Extra High** as coord
 | 4. Write the paper | `main.tex` and `main.pdf` |
 | 5. Review the full paper | Checked final revision, PDF and review reports |
 
-Use the installed [research profiles](../.codex/agents/). The architect, scientist, auditor and adversarial reviewer use Astra Max. The simplifier, writer, student, argument reader, precision reader and language editor use Astra Extra High. The copy editor uses Astra High. Mechanical checks use GPT-6.2 Sol Medium. When starting a new session, give the coordinator any decisions you made since the last handoff.
+Use the installed [research profiles](../.codex/agents/tcs-writer/). The architect, scientist, auditor and adversarial reviewer use Astra Max. The simplifier, writer, student, argument reader, precision reader and language editor use Astra Extra High. The copy editor uses Astra High. Mechanical checks use GPT-6.2 Sol Medium. When starting a new session, give the coordinator any decisions you made since the last handoff.
 
 ## 1. Structure the note
 

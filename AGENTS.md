@@ -10,4 +10,6 @@ This is a standing preference of this project's authors for subsequent versions 
 
 ## Using tcs-writer
 
-When using tcs-writer, follow the [assignment table](.agents/skills/tcs-writing/references/ROUTING.md) and use the installed skills and named agent profiles exactly as configured. Report the profiles actually instantiated and any substitutions. Do not silently substitute generic agents or simulate independent reviews.
+Run `git submodule update --init --recursive -- tools/tcs-writer` from the repository root after cloning or pulling a new framework revision. The two links under `.agents/skills/` and `.codex/agents/` expose the pinned skills and research profiles. Fork the conversation or start a new one after changes to profile names, descriptions or paths.
+
+When using tcs-writer, follow the [assignment table](.agents/skills/tcs-writer/tcs-writing/references/ROUTING.md) and use the installed skills and named agent profiles exactly as configured. Report the profiles actually instantiated and any substitutions. Do not silently substitute generic agents or simulate independent reviews.

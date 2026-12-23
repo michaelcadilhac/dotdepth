@@ -1,6 +1,6 @@
 # Scientific record for the structured note, complete proof and full paper
 
-The [project brief](../PROJECT-BRIEF.md) sets the scope. The author accepted the [complete proof v27](../versions/v27/complete.pdf) for an algebraic language theorist new to the proof. The full paper addresses a first-year TCS doctoral student with the agreed undergraduate background. The [stage criteria](../../.agents/skills/tcs-writing/references/STAGES.md) distinguish the audiences. The [accepted record](../versions/v27/science/README.md) preserves the index as it stood before this expansion.
+The [project brief](../PROJECT-BRIEF.md) sets the scope. The author accepted the [complete proof v27](../versions/v27/complete.pdf) for an algebraic language theorist new to the proof. The full paper addresses a first-year TCS doctoral student with the agreed undergraduate background. The [stage criteria](../../.agents/skills/tcs-writer/tcs-writing/references/STAGES.md) distinguish the audiences. The [accepted record](../versions/v27/science/README.md) preserves the index as it stood before this expansion.
 
 | Revision | Record | Scope |
 | --- | --- | --- |
