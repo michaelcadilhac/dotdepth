@@ -1,4 +1,12 @@
-# Authorial convention for this project
+# Authorial conventions for this project
+
+## Voice of the paper
+
+Use the abstract, opening example and preliminaries of `src/main.tex` as the authors’ style sample. Take the mathematical claims, hypotheses and proofs from the current paper and its project brief. The [guide to the authors’ voice](clean-14/PROJECT-BRIEF.md#voice-of-the-paper) applies throughout the manuscript.
+
+Write for a colleague versed in automata and logic who is encountering this proof for the first time. Lead with what we prove and what it lets us decide. Let an example pose the next question. Use the standard vocabulary of formal languages and a short formula when it makes the assertion easier to read. In a proof, give the reason for the next choice and say which earlier choices it must respect. Cut repeated announcements and explanations of familiar material. Keep the steps that justify the mathematics.
+
+## Profinite words
 
 When writing or revising the dot-depth paper, assume no background in topology. The authors want the elementary treatment of profinite words illustrated around line 424 of `src/main.tex`. Use that passage for voice and prerequisites only. Follow the current manuscript's project brief for the mathematics and the permitted sources.
 
