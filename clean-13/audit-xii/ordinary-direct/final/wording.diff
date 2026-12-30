@@ -1,0 +1,73 @@
+--- a/clean-13/paperman-xii.tex
++++ b/clean-13/paperman-xii.tex
+@@ -568,7 +568,7 @@
+ One failed traversal suffices for rejection. To ensure success for \emph{all} traversals, we shall check a finite set of premises and middles and the input itself.
+ 
+ \st{Premises and middles}
+-Enumerate all finite sets $E$ of pairs $(p,m)$ of labelled trees, including the empty set. Here $p=p^2\in K_P$ for a target $P$ of \S\ref{sec:reduction}, and $m\in K_S$ for a tree $S$ attached at least twice at the root of $P$ by ordinary $j$-edges, $j\ge1$. Equality respects child order. For increasing bounds on the size of $P$ list all such pairs and take all subsets. No generation witness is needed.
++Enumerate all finite sets $E$ of pairs $(p,m)$ of labelled trees, including the empty set. The premise $p=p^2\in K_P$ is on a target $P$ of \S\ref{sec:reduction}. For the middle $m\in K_S$ require at least two copies of $S$ at the root of $P$ attached by ordinary $j$-edges, $j\ge1$. Equality respects child order. For increasing bounds on the size of $P$ list all such pairs and take all subsets. No generation witness is needed.
+ 
+ Fix $E$. For all targets $T$ and $t\in K_T$ take the least family of languages $P_E(t)\subseteq A^*$ closed under the following rules. On each $T$ use the unit, letters and products
+ \[
+@@ -593,7 +593,7 @@
+ \end{proof}
+ 
+ \subsection{Comparing a branch with the premise}\label{sec:comparisons}
+-In a merge with pair $(p,m)$ even a single ordinary $j$-edge can map to a path ending at any level-$j$ vertex $b$ of $S$. We need a comparison for each such $b$, including the root of $S$.
++To handle all traversals we consider every tree map from a normalized ordinary tree rooted at zero into the conclusion of a merge with pair $(p,m)$. Even a single ordinary $j$-edge can map to a path ending at any level-$j$ vertex $b$ of $S$. We need a comparison for each such $b$, including the root of $S$.
+ 
+ Suppose a source child $a$ maps to $b$. An edge at a higher level out of $b$ can be used directly from $a$, or after a $j$-edge collapsed at $b$. Once we reset $a$ to level zero the $j$-edge can no longer collapse. Thus we provide two copies of the higher subtrees at $b$.
+ 
+@@ -603,7 +603,7 @@
+ Copy $\tau_b$ from $m$ with its root reset to zero. Attach $m[b]$ at this root by an ordinary $j$-edge to obtain $C_b$. At $j=1$ put $q_b=C_b$. At $j>1$ let $q_b$ be the result of joining $p$ to $C_b$ by Definition~\ref{def:join}. Fix the orders and survivors as computable functions of $p,m,b$ alone.
+ \end{definition}
+ \noindent
+-The comparison is independent of the flanks. Since only bidirected edges can be crossed backwards, the level-$j$ vertices of $m[b]$ are exactly those reachable from $b$ by directed $j$-paths.
++The same comparison serves every choice of flanks. Since only bidirected edges can be crossed backwards, the level-$j$ vertices of $m[b]$ are exactly those reachable from $b$ by directed $j$-paths.
+ 
+ \st{Why allow replacements}
+ For fixed $k,\mu$ we seek one $E$ sufficient for all generated inputs. In the proof we bound the sizes of the individual subtrees at the roots of the premises in $E$. Duplication preserves the bound, as does forming $q_b=C_b$ at $j=1$, since each subtree at its root comes from $S$. At $j>1$ the new $(j-1)$-child of $q_b$ may carry the entire premise. We therefore allow replacements for these $q_b$ and for the input, which may itself exceed the bound. They must preserve values without increasing the costs used in the proof of soundness.
+@@ -646,7 +646,7 @@
+ \begin{proof}
+ Send the reset root to the root of $C_b$ and keep the original images in $S$ by choosing the appropriate copies. Each child of $a$ at a higher level maps into the copy of $\tau_b$. Each child at level $j$ maps into $m[b]$, even for an edge previously collapsed at $b$, since the root of $m[b]$ reaches $b$. Descendants stay in the respective copies. This preserves the values of $m\circ f|_{U_a}$.
+ 
+-At $j>1$ extend by $f^+$, redirecting each image in a deleted copy to the corresponding vertex of its survivor. Source and target branches move together since $f^+$ preserves the attachment level at the root. The joining edge gives $z_a\le_{j-1}v_a$, hence $z_a\equiv_\ell v_a$ at every moved level $\ell<j-1$. Move all lower source subtrees back to $v_a$ and restore the root levels.
++At $j>1$ extend by $f^+$, redirecting each image in a deleted copy to the corresponding vertex of its survivor. Each subtree at the root of $U^+$ maps into one at the root of $P$ with the same attachment level, so the branches move together. The joining edge gives $z_a\le_{j-1}v_a$, hence $z_a\equiv_\ell v_a$ at every moved level $\ell<j-1$. Move all lower source subtrees back to $v_a$ and restore the root levels.
+ \end{proof}
+ 
+ \st{Rank of a tree map}
+@@ -662,7 +662,7 @@
+ 
+ At $j>1$ the copied premise root keeps the $R_j$ of $f^+$ since its paths and costs from $j$ upwards are unchanged. As in Lemma~\ref{lem:decrease}, at $j-1$ the old root term gives way to one or two smaller terms. Moving subtrees whole and redirecting images to identical survivors preserve their internal ranks. At lower levels only the root term of each path decreases.
+ 
+-Postcomposition by $\varphi$ leaves the source paths unchanged. By Definition~\ref{def:replace} and preservation of levels, no cost used increases. Inducting down from $R_{k+1}=0$, no entry on any path increases, hence neither does any entry after sorting, nor the maximum over paths.
++Postcomposition by $\varphi$ leaves the source paths unchanged. By Definition~\ref{def:replace} and preservation of levels, no cost used increases. Inducting down from $R_{k+1}=0$, each term on each path weakly decreases. Sorting and taking the maximum over paths preserve this inequality.
+ \end{proof}
+ 
+ \begin{lemma}[Soundness]\label{lem:acceptance}
+@@ -685,7 +685,7 @@
+ \end{proof}
+ 
+ \subsection{Finite replacement}\label{sec:replacement}
+-To prove that one $E$ suffices we seek a finite family of generated maps replacing all generated maps on targets. We use normalized trees within the bounds of \S\ref{sec:generation}. In a higher part, if any subtree attached at the root by a $j$-edge exceeds the proposed common replacement in size, detach \emph{all} such subtrees. Attaching the replacement once at the vacant level decreases the largest size there, hence the cost despite any loss of multiplicity.
++The enumeration needs no size bound. To prove one $E$ suffices we seek a finite family of generated maps replacing all generated maps on targets. We use normalized trees within the bounds of \S\ref{sec:generation}. In a higher part, if one subtree attached at the root by a $j$-edge is larger than the proposed common replacement, detach \emph{all} subtrees attached there by $j$-edges. Attaching the replacement once at the vacant level decreases the largest size there and hence the cost, despite any loss of multiplicity.
+ 
+ A \emph{condition of length $n$ at $x$} requires agreement with $x\in\profwords$ on the first $n$ coordinates of \S\ref{sec:prelim}.
+ 
+@@ -708,7 +708,7 @@
+ \begin{proof}[Proof of Lemma~\ref{lem:compress}]
+ Assume the assertion at all higher levels. If it fails at $i$, take a failure $u$ maximal for $\le_i$. Indeed, starting at any failure, for each $G\in\W_i$ in turn replace the current word $w$ by a failing $v\in\cl G$ with $w\le_i v$ whenever possible. A subsequential limit $u$ lies above every term and still fails. Otherwise its replacement would be generated above every term and its condition would hold at all late terms of the subsequence. Every failing $v\ge_i u$ satisfies $v\equiv_i u$, since for each $G$ with $v\in\cl G$ we chose a term in $\cl G$ at its turn.
+ 
+-For each $x\ge_i u$ choose a condition at $x$. If $x\equiv_i u$, use Lemma~\ref{lem:higher} and its finite list of higher parts. Otherwise maximality gives a single replacement for entire trees as in Lemma~\ref{lem:compress} at $x$.
++For each $x\ge_i u$ with $x\equiv_i u$ choose a condition at $x$ and a finite list of higher parts by Lemma~\ref{lem:higher}. For every other $x\ge_i u$ maximality gives a condition at $x$ and a single replacement for entire trees as in Lemma~\ref{lem:compress}.
+ 
+ There is an $n$ such that whenever $v$ agrees with $u$ through coordinate $n$, every $y\ge_i v$ satisfies one of the chosen conditions of length at most $n$. Otherwise take $v_n$ agreeing with $u$ through coordinate $n$ and $y_n\ge_i v_n$ missing all these conditions. A subsequential limit $y$ of the $y_n$ lies above $u$, so its own condition is eventually satisfied along the subsequence.
+ 
+@@ -726,6 +726,7 @@
+ At $i=0$ Lemma~\ref{lem:higher} applies to entire trees. Choose its condition and list at each $x\in\profwords$. Finitely many conditions suffice for all profinite words. Otherwise choose $y_n$ missing all chosen conditions of length at most $n$. A subsequential limit has its condition eventually satisfied along the subsequence. Take the union of the finitely many lists.
+ \end{proof}
+ 
++\newpage
+ \subsection{Why some finite set of pairs suffices}
+ To use Corollary~\ref{cor:bound} on the comparisons, we need to know where they are generated.
+ 

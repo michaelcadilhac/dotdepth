@@ -1,0 +1,45 @@
+--- a/clean-13/paperman-xii.tex
++++ b/clean-13/paperman-xii.tex
+@@ -356,9 +356,7 @@
+ \end{equation*}
+ 
+ \begin{lemma}[Augmentation]\label{lem:augmentation}
+-For the fixed base of Theorem~\ref{thm:sep} some finite morphism $\eta\colon A^*\to N$ satisfies \eqref{eq:powers}.
+-
+-For varying bases either separation procedure suffices given such an $\eta$. With $\V$-separation and the exact number of $\equiv_\V$-classes of idempotent profinite words we can compute one.
++For the fixed base of Theorem~\ref{thm:sep} some finite morphism $\eta\colon A^*\to N$ satisfies \eqref{eq:powers}. For varying bases we can compute such an $\eta$ given $\V$-separation and the exact number of $\equiv_\V$-classes of idempotent profinite words.
+ \end{lemma}
+ \begin{proof}
+ For each pair of distinct $\equiv_\V$-classes of idempotent profinite words choose a language in $\V$ whose closure contains one class and misses the other. Fix $\eta$ to be the product of their syntactic morphisms (the trivial morphism if there are no pairs). Equal $\eta$-images give equal images of the $\omega$-powers, hence \eqref{eq:powers} holds for $\eta$.
+@@ -368,11 +366,13 @@
+ Such morphisms respect $\equiv_\V$ and map these classes onto the idempotents by powering preimages. Equal counts give injectivity, hence \eqref{eq:powers}. The distinguishing product of syntactic morphisms, taken onto its image, qualifies by the same surjection since its preimages are finite Boolean combinations of two-sided quotients of the chosen languages.
+ \end{proof}
+ 
+-Fix $\eta$ as in Lemma~\ref{lem:augmentation}. Compute the image of $(\mu,\eta)$ by closing the unit and letter images under products. Since $(\mu,\eta)\circ\xi=(\mu\circ\xi,\eta\circ\xi)$ for every realization $\xi$, it suffices to compute all projected realizations under $(\mu,\eta)$ and forget the second coordinate.
++Fix $\eta$ as in Lemma~\ref{lem:augmentation}. For varying bases either separation procedure suffices if we are given such an $\eta$.
++
++Compute the image of $(\mu,\eta)$ by closing the unit and letter images under products. The product morphism onto this image satisfies \eqref{eq:powers} by its second coordinate. Since $(\mu,\eta)\circ\xi=(\mu\circ\xi,\eta\circ\xi)$ for every realization $\xi$, it suffices to compute all projected realizations under $(\mu,\eta)$ and then forget the second coordinate.
+ 
+-In both tests write $\mu\colon A^*\to M$ for the product morphism onto its image. Thus $\mu$ satisfies \eqref{eq:powers} by its second coordinate.
++In the algorithms for ordinary and arbitrary trees we may thus assume that $\mu\colon A^*\to M$ satisfies \eqref{eq:powers}.
+ 
+-Normalize the input tree once with root level zero by Lemma~\ref{lem:normal}. Enumerate all maps from the vertices of the normalized tree to $M$. Reduce each separately by Lemma~\ref{lem:reduce}, comparing both coordinates. For the reduced restriction $t\in K_T$ on the remaining tree $T$, decide whether $t=\mu\circ\xi$ for some realization $\xi$ of $T$. Keep the full map before deletion whenever this test succeeds. Restrict the maps kept to the original vertices and return the set of their first coordinates.
++Normalize the input tree once with root level zero by Lemma~\ref{lem:normal}. Enumerate all maps from the vertices of the normalized tree to $M$. Reduce each separately by Lemma~\ref{lem:reduce}. For the reduced restriction $t\in K_T$ on the remaining tree $T$, decide whether $t=\mu\circ\xi$ for some realization $\xi$ of $T$. Whenever this test succeeds, keep the full map before deletion. Return the set of restrictions of these maps to the original vertices.
+ 
+ With $K_S=M^{V(S)}$, the bound $|K_S|$ applies to reduced maps and to attachment. Our targets $T$, including premises, are normalized, rooted at zero and subject to the multiplicity bound $C=|K_S|2^{|K_S|}$ for each $S$. Size counts vertices.
+ 
+@@ -730,12 +730,14 @@
+ At $i=0$ Lemma~\ref{lem:higher} applies to entire trees. Choose its condition and list at each $x\in\profwords$. Finitely many conditions suffice for all profinite words. Otherwise choose $y_n$ missing all chosen conditions of length at most $n$. A subsequential limit has its condition eventually satisfied along the subsequence. Take the union of the finitely many lists.
+ \end{proof}
+ 
++\begin{samepage}
+ \subsection{Why some finite set of pairs suffices}
+ To use Corollary~\ref{cor:bound} on the comparisons, we need to know where they are generated.
+ 
+ \begin{lemma}[Generation of the comparisons]\label{lem:gencomp}
+ Consider a merge of Definition~\ref{def:generation} into a target of \S\ref{sec:reduction}, with $p\in D_P(h)$ and $m\in D_S(\uparrow_j h)$. For each level-$j$ vertex $b$ of $S$, the comparison $q_b$ is generated at some $z\ge_j h$.
+ \end{lemma}
++\end{samepage}
+ \begin{proof}
+ Detach down to the block of $b$ by Lemma~\ref{lem:detach}, inverting assembly in each block. By transitivity $m[b]$, the entire labelled subtree at the top of this block, is generated above $h$. For a singleton take $z\ge_j h$ witnessing this generation. Otherwise take the representative $z$ at $b$ in the block assembly. By equivalence within the block we still have $h\le_j z$ and $m[b]$ generated above $z$.
+ 

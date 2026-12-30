@@ -1,0 +1,50 @@
+# Paperman XII · Definitions, notation and uses
+
+This inventory accompanies the [expert note](../../paperman-xii.tex) at SHA-256
+`a07b1f019e71553a8d2e8d1059517d2cf0430c38d8b5b66b94c96cc40531884d`.
+See the [brief](PROJECT-BRIEF.md), [scientific record](science.md) and [baseline](baseline/paperman-xii.tex).
+It updates the [last inventory](../equal-ends/inventory.md) and the earlier [notation and terminology](../modular/notation.md) and [definitions](../modular/definitions.md). The author supplied the section order and the [two-map formulation](compared-passages.tex). The remaining notation follows XII. The changes to local variable names below keep the two components of the graph distinct.
+
+## Inputs and preliminaries
+
+| Introduction and type | First use and later dependencies |
+| --- | --- |
+| §1. Fixed alphabet \(A\), quotienting Boolean algebra \(\mathcal V\), quotient \(\pi\) onto \(P\), levels \(\mathcal W_j\) and Boolean closures | Theorem 1.1 assumes finitely many idempotents of \(P\) and separation for either \(\mathcal V\) or \(\mathcal W_1\). Its uniformity is in \(k\) for this fixed base. Theorem 3.2 uses the same hypotheses. |
+| §2. Profinite words, finite coordinates, simultaneous subsequences, closure \(\overline X\), continuity and \(v^{\omega},v^{\omega\pm1}\) | A morphism \(\mu\colon A^*\to M\) into any finite monoid tests membership in the closure of a recognized language. Omit hats on extensions. Powers are available for Lifting before augmentation is needed in §6. |
+| §2. Preorders \(\le_{\mathcal L},\le_i\), equivalence \(\equiv_i\) and class \([u]_i\) | Pairs uses finite intersections for the ordered separation problem. Lifting gives a comparison at one idempotent. The two cut lemmas allow \(c\in A\cup\{\varepsilon\}\) and lift a representative or a whole class for Splitting. Lower-level agreement also permits Normalization. |
+| Definition 2.1. Relational and powerset morphisms \(H\to\mathcal P(K)\), setwise multiplication, closed graphs | Generated labellings give nonempty relational values with the monoid unit condition. Splitting yields product equality in its two stated cases. A powerset morphism can be nonunital. Graph closedness also applies to arbitrary maps with empty values in Corollary 5.1. |
+| §2, Factors. Closed submonoid \(H\), projections \(\lambda_j\), factors \(x=\ell v r\) | The forest theorem takes a closed generating set \(G\) containing the unit, a continuous finite morphism \(\beta\), depth \(d\) and the closed set \(X\) of smaller depth at the fixed idempotent image. Equal ends uses any closed \(X,F\), possibly intersecting. The direct induction applies both results at each \(j\ge m\). |
+
+## Trees, generation and attachment
+
+| Introduction and type | First use and later dependencies |
+| --- | --- |
+| Definition 3.1. Comparison tree \(T\), ordered children, levels, ordinary and bidirected edges, realization \(\xi\), projected labelling \(t\in K_T=M^{V(T)}\) | Theorem 3.2 asks for every finite labelling obtained from a realization. Normalization extends by copying to new parents and preserves ordinary trees. Restriction returns to the original vertices. |
+| §3, Multiplicity. Shape \(S\) records child order, levels and edge kinds. Reduction applies for arbitrary finite \(\mu\). | At each parent compare already reduced subtrees attached by ordinary edges. The surviving copies have distinct labellings within each shape, hence number at most \(N=\lvert K_S\rvert\). Restore in reverse deletion order. |
+| §4.1. Generation bound \(C=N2^N\) per shape and parent, including premises. The least family \(D_T(u)\), union \(D_T(X)\), upper set \(\uparrow_i u\) | Whole trees have root level zero in the algorithms. Detached trees keep their root level. Generation at \(u\) fixes the root. Generation above \(u\) allows any root \(v\ge_i u\) for a tree rooted at \(i\ge1\). Unqualified generation allows any root word. |
+| Definition 4.1. Block \(B\), components \(T_b\), assembly, diagonals, \(T+nS\), ordered flanks \(e,e'\), middle \(m\) | Assembly uses one class for a nonsingleton root block. For a singleton root block, primitive merge needs \(h^2=h\) and \(p^2=p\) for the joint premise. Root positions and their labels may be permuted together independently on either side. The examples give the singleton label and the two entries on a bidirected edge. Soundness and closed graphs follow for generation at and above a word. |
+| §4.2. Detachment, Splitting, Merge at an idempotent | Detachment projects ordinary copies. Splitting binds \(x,y,c\) afresh. It applies at an exact root for singleton root blocks and above a word for every root block at level \(i\ge1\). Its converses hold. The empty cut supplies product equality. The derived merge still requires \(h^2=h\) but permits arbitrary joint \(p\), as needed after attachment or passage to a limit. |
+| Theorem 4.6 and Corollary 4.7. Attachment and Completeness | Attachment starts with strictly fewer than \(N\) copies of the shape to be added. Other shapes may be at their bounds. The rule gives generation of reduced realizations by attachment and assembly. Its independent proof ends §5. The actual comparisons of §6 and compression of §8 also use it. |
+| Corollary 5.1. Two closed graphs \(R,Q\colon H\to\mathcal P(K)\), finite semigroup \(K\) | The inclusions are \(R(vw)\subseteq R(v)R(w)\) and \(Q(v)Q(w)\subseteq Q(vw)\). With \(Q_m(v)\) the union over all elements agreeing through \(m\), choose \(m\) once at \(x\). Multiplying witnesses preserves the latter inclusion for \(Q_m\). The closed set \(F\) of failures against \(Q_m\) admits direct depth induction at finer \(j\). The resulting \(p_j,z_j\to h=h^2\) give a difference from \(R(p_j)\cup Q(h)\) at every retained term. |
+| §5. Setwise factors \(Z\) with \(B=XZY\), graph \(H=\{(s,v):s\in D_U(v)\}\), generators \(G\) | Growth uses exact multiplication on words. The graph uses a singleton root block. The unit, diagonal letters and primitive merge outputs suffice for the application to Failure and later for spelling in §6. |
+| Failure of attachment. \(S\) absent at the root of \(U\), \(K=K_S^n\), \(R(s,v)=D_S(\uparrow_i v)^n\), \(Q(s,v)=\{b:(s,b)\in D_{U+nS}(v)\}\) | Powers here are Cartesian lists allowing repetitions. In the two product laws \(x,y\in H\), while \(v\) is the word component. Generator failure forces a legal duplication. Otherwise the old label \(s\) stabilizes. All three inclusions hold at **one** late term before choosing \(b\). Splitting this list at the same cuts supplies the joint \(2n\) flanks for the contradiction and an entry for strict growth. |
+| Simultaneous attachment. \(n2^{\lvert Z\rvert}\le C\) for every setwise factor at \(u\) | The condition persists under duplication or doubling. Each increases the child count for the same set of shapes. All \(n\le N\) qualify, giving Attachment by detaching \(r\) old copies and reattaching \(r+1\). |
+
+The old positive generation statement for two kinds of pairs has no remaining use. The [separate record](repeated-ends.md) retains the unlabelled specialization. The forest, finite projection \(m\), limits and list \(b\) are proof witnesses. The algorithm never searches for them.
+
+## Algorithms and outputs
+
+| Introduction and type | Computation and use |
+| --- | --- |
+| §6, Augmenting \(\mu\). Fixed extra coordinate, product and its image denoted again by \(\mu,M\) | For a varying base supply the coordinate, or the exact idempotent count with \(\mathcal V\)-separation. Augment **before** enumerating candidates. Copy labels, reduce separately and compute \(N,C\) using this image. The extra coordinate supplies the contextual power identity in Soundness. |
+| §6. Formal merges, premise \(p\) on \(T^+\), \(L_t(E)\), maps \(f\colon U\to T\), comparisons \(q\) built from \(\tau_a,m[a]\) | Formal data include both orders and an idempotent premise. Compute languages by substitution for finite \(E\). At level one require inseparability of \(L_p(E)\) from \(L_q(E)\) in that order. Higher direct tests require nonemptiness of \(L_q(E)\). Actual merges and \(F_b,F_\infty\) serve in the proof. |
+| §6. Dependencies, radius \(n\), retained sets \(E_r\), costs \(c_i\), path ranks \(R_i\), threshold \(r(f)\) | Enumerate all dependencies within the radius. Targets are bounded. Ordinary sources in soundness have unrestricted multiplicity. The threshold recurses over formal premise maps and every affected source occurrence. |
+| §7. Ordinary trees | Compute \(r(\mathrm{id}_T)+1\) on each reduced candidate. Test the query at \(E_{n-1}\). Restore, restrict and project successes. One ordinary edge computes the comparable pairs. |
+| §8. Traversals, replacement \(q\preceq s\), modified tests and compression | Enumerate all eligible replacements and maps at each higher comparison and include all dependencies. Ordinary traversals, composite thresholds, the size bound and a finite family passing on itself are used to prove correctness and termination. |
+| §8. Decision procedure and applications | Increase the radius from one. Reject on emptiness at \(E_{n-1}\). Otherwise accept on nonemptiness at stabilization and increase the radius if empty there. Restore, restrict and project. One bidirected edge computes equivalent pairs. Ordinary and bidirected stars test the common-root obstruction to covering. |
+
+## Source checks
+
+The revision has 535 lines against 507 in the baseline. All 76 internal references resolve among 48 distinct labels. The old labels remain and two section labels were added. The introduction paragraph and theorem, TikZ picture and external links are unchanged. From “Each labelling specifies its tree” to the end, the only change is the updated reference to the augmentation at the start of §6. The rendered build and independent reviews are separate checks.
+
+The first reviewed source had 534 lines and SHA-256 `269a71619ed8051c649e0b332d5daf973c48d65f6afc2ed83202486b153fee90`. The only subsequent change inserts `\newpage` before §6 to keep its heading with the first paragraph. Removing that line reproduces the reviewed source byte for byte.

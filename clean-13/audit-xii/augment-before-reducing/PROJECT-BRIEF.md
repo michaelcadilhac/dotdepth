@@ -1,0 +1,7 @@
+# Paperman XII · Augmentation before reduction
+
+Continue [the expert note](../lifting-toolbox/README.md) from its [source](baseline/paperman-xii.tex) and [PDF](baseline/paperman-xii.pdf), SHA-256 prefixes a0591b548b50 and fc23b545a2af. Only the live source and PDF in clean-13 may change. Preserve other manuscripts, style and stage. The framework revision is 26a453d.
+
+The author requests one preliminary augmentation for the computation of all projected realizations. Do it before any map reduction. Remove the term “lift” for a finite map and all reasoning per such map. Preserve lifting and cut lifting for profinite words. Keep the augmented values through the individual tests and recover the original output. The assumptions for fixed and varying bases and both separation procedures remain unchanged. The approved scope is §6.1 and its consequences in §§7–8.
+
+Use the [project conventions](../../../AGENTS.md), the [authorial sample](../../../clean-14/PROJECT-BRIEF.md#voice-of-the-paper) and the previous [brief](../lifting-toolbox/PROJECT-BRIEF.md), [inventory](../ordinary-direct/inventory.md) and [updates](../lifting-toolbox/inventory.md). The reader is a specialist in algebraic automata theory and logic who knows separation, polynomial closure, finite monoids and classical Simon, new to this proof. Use elementary profinite conventions. No proof search or wider rewriting. Keep the [updated inventory](inventory.md), [scientific addendum](science.md) and [review record](README.md) outside the manuscript.

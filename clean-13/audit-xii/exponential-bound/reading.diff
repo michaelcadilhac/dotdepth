@@ -1,0 +1,123 @@
+--- a/clean-13/paperman-xii.tex
++++ b/clean-13/paperman-xii.tex
+@@ -91,7 +91,7 @@
+ Either endpoint may move to its component root since all words there agree modulo $\equiv_i$ (edge levels $>i$ before and after recursion). Realizations extend by copying the root word to each new parent and restrict to $T$.
+ 
+ \st{Multiplicity}
+-An $i$-branch is the subtree cut off by an ordinary $i$-edge. Its type $S$ keeps levels (including $i$ at its root), edge kinds and child order, forgetting labels. Copy labels to new parents, then delete duplicate labelled sibling branches bottom-up, keeping one. This leaves at most $N=|K_S|$ copies of type $S$ per parent. Restore duplicates in reverse order by copying the survivor's realization. Generation and the algorithm allow $N^2$ copies, since \S3 uses at most $rN$ simultaneous equations for $r\le N$ requests.
++An $i$-branch is the subtree cut off by an ordinary $i$-edge. Its type $S$ keeps levels (including $i$ at its root), edge kinds and child order, forgetting labels. Copy labels to new parents, then delete duplicate labelled sibling branches bottom-up, keeping one. This leaves at most $N=|K_S|$ copies of type $S$ per parent. Restore duplicates in reverse order by copying the survivor's realization. To allow two flanks per merge in \S3, generation and the algorithm admit up to $C=N2^N$ copies of type $S$ per parent.
+ 
+ \st{Generation}
+ Henceforth whole trees are normalized with root level zero. Merges will recover the independence of branches at a fixed profinite word $u$. Write $D_T(u)\subseteq K_T$ for the labellings generated at $u$ and $D_T(X)=\bigcup_{v\in X}D_T(v)$ for $X\subseteq\W$. Put $\uparrow_i u=\{v:u\le_i v\}$ and $[v]_i=\{w:v\equiv_i w\}$.
+@@ -134,13 +134,11 @@
+ For one ordinary $k$-edge, the union of the right-hand side over $u$ already gives the half-level pairs of \S1. On reduced trees, attainment generates every realizable labelling by appending branches bottom-up at the given parent words. Taking branches apart gives the converse.
+ 
+ \sect{3. Proof of attainment}
+-Let $U$ have no root branch of type $S$. Since $U+S$ already has one, we append all copies together. A merge into $U$ concerns another type. We shall justify repeating it even if the new labels destroy idempotence of the premise.
+-
+-For sets of labellings, $X^r$ is a Cartesian power and $XY$ a setwise product. In mixed products a labelling stands for its singleton. We prove
++Fix an $i$-branch $S$ and a tree $U$ with no root branch of this type. We append all copies of $S$ together, allowing repetitions among their labels. Put $R(v)=D_S(\uparrow_i v)$ and $D_n(v)=D_{U+nS}(v)$. We want
+ \[
+- D_{U+rS}(u)=D_U(u)\times D_S(\uparrow_i u)^r\qquad(0\le r\le N).
++ D_n(u)=D_U(u)\times R(u)^n\qquad(0\le n\le N).
+ \]
+-For $T=U+rS$ with $r<N$ use this at $r$ and $r+1$. Other types may be at their bounds.
++Here $X^n$ is a Cartesian power and $XY$ a setwise product. In mixed products a labelling stands for its singleton. For $T=U+rS$ with $r<N$ use the equality at $r$ and $r+1$. Other types may be at their bounds.
+ 
+ \st{Deletion and splitting}
+ The sets $D_S(\uparrow_i u)$ respect products and limits by multiplication and simultaneous extraction of representatives. By leastness $t\in D_T(u)$ has root image $\mu(u)$ and each root $i$-branch has label in $D_S(\uparrow_i u)$. Iteration gives representatives with generated continuations in each block. All diagonals occur.
+@@ -161,41 +159,40 @@
+ \st{Merging at an idempotent}
+ At $h^2=h$ we may merge any $p\in D_{T^+}(h)$. Splitting $h=hh$ gives arbitrarily long factorizations there. Take two equal nonempty prefix products before the end and power the intervening block to obtain $p=LfV$ with $L,f,V\in D_{T^+}(h)$ and $f^2=f$. For flanks $a,b$ merge $f$ around $V_a m L_b\in D_S(\uparrow_i h)$. Multiply by $L$ without $b$ on the left and $V$ without $a$ on the right. This gives $L_af_a(V_a m L_b)f_bV_b=p_a m p_b$ and restores every other entry.
+ 
+-\st{Equations for continuations}
+-To append $m\in D_S(\uparrow_i u)$ we ask for $1p=m$. In the context $x\in K_S$ supplied by a prefix, a continuation $p$ need only solve $xp=y$ for the desired label $y$.
+-
+-For a merge let $F\subseteq B\subseteq K_S$ with $BB=B$. Given $y=xa\delta e$ with $a,e\in F$, $\delta\in B$, keep $xp=y$ if $y\in xF$. Otherwise split it into
++\st{Bounding the number of copies}
++In factorizations of subsets of $K_S$ we take all factors nonempty. To obtain $n$ labels in $FBF$ by merging around middles in $B$, we may need $2n$ flanks in $F$ simultaneously. If $FBF\subseteq F$, we can ask for the $n$ labels directly in $F$. Otherwise every factorization $F=XZY$ gives
+ \[
+- xp=xa,\qquad (xa\delta)q=y,\qquad\text{giving }x(p\delta q)=y.
++ F\cup FBF=X(Z\cup ZYBXZ)Y,\qquad Z\subsetneq Z\cup ZYBXZ,
+ \]
++since the product contains a label outside $F$.
+ 
+-\st{Bounding the number of equations}
+-If two targets coincide at a cut, exchanging suffixes lets each context reach the other's original target. Initially $1$ reaches every target, so we exclude mutual reachability only among descendants of one request.
+-
+-Fix $1\le r\le N$ ($r=0$ is immediate). For $t\in D_U(u)$ and $n$ equations $x_jp_j=y_j$ in $K_S$ divided arbitrarily into $r$ groups, we seek a joint solution $(t,p_1,\ldots,p_n)\in D_{U+nS}(u)$ whenever $y_j\in x_jD_S(\uparrow_i u)$ for all $j$ and
++Thus we can allow twice as many copies when the middle factor loses one element. We prove $D_n(u)=D_U(u)\times R(u)^n$ for every $n\ge1$ such that
+ \[
+- y_j\notin x_{j'}D_S(\uparrow_i u)\quad\text{or}\quad y_{j'}\notin x_jD_S(\uparrow_i u)
+- \qquad\text{for distinct $j,j'$ in the same group}.
++ n2^{|Z|}\le C\qquad\text{for every factorization }R(u)=XZY.
+ \]
+-Start with one request per group. By individual solvability this pair condition forces distinct targets within a group, so $n\le rN\le N^2$.
++This includes $1\le n\le N$ since $|Z|\le N$. Taking $R(u)=\{1\}R(u)\{1\}$ gives $2n\le C$ since $R(u)$ contains the diagonal. Deletion and the condition on each root branch give the inclusion from left to right.
+ 
+-Assume individual solvability in $FBF$ and the pair condition in $B$. After splitting, siblings satisfy it in $F$ since $y\notin xF$. For distinct parents $j,j'$ extend a witness in $F$ to one in $B=BB\supseteq F$. Prepend $a_j\delta_j$ if the source is the right child of $j$ and append $\delta_{j'}e_{j'}$ if the target is the left child of $j'$. Likewise with $j,j'$ exchanged. For $B=D_S(\uparrow_i h)$ with $h^2=h$, splitting $h=hh$ gives $BB=B$. Merge each split pair of a joint solution at $h$ around its own middle.
+-
+-\st{Solving modulo a finite morphism}
+-We prove the preceding joint-solution statement simultaneously for all $U$ and $u$, by induction on $rN-n$ plus the unused multiplicities of the old types present at the root of $U$. Labels may appear at a limit. At every $z$, throughout its class under some $\eta_\ell$ we have
++\st{Attainment modulo a finite morphism}
++Induct simultaneously for all $U,u$ on $C-n$ plus the unused multiplicities of the types present at the root of $U$. Fix $n,u$ satisfying the bound above. Labels may appear at a limit. For every $z$ there is an $\eta_\ell$ such that for all $w$ in the $\eta_\ell$-class of $z$,
+ \begin{equation}\label{transfer}
+- D_S(\uparrow_i w)\subseteq D_S(\uparrow_i z),\qquad
+- D_{U+aS}(w)\subseteq D_{U+aS}(z)\quad(1\le a\le rN).
++ R(w)\subseteq R(z),\qquad D_n(w)\subseteq D_n(z).
++\end{equation}
++Otherwise by finiteness one excluded label persists along a sequence tending to $z$. Fix such an $\alpha=\eta_\ell$ at $u$ and put $R_\alpha(v)=\bigcup_{\alpha(w)=\alpha(v)}R(w)$.
++
++To allow the union $F\cup FBF$ above, consider all products between $R(v)$ and $R_\alpha(v)$. Call $(v,s)$ with $s\in D_U(v)$ good if the condition
++\begin{equation}\tag{*}\label{middle}
++ n2^{|Z|}\le C\qquad\text{whenever }R(v)\subseteq XZY\subseteq R_\alpha(v)
+ \end{equation}
+-Otherwise by finiteness one excluded label persists along a sequence tending to $z$. Fix such an $\alpha=\eta_\ell$ at $u$ and put $R_\alpha(v)=\bigcup_{\alpha(w)=\alpha(v)}D_S(\uparrow_i w)$. Call $(v,s)$ with $s\in D_U(v)$ good if any $n$ equations in $r$ groups individually solvable in $D_S(\uparrow_i v)$ and satisfying the pair condition within each group in $R_\alpha(v)$ have a joint solution with $s$ in $D_{U+nS}(w)$ for some $w$ with $\alpha(w)=\alpha(v)$. Goodness at $(u,t)$ suffices since $R_\alpha(u)=D_S(\uparrow_i u)$ and solutions transfer to $u$ by \eqref{transfer}.
++implies that for each $\mathbf m\in R(v)^n$ there is a $w$ with $\alpha(w)=\alpha(v)$ and $(s,\mathbf m)\in D_n(w)$. Goodness at $(u,s)$ suffices since $R_\alpha(u)=R(u)$ and the whole tuple transfers to $u$ by \eqref{transfer}.
+ 
+-Good pairs multiply, also around a diagonal $c\in A\cup\{\eps\}$. Splitting at $vcw$ gives $z_j\in x_j D_S(\uparrow_i v)$ with $y_j\in z_j\diag_S(c)D_S(\uparrow_i w)$. Keep the groups on both sides. Since
++\st{Products and generators}
++Condition \eqref{middle} at $vw$ implies it at $v$. Indeed for $R(v)\subseteq XZY\subseteq R_\alpha(v)$ we have
+ \[
+- R_\alpha(v)\diag_S(c)R_\alpha(w)\subseteq R_\alpha(vcw),
++ R(vw)=R(v)R(w)\subseteq XZ(YR(w))\subseteq R_\alpha(v)R(w)\subseteq R_\alpha(vw).
+ \]
+-$z_{j'}\in x_jR_\alpha(v)$ or $y_{j'}\in z_j\diag_S(c)R_\alpha(w)$ gives $y_{j'}\in x_jR_\alpha(vcw)$ by the chosen suffix of $j'$ or prefix of $j$, respectively. Thus both sides satisfy the pair condition. Multiply their joint solutions around $c$.
++Likewise on the left. Thus good pairs multiply, also around a diagonal letter. Split each requested label at the cut $vcw$, $c\in A\cup\{\eps\}$, and multiply the two joint witnesses around $c$.
+ 
+-For the unit split with $F=\{1\}$ and $B=D_S(\uparrow_i\eps)$, since $FBF=B$. Solve all resulting equations by the unit and merge at $\eps$. Letters follow. For an old merge at $v$ the pair condition holds in $D_S(\uparrow_i v)\subseteq R_\alpha(v)$. Induction appends solutions to the premise since one more old copy is present. Repeat the merge with this possibly nonidempotent premise.
++At $\eps$ take $2n$ unit flanks and merge each pair around its requested middle in $R(\eps)$. Letters follow by taking $v=w=\eps$. For a merge into $U$ at $v$ satisfying \eqref{middle}, every exact factorization of $R(v)$ meets the bound. The premise has one more copy of an old type. Induction appends the $n$ labels to this premise at $v$ itself. Repeat the merge with the possibly nonidempotent premise.
+ 
+ For limits of products of generators we need the same $F$ on both sides in $FBF$.
+ 
+@@ -225,19 +222,21 @@
+ Join the pieces by binary products. Simon's uniform height bound now bounds the least depths. The additional inequalities follow from compatibility and $h^3=h$.\hfill$\square$
+ 
+ \st{Goodness by induction on decomposition depth}
+-Take $H=\{(v,s):s\in D_U(v)\}$ with the generators above and morphisms $(v,s)\mapsto(\eta_m(v),s)$. Compare pairs by equality of $(\alpha(v),s)$ and inclusion from left to right of each of the sets
+-\[
+- D_S(\uparrow_i v),\qquad D_{U+\ell S}(v)\quad(n<\ell\le rN).
+-\]
+-For $\mathcal F$ take the preimages of singletons under $(v,s)\mapsto(\alpha(v),s)$ and the sets defined by individual label memberships. All are closed under limits. Splitting at $\eps$ gives compatibility. Goodness passes downwards since individual solvability passes upwards and the pair condition and conclusion depend only on $(\alpha(v),s)$.
++For a compatible preorder $\le$ of finite index on $H$ whose principal upper sets are closed under limits, take these sets as $\mathcal F$. Then $\le_{\mathcal F}$ is $\le$. By induction on depth a downward closed submonoid containing $G$ is all of $H$ if it contains $dhd$ whenever it contains $d$ and $d\le h=h^2$.
++
++Take $H=\{(v,s):s\in D_U(v)\}$ with the generators above and morphisms $(v,s)\mapsto(\eta_m(v),s)$. Compare pairs by equality of $(\alpha(v),s)$ and inclusion from left to right of $R(v)$ and $D_{2n}(v)$. This preorder has finite index and its principal upper sets are closed under limits. Splitting at $\eps$ gives compatibility. Goodness passes downwards since \eqref{middle} passes upwards, the requested tuples range over a smaller set below and the conclusion for each depends only on $(\alpha(v),s)$.
+ 
+-Generators and binary products were treated above. Otherwise $x\le_{\mathcal F}dhd\le_{\mathcal F}h$, so it suffices to prove goodness at $dhd$. By induction $d$ is good. Since $d\le_{\mathcal F}h$, the pairs $d,h,dhd$ have the same idempotent image under $(v,s)\mapsto(\alpha(v),s)$. Suppress $s$.
++Let $d$ be good and $d\le h=h^2$. Then $d,h,dhd$ have the same idempotent image under $(v,s)\mapsto(\alpha(v),s)$. Write $d,h$ also for their word components. Assume \eqref{middle} at $dhd$ and put $F=R(d)$, $B=R(h)$. If $R(dhd)=FBF\subseteq F$, use goodness at $d$ since \eqref{middle} holds at each factor.
+ 
+-The equations for $dhd$ satisfy the pair condition in $D_S(\uparrow_i h)\subseteq R_\alpha(dhd)$ and are individually solvable in
++Otherwise $R(dhd)\subseteq F\cup FBF\subseteq R_\alpha(dhd)$. For every $F=XZY$ the strict enlargement of $Z$ above gives
++\[
++ (2n)2^{|Z|}\le n2^{|Z\cup ZYBXZ|}\le C
++\]
++by \eqref{middle}. Write each requested label as $a_jb_ja'_j$ with $a_j,a'_j\in F$ and $b_j\in B$. The outer induction at $d$ and the comparison $d\le h$ give
+ \[
+- D_S(\uparrow_i(dhd))=D_S(\uparrow_i d)D_S(\uparrow_i h)D_S(\uparrow_i d).
++ (s,a_1,a'_1,\ldots,a_n,a'_n)\in D_{2n}(d)\subseteq D_{2n}(h).
+ \]
+-If all are solvable in $D_S(\uparrow_i d)$, use goodness at $d$ in the same $\alpha$-class. Otherwise split every equation requiring it, using $D_S(\uparrow_i d)\subseteq D_S(\uparrow_i h)$. The resulting $\ell$ equations satisfy the pair condition in $D_S(\uparrow_i d)$. Since $n<\ell\le rN$, the outer induction gives a joint solution with $s$ in $D_{U+\ell S}(d)$. Transfer it by $d\le_{\mathcal F}h$ to $D_{U+\ell S}(h)$ and merge the split pairs there. Thus every pair is good, in particular $(u,t)$.\hfill$\square$
++At $h$ merge each pair around its own $b_j$, using arbitrary premises at each step. This proves goodness at $dhd$, hence at every pair.\hfill$\square$
+ 
+ \sect{4. Finite tests and soundness under tree maps}
+ Each labelling specifies its tree. A formal level-$j$ merge keeps the flank positions, $p^2=p$ and $m$, dropping the requirement that some $h^2=h$ satisfy $p\in D_{T^+}(h)$ and $m\in D_S(\uparrow_j h)$. Given a set $E$ of formal merges, add to $A$ one symbol per merge in $E$ with output tree $T$. Map letters to diagonals and merge symbols to outputs. Since merging preserves the source, substitute $L_p(E)$ for each merge symbol with premise $p$ in the preimage of $t\in K_T$. This gives $L_t(E)$, regular by induction on unused root multiplicities.

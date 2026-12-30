@@ -1,0 +1,7 @@
+# Scope of this pass
+
+Read all of the revised [Paperman XII](../../paperman-xii.tex), §§1–6, including the applications. This is an expert note for an algebraic language theorist familiar with finite Simon, polynomial closure and profinite words via sequences. Check the local motivation and grouping in §3 for recoverability and mathematical accuracy. All other manuscript content is fixed.
+
+The main task concerns writing a future long-form proof for a TCS reader in automata and logic. Read the manuscript first for missed opportunities, then assess every entry in the [existing writing note](baseline/ONE-TO-MANY.md). Where would writing a whole tuple obscure a calculation? Where can we honestly present a single coordinate, request, comparison, factor or other representative case, then state how the same reasoning applies to the rest? What must the writer still say to justify that transition? Keep the mathematical apparatus and proof fixed throughout. Exclude alternate inductions, changed hypotheses and research directions. A passage already economical in XII may still deserve a reminder for the future expansion.
+
+Report independently. Identify the most useful passages with locations, the representative calculation or explanation, what the full statement must retain, and short wording for the transition where helpful. Flag any proposed shorthand that would erase a real mathematical step. Recommend what to keep, reframe or drop. No edits or delegation.

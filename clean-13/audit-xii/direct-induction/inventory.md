@@ -1,0 +1,9 @@
+# Paperman XII · Direct induction in §3
+
+This updates the [previous inventory](../adopt-c/inventory.md) for the [expert note](../../paperman-xii.tex) at SHA-256 `e7ef9157b585e6e889094dfedf1ab7b14b751adaaa756323eb22d04de875fc46`. See the [brief](PROJECT-BRIEF.md) and [scientific record](science.md).
+
+* **Equal ends.** Lemma 3.2 now takes the powerset morphism \(R\colon H\to\mathcal P(K)\) with closed graph and finite semigroup \(K\) previously specified in Corollary 3.3. For closed \(X\subseteq H\) and \(y\in\overline{X^+}\), labels from factors \(p,pzp\) of \(y\) generate every label of \(y\) by nonempty products. Here \(p\in X\) and \(z\in\overline{X^+}\). The proof splits a label only after taking limits of the blocks. A factor of \(x\) divides \(x\) in \(H\).
+* **Generators above a product.** Corollary 3.3 fixes the coordinates to match, including the label, then chooses one \(\lambda_j\) for the induction on depth. Both outer children belong to the smaller-depth set \(X\) of Theorem 3.1, so Lemma 3.2 applies to the whole ternary product. The factors \(p,pzp\) have common idempotent image \(e\) under \(\lambda_j\). Their replacements need only agree on the fixed coordinates. The local precision \(k\) and set \(F\) of failing factors disappear. The level bound \(k\) and families of merges \(F,F_b\) retain their meanings.
+* **Uses and computation.** For a generator of the second kind, Failure of attachment still uses one list \(b\) along the whole sequence. Splitting all entries at the same two cuts gives the \(2n\) flanks. The growth argument and allowance \(C=N2^N\) are unchanged. The coordinates, forest and approximating products are proof witnesses. [Both procedures](science.md#algorithmic-status) retain their inputs, oracle calls, bounds and outputs.
+
+Only Lemma 3.2 and Corollary 3.3 differ from the [baseline](baseline.tex). All 78 references resolve among 46 labels.

@@ -1,0 +1,68 @@
+--- a/clean-13/paperman-xii.tex
++++ b/clean-13/paperman-xii.tex
+@@ -260,42 +260,43 @@
+ Use Lemma~\ref{lem:sound}. For $G$ fix the generator kind, merge positions and finite labellings on a subsequence and take limits of the witnesses. Leastness gives the equality since we keep all merge outputs and block assembly cannot conclude on $U$.
+ \end{proof}
+ 
+-Attaching $n$ copies may require $2n$ flanks. We allow repetitions in the Cartesian power below.
+-\begin{lemma}[Simultaneous attachment]\label{lem:simultaneous}
+-Fix $S$ rooted at level $i\ge1$ and put $N=|K_S|$, $C=N2^N$. Let $U$ have a singleton root block where $S$ can be attached but is absent. For $u\in\profwords$ we have
++Fix $S$ rooted at level $i\ge1$, $N=|K_S|$ and $C=N2^N$. Let $U$ have a singleton root block where $S$ can be attached but is absent. For $1\le n\le C$ we can \emph{attach $n$ copies to $U$ at $u$} if
+ \[
+- D_{U+nS}(u)=D_U(u)\times D_S(\uparrow_i u)^n
++ D_{U+nS}(u)=D_U(u)\times D_S(\uparrow_i u)^n.
+ \]
+-for $n\ge1$ satisfying $n2^{|Z|}\le C$ whenever $D_S(\uparrow_i u)=XZY$ with nonempty $X,Z,Y\subseteq K_S$ and setwise products.
++Repetitions are allowed. Detachment gives $\subseteq$. Setwise factors are factors in the power monoid.
++
++\begin{lemma}[Failure of attachment]\label{lem:double}
++Suppose $2n\le C$ and attachment of $n$ copies to $U$ fails at $u$. At some factor $p$ of $u$ either attachment of $n$ fails after duplicating a subtree attached at the root of $U$ within its bound, or attachment of $2n$ to $U$ fails and every setwise factor of $D_S(\uparrow_i p)$ is properly contained in one of $D_S(\uparrow_i u)$.
+ \end{lemma}
+ \begin{proof}
+-The condition holds for every $1\le n\le N$ and implies $2n\le C$ since $D_S(\uparrow_i u)$ is nonempty and can itself serve as $Z$. It passes to factors of $u$ by Lemma~\ref{lem:split}, absorbing the contexts into $X,Y$. Detachment gives the inclusion from left to right. For the converse fix $S$ and induct simultaneously for all $U,u,n$ on the sum of the unused multiplicities of the distinct shapes present at the root of $U+nS$, including $S$.
+-
+-First attach at generators $(s,v)$ of the graph of $D_U$ with $v$ a factor of $u$. At the unit merge $2n$ unit flanks in pairs around the entries. For a diagonal letter $c$, split each entry at $\eps c\eps$ and apply this construction on both sides of the diagonal. A merge into $U=T+J$ has $J\ne S$. Attach the list to its premise by induction at $v$, since $T+2J+nS$ has one fewer unused place. Repeat the merge by Lemma~\ref{lem:merge}, which needs only $v^2=v$.
+-
+-Suppose a joint labelling at $u$ is missing. It is absent throughout $[u]_\eta$ for some projection $\eta$ onto finitely many coordinates. Otherwise matching the first $j$ coordinates for each $j$ would give it at $u$ by Lemma~\ref{lem:sound}. In the graph $H$ of Lemma~\ref{lem:generators} take
++Take a finite projection $\eta$ keeping a missing joint labelling absent throughout $[u]_\eta$ and ensuring $D_S(\uparrow_i x)\subseteq D_S(\uparrow_i u)$ for $x\in[u]_\eta$. Otherwise a fixed excluded labelling along a subsequence matching ever more coordinates would occur at the limit by Lemma~\ref{lem:sound}. In the graph $H$ of Lemma~\ref{lem:generators} take
+ \[
+- F=\{(s,v)\in H:v\text{ is a factor of }u,\quad\{s\}\times D_S(\uparrow_i v)^n\nsubseteq D_{U+nS}([v]_\eta)\}.
++ F=\{(s,x)\in H:x\text{ is a factor of }u,\quad\{s\}\times D_S(\uparrow_i x)^n\nsubseteq D_{U+nS}([x]_\eta)\}.
+ \]
+-This nonempty set is closed by extracting contexts, fixing a missing list on a subsequence and using eventual agreement under $\eta$. It misses the generators. Its complement is closed under products. Indeed, if $xy$ is a factor of $u$, so are $x$ and $y$. Split each entry at this cut. For the two resulting lists take joint witnesses in $[x]_\eta$ and $[y]_\eta$, respectively, and multiply them. Each witness is common to its list and may depend on it.
++It is nonempty and closed by extracting contexts and fixing a missing list on a subsequence. Its complement is closed under products. If $xy$ is a factor of $u$, so are $x,y$. Split each entry at this cut and multiply joint witnesses for the two lists in $[x]_\eta,[y]_\eta$.
+ 
+-By Corollary~\ref{cor:repeated} in $H$ with limit $\mathbf h=(s,h)$, eventually $\mathbf p_j=(s,p_j)$ and $\mathbf z_j=(s,z_j)$ with $s^2=s$ and $p_j,z_j\to h=h^2$. As $(s,p_jz_jp_j)\in F$, write $u=\ell_jp_jz_jp_jr_j$. Then $\ell_jp_jr_j\to u$ by eventual agreement in each coordinate.
++If $F$ contains a generator it must be a merge. At the unit merge $2n$ unit flanks in pairs around the prescribed entries. For a letter $c$, split each entry at $\eps c\eps$ and use the unit construction on both sides of the diagonal. For a merge in $F$ into $U=T+J$, attachment fails on $T+2J$ at the same factor. Otherwise attach the missing list to the premise and repeat the merge by Lemma~\ref{lem:merge}.
+ 
+-For any of our maps $D$ with closed graph and finitely many possible labellings, $x_j\to x$ implies $D(x_j)\subseteq D(x)$ eventually, by fixing an excluded labelling on a subsequence. Fix one sufficiently large $j$ and suppress indices so that $[p]_\eta=[pzp]_\eta=[h]_\eta$ and
++If $F$ misses the generators, Corollary~\ref{cor:repeated} in $H$ with limit $(s,h)$ gives, after discarding initial terms,
+ \[
+- D_S(\uparrow_i(\ell p r))\subseteq D_S(\uparrow_i u),\qquad
+- D_{U+2nS}(p)\subseteq D_{U+2nS}(h),\qquad
+- D_S(\uparrow_i z)\subseteq D_S(\uparrow_i h).
++ (s,p_j)\in H\setminus F,\quad(s,p_jz_jp_j)\in F,\quad s^2=s,\quad
++ p_j,z_j\to h=h^2,\quad [p_j]_\eta=[p_jz_jp_j]_\eta=[h]_\eta .
+ \]
++For each $j$ take a missing list and split its entries as $eme'$ over $p_j,z_j,p_j$. Fix all $n$ triples on a subsequence. If the $2n$ flanks were jointly generated with $s$ at each $p_j$, limits would give this premise at $h$ and all middles above $h$. Merging the pairs there by Lemma~\ref{lem:merge} would give the missing labelling in $[h]_\eta$. Hence attachment of $2n$ to $U$ fails at some $p=p_j$.
+ 
+-Take a list witnessing $(s,pzp)\in F$. Some entry lies outside $D_S(\uparrow_i p)$. Otherwise, since $p$ is a factor of $u$ and $(s,p)\notin F$, the list together with $s$ would be generated in $[p]_\eta=[pzp]_\eta$. For any $D_S(\uparrow_i p)=XZY$, splitting and the first inclusion give
++Write $z=z_j$, $u=\ell pzpr$. Some entry of the missing list is outside $D_S(\uparrow_i p)$, since $(s,p)\notin F$ and $[p]_\eta=[pzp]_\eta$. Yet $\ell pr\in[u]_\eta$. Hence for every $D_S(\uparrow_i p)=XZY$, splitting gives
+ \[
+- D_S(\uparrow_i u)=D_S(\uparrow_i\ell)X
+- \bigl(Z\cup ZY D_S(\uparrow_i z)XZ\bigr)Y D_S(\uparrow_i r).
++ D_S(\uparrow_i u)=D_S(\uparrow_i\ell)X\bigl(Z\cup ZY D_S(\uparrow_i z)XZ\bigr)Y D_S(\uparrow_i r).
+ \]
+-The union strictly enlarges $Z$, since otherwise $D_S(\uparrow_i(pzp))\subseteq XZY$. Applying the condition at $u$ to this larger middle set gives $(2n)2^{|Z|}\le C$.
++The union strictly enlarges $Z$, since otherwise $D_S(\uparrow_i(pzp))\subseteq XZY$.
++\end{proof}
+ 
+-Split each entry above $pzp$ as $eme'$ with flanks generated above $p$ and middle above $z$. The tree $U+2nS$ has $n$ fewer unused places. Induction attaches all flanks together with $s$ at $p$. By the last two inclusions this joint premise is generated at $h$ and all middles above $h$. Merge the pairs there successively by Lemma~\ref{lem:merge}. This generates the missing joint labelling in $[pzp]_\eta$, a contradiction.
++\begin{lemma}[Simultaneous attachment]\label{lem:simultaneous}
++We can attach $n\ge1$ copies to $U$ at $u$ if $n2^{|Z|}\le C$ for every setwise factor $Z$ of $D_S(\uparrow_i u)$, in particular if $n\le N$.
++\end{lemma}
++\begin{proof}
++Among counterexamples $(U,u,n)$ with a fixed set of shapes at the root of $U+nS$ choose one with most children there, possible by the bounds. Taking $Z=D_S(\uparrow_i u)$ gives $2n\le C$. Apply Lemma~\ref{lem:double}. The condition passes to $p$ by splitting in the first case. In the second each setwise factor $Z$ at $p$ has a strictly larger counterpart at $u$, so $(2n)2^{|Z|}\le C$. Both cases give more children with the same shapes.
+ \end{proof}
+ 
+ \begin{proof}[Proof of Theorem~\ref{thm:attach}]

@@ -1,0 +1,9 @@
+# Paperman XII · Attachment
+
+Incorporate the author's [expert-note changes](EXPERT-NOTE.md) in the [current TeX](../../paperman-xii.tex). Preserve the [baseline TeX](baseline/paperman-xii.tex) and [PDF](baseline/paperman-xii.pdf), the earlier records, all other manuscripts and the framework. The baseline MD5 is `ba2e75dd5bbf35516644fc59a6a2317c` for the TeX, with SHA-256 `163b7901d42cc1471b88c348dc4c60e022e586a9e2b08cbb2d975db3af621171` and PDF SHA-256 `ea0d4a8a1b04bb6d55d37a1a687b2f5760ed30315ca92400b3d83fe4109eddb1`.
+
+Apply the [expert-note brief](../README.md#brief) and the local [authorial conventions](../../../AGENTS.md). Retain comparable density, the nine-page format, the example diagram and the two decision procedures. Use the supplied mathematical arguments, with any corrections needed for the stated scope. Keep the fixed and varying base qualifications. Do not expand to a structured note or a full paper.
+
+Use one family of generated labellings for both whole trees and detached subtrees. Work with labelling-first pairs. Separate assembly, detachment, lifting cuts, splitting, and the derived merge from the attachment rule. Give the conditional completeness argument before proving admissibility. State simultaneous attachment directly on trees. Preserve the numerical condition over all setwise factorizations and one witness for every list at a fixed factor. Check the comparison trees, map ranks, compression and the uses of attachment and detachment in both algorithms.
+
+Check the proposal with the scientist and auditor. Assign only the manuscript to the writer. Rebuild using the [project commands](../README.md#final-revision-and-build), verify the written proof and dependencies, and obtain independent specialist student and argument readings before resolving any remaining objections. Record checks against the resulting source and rendering.

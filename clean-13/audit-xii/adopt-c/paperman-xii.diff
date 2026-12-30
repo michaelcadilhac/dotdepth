@@ -1,0 +1,130 @@
+--- a/clean-13/paperman-xii.tex
++++ b/clean-13/paperman-xii.tex
+@@ -53,7 +53,7 @@
+ Under these assumptions we reduce both problems to Theorem~\ref{thm:trees} on comparison trees. We finish the proof in \S\ref{sec:arbitrary}.
+ 
+ \st{Profinite words}
+-Enumerate the morphisms from $A^*$ into finite monoids up to isomorphism. In the product of these monoids, $\profwords$ consists of limits of words, convergence meaning eventual agreement in each coordinate. We call its elements \emph{profinite words}. Successively stabilizing coordinates and taking the diagonal subsequence gives simultaneous limits for any finite tuple of sequences. Write $\cl X$ for the limits of sequences in $X$. This set is closed under limits by matching the first $n$ coordinates at step $n$. Continuity means preservation of limits. Omit hats on extended morphisms. For a continuous morphism $\eta$ into a finite monoid put $[u]_\eta=\eta^{-1}(\eta(u))$. If $\eta$ recognizes $L$, then $\cl L=\eta^{-1}(\eta(L))$.
++Enumerate the morphisms from $A^*$ into finite monoids up to isomorphism. In the product of these monoids, $\profwords$ consists of limits of words, convergence meaning eventual agreement in each coordinate. We call its elements \emph{profinite words}. Successively stabilizing coordinates and taking the diagonal subsequence gives simultaneous limits for any finite tuple of sequences. Write $\cl X$ for the limits of sequences in $X$. This set is closed under limits by matching the first $n$ coordinates at step $n$. Continuity means preservation of limits. Omit hats on extended morphisms. If a morphism $\eta$ into a finite monoid recognizes $L$, then $\cl L=\eta^{-1}(\eta(L))$.
+ 
+ For $u,v\in\profwords$ and a quotienting lattice $\mathcal L$ of regular languages, write $u\leL v$ if $u\in\cl H$ implies $v\in\cl H$ for every $H\in\mathcal L$. Thus $u\le_\V v$ iff $\pi(u)=\pi(v)$. Write $\le_j$ for $\le_{\W_j}$ and $[u]_j$ for the class under its induced equivalence $\equiv_j$. These preorders respect products and limits, and $h\le_j z$ implies $h\equiv_i z$ for $1\le i<j$.
+ 
+@@ -103,7 +103,7 @@
+ \st{Multiplicity}
+ Two trees have the same \emph{shape} if they are isomorphic as rooted trees with levels, edge kinds and child order. Count copies of a shape $S$ attached to the same parent by ordinary edges regardless of labelling. For each candidate labelling in the augmented image copy labels to new parents. Bottom-up, delete identically labelled copies at each parent, keeping one of each. The resulting labelling is \emph{reduced}. It is realizable iff the candidate is, since we can restore copies in reverse order by copying the survivor's realization.
+ 
+-For each $S$ this leaves at most $N=|K_S|$ copies per parent. A merge uses two copies to produce one. For \S\ref{sec:attach}, generation and the algorithms allow up to $C=2N$, including in premises.
++For each $S$ this leaves at most $N=|K_S|$ copies per parent. A merge uses two copies to produce one. For \S\ref{sec:attach}, generation and the algorithms allow up to $C=N2^N$, including in premises.
+ 
+ \begin{definition}[Generation]\label{def:generation}
+ For all normalized trees within these bounds define $D_T\colon\profwords\to\mathcal P(K_T)$ simultaneously. Whole trees in the algorithm have root level zero. A detached tree keeps its root level. Put $D_T(X)=\bigcup_{v\in X}D_T(v)$ and $\uparrow_i u=\{v:u\le_i v\}$. A labelling $m\in K_S$ is \emph{generated at $u$} if $m\in D_S(u)$ and \emph{generated} if this holds for some $u$. For $S$ rooted at level $i\ge1$ it is \emph{generated above $u$} if $m\in D_S(\uparrow_i u)$.
+@@ -200,6 +200,7 @@
+ Splitting $h=hh$ gives arbitrarily long factorizations of $p$ at $h$. Take two equal nonempty prefix products before the end and power the intervening block to obtain $p=\ell f r$ with $\ell,f,r\in D_{T+2S}(h)$ and $f^2=f$. Index the flanks by $1,2$. By detachment merge $f$ around $r_1m\ell_2\in D_S(\uparrow_i h)$. Multiply by $\ell$ without flank 2 on the left and $r$ without flank 1 on the right. This gives $\ell_1 f_1(r_1m\ell_2)f_2r_2=eme'$ and restores every other entry.
+ \end{proof}
+ 
++\begin{samepage}
+ \begin{theorem}[Attachment]\label{thm:attach}
+ If $T$ has a singleton root block with fewer than $N=|K_S|$ copies of $S$ at the root, the following rule is admissible, even if other shapes are at their bounds.
+ \[
+@@ -207,6 +208,7 @@
+       {(t,m)\in D_{T+S}(u)}
+ \]
+ \end{theorem}
++\end{samepage}
+ \noindent
+ We prove admissibility in \S\ref{sec:attach}.
+ \begin{corollary}[Completeness]\label{cor:complete}
+@@ -218,7 +220,7 @@
+ 
+ \sect{Admissibility of the attachment rule}\label{sec:attach}
+ \noindent
+-To attach $n$ copies with only $n+1$ in each premise, we split two equal ends into $n$ pieces each.
++To attach $n$ copies we use equal ends to obtain all $2n$ flanks at one idempotent.
+ 
+ \st{A profinite toolbox}
+ We use closed submonoids $H$ of countable products of finite monoids. Write $\lambda_j$ for the first $j$ coordinates. We extract simultaneous limits as in \S\ref{sec:sep}.
+@@ -243,16 +245,20 @@
+ On a subsequence fix their number and kinds. Take limits of singletons, ends and nonempty interior products together. Some limiting block lies in $F$, so cannot be a singleton. Thus $y=\ell pzqr$ with $pzq\in F$, $p,q\in X$, $\lambda_j(p)=\lambda_j(q)$ and $z\in\cl{X^+}$. As $j$ grows take simultaneous limits of $\ell,p,z,q,r$. Closedness preserves memberships and coordinate agreement gives $p=q$.
+ \end{proof}
+ 
+-\begin{corollary}[Repeated ends]\label{cor:repeated}
+-Let $H,G$ be as in Theorem~\ref{thm:forest}. Suppose a nonempty closed set $F\subseteq H$ misses $G$ and $H\setminus F$ is closed under products. For each $n\ge1$ there are sequences in $H$ with
+-\[
+- \mathbf p=\mathbf a_1\cdots\mathbf a_n,\qquad \mathbf a_k\notin F,\qquad \mathbf p\mathbf z\mathbf p\in F,\qquad \mathbf a_k,\mathbf z\longrightarrow\mathbf h=\mathbf h^2\qquad(1\le k\le n).
+-\]
++\begin{corollary}[Generators above a product]\label{cor:repeated}
++Let $H,G$ be as in Theorem~\ref{thm:forest} and $R\colon H\to\mathcal P(K)$ a powerset morphism with closed graph, $K$ a finite semigroup. For $x\in H$ and $a\in R(x)$, $(x,a)$ is a limit of nonempty products of pairs of two kinds.
++
++We allow $(g,b)$ with $g\in G$ a factor of $x$ and $b\in R(g)$. We also allow $(h,b)$ with sequences $p_j,z_j\to h=h^2$ such that for every $j$, $p_jz_jp_j$ is a factor of $x$ and $b\in R(p_jz_jp_j)\setminus R(p_j)$.
+ \end{corollary}
+ \begin{proof}
+-For $\beta=\lambda_j$ take $x\in F$ of least depth. Thus $x=x_1yx_2$ with $y\in F$ and $X$ disjoint from $F$. Products of bounded length over $X$ form a closed set by extraction and miss $F$. Hence products approaching $y$ eventually have length at least $n$. Group in blocks of $n$, adding the remainder to the last. Apply Lemma~\ref{lem:ends} to $y$ with products of $n$ to $2n-1$ elements of $X$. Split the end $\mathbf p$ into $n$ nonempty $X$-products $\mathbf a_k$. These and $\mathbf z\in\cl{X^+}$ have $\lambda_j$-image $e=e^2$. Take simultaneous limits on a subsequence as $j$ grows.
++Fix $x$ and $k$. It suffices to obtain $(\lambda_k(x),a)$ as a nonempty product of the images of these pairs under $(y,b)\mapsto(\lambda_k(y),b)$. Let $F$ consist of factors $y$ of $x$ for which some $(\lambda_k(y),b)$ with $b\in R(y)$ cannot be obtained this way. This set is closed by extracting contexts and fixing $b$. Its complement is closed under products since $R(vw)=R(v)R(w)$.
++
++Suppose $F\ne\varnothing$. For each $j\ge k$ take $y\in F$ of least depth for $\beta=\lambda_j$. Since $F$ misses $G$, only the ternary case is possible, with middle in $F$ and $X$ disjoint from $F$. Every factorization of the middle meets $F$. By Lemma~\ref{lem:ends} it has a factor $p_jz_jp_j\in F$ with $p_j\notin F$ and $\lambda_j(p_j)=\lambda_j(z_j)=e=e^2$.
++
++On a subsequence fix $b\in R(p_jz_jp_j)$ witnessing membership in $F$ and take limits $p_j,z_j\to h=h^2$. Since $\lambda_k(p_jz_jp_j)=\lambda_k(p_j)$, we have $b\notin R(p_j)$. Thus $(h,b)$ is of the second kind and its image gives the missing pair for all large $j$, a contradiction.
+ \end{proof}
+ 
++\begin{samepage}
+ Let $H,K$ be monoids. To bound duplications we use \emph{setwise factors} $Z$ of $B$, i.e., $B=XZY$ in $\mathcal P(K)$.
+ \begin{lemma}[Growth under insertion]\label{lem:growth}
+ If a powerset morphism $R\colon H\to\mathcal P(K)$ satisfies $R(\ell pr)\subseteq R(\ell pzpr)$ and $R(pzp)\nsubseteq R(p)$, each setwise factor of $R(p)$ is properly contained in one of $R(\ell pzpr)$.
+@@ -260,6 +266,7 @@
+ \begin{proof}
+ For $R(p)=XZY$ the first inclusion gives $R(\ell pzpr)=R(\ell)X(Z\cup ZYR(z)XZ)YR(r)$. The union strictly enlarges $Z$, since otherwise $R(pzp)\subseteq R(p)$.
+ \end{proof}
++\end{samepage}
+ 
+ \begin{lemma}[Generators of the graph]\label{lem:generators}
+ If $U$ has singleton root block, the unit, diagonal letters and merge outputs of Definition~\ref{def:generation} form a closed set $G$ with $\cl{G^*}=H=\{(s,v):s\in D_U(v)\}$.
+@@ -268,40 +275,30 @@
+ By Lemma~\ref{lem:sound} take limits of merge witnesses fixing positions and labellings on a subsequence. Leastness gives equality since we keep all merges and assembly cannot conclude on $U$.
+ \end{proof}
+ 
+-Fix $S$ rooted at level $i\ge1$, $N=|K_S|$ and $C=2N$. Let $U$ have a singleton root block where $S$ can be attached but is absent. For $1\le n\le C$ we can \emph{attach $n$ copies to $U$ at $u$} if
++Fix $S$ rooted at level $i\ge1$, $N=|K_S|$ and $C=N2^N$. Let $U$ have a singleton root block where $S$ can be attached but is absent. For $1\le n\le C$ we can \emph{attach $n$ copies to $U$ at $u$} if
+ \[
+  D_{U+nS}(u)=D_U(u)\times D_S(\uparrow_i u)^n.
+ \]
+-Repetitions are allowed. Detachment gives $\subseteq$.
++The power denotes lists with repetitions. Detachment gives $\subseteq$.
+ 
+ \begin{lemma}[Failure of attachment]\label{lem:failure}
+-If $n+1\le C$ and attachment of $n$ fails at $u$, we can duplicate a subtree at the root of $U+nS$ within the bounds so that attachment of all copies of $S$ fails at some factor $v$ of $u$. If we duplicate $S$, every setwise factor of $D_S(\uparrow_i v)$ is properly contained in one of $D_S(\uparrow_i u)$.
++Suppose $2n\le C$ and attachment of $n$ copies to $U$ fails at $u$. At some factor $p$ of $u$ either attachment of $n$ fails after duplicating a subtree at the root of $U$ within its bound, or attachment of $2n$ to $U$ fails and every setwise factor of $D_S(\uparrow_i p)$ is properly contained in one of $D_S(\uparrow_i u)$.
+ \end{lemma}
+ \begin{proof}
+-Take a finite projection $\eta$ with $D_{U+nS}(x)\subseteq D_{U+nS}(u)$ and $D_S(\uparrow_i x)\subseteq D_S(\uparrow_i u)$ for $x\in[u]_\eta$. Otherwise a fixed excluded labelling occurs along $x\to u$, contrary to Lemma~\ref{lem:sound}. In the graph $H$ take
+-\[
+- F=\{(s,x)\in H:x\text{ is a factor of }u,\quad\{s\}\times D_S(\uparrow_i x)^n\nsubseteq D_{U+nS}([x]_\eta)\}.
+-\]
+-Failure at $u$ makes $F$ nonempty. Extract contexts and fix a missing list to see it is closed. Its complement is closed under products. For a factor $xy$ of $u$ split each entry and multiply joint witnesses in $[x]_\eta,[y]_\eta$.
+-
+-At $\eps$ merge two of $n+1$ units around entry $k$, keeping units elsewhere, and multiply over $k$. For a letter $c$ split each entry at $\eps c\eps$ and use this on both sides of the diagonal. For a merge in $F$ into $U=T+J$ attachment fails on $T+2J$ at the same factor. Otherwise attach the list to the premise and repeat the merge by Lemma~\ref{lem:merge}.
++On $H$ of Lemma~\ref{lem:generators}, $(s,v)\mapsto D_S(\uparrow_i v)^n$ is a powerset morphism with closed graph by splitting and Lemma~\ref{lem:sound}. Call a pair $((s,v),b)$ in this graph missing if $(s,b)\notin D_{U+nS}(v)$. Apply Corollary~\ref{cor:repeated} to a missing $((t,u),a)$. Some generator $((s,v),b)$ must be missing since generation respects products and limits.
+ 
+-If $F$ misses the generators, apply Corollary~\ref{cor:repeated} in $H$ with limit $(s,h)$, dropping initial terms. Thus $p=a_1\cdots a_n$, $(s,a_k),(s,p)\in H\setminus F$, $(s,pzp)\in F$, $s^2=s$ and $a_k,z\to h=h^2$. For each term choose a list missing with $s$ throughout $[pzp]_\eta$. Split row $k$ into $n$ columns, bracketing column $k$
+-\[
+- pzp=a_1\cdots a_{k-1}\,\bigl[a_k(a_{k+1}\cdots a_n z a_1\cdots a_{k-1})a_k\bigr]\,a_{k+1}\cdots a_n.
+-\]
+-By closedness as at $u$ take a term so late that $[p]_\eta=[pzp]_\eta=[h]_\eta$, $D_{U+(n+1)S}(a_k)\subseteq D_{U+(n+1)S}(h)$ for all $k$ and all middles are generated above $h$ (the products in parentheses also tend to $h$).
++In the first case $(s,v)\in G$ must come from a merge. At the unit merge $2n$ unit flanks in pairs around the entries of $b$ by Lemma~\ref{lem:merge}. For a letter $c$ split each entry at $\eps c\eps$ and use this on both sides of the diagonal. For a merge into $U=T+J$ the premise $T+2J$ is within bounds and $J\ne S$. Attachment of $n$ fails there at $v$. Otherwise attach $b$ to the premise and repeat the merge by Lemma~\ref{lem:merge}.
+ 
+-Attachment of $n+1$ fails at some $v=a_k$. Otherwise generate column $k$ jointly with $s$ at $a_k$, hence at $h$, taking one entry per row except for two flanks in row $k$. Merge these around their middle by Lemma~\ref{lem:merge}. Multiplying the columns in order restores $s^n=s$ and every row of the missing list at $h$.
++In the second case $v=h=h^2$. Eventually the two sequences in $H$ have the form $(s,p_j),(s,z_j)$ with $p_j,z_j\to h$. Split each entry of $b$ over $p_j,z_j,p_j$. If $2n$ copies attach at infinitely many $p_j$, fix all triples on a subsequence. Taking limits gives the $2n$ flanks jointly with $s$ at $h$ and all middles above $h$. Successive merges by Lemma~\ref{lem:merge} give $(s,b)\in D_{U+nS}(h)$, a contradiction.
+ 
+-Write $u=\ell pzpr$. Since $\ell pr\in[u]_\eta$, we have $D_S(\uparrow_i(\ell pr))\subseteq D_S(\uparrow_i u)$. Yet $D_S(\uparrow_i(pzp))\nsubseteq D_S(\uparrow_i p)$, since otherwise $(s,p)\notin F$ gives the missing list with $s$ in $[p]_\eta=[pzp]_\eta$. Apply Lemma~\ref{lem:growth} to the powerset morphism $x\mapsto D_S(\uparrow_i x)$. By splitting, every setwise factor at $v$ is one at $p$.
++Write $u=\ell_j p_jz_jp_j r_j$. In each fixed coordinate $p_jz_jp_j$ and $p_j$ eventually agree, so $\ell_j p_j r_j\to u$. By finiteness and closedness $D_S(\uparrow_i(\ell_j p_j r_j))\subseteq D_S(\uparrow_i u)$ eventually. Take such a term where $2n$ copies fail to attach at $p_j$. Some entry of $b$ lies in $D_S(\uparrow_i(p_jz_jp_j))\setminus D_S(\uparrow_i p_j)$. Apply Lemma~\ref{lem:growth} to $x\mapsto D_S(\uparrow_i x)$.
+ \end{proof}
+ 
+ \begin{lemma}[Simultaneous attachment]\label{lem:simultaneous}
+-We can attach $n\ge1$ copies to $U$ at $u$ if $n+|Z|\le C$ for every setwise factor $Z$ of $D_S(\uparrow_i u)$, in particular if $n\le N$.
++We can attach $n\ge1$ copies to $U$ at $u$ if $n2^{|Z|}\le C$ for every setwise factor $Z$ of $D_S(\uparrow_i u)$, in particular if $n\le N$.
+ \end{lemma}
+ \begin{proof}
+-Fix the set of shapes at the root of $U+nS$ and maximize the number of children there over counterexamples $(U,u,n)$, possible by the bounds. Taking $Z=D_S(\uparrow_i u)\ne\varnothing$ gives $n<C$. Apply Lemma~\ref{lem:failure}. A duplication in $U$ preserves the condition by splitting. Duplicating $S$ gives $n+1+|Z|\le C$ at $v$ by strict inclusion. Either adds one child with the same shapes.
++Fix the set of shapes at the root of $U+nS$ and maximize the number of children there over counterexamples $(U,u,n)$, possible by the bounds. Taking $Z=D_S(\uparrow_i u)\ne\varnothing$ gives $2n\le C$. Apply Lemma~\ref{lem:failure}. A duplication in $U$ preserves the condition by splitting. In the second case strict inclusion gives $(2n)2^{|Z|}\le C$ for every setwise factor $Z$ at $p$. Either case gives more children with the same shapes.
+ \end{proof}
+ 
+ \begin{proof}[Proof of Theorem~\ref{thm:attach}]

@@ -1,0 +1,171 @@
+--- a/paperman-xi.tex
++++ b/paperman-xi.tex
+@@ -214,25 +214,44 @@
+ For an $i$-branch $S$ call $m\in K_S$ \emph{permitted} at $u$ if $m\in D_S(\uparrow_i u)$, hence also at any $w\le_i u$. For each level-$i$ vertex $v$ of $m$, let $\tau_v$ retain only $v$ (reset to level zero) and its higher branches. Write $m[v]$ for the branch cut off by the ordinary edge entering its block. Its level-$i$ vertices are exactly those reachable from $v$ by a directed $i$-path, possibly empty.
+ 
+ \st{Tree maps}
+-A map $f:U\to T$ preserves vertex levels and sends each $i$-arrow to a possibly empty directed $i$-path. Level-zero roots correspond. The first step at a new level cannot collapse. Between $i$-branches the root may map to any level-$i$ vertex. A realization of $t$ gives one of $t\circ f$ by transitivity and reflexivity.
++In \S6 an ordinary path will traverse a block several times, repeating the same vertex for a singleton. A map $f:U\to T$ preserves vertex levels and sends each $i$-arrow to a possibly empty directed $i$-path. Level-zero roots correspond. The first step at a new level cannot collapse. Between $i$-branches the root may map to any level-$i$ vertex. A realization of $t$ gives one of $t\circ f$ by transitivity and reflexivity.
+ 
+ \st{Comparisons}
+ Under a map the first $j$-edge may end at any level-$j$ vertex $v$ of the merged branch. The next may stay at $v$ or continue from there. Thus for each such $v$ in the middle $m$, append $m[v]$ to $\tau_v$ by a $j$-edge to form $q$. In an actual merge $v$ has a representative $z\ge_j h$. For $j>1$ lifting needs only $z\le_{j-1}h$. In this case move the root branches of $p$ below $j-1$ to the root of $q$, removing identically labelled repetitions among them, and attach the rest of $p$ by a $(j-1)$-edge, resetting its root to $j-1$.
+ 
++\st{Replacement}
++At level one every root branch of $q$ comes from $m$. At $j>1$ the new $(j-1)$-branch can contain all of $p$. To bound branch sizes in \S6 we allow a replacement for $q$ in this case. It must respect the costs used in the induction below.
++
++At each vertex $v$ of $T$ assign the outgoing $i$-branches the lexicographic cost
++\[
++ c_i(T,v)=(\text{size of the largest such branch},\;-\text{number of such branches})
++\]
++counting vertices without the parent and branches with repetitions. Use $(0,0)$ if there are none. Bounded size leaves finitely many types of bounded multiplicity, giving a well-order. Duplication lowers the cost.
++
++Write $q\preceq s$ for labellings of $Q,T$ if some map $\varphi\colon Q\to T$ satisfies
++\[
++ q=s\circ\varphi,\qquad c_i(T,\varphi(v))\le c_i(Q,v)\quad\text{for every $v$ and every $i$ strictly above its level}.
++\]
++Use the same definition between two $i$-branches. At a level-zero root the inequalities bound the largest branch at every level. With the multiplicity bounds this gives a finite search for $s$ and $\varphi$.
++
+ \st{Tests}
+-For each vertex considered require
++For each comparison $q$ of a level-$j$ merge require
+ \[
+ \begin{array}{ll}
+  j=1 & L_p(E)\text{ is inseparable from }L_q(E)\text{ for the supplied class},\\
+- j>1 & L_q(E)\ne\varnothing .
++ j>1 & L_s(E)\ne\varnothing\text{ for some }s\text{ with }q\preceq s.
+ \end{array}
+ \]
+-A merge passes on $E$ if all its tests hold. These tests and the query $L_t(E)\ne\varnothing$ are monotone in $E$. For each language involved, take as dependencies all formal merges into its tree and its bounded root duplications.
++A merge passes on $E$ if all its tests hold. These tests and the query $L_t(E)\ne\varnothing$ are monotone in $E$.
++
++In \S5 we restrict all searches to ordinary trees. In \S6 we allow all trees even for ordinary comparisons. To justify the restriction, suppose $E$ consists of ordinary merges and $q\preceq s$ with $s$ having a bidirected edge. No merge in $E$ has the tree of $s$ as output. Each $w\in L_s(E)$ gives $s$ diagonally, hence also $q=s\circ\varphi$, so $w\in L_q(E)$. Comparisons of ordinary merges are ordinary, so $q$ itself is an allowed replacement.
++
++For each language involved take as dependencies all formal merges into its tree and all trees obtained by successive allowed root duplications. At $j>1$ include the dependencies of \emph{every} candidate $s$ among the trees under consideration.
+ 
+ \st{Survival through $n$ rounds}
+ Start with a finite set $E_0$ of formal merges. In round $r+1$ retain in $E_{r+1}$ the merges of $E_r$ passing on $E_r$. The query survives through this round iff $L_t(E_r)\ne\varnothing$. For $n\ge1$ take as $E_0$ all merges within $n$ dependency steps of the query, counting the query at distance zero and its dependencies at distance one. Test $L_t(E_{n-1})\ne\varnothing$.
+ 
+-For each map $f:U\to T$ from a tree with only ordinary edges we shall compute $r(f)$ and prove
++For either choice of trees, each map $f:U\to T$ from an ordinary tree admits a computable $r(f)$ such that
+ \[
+  t\text{ generated}
+  \overset{\text{\S4}}{\Longrightarrow}
+@@ -247,14 +266,18 @@
+ \]
+ 
+ \st{Generated labellings survive every finite test}
+-Let $F$ consist of all formal merges admitting actual witnesses. Although $F$ may be infinite, each language uses only finitely many merges. For $s\in D_T(u)$ we have $u\in\cl{L_s(F)}$. By induction on unused root multiplicities each merge source belongs to $\cl{L_p(F)}$ for its premise $p$. Apply the substitution, then take products and limits as in \S3.
++Among the trees under consideration take those with root branches of size at most $b$, allowing $b=\infty$. Let $F$ consist of all merges into these trees admitting actual witnesses. For finite $b$ the multiplicity bounds make $F$ finite.
++
++For $t\in D_T(u)$ with this bound on $T$ we have $u\in\cl{L_t(F)}$. Indeed, duplicating a root branch preserves the bound. By induction on unused root multiplicities each merge source belongs to $\cl{L_p(F)}$ for its premise $p$. Apply the substitution, then take products and limits as in \S3.
+ 
+ For a level-$j$ merge in $F$ at $h$, unpack $m\in D_S(\uparrow_j h)$ as in \S3. At each level-$j$ vertex $v$ of $m$ take the resulting representative $z\ge_j h$. Then $\tau_v$ is generated at $z$ by deletion and $m[v]$ is permitted there. For $j>1$ we have $z\equiv_{j-1} h$. Thus all moved branches remain permitted at $z$, and what remains of $p$ is generated at $h$ by deletion, hence permitted on the new $(j-1)$-edge at $z$. Append each fresh type by attainment to obtain $q$ at $z$. Removing identical copies among the moved branches ensures the required multiplicities.
+ 
+-Thus $h\in\cl{L_p(F)}$ and $z\in\cl{L_q(F)}$ give inseparability for either oracle at level one, and nonemptiness otherwise. By induction on $r\le n$, every member of $F$ within distance $n-r$ of the query belongs to $E_r$, since its dependencies are at most one step farther. In particular $E_{n-1}$ contains all dependencies of the query in $F$, so $L_t(E_{n-1})\ne\varnothing$ for generated $t$.
++At level one the root branches of $q$ have size at most $b$. Thus $h\in\cl{L_p(F)}$ and $z\in\cl{L_q(F)}$ give inseparability for either oracle. At $j>1$ it suffices that each such $q$, even if it exceeds the bound, has a generated replacement $s$ among the trees under consideration with root branches of size at most $b$. Then $L_s(F)\ne\varnothing$, so every merge in $F$ passes on $F$.
++
++Take $b=\infty$ and $s=q$. By induction on $r\le n$, every member of $F$ within distance $n-r$ of the query belongs to $E_r$, since its dependencies are at most one step farther. In particular $E_{n-1}$ contains all dependencies of the query in $F$, so $L_t(E_{n-1})\ne\varnothing$ for generated $t$.
+ 
+ \st{Soundness for maps from ordinary trees}
+-The tests may be cyclic, since $m[v]$ may be all of $m$. We therefore induct on maps $f:U\to T$ with $U$ ordinary and $T$ arbitrary. Multiplicities in $U$ are unrestricted. Vertices with the same image may receive different profinite words.
++The tests may be cyclic, since $m[v]$ may be all of $m$. We therefore induct on maps $f:U\to T$ with $U$ ordinary and $T$ any of the trees under consideration. Multiplicities in $U$ are unrestricted. Vertices with the same image may receive different profinite words.
+ 
+ Lifting at level one uses equality of $(\omega+1)$-powers under the quotient $\pi$ by agreement on $\V$. We include contexts for products.
+ 
+@@ -264,13 +287,6 @@
+  \pi((uxv)^{\omega+1})=\pi((uwv)^{\omega+1})\qquad\text{for all }u,v.
+ \end{equation}
+ 
+-\st{Cost}
+-At each vertex $v$ of $T$ assign the outgoing $i$-branches the lexicographic cost
+-\[
+- c_i(T,v)=(\text{size of the largest such branch},\;-\text{number of such branches})
+-\]
+-counting vertices without the parent and branches with repetitions. Use $(0,0)$ if there are none. Bounded size leaves finitely many types of bounded multiplicity, giving a well-order. Duplication lowers the cost.
+-
+ \st{Rank}
+ Take a maximum over paths to ignore duplicated branches. Sort to allow one term to give way to several smaller ones. At a vertex $a$ of $U$ compute ranks for $i$ strictly above its level. Put $R_{k+1}(a)=0$ and
+ \[
+@@ -279,19 +295,21 @@
+ \]
+ Take all paths of $i$-edges in $U$ starting at $a$, counting $a$ even on the trivial path. Use lexicographic order, proper prefixes smaller. Decreasingly sorted finite lists over a well-order are well-ordered. In an infinite descent with least possible initial head, heads and then their multiplicities stabilize. Removing this common block contradicts minimality.
+ 
+-Induct on $R_1$ at the root. For every formal merge into $T$, form the premise and middle maps below for all possible labels, whether or not the merge passes. This finite list depends only on $f$, $k$ and the augmented morphism. Put $r(f)=1+\max_g r(g)$ over these maps, with empty maximum zero. Each $g$ has smaller rank, so the recursion terminates. For $r\ge r(f)$ induction applies at round $r-1$.
++Induct on $R_1$ at the root. For every formal merge into $T$ form the premise and middle maps below for all labels, whether or not the merge passes. At $j>1$ compose each middle map with every map witnessing $q\preceq s$ for an allowed $s$. Put $r(f)=1+\max_g r(g)$ over the resulting finite list, with empty maximum zero. Each $g$ has smaller rank, so the recursion terminates. For $r\ge r(f)$ induction applies at round $r-1$.
+ 
+ It suffices to treat single merges in $E_r$. Indeed $(tt')\circ f=(t\circ f)(t'\circ f)$ with the same ranks. Multiply realizations along a factorization given by the substitution defining $L_t(E_r)$, using \eqref{ctx} one factor at a time. The unit and letters give diagonals. For limits extract all vertices simultaneously.
+ 
+ \st{The premise}
+-Consider such a merge at $j$ with premise $p=(s,e,e')$, output $(s,eme')$ and $w\in\cl{L_p(E_r)}$. It passed on $E_{r-1}$, and $w\in\cl{L_p(E_{r-1})}$. For each root branch of $U$ mapped into the merged branch, take two copies mapped to the two flanks. Keep the other branches. This gives $f^+:U^+\to T^+$. The maximum path list at $j$ is unchanged and $c_j$ drops. At lower levels the root term drops. Thus induction gives a root $v'$ satisfying \eqref{ctx} at $w$ for $p\circ f^+$. The set $H$ of roots realizing $p\circ f^+$ is closed under products since $p^2=p$, and under limits by extraction.
++Consider such a merge at $j$ with premise $p$ and $w\in\cl{L_p(E_r)}$. It passed on $E_{r-1}$, and $w\in\cl{L_p(E_{r-1})}$. For each root branch of $U$ mapped into the merged branch, take two copies mapped to the two flanks. Keep the other branches. This gives $f^+:U^+\to T^+$. The maximum path list at $j$ is unchanged and $c_j$ drops. At lower levels the root term drops. Thus induction gives a root $v'$ satisfying \eqref{ctx} at $w$ for $p\circ f^+$. The set $H$ of roots realizing $p\circ f^+$ is closed under products since $p^2=p$, and under limits by extraction.
+ 
+ \st{The middle}
+ For each branch of $U$ just duplicated let $a$ be its first vertex and $b=f(a)$. Reset $a$ to level zero and map its subtree into the comparison at $b$, sending $a$ to the root of $q$. Its higher branches go into $\tau_b$. Its $j$-continuations start in $m[b]$, which includes a copy of $b$ itself. For $j>1$ move the root branches below $j-1$ of a copy of $U^+$ to $a$ and attach the rest there by a $(j-1)$-edge, resetting its root to level $j-1$. Keep all copies in the source. Wherever $f^+$ used a removed branch of $p$, use its identical copy in $q$.
+ 
+-Each $j$-path from $a$ has lost the old root term, so $R_j$ drops regardless of the root cost in $q$. For $j>1$, on each $(j-1)$-path the old root term gives way to two smaller ones, at $a$ and the copied premise root, or just the first on the trivial path. Below $j-1$ only the root term changes, decreasing each list. Thus induction applies.
++For this middle map $g$ each $j$-path from $a$ has lost the old root term, so $R_j$ drops regardless of the root cost in $q$. For $j>1$, on each $(j-1)$-path the old root term gives way to two smaller ones, at $a$ and the copied premise root, or just the first on the trivial path. Below $j-1$ only the root term changes, decreasing each list.
++
++For $j>1$ take a word of $L_s(E_{r-1})$ and $\varphi$ witnessing $q\preceq s$. The maps $g$ and $\varphi\circ g$ use the same source paths. At their images none of the costs entering the rank increases, so the rank still drops. Induction gives a realization of $s\circ\varphi\circ g=q\circ g$. The root word $z_a$ and the copied premise root word $v_a$ satisfy $z_a\le_{j-1}v_a$. Move the lower branches from $z_a$ to $v_a$ by equivalence below $j-1$, giving $v_a\in H$.
+ 
+-For $j>1$ apply induction to a word of $L_q(E_{r-1})$. The root word $z_a$ and the copied premise root word $v_a$ satisfy $z_a\le_{j-1}v_a$. Move the lower branches from $z_a$ to $v_a$ by equivalence below $j-1$, giving $v_a\in H$. For $j=1$ inseparability gives elements of $\cl{L_p(E_{r-1})},\cl{L_q(E_{r-1})}$ agreeing on the base. Induction and \eqref{ctx} give $v_a\in H,z_a$ with $\pi(v_a^{\omega+1})=\pi(z_a^{\omega+1})$. In both cases $z_a$ realizes the middle copy rooted at $a$.
++For $j=1$ inseparability gives elements of $\cl{L_p(E_{r-1})},\cl{L_q(E_{r-1})}$ agreeing on the base. Induction and \eqref{ctx} give $v_a\in H,z_a$ with $\pi(v_a^{\omega+1})=\pi(z_a^{\omega+1})$. In both cases $z_a$ realizes the middle copy rooted at $a$.
+ 
+ \st{A common root}
+ Put $x=v'\prod_a v_a^\omega\in H$. For each $a$ write $x=x_1v_a^\omega x_2$. Lifting gives $x\le_j (x_1v_a^{\omega-1})z_a(v_a^\omega x_2)$. Both outside factors lie in $H$. Multiply the two flank subtrees from realizations at these factors around the middle at $z_a$. Take the unchanged branches from a realization at $x$.
+@@ -306,7 +324,7 @@
+ \setlength{\parindent}{1.2em}
+ \setlength{\parskip}{1.5pt}
+ \sect{5. Deciding realizability for ordinary trees}
+-For each labelling by the augmented image, normalize and remove duplicates as in \S2, obtaining $T,t$. Since $T$ is ordinary, take $f=\mathrm{id}_T$ in \S4. Duplications and comparisons preserve ordinary trees.
++For each labelling by the augmented image, normalize and remove duplicates as in \S2, obtaining $T,t$. Since $T$ is ordinary, take $f=\mathrm{id}_T$ in \S4 and compute $r(f)$ using only ordinary trees.
+ 
+ Test survival through $n=r(\mathrm{id}_T)+1$ rounds. Realizability gives generation and hence survival. Conversely the claim of \S4 applied to a word of $L_t(E_{n-1})$ gives a realization of $t$. Restore duplicates, restrict to the original vertices and project the accepted labellings to the given monoid.
+ 
+@@ -315,7 +333,7 @@
+ \end{minipage}
+ 
+ \sect{6. Deciding realizability for arbitrary trees}
+-If $T$ has a bidirected edge, $\mathrm{id}_T$ no longer has the ordinary source required by \S4.
++We now allow all trees throughout the computation. If $T$ has a bidirected edge, $\mathrm{id}_T$ no longer has the ordinary source required by \S4.
+ 
+ \st{Unbounded traversals}
+ A labelling $t$ of $T$ is realizable iff $t\circ f$ is realizable for every map $f:U\to T$ with $U$ ordinary. Only the converse needs proof. For each $n$ replace every nonroot $i$-block by an ordinary $i$-path traversing its vertices in a fixed order $n+1$ times. Attach the higher branches recursively at each occurrence and the next $i$-blocks after the last traversal. Sending each occurrence to its original vertex gives a map to $T$, since the last vertex of a traversal can reach every vertex of its block.
+@@ -324,21 +342,10 @@
+ 
+ Suppose $t$ survives arbitrarily many rounds. For each such $f$ choose a finite $E_0$ and $w\in L_t(E_{r(f)})$ by survival. The claim of \S4 realizes $t\circ f$ for every such map, hence $t$ is realizable.
+ 
+-For reduced $t$, testing successive numbers of rounds lets us recognize unrealizability. The bound $r(f)$ depends on the traversal. For generated $t$, \S4 gives a finite $E_0$ for each number of rounds. To recognize success we seek one finite $F$ with $L_t(F)\ne\varnothing$ and every merge in $F$ passing on $F$.
+-
+-\st{Replacement}
+-At level one every root branch of the comparison $q$ comes from $m$. At $j>1$ the new $(j-1)$-branch can contain all of $p$. We allow replacements at $j>1$ to bound branch sizes.
+-
+-Write $q\preceq t$ for labellings of $Q,T$ if some map $f:Q\to T$ satisfies
+-\[
+- q=t\circ f,\qquad c_i(T,f(v))\le c_i(Q,v)\quad\text{for every $v$ and every $i$ strictly above its level}.
+-\]
+-Use the same definition of $\preceq$ between two $i$-branches. At a level-zero root the inequalities bound the largest branch at every level. With the multiplicity bounds this gives a finite search for $t$ and the map.
+-
+-For each comparison $q$ at $j>1$ now require $L_s(E)\ne\varnothing$ for some $s$ with $q\preceq s$. Include the dependencies of every candidate. Generated labellings still survive by taking $s=q$. In the soundness proof of \S4 compose the middle map $g$ into $Q$ with the map $f$ witnessing $q\preceq s$. Then $s\circ f\circ g=q\circ g$ and no rank increases by the cost inequalities. Recompute the thresholds including all such composites, still finitely many at each step. The claim of \S4 still holds, so survival through arbitrarily many rounds still implies realizability.
++For reduced $t$, testing successive numbers of rounds lets us recognize unrealizability. The bound $r(f)$ depends on the traversal and we need not compute it here. For generated $t$, \S4 gives a finite $E_0$ for each number of rounds. To recognize success we seek one finite $F$ with $L_t(F)\ne\varnothing$ and every merge in $F$ passing on $F$.
+ 
+ \st{Compression}
+-We prove that every generated $t$ admits such a finite $F$ for the modified tests. We first seek a bound $b$ such that every generated $q$ satisfies $q\preceq s$ for some generated $s$ with root branches of size at most $b$. Descending through $i=k,\ldots,1$, we claim that for every profinite word $u$ there are an $i$-branch $U$ permitted at $u$ and a language $H\in W_i$ with $u\in\cl H$ such that
++By \S4 it suffices to bound the sizes of root branches in replacements. We seek a finite $b$ such that every generated $q$ satisfies $q\preceq s$ for some generated $s$ with root branches of size at most $b$. Descending through $i=k,\ldots,1$, we claim that for every profinite word $u$ there are an $i$-branch $U$ permitted at $u$ and a language $H\in W_i$ with $u\in\cl H$ such that
+ \[
+  L\preceq U\quad\text{for every $i$-branch $L$ permitted at some $v\in\cl H$.}
+ \]
+@@ -356,12 +363,10 @@
+ Pass to a subsequence on which the representatives $x_n$ of $v_n$ converge to $x$. For every $G\in W_i$ with $u\in\cl G$, eventually $y_n\in\cl G$ and hence $x_n\in\cl G$ since $y_n\le_i x_n$. Thus $u\le_i x$. By deletion $\tau_{v_n}$ is generated at $x_n$. If $x\equiv_i u$, the sequence argument gives a higher labelling generated at $x$ matching infinitely many $\tau_{v_n}$. It eventually occurs on the list. If $x\not\equiv_i u$, the choice of $u$ gives $U,H$ witnessing the claim at $x$. Each $L_n$ is permitted at $x_n$ by equivalence within the block. Since eventually $x_n\in\cl H$, we have $L_n\preceq U$ for all large $n$. But $U$ is permitted at $u$, so by attainment it occurs attached to a singleton on the list. Both cases contradict our choices.
+ 
+ \st{Choosing the finite set}
+-If no $b$ sufficed, take generated labellings escaping successive bounds and extract convergent sources. The sequence argument, now for all levels, gives a single generated replacement infinitely often, a contradiction. Enlarge $b$ to include the root branches of the given $t$. On trees with this bound take all formal merges with actual witnesses as $F$, finite by the multiplicity bounds. Root duplications preserve the bound, so the substitution argument of \S4 still gives $u\in\cl{L_s(F)}$ for every $s$ generated at $u$ on these trees. In particular $L_t(F)\ne\varnothing$.
+-
+-Fix a merge in $F$ with premise $p$, middle $m$ and witness $h$. Its comparisons $q$ are generated at their representatives $z$ as in \S4. At level one every root branch of $q$ comes from $m$, so has size at most $b$. Thus $h\in\cl{L_p(F)}$ and $z\in\cl{L_q(F)}$ give inseparability for either oracle. At higher levels use $q\preceq s$ for a generated $s$ with root branches of size at most $b$, for which $L_s(F)\ne\varnothing$. Thus every merge in $F$ passes on $F$.
++If no $b$ sufficed, take generated labellings escaping successive bounds and extract convergent sources. The sequence argument, now for all levels, gives a single generated replacement infinitely often, a contradiction. For a generated $t$ enlarge $b$ to include its root branches. The finite set $F$ of \S4 for this bound satisfies $L_t(F)\ne\varnothing$ and every merge in $F$ passes on $F$.
+ 
+ \st{The decision procedure}
+-For each reduced labelling $t$ as in \S2 use the enlarged dependencies above. For $n=1,2,\ldots$ take as $E_0$ all merges within $n$ steps of the query. Reject $t$ if $L_t(E_{n-1})=\varnothing$. Otherwise continue the deletions to stabilization. Accept if the query survives, else increase $n$.
++Fix a reduced labelling $t$ as in \S2. For $n=1,2,\ldots$ take as $E_0$ all merges within $n$ dependency steps of the query. Reject $t$ if $L_t(E_{n-1})=\varnothing$. Otherwise continue the deletions to stabilization. Accept if the query survives, else increase $n$.
+ 
+ Acceptance or an infinite search gives survival through arbitrarily many rounds, hence realizability. Conversely, a realizable $t$ is generated and survives every finite test. Every dependency of a reachable merge is reachable. Once $E_0$ contains all members of $F$ reachable from the query, they and the query survive to stabilization by monotonicity. Recover the projected labellings as in \S5. This proves the theorem uniformly in $k$ with either oracle.\hfill$\square$
+ 

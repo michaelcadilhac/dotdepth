@@ -1,0 +1,152 @@
+--- a/clean-13/paperman-xii.tex
++++ b/clean-13/paperman-xii.tex
+@@ -134,9 +134,9 @@
+ For one ordinary $k$-edge, the union of the right-hand side over $u$ already gives the half-level pairs of \S1. On reduced trees, attainment generates every realizable labelling by appending branches bottom-up at the given parent words. Taking branches apart gives the converse.
+ 
+ \sect{3. Proof of attainment}
+-Fix an $i$-branch $S$ and a tree $U$ with no root branch of this type. We append all copies of $S$ together, allowing repetitions among their labels. Put $R(v)=D_S(\uparrow_i v)$ and $D_n(v)=D_{U+nS}(v)$. We want
++Fix an $i$-branch $S$ and a tree $U$ with no root branch of this type. We append all copies of $S$ together, allowing repetitions among their labels. We want
+ \[
+- D_n(u)=D_U(u)\times R(u)^n\qquad(0\le n\le N).
++ D_{U+nS}(u)=D_U(u)\times D_S(\uparrow_i u)^n\qquad(0\le n\le N).
+ \]
+ Here $X^n$ is a Cartesian power and $XY$ a setwise product. In mixed products a labelling stands for its singleton. For $T=U+rS$ with $r<N$ use the equality at $r$ and $r+1$. Other types may be at their bounds.
+ 
+@@ -159,85 +159,82 @@
+ \st{Merging at an idempotent}
+ At $h^2=h$ we may merge any $p\in D_{T^+}(h)$. Splitting $h=hh$ gives arbitrarily long factorizations there. Take two equal nonempty prefix products before the end and power the intervening block to obtain $p=LfV$ with $L,f,V\in D_{T^+}(h)$ and $f^2=f$. For flanks $a,b$ merge $f$ around $V_a m L_b\in D_S(\uparrow_i h)$. Multiply by $L$ without $b$ on the left and $V$ without $a$ on the right. This gives $L_af_a(V_a m L_b)f_bV_b=p_a m p_b$ and restores every other entry.
+ 
+-\st{Bounding the number of copies}
+-In factorizations of subsets of $K_S$ we take all factors nonempty. To obtain $n$ labels in $FBF$ by merging around middles in $B$, we may need $2n$ flanks in $F$ simultaneously. If $FBF\subseteq F$, we can ask for the $n$ labels directly in $F$. Otherwise every factorization $F=XZY$ gives
+-\[
+- F\cup FBF=X(Z\cup ZYBXZ)Y,\qquad Z\subsetneq Z\cup ZYBXZ,
+-\]
+-since the product contains a label outside $F$.
+-
+-Going back from $F\cup FBF$ to $F$, we lose at least one element of the middle factor and can double the number of copies. We prove $D_n(u)=D_U(u)\times R(u)^n$ for every $n\ge1$ such that
+-\[
+- n2^{|Z|}\le C\qquad\text{for every factorization }R(u)=XZY.
+-\]
+-This includes $1\le n\le N$ since $|Z|\le N$. Taking $R(u)=\{1\}R(u)\{1\}$ gives $2n\le C$ since $R(u)$ contains the diagonal. Deletion and the condition on each root branch give the inclusion from left to right.
++To merge $n$ pairs we need all $2n$ flanks in one premise at an idempotent. We shall take them from the same set of labels at a single factor and transfer the whole tuple to the idempotent.
+ 
+-\st{Attainment modulo a finite morphism}
+-Induct simultaneously for all $U,u$ on $C-n$ plus the unused multiplicities of the types present at the root of $U$. Fix $n,u$ satisfying the bound above. Labels may appear at a limit. For every $z$ there is an $\eta_\ell$ such that for all $w$ in the $\eta_\ell$-class of $z$,
+-\begin{equation}\label{transfer}
+- R(w)\subseteq R(z),\qquad D_n(w)\subseteq D_n(z).
+-\end{equation}
+-Otherwise by finiteness one excluded label persists along a sequence tending to $z$. Fix such an $\alpha=\eta_\ell$ at $u$ and put $R_\alpha(v)=\bigcup_{\alpha(w)=\alpha(v)}R(w)$.
++\st{Finite transfer}
++Let $H$ be a profinite monoid whose elements are distinguished by a countable family of continuous morphisms into finite monoids. Write $\lambda_j$ for the product of the first $j$. Let $E$ map $H$ to subsets of a finite set, with memberships closed under limits. For each $x\in H$ and all sufficiently large $j$, $E(y)\subseteq E(x)$ throughout the $\lambda_j$-class of $x$. Otherwise one excluded element persists along a sequence tending to $x$.
+ 
+-To allow the union $F\cup FBF$ above, consider all products between $R(v)$ and $R_\alpha(v)$. Call $(v,s)$ with $s\in D_U(v)$ good if the condition
+-\begin{equation}\label{middle}
+- n2^{|Z|}\le C\qquad\text{whenever }R(v)\subseteq XZY\subseteq R_\alpha(v)
+-\end{equation}
+-implies that for each $\mathbf m\in R(v)^n$ there is a $w$ with $\alpha(w)=\alpha(v)$ and $(s,\mathbf m)\in D_n(w)$. Goodness at $(u,s)$ suffices since $R_\alpha(u)=R(u)$ and the whole tuple transfers to $u$ by \eqref{transfer}.
+-
+-\st{Products and generators}
+-Condition \eqref{middle} at $vw$ implies it at $v$. Indeed for $R(v)\subseteq XZY\subseteq R_\alpha(v)$ we have
++Every continuous morphism $\alpha$ from $H$ into a finite monoid has a finite continuous refinement $\beta$ such that for each idempotent $e\in\beta(H)$ some $h=h^2$ satisfies
+ \[
+- R(vw)=R(v)R(w)\subseteq XZ(YR(w))\subseteq R_\alpha(v)R(w)\subseteq R_\alpha(vw).
++ \alpha(y)=\alpha(h),\qquad E(y)\subseteq E(h)\qquad\text{whenever }\beta(y)=e.
+ \]
+-Likewise on the left. Thus good pairs multiply, also around a diagonal letter. Split each requested label at the cut $vcw$, $c\in A\cup\{\eps\}$, and multiply the two joint witnesses around $c$.
+-
+-At $\eps$ take $2n$ unit flanks and merge each pair around its requested middle in $R(\eps)$. Letters follow by taking $v=w=\eps$. For a merge into $U$ at $v$ satisfying \eqref{middle}, every exact factorization of $R(v)$ meets the bound. The premise has one more copy of an old type. Induction appends the $n$ labels to this premise at $v$ itself. Repeat the merge with the possibly nonidempotent premise.
+-
+-For limits of products of generators we need the same $F$ on both sides in $FBF$.
++Try $\beta=(\alpha,\lambda_j)$ for successive $j$. If each fails, choose $y_j$ in a class witnessing failure and extract a limit $h$ as in \S1. Every $\lambda_m(h)$ is idempotent, whence $h^2=h$. Eventually on this subsequence the whole class agrees with $h$ under $\alpha$ and a fixed $\lambda_m$ as above, a contradiction.
+ 
+ \st{Profinite factorization theorem}
+-Let $H$ be a profinite monoid whose elements are distinguished by a countable family of continuous morphisms into finite monoids. Let $G\subseteq H$ be closed under limits, contain the identity and generate $H$ under products and limits. For a finite family $\mathcal F$ of subsets of $H$ closed under limits, put $\mathcal F(x)=\{F\in\mathcal F:x\in F\}$ and write $x\le_{\mathcal F}y$ if $\mathcal F(x)\subseteq\mathcal F(y)$.
++Let $G\subseteq H$ be closed under limits, contain the identity and generate $H$ under products and limits. Fix a continuous morphism $\beta$ from $H$ into a finite monoid. Let $R$ map $H$ to nonempty subsets of a finite monoid $K$, with $R(xy)=R(x)R(y)$ and memberships closed under limits.
+ 
+-There is a bounded function $\delta\colon H\to\mathbb N$, called \emph{decomposition depth}, with $\delta(x)=0$ iff $x\in G$. For $\delta(x)>0$ there are $a,b$ of strictly smaller depth such that either $x=ab$ or $x=awb$ for some $w\in H$ with $a,b$ comparable under $\le_{\mathcal F}$ and $a,w,b\le_{\mathcal F}h$ for some idempotent $h\in H$.
+-
+-In addition, if $\le_{\mathcal F}$ is compatible with multiplication, then in the second case, writing $d$ for the larger of $a,b$ (either in case of a tie), we have
++There is a bounded function $\delta\colon H\to\mathbb N$, called \emph{decomposition depth}, with $\delta(v)=0$ iff $v\in G$. For $\delta(v)>0$ there are $a,b$ of strictly smaller depth such that either $v=ab$ or $v=azb$ for some $z\in H$ with
+ \[
+- \boxed{x\le_{\mathcal F}dhd\le_{\mathcal F}h.}
++ \beta(a)=\beta(z)=\beta(b)\text{ idempotent},\qquad R(v)\subseteq R(dzd)\quad\text{for some }d\in\{a,b\}.
+ \]
+ 
+ \st{Proof}
+-Write $\lambda_m$ for the product of the first $m$ morphisms. Call $x,y$ equivalent if $\mathcal F(x)=\mathcal F(y)$. As in \eqref{transfer}, each $x$ is greatest in its $\lambda_m$-class for all large $m$ since the finitely many sets missing $x$ are closed under limits.
+-
+-Choose $\beta=\lambda_m$ such that the preimage of each idempotent has an idempotent upper bound. Otherwise for each $m$ pick an element of a preimage without such a bound. Extract a limit $h$ as in \S1. Each $\lambda_j(h)$ is idempotent, whence $h^2=h$. Eventually these preimages lie in a fixed $\lambda_j$-class where $h$ is greatest, a contradiction.
++Start with $G$ at depth zero. In either decomposition count one plus the greater depth of $a,b$, ignoring $z$. Approximate $v$ by products of generators matching $\lambda_j(v)$ for successive $j$. Apply Simon's factorization forest theorem for $\beta$. By induction on the height bound, limits of such products have bounded depth. Fix the root kind on a subsequence. Leaves use closure of $G$, binary roots simultaneous limits.
+ 
+-Start with $G$ at depth zero. In either decomposition count one plus the greater depth of $a,b$, ignoring $w$. Approximate $x$ by products of generators matching $\lambda_m(x)$ for successive $m$. Apply Simon's factorization forest theorem for $\beta$. By induction on the height bound, limits of such products have bounded depth. Fix the root kind on a subsequence. Leaves use closure of $G$, binary roots simultaneous limits.
++Otherwise fix the common idempotent $\beta$-image and let the first child tend to $a$ on a subsequence. Cut after the last child lying in some $\lambda_j$-class whose greatest $R$-value under inclusion is $R(a)$ ($j$ may depend on the child). Eventually the first child qualifies by finite transfer. Let the last qualifying child tend to $b$ on a further subsequence. Eventually it also lies in a fixed class with greatest value $R(b)$. The two classes are nested, so $R(a)$ and $R(b)$ are comparable.
+ 
+-Otherwise fix the common idempotent $\beta$-image and let the first child tend to $a$ on a subsequence. Cut after the last child belonging to some $\lambda_j$-class with a greatest element equivalent to $a$ ($j$ may depend on the child). Eventually the first child qualifies. Let the last qualifying child tend to $b$ on a further subsequence. Eventually it also lies in a fixed class where $b$ is greatest. The classes are nested, so their greatest elements are comparable, hence also $a,b$.
++If infinitely many suffixes are empty, keep these and stop. Otherwise repeat on the suffixes. No later piece can have first children tending to $a'$ with $R(a')=R(a)$, since they would eventually have qualified here. Thus there is at most one piece per $R$-value.
+ 
+-If infinitely many suffixes are empty, keep these and stop. Otherwise repeat on the suffix. No later piece can have first children tending to a limit equivalent to $a$, since they would eventually have qualified here. Thus there is at most one piece per equivalence class.
++On a subsequence fix which pieces have one, two or more than two children. One or two need only induction and binary products. Take simultaneous limits $z$ of the nonempty interiors of the longer pieces. In each such piece $a,z,b$ have the common idempotent $\beta$-image. Taking $d$ with the larger $R$-value gives $R(azb)\subseteq R(dzd)$. Apply induction to the ends and join the pieces by binary products. Simon's uniform height bound thus bounds the least depths.\hfill$\square$
+ 
+-On a subsequence fix which pieces have one, two or more than two children. One or two need only induction and binary products. Take simultaneous limits of nonempty interiors. In each longer piece $a,w,b$ lie in the common idempotent preimage. Use its upper bound $h$ and induction on the ends.
++\st{Simultaneous generation}
++Keep $H,G,K,R$ and fix an integer $C\ge1$. For $1\le n\le C$ let $Q_n(x)\subseteq R(x)^n$ with memberships closed under limits and $Q_n(x)Q_n(y)\subseteq Q_n(xy)$. At $h=h^2$ assume that replacing two consecutive entries $a,b$ of any tuple in $Q_{n+1}(h)$ by $amb$, for any $m\in R(h)$, gives a tuple in $Q_n(h)$ whenever $1\le n<C$.
+ 
+-Join the pieces by binary products. Simon's uniform height bound now bounds the least depths. The additional inequalities follow from compatibility and $h^3=h$.\hfill$\square$
++The following assertion passes from $G$ to $H$. For $1\le n\le C$,
++\begin{equation}\label{middle}
++ Q_n(x)=R(x)^n\quad\text{if}\quad n2^{|Z|}\le C\quad\text{for every factorization }R(x)=XZY
++\end{equation}
++into nonempty subsets of $K$.
+ 
+-{\interlinepenalty=10000
+-\st{Goodness by induction on decomposition depth}
+-For a compatible preorder $\le$ of finite index on $H$ whose principal upper sets are closed under limits, take these sets as $\mathcal F$. Then $\le_{\mathcal F}$ is $\le$. By induction on depth a downward closed submonoid containing $G$ is all of $H$ if it contains $dhd$ whenever it contains $d$ and $d\le h=h^2$.\par}
++To obtain $n$ entries in $FBF$ by merging around middles in $B$, we may need $2n$ flanks in $F$. If $FBF\nsubseteq F$, every factorization $F=XZY$ gives
++\[
++ F\cup FBF=X(Z\cup ZYBXZ)Y,\qquad Z\subsetneq Z\cup ZYBXZ,
++\]
++since the product contains an element outside $F$.
+ 
+-Take $H=\{(v,s):s\in D_U(v)\}$ with the generators above and morphisms $(v,s)\mapsto(\eta_m(v),s)$. Compare pairs by equality of $(\alpha(v),s)$ and inclusion from left to right of $R(v)$ and $D_{2n}(v)$. This preorder has finite index and its principal upper sets are closed under limits. Splitting at $\eps$ gives compatibility. Goodness passes downwards since \eqref{middle} passes upwards, the requested tuples range over a smaller set below and the conclusion for each depends only on $(\alpha(v),s)$.
++\st{Proof}
++Descend on $n$. Fix $x$ satisfying the bound, so $2n\le C$ by $R(x)=\{1\}R(x)\{1\}$. By finite transfer choose a coordinate $\alpha$ such that
++\[
++ \alpha(y)=\alpha(x)\quad\Longrightarrow\quad R(y)\subseteq R(x)\quad\text{and}\quad Q_n(y)\subseteq Q_n(x).
++\]
++Take the refinement $\beta$ for $R,Q_{2n}$ together, using disjoint unions in both applications of finite transfer. Apply the factorization theorem for $\beta$.
+ 
+-Let $d$ be good and $d\le h=h^2$. Then $d,h,dhd$ have the same idempotent image under $(v,s)\mapsto(\alpha(v),s)$. Write $s$ for their common labelling and $d,h$ also for their word components. Assume \eqref{middle} at $dhd$ and put $F=R(d)$, $B=R(h)$. If $R(dhd)=FBF\subseteq F$, use goodness at $d$ since \eqref{middle} holds at each factor.
++For every factor $v$ of $x$ and every $\mathbf m\in R(v)^n$ we seek $w$ with $\alpha(w)=\alpha(v)$ and $\mathbf m\in Q_n(w)$. This suffices at $x$. Induct on decomposition depth. The bound passes to factors by multiplicativity of $R$, giving the generator case. At a binary product split each entry and multiply the two joint witnesses.
+ 
+-Otherwise $R(dhd)\subseteq F\cup FBF\subseteq R_\alpha(dhd)$. For every $F=XZY$ the strict enlargement of $Z$ above gives
++Otherwise write $v=azb$ and take $d$ as in the theorem. Let $h=h^2$ be given by finite transfer for the common idempotent $\beta$-image. Put $F=R(d)$ and $B=R(h)$. Then $F,R(z)\subseteq B$ and
+ \[
+- (2n)2^{|Z|}\le n2^{|Z\cup ZYBXZ|}\le C
++ \alpha(v)=\alpha(d)=\alpha(h),\qquad R(v)\subseteq R(dzd)\subseteq FBF\subseteq B,\qquad Q_{2n}(d)\subseteq Q_{2n}(h).
+ \]
+-by \eqref{middle}. Write each requested label as $a_jb_ja'_j$ with $a_j,a'_j\in F$ and $b_j\in B$. The outer induction at $d$ and the comparison $d\le h$ give
++If $FBF\subseteq F$, use depth induction at the factor $d$. Otherwise write $x=\ell vr$. Since $\alpha(\ell hr)=\alpha(x)$,
+ \[
+- (s,a_1,a'_1,\ldots,a_n,a'_n)\in D_{2n}(d)\subseteq D_{2n}(h).
++ R(x)\subseteq R(\ell)(F\cup FBF)R(r)\subseteq R(\ell hr)\subseteq R(x).
+ \]
+-At $h$ merge each pair around its own $b_j$, using arbitrary premises at each step. This proves goodness at $dhd$, hence at every pair.\hfill$\square$
++Thus every $F=XZY$ gives a factorization of $R(x)$ with middle factor $Z\cup ZYBXZ$. Hence
++\[
++ (2n)2^{|Z|}\le n2^{|Z\cup ZYBXZ|}\le C.
++\]
++Descending induction gives $F^{2n}=Q_{2n}(d)\subseteq Q_{2n}(h)$. Merge consecutive pairs there around their respective middles in $B$, giving $(FBF)^n\subseteq Q_n(h)$. Take $w=h$.\hfill$\square$
++
++\st{Application to trees}
++Take $H=\{(v,s):s\in D_U(v)\}$ with the generators above and coordinates $(v,s)\mapsto(\eta_j(v),s)$. Put $K=K_S$, $C=N2^N$ and
++\[
++ R(v,s)=D_S(\uparrow_i v),\qquad Q_n(v,s)=\{\mathbf m:(s,\mathbf m)\in D_{U+nS}(v)\}.
++\]
++Splitting at $\eps$ gives multiplicativity of $R$. For $(s,\mathbf m)\in D_{U+nS}(v)$, deletion gives $s\in D_U(v)$ and the condition on each root branch gives $\mathbf m\in R(v,s)^n$. Products, limits and merging at an idempotent give the remaining hypotheses.
++
++Prove \eqref{middle} for all $n$ by induction on the sum of the unused multiplicities of the types present at the root of $U$. By simultaneous generation it suffices to check the generators. At the unit merge $2n$ unit flanks around the requested entries. For a letter $c$ split each entry at $\eps c\eps$ and multiply the two witnesses at the unit around the diagonal of $c$.
++
++For a merge into $U$ the premise has one more copy of an old type. The word $v$ is unchanged, hence so are the permitted set $D_S(\uparrow_i v)$ and the bound in \eqref{middle}. By induction append the $n$ entries to the premise at $v$ and repeat the merge, now with a possibly nonidempotent premise. This proves \eqref{middle}, which includes $1\le n\le N$ since $|Z|\le N$.\hfill$\square$
+ 
+ \sect{4. Finite tests and soundness under tree maps}
+ Each labelling specifies its tree. A formal level-$j$ merge keeps the flank positions, $p^2=p$ and $m$, dropping the requirement that some $h^2=h$ satisfy $p\in D_{T^+}(h)$ and $m\in D_S(\uparrow_j h)$. Given a set $E$ of formal merges, add to $A$ one symbol per merge in $E$ with output tree $T$. Map letters to diagonals and merge symbols to outputs. Since merging preserves the source, substitute $L_p(E)$ for each merge symbol with premise $p$ in the preimage of $t\in K_T$. This gives $L_t(E)$, regular by induction on unused root multiplicities.

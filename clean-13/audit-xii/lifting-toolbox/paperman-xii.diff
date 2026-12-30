@@ -1,0 +1,96 @@
+--- a/clean-13/paperman-xii.tex
++++ b/clean-13/paperman-xii.tex
+@@ -87,8 +87,6 @@
+ For a marked product over $\mathcal L$ with $s$ marks containing $h$ in its closure, factor $w_n^{s+3}$ accordingly for words $w_n\to h$ and large $n$. Fix an unmarked interior copy on a subsequence and take limits, splitting the containing factor at both ends of that copy. Replace $h$ there by $y$ using $h\leL y$. This gives $hyh=y$.
+ \end{proof}
+ 
+-For $h^2=h$ and $j>1$, the comparisons $h\le_j u$, $h\le_j v$, $z\le_{j-1}h$ thus give $h\le_j hzh\le_j uzv$. We need the same $h$ in all three comparisons, even when several idempotents have the same image under $\mu$.
+-
+ \begin{lemma}[Cut lifting]\label{lem:cut}
+ Let $x,y,z\in\profwords$, $c\in A\cup\{\eps\}$ and $i\ge1$. If $xcy\le_i z$, then $z=x'cy'$ for some $x\le_i x'$, $y\le_i y'$ with $[z]_i=[x']_i\,c\,[y']_i$ as sets of profinite words.
+ \end{lemma}
+@@ -123,6 +121,26 @@
+ Fix their number and kinds on a subsequence and take limits of singletons, ends and interior products together. Some limiting block lies in $F$. A singleton suffices. Otherwise it is $pzq$ with $p,q$ in the same part and $z\in\cl{X^+}$. As $j$ grows take limits of $p,z,q$ and both contexts together. The ends coincide, giving $pzp\in F$.
+ \end{proof}
+ 
++In \S\ref{sec:attach} we ask how an inclusion preserved by products could fail at a limit.
++
++\begin{corollary}[Factors with a common idempotent limit]\label{cor:repeated}
++Let $N$ be a finite monoid, $G\subseteq\profwords\times N$ a closed set containing the identity and $K$ a finite semigroup. Let $R,Q\colon\profwords\times N\to\mathcal P(K)$ have closed graphs, allowing empty values, with $R(vw)\subseteq R(v)R(w)$ and $Q(v)Q(w)\subseteq Q(vw)$. Suppose $x\in\cl{G^*}$ satisfies $R(x)\nsubseteq Q(x)$ but $R(g)\subseteq Q(g)$ whenever $g\in G$ is a factor of $x$. Then $x$ has factors $p_jz_jp_j$ with $p_j,z_j\in\cl{G^*}$ and
++\[
++ p_j,z_j\longrightarrow h=h^2,\qquad R(p_jz_jp_j)\nsubseteq R(p_j)\cup Q(h).
++\]
++\end{corollary}
++\begin{proof}
++For $j\ge1$ use the first $j$ word coordinates $\alpha_1,\ldots,\alpha_j$ and the $N$-component to define
++\[
++ \beta_j(u,s)=(\alpha_1(u),\ldots,\alpha_j(u),s),\qquad Q_j(v)=\bigcup_{\beta_j(w)=\beta_j(v)}Q(w).
++\]
++Fix $m$ with $Q_m(x)=Q(x)$. Otherwise some $a\notin Q(x)$ recurs in $Q(w)$ along $w\to x$, contradicting closedness. Then $F=\{v:R(v)\nsubseteq Q_m(v)\}$ contains $x$ and is closed by fixing a witness on a subsequence. Multiplying witnesses gives $Q_m(v)Q_m(w)\subseteq Q_m(vw)$, so the complement of $F$ is closed under products.
++
++For each $j\ge m$ prove by induction on depth for $\beta_j$ that every factor $y\in F\cap\cl{G^*}$ of $x$ has a factor $pzp\in F$ with $p,z\in\cl{G^*}$, $p\notin F$ and $\beta_j(p)=\beta_j(z)=e=e^2$. Leaves are excluded and a binary product has a child in $F\cap\cl{G^*}$. In the ternary case let $X$ consist of all $v\in\cl{G^*}$ with $d(v)<d(y)$ and $\beta_j(v)=\beta_j(y)$. By Theorem~\ref{thm:forest} both ends lie in $X$ and the middle in $\cl{X^+}$, so $y\in\cl{X^+}$. Every nonempty factorization of $y$ has an entry in $F$. Lemma~\ref{lem:ends} gives $p$ or $pzp$ in $F$ with $p\in X$, $z\in\cl{X^+}\subseteq\cl{G^*}$. If $p\in F$ apply induction since $d(p)<d(y)$. Otherwise $pzp$ suffices.
++
++Apply this to $x$ and take simultaneous limits of $p_j,z_j$ on a subsequence. In each coordinate the two images eventually coincide and are idempotent, so $p_j,z_j\to h=h^2$. Eventually $Q_m(p_jz_jp_j)=Q_m(p_j)=Q_m(h)$ contains both $R(p_j)$ and $Q(h)$. Discard the initial terms.
++\end{proof}
++
+ \sect{Comparison trees}\label{sec:trees}
+ \begin{definition}\label{def:trees}
+ For $k\ge1$, a \emph{comparison tree} $T$ is a finite rooted tree with vertex levels in $\{0,\ldots,k\}$, positive off the root. Fix an order on the children of each vertex. Each edge is ordinary or bidirected. A tree with only ordinary edges is \emph{ordinary}. An edge from $a$ to a child $b$ at level $i$ is an $i$-edge. Thus a detached subtree keeps its attachment level at its root. A \emph{realization} $\xi\colon V(T)\to\profwords$ satisfies $\xi(a)\le_i\xi(b)$ for ordinary edges and $\xi(a)\equiv_i\xi(b)$ for bidirected ones.
+@@ -158,7 +176,11 @@
+ 
+ \sect{Generation of projected realizations}\label{sec:generation}
+ \subsection{Projection generation}
+-A merge uses two copies to produce one. For the proof in \S\ref{sec:attach} we allow multiplicity at most $C=|K_S|2^{|K_S|}$ for each $S$ at each vertex, including in premises.
++To merge two copies of $S$ into one we keep track of the idempotent profinite word $h$ at their common parent. Suppose the two ordinary $i$-edges give $h\le_i u$ and $h\le_i v$. For the root $z$ of the middle copy of $S$, the generation rule requires $h\le_i z$, so $h\le_i uzv$ by multiplication. We need the same $h$ in all three comparisons, and $\mu(h)$ need not determine it.
++
++For $i>1$ the weaker comparison $z\le_{i-1}h$ suffices for the new edge, since Lemma~\ref{lem:lift} gives $h\le_i hzh\le_i uzv$. We shall use the general form of this lemma to recover a realization in \S\ref{sec:recovery}.
++
++For the proof in \S\ref{sec:attach} we allow multiplicity at most $C=|K_S|2^{|K_S|}$ for each $S$ at each vertex, including in premises.
+ 
+ \begin{definition}[Generation]\label{def:generation}
+ For all normalized trees within these bounds define $D_T\colon\profwords\to\mathcal P(K_T)$ simultaneously. We say that $m\in K_S$ is \emph{generated at $u$} if $m\in D_S(u)$ and \emph{generated} if this holds for some $u$. For $S$ rooted at level $i\ge1$ put $D_S(\uparrow_i u)=\bigcup_{u\le_i v}D_S(v)$. We say that $m$ is \emph{generated above $u$} if $m\in D_S(\uparrow_i u)$.
+@@ -267,26 +289,8 @@
+ \end{proof}
+ 
+ \sect{Admissibility of the attachment rule}\label{sec:attach}
+-\begin{corollary}[Factors with a common idempotent limit]\label{cor:repeated}
+-Let $N$ be a finite monoid, $G\subseteq\profwords\times N$ a closed set containing the identity and $K$ a finite semigroup. Let $R,Q\colon\profwords\times N\to\mathcal P(K)$ have closed graphs, allowing empty values, with $R(vw)\subseteq R(v)R(w)$ and $Q(v)Q(w)\subseteq Q(vw)$. Suppose $x\in\cl{G^*}$ satisfies $R(x)\nsubseteq Q(x)$ but $R(g)\subseteq Q(g)$ whenever $g\in G$ is a factor of $x$. Then $x$ has factors $p_jz_jp_j$ with $p_j,z_j\in\cl{G^*}$ and
+-\[
+- p_j,z_j\longrightarrow h=h^2,\qquad R(p_jz_jp_j)\nsubseteq R(p_j)\cup Q(h).
+-\]
+-\end{corollary}
+-\begin{proof}
+-For $j\ge1$ use the first $j$ word coordinates $\alpha_1,\ldots,\alpha_j$ and the $N$-component to define
+-\[
+- \beta_j(u,s)=(\alpha_1(u),\ldots,\alpha_j(u),s),\qquad Q_j(v)=\bigcup_{\beta_j(w)=\beta_j(v)}Q(w).
+-\]
+-Fix $m$ with $Q_m(x)=Q(x)$. Otherwise some $a\notin Q(x)$ recurs in $Q(w)$ along $w\to x$, contradicting closedness. Then $F=\{v:R(v)\nsubseteq Q_m(v)\}$ contains $x$ and is closed by fixing a witness on a subsequence. Multiplying witnesses gives $Q_m(v)Q_m(w)\subseteq Q_m(vw)$, so the complement of $F$ is closed under products.
+-
+-For each $j\ge m$ prove by induction on depth for $\beta_j$ that every factor $y\in F\cap\cl{G^*}$ of $x$ has a factor $pzp\in F$ with $p,z\in\cl{G^*}$, $p\notin F$ and $\beta_j(p)=\beta_j(z)=e=e^2$. Leaves are excluded and a binary product has a child in $F\cap\cl{G^*}$. In the ternary case let $X$ consist of all $v\in\cl{G^*}$ with $d(v)<d(y)$ and $\beta_j(v)=\beta_j(y)$. By Theorem~\ref{thm:forest} both ends lie in $X$ and the middle in $\cl{X^+}$, so $y\in\cl{X^+}$. Every nonempty factorization of $y$ has an entry in $F$. Lemma~\ref{lem:ends} gives $p$ or $pzp$ in $F$ with $p\in X$, $z\in\cl{X^+}\subseteq\cl{G^*}$. If $p\in F$ apply induction since $d(p)<d(y)$. Otherwise $pzp$ suffices.
+-
+-Apply this to $x$ and take simultaneous limits of $p_j,z_j$ on a subsequence. In each coordinate the two images eventually coincide and are idempotent, so $p_j,z_j\to h=h^2$. Eventually $Q_m(p_jz_jp_j)=Q_m(p_j)=Q_m(h)$ contains both $R(p_j)$ and $Q(h)$. Discard the initial terms.
+-\end{proof}
+-
+ \begin{samepage}
+-To bound duplications we use \emph{setwise factors} $Z$ of a subset $F$ of a monoid $M$, i.e., $F=XZY$ in $\mathcal P(M)$.
++To bound the number of copies needed for attachment we use \emph{setwise factors} $Z$ of a subset $F$ of a monoid $M$, i.e., $F=XZY$ in $\mathcal P(M)$.
+ \begin{lemma}[Growth under insertion]\label{lem:growth}
+ Let $P,F,B,Q\subseteq M$. If $PFQ\subseteq PFBFQ$ and $FBF\nsubseteq F$, each setwise factor of $F$ is properly contained in a setwise factor of $PFBFQ$.
+ \end{lemma}
+@@ -329,7 +333,7 @@
+  D_S(\uparrow_i(\ell pr))\subseteq D_S(\uparrow_i u),\quad
+  D_S(\uparrow_i z)\subseteq D_S(\uparrow_i h),\quad D_{U+2nS}(p)\subseteq D_{U+2nS}(h).
+ \]
+-Take $b\in R(pzp,s)\setminus(R(p,s)\cup Q(h,s))$ and split its entries over $p,z,p$. If $2n$ copies attach at $p$, the flanks occur jointly with $s$ there, hence at $h$. Merge them in pairs around the middles at $h$ by Lemma~\ref{lem:merge}. This puts $b$ in $Q(h,s)$, a contradiction. Some entry of $b$ lies outside $D_S(\uparrow_i p)$. Apply Lemma~\ref{lem:growth} to the images of $\ell,p,z,r$ under $v\mapsto D_S(\uparrow_i v)$, using the product equality from Lemma~\ref{lem:split}.
++Take $b\in R(pzp,s)\setminus(R(p,s)\cup Q(h,s))$. We use $b\notin Q(h,s)$ to rule out attachment of $2n$ copies at $p$ and $b\notin R(p,s)$ to obtain strict growth of the setwise factors. Split the entries of $b$ over $p,z,p$. If $2n$ copies attach at $p$, the flanks occur jointly with $s$ there, hence at $h$. Merge them in pairs around the middles at $h$ by Lemma~\ref{lem:merge}. This puts $b$ in $Q(h,s)$, a contradiction. Some entry of $b$ lies outside $D_S(\uparrow_i p)$. Apply Lemma~\ref{lem:growth} to the images of $\ell,p,z,r$ under $v\mapsto D_S(\uparrow_i v)$, using the product equality from Lemma~\ref{lem:split}.
+ \end{proof}
+ 
+ \begin{lemma}[Simultaneous attachment]\label{lem:simultaneous}
+@@ -726,7 +730,6 @@
+ At $i=0$ Lemma~\ref{lem:higher} applies to entire trees. Choose its condition and list at each $x\in\profwords$. Finitely many conditions suffice for all profinite words. Otherwise choose $y_n$ missing all chosen conditions of length at most $n$. A subsequential limit has its condition eventually satisfied along the subsequence. Take the union of the finitely many lists.
+ \end{proof}
+ 
+-\newpage
+ \subsection{Why some finite set of pairs suffices}
+ To use Corollary~\ref{cor:bound} on the comparisons, we need to know where they are generated.
+ 

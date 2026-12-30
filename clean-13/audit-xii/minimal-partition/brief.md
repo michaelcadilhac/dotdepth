@@ -1,0 +1,3 @@
+# Paperman XII · Minimal partition
+
+Apply the [expert-note brief](../README.md#brief) to the [simultaneous generation revision](../simultaneous-generation/README.md). Preserve the [baseline source](baseline/paperman-xii.tex) and [PDF](baseline/paperman-xii.pdf). Replace only the high-arity case of the profinite factorization proof in §3. Use the decreasing chain of unions over finite classes and a shortest partition into consecutive pieces with equal chains at their ends. Keep the theorem, the application and the typography. Verify the written argument and its dependencies, obtain a fresh student reading, regenerate the PDF and compare the result with the saved source.

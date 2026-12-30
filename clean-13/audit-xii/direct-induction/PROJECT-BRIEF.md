@@ -1,0 +1,9 @@
+# Paperman XII · Direct induction in §3
+
+The author approved the direct induction with the label formulation of Equal ends. This revision of the [expert note](../../paperman-xii.tex) changes the two passages labelled lem:ends and cor:repeated. Keep the statement of the corollary and all of its uses. Retain the distinction between the fixed coordinates that must agree and the finer projection chosen for one depth induction. Give the reason for treating the new labels before induction. At a ternary node mention why the entire factor lies in the closure of the products and why its finite image can be recovered from any nonempty product of the indicated factors.
+
+The [TeX before this change](baseline.tex) has SHA-256 starting 41aad033. Preserve it and the [corresponding PDF](baseline.pdf). The [earlier structured note](../modular/baseline.tex) supplies the separate historical comparison, as identified by the [integration record](../structured/README.md). Preserve all previous materials.
+
+Use the expert-note stage of TCS-writer at 32a693f, [project conventions](../../../AGENTS.md) and the [previous brief](../adopt-c/PROJECT-BRIEF.md) for voice and scope. The specialist knows algebraic language theory, finite semigroups, classical Simon, polynomial closure, separation and profinite arguments using sequences and finite coordinates. Keep the comparison and research history outside the manuscript.
+
+Carry forward the [scientific record](../adopt-c/science.md) and [inventory](../adopt-c/inventory.md) with the [scientific update](science.md) and [updated definitions and terminology](inventory.md). This is a proof change. No algorithm inputs, outputs, or computed bounds change. Use the previous independent comparison and check the actual manuscript with the scientist, proof auditor and a fresh student. Deliver the PDF, TeX, diff and side-by-side comparison.

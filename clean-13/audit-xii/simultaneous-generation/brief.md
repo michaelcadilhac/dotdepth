@@ -1,0 +1,7 @@
+# Paperman XII · Simultaneous generation
+
+Use the [expert-note brief](../README.md#brief) and the [exponential-bound revision](../exponential-bound/README.md). The [saved source](baseline/paperman-xii.tex) and [PDF](baseline/paperman-xii.pdf) have SHA-256 prefixes `58db5ac0` and `7b21d380`. Revise the proof in §3 of [Paperman XII](../../paperman-xii.tex). Preserve the comparison trees, the bound $N2^N$, both decision procedures, the specialist register and the typography.
+
+Separate finite transfer, the profinite version of Simon's theorem, simultaneous generation and the application to attainment. Transfer supplies the common idempotent with the required coarser image. The decomposition uses only a finite morphism and a multiplicative relation with memberships preserved under limits. In simultaneous generation keep the numerical condition explicit and work with actual factors of a fixed target. In the application explain why an old merge preserves the bound. Use the earlier comparison of proposals, then check the mathematics and consequential uses on the written revision. Request an independent student reading and proof audit. Rebuild the PDF and deliver a unified diff against the saved source.
+
+The student requested local reminders in the application and two subsequent passages. Outside §3 the final scope includes only the reminders about the base quotient in §4 and the higher branches in §6.

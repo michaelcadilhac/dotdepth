@@ -1,0 +1,21 @@
+# Paperman XII · Augmentation before reduction
+
+This [expert-note revision](PROJECT-BRIEF.md) continues the [working inventory](../ordinary-direct/inventory.md) and [updates](../lifting-toolbox/inventory.md) from [a0591b548b50](baseline/paperman-xii.tex). The [scientific addendum](science.md) gives the output identity and the justification of the two tests. The entries below supersede the previous order of reduction and augmentation.
+
+## Definitions and uses
+
+| Location | Object and scope | Use |
+| --- | --- | --- |
+| Definition 3.1, Theorems 3.2 and 7.1 | A realization $\xi$ assigns profinite words. Its projection under the given $\mu$ is $\mu\circ\xi$. An arbitrary map $t\in K_T$ need not be a projected realization. | The required set is on the original vertices under the given morphism, which need not be onto. The applications to edges and stars use this set, including the common root in covering. |
+| §6.1, Lemma 6.1 and its application | For the fixed base choose $\eta$ satisfying $(*)$ once. For varying bases the lemma computes one given base separation and the exact count of idempotent classes. If $\eta$ is supplied, either separation procedure suffices. | Compute the product image from the unit and letter images. The product satisfies $(*)$ by its second coordinate. For every realization $\xi$, both coordinates of $(\mu,\eta)\circ\xi$ use that same $\xi$. Forget the second coordinate after computing all projected realizations under the product. |
+| §6.1 after Lemma 6.1 | In the algorithms for ordinary and arbitrary trees $\mu\colon A^*\to M$ can be any morphism satisfying $(*)$. Every $K_S$ uses this $M$. For the product this means the product image and equality in both coordinates. | Reduced maps have at most $\lvert K_S\rvert$ copies, the bound for attachment. Targets, including unreduced premises, allow $\lvert K_S\rvert 2^{\lvert K_S\rvert}$ copies. In §6.6 idempotent insertion uses $(*)$ on a product and its rotation. The same calculation applies in §8.5. |
+| §6.1, Lemmas 3.3 and 3.5 | On the tree normalized once at root level zero, enumerate every full map into $M$. Reduce each map separately. The reduced restriction $t$ and its tree $T$ are the input to the decision procedure. | Keep the map before deletion on each success. Reverse copying recovers its prescribed values, including those at deleted original vertices. Restriction to the original vertices gives the output set under the working $\mu$. |
+| §7 and §§8.1, 8.4, 8.7 | In §7 test $L(t)\ne\varnothing$. In §8 use the same $\mu$ to reduce each traversal $t\circ f_n$ afresh to $t_n$. | A failed traversal rejects. Otherwise test the next $E$ and $t$ together. Reducedness supplies generation for a projected realization, so a sufficient $E$ eventually gives acceptance. Both proofs return to §6.1 for the full output. |
+
+## Source checks
+
+Revision 8908e7284488dc3d0161199b39457093799053380e2ed057c49c0f849e7be496 changes only §6.1 and lines 533, 558, 637 and 761. No symbol was added. The finite map term “lift” and the separate enumeration over maps with a specified first coordinate are gone. Lifting, cut lifting and the use of both in the proofs retain their meanings. The statements of Theorems 1.1, 3.2 and 7.1, Corollary 7.2 and both applications are unchanged. All 166 internal references have unique destinations among the same 68 labels.
+
+Revision 17e6d1933fb6d5c27cfab3c7b9aacccb19d8e1277d44a75f8cd87ec22c019ce1 distinguishes the supplied morphism from the computation in Lemma 6.1. It places the projection onto the first coordinate solely in the preliminary reduction. Relative to the [first revision](reading/paperman-xii.tex), the only change after §6.1 is the samepage environment around the heading and lead-in of §8.7 and the statement of Lemma 8.12. All 167 references have unique destinations among the same 68 labels.
+
+Revision efa5599551808429fca8ef716e7f5dd3b49fe28e07064616f348af79700b1ae5 replaces that wrapper with a page break before §8.7. In the [preceding PDF](wording/paperman-xii.pdf) the heading and lead-in fell at the bottom of page 14. Restoring the wrapper reproduces the [preceding source](wording/paperman-xii.tex) byte for byte. No wording or reference changed.

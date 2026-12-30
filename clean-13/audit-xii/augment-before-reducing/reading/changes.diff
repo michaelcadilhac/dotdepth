@@ -1,0 +1,80 @@
+--- a/clean-13/paperman-xii.tex
++++ b/clean-13/paperman-xii.tex
+@@ -349,32 +349,32 @@
+ 
+ \sect{Regular languages for the root}\label{sec:roots}
+ \subsection{Reduction to one projected realization}\label{sec:reduction}
+-Theorem~\ref{thm:trees} asks us to compute all projected realizations of a given comparison tree. It suffices to decide, given a morphism $\mu\colon A^*\to M$ into a finite monoid, a normalized tree $T$ rooted at level zero and a reduced $t\in K_T$, whether $t=\mu\circ\xi$ for some realization $\xi$ of $T$.
+-
+-Apply Lemma~\ref{lem:normal} once to the input tree to obtain a normalized tree rooted at level zero. For each map to $M$ on this tree, test its reduced restriction (Lemma~\ref{lem:reduce}). Return the set of successful full maps restricted to the original vertices.
+-
+-In applying Lemma~\ref{lem:lift} at level one we shall need agreement of $(\omega+1)$-powers on $\V$. To preserve it when inserting idempotents, we first augment the morphism so that for all $u,v\in\profwords$,
++Theorem~\ref{thm:trees} asks us to compute all projected realizations of a given comparison tree under $\mu\colon A^*\to M$. In applying Lemma~\ref{lem:lift} at level one we shall need agreement of $(\omega+1)$-powers on $\V$. To preserve it when inserting idempotents, we first augment $\mu$ so that for all $u,v\in\profwords$,
+ \begin{equation*}\tag{*}\label{eq:powers}
+  \mu(u)=\mu(v)\quad\Longrightarrow\quad
+  u^\omega\equiv_\V v^\omega.
+ \end{equation*}
+ 
+ \begin{lemma}[Augmentation]\label{lem:augmentation}
+-For the fixed base of Theorem~\ref{thm:sep} some finite morphism $\eta\colon A^*\to N$ satisfies \eqref{eq:powers}. So does $(\mu,\eta)$ for any such $\eta$. The finitely many maps from $V(T)$ into the product image with first coordinate $t$ are reduced. The answer is yes iff at least one is a projected realization under $(\mu,\eta)$.
++For the fixed base of Theorem~\ref{thm:sep} some finite morphism $\eta\colon A^*\to N$ satisfies \eqref{eq:powers}.
+ 
+ For varying bases either separation procedure suffices given such an $\eta$. With $\V$-separation and the exact number of $\equiv_\V$-classes of idempotent profinite words we can compute one.
+ \end{lemma}
+ \begin{proof}
+ For each pair of distinct $\equiv_\V$-classes of idempotent profinite words choose a language in $\V$ whose closure contains one class and misses the other. Fix $\eta$ to be the product of their syntactic morphisms (the trivial morphism if there are no pairs). Equal $\eta$-images give equal images of the $\omega$-powers, hence \eqref{eq:powers} holds for $\eta$.
+ 
+-Compute the image of $(\mu,\eta)$ by closing the unit and letter images under products. The second coordinate ensures \eqref{eq:powers}. Each map tested is reduced since distinct restrictions stay distinct. A realization $\xi$ with $\mu\circ\xi=t$ gives the map $(\mu,\eta)\circ\xi$, and conversely we forget the second coordinate.
+-
+ For the last assertion enumerate morphisms onto finite monoids with the given number of idempotents until all preimages of elements belong to $\V$, testing each by separation from its complement.
+ 
+ Such morphisms respect $\equiv_\V$ and map these classes onto the idempotents by powering preimages. Equal counts give injectivity, hence \eqref{eq:powers}. The distinguishing product of syntactic morphisms, taken onto its image, qualifies by the same surjection since its preimages are finite Boolean combinations of two-sided quotients of the chosen languages.
+ \end{proof}
+ 
+-Call each map in Lemma~\ref{lem:augmentation} with first coordinate $t$ a \emph{lift} of $t$. To test a lift write $\mu,M$ for the product morphism and its image. Use this $M$ in every $K_S$. The bound $|K_S|$ applies to reduced maps and to attachment. Our targets $T$, including premises, are normalized, rooted at zero and subject to the multiplicity bound $C=|K_S|2^{|K_S|}$ for each $S$. Size counts vertices.
++Fix $\eta$ as in Lemma~\ref{lem:augmentation}. Compute the image of $(\mu,\eta)$ by closing the unit and letter images under products. Since $(\mu,\eta)\circ\xi=(\mu\circ\xi,\eta\circ\xi)$ for every realization $\xi$, it suffices to compute all projected realizations under $(\mu,\eta)$ and forget the second coordinate.
++
++In both tests write $\mu\colon A^*\to M$ for the product morphism onto its image. Thus $\mu$ satisfies \eqref{eq:powers} by its second coordinate.
++
++Normalize the input tree once with root level zero by Lemma~\ref{lem:normal}. Enumerate all maps from the vertices of the normalized tree to $M$. Reduce each separately by Lemma~\ref{lem:reduce}, comparing both coordinates. For the reduced restriction $t\in K_T$ on the remaining tree $T$, decide whether $t=\mu\circ\xi$ for some realization $\xi$ of $T$. Keep the full map before deletion whenever this test succeeds. Restrict the maps kept to the original vertices and return the set of their first coordinates.
++
++With $K_S=M^{V(S)}$, the bound $|K_S|$ applies to reduced maps and to attachment. Our targets $T$, including premises, are normalized, rooted at zero and subject to the multiplicity bound $C=|K_S|2^{|K_S|}$ for each $S$. Size counts vertices.
+ 
+ \subsection{A regular language for an ordinary tree}
+ By Lemma~\ref{lem:sound} and Corollary~\ref{cor:complete}, for a reduced $t\in K_T$ the possible roots of realizations with projection $t$ are exactly the $u$ with $t\in D_T(u)$. To decide whether there is one we shall compute a regular language whose closure contains all these roots. We allow arbitrary $t$ in the computation since a merge can have an unreduced premise.
+@@ -530,7 +530,7 @@
+ Under the hypotheses of Theorem~\ref{thm:sep}, we can compute all projected realizations of a given ordinary comparison tree under a given morphism from $A^*$ into a finite monoid, uniformly in $k\ge1$.
+ \end{theorem}
+ \st{Decision procedure}
+-Normalize with root level zero by Lemma~\ref{lem:normal} and reduce each map by Lemma~\ref{lem:reduce}. For each lift $t\in K_T$ of the reduced map into the product image of Lemma~\ref{lem:augmentation}, compute $L(t)$ by \S\ref{sec:update}. Accept $t$ iff $L(t)\ne\varnothing$. Keep the full maps for which some lift succeeds. Return the set of their restrictions to the original vertices.
++For each reduced input $t\in K_T$ of \S\ref{sec:reduction}, compute $L(t)$ by \S\ref{sec:update}. Accept $t$ iff $L(t)\ne\varnothing$.
+ \begin{proof}
+ Normalization and reduction preserve ordinary trees. If $t$ is a projected realization, it is generated by Corollary~\ref{cor:complete}, so $L(t)\ne\varnothing$ by Theorem~\ref{thm:roots}(i). Conversely any word in $L(t)$ gives a realization with projection $t$ by Theorem~\ref{thm:roots}(ii). The reduction of \S\ref{sec:reduction} gives the required output.
+ \end{proof}
+@@ -555,7 +555,7 @@
+ \st{The $n$-th test}
+ Let $T$ be any target of \S\ref{sec:reduction} and $t\in K_T$. For $n\ge1$ form a normalized ordinary tree $U_n$ with the same level-zero root. Replace each nonroot block of level $i$, even a singleton, by an ordinary $i$-path listing its vertices in a fixed order $n+1$ times. The incoming edge enters at the beginning of the path. Attach each higher subtree at every occurrence of its parent and each subtree leaving the block by an ordinary $i$-edge once at the terminal vertex. Apply the construction recursively to the attached subtrees. Sending each occurrence to its vertex in $T$ gives a tree map $f_n\colon U_n\to T$ by mutual reachability within blocks.
+ 
+-Even for reduced $t$, identical labelled subtrees attached to different parents may become siblings at the end of a path. Reduce $t\circ f_n$ afresh by Lemma~\ref{lem:reduce}, using the already augmented morphism. For this reduced restriction $t_n$ test $L(t_n)\ne\varnothing$ by \S\ref{sec:update}, with no further augmentation.
++Even for reduced $t$, identical labelled subtrees attached to different parents may become siblings at the end of a path. Reduce $t\circ f_n$ afresh by Lemma~\ref{lem:reduce}, using the same $\mu$. For the reduced restriction $t_n$ test $L(t_n)\ne\varnothing$ by \S\ref{sec:update}.
+ 
+ \begin{lemma}[Traversals]\label{lem:traversals}
+ The map $t$ is a projected realization of $T$ iff it passes the $n$-th test for every $n\ge1$.
+@@ -634,7 +634,7 @@
+ At $j>1$ the comparison with the premise is already an edge of $q_b$. Independently, for the input $t$ require $P_E(s)\ne\varnothing$ for some $s$ with $t\preceq s$, using the same $E$ throughout. Both searches start at level zero and allow the identity.
+ 
+ \st{Decision procedure}
+-Normalize, reduce and take lifts as in \S\ref{sec:reduction}. For each lift $t$ proceed as follows for $n=1,2,\ldots$. Reject $t$ if the $n$-th test of \S\ref{sec:traversals} fails. Otherwise take the $n$-th set $E$ in the enumeration of \S\ref{sec:pairs}. Accept $t$ if $E$ and $t$ satisfy their respective conditions. If any check fails go on to $n+1$. Return the set of restrictions to the original vertices of the full maps for which some lift succeeds.
++For each reduced input $t\in K_T$ of \S\ref{sec:reduction}, start with $n=1$. Reject $t$ if the $n$-th test of \S\ref{sec:traversals} fails. Otherwise take the $n$-th set $E$ in the enumeration of \S\ref{sec:pairs}. Accept $t$ if $E$ and $t$ satisfy their respective conditions. If either condition fails go on to $n+1$.
+ 
+ \subsection{Why acceptance gives a realization}\label{sec:accept}
+ Suppose $E$ passes all its checks. Let $f\colon U\to T$ be a tree map to a target $T$ from an ordinary normalized tree rooted at zero, with unrestricted multiplicities. For $t\in K_T$ and $w\in\cl{P_E(t)}$ we shall recover a realization of $U$ with projection $t\circ f$ and root $x$ satisfying \eqref{ctx}, i.e., $(dxy)^{\omega+1}\equiv_\V(dwy)^{\omega+1}$ for all $d,y\in\profwords$. One merge on $T$ may affect several branches of $U$. We treat them separately.
+@@ -758,7 +758,7 @@
+ \end{proof}
+ 
+ \begin{proof}[Proof of Theorem~\ref{thm:trees}]
+-Every acceptance is sound by Lemma~\ref{lem:acceptance}. By Lemma~\ref{lem:traversals} a reduced lift which is not a projected realization fails some traversal test. A reduced lift which is a projected realization passes every test and is generated by Corollary~\ref{cor:complete}. Hence the enumeration reaches a sufficient $E$ by Lemma~\ref{lem:sufficient} unless we accept earlier. The reduction of \S\ref{sec:reduction} gives all projected realizations.
++Every acceptance is sound by Lemma~\ref{lem:acceptance}. By Lemma~\ref{lem:traversals}, if $t$ is not a projected realization, some traversal test fails. Otherwise $t$ passes every traversal test and, being reduced, is generated by Corollary~\ref{cor:complete}. Hence the enumeration reaches a sufficient $E$ by Lemma~\ref{lem:sufficient} unless we accept earlier. The reduction of \S\ref{sec:reduction} gives all projected realizations under the given morphism.
+ \end{proof}
+ 
+ \subsection{Separation and covering}

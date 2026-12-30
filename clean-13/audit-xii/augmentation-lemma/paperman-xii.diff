@@ -1,0 +1,43 @@
+--- a/clean-13/paperman-xii.tex
++++ b/clean-13/paperman-xii.tex
+@@ -344,22 +344,34 @@
+ \end{proof}
+ 
+ \sect{Finite tests and soundness under tree maps}\label{sec:tests}
+-\st{Both algorithms}
+-Normalize the input tree by Lemma~\ref{lem:normal}. It suffices to compute the projected realizations of the resulting tree $T$ and restrict them to the original vertices. For each $t\in K_T$, apply the reduction of Lemma~\ref{lem:reduce}. To combine the roots supplied by separate comparisons, we shall append idempotents while preserving the level-one lifting condition in every context. For the tests we may assume that for all $u,v\in\profwords$,
++\st{From enumeration to a decision problem}
++Theorem~\ref{thm:trees} asks us to compute all projected realizations of a given comparison tree. It suffices to decide, given a morphism $\mu\colon A^*\to M$ into a finite monoid, a normalized tree $T$ rooted at level zero and a reduced $t\in K_T$, whether $t=\mu\circ\xi$ for some realization $\xi$ of $T$.
++
++Normalize the input tree once by Lemma~\ref{lem:normal}. For each map to $M$ on the resulting tree, test its reduced restriction (Lemma~\ref{lem:reduce}). Return the set of successful full maps restricted to the original vertices.
++
++\st{A condition on the recognizing morphism}
++In Lemma~\ref{lem:maps} we append idempotents to obtain a common root. To preserve agreement of $(\omega+1)$-powers in every context for level-one lifting (Lemma~\ref{lem:lift}), it suffices to assume, for all $u,v\in\profwords$,
+ \begin{equation*}\tag{*}\label{eq:powers}
+  \mu(u)=\mu(v)\quad\Longrightarrow\quad
+  u^\omega\equiv_\V v^\omega.
+ \end{equation*}
+ 
+-For each pair of distinct $\equiv_\V$-classes of idempotent profinite words choose a language in $\V$ whose closure contains one class and misses the other. For this fixed base take $\eta$ to be the product of their syntactic morphisms (the trivial morphism if there are no pairs). Equal $\eta$-images give equal images of the $\omega$-powers, hence \eqref{eq:powers} holds for $\eta$.
++\begin{lemma}[Augmentation]\label{lem:augmentation}
++For the fixed base of Theorem~\ref{thm:sep} some finite morphism $\eta\colon A^*\to N$ satisfies \eqref{eq:powers}. So does $(\mu,\eta)$ for any such $\eta$. The finitely many maps from $V(T)$ into the product image with first coordinate $t$ are reduced. The answer is yes iff at least one is a projected realization under $(\mu,\eta)$.
+ 
+-Take the product of the input morphism with $\eta$. On the reduced tree try all maps into the product image whose first coordinate is the reduced restriction. Each remains reduced since distinct restrictions stay distinct. Keep the full map $t$ iff one succeeds. Every realization giving the reduced restriction supplies such a map, and conversely we can forget the extra coordinate. The output is the set of restrictions of the retained maps $t$ to the original vertices. Henceforth $\mu,M$ denote the product and its image, also in the bounds $|K_S|$ and $C$ for every tree $S$.
++For varying bases either separation procedure suffices given such an $\eta$. With $\V$-separation and the exact number of $\equiv_\V$-classes of idempotent profinite words we can compute one.
++\end{lemma}
++\begin{proof}
++For each pair of distinct $\equiv_\V$-classes of idempotent profinite words choose a language in $\V$ whose closure contains one class and misses the other. Fix $\eta$ to be the product of their syntactic morphisms (the trivial morphism if there are no pairs). Equal $\eta$-images give equal images of the $\omega$-powers, hence \eqref{eq:powers} holds for $\eta$.
+ 
+-For varying bases either oracle suffices with a supplied finite morphism $\eta$ satisfying \eqref{eq:powers}. Given $\V$-separation and the exact number of $\equiv_\V$-classes of idempotent profinite words, enumerate morphisms onto finite monoids with that many idempotents until all preimages of elements belong to $\V$, testing each by separation from its complement.
++Compute the image of $(\mu,\eta)$ by closing the unit and letter images under products. The second coordinate ensures \eqref{eq:powers}. Each map tested is reduced since distinct restrictions stay distinct. A realization $\xi$ with $\mu\circ\xi=t$ gives the map $(\mu,\eta)\circ\xi$, and conversely we forget the second coordinate.
++
++For the last assertion enumerate morphisms onto finite monoids with the given number of idempotents until all preimages of elements belong to $\V$, testing each by separation from its complement.
+ 
+ Such morphisms respect $\equiv_\V$ and map these classes onto the idempotents by powering preimages. Equal counts give injectivity, hence \eqref{eq:powers}. The distinguishing product of syntactic morphisms, taken onto its image, qualifies by the same surjection since its preimages are finite Boolean combinations of two-sided quotients of the chosen languages.
++\end{proof}
+ 
+-In \S\S\ref{sec:tests}--\ref{sec:arbitrary} we work after normalization. The trees under test and their ordinary sources have root level zero. Targets obey the multiplicity bounds. Ordinary sources in the soundness proof have unrestricted multiplicities. Attachment at level $j$ uses an ordinary $j$-edge. Size counts vertices.
++In \S\S\ref{sec:tests}--\ref{sec:arbitrary} we work after normalization. Let $\mu,M$ denote the product of Lemma~\ref{lem:augmentation} and its image, also in the bounds $|K_S|$ and $C$ for every tree $S$. The trees under test and their ordinary sources have root level zero. Targets obey the multiplicity bounds. Ordinary sources in the soundness proof have unrestricted multiplicities. Attachment at level $j$ uses an ordinary $j$-edge. Size counts vertices.
+ 
+ \begin{definition}[Formal merges]\label{def:formal}
+ Duplicate a subtree $S$ attached at the root of $T$ at level $j$ to obtain $T^+$. A formal merge of level $j$ records both root orders, the flank positions, the matching of unchanged subtrees, the premise $p=(s,e,e')\in K_{T^+}$ with $p^2=p$ and the middle $m\in K_S$. Its output is $(s,eme')$. It is \emph{actual} if some $h^2=h$ satisfies $p\in D_{T^+}(h)$ and $m\in D_S(\uparrow_j h)$.

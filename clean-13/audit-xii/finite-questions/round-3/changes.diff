@@ -1,0 +1,37 @@
+--- a/clean-13/paperman-xii.tex
++++ b/clean-13/paperman-xii.tex
+@@ -568,7 +568,7 @@
+ 
+ The only recursive calls compute $P_E(p)$. Duplicating $S$ decreases by one the sum of the unused multiplicities over the distinct trees already attached at the root. Thus the automaton of Lemma~\ref{lem:update} computes each requested language, with the empty path giving the unit.
+ 
+-For fixed $k,\mu$ we seek one list sufficient for all generated inputs. To prove its existence we shall bound the sizes of the subtrees attached at the root of each target whose language we need to witness success. The multiplicity bounds then leave only finitely many targets. Duplication preserves the size bound. So does forming $q_b=C_b$ at $j=1$, since each subtree attached at its root comes from $S$. At $j>1$ the new $(j-1)$-child in $q_b$ may carry the entire premise. We therefore allow a replacement when checking a single $q_b$ and also when testing the input, which may itself exceed the bound.
++For fixed $k,\mu$ we seek one list sufficient for all generated inputs. We shall show that the checks on this list and on every such input can succeed using only languages on targets with a common bound on the sizes of the subtrees attached at the root. The multiplicity bounds then leave only finitely many targets. Duplication preserves the size bound. So does forming $q_b=C_b$ at $j=1$, since each subtree attached at its root comes from $S$. At $j>1$ the new $(j-1)$-child in $q_b$ may carry the entire premise. We therefore allow a replacement when checking a single $q_b$ and also when testing the input, which may itself exceed the bound.
+ 
+ \begin{definition}[Replacement]\label{def:replace}
+ Let $Q,T$ be normalized trees within the multiplicity bounds of \S\ref{sec:generation}. With the costs of Definition~\ref{def:cost}, write $q\preceq s$ for $q\in K_Q$, $s\in K_T$ if some tree map $\varphi\colon Q\to T$ satisfies
+@@ -579,14 +579,14 @@
+ \end{definition}
+ 
+ \st{Checking the list and the input}
+-Check each question of $E$ as follows. Apply the second check also to the input $t$, whether or not $t$ occurs in $E$.
++Check each question of $E$ as follows, using the same list throughout. Apply the second check also to the input $t$, whether or not $t$ occurs in $E$.
+ \[
+ \begin{array}{ll}
+  (p,q) & P_E(p)\text{ is inseparable from }P_E(q)\text{ by the supplied class } \V\text{ or }\W_1,\\
+  q & P_E(s)\ne\varnothing\text{ for some }s\text{ with }q\preceq s.
+ \end{array}
+ \]
+-The second check is finite by Definition~\ref{def:replace} and allows $s=q$. When we replace $q_b$, the cost inequalities ensure that postcomposition by $\varphi$ preserves the strict decrease in rank of \S\ref{sec:recovery}.
++The second check is finite by Definition~\ref{def:replace} and allows $s=q$. When we replace $q_b$, the cost inequalities ensure that postcomposition by the witnessing $\varphi$ preserves the strict decrease in rank of \S\ref{sec:recovery}.
+ 
+ \st{Decision procedure}
+ Normalize, reduce and take lifts as in \S\ref{sec:reduction}. For each lift $t$ proceed as follows for $n=1,2,\ldots$. Reject $t$ if $L_n(t)=\varnothing$. Otherwise take the $n$-th list $E$ in the enumeration. Accept $t$ if every question of $E$ and the input $t$ satisfy their respective conditions. If any check fails go on to $n+1$. Return the set of restrictions to the original vertices of the full maps for which some lift succeeds.
+@@ -609,7 +609,7 @@
+ \end{proof}
+ 
+ \st{Finite replacement}
+-It remains to prove that one list suffices for all generated inputs. The enumeration needs no size bound. We shall deduce existence from the fact that finitely many generated maps can replace all generated maps on trees rooted at zero. We use normalized trees within the multiplicity bounds of \S\ref{sec:generation}. A \emph{condition of length $n$ at $x$} requires agreement with $x\in\profwords$ on the first $n$ coordinates of \S\ref{sec:prelim}.
++It remains to prove that one list suffices for all generated inputs. The enumeration needs no size bound. To prove the existence of such a list we shall show that finitely many generated maps can replace all generated maps on trees rooted at zero. We use normalized trees within the multiplicity bounds of \S\ref{sec:generation}. A \emph{condition of length $n$ at $x$} requires agreement with $x\in\profwords$ on the first $n$ coordinates of \S\ref{sec:prelim}.
+ 
+ \begin{lemma}[A common replacement]\label{lem:compress}
+ For $1\le i\le k$ and $u\in\profwords$ there are a condition at $u$ and one $s$ rooted at level $i$, generated above $u$, such that $q\preceq s$ for every $q$ rooted at level $i$ generated above some $v$ satisfying the condition.

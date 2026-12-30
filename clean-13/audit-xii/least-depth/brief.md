@@ -1,0 +1,3 @@
+# Paperman XII · Least depth at each precision
+
+Use the [expert-note brief](../README.md#brief). Starting from the [uniform-witness revision](../uniform-witness/README.md), implement [alternative I](../uniform-witness/transfer.md) only. Keep profinite factorization and pointwise transfer. Omit the uniform idempotent refinement. In the proof of simultaneous generation fix the witness condition before varying the morphism used for factorization. Preserve the numerical calculation, application to trees, algorithms and typesetting. Verify the actual proof, obtain an independent student reading and rebuild the PDF. The original [TeX](baseline/paperman-xii.tex) and [PDF](baseline/paperman-xii.pdf) are frozen.

@@ -1,0 +1,134 @@
+--- a/clean-13/paperman-impatient.tex
++++ b/clean-13/paperman-impatient.tex
+@@ -11,7 +11,7 @@
+ \fancyhead[L]{\small\color{ink}\sffamily Projected realizations of comparison trees}
+ \fancyhead[R]{\small\color{ink}\sffamily Paperman for the impatient}
+ \fancyfoot[C]{\small\thepage}
+-\newcommand{\sect}[1]{\par\medskip\noindent{\color{ink}\Large\bfseries #1}\par\medskip\noindent\ignorespaces}
++\newcommand{\sect}[1]{\par\medskip\noindent{\color{ink}\Large\bfseries #1}\par\nopagebreak\medskip\noindent\ignorespaces}
+ \newcommand{\st}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace\ignorespaces}
+ \newcommand{\eps}{\varepsilon}
+ \newcommand{\W}{\widehat{A^*}}
+@@ -43,10 +43,10 @@
+ \]
+ Suppose that $P$ has finitely many idempotents and that we are given a separation procedure for $\V$ or for $W_1$. We decide separation and covering for $W_k$ and $\Bool(W_k)$, uniformly in $k\ge1$ for this fixed base.
+ 
+-Polynomial closure preserves quotienting lattices. Since $\V\subseteq\co W_1$, we have $W_1\subseteq W_2$ and inductively $W_j\subseteq W_{j+1}$. Thus $W_{j+1}$ contains $\Bool(W_j)$ and equals its polynomial closure, giving level $j+\tfrac12$.
++Polynomial closure preserves quotienting lattices. Since $\V\subseteq\co W_1$, we have $W_1\subseteq W_2$ and inductively $W_j\subseteq W_{j+1}$. Thus $W_{j+1}$ contains $\Bool(W_j)$ and equals its polynomial closure. This puts $W_j$ at level $j-\tfrac12$ of the hierarchy.
+ 
+ \st{Pairs}
+-Work in $\W$, omitting hats on morphisms. Write $\cl H$ for the limits of sequences in $H$ and $\eta_n$ for the product of the first $n$ morphisms in an enumeration of the morphisms from $A^*$ into finite monoids. Convergence means eventual agreement under each $\eta_n$. We extract simultaneous limits by successive stabilization. For a quotienting lattice $\mathcal L$, write $u\leqv v$ if $u\in\cl H$ implies $v\in\cl H$ for every $H\in\mathcal L$. Write $\le_j$ for $\le_{W_j}$ and $\equiv_j$ for the induced equivalence. These preorders respect products and limits. In particular,
++Work in $\W$, omitting hats on morphisms. Write $\cl H$ for the limits of sequences in $H$ and $\eta_n$ for the product of the first $n$ morphisms in an enumeration of the morphisms from $A^*$ into finite monoids. Convergence means eventual agreement under each $\eta_n$. We extract simultaneous limits by successive stabilization. For a quotienting lattice $\mathcal L$, write $u\leqv v$ if $u\in\cl H$ implies $v\in\cl H$ for every $H\in\mathcal L$. Write $\le_j$ for $\le_{W_j}$ and $\equiv_j$ for the induced equivalence. We call $j$ the level of the comparison. These preorders respect products and limits. In particular,
+ \[
+  u\le_\V v\iff\pi(u)=\pi(v),\qquad
+  u\le_j v\ \Longrightarrow\ u\equiv_i v\quad(1\le i<j).
+@@ -84,7 +84,7 @@
+ Here all three comparisons use the same $h$. At level one we may likewise insert $z$ if $\pi(z^{\omega+1})=\pi(h)$.
+ 
+ \sect{A Profinite Toolbox}
+-In \S3 we shall need an induction on products and their limits, and a bound on the number of copies of a branch we have to construct simultaneously.
++Suppose $u_n\to u$. A label $\mu(v)$ may occur at a child of $u$ by virtue of $u\le_j v$, yet occur at no child of any $u_n$ at that level. The first result lets us replace induction through such limits by products and an idempotent case. In that case we may have to construct twice as many labels together. The lemma on the power monoid bounds how often this can happen.
+ 
+ \st{Profinite Simon}
+ Let $H$ be a profinite monoid with a countable separating family of continuous morphisms into finite monoids. Let $G\subseteq H$ contain the identity, be closed under limits and satisfy $H=\cl{G^*}$. Let $\preceq$ be a preorder on $H$ of finite index, i.e., mutual comparison defines an equivalence of finite index. Suppose every principal upper set $\uparrow x=\{y:x\preceq y\}$ is closed under limits.
+@@ -103,7 +103,7 @@
+ \st{Proof}
+ The family $\mathcal F=\{\uparrow x:x\in H\}$ is finite since equivalent elements have the same upper set. We have $x\preceq y$ iff $y$ belongs to every member of $\mathcal F$ containing $x$, by transitivity and by testing $\uparrow x$. Conversely, for any finite family $\mathcal F$ of sets closed under limits, this membership preorder has at most $2^{|\mathcal F|}$ classes. Its principal upper sets $\bigcap_{F\in\mathcal F,\,x\in F}F$ are closed under limits, with empty intersection $H$.
+ 
+-Write $\lambda_m$ for the product of the first $m$ separating morphisms. By the finite-coordinate description of a profinite monoid, a sequence stabilizing under each $\lambda_m$ converges to the element with these compatible coordinates. We can thus extract simultaneous limits as in \S1. For all large $m$, $x$ is greatest in its $\lambda_m$-class. Otherwise some member of $\mathcal F$ missing $x$ contains elements agreeing with $x$ under arbitrarily long initial segments. They converge to $x$, a contradiction.
++Write $\lambda_m$ for the product of the first $m$ separating morphisms. By the finite-coordinate description of a profinite monoid, a sequence stabilizing under each $\lambda_m$ converges to the element with these compatible coordinates. We can thus extract simultaneous limits as in \S1. For each $x$ and all sufficiently large $m$, $x$ is greatest in its $\lambda_m$-class. Otherwise some member of $\mathcal F$ missing $x$ contains elements agreeing with $x$ under arbitrarily long initial segments. They converge to $x$, a contradiction.
+ 
+ Choose $\beta=\lambda_m$ such that the preimage of each idempotent has an idempotent upper bound. Otherwise for each $m$ pick an element of a nonempty preimage without such a bound. Extract a limit $h$ as in \S1. Each $\lambda_j(h)$ is idempotent, whence $h^2=h$. Eventually these preimages lie in a fixed $\lambda_j$-class where $h$ is greatest, a contradiction.
+ 
+@@ -192,7 +192,7 @@
+ \st{Branches and multiplicity}
+ An \emph{$i$-branch} $S$ is the subtree cut off by an ordinary $i$-edge. We identify branches up to rooted isomorphism preserving levels (including $i$ at the root), edge kinds and child order. Copies of $S$ have disjoint vertex sets and may carry different labellings.
+ 
+-Fix a candidate labelling $t$ of $T'$ before deleting any copies. For three singleton siblings labelled $(a,b,a)$ we may copy a witness for the first onto the third. For $(a,b,b)$ we use the second. Even identically labelled copies might have used different words, but we need only one realization.
++Fix a candidate labelling $t$ of $T'$ before deleting any copies. If three copies of the same singleton branch at one parent have labels $(a,b,a)$, we may copy a witness for the first onto the third. For $(a,b,b)$ we use the second. Even identically labelled copies might have used different words, but we need only one realization.
+ 
+ Working bottom-up, keep one copy of each identically labelled sibling branch. In the resulting tree $U_t$ at most $N_S=|K_S|=|M|^{|V(S)|}$ copies of $S$ remain at each parent. Restoring deletions in reverse order by copying the survivor's realization proves
+ \[
+@@ -275,7 +275,7 @@
+ \st{The detached middle}
+ For a singleton $S$ the middle premise uses the very comparison $h\le_i z$ whose projected pairs we seek. Over arbitrary first words, projecting this condition would already solve the pair problem. Merge uses it only at idempotents $h$ and generates the middle separately. The two outer copies must have been generated together at $h$. The edge to $z$ is a condition on words. In \S4 we give finite tests that avoid deciding this comparison directly.
+ 
+-Requiring all three copies to be generated together would leave only diagonals on trees with ordinary edges. Indeed for a diagonal idempotent premise with common value $s$ we would get $s^3=s$, and the other rules preserve diagonals. With the actual rule, take the trivial base, $i=1$, $h=\eps$ and $z=a$ with $\mu(a)\ne1$. The diagonal $(1,1,1)$ and the detached singleton $\mu(a)$ give $(1,\mu(a))$.
++On trees with only ordinary edges, requiring all three copies to be generated together would leave every generated labelling diagonal. Indeed for a diagonal idempotent premise with common value $s$ we would get $s^3=s$, and the other rules preserve diagonals. With the actual rule, take the trivial base, $i=1$, $h=\eps$ and $z=a$ with $\mu(a)\ne1$. The diagonal $(1,1,1)$ and the detached singleton $\mu(a)$ give $(1,\mu(a))$.
+ 
+ For insertion between two children, lifting at $i>1$ needs only $z\le_{i-1}h$. To use $z$ itself as a child requires $h\le_i z$. For the trivial base, $i=2$, $h=a^\omega$ and $z=\eps$, we have $\eps\le_1 h$ but $h\not\le_2\eps$ since $h$ contains an $a$. A morphism detecting emptiness distinguishes $\mu(\eps)$ from every possible child label. We shall see that using the same set of permitted labellings for insertion and attachment preserves all possible merge outputs.
+ 
+@@ -326,10 +326,10 @@
+ \[
+  eme'\in D_S(y_1)D_S(z)D_S(y_2)\subseteq D_S(y_1zy_2).
+ \]
+-At every top vertex the product of the three representatives is equivalent at level $i$ to $y_1zy_2$, hence above $h$. The same idempotence calculation applies pointwise. Conversely $h\le_i z$ implies the weaker comparison. Thus the possible outputs coincide, though the middle used to obtain an output may change. We retain $m\in D_S(\uparrow_i h)$ for the merges tested in \S4. It is also exactly the premise we want for attachment.
++At every top vertex the product of the three representatives is equivalent at level $i$ to $y_1zy_2$, hence above $h$. The same idempotence calculation applies pointwise. Conversely $h\le_i z$ implies the weaker comparison. Thus the possible outputs coincide, though the middle used to obtain an output may change. For actual merges we retain $m\in D_S(\uparrow_i h)$, exactly the premise we want for attachment. The formal tests of \S4 drop this requirement.
+ 
+ \st{Splitting at a prescribed cut}
+-For $x,y\in\W$ and $c\in A\cup\{\eps\}$ we shall use
++To attach a branch at a product, we want to split the old labelling and the requested one at the same cut of the parent word. For $x,y\in\W$ and $c\in A\cup\{\eps\}$ we shall use
+ \begin{align}
+  D_T(xcy)&=D_T(x)\diag_T(c)D_T(y)
+  &&\text{for every whole tree }T,\label{split-T}\\
+@@ -367,7 +367,7 @@
+ \st{Proof}
+ Call $(a,b)$ admissible if $x\le_i a$, $y\le_i b$ and $acb\equiv_i z$. Such pairs exist by Lemma~1. Among them choose $(p_n,q_n)$ maximizing total memberships of both factors in the closures of the first $n$ languages of $W_i$. Take a subsequence converging to $(p,q)$. This pair is admissible since comparisons respect limits. Compatibility gives $[p]_i\,c\,[q]_i\subseteq[z]_i$.
+ 
+-Now fix any $z'\equiv_i z$. By Lemma~1 lift $p_ncq_n\le_i z'$ along this subsequence to $z'=p'_ncq'_n$ with $p_n\le_i p'_n$ and $q_n\le_i q'_n$. The new pair is admissible. No membership is lost, so none among the first $n$ languages can be gained on either side. Take a further subsequence converging to $(p',q')$. Regularity gives $p'\equiv_i p$ and $q'\equiv_i q$, proving the reverse inclusion. Only the further subsequence depends on $z'$.\hfill$\square$
++Now fix any $z'\equiv_i z$. By Lemma~1 lift $p_ncq_n\le_i z'$ along this subsequence to $z'=p'_ncq'_n$ with $p_n\le_i p'_n$ and $q_n\le_i q'_n$. The new pair is admissible. No membership is lost, so none among the first $n$ languages can be gained on either side. Take a further subsequence converging to $(p',q')$. Regularity gives $p'\equiv_i p$ and $q'\equiv_i q$, proving the reverse inclusion. The classes $[p]_i,[q]_i$ were fixed before choosing $z'$. The lifted factors and the further subsequence may depend on $z'$.\hfill$\square$
+ 
+ \st{Splitting a branch}
+ Apply Lemma~2 once for $xcy\le_i z$. For each component of the top block $B$, \eqref{split-T} gives
+@@ -469,7 +469,7 @@
+  D_S(\uparrow_i(vwv))=
+  D_S(\uparrow_i v)\,D_S(\uparrow_i w)\,D_S(\uparrow_i v).
+ \]
+-For $m=a\delta e$ with $a,e\in D_S(\uparrow_i v)$ and $\delta\in D_S(\uparrow_i w)$ we would like to merge at $w$. We need $(s,a,e)$ there. Separate answers for $a$ and $e$ give no such generated tuple, even if they use the same root word. An answer modulo $\alpha$ may also have the wrong root. Adding the comparison
++For $m=a\delta e$ with $a,e\in D_S(\uparrow_i v)$ and $\delta\in D_S(\uparrow_i w)$ we would like to merge at $w$. We need $(s,a,e)$ there. The rules so far give no direct way to combine separate answers for $a$ and $e$ into this tuple, even at the same root word. An answer modulo $\alpha$ may also have the wrong root. Adding the comparison
+ \[
+  D_{U+2S}(v)\subseteq D_{U+2S}(w)
+ \]
+@@ -639,7 +639,7 @@
+ In \S6 an ordinary path will traverse a block several times, repeating the same vertex for a singleton. A map $f\colon U\to T$ preserves vertex levels and sends each $i$-arrow to a possibly empty directed $i$-path. Level-zero roots correspond. The first step at a new level cannot collapse. Between $i$-branches the root may map to any level-$i$ vertex. A realization of $t$ gives one of $t\circ f$ by transitivity and reflexivity.
+ 
+ \st{Comparisons}
+-Under a map the first $j$-edge may end at any level-$j$ vertex $v$ of the merged branch. The next may stay at $v$ or continue from there. Thus for each such $v$ in the middle $m$, append $m[v]$ to $\tau_v$ by a $j$-edge to form $q$. In an actual merge $v$ has a representative $z\ge_j h$. For $j>1$ lifting needs only $z\le_{j-1}h$. In this case move the root branches of $p$ below $j-1$ to the root of $q$, removing identically labelled repetitions among them, and attach the rest of $p$ by a $(j-1)$-edge, resetting its root to $j-1$.
++Under a map the first $j$-edge may end at any level-$j$ vertex $v$ of the merged branch. The next may stay at $v$ or continue from there. Thus for each such $v$ in the middle $m$, append $m[v]$ to $\tau_v$ by a $j$-edge to form $q$. In an actual merge $v$ has a representative $z\ge_j h$. For $j>1$ lifting needs only $z\le_{j-1}h$. In this case, to attach $p$ by a $(j-1)$-edge and keep levels nondecreasing, first move its root branches below $j-1$ to the root of $q$. This is possible since $z$ and $h$ agree at all these levels. Remove identically labelled repetitions among the moved branches, then attach the rest of $p$ with its root reset to $j-1$.
+ 
+ \st{Tests}
+ For each comparison $q$ of a level-$j$ merge require
+@@ -673,9 +673,9 @@
+ \st{Generated labellings survive every finite test}
+ For use also in \S6, fix a bound $b$ on the size of root branches, allowing $b=\infty$. Among formal merges whose output trees satisfy this bound, take as $F$ those admitting actual witnesses. For finite $b$ the multiplicity bounds make $F$ finite. Even for $b=\infty$ each language uses only finitely many merges.
+ 
+-For $s\in D_T(u)$ with this bound on $T$ we have $u\in\cl{L_s(F)}$. Duplication preserves the bound, so by induction on unused root multiplicities each merge source belongs to $\cl{L_p(F)}$ for its premise $p$. Apply the substitution and take products and limits as in \S3.
++For $s\in D_T(u)$ with this bound on $T$ we have $u\in\cl{L_s(F)}$. Duplication preserves the bound, so by induction on unused root multiplicities each witnessing root word $h$ belongs to $\cl{L_p(F)}$ for its premise $p$. Apply the substitution and take products and limits as in \S3.
+ 
+-Fix a comparison at $v$ of a level-$j$ merge in $F$ at $h$. By \S3, $m$ gives a representative $z\ge_j h$ at $v$ with $\tau_v$ generated by deletion and $m[v]$ permitted there. For $j>1$, $z\equiv_{j-1}h$ keeps each moved branch permitted at $z$. The rest of $p$ is generated at $h$ by deletion, hence permitted on the new $(j-1)$-edge at $z$. Apply the attachment rule one branch at a time, keeping $z$ and all earlier labels. The branches added to $\tau_v$ have levels at most $j$, hence are fresh there. Removing identically labelled repetitions among the moved branches leaves at most $N_R$ copies of each $R$, so before every attachment there are fewer than $N_R$. Thus $q$ is generated at $z$.
++Fix a comparison at $v$ of a level-$j$ merge in $F$ at $h$. Follow the $j$-path to $v$ in $m$, using detachment at each ordinary edge and taking the representatives from block assembly within each block. By transitivity the representative $z$ at $v$ satisfies $h\le_j z$. Deletion gives $\tau_v$ at $z$. The representative at the entry to its block is equivalent to $z$ at level $j$, so $m[v]$ is permitted at $z$. For $j>1$, $z\equiv_{j-1}h$ keeps each moved branch permitted at $z$. The rest of $p$ is generated at $h$ by deletion, hence permitted on the new $(j-1)$-edge at $z$. Apply the attachment rule one branch at a time, keeping $z$ and all earlier labels. The branches added to $\tau_v$ have levels at most $j$, hence are fresh there. Removing identically labelled repetitions among the moved branches leaves at most $N_R$ copies of each $R$, so before every attachment there are fewer than $N_R$. Thus $q$ is generated at $z$.
+ 
+ At level one every root branch of $q$ comes from $m$, so has size at most $b$. Thus $h\in\cl{L_p(F)}$ and $z\in\cl{L_q(F)}$ give inseparability for either oracle. At higher levels $q$ may exceed the bound.
+ 
+@@ -697,10 +697,10 @@
+ \[
+  c_i(T,v)=(\text{size of the largest such branch},\;-\text{number of such branches})
+ \]
+-counting vertices without the parent and branches with repetitions. Use $(0,0)$ if there are none. For fixed $k$ there are only finitely many unlabelled $i$-branches $R$ of size at most $b$. The sum of their allowances $C_R$ bounds the total number of such branches at a vertex and is computable. Hence at fixed largest size the second coordinate is bounded below, giving a well-order. Duplication leaves the largest size fixed and decreases the second coordinate by one.
++counting vertices without the parent and branches with repetitions. Use $(0,0)$ if there are none. For fixed $k$ and finite $b$ there are only finitely many unlabelled $i$-branches $R$ of size at most $b$. The sum of their allowances $C_R$ bounds the total number of such branches at a vertex and is computable. Hence at fixed largest size the second coordinate is bounded below, giving a well-order. Duplication leaves the largest size fixed and decreases the second coordinate by one.
+ 
+ \st{Rank}
+-Take a maximum over paths to ignore duplicated branches. Sort to allow one term to give way to several smaller ones. At a vertex $a$ of $U$ compute ranks for $i$ strictly above its level. Put $R_{k+1}(a)=0$ and
++Passing to a merge premise can duplicate paths, so we take a maximum over paths. Passing to the middle can replace one term along a path by several smaller ones, so we sort the terms. At a vertex $a$ of $U$ compute ranks for $i$ strictly above its level. Put $R_{k+1}(a)=0$ and
+ \[
+  R_i(a)=\left(\max_{\gamma}\operatorname{sort}_{\downarrow}
+       [R_{i+1}(b):b\text{ on }\gamma],\ c_i(T,f(a))\right).
+@@ -800,7 +800,7 @@
+ 
+ Take the intersection $H_n$ of \S1 at $u$ for $W_i$. Since $u\in\cl{H_n}$, failure gives $y_n\in\cl{H_n}$ and a smallest $i$-branch $L_n$ permitted at $y_n$ with $L_n\npreceq U_n$. Each ordinary $i$-branch leaving its top block is permitted at $y_n$ by \S3 and transitivity, so maps into $U_n$ by minimality. A top vertex $v$ could use any joined root $b$ with $\tau_v\preceq\tau_b$, since only higher costs count at $v$ and $b$ reaches every level-$i$ vertex of $U_n$. Since the maps cannot combine, some top vertex $v_n$ satisfies $\tau_{v_n}\npreceq\tau_b$ for every joined root $b$.
+ 
+-Let the representatives $x_n$ of $v_n$ tend to $x$ on a subsequence. For each $G\in W_i$ with $u\in\cl G$, eventually $y_n\in\cl G$, hence $x_n\in\cl G$ since $y_n\le_i x_n$. Thus $u\le_i x$. By deletion $\tau_{v_n}$ is generated at $x_n$. If $x\equiv_i u$, the sequence argument gives a higher labelling generated at $x$ matching infinitely many $\tau_{v_n}$. It eventually occurs on the list. Otherwise take $U,H$ witnessing the claim at $x$ by the choice of $u$. Each $L_n$ is permitted at $x_n$ by equivalence within the block. Eventually $x_n\in\cl H$, so $L_n\preceq U$. But $U$ is permitted at $u$, hence occurs attached to a singleton on the list by the attachment rule. Both cases contradict our choices.
++Let the representatives $x_n$ of $v_n$ tend to $x$ on a subsequence. For each $G\in W_i$ with $u\in\cl G$, eventually $y_n\in\cl G$, hence $x_n\in\cl G$ since $y_n\le_i x_n$. Thus $u\le_i x$. By deletion $\tau_{v_n}$ is generated at $x_n$. If $x\equiv_i u$, the sequence argument gives a higher labelling generated at $x$ matching infinitely many $\tau_{v_n}$. It eventually occurs on the list. Otherwise take $U,H$ witnessing the claim at $x$ by the choice of $u$. Each $L_n$ is permitted at $x_n$ by equivalence within the block. Eventually $x_n\in\cl H$, so $L_n\preceq U$. Since $U$ is permitted at $u$, the attachment rule puts a singleton with $U$ attached on the list. For all sufficiently large $n$ the attached copy embeds into $U_n$ with unchanged higher costs, giving $L_n\preceq U\preceq U_n$. Both cases contradict our choices.
+ 
+ \st{Choosing the finite set}
+ If no $b$ sufficed, take generated labellings escaping successive bounds and extract convergent sources. The sequence argument for all levels gives one generated replacement infinitely often, a contradiction. For generated $t$ enlarge $b$ to include its root branches. For the finite $F$ of \S4 we have $L_t(F)\ne\varnothing$ and every level-one merge in $F$ passes on $F$. Each comparison $q$ of a higher-level merge in $F$ is generated by \S4, so $q\preceq s$ for some generated $s$ within the bound. Again \S4 gives $L_s(F)\ne\varnothing$, so all merges in $F$ pass on $F$.

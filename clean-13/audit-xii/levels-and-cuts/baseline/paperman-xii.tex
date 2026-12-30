@@ -1,0 +1,535 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath,microtype,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Paperman XII — Projected realizations of comparison trees}]{hyperref}
+\definecolor{ink}{HTML}{174958}
+\definecolor{accent}{HTML}{976022}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Projected realizations of comparison trees}
+\fancyhead[R]{\small\color{ink}\sffamily Paperman XII\enspace /\enspace Tree maps}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\sect}[1]{\par\medskip\refstepcounter{section}\noindent{\color{ink}\Large\bfseries \thesection. #1}\par\nopagebreak\medskip\nopagebreak\ignorespaces}
+\makeatletter
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-\medskipamount}{\smallskipamount}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\newtheoremstyle{note}{\smallskipamount}{0pt}{\normalfont}{}{\color{ink}\bfseries}{.}{.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{ (#3)}}
+\theoremstyle{note}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{corollary}[theorem]{Corollary}
+\renewenvironment{proof}[1][\proofname]
+  {\par\pushQED{\qed}\noindent\textit{#1.}\enspace\ignorespaces}
+  {\popQED\par\ignorespacesafterend}
+\newcommand{\st}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace\ignorespaces}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\profwords}{\widehat{A^*}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\W}{\mathcal W}
+\newcommand{\leL}{\le_{\mathcal L}}
+\newcommand{\cl}[1]{\overline{#1}}
+
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Pol}{Pol}
+\DeclareMathOperator{\Bool}{Bool}
+\DeclareMathOperator{\co}{co}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\sect{Introduction}\label{sec:sep}
+\noindent
+Fix a quotienting Boolean algebra $\V$ of regular languages over a finite alphabet $A$. Let $\pi\colon\profwords\twoheadrightarrow P$ be the quotient by agreement on $\V$. Put $\W_1=\Pol(\V)$ and $\W_{j+1}=\Pol(\co \W_j)$ for $j\ge1$. Polynomial closure preserves quotienting lattices. Since $\V\subseteq\co \W_1$, we have $\W_1\subseteq \W_2$ and inductively $\W_j\subseteq \W_{j+1}$. Thus $\W_{j+1}$ contains $\Bool(\W_j)$ and equals its polynomial closure, giving level $j+\tfrac12$.
+
+\begin{theorem}\label{thm:sep}
+If $P$ has finitely many idempotents, a separation procedure for $\V$ or $\W_1$ suffices to decide separation and covering for $\W_k$ and $\Bool(\W_k)$, uniformly in $k\ge1$ for this fixed base.
+\end{theorem}
+
+\sect{Preliminaries}\label{sec:prelim}
+\st{Profinite words}
+Enumerate the morphisms from $A^*$ into finite monoids up to isomorphism. In the product of these monoids, $\profwords$ consists of limits of words, convergence meaning eventual agreement in each coordinate. We call its elements \emph{profinite words}. Successively stabilizing coordinates and taking the diagonal subsequence gives simultaneous limits for any finite tuple of sequences. Write $\cl X$ for the limits of sequences in $X$. This set is closed under limits by matching the first $n$ coordinates at step $n$. Continuity means preservation of limits. Write $v^\omega=\lim_n v^{n!}$ and $v^{\omega\pm1}=\lim_n v^{n!\pm1}$.
+
+Let $\mu\colon A^*\to M$ be a morphism into a finite monoid. We omit hats on extended morphisms. If $\mu$ recognizes $L$, then $\cl L=\mu^{-1}(\mu(L))$.
+
+For $u,v\in\profwords$ and a quotienting lattice $\mathcal L$ of regular languages, write $u\leL v$ if $u\in\cl H$ implies $v\in\cl H$ for every $H\in\mathcal L$. Thus $u\le_\V v$ iff $\pi(u)=\pi(v)$. Write $\le_j$ for $\le_{\W_j}$ and $[u]_j$ for the class under its induced equivalence $\equiv_j$. These preorders respect products and limits, and $h\le_j z$ implies $h\equiv_i z$ for $1\le i<j$.
+
+\begin{definition}\label{def:relational}
+A \emph{relational morphism} of semigroups $R\colon H\to\mathcal P(K)$ has nonempty values and satisfies $R(x)R(y)\subseteq R(xy)$ (setwise product). For monoids we also require $1_K\in R(1_H)$. We call $R$ a \emph{powerset morphism} if $R(x)R(y)=R(xy)$, making $R$ a semigroup morphism, possibly nonunital. For any map $R\colon H\to\mathcal P(K)$ with $H$ profinite and $K$ finite the graph is \emph{closed} if $x_n\to x$ and $a\in R(x_n)$ for all $n$ imply $a\in R(x)$.
+\end{definition}
+
+\begin{lemma}[Pairs]\label{lem:pairs}
+A regular language $L$ is inseparable from a regular language $L'$ by $\mathcal L$ iff $u\leL v$ for some $u\in\cl L,\ v\in\cl{L'}$.
+\end{lemma}
+\begin{proof}
+At $u$ intersect those of the first $n$ languages of $\mathcal L$ whose closures contain $u$ (empty intersection $A^*$). If for each $n$ the intersection at some $w\in L$ meets $L'$, take simultaneous limits of such pairs on a subsequence. Otherwise the finite union of these intersections over $L$ separates. Conversely any separator excludes such a pair.
+\end{proof}
+
+\begin{lemma}[Lifting]\label{lem:lift}
+For $v,z\in\profwords$ we have $v^\omega\le_j v^{\omega-1}zv^\omega$ if $z\le_{j-1}v$ for $j>1$, or if $\pi(v^{\omega+1})=\pi(z^{\omega+1})$ for $j=1$.
+\end{lemma}
+\begin{proof}
+Put $h=v^\omega$ and $y=v^{\omega-1}zh$. Thus $hyh=y$. Write $\W_j=\Pol(\mathcal L)$ with $\mathcal L=\V$ for $j=1$ and $\mathcal L=\co \W_{j-1}$ otherwise. Then $h\leL y$. For $j>1$ replace $v$ by $z$ in $h=v^{\omega-1}vh$ using $v\le_{\co \W_{j-1}}z$. For $j=1$, write $a=\pi(v),b=\pi(z)$. Powering $a^{\omega+1}=b^{\omega+1}$ gives $a^\omega=b^\omega$, whence $\pi(y)=a^{\omega-1}b^{\omega+1}=a^\omega$.
+
+For a marked product over $\mathcal L$ with $s$ marks containing $h$ in its closure, factor $w_n^{s+3}$ accordingly for words $w_n\to h$ and large $n$. Fix an unmarked interior copy on a subsequence and take limits, splitting the containing factor at both ends of that copy. Replace $h$ there by $y$ using $h\leL y$. This gives $hyh=y$.
+\end{proof}
+
+For $h^2=h$ and $j>1$, the comparisons $h\le_j u$, $h\le_j v$, $z\le_{j-1}h$ thus give $h\le_j hzh\le_j uzv$. We need the same $h$ in all three comparisons, even when several idempotents have the same image under $\mu$.
+
+\noindent
+Fix $x,y,z\in\profwords$, $c\in A\cup\{\eps\}$ and $i\ge1$.
+\begin{lemma}[Ordinary cut lifting, Almeida]\label{lem:cut}
+If $xcy\le_i z$, then $z=x'cy'$ for some $x\le_i x'$, $y\le_i y'$.
+\end{lemma}
+\begin{lemma}[Cut lifting for classes]\label{lem:class}
+If $xcy\le_i z$, then $[z]_i=[x']_i\,c\,[y']_i$ for some $x\le_i x'$, $y\le_i y'$.
+\end{lemma}
+\begin{proof}[Proof of Lemma~\ref{lem:cut}]
+Take the intersections of Lemma~\ref{lem:pairs} at $x,y$ for $\W_i$. Their product around $c$ belongs to $\W_i$ by closure under marked and ordinary products. Factor $z$ in its closure and take simultaneous limits as $n$ grows. See \href{https://arxiv.org/pdf/1601.08237\#page=7}{Almeida, Kl\'ima and Kunc, Thm.~3.1 and Cor.~3.2} for polynomially closed pseudovarieties.
+\end{proof}
+\begin{proof}[Proof of Lemma~\ref{lem:class}]
+Among $x\le_i x_n$, $y\le_i y_n$, $x_ncy_n\equiv_i z$, maximize total memberships of $x_n,y_n$ in the closures of the first $n$ languages of $\W_i$. Take limits $x',y'$ on a subsequence. For any $z'\equiv_i z$ lift the maximizing cuts to $z'$ by Lemma~\ref{lem:cut}. Neither side loses a membership, hence neither gains one among the first $n$. On a further subsequence the sides converge to representatives of $[x']_i,[y']_i$. Compatibility gives the other inclusion.
+\end{proof}
+
+\st{Factors}
+We use closed submonoids $H$ of countable products of finite monoids. Write $\lambda_j$ for the projection onto the first $j$ coordinates. A \emph{factor} $v$ of $x$ in $H$ satisfies $x=\ell vr$ for some $\ell,r\in H$.
+
+\begin{theorem}[Profinite factorization forests]\label{thm:forest}
+Let $G\subseteq H$ be closed with $1_H\in G$ and $H=\cl{G^*}$. For a continuous morphism $\beta\colon H\to B$ into a finite monoid there is a decomposition depth $d\colon H\to\{0,\ldots,3|B|\}$ with closed sets $\{x:d(x)\le n\}$. Depth zero implies $x\in G$. At positive depth $x=x_1x_2$ or $x=x_1yx_2$, with $d(x_1),d(x_2)<d(x)$. In the latter case
+\[
+ \beta(x_1)=\beta(y)=\beta(x_2)=\beta(x)=e=e^2,\qquad
+ y\in\cl{X^+},\quad X=\{v:d(v)<d(x),\ \beta(v)=e\}.
+\]
+\end{theorem}
+\begin{proof}
+Apply Simon's factorization forest theorem over $\beta(G)$ with generators at the leaves (\href{https://arxiv.org/pdf/0710.5130\#page=2}{Kufleitner} for the bound). Take $d(x)$ least with $x$ a limit of products with trees of height at most $d(x)$. At positive depth fix the root kind on a subsequence. Take limits of both children or, for a fixed idempotent $e$, of the two ends and the nonempty interior product together. Each interior child lies in $X$.
+\end{proof}
+
+\begin{lemma}[Equal ends]\label{lem:ends}
+Let $X,F\subseteq H$ be closed and $y\in\cl{X^+}$. If every factorization of $y$ into one or more elements of $H$ has a factor in $F$, then $y$ has a factor in $F$ of the form $p$ or $pzp$, with $p\in X$, $z\in\cl{X^+}$.
+\end{lemma}
+\begin{proof}
+Fix $j$. Partition approximating products into as few consecutive blocks as possible with equal $\lambda_j$-images at their ends, allowing singletons. Two blocks with the same end image could be joined with everything between. Splitting blocks of length two leaves at most $2|\lambda_j(H)|$ blocks.
+
+Fix their number and kinds on a subsequence and take limits of singletons, ends and interior products together. Some limiting block lies in $F$. A singleton suffices. Otherwise it is $pzq$ with $p,q\in X$, $\lambda_j(p)=\lambda_j(q)$ and $z\in\cl{X^+}$. As $j$ grows take limits of $p,z,q$ and their contexts in $y$. The ends coincide in the limit and $pzp\in F$.
+\end{proof}
+
+\sect{Comparison trees}\label{sec:trees}
+\begin{definition}\label{def:trees}
+For $k\ge1$, a \emph{comparison tree} $T$ is a finite rooted tree with vertex levels in $\{0,\ldots,k\}$, positive off the root. Fix an order on the children of each vertex. Each edge is ordinary or bidirected. A tree with only ordinary edges is \emph{ordinary}. An edge from $a$ to a child $b$ at level $i$ is an $i$-edge. A realization $\xi\colon V(T)\to\profwords$ satisfies $\xi(a)\le_i\xi(b)$ for ordinary edges and $\xi(a)\equiv_i\xi(b)$ for bidirected ones. A labelling $t\in K_T=M^{V(T)}$ is realizable if $t=\mu\circ\xi$ for some realization $\xi$.
+\end{definition}
+
+\begin{theorem}\label{thm:trees}
+Under the hypotheses of Theorem~\ref{thm:sep}, given a comparison tree $T$ and a morphism $\mu\colon A^*\to M$ into a finite monoid, we can compute all realizable labellings, uniformly in $k\ge1$.
+\end{theorem}
+\noindent
+We give the algorithm for ordinary trees in \S\ref{sec:ordinary} and the general algorithm in \S\ref{sec:arbitrary}.
+
+\begin{lemma}[Normalization]\label{lem:normal}
+A tree is \emph{normalized} if levels are nondecreasing down paths and constant along bidirected edges. We can normalize $T$ with root level zero, preserving ordinary trees. Every realization extends by copying profinite words to new parents, and every realization of the normalized tree restricts to one of $T$.
+\end{lemma}
+\begin{proof}
+Fix a root level $s$ below all edge levels, initially zero. A singleton takes level $s$. Otherwise remove the edges of least level $i$, normalize each component with root level $i$ and restore the removed edges between the corresponding roots, keeping their kinds. Lower the resulting root to $s$ unless incident with a bidirected edge. In that case give it a new parent at level $s$ by an ordinary $i$-edge.
+
+Either endpoint may move to its component root since all profinite words there agree modulo $\equiv_i$ (edge levels $>i$ before and after recursion).
+\end{proof}
+
+\st{Multiplicity}
+Two trees have the same \emph{shape} if they are isomorphic as rooted trees with levels, edge kinds and child order. Count copies of a shape $S$ attached to the same parent by ordinary edges regardless of labelling.
+
+For any $\mu$, extend a candidate labelling to the normalized tree by copying labels to new parents. Work from the leaves up. At each parent compare the subtrees attached by ordinary edges after reducing each of them. Keep one copy of each shape and labelling. The resulting labelling is \emph{reduced}. This leaves at most $N=|K_S|$ copies of each shape $S$ per parent. Realizability is preserved in both directions since we can restore copies in reverse order by copying the survivor's realization.
+
+\sect{Generation of projected realizations}\label{sec:generation}
+\subsection{Projection generation}
+A merge uses two copies to produce one. For the proof in \S\ref{sec:attach} we allow up to $C=N2^N$ copies of each shape $S$ per parent, including in premises, where $N=|K_S|$.
+
+\begin{definition}[Generation]\label{def:generation}
+For all normalized trees within these bounds define $D_T\colon\profwords\to\mathcal P(K_T)$ simultaneously. Whole trees in the algorithm have root level zero. A detached tree keeps its root level. Put $D_T(X)=\bigcup_{v\in X}D_T(v)$ and $\uparrow_i u=\{v:u\le_i v\}$. A labelling $m\in K_S$ is \emph{generated at $u$} if $m\in D_S(u)$ and \emph{generated} if this holds for some $u$. For $S$ rooted at level $i\ge1$ it is \emph{generated above $u$} if $m\in D_S(\uparrow_i u)$.
+
+Call the bidirected components, including singletons, \emph{blocks}. Take the least family of pairs $(t,u)$, written $t\in D_T(u)$, closed under the following rules. For a nonsingleton root block $B$ at level $i$, cut its bidirected edges, leaving $T_b$ at each $b\in B$. With $r$ the root, the sole rule is \emph{block assembly}
+\[
+ \frac{t_b\in D_{T_b}(w_b),\quad w_b\equiv_i w_r\qquad(b\in B)}
+      {(t_b)_{b\in B}\in D_T(w_r)}.
+\]
+Thus at $u$ the root uses $u$ itself, the other components any representatives in $[u]_i$. Above $u$ all components use representatives of one common class above $u$.
+
+For a singleton root block use the unit $(1_{K_T},\eps)$, diagonal letters $(\diag_T(c),c)$ for $c\in A$, products, limits of pairs $(t,u)$ and \emph{merge}. Here $\diag_T(c)$ has constant value $\mu(c)$, also for $c=\eps$. Let $S$ be rooted at level $i\ge1$. For such $T$ form $T+nS$ by adding $n$ distinguished copies of $S$ at the root by ordinary $i$-edges compatible with normalization. Identify $K_{T+nS}=K_T\times K_S^n$. In premise and conclusion independently, permute root children with their labellings. Merge the two flanks $e,e'$ around the middle $m$ pointwise on $S$ by
+\[
+ \frac{h^2=h\qquad p=(t,e,e')\in D_{T+2S}(h)\qquad p^2=p\qquad m\in D_S(\uparrow_i h)}
+      {(t,eme')\in D_{T+S}(h)}.
+\]
+\end{definition}
+
+\st{Examples}
+For a one-vertex tree the unit, letters, products and limits generate just the label $\mu(u)$ at $u$. In the following merge $S$ consists of a bidirected $i$-edge. The two entries of $m=(m_0,m_1)$ use representatives of the same class above $h$.
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=.57cm,>=Stealth,thick,draw=ink,
+ lab/.style={font=\scriptsize,inner sep=1.4pt,fill=white},every node/.style={inner sep=2pt}]
+\node (s) at (0,0) {$t$};
+\foreach \y/\n/\labA/\labB in {1/X/e_0/e_1,-1/Y/e'_0/e'_1}{
+\node (a\n) at (1.45,\y) {$\labA$};
+\node (b\n) at (3.05,\y) {$\labB$};
+\draw[->] (s)--node[lab] {$i$}(a\n);
+\draw[<->,accent] (a\n)--node[lab] {$i$}(b\n);}
+\node at (4.35,0) {$\xrightarrow{\ \ m\ \ }$};
+\node (r) at (5.5,0) {$t$};
+\node (u) at (7.4,0) {$e_0m_0e'_0$};
+\node (v) at (10.15,0) {$e_1m_1e'_1$};
+\draw[->] (r)--node[lab] {$i$}(u);
+\draw[<->,accent] (u)--node[lab] {$i$}(v);
+\end{tikzpicture}
+\end{center}
+
+\begin{lemma}\label{lem:sound}
+Every $t\in D_T(u)$ has a realization rooted at $u$. Both $D_T$ and $u\mapsto D_S(\uparrow_i u)$ are relational morphisms of monoids with closed graphs.
+\end{lemma}
+\begin{proof}
+For merge multiply realizations of the flanks around the middle, using $h\le_i y_1,z,y_2$, whence $h=h^3\le_i y_1zy_2$. At limits extract all vertices simultaneously. By leastness, permuting root children or changing a singleton root block's level compatibly with normalization preserves generation.
+
+All diagonals occur. For assembly multiply representatives or extract their limits together, preserving equivalence to the root representative. Likewise for generation above $u$ use products and simultaneous limits of witnesses $v\ge_i u$.
+\end{proof}
+
+\subsection{Derived rules and completeness}
+\begin{lemma}[Detachment]\label{lem:detach}
+\[
+ \frac{(t,m)\in D_{T+S}(u)}
+      {t\in D_T(u)\qquad m\in D_S(\uparrow_i u)}.
+\]
+\end{lemma}
+\begin{proof}
+Prove this by leastness for simultaneous deletion of any subtrees attached to the root by ordinary edges. Use Lemma~\ref{lem:sound} for products and limits, extracting all representatives together. If the merged copy is deleted, drop both flanks from the premise. Their labellings and the middle are generated above $h$, hence their product above $h^3=h$. Otherwise project the premise and repeat the merge. Within a larger block invert assembly first and detach in the corresponding component.
+\end{proof}
+
+\begin{lemma}[Splitting]\label{lem:split}
+For $x,y\in\profwords$ and $c\in A\cup\{\eps\}$ the left rule holds for a singleton root block, the right for any root block at level $i\ge1$.
+\[
+ \frac{t\in D_T(xcy)}{t\in D_T(x)\diag_T(c)D_T(y)}
+ \qquad
+ \frac{t\in D_T(\uparrow_i(xcy))}{t\in D_T(\uparrow_i x)\diag_T(c)D_T(\uparrow_i y)}.
+\]
+Both converses hold.
+\end{lemma}
+\begin{proof}
+Prove the first rule simultaneously for all root deletions by leastness. Letters and the unit split directly. For products compare two cuts by fixing their marks and the first $n$ coordinates of their pieces. Both regular product closures contain the given profinite word, so one word admits both cuts. Fix their order on a subsequence and take limits of intervening factors. Likewise a cut of a limit lifts along a subsequence to convergent cuts.
+
+If the merged copy is deleted, split the projected premise. Otherwise for $p=(t,e,e')$ and $g=(t,eme')$ compare $h=xcy=hh$. For a cut in the first copy write $h=xcy'$, $y=y'h$. Drop the second flank, split the projected premise there and append $g$, since $(t,e)g=g$ by $p^2=p$. In the second copy drop the first flank and prepend $g$ using $g(t,e')=g$.
+
+For the second rule lift the cut to the representative at the root by Lemma~\ref{lem:cut} for a singleton block. Otherwise lift the common class once by Lemma~\ref{lem:class}, split each $T_b$ by the first rule and reassemble. Multiplication gives both converses.
+\end{proof}
+
+Taking $c=\eps$ shows that $D_T$ for singleton root blocks and $u\mapsto D_S(\uparrow_i u)$ for all $S$ rooted at level $i$ are powerset morphisms. The set $D_S(\uparrow_i\eps)$ may strictly contain $\{1_{K_S}\}$.
+
+\begin{lemma}[Merge at an idempotent]\label{lem:merge}
+The following rule holds for arbitrary $p$.
+\[
+ \frac{h^2=h\qquad p=(t,e,e')\in D_{T+2S}(h)\qquad m\in D_S(\uparrow_i h)}
+      {(t,eme')\in D_{T+S}(h)}.
+\]
+\end{lemma}
+\begin{proof}
+Splitting $h=hh$ gives arbitrarily long factorizations of $p$ at $h$. Take two equal nonempty prefix products before the end and power the intervening block to obtain $p=\ell f r$ with $\ell,f,r\in D_{T+2S}(h)$ and $f^2=f$. Index the flanks by $1,2$. By detachment merge $f$ around $r_1m\ell_2\in D_S(\uparrow_i h)$. Multiply by $\ell$ without flank 2 on the left and $r$ without flank 1 on the right. This gives $\ell_1 f_1(r_1m\ell_2)f_2r_2=eme'$ and restores every other entry.
+\end{proof}
+
+\begin{samepage}
+\begin{theorem}[Attachment]\label{thm:attach}
+If $T$ has a singleton root block with fewer than $N=|K_S|$ copies of $S$ at the root, the following rule is admissible, even if other shapes are at their bounds.
+\[
+ \frac{t\in D_T(u)\qquad m\in D_S(\uparrow_i u)}
+      {(t,m)\in D_{T+S}(u)}
+\]
+\end{theorem}
+\end{samepage}
+\noindent
+We prove admissibility in \S\ref{sec:attach}.
+\begin{corollary}[Completeness]\label{cor:complete}
+For every realization $\xi$ with reduced projected labelling and root $r$, we have $\mu\circ\xi\in D_T(\xi(r))$.
+\end{corollary}
+\begin{proof}
+Assuming Theorem~\ref{thm:attach}, work bottom-up at the prescribed profinite words. At each vertex attach the subtrees along ordinary edges, then assemble each block. Every attachment adds a copy among at most $N$.
+\end{proof}
+
+\sect{Admissibility of the attachment rule}\label{sec:attach}
+\begin{corollary}[Repeated ends]\label{cor:repeated}
+Let $H,G$ be as in Theorem~\ref{thm:forest} and $K$ a finite semigroup. Let $R,Q\colon H\to\mathcal P(K)$ have closed graphs, allowing empty values, with $R(vw)\subseteq R(v)R(w)$ and $Q(v)Q(w)\subseteq Q(vw)$. Suppose $x\in H$ satisfies $R(x)\nsubseteq Q(x)$ but $R(g)\subseteq Q(g)$ for every $g\in G$ dividing $x$. Then $x$ has factors $p_jz_jp_j$ with
+\[
+ p_j,z_j\longrightarrow h=h^2,\qquad R(p_jz_jp_j)\nsubseteq R(p_j)\cup Q(h).
+\]
+\end{corollary}
+\begin{proof}
+Put $Q_m(v)=\bigcup_{\lambda_m(w)=\lambda_m(v)}Q(w)$. Choose $m$ with $Q_m(x)=Q(x)$. Otherwise some fixed label outside $Q(x)$ occurs in $Q(w)$ along a sequence $w\to x$, contradicting closedness. Keep $m$ fixed. Then $F=\{v:R(v)\nsubseteq Q_m(v)\}$ contains $x$ and is closed by fixing an offending label on a subsequence. Multiplying witnesses gives $Q_m(v)Q_m(w)\subseteq Q_m(vw)$, so the complement of $F$ is closed under products.
+
+For each $j\ge m$ prove by induction on depth for $\lambda_j$ that every $y\in F$ dividing $x$ has a factor $pzp\in F$ with $p\notin F$ and $\lambda_j(p)=\lambda_j(z)=e=e^2$. Leaves are excluded and a binary product has a child in $F$. In the ternary case $y\in\cl{X^+}$ since both ends belong to the set $X$ of Theorem~\ref{thm:forest}. Every factorization of $y$ meets $F$, so Lemma~\ref{lem:ends} gives $p$ or $pzp$ in $F$ with $p\in X$, $z\in\cl{X^+}$. If $p\in F$ use induction there. Otherwise $pzp$ suffices.
+
+Apply this to $x$ and take simultaneous limits $p_j,z_j\to h=h^2$ on a subsequence. Eventually $Q_m(p_jz_jp_j)=Q_m(p_j)=Q_m(h)$ contains both $R(p_j)$ and $Q(h)$. Discard the initial terms.
+\end{proof}
+
+\begin{samepage}
+Let $H,K$ be monoids. To bound duplications we use \emph{setwise factors} $Z$ of $B$, i.e., $B=XZY$ in $\mathcal P(K)$.
+\begin{lemma}[Growth under insertion]\label{lem:growth}
+If a powerset morphism $R\colon H\to\mathcal P(K)$ satisfies $R(\ell pr)\subseteq R(\ell pzpr)$ and $R(pzp)\nsubseteq R(p)$, each setwise factor of $R(p)$ is properly contained in one of $R(\ell pzpr)$.
+\end{lemma}
+\begin{proof}
+For $R(p)=XZY$ the first inclusion gives $R(\ell pzpr)=R(\ell)X(Z\cup ZYR(z)XZ)YR(r)$. The union strictly enlarges $Z$, since otherwise $R(pzp)\subseteq R(p)$.
+\end{proof}
+\end{samepage}
+
+\begin{lemma}[Generators of the graph]\label{lem:generators}
+If $U$ has singleton root block, the unit, diagonal letters and merge outputs of Definition~\ref{def:generation} form a closed set $G$ with $\cl{G^*}=H=\{(s,v):s\in D_U(v)\}$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:sound} take limits of merge witnesses fixing positions and labellings on a subsequence. Leastness gives equality since we keep all merges and assembly cannot conclude on $U$.
+\end{proof}
+
+Fix $S$ rooted at level $i\ge1$, $N=|K_S|$ and $C=N2^N$. Let $U$ have a singleton root block where $S$ can be attached but is absent. For $1\le n\le C$ we can \emph{attach $n$ copies to $U$ at $u$} if
+\[
+ D_{U+nS}(u)=D_U(u)\times D_S(\uparrow_i u)^n.
+\]
+The power denotes lists with repetitions. Detachment gives $\subseteq$.
+
+\begin{lemma}[Failure of attachment]\label{lem:failure}
+Suppose $2n\le C$ and attachment of $n$ copies to $U$ fails at $u$. At some factor $p$ of $u$ either attachment of $n$ fails after duplicating a subtree at the root of $U$ within its bound, or attachment of $2n$ to $U$ fails and every setwise factor of $D_S(\uparrow_i p)$ is properly contained in one of $D_S(\uparrow_i u)$.
+\end{lemma}
+\begin{proof}
+On $H$ of Lemma~\ref{lem:generators} take $K=K_S^n$ and put
+\[
+ R(s,v)=D_S(\uparrow_i v)^n,\qquad Q(s,v)=\{b:(s,b)\in D_{U+nS}(v)\}.
+\]
+On $H$, splitting each entry gives $R(xy)=R(x)R(y)$ and products give $Q(x)Q(y)\subseteq Q(xy)$. Both graphs are closed by Lemma~\ref{lem:sound}. Take $x=(t,u)$ with $R(x)\nsubseteq Q(x)$.
+
+If $R(s,v)\nsubseteq Q(s,v)$ at a generator dividing $x$, take $b$ in the difference. At the unit we can merge $2n$ unit flanks in pairs around the entries of $b$ by Lemma~\ref{lem:merge}. For a letter $c$ split each entry at $\eps c\eps$ and use this on both sides of the diagonal. Thus the generator comes from a merge into $U=T+J$. The premise $T+2J$ is within bounds and $J\ne S$. Attachment of $n$ fails there at $v$. Otherwise attach $b$ to the premise and repeat the merge by Lemma~\ref{lem:merge}.
+
+Suppose now $R(g)\subseteq Q(g)$ for all $g\in G$ dividing $x$. Corollary~\ref{cor:repeated} gives, after stabilizing the old labels,
+$(s,p_j),(s,z_j)\to(s,h)=(s,h)^2$ with $u=\ell_jp_jz_jp_jr_j$ and
+$R(s,p_jz_jp_j)\nsubseteq R(s,p_j)\cup Q(s,h)$.
+In each fixed coordinate $p_jz_jp_j$ and $p_j$ eventually agree, so $\ell_jp_jr_j\to u$. By finiteness and closedness, for one sufficiently large $j$ (indices suppressed),
+\[
+ D_S(\uparrow_i(\ell pr))\subseteq D_S(\uparrow_i u),\quad
+ D_S(\uparrow_i z)\subseteq D_S(\uparrow_i h),\quad D_{U+2nS}(p)\subseteq D_{U+2nS}(h).
+\]
+Take $b\in R(s,pzp)\setminus(R(s,p)\cup Q(s,h))$ and split its entries over $p,z,p$. If $2n$ copies attach at $p$, the flanks occur jointly with $s$ there, hence at $h$. Merge them in pairs around the middles at $h$ by Lemma~\ref{lem:merge}. This puts $b$ in $Q(s,h)$, a contradiction. Some entry of $b$ lies outside $D_S(\uparrow_i p)$, so Lemma~\ref{lem:growth} applies to $v\mapsto D_S(\uparrow_i v)$.
+\end{proof}
+
+\begin{lemma}[Simultaneous attachment]\label{lem:simultaneous}
+We can attach $n\ge1$ copies to $U$ at $u$ if $n2^{|Z|}\le C$ for every setwise factor $Z$ of $D_S(\uparrow_i u)$, in particular if $n\le N$.
+\end{lemma}
+\begin{proof}
+Fix the set of shapes at the root of $U+nS$ and maximize the number of children there over counterexamples $(U,u,n)$, possible by the bounds. Taking $Z=D_S(\uparrow_i u)\ne\varnothing$ gives $2n\le C$. Apply Lemma~\ref{lem:failure}. A duplication in $U$ preserves the condition by splitting. In the second case strict inclusion gives $(2n)2^{|Z|}\le C$ for every setwise factor $Z$ at $p$. Either case gives more children with the same shapes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:attach}]
+Write $T=U+rS$ with $S$ absent at the root of $U$. Detach the $r$ copies by Lemma~\ref{lem:detach}. Reattach their labellings with the new one by Lemma~\ref{lem:simultaneous} at $n=r+1\le N$ and restore their positions.
+\end{proof}
+
+\newpage
+\sect{Finite tests and soundness under tree maps}\label{sec:tests}
+\st{Augmenting $\mu$}
+For a common recognizing morphism $\mu\colon A^*\to M$, Lemma~\ref{lem:pairs} reduces separation by $\W_k$ or $\Bool(\W_k)$ to computing the pairs $(\mu(u),\mu(v))$ with $u\le_k v$ or $u\equiv_k v$, respectively. To append idempotents in Lemma~\ref{lem:maps} we augment $\mu$ so $\mu(u)=\mu(v)$ implies $\pi(u^\omega)=\pi(v^\omega)$. For each pair of distinct idempotents of $P$ take the syntactic morphism of a distinguishing base language. It factors through $\pi$ by quotient closure. Their product is a fixed extra coordinate for this base.
+
+For varying bases supply this extra coordinate. With $\V$-separation the exact number of idempotents suffices. Enumerate finite morphisms whose individual preimages belong to $\V$, testing membership by separation from the complement. Take successive products onto their images until the count is reached. Every quotient idempotent lifts by powering, and the required syntactic morphisms occur by Boolean and quotient closure.
+
+For both algorithms first augment the given morphism and write $\mu,M$ for the product and its image. Enumerate candidate labellings in this image, reduce them as in \S\ref{sec:trees} and use the bounds $N,C$ for this $M$. Project back to the given monoid after restoring copies and restricting to the original vertices.
+
+Each labelling specifies its tree. In \S\S\ref{sec:tests}--\ref{sec:arbitrary} we use normalized whole trees rooted at level zero unless specified otherwise. Targets obey the multiplicity bounds. Ordinary sources in the soundness proof have unrestricted multiplicities. Attachment at level $j$ uses an ordinary $j$-edge. Size counts vertices.
+
+\begin{definition}[Formal merges]\label{def:formal}
+Duplicate a subtree $S$ attached at the root of $T$ at level $j$ to obtain $T^+$. A formal merge of level $j$ records both root orders, the flank positions, the matching of unchanged subtrees, the premise $p=(s,e,e')$ with $p^2=p$ and the middle $m\in K_S$. Its output is $(s,eme')$. It is \emph{actual} if some $h^2=h$ satisfies $p\in D_{T^+}(h)$ and $m\in D_S(\uparrow_j h)$.
+
+For a set $E$ of formal merges add to $A$ one symbol per merge in $E$ into $T$. Map letters to diagonals and merge symbols to outputs. In the preimage of $t\in K_T$ substitute $L_p(E)$ for each merge symbol with premise $p$, since merging preserves the profinite word at the root. This defines a regular language $L_t(E)$, computable for finite $E$. Indeed, duplication adds no shape and lowers the sum of unused root multiplicities by one.
+\end{definition}
+
+\begin{definition}[Tree maps]\label{def:maps}
+Regard an ordinary $i$-edge as a downward arrow and a bidirected one as two opposite arrows. A map $f\colon U\to T$ preserves levels and sends each $i$-arrow to a possibly empty directed $i$-path. Level-zero roots correspond. The first step at a new level cannot collapse. Between trees rooted at level $i\ge1$ the root may map to any level-$i$ vertex. A realization of $t$ gives one of $t\circ f$ by transitivity and reflexivity.
+\end{definition}
+
+\begin{definition}[Comparisons]\label{def:comparisons}
+The first $j$-edge may end at any level-$j$ vertex $a$ of the merged copy. The next may stay at $a$ or continue from there. In a labelled tree $m$ rooted at level $j$, let $\tau_a$ retain $a$ (reset to level zero) and its higher subtrees, those attached at $a$ at levels $>j$. Set $m[a]=m$ for $a$ in the root block. Otherwise $m[a]$ is the subtree attached by the ordinary edge entering the block of $a$. Its level-$j$ vertices are exactly those reachable from $a$ by directed $j$-paths.
+
+For each such $a$ in the middle $m$, append $m[a]$ to $\tau_a$ by an ordinary $j$-edge to form the comparison $q$. In an actual merge $a$ has a representative $z\ge_j h$. For $j>1$ lifting needs only $z\le_{j-1}h$. In this case move the subtrees attached at the root of $p$ at levels below $j-1$ to the root of $q$, removing identically labelled repetitions among them. Attach the rest of $p$ by an ordinary $(j-1)$-edge, resetting its root to $j-1$.
+\end{definition}
+
+\begin{definition}[Tests and rounds]\label{def:tests}
+Use the supplied separation procedure for $\V$ or $\W_1$. A level-$j$ merge with premise $p$ passes on $E$ if for each comparison $q$
+\[
+\begin{array}{ll}
+ j=1 & L_p(E)\text{ is inseparable from }L_q(E)\text{ by the supplied class},\\
+ j>1 & L_q(E)\ne\varnothing .
+\end{array}
+\]
+These tests and the query $L_t(E)\ne\varnothing$ are monotone in $E$. The dependencies of a merge or query are all formal merges into the trees of its test languages or into any tree obtained from them by successive root duplications within the bounds, including all allowed root orders. Each dependency counts as one step, so we can enumerate all merges within any fixed radius.
+
+Start with a finite set $E_0$ of formal merges. In round $r+1$ retain in $E_{r+1}$ the merges of $E_r$ passing on $E_r$. The query survives this round iff $L_t(E_r)\ne\varnothing$. For the \emph{radius-$n$ test}, $n\ge1$, start with all merges within $n$ steps of the query, counting its dependencies at distance one. Test $L_t(E_{n-1})\ne\varnothing$.
+\end{definition}
+
+\begin{lemma}[Actual merges]\label{lem:actual}
+Let $F_b$ consist of actual merges whose output trees have all subtrees attached at the root of size at most $b$, allowing $b=\infty$. With this bound on $T$, $s\in D_T(u)$ implies $u\in\cl{L_s(F_b)}$. Every comparison of a merge in $F_b$ is generated, and every level-one merge in $F_b$ passes on $F_b$.
+\end{lemma}
+\begin{proof}
+For finite $b$ the multiplicity bounds make $F_b$ finite. Duplication preserves the bound, so by induction on unused multiplicities each actual merge at $h$ in $F_b$ has $h\in\cl{L_p(F_b)}$ for its premise $p$. Apply the substitution and Lemma~\ref{lem:generators}.
+
+Fix a comparison at $a$ of a level-$j$ merge at $h$. By detachment and block assembly in $m$, $a$ has a representative $z\ge_j h$ with $\tau_a$ generated at $z$ and $m[a]$ generated above $z$. For $j>1$, $z\equiv_{j-1}h$ keeps each moved subtree generated above $z$. The rest of $p$ is generated at $h$ by detachment, hence above $z$ after raising its root to $j-1$. By attachment append one subtree at a time at $z$. Levels $j$ and, when present, $j-1$ are fresh. Among lower subtrees we kept each labelling only once. Before adding a copy of any shape $S$ we therefore have fewer than $|K_S|$ copies of $S$. Thus $q$ is generated at $z$.
+
+At level one all subtrees attached at the root of $q$ come from $m$, hence have size at most $b$. Thus $h\in\cl{L_p(F_b)}$ and $z\in\cl{L_q(F_b)}$ give inseparability for either oracle by Lemma~\ref{lem:pairs}.
+\end{proof}
+
+\begin{lemma}[Survival]\label{lem:survival}
+If every merge in $F$ passes on $F$, then $L_t(F)\subseteq L_t(E_{n-1})$ in the radius-$n$ test. Every generated $t$ survives every such test.
+\end{lemma}
+\begin{proof}
+Each member of $F$ within distance $n-r$ belongs to $E_r$ by induction on $r\le n$, since its dependencies are at most one step farther. Thus $E_{n-1}$ contains all query dependencies in $F$. Take $F=F_\infty$. By Lemma~\ref{lem:actual} also $L_q(F)\ne\varnothing$ at higher levels, so every merge in $F$ passes on $F$.
+\end{proof}
+
+The tests may be cyclic since $m[a]$ may equal $m$. We induct on maps from ordinary trees. Lifting at level one needs equality of $(\omega+1)$-powers in the base quotient $P$, with contexts for products.
+
+\begin{definition}[Cost]\label{def:cost}
+For subtrees of $T$ attached at $a$ by ordinary $i$-edges use the lexicographic cost
+\[
+ c_i(T,a)=(\text{size of the largest such subtree},\;-\text{number of such subtrees})
+\]
+counting copies with repetitions. Use $(0,0)$ if there are none.
+\end{definition}
+
+\begin{lemma}[Soundness for tree maps]\label{lem:maps}
+Let $\pi$ be the base quotient. For each map $f\colon U\to T$ with $U$ ordinary we can compute $r(f)$ such that for all $r\ge r(f)$, finite $E_0$ and $t\in K_T$, every $w\in\cl{L_t(E_r)}$ admits a realization of $t\circ f$ with root $x$ satisfying
+\begin{equation}\label{ctx}
+ \pi((uxv)^{\omega+1})=\pi((uwv)^{\omega+1})\qquad\text{for all }u,v\in\profwords.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Bounded size leaves finitely many shapes of bounded multiplicity, giving a well-order. Duplication lowers the cost.
+
+\emph{Rank.} Take a maximum over paths to ignore duplicates. Sort to allow one term to give way to several smaller ones. At a vertex $a$ of $U$ compute ranks for $i$ strictly above its level. With $k$ the bound on vertex levels, put $R_{k+1}(a)=0$ and
+\[
+ R_i(a)=\left(\max_{\gamma}\operatorname{sort}_{\downarrow}
+      [R_{i+1}(b):b\text{ on }\gamma],\ c_i(T,f(a))\right).
+\]
+Take all paths of $i$-edges in $U$ starting at $a$, counting $a$ even on the trivial path. Use lexicographic order, proper prefixes smaller. Decreasingly sorted finite lists over a well-order are well-ordered. In an infinite descent with least possible initial head, heads and then their multiplicities stabilize. Removing this common block contradicts minimality.
+
+Induct on $R_1$ at the root. For every formal merge into $T$, passing or not, form the premise map and one middle map per affected source subtree as below, for all possible labellings. This finite list depends only on $f$, $k$ and the augmented morphism. Put $r(f)=1+\max_g r(g)$ over these maps, with empty maximum zero. Each $g$ has smaller rank, so the recursion terminates and induction applies at round $r-1$.
+
+Along a factorization given by the substitution for $L_t(E_r)$ multiply realizations on the same map $f$, using \eqref{ctx} to replace one factor at a time. For limits extract all vertices simultaneously. The unit and letters give diagonals, so it suffices to treat one merge in $E_r$.
+
+\emph{Premise.} Take a level-$j$ merge in $E_r$ with premise $p=(s,e,e')$, output $(s,eme')$ and $w\in\cl{L_p(E_r)}\subseteq\cl{L_p(E_{r-1})}$. It passed on $E_{r-1}$. Duplicate each subtree attached at the root of $U$ and mapped into the merged copy, sending one copy to each flank. This gives $f^+\colon U^+\to T^+$. The maximum path list at $j$ is unchanged and $c_j$ drops. At lower levels the root term drops. The set $X$ of roots of realizations of $p\circ f^+$ is closed under products since $p^2=p$, and under limits by extraction. Induction gives $v'\in X$ satisfying \eqref{ctx} at $w$.
+
+\emph{Middle.} Let $a$ be the root of one affected subtree and $b=f(a)$. Reset $a$ to level zero and map its subtree to the comparison $q$ at $b$. Send $a$ to the root, its higher subtrees into $\tau_b$ and its $j$-continuations into $m[b]$, which includes $b$ itself. For $j>1$ move the subtrees attached below level $j-1$ at the root of a copy of $U^+$ to $a$ and attach the rest by a $(j-1)$-edge, resetting its root to $j-1$. Keep all source copies, redirecting $f^+$ to the identical survivor of any deleted subtree.
+
+Each $j$-path from $a$ loses the old root term, so $R_j$ drops regardless of the new root cost. For $j>1$, on a $(j-1)$-path the old root term gives way to two smaller ones at $a$ and the copied premise root, or just the first on the trivial path. Below $j-1$ only the root term changes, decreasing each list.
+
+For $j>1$ apply induction to a word of $L_q(E_{r-1})$. This gives $z_a\le_{j-1}v_a$ at $a$ and the copied premise root. Move the lower subtrees to $v_a$ by equivalence below $j-1$, giving $v_a\in X$. For $j=1$ inseparability gives elements of $\cl{L_p(E_{r-1})},\cl{L_q(E_{r-1})}$ agreeing on the base. Induction and \eqref{ctx} give $v_a\in X,z_a$ with $\pi(v_a^{\omega+1})=\pi(z_a^{\omega+1})$. In both cases $z_a$ realizes the middle at $a$.
+
+\emph{A common root.} Repeat for every affected subtree of $U$, even for equal $f(a)$. Put $x=v'\prod_a v_a^\omega\in X$ in a fixed order. For each $a$ write $x=x_1v_a^\omega x_2$. Lemma~\ref{lem:lift} gives $x\le_j (x_1v_a^{\omega-1})z_a(v_a^\omega x_2)$. Both outer factors lie in $X$. Multiply the flanks realized there around the middle at $z_a$. Take unchanged subtrees from a realization at $x$.
+
+Check \eqref{ctx} for one appended $h=v_a^\omega$. Let $d$ be the prefix before $h$ including the left context and $y$ any right context. Since roots in $X$ share an idempotent image, $\mu(dh)=\mu(d)$. The augmentation at the start of this section gives, in $P$ with $\pi$ omitted, $(dhy)^\omega=(dy)^\omega$ and $(ydh)^\omega=(yd)^\omega$, whence $(yd)^\omega h=(yd)^\omega$. Thus
+\[
+ (dhy)^{\omega+1}=(dy)^\omega dhy=d(yd)^\omega hy=(dy)^{\omega+1}.\qedhere
+\]
+\end{proof}
+
+\sect{Deciding realizability for ordinary trees}\label{sec:ordinary}
+\begin{theorem}\label{thm:ordinary}
+On an ordinary tree $T$ the radius-$n$ test for $n=r(\mathrm{id}_T)+1$ decides realizability of reduced $t$.
+\end{theorem}
+\begin{proof}
+Normalize by Lemma~\ref{lem:normal} and remove duplicates for each candidate in the augmented image, obtaining $T,t$. Duplications and comparisons preserve ordinary trees. Compute $r(\mathrm{id}_T)$ by Lemma~\ref{lem:maps} with the actual bounds $C$ for the augmented image. Realizability gives generation by Corollary~\ref{cor:complete}, hence survival by Lemma~\ref{lem:survival}. Conversely any word of $L_t(E_{n-1})$ gives a realization by Lemma~\ref{lem:maps}. Restore deleted copies, restrict to the original vertices and project to the given monoid.
+\end{proof}
+
+\begin{corollary}\label{cor:half}
+Separation for $\W_k$ is decidable.
+\end{corollary}
+\begin{proof}
+On one ordinary $k$-edge Theorem~\ref{thm:ordinary} computes the pairs $(\mu(u),\mu(v))$ with $u\le_k v$ of Lemma~\ref{lem:pairs}.
+\end{proof}
+
+\sect{Deciding realizability for arbitrary trees}\label{sec:arbitrary}
+\noindent
+With a bidirected edge, $\mathrm{id}_T$ no longer has the ordinary source required by Lemma~\ref{lem:maps}.
+
+\begin{lemma}[Traversals]\label{lem:traversals}
+A labelling $t$ of $T$ is realizable iff $t\circ f$ is realizable for every map $f\colon U\to T$ with $U$ ordinary.
+\end{lemma}
+\begin{proof}
+For the converse fix $n$. Replace each nonroot block of level $i$ by an ordinary $i$-path traversing it in a fixed order $n+1$ times. Attach higher subtrees recursively at every occurrence and outgoing subtrees at level $i$ after the last traversal. Projection to $T$ is a map by mutual reachability within blocks.
+
+Fix one realization of the resulting ordinary tree. Along such a path membership in the closure of each of the first $n$ languages of $\W_i$ changes at most once. Keep a traversal with no change and repeat recursively in the retained subtrees. Ordinary comparisons hold by transitivity. Taking simultaneous limits at the vertices of $T$ gives agreement on $\W_i$ within each block at level $i$.
+\end{proof}
+
+Thus survival for arbitrarily many rounds gives realizability, by Lemma~\ref{lem:maps} at $r(f)$ for each $f$. Successive tests recognize unrealizability for reduced $t$, but $r(f)$ depends on the traversal. For generated $t$, Lemma~\ref{lem:survival} gives a finite $E_0$ for each number of rounds. To recognize success we seek one finite set for all rounds. At $j>1$ the subtree attached at level $j-1$ in the comparison $q$ can contain all of $p$. To bound sizes we allow replacements for $q$.
+
+\begin{definition}[Replacement]\label{def:replace}
+With the costs of Definition~\ref{def:cost}, write $q\preceq s$ for labellings of $Q,T$ if some map $\varphi\colon Q\to T$ satisfies
+\[
+ q=s\circ\varphi,\qquad c_i(T,\varphi(a))\le c_i(Q,a)\quad\text{for every $a$ and every $i$ strictly above its level}.
+\]
+This applies also to trees rooted at the same positive level. At a level-zero root the inequalities bound the largest attached subtree at each level. With the multiplicity bounds this gives a finite search for $s,\varphi$.
+\end{definition}
+
+For each comparison $q$ at $j>1$ now require $L_s(E)\ne\varnothing$ for some $s$ with $q\preceq s$. Include the dependencies of every candidate $s$.
+
+\begin{lemma}[Modified tests]\label{lem:modified}
+If for every $r\ge0$ there is a finite $E_0$ with $L_t(E_r)\ne\varnothing$ under the modified tests, then $t$ is realizable.
+\end{lemma}
+\begin{proof}
+For a middle map $g$ into $Q$ at $j>1$ in Lemma~\ref{lem:maps}, the composite $\varphi\circ g$ has the same source paths as $g$ and no larger costs at their images. Thus the rank still drops. Include every such composite in defining $r(f)$. These thresholds serve only in the proof.
+
+For a merge passing on $E_{r-1}$, take $s,\varphi$ and a word of $L_s(E_{r-1})$ for this comparison. Induction realizes $s\circ\varphi\circ g=q\circ g$. Thus Lemma~\ref{lem:maps} still applies, giving the result by Lemma~\ref{lem:traversals}.
+\end{proof}
+
+\begin{lemma}[Compression]\label{lem:compress}
+For $1\le i\le k$ and $u\in\profwords$ there are a labelled tree $s$ rooted at level $i$ and generated above $u$, and $H\in\W_i$ with $u\in\cl H$, such that
+\[
+ q\preceq s\quad\text{for every labelled tree $q$ rooted at level $i$ and generated above some $v\in\cl H$.}
+\]
+\end{lemma}
+\noindent
+We descend from $k$ to $1$, using the following consequence at higher levels.
+\begin{lemma}[Sequences of higher trees]\label{lem:sequence}
+Assume Lemma~\ref{lem:compress} for $j>i$, where $0\le i\le k$. Let $x_n\to x$ with $t_n$ generated at $x_n$ using only levels $>i$ off the level-zero root. There is such a $t$ at $x$ with $t_n\preceq t$ infinitely often.
+\end{lemma}
+\begin{proof}
+At each $j>i$ take $s_j,H_j$ as in Lemma~\ref{lem:compress} at $x$. Eventually $x_n\in\cl{H_j}$ by regularity. Delete \emph{all} subtrees attached at the root by ordinary $j$-edges if any is larger than $s_j$. By finiteness at bounded size fix the deleted levels and remainder on one subsequence. By detachment and limits the remainder is generated at $x$. By attachment append one $s_j$ at each deleted level, now absent. All subtrees deleted there map to $s_j$ and the first cost component drops.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:compress}]
+Assume the assertion for $j>i$. If it fails at $i$, seek a failure maximal for $\le_i$. Starting at any failure, for each $G\in\W_i$ in turn replace the current profinite word $w$ by a failing $v\in\cl G$ with $w\le_i v$ whenever possible. A subsequential limit $u$ lies above every term and still fails. Indeed, if $s,H$ worked at $u$, then $s$ would be generated above every term and all late terms would belong to $\cl H$. Now every failing $v\ge_i u$ satisfies $v\equiv_i u$, since for each $G\in\W_i$ with $v\in\cl G$ we chose a term in $\cl G$ at its turn.
+
+List all labelled whole trees generated at some $v\equiv_i u$ using only levels $\ge i$ off the root. For $n\ge2$ raise the first $n$ roots from zero to $i$ and join them by bidirected edges in a path, each keeping its representative and subtrees. By block assembly the resulting $s_n$ is generated above $u$.
+
+Take the intersection $H_n$ of Lemma~\ref{lem:pairs} at $u$ for $\W_i$. Since $u\in\cl{H_n}$, failure gives $y_n\in\cl{H_n}$ and a smallest labelled tree $q_n$ rooted at level $i$ and generated above $y_n$ with $q_n\npreceq s_n$. Each subtree attached to its root block by an ordinary $i$-edge is generated above $y_n$ by detachment and transitivity, so maps into $s_n$ by minimality. For a vertex $a$ of this block, recall that $\tau_a$ retains $a$ (reset to level zero) and only its higher subtrees. We may send $a$ to any joined root $b$ of $s_n$ with $\tau_a\preceq\tau_b$, since only higher costs count at $a$ and $b$ reaches every level-$i$ vertex of $s_n$. If every $a$ had such a $b$, the maps would combine. Thus some $a_n$ satisfies $\tau_{a_n}\npreceq\tau_b$ for every joined root $b$.
+
+Let the representatives $x_n$ of $a_n$ tend to $x$ on a subsequence. For each $G\in\W_i$ with $u\in\cl G$, eventually $y_n\in\cl G$, hence $x_n\in\cl G$ since $y_n\le_i x_n$. Thus $u\le_i x$. By detachment $\tau_{a_n}$ is generated at $x_n$. If $x\equiv_i u$, Lemma~\ref{lem:sequence} gives a labelling $t$ generated at $x$ with $\tau_{a_n}\preceq t$ infinitely often. It eventually occurs on the list.
+
+Otherwise take $s,H$ witnessing the assertion at $x$ by the choice of $u$. Each $q_n$ is generated above $x_n$ by equivalence within the block. Eventually $x_n\in\cl H$, so $q_n\preceq s$. Since $s$ is generated above $u$, we can attach it to a singleton there. Thus $s$ occurs unchanged below a joined root for large $n$. By composition $q_n\preceq s_n$. Both cases contradict our choices.
+\end{proof}
+
+\begin{lemma}[One finite set for all rounds]\label{lem:finitefamily}
+For generated $t$ there is a finite $F$ with $L_t(F)\ne\varnothing$ whose merges all pass on $F$ under the modified tests.
+\end{lemma}
+\begin{proof}
+There is a bound $b$ such that each generated whole tree $q$ satisfies $q\preceq s$ for some generated $s$ with all subtrees attached at the root of size at most $b$. Otherwise take labellings escaping successive bounds and extract convergent root representatives. Lemma~\ref{lem:sequence} at $i=0$ gives one replacement infinitely often.
+
+Enlarge $b$ to include the subtrees attached at the root of $t$. For $F=F_b$ of Lemma~\ref{lem:actual} we have $L_t(F)\ne\varnothing$ and every level-one merge in $F$ passes on $F$. Each comparison $q$ at a higher level is generated, so $q\preceq s$ for some generated $s$ within the bound. Again Lemma~\ref{lem:actual} gives $L_s(F)\ne\varnothing$.
+\end{proof}
+
+\st{Decision procedure}
+For each reduced labelling $t$ as in \S\ref{sec:trees} use the modified tests with the enlarged dependencies. For $n=1,2,\ldots$ take as $E_0$ all merges within $n$ steps of the query. Reject $t$ if $L_t(E_{n-1})=\varnothing$. Otherwise continue until $E_{r+1}=E_r$. Accept if $L_t(E_r)\ne\varnothing$, else increase $n$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:trees}]
+Acceptance or an infinite search gives survival for arbitrarily many rounds, hence realizability by Lemma~\ref{lem:modified}. Conversely a realizable $t$ is generated by Corollary~\ref{cor:complete}. Take $F$ from Lemma~\ref{lem:finitefamily}. As in Lemma~\ref{lem:survival}, $L_t(E_{n-1})\supseteq L_t(F)\ne\varnothing$ for every $n$. Dependencies of reachable merges are reachable. Once $E_0$ contains every member of $F$ reachable from the query, these merges and the query survive to stabilization by monotonicity. Restore copies, restrict and project as in \S\ref{sec:ordinary}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sep}]
+Let $\mu$ be a common recognizing morphism for the input languages. Corollary~\ref{cor:half} gives $\W_k$-separation. For $\Bool(\W_k)$ the preorder is $\equiv_k$. On one bidirected $k$-edge Theorem~\ref{thm:trees} computes the pairs $(\mu(u),\mu(v))$ with $u\equiv_k v$, so Lemma~\ref{lem:pairs} applies.
+
+Given regular $L_0,\ldots,L_r$, $r\ge1$, seek a finite cover of $L_0$ by languages of the level, each disjoint from some $L_a$, $a>0$. By the finite intersections of Lemma~\ref{lem:pairs}, failure at the half-level means a common $u\in\cl{L_0}$ with $u\le_k v_a$ for some $v_a\in\cl{L_a}$ for each $a>0$. Use one ordinary $k$-edge at the root for each $a>0$. At the full level replace $\le_k$ by $\equiv_k$ and use a bidirected $k$-star.
+\end{proof}
+
+\st{Bases}
+The trivial base gives Straubing--Thérien, and group languages give the group hierarchy using \href{https://arxiv.org/abs/2205.01632}{known base separation}. All idempotents agree with $\eps$ on group languages. Allowing membership of $\eps$ to be chosen separately adds only the coordinate distinguishing it from $A^+$. Check $\eps$ separately and separate the nonempty parts at the original base. The enlarged trivial base gives dot-depth.
+\end{document}

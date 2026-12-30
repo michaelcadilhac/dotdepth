@@ -1,0 +1,147 @@
+--- a/clean-13/paperman-xii.tex
++++ b/clean-13/paperman-xii.tex
+@@ -343,14 +343,17 @@
+ Write $T=U+rS$ with $S$ absent at the root of $U$. Detach the $r$ copies by Lemma~\ref{lem:detach}. Reattach the $r$ restrictions together with $m$ by Lemma~\ref{lem:simultaneous} at $n=r+1\le |K_S|$ and restore their positions.
+ \end{proof}
+ 
+-\sect{Finite tests and soundness under tree maps}\label{sec:tests}
+-\st{From enumeration to a decision problem}
++\sect{From generation to finite tests}\label{sec:tests}
++\subsection{Reduction to one projected realization}\label{sec:reduction}
+ Theorem~\ref{thm:trees} asks us to compute all projected realizations of a given comparison tree. It suffices to decide, given a morphism $\mu\colon A^*\to M$ into a finite monoid, a normalized tree $T$ rooted at level zero and a reduced $t\in K_T$, whether $t=\mu\circ\xi$ for some realization $\xi$ of $T$.
+ 
+ Normalize the input tree once by Lemma~\ref{lem:normal}. For each map to $M$ on the resulting tree, test its reduced restriction (Lemma~\ref{lem:reduce}). Return the set of successful full maps restricted to the original vertices.
+ 
+-\st{A condition on the recognizing morphism}
+-In Lemma~\ref{lem:maps} we append idempotents to obtain a common root. To preserve agreement of $(\omega+1)$-powers in every context for level-one lifting (Lemma~\ref{lem:lift}), it suffices to assume, for all $u,v\in\profwords$,
++By Lemma~\ref{lem:sound} and Corollary~\ref{cor:complete}, $t$ is a projected realization iff $t\in D_T(u)$ for some $u$. By Lemma~\ref{lem:generators} for the singleton root block, this holds iff $t$ is a possibly empty product of diagonal letters and outputs of merges of Definition~\ref{def:generation}. Indeed, products converging to $(u,t)$ eventually have finite component $t$. Conversely generation respects products.
++
++A merge requires generation of the premise $p$ at some $h=h^2$ and of the middle above $h$. Keeping the finite data and testing comparisons separately may give different premise roots for different children. Since $p^2=p$, these roots share an idempotent $\mu$-image.
++
++In Lemma~\ref{lem:maps} we append their $\omega$-powers to a premise root to obtain a common root without changing its image. To preserve agreement of $(\omega+1)$-powers on $\V$ in every context for level-one lifting (Lemma~\ref{lem:lift}), it suffices to assume, for all $u,v\in\profwords$,
+ \begin{equation*}\tag{*}\label{eq:powers}
+  \mu(u)=\mu(v)\quad\Longrightarrow\quad
+  u^\omega\equiv_\V v^\omega.
+@@ -371,24 +374,28 @@
+ Such morphisms respect $\equiv_\V$ and map these classes onto the idempotents by powering preimages. Equal counts give injectivity, hence \eqref{eq:powers}. The distinguishing product of syntactic morphisms, taken onto its image, qualifies by the same surjection since its preimages are finite Boolean combinations of two-sided quotients of the chosen languages.
+ \end{proof}
+ 
+-In \S\S\ref{sec:tests}--\ref{sec:arbitrary} we work after normalization. Let $\mu,M$ denote the product of Lemma~\ref{lem:augmentation} and its image, also in the bounds $|K_S|$ and $C$ for every tree $S$. The trees under test and their ordinary sources have root level zero. Targets obey the multiplicity bounds. Ordinary sources in the soundness proof have unrestricted multiplicities. Attachment at level $j$ uses an ordinary $j$-edge. Size counts vertices.
++Fix one map into the product image in Lemma~\ref{lem:augmentation}. For the tests in \S\S\ref{sec:tests}--\ref{sec:arbitrary} write $\mu,M,t$ for the product morphism, its image and this map. Use this $M$ in every $K_S$ and in the bounds $|K_S|$ and $C$. Trees under test are normalized, rooted at level zero and within bounds. Attachment at level $j$ uses an ordinary $j$-edge. Size counts vertices.
++
++\subsection{The radius-\texorpdfstring{$n$}{n} test}
+ 
+ \begin{definition}[Formal merges]\label{def:formal}
+ Duplicate a subtree $S$ attached at the root of $T$ at level $j$ to obtain $T^+$. A formal merge of level $j$ records both root orders, the flank positions, the matching of unchanged subtrees, the premise $p=(s,e,e')\in K_{T^+}$ with $p^2=p$ and the middle $m\in K_S$. Its output is $(s,eme')$. It is \emph{actual} if some $h^2=h$ satisfies $p\in D_{T^+}(h)$ and $m\in D_S(\uparrow_j h)$.
+ 
+-For a set $E$ of formal merges add to $A$ one symbol per merge in $E$ into $T$. Map letters to diagonals and merge symbols to outputs. In the preimage of $t\in K_T$ substitute $L_p(E)$ for each merge symbol with premise $p$, since merging preserves the profinite word at the root. This defines a regular language $L_t(E)$, computable for finite $E$. Indeed, sum the unused multiplicities over the distinct trees already attached at the root by ordinary edges. Duplication preserves this set and lowers the sum by one.
++For a set $E$ of formal merges add to $A$ one symbol per merge in $E$ into $T$. Map letters to diagonals and merge symbols to outputs. To obtain $L_t(E)$ from the preimage of $t\in K_T$, substitute $L_p(E)$ for each merge symbol with premise $p$, since merging preserves the profinite word at the root.
+ \end{definition}
+ 
+ \begin{definition}[Tree maps]\label{def:maps}
+ Regard an ordinary $i$-edge as a downward arrow and a bidirected one as two opposite arrows. A map $f\colon U\to T$ preserves levels and sends each $i$-arrow to a possibly empty directed $i$-path. Level-zero roots correspond. The first step at a new level cannot collapse. Between trees rooted at level $i\ge1$ the root may map to any level-$i$ vertex. If $\xi$ is a realization of $T$ with projection $t$, then $\xi\circ f$ is a realization of $U$ with projection $t\circ f$ by transitivity and reflexivity.
+ \end{definition}
+ 
++In the soundness proof the ordinary sources $U$ are normalized, rooted at level zero, with unrestricted multiplicities. For each fixed $f\colon U\to T$ we shall show that if $t$ still passes the test after sufficiently many rounds of deleting merges, then $U$ has a realization with projection $t\circ f$. For ordinary $T$ take the identity.
++
+ \begin{definition}[Comparisons]\label{def:comparisons}
+ In a map to the output of a level-$j$ merge, suppose a child of the level-zero source root maps into the merged copy. The path for its edge starts with the $j$-edge into that copy and may end at any of its level-$j$ vertices $a$.
+ 
+ For $m\in K_S$ with $S$ rooted at level $j$, write $\tau_a$ for the restriction to a level-$j$ vertex $a$ and its higher subtrees, those attached at $a$ at levels $>j$. Set $m[a]=m$ for $a$ in the root block. Otherwise $m[a]$ is the restriction to the subtree attached by the ordinary edge entering the block of $a$. Its level-$j$ vertices are exactly those reachable from $a$ by directed $j$-paths.
+ 
+-For each level-$j$ vertex $a$ of $S$, form the comparison $q$ with a new level-zero root of value $m(a)$, the higher subtrees of $a$ and an ordinary $j$-edge to $m[a]$. If $h$ witnesses the merge, generation of $m$ above $h$ gives a representative $z\ge_j h$ at $a$. For $j>1$ lifting needs only $z\le_{j-1}h$. In this case add a $(j-1)$-child at the root of $q$ with the root value of $p$ and all subtrees attached at the root of $p$ at levels $\ge j-1$. Move the lower ones to the root of $q$. Among the moved copies of each tree $J$, keep one for each distinct restriction of $p$.
++For each level-$j$ vertex $a$ of $S$, form the comparison $q$ with a new level-zero root of value $m(a)$, the higher subtrees of $a$ and an ordinary $j$-edge to $m[a]$. For $j>1$ supply the lower comparison of Lemma~\ref{lem:lift} by copying the root of $p$ with all its subtrees at levels $\ge j-1$ as a $(j-1)$-child of the root of $q$. Move the lower ones to the root of $q$. Among the moved copies of each tree $J$, keep one for each distinct restriction of $p$.
+ \end{definition}
+ 
+ \begin{definition}[Tests and rounds]\label{def:tests}
+@@ -399,18 +406,28 @@
+  j>1 & L_q(E)\ne\varnothing .
+ \end{array}
+ \]
+-These tests and the query $L_t(E)\ne\varnothing$ are monotone in $E$. The dependencies of a merge or query are all formal merges into the trees of its test languages or into any tree obtained from them by successive root duplications within the bounds, including all allowed root orders. Each dependency counts as one step, so we can enumerate all merges within any fixed radius.
++The query is $L_t(E)\ne\varnothing$. The \emph{dependencies} of a merge or query are all formal merges into the trees of its test languages or into any tree obtained from them by successive root duplications within the bounds, including all allowed root orders. Each dependency counts as one step.
+ 
+ Start with a finite set $E_0$ of formal merges. In round $r+1$ retain in $E_{r+1}$ the merges of $E_r$ passing on $E_r$. The query survives this round iff $L_t(E_r)\ne\varnothing$. For the \emph{radius-$n$ test}, $n\ge1$, start with all merges within $n$ steps of the query, counting its dependencies at distance one. Test $L_t(E_{n-1})\ne\varnothing$.
+ \end{definition}
+ 
++\begin{lemma}[Effectiveness of the tests]\label{lem:effective}
++Each merge or query has a computable finite set of dependencies. Its languages are regular for any $E$, depend only on the intersection of $E$ with this set and are computable for finite $E$. Languages, tests and query are monotone in $E$. The radius-$n$ test is decidable for any given $n\ge1$.
++\end{lemma}
++\begin{proof}
++Sum the unused multiplicities over the distinct trees attached at the root by ordinary edges. Duplication preserves this set and lowers the sum by one. For each merge or query take all its test languages and enumerate all successive duplications, root orders, positions, matchings, idempotent premises and middles.
++
++The preimage in Definition~\ref{def:formal} is regular over a finite alphabet. By induction on the sum, substitution gives a regular language determined by the dependencies, effectively for finite $E$. Enlarging $E$ retains all symbols and enlarges the substituted languages. Inseparability persists when either language grows. Iterate dependency enumeration $n$ times to obtain $E_0$. Compute $E_1,\ldots,E_{n-1}$ using the supplied separation procedure at level one and nonemptiness at higher levels, then test $L_t(E_{n-1})\ne\varnothing$.
++\end{proof}
++
++\subsection{Completeness of the tests}
+ \begin{lemma}[Actual merges]\label{lem:actual}
+ Let $F_b$ consist of actual merges whose output trees have all subtrees attached at the root of size at most $b$, allowing $b=\infty$. With this bound on $T$, $s\in D_T(u)$ implies $u\in\cl{L_s(F_b)}$. Every comparison of a merge in $F_b$ is generated, and every level-one merge in $F_b$ passes on $F_b$.
+ \end{lemma}
+ \begin{proof}
+-For finite $b$ the multiplicity bounds make $F_b$ finite. Duplication preserves the bound, so by induction on the sum of unused multiplicities in Definition~\ref{def:formal} each actual merge at $h$ in $F_b$ has $h\in\cl{L_p(F_b)}$ for its premise $p$. Apply the substitution and Lemma~\ref{lem:generators}.
++For finite $b$ the multiplicity bounds make $F_b$ finite. Duplication preserves the bound, so by induction on the sum of unused multiplicities in the proof of Lemma~\ref{lem:effective} each actual merge at $h$ in $F_b$ has $h\in\cl{L_p(F_b)}$ for its premise $p$. Apply the substitution and Lemma~\ref{lem:generators}.
+ 
+-For a level-$j$ merge in $F_b$ with middle $m\in K_S$, consider the comparison $q$ at a level-$j$ vertex $a$ of $S$. Fix $h$ witnessing the merge. Detach successively down to the block of $a$. In its assembly take the representative $z$ at $a$. For a singleton block take $z\ge_j h$ at which $m[a]$ is generated. Thus $z\ge_j h$, $\tau_a$ is generated at $z$ and $m[a]$ above $z$. By invariance for singleton root blocks (Lemma~\ref{lem:sound}), the copy of $\tau_a$ with root at level zero is generated at $z$. For $j>1$ detach the lower subtrees of $p$. The same invariance gives the new $(j-1)$-child with all its subtrees generated at $h$. Since $z\equiv_{j-1}h$, this subtree and the detached ones are generated above $z$ at their respective levels.
++For a level-$j$ merge in $F_b$ with middle $m\in K_S$, consider the comparison $q$ at a level-$j$ vertex $a$ of $S$. Fix $h$ witnessing the merge. Detach successively down to the block of $a$. In its assembly take the representative $z$ at $a$. For a singleton block take $z\ge_j h$ at which $m[a]$ is generated. Thus $z\ge_j h$, $\tau_a$ is generated at $z$ and $m[a]$ above $z$. By invariance for singleton root blocks (proof of Lemma~\ref{lem:sound}), the copy of $\tau_a$ with root at level zero is generated at $z$. For $j>1$ detach the lower subtrees of $p$. The same invariance gives the new $(j-1)$-child with all its subtrees generated at $h$. Since $z\equiv_{j-1}h$, this subtree and the detached ones are generated above $z$ at their respective levels.
+ 
+ Levels $j$ and, when present, $j-1$ are fresh. Among the moved lower copies of each tree $J$ we kept one for each distinct restriction of $p$, hence at most $|K_J|$. Thus each attachment at $z$ respects the bound of Theorem~\ref{thm:attach}, giving $q$ at $z$.
+ 
+@@ -421,9 +438,10 @@
+ If every merge in $F$ passes on $F$, then $L_t(F)\subseteq L_t(E_{n-1})$ in the radius-$n$ test. Every generated $t$ survives every such test.
+ \end{lemma}
+ \begin{proof}
+-Each member of $F$ within distance $n-r$ belongs to $E_r$ by induction on $r\le n$, since its dependencies are at most one step farther. Thus $E_{n-1}$ contains all query dependencies in $F$. Take $F=F_\infty$. By Lemma~\ref{lem:actual} also $L_q(F)\ne\varnothing$ at higher levels, so every merge in $F$ passes on $F$.
++Each member of $F$ within distance $n-r$ belongs to $E_r$ by induction on $r\le n$, since its dependencies are at most one step farther and the tests are monotone by Lemma~\ref{lem:effective}. Thus $E_{n-1}$ contains all query dependencies in $F$, giving the inclusion. Take $F=F_\infty$. By Lemma~\ref{lem:actual} also $L_q(F)\ne\varnothing$ at higher levels, so every merge in $F$ passes on $F$.
+ \end{proof}
+ 
++\subsection{Soundness for ordinary source trees}
+ The tests may be cyclic since $m[a]$ may equal $m$. We induct on maps from ordinary trees. Lifting at level one needs agreement of $(\omega+1)$-powers on $\V$, with contexts for products.
+ 
+ \begin{definition}[Cost]\label{def:cost}
+@@ -450,7 +468,7 @@
+ \]
+ Take all paths of $i$-edges in $U$ starting at $a$, counting $a$ even on the trivial path. Use lexicographic order, proper prefixes smaller. Decreasingly sorted finite lists over a well-order are well-ordered. In an infinite descent with least possible initial head, heads and then their multiplicities stabilize. Removing this common block contradicts minimality.
+ 
+-Induct on $R_1$ at the root. For a formal merge into $T$, the affected subtrees are those attached at the root of $U$ that $f$ sends into the merged copy. For every such merge, passing or not, form the premise map and one middle map per affected subtree as below, for all choices of $p,m$. This finite list depends only on $f$, $k$ and $\mu$. Put $r(f)=1+\max_g r(g)$ over these maps, with empty maximum zero. Each $g$ has smaller rank, so the recursion terminates and induction applies at round $r-1$.
++\emph{Computation of $r(f)$.} Induct on $R_1$ at the root. For a formal merge into $T$, the affected subtrees are those attached at the root of $U$ that $f$ sends into the merged copy. For every such merge, passing or not, form the premise map and one middle map per affected subtree as below, for all choices of $p,m$. This finite list depends only on $f$, $k$ and $\mu$. Put $r(f)=1+\max_g r(g)$ over these maps, with empty maximum zero. Each $g$ has smaller rank, so the recursion terminates and induction applies at round $r-1$.
+ 
+ Along a factorization given by the substitution for $L_t(E_r)$ multiply realizations of $U$ whose projections are the respective factors of $t$ composed with $f$, using \eqref{ctx} to replace one factor at a time. For limits extract all vertices simultaneously. The unit and letters give diagonals, so it suffices to treat one merge in $E_r$.
+ 
+@@ -474,22 +492,24 @@
+ 
+ \sect{Computing projected realizations of ordinary trees}\label{sec:ordinary}
+ \begin{theorem}\label{thm:ordinary}
+-For an ordinary tree $T$ and reduced $t\in K_T$ from \S\ref{sec:tests}, the radius-$n$ test with $n=r(\mathrm{id}_T)+1$ decides whether $t$ is a projected realization of $T$.
++Under the hypotheses of Theorem~\ref{thm:sep}, we can compute all projected realizations of a given ordinary comparison tree under a given morphism from $A^*$ into a finite monoid, uniformly in $k\ge1$.
+ \end{theorem}
++\noindent
++Normalize by Lemma~\ref{lem:normal} and reduce each map by Lemma~\ref{lem:reduce}. For each lift $t\in K_T$ of the reduced map into the product image of Lemma~\ref{lem:augmentation}, compute $n=r(\mathrm{id}_T)+1$ by Lemma~\ref{lem:maps}. Accept $t$ iff it survives the radius-$n$ test of Definition~\ref{def:tests}. Return the restrictions of the successful full maps as in \S\ref{sec:reduction}.
+ \begin{proof}
+-Duplications and comparisons preserve ordinary trees. Compute $r(\mathrm{id}_T)$ by Lemma~\ref{lem:maps}. If $t$ is a projected realization, Corollary~\ref{cor:complete} gives generation, hence survival by Lemma~\ref{lem:survival}. Conversely any word of $L_t(E_{n-1})$ gives a realization of $T$ with projection $t$ by Lemma~\ref{lem:maps}.
++Normalization, reduction, duplication and comparison preserve ordinary trees. Lemma~\ref{lem:effective} gives the test. A projected realization $t$ is generated by Corollary~\ref{cor:complete}, hence survives by Lemma~\ref{lem:survival}. Conversely a word of $L_t(E_{n-1})$ gives a realization with projection $t$ by Lemma~\ref{lem:maps} at $\mathrm{id}_T$ and $n-1=r(\mathrm{id}_T)$.
+ \end{proof}
+ 
+ \begin{corollary}\label{cor:half}
+ Under the hypotheses of Theorem~\ref{thm:sep}, separation for $\W_k$ is decidable.
+ \end{corollary}
+ \begin{proof}
+-For a common recognizing morphism $\mu$, applying \S\ref{sec:tests} and Theorem~\ref{thm:ordinary} to one ordinary $k$-edge computes the pairs $(\mu(u),\mu(v))$ with $u\le_k v$ of Lemma~\ref{lem:pairs}.
++Take a common recognizing morphism $\mu$ for the input languages with accepting sets $P,Q$ respectively. On one ordinary $k$-edge Theorem~\ref{thm:ordinary} computes the pairs $(\mu(u),\mu(v))$ with $u\le_k v$. By Lemma~\ref{lem:pairs} inseparability holds iff some pair lies in $P\times Q$.
+ \end{proof}
+ 
+ \sect{Computing projected realizations of arbitrary trees}\label{sec:arbitrary}
+ \noindent
+-Let $t\in K_T$ be a reduced input from \S\ref{sec:tests}. With a bidirected edge, $\mathrm{id}_T$ no longer has the ordinary source required by Lemma~\ref{lem:maps}.
++Let $t\in K_T$ be a reduced map to be tested under the product morphism of Lemma~\ref{lem:augmentation}. With a bidirected edge, $\mathrm{id}_T$ no longer has the ordinary source required by Lemma~\ref{lem:maps}.
+ 
+ \begin{lemma}[Traversals]\label{lem:traversals}
+ An element $t\in K_T$ is a projected realization of $T$ iff $t\circ f$ is a projected realization of $U$ for every tree map $f\colon U\to T$ with $U$ ordinary.
+@@ -558,7 +578,7 @@
+ \end{proof}
+ 
+ \st{Decision procedure}
+-For each reduced $t\in K_T$ from \S\ref{sec:tests} use the modified tests with the enlarged dependencies. For $n=1,2,\ldots$ take as $E_0$ all merges within $n$ steps of the query. Reject $t$ if $L_t(E_{n-1})=\varnothing$. Otherwise continue until $E_{r+1}=E_r$. Accept if $L_t(E_r)\ne\varnothing$, else increase $n$.
++For each reduced $t\in K_T$ from \S\ref{sec:reduction} use the modified tests with the enlarged dependencies. For $n=1,2,\ldots$ take as $E_0$ all merges within $n$ steps of the query. Reject $t$ if $L_t(E_{n-1})=\varnothing$. Otherwise continue until $E_{r+1}=E_r$. Accept if $L_t(E_r)\ne\varnothing$, else increase $n$.
+ 
+ \begin{samepage}
+ \begin{proof}[Proof of Theorem~\ref{thm:trees}]

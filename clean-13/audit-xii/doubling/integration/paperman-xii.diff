@@ -1,0 +1,220 @@
+--- a/clean-13/paperman-xii.tex
++++ b/clean-13/paperman-xii.tex
+@@ -18,6 +18,7 @@
+ \newcommand{\V}{\mathcal V}
+ \newcommand{\leqv}{\le_{\mathcal L}}
+ \newcommand{\cl}[1]{\overline{#1}}
++\def\relto{\xrightarrow{\scriptscriptstyle \triangle}}
+ \DeclareMathOperator{\diag}{diag}
+ \DeclareMathOperator{\Pol}{Pol}
+ \DeclareMathOperator{\Bool}{Bool}
+@@ -128,8 +129,13 @@
+ 
+ Every generated $t\in D_T(u)$ has a realization rooted at $u$. For merge use $h\le_i y_1,z,y_2$, whence $h=h^3\le_i y_1zy_2$. At limits extract all vertices simultaneously.
+ 
++\st{Relational morphisms}
++A \emph{relational morphism} $R\colon H\relto K$ of semigroups is a map $H\to 2^K$ with $R(x)\ne\varnothing$ and $R(x)R(y)\subseteq R(xy)$ (setwise product) for all $x,y\in H$. For monoids we also require $1_K\in R(1_H)$. We call $R$ a \emph{powerset morphism} if $R(x)R(y)=R(xy)$, that is, $R\colon H\to 2^K$ is a semigroup morphism.
++
++For $H$ profinite and $K$ finite, $R\colon H\to 2^K$ has \emph{closed graph} if $x_n\to x$ and $a\in R(x_n)$ for all $n$ imply $a\in R(x)$.
++
+ \st{Derived rules and completeness}
+-By leastness, permuting root children or changing the level of a singleton root block compatibly with normalization preserves generation. Assembly gives products and limits also for nonsingleton blocks. Multiply representatives, or extract them together, keeping the prescribed root word and equivalence to it. Thus all diagonals occur and permission respects products and limits.
++By leastness, permuting root children or changing the level of a singleton root block compatibly with normalization preserves generation. For assembly multiply representatives or extract their limits together, keeping equivalence to the root word. Thus all diagonals occur and every $D_T$ is a relational morphism of monoids with closed graph. So is $u\mapsto D_S(\uparrow_i u)$ for every $i$-branch $S$, by products and simultaneous limits of witnesses $v\ge_i u$ with $m\in D_S(v)$.
+ 
+ \emph{Detachment.} We have
+ \[
+@@ -160,6 +166,8 @@
+ 
+ For the second rule lift the cut to the root word for a singleton block. Otherwise lift the common class once, split each $T_b$ by the first rule and reassemble. Multiplication gives both converses.
+ 
++Taking $c=\eps$ shows that $D_T$ is a powerset morphism for $T$ with singleton root block, and $u\mapsto D_S(\uparrow_i u)$ is one for every $i$-branch $S$. Even for monoids $R(1_H)$ may strictly contain $\{1_K\}$, as can occur for $D_S(\uparrow_i\eps)$.
++
+ \emph{Merge at an idempotent.} We can drop $p^2=p$ and infer
+ \[
+  \frac{w^2=w\qquad p=(t,a,e)\in D_{T+2S}(w)\qquad\delta\in D_S(\uparrow_i w)}
+@@ -167,100 +175,106 @@
+ \]
+ Splitting $w=ww$ gives arbitrarily long factorizations of $p$ there. Take two equal nonempty prefix products before the end and power the intervening block to obtain $p=\ell f r$ with $\ell,f,r\in D_{T+2S}(w)$ and $f^2=f$. Index the flanks by $1,2$. By detachment merge $f$ around $r_1\delta\ell_2\in D_S(\uparrow_i w)$. Multiply by $\ell$ without flank 2 on the left and $r$ without flank 1 on the right. This gives $\ell_1 f_1(r_1\delta\ell_2)f_2r_2=a\delta e$ and restores every other entry.
+ 
+-\emph{Attachment.} For $T$ with singleton root block we say $(t,u)$ \emph{admits attachment} of $S$ if we can infer
++\emph{Attachment.} For $T$ with singleton root block we claim that the rule
+ \[
+  \frac{t\in D_T(u)\qquad m\in D_S(\uparrow_i u)}
+-      {(t,m)\in D_{T+S}(u)}.
+-\]
+-We claim this rule is admissible whenever $T$ has fewer than $N=|K_S|$ copies of $S$ at the root. Other branches may be at their bounds.
++      {(t,m)\in D_{T+S}(u)}
++\]
++is admissible if $T$ has fewer than $N=|K_S|$ copies of $S$ at the root. Other shapes may be at their bounds.
+ 
+ This implies completeness. For every realization $\xi$ with reduced projected labelling and root $r$, we have $\mu\circ\xi\in D_T(\xi(r))$. Work bottom-up at the given words, attaching the branches at each vertex and assembling each block. Each attachment adds a copy among at most $N$.
+ 
+ \sect{3. Simultaneous attachment}
+ \st{A profinite toolbox}
+-Let $H$ be a profinite monoid with coordinates given by a countable separating family of continuous morphisms into finite monoids. Write $\lambda_j$ for the product of the first $j$. We use \emph{finite transfer}. If $E$ maps $H$ to subsets of a finite set with memberships closed under limits, then for $x\in H$ and all sufficiently large $j$, $E(y)\subseteq E(x)$ throughout $[x]_{\lambda_j}$. Otherwise one excluded element persists along a sequence tending to $x$.
+-
+-\emph{Profinite factorization theorem.}
+-Let $G\subseteq H$ be closed under limits, contain the identity and generate $H$ under products and limits. Fix a continuous morphism $\beta$ from $H$ into a finite monoid. Let $R$ map $H$ to nonempty subsets of a finite monoid $K$, with $R(xy)=R(x)R(y)$ and memberships closed under limits.
++Let $H$ be a profinite monoid and $K$ a finite monoid. Take relational morphisms $E,R\colon H\relto K$ of the underlying semigroups and assume their graphs are closed. Write $\lambda_j$ for the product of the first $j$ morphisms in a countable separating family of continuous morphisms from $H$ into finite monoids.
++
++\emph{Finite transfer.} For $x\in H$ and all large enough $m$, $E(z)\subseteq E(x)$ throughout $[x]_{\lambda_m}$. Otherwise by finiteness some $a\notin E(x)$ persists along a sequence tending to $x$, contradicting closedness.
++
++\emph{Profinite factorization lemma.}
++Let $G\subseteq H$ be closed under limits, contain the identity and satisfy $H=\cl{G^*}$. Suppose $R$ is a powerset morphism.
+ 
+ \begin{samepage}
+-There is a bounded function $\delta\colon H\to\mathbb N$, called \emph{decomposition depth}, with $\delta(v)=0$ iff $v\in G$. For $\delta(v)>0$ we can write either $v=ab$ or $v=azb$ with $z\in H$ satisfying
+-\[
+- \beta(a)=\beta(z)=\beta(b)\text{ idempotent},\qquad R(v)\subseteq R(dzd)\quad\text{for some }d\in\{a,b\}.
+-\]
+-Only the ends $a,b\in H$ must have strictly smaller depth.\par
++Let $B$ be any submonoid of $H$ and $x\in H\setminus B$. Suppose every generator dividing $x$ belongs to $B$. There is an idempotent $h\in H$ such that for each $q$ some factor $y\notin B$ of $x$ has a factor $d\in B$ with
++\[
++ \lambda_q(y)=\lambda_q(d)=\lambda_q(h),\qquad R(y)\subseteq R(dhd).
++\]
+ \end{samepage}
+ 
+ \st{Proof}
+-Start with $G$ at depth zero. In either decomposition count one plus the greater depth of $a,b$, ignoring $z$. Approximate $v$ by products of generators matching $\lambda_j(v)$ for successive $j$. Apply Simon's factorization forest theorem for $\beta$. By induction on the height bound, limits of such products have bounded depth. Fix the root kind on a subsequence. Leaves use closure of $G$, binary roots simultaneous limits.
+-
+-Otherwise fix the common idempotent $\beta$-image. To make the limiting values at the two ends comparable, associate to each child $y$ the chain
+-\[
+- \left\{\bigcup_{\lambda_j(t)=\lambda_j(y)}R(t)\ \middle|\ j\ge1\right\}.
+-\]
+-There are finitely many such chains. If $y_n\to a$, the chain of $y_n$ eventually contains $R(a)$. Indeed fix $j$ by finite transfer at $a$ and use eventual agreement under $\lambda_j$.
+-
+-Partition the children into as few consecutive pieces as possible with equal chains at the two ends of each piece. Singletons suffice. Two pieces with the same end chain could be joined together with all intervening pieces, so their number is bounded.
+-
+-On a subsequence fix the number of pieces and their lengths truncated at three. Take simultaneous limits of the ends and nonempty interiors. One or two children use induction and binary products. In a longer piece with limit $azb$, the common chain at the two ends eventually contains both $R(a)$ and $R(b)$, so they are comparable. Taking $d$ with the larger value gives $R(azb)\subseteq R(dzd)$, and $a,z,b$ have the common idempotent image. Apply induction to the ends and join the pieces by binary products. Simon's uniform height bound thus bounds the least depths.\hfill$\square$
+-
+-\st{Admissibility of the attachment rule}
+-Fix an $i$-branch $S$ and a tree $U$ with singleton root block to which we can add $S$, with no copy of $S$ at the root. Put
+-\[
+- H=\{(s,u)\in K_U\times\W:s\in D_U(u)\},\qquad \lambda_j(s,u)=(s,\eta_j(u)).
+-\]
+-Take for $G$ the unit, diagonal letters and actual merge outputs with their sources. They contain their limits. Fix the kind of generator, branch positions and finite labellings on a subsequence and take limits of all witnesses. We have $H=\cl{G^*}$ by leastness, stopping at each merge into $U$ with unrestricted derivations of its premises. Block assembly cannot conclude on $U$.
+-
+-\emph{Simultaneous attachment from generators.}
+-Suppose that for every $(s,u)\in G$ and every $1\le n\le C$ satisfying
+-\begin{equation}\label{bound}
+- n2^{|Z|}\le C\qquad\text{for every setwise factorization }D_S(\uparrow_i u)=XZY
++We use $d$ twice in $dhd$ so that both flanks of each merge are permitted at the same factor. Fix $j$. Minimize $r$ such that some factor of $x$ outside $B$ is a limit of products of generators admitting factorization trees of height at most $r$ for $\lambda_j$. Such an $r$ exists by Simon's factorization forest theorem on the finite alphabet $\lambda_j(G)$, keeping the generators at the leaves.
++
++Fix the root kind on a subsequence. A leaf gives a limiting generator dividing $x$, hence in $B$. At a binary root take both limits simultaneously. Both divide $x$ and belong to $B$ by minimality, as would their product.
++
++Otherwise fix the common idempotent $\lambda_j$-image of the children. To use the same end twice we need comparable values of $R$ at the two limiting ends. Associate to each child product $c$ the chain
++\[
++ \left\{\bigcup_{\lambda_i(t)=\lambda_i(c)}R(t)\ \middle|\ i\ge1\right\}.
++\]
++There are finitely many such chains. If $c_k\to a$, the chain of $c_k$ eventually contains $R(a)$. Indeed fix $i$ by finite transfer at $a$ and use eventual agreement under $\lambda_i$.
++
++Partition the children into as few consecutive pieces with matching end chains as possible, allowing singletons. Two pieces with the same end chain could be joined with all intervening pieces.
++
++On a subsequence fix the bounded number of pieces and their lengths truncated at three. Take simultaneous limits of the ends and nonempty interiors. Some limiting piece $y_j$ lies outside $B$ since their product does. Its end limits divide $x$ and are approximable at smaller height, hence belong to $B$. This excludes lengths one and two. The common chain eventually contains the values of $R$ at both end limits. With $d_j$ the end limit of larger value and $z_j$ the interior limit we get $R(y_j)\subseteq R(d_j)R(z_j)R(d_j)$.
++
++As $j$ increases extract $d_j\to h$. Since $d_j,y_j,z_j$ have the same idempotent $\lambda_j$-image, $h^2=h$ and $y_j,z_j\to h$. By finite transfer $R(z_j)\subseteq R(h)$ eventually. For each $q$ take $y=y_j$, $d=d_j$ for a sufficiently late $j$.\hfill$\square$
++
++\st{Rank}
++For a nonempty subset $F$ of $K$ put $\rho(F)=\max_{F=XZY}|Z|$ over factorizations into nonempty subsets of $K$. We have $1\le\rho(F)\le |K|$ and $\rho(LFT)\ge\rho(F)$ by absorbing nonempty $L,T$ into $X,Y$.
++
++In the lemma we may moreover choose $y,d$ for each $q$ so that
++\begin{equation}\label{drop}
++ R(y)\nsubseteq R(d)\quad\Longrightarrow\quad \rho(R(d))<\rho(R(x)).
+ \end{equation}
+-into nonempty subsets of $K_S$, we have
++Indeed take $m$ for finite transfer of $R$ at $x$ and use precision $\max(q,m)$ with the same $h$. Write $x=adb$ and $R(d)=XZY$ with $|Z|=\rho(R(d))$. Since $\lambda_m(dhd)=\lambda_m(d)$, transfer at $x$ gives
++\[
++ R(x)=R(a)\bigl(R(d)\cup R(dhd)\bigr)R(b)=R(a)X\bigl(Z\cup ZYR(h)XZ\bigr)YR(b).
++\]
++If $R(y)\nsubseteq R(d)$ then $R(dhd)\nsubseteq R(d)$, whence $Z\subsetneq Z\cup ZYR(h)XZ$, proving \eqref{drop}.
++
++\st{Admissibility of attachment}
++For $U$ with singleton root block the graph of $D_U$ is a profinite monoid
++\[
++ H=\{(s,v)\in K_U\times\W:s\in D_U(v)\},\qquad \lambda_j(s,v)=(s,\eta_j(v)).
++\]
++Take for $G$ the unit, diagonal letters and actual merge outputs with their sources. To see that $G$ is closed under limits, fix the kind of generator, branch positions and finite labellings on a subsequence and take simultaneous limits of the witnesses. We have $H=\cl{G^*}$ by leastness, stopping at each merge into $U$ with unrestricted derivations of its premises. Block assembly cannot conclude on $U$.
++
++Fix an $i$-branch $S$ with arbitrary root block, $N=|K_S|$, $C=N2^N$. Consider such $U$ where $S$ can be added but is absent at the root. For $1\le n\le C$ we have a \emph{failure at $u$ for $n$} if the inclusion
+ \begin{equation}\label{attach}
+- \{s\}\times D_S(\uparrow_i u)^n\subseteq D_{U+nS}(u).
++ \{t\}\times D_S(\uparrow_i u)^n\subseteq D_{U+nS}(u)
+ \end{equation}
+-Then the same implication holds for all $(s,u)\in H$. Powers in \eqref{attach} are Cartesian, allowing repetitions.
+-
+-\st{Proof}
+-Apply the factorization theorem with $(s,v)\mapsto D_S(\uparrow_i v)$. Memberships are closed under limits and splitting at $\eps$ gives multiplicativity. Descend on $n$, assuming the implication for all larger lengths up to $C$ throughout $H$. The factorization $\{1\}D_S(\uparrow_i u)\{1\}$ requires $2n\le C$.
+-
+-Fix $(t,u)\in H$ satisfying \eqref{bound}. By finite transfer choose $m$ such that for every $u'\in[u]_{\eta_m}$,
+-\[
+- D_S(\uparrow_i u')\subseteq D_S(\uparrow_i u),\qquad D_{U+nS}(u')\subseteq D_{U+nS}(u).
+-\]
+-For each factor $(s,v)$ of $(t,u)$ in $H$ we seek
+-\begin{equation}\label{witness}
+- \exists v'\in[v]_{\eta_m}\qquad \{s\}\times D_S(\uparrow_i v)^n\subseteq D_{U+nS}(v').
+-\end{equation}
+-One $v'$ serves every list. At $(t,u)$ the second transfer inclusion then gives \eqref{attach}.
+-
+-Suppose some factor fails \eqref{witness}. For each $j\ge m$ take $\beta=\lambda_j$ and choose a failing factor $(s_j,v_j)$ of least decomposition depth for this $\beta$. The bound \eqref{bound} passes to factors by absorbing the surrounding sets into $X,Y$. Thus generators witness themselves. For a binary product split each requested entry and multiply the two common witnesses.
+-
+-In the other case let $p_j,z_j$ be the word coordinates of the end $d$ and the middle in the theorem. The end has a witness by minimality. Its labelling is $s_j$ and $p_j\in[v_j]_{\eta_m}$ by the common idempotent image. Thus $D_S(\uparrow_i v_j)\nsubseteq D_S(\uparrow_i p_j)$.
+-
+-Pass to a subsequence with constant $s_j=s$ and $p_j\to w$. At each fixed precision $p_j,z_j$ eventually have the same idempotent image, so $z_j\to w$ and $w^2=w$. At one sufficiently late index write $v,p,z$ for $v_j,p_j,z_j$. Then $w\in[v]_{\eta_m}$ and by finite transfer at $w$,
+-\[
+- D_{U+2nS}(p)\subseteq D_{U+2nS}(w),\qquad D_S(\uparrow_i p)\cup D_S(\uparrow_i z)\subseteq D_S(\uparrow_i w).
+-\]
+-Put $F=D_S(\uparrow_i p)$ and $B=D_S(\uparrow_i w)=BB$. Then $D_S(\uparrow_i v)\subseteq D_S(\uparrow_i (pzp))\subseteq FBF\subseteq B$ and $FBF\nsubseteq F$. Write $u=\ell vr$. Since $\ell wr\in[u]_{\eta_m}$, the first transfer inclusion gives
+-\[
+- D_S(\uparrow_i u)\subseteq D_S(\uparrow_i \ell)(F\cup FBF)D_S(\uparrow_i r)\subseteq D_S(\uparrow_i (\ell wr))\subseteq D_S(\uparrow_i u).
+-\]
+-Every $F=XZY$ gives $F\cup FBF=X(Z\cup ZYBXZ)Y$ with $Z\subsetneq Z\cup ZYBXZ$, since the product contains an element outside $F$. Thus $(2n)2^{|Z|}\le n2^{|Z\cup ZYBXZ|}\le C$ by \eqref{bound} at $u$.
+-
+-By descending induction at $(s,p)$,
+-\[
+- \{s\}\times F^{2n}\subseteq D_{U+2nS}(p)\subseteq D_{U+2nS}(w).
+-\]
+-Merge consecutive pairs at $w$ around their respective middles in $B$ by merge at an idempotent. This gives every list in $(FBF)^n$ with old labelling $s$. Thus $w$ witnesses \eqref{witness} at $(s,v)$, a contradiction.\hfill$\square$
+-
+-\st{Application to trees}
+-For fixed $S$ prove \eqref{bound} implies \eqref{attach} for all lengths together by induction on the sum of unused multiplicities of the distinct branches present at the root of $U$. By simultaneous attachment from generators it suffices to treat $G$. At the unit merge $2n$ unit flanks around the requested entries whenever $2n\le C$. For a letter $c$ split each entry at $\eps c\eps$ and apply the unit construction to both lists on either side of the diagonal of $c$.
+-
+-A merge on an old branch $J$ has a premise with one more copy of $J$. The sum drops by one and \eqref{bound} is unchanged. By induction append the $n$ entries at the same word, then repeat the merge by the derived rule.
+-
+-Since $|Z|\le N$, \eqref{bound} holds for $1\le n\le N$. For $T=U+rS$ with $r<N$, detach those $r$ copies and reattach their labels with the new one by \eqref{attach} at $n=r+1$. This proves admissibility and hence completeness.\hfill$\square$
++fails for some such $U$ and $t\in D_U(u)$. Powers are Cartesian, allowing repetitions.
++
++\emph{Doubling.} If $2n\le C$, a failure at $u_0$ for $n$ gives a failure at a factor $p$ of $u_0$ for $2n$ with
++\[
++ \rho(D_S(\uparrow_i p))<\rho(D_S(\uparrow_i u_0)).
++\]
++The tree and old labelling may change.
++
++A failure for $1\le n\le N$ would give $N$ strict decreases in $\{1,\ldots,N\}$ since $2^N n\le C$. Thus for $T=U+rS$ with $r<N$, detach those $r$ copies and reattach their labels with the new one by \eqref{attach} at $n=r+1$, restoring their positions. This proves admissibility and hence completeness.
++
++\st{Proof of doubling}
++Choose a failure $U,t,u$ for $n$ with $u$ a factor of $u_0$, minimizing the sum of unused multiplicities of the distinct shapes at the root of $U$. Splitting and absorption give $\rho(D_S(\uparrow_i u))\le\rho(D_S(\uparrow_i u_0))$.
++
++Every generator dividing $x=(t,u)$ in $H$ satisfies \eqref{attach} at its own source. At the unit merge $2n$ unit flanks in pairs around the requested entries at $\eps$. For a letter $c$ split each entry at $\eps c\eps$, apply the unit construction to both lists and multiply the resulting labellings on either side of $\diag_{U+nS}(c)$.
++
++For a merge the premise duplicates a branch $J\ne S$. Its source divides $u_0$ and the sum drops by one. By minimality append the list there, then repeat the merge. Here and at the unit we merge at an idempotent word, so the enlarged premise need not be idempotent.
++
++Take $m$ for finite transfer of $D_{U+nS}$ at $u$. Put
++\[
++ B=\{(s,v)\in H\mid \{s\}\times D_S(\uparrow_i v)^n\subseteq D_{U+nS}([v]_{\eta_m})\}.
++\]
++Each list may use its own word in the class, common to all its entries. Every generator dividing $x$ belongs to $B$, including the unit, whereas $x\notin B$ by transfer. To see that $B$ is a submonoid, split each requested entry at the product cut and multiply the witnesses for the two resulting lists.
++
++Apply the profinite factorization lemma with $(s,v)\mapsto D_S(\uparrow_i v)$, a powerset morphism with closed graph by projection and \S2. Having obtained $h=(s,w)$, choose $q\ge m$ for finite transfer of $D_{U+2nS}$ at $w$. Take $y\notin B$, $d\in B$ at this precision satisfying \eqref{drop}. Equality under $\lambda_q$ gives $y=(s,v)$, $d=(s,p)$ with $v,p,w$ agreeing under $\eta_q$. Also $p$ divides $v$, which divides $u$. Put $F=D_S(\uparrow_i p)$ and $E=D_S(\uparrow_i w)$. Then
++\[
++ D_S(\uparrow_i v)\subseteq FEF,\qquad D_{U+2nS}(p)\subseteq D_{U+2nS}(w).
++\]
++Take a list $(m_1,\ldots,m_n)$ witnessing $y\notin B$. It lies outside $F^n$ since $d\in B$ would otherwise supply it with $s$ in the same class. Thus $D_S(\uparrow_i v)\nsubseteq F$ and \eqref{drop} gives $\rho(F)<\rho(D_S(\uparrow_i u))$.
++
++Write $m_j=a_j\delta_j e_j$ with $a_j,e_j\in F$ and $\delta_j\in E$. We claim
++\[
++ (s,a_1,e_1,\ldots,a_n,e_n)\notin D_{U+2nS}(p).
++\]
++Otherwise transfer the entire labelling to $w$. Since $w^2=w$, merge the pairs there around their respective $\delta_j$, keeping $s$, completed entries and untouched pairs. This gives $(s,m_1,\ldots,m_n)$ at $w\in[v]_{\eta_m}$, a contradiction. Since $s\in D_U(p)$ this proves failure at $p$ for $2n$.\hfill$\square$
+ 
+ \sect{4. Finite tests and soundness under tree maps}
+ Each labelling specifies its tree. In \S\S4--6 we use normalized whole trees with root level zero unless considering branches. Write $T^+$ for the premise tree obtained by duplicating a root $j$-branch $S$ of $T$. A formal merge records both root orders, the flank positions, the matching of unchanged branches, the idempotent premise $p=(s,e,e')$ and the middle $m\in K_S$. Its output is $(s,eme')$. It is actual if some $h^2=h$ satisfies $p\in D_{T^+}(h)$ and $m\in D_S(\uparrow_j h)$.

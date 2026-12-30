@@ -1,0 +1,257 @@
+--- a/clean-13/paperman-xii.tex
++++ b/clean-13/paperman-xii.tex
+@@ -33,6 +33,7 @@
+ \newcommand{\W}{\mathcal W}
+ \newcommand{\leL}{\le_{\mathcal L}}
+ \newcommand{\cl}[1]{\overline{#1}}
++\def\relto{\xrightarrow{\scriptscriptstyle \triangle}}
+ 
+ \DeclareMathOperator{\diag}{diag}
+ \DeclareMathOperator{\Pol}{Pol}
+@@ -48,30 +49,26 @@
+ \setlength{\belowdisplayshortskip}{4pt}
+ \sect{Introduction}\label{sec:sep}
+ \noindent
+-Fix a quotienting Boolean algebra $\V$ of regular languages over a finite alphabet $A$. Write $\pi_\V\colon\profwords\twoheadrightarrow\profwords_\V$ for the quotient by agreement on $\V$. For profinite words $u,v$,
+-\[
+- \pi_\V(u)=\pi_\V(v)
+- \quad\Longleftrightarrow\quad
+- \forall L\in\V,\quad (u\in\cl L\iff v\in\cl L).
+-\]
+-Here $\cl L$ consists of the limits of sequences of words in $L$.
++Fix a quotienting Boolean algebra $\V$ of regular languages over a finite alphabet $A$. Two profinite words \emph{agree on $\V$} if they belong to the closures of the same languages in $\V$. Here $\cl L$ consists of the limits of sequences of words in $L$.
+ 
+ Put $\W_1=\Pol(\V)$ and $\W_{j+1}=\Pol(\co \W_j)$ for $j\ge1$. Polynomial closure preserves quotienting lattices. Since $\V\subseteq\co \W_1$, we have $\W_1\subseteq \W_2$ and inductively $\W_j\subseteq \W_{j+1}$. Thus $\W_{j+1}$ contains $\Bool(\W_j)$ and equals its polynomial closure, giving level $j+\tfrac12$.
+ 
+ \begin{theorem}\label{thm:sep}
+-If $\profwords_\V$ has finitely many idempotents, a separation procedure for $\V$ or $\W_1$ suffices to decide separation and covering for $\W_k$ and $\Bool(\W_k)$, uniformly in $k\ge1$ for this fixed base.
++Suppose that agreement on $\V$ has finitely many classes among idempotent profinite words. Then a separation procedure for $\V$ or $\W_1$ suffices to decide separation and covering for $\W_k$ and $\Bool(\W_k)$, uniformly in $k\ge1$ for this fixed base.
+ \end{theorem}
+ 
+ \sect{Preliminaries}\label{sec:prelim}
+ \st{Profinite words}
+-Enumerate the morphisms from $A^*$ into finite monoids up to isomorphism. In the product of these monoids, $\profwords$ consists of limits of words, convergence meaning eventual agreement in each coordinate. We call its elements \emph{profinite words}. Successively stabilizing coordinates and taking the diagonal subsequence gives simultaneous limits for any finite tuple of sequences. Write $\cl X$ for the limits of sequences in $X$. This set is closed under limits by matching the first $n$ coordinates at step $n$. Continuity means preservation of limits. Write $v^\omega=\lim_n v^{n!}$ and $v^{\omega\pm1}=\lim_n v^{n!\pm1}$.
++Fix an enumeration $\alpha_1,\alpha_2,\ldots$ of the morphisms from $A^*$ into finite monoids, up to isomorphism. The $i$-th coordinate of a word $u$ is $\alpha_i(u)$. In the product of these monoids, $\profwords$ consists of limits of words, convergence meaning eventual agreement in each coordinate. We call its elements \emph{profinite words}. Successively stabilizing coordinates and taking the diagonal subsequence gives simultaneous limits for any finite tuple of sequences. Write $\cl X$ for the limits of sequences in $X$. This set is closed under limits by matching the first $n$ coordinates at step $n$. Continuity means preservation of limits. Write $v^\omega=\lim_n v^{n!}$ and $v^{\omega\pm1}=\lim_n v^{n!\pm1}$.
+ 
+ Let $\mu\colon A^*\to M$ be a morphism into a finite monoid. We omit hats on extended morphisms. If $\mu$ recognizes $L$, then $\cl L=\mu^{-1}(\mu(L))$.
+ 
+-For $u,v\in\profwords$ and a quotienting lattice $\mathcal L$ of regular languages, write $u\leL v$ if $u\in\cl H$ implies $v\in\cl H$ for every $H\in\mathcal L$. Thus $u\le_\V v$ iff $\pi_\V(u)=\pi_\V(v)$. Write $\le_j$ for $\le_{\W_j}$ and $[u]_j$ for the class under its induced equivalence $\equiv_j$. These preorders respect products and limits, and $h\le_j z$ implies $h\equiv_i z$ for $1\le i<j$.
++For $u,v\in\profwords$ and a quotienting lattice $\mathcal L$ of regular languages, write $u\leL v$ if $u\in\cl H$ implies $v\in\cl H$ for every $H\in\mathcal L$. The induced equivalence $\equiv_{\mathcal L}$ is agreement on $\mathcal L$. Since $\V$ is Boolean, $\le_\V$ coincides with $\equiv_\V$. Write $\le_j,\equiv_j$ for $\le_{\W_j},\equiv_{\W_j}$ and $[u]_j$ for the class of $u$ under $\equiv_j$. These preorders respect products and limits, and $h\le_j z$ implies $h\equiv_i z$ for $1\le i<j$.
+ 
+ \begin{definition}\label{def:relational}
+-A \emph{relational morphism} of semigroups $R\colon H\to\mathcal P(K)$ has nonempty values and satisfies $R(x)R(y)\subseteq R(xy)$ (setwise product). For monoids we also require $1_K\in R(1_H)$. For any map $R\colon H\to\mathcal P(K)$ with $H$ profinite and $K$ finite the graph is \emph{closed} if $x_n\to x$ and $a\in R(x_n)$ for all $n$ imply $a\in R(x)$.
++The graph of $R\colon M\to\mathcal P(K)$ is $\{(x,a)\in M\times K:a\in R(x)\}$. For $M$ profinite and $K$ finite, the graph is \emph{closed} if $x_n\to x$ and $a\in R(x_n)$ for all $n$ imply $a\in R(x)$.
++
++For semigroups, $R$ is a \emph{relational morphism}, written $R\colon M\relto K$, if its values are nonempty and $R(x)R(y)\subseteq R(xy)$ (setwise product). For monoids we also require $1_K\in R(1_M)$.
+ \end{definition}
+ 
+ \begin{lemma}[Pairs]\label{lem:pairs}
+@@ -82,10 +79,10 @@
+ \end{proof}
+ 
+ \begin{lemma}[Lifting]\label{lem:lift}
+-For $v,z\in\profwords$ we have $v^\omega\le_j v^{\omega-1}zv^\omega$ if $z\le_{j-1}v$ for $j>1$, or if $\pi_\V(v^{\omega+1})=\pi_\V(z^{\omega+1})$ for $j=1$.
++For $v,z\in\profwords$ we have $v^\omega\le_j v^{\omega-1}zv^\omega$ if $z\le_{j-1}v$ for $j>1$, or if $v^{\omega+1}\equiv_\V z^{\omega+1}$ for $j=1$.
+ \end{lemma}
+ \begin{proof}
+-Put $h=v^\omega$ and $y=v^{\omega-1}zh$. Thus $hyh=y$. Write $\W_j=\Pol(\mathcal L)$ with $\mathcal L=\V$ for $j=1$ and $\mathcal L=\co \W_{j-1}$ otherwise. Then $h\leL y$. For $j>1$ replace $v$ by $z$ in $h=v^{\omega-1}vh$ using $v\le_{\co \W_{j-1}}z$. For $j=1$, write $a=\pi_\V(v),b=\pi_\V(z)$. Powering $a^{\omega+1}=b^{\omega+1}$ gives $a^\omega=b^\omega$, whence $\pi_\V(y)=a^{\omega-1}b^{\omega+1}=a^\omega$.
++Put $h=v^\omega$ and $y=v^{\omega-1}zh$. Thus $hyh=y$. Write $\W_j=\Pol(\mathcal L)$ with $\mathcal L=\V$ for $j=1$ and $\mathcal L=\co \W_{j-1}$ otherwise. Then $h\leL y$. For $j>1$ replace $v$ by $z$ in $h=v^{\omega-1}vh$ using $v\le_{\co \W_{j-1}}z$. For $j=1$ powering gives $v^\omega\equiv_\V z^\omega$, whence $y\equiv_\V v^{\omega-1}z^{\omega+1}\equiv_\V v^\omega$.
+ 
+ For a marked product over $\mathcal L$ with $s$ marks containing $h$ in its closure, factor $w_n^{s+3}$ accordingly for words $w_n\to h$ and large $n$. Fix an unmarked interior copy on a subsequence and take limits, splitting the containing factor at both ends of that copy. Replace $h$ there by $y$ using $h\leL y$. This gives $hyh=y$.
+ \end{proof}
+@@ -104,13 +101,13 @@
+ \end{proof}
+ 
+ \st{Factors}
+-We use closed submonoids $H$ of countable products of finite monoids. Write $\lambda_j$ for the projection onto the first $j$ coordinates. A \emph{factor} $v$ of $x$ in $H$ satisfies $x=\ell vr$ for some $\ell,r\in H$.
++To factor a profinite word together with a value in a finite monoid $L$, we work in $\profwords\times L$ with componentwise multiplication and convergence. A \emph{factor} $v$ of $x$ satisfies $x=\ell vr$ for some $\ell,r$ in this product. Taking $L$ trivial gives factors of profinite words.
+ 
+ \begin{theorem}[Profinite factorization forests]\label{thm:forest}
+-Let $G\subseteq H$ be closed with $1_H\in G$ and $H=\cl{G^*}$. For a continuous morphism $\beta\colon H\to B$ into a finite monoid there is a decomposition depth $d\colon H\to\{0,\ldots,3|B|\}$ with closed sets $\{x:d(x)\le n\}$. Depth zero implies $x\in G$. At positive depth $x=x_1x_2$ or $x=x_1yx_2$, with $d(x_1),d(x_2)<d(x)$. In the latter case
++Let $G\subseteq\profwords\times L$ be closed and contain the identity. For a continuous morphism $\beta\colon\profwords\times L\to B$ into a finite monoid there is a decomposition depth $d\colon\cl{G^*}\to\{0,\ldots,3|B|\}$ with closed sets $\{x:d(x)\le n\}$. Depth zero implies $x\in G$. At positive depth $x=x_1x_2$ or $x=x_1yx_2$, with $d(x_1),d(x_2)<d(x)$. In the latter case
+ \[
+  \beta(x_1)=\beta(y)=\beta(x_2)=\beta(x)=e=e^2,\qquad
+- y\in\cl{X^+},\quad X=\{v:d(v)<d(x),\ \beta(v)=e\}.
++ y\in\cl{X^+},\quad X=\{v\in\cl{G^*}:d(v)<d(x),\ \beta(v)=e\}.
+ \]
+ \end{theorem}
+ \begin{proof}
+@@ -118,12 +115,14 @@
+ \end{proof}
+ 
+ \begin{lemma}[Equal ends]\label{lem:ends}
+-Let $X,F\subseteq H$ be closed and $y\in\cl{X^+}$. If in every factorization $y=y_1\cdots y_n$ in $H$, $n\ge1$, some $y_i$ belongs to $F$, then $y$ has a factor in $F$ of the form $p$ or $pzp$, with $p\in X$, $z\in\cl{X^+}$.
++Let $X,F\subseteq\profwords\times L$ be closed and $y\in\cl{X^+}$. If in every factorization $y=y_1\cdots y_n$, $n\ge1$, some $y_i$ belongs to $F$, then $y$ has a factor in $F$ of the form $p$ or $pzp$, with $p\in X$, $z\in\cl{X^+}$.
+ \end{lemma}
+ \begin{proof}
+-Fix $j$. Partition approximating products into as few consecutive blocks as possible with equal $\lambda_j$-images at their ends, allowing singletons. Two blocks with the same end image could be joined with everything between. Splitting blocks of length two leaves at most $2|\lambda_j(H)|$ blocks.
++Fix $j$. Partition $X$ according to the $L$-component and the images of the word under $\alpha_1,\ldots,\alpha_j$.
++
++Divide approximating products into as few consecutive blocks as possible with both ends in the same part, allowing singletons. Two blocks whose ends belong to the same part could be joined with everything between. Thus the number of blocks is bounded, even after splitting blocks of length two into singletons.
+ 
+-Fix their number and kinds on a subsequence and take limits of singletons, ends and interior products together. Some limiting block lies in $F$. A singleton suffices. Otherwise it is $pzq$ with $p,q\in X$, $\lambda_j(p)=\lambda_j(q)$ and $z\in\cl{X^+}$. As $j$ grows take limits of $p,z,q$ and their contexts in $y$. The ends coincide in the limit and $pzp\in F$.
++Fix their number and kinds on a subsequence and take limits of singletons, ends and interior products together. Some limiting block lies in $F$. A singleton suffices. Otherwise it is $pzq$ with $p,q$ in the same part and $z\in\cl{X^+}$. As $j$ grows take limits of $p,z,q$ and their contexts in $y$. The ends coincide in the limit and $pzp\in F$.
+ \end{proof}
+ 
+ \sect{Comparison trees}\label{sec:trees}
+@@ -166,17 +165,17 @@
+ \begin{definition}[Generation]\label{def:generation}
+ For all normalized trees within these bounds define $D_T\colon\profwords\to\mathcal P(K_T)$ simultaneously. We say that $m\in K_S$ is \emph{generated at $u$} if $m\in D_S(u)$ and \emph{generated} if this holds for some $u$. For $S$ rooted at level $i\ge1$ put $D_S(\uparrow_i u)=\bigcup_{u\le_i v}D_S(v)$. We say that $m$ is \emph{generated above $u$} if $m\in D_S(\uparrow_i u)$.
+ 
+-Call the bidirected components, including singletons, \emph{blocks}. Take the least family of pairs $(t,u)$, written $t\in D_T(u)$, closed under the following rules. Cut the bidirected edges of the root block $B$, leaving $T_b$ at each $b\in B$. Let $r$ be the root. If $B$ is nonsingleton at level $i$, the sole rule is \emph{block assembly}
++Call the bidirected components, including singletons, \emph{blocks}. Take the least family of pairs $(u,t)$, written $t\in D_T(u)$, closed under the following rules. Cut the bidirected edges of the root block $B$, leaving $T_b$ at each $b\in B$. Let $r$ be the root. If $B$ is nonsingleton at level $i$, the sole rule is \emph{block assembly}
+ \[
+  \frac{t_b\in D_{T_b}(w_b),\quad w_b\equiv_i w_r\qquad(b\in B)}
+       {(t_b)_{b\in B}\in D_T(w_r)}.
+ \]
+ Thus at $u$ the root uses $u$ itself, the other components any representatives in $[u]_i$.
+ 
+-For a singleton root block use the unit $(1_{K_T},\eps)$, diagonal letters $(\diag_T(c),c)$ for $c\in A$, products, limits of pairs $(t,u)$ and \emph{merge}. Here $\diag_T(c)$ has constant value $\mu(c)$, also for $c=\eps$. Let $S$ be rooted at level $i\ge1$. For such $T$ form $T+nS$ by adding $n$ distinguished copies of $S$ at the root by ordinary $i$-edges compatible with normalization. Identify $K_{T+nS}=K_T\times K_S^n$. In premise and conclusion independently, permute root children together with the values on their subtrees. Merge the two flanks $e,e'$ around the middle $m$ pointwise on $S$ by
++For a singleton root block use the unit $(\eps,1_{K_T})$, diagonal letters $(c,\diag_T(c))$ for $c\in A$, products, limits of pairs $(u,t)$ and \emph{merge}. Here $\diag_T(c)$ has constant value $\mu(c)$, also for $c=\eps$. Let $S$ be rooted at level $i\ge1$. For such $T$ form $T+nS$ by adding $n$ distinguished copies of $S$ at the root by ordinary $i$-edges compatible with normalization. Identify $K_{T+nS}=K_T\times K_S^n$. In premise and conclusion independently, permute root children together with the values on their subtrees. Merging the two flanks $e,e'$ around the middle $m$ pointwise on $S$ gives the pair $(h,g)$ by
+ \[
+  \frac{h^2=h\qquad p=(t,e,e')\in D_{T+2S}(h)\qquad p^2=p\qquad m\in D_S(\uparrow_i h)}
+-      {(t,eme')\in D_{T+S}(h)}.
++      {g=(t,eme')\in D_{T+S}(h)}.
+ \]
+ For any root block $B$ at level $i\ge1$, generation above $u$ uses representatives of one class $[v]_i$ with $u\le_i v$ for all components. This includes $B=\{r\}$ with $T_r=T$.
+ \end{definition}
+@@ -202,7 +201,7 @@
+ \end{center}
+ 
+ \begin{lemma}\label{lem:sound}
+-Every $t\in D_T(u)$ is the projection of a realization of $T$ rooted at $u$. Both $D_T$ and $u\mapsto D_S(\uparrow_i u)$ are relational morphisms of monoids with closed graphs.
++Every $t\in D_T(u)$ is the projection of a realization of $T$ rooted at $u$. Both $D_T\colon\profwords\relto K_T$ and $u\mapsto D_S(\uparrow_i u)$ are relational morphisms of monoids with closed graphs.
+ \end{lemma}
+ \begin{proof}
+ For merge take realizations of $T+2S$ at $h$ and of $S$ at $z\ge_i h$ with projections $p$ and $m$, respectively. Multiply the restrictions of the first realization to the two copies of $S$ around the realization at $z$. For the profinite words $y_1,y_2$ at the roots of these copies we have $h\le_i y_1,z,y_2$. Thus $h=h^3\le_i y_1zy_2$. At limits extract all vertices simultaneously. By leastness, permuting root children or changing a singleton root block's level compatibly with normalization preserves generation at a fixed profinite word.
+@@ -271,17 +270,21 @@
+ 
+ \sect{Admissibility of the attachment rule}\label{sec:attach}
+ \begin{corollary}[Factors with a common idempotent limit]\label{cor:repeated}
+-Let $H,G$ be as in Theorem~\ref{thm:forest} and $K$ a finite semigroup. Let $R,Q\colon H\to\mathcal P(K)$ have closed graphs, allowing empty values, with $R(vw)\subseteq R(v)R(w)$ and $Q(v)Q(w)\subseteq Q(vw)$. Suppose $x\in H$ satisfies $R(x)\nsubseteq Q(x)$ but $R(g)\subseteq Q(g)$ for every $g\in G$ that is a factor of $x$. Then $x$ has factors $p_jz_jp_j$ with
++Let $L,G$ be as in Theorem~\ref{thm:forest} and $K$ a finite semigroup. Let $R,Q\colon\profwords\times L\to\mathcal P(K)$ have closed graphs, allowing empty values, with $R(vw)\subseteq R(v)R(w)$ and $Q(v)Q(w)\subseteq Q(vw)$. Suppose $x\in\cl{G^*}$ satisfies $R(x)\nsubseteq Q(x)$ but $R(g)\subseteq Q(g)$ for every $g\in G$ that is a factor of $x$. Then $x$ has factors $p_jz_jp_j$ with $p_j,z_j\in\cl{G^*}$ and
+ \[
+  p_j,z_j\longrightarrow h=h^2,\qquad R(p_jz_jp_j)\nsubseteq R(p_j)\cup Q(h).
+ \]
+ \end{corollary}
+ \begin{proof}
+-Put $Q_m(v)=\bigcup_{\lambda_m(w)=\lambda_m(v)}Q(w)$. Choose $m$ with $Q_m(x)=Q(x)$. Otherwise some fixed element outside $Q(x)$ occurs in $Q(w)$ along a sequence $w\to x$, contradicting closedness. Keep $m$ fixed. Then $F=\{v:R(v)\nsubseteq Q_m(v)\}$ contains $x$ and is closed by fixing an offending element on a subsequence. Multiplying witnesses gives $Q_m(v)Q_m(w)\subseteq Q_m(vw)$, so the complement of $F$ is closed under products.
++For $j\ge1$ consider the finite morphism on $\profwords\times L$ given by
++\[
++ \beta_j(u,s)=(\alpha_1(u),\ldots,\alpha_j(u),s).
++\]
++Put $Q_m(v)=\bigcup_{\beta_m(w)=\beta_m(v)}Q(w)$. Choose $m$ with $Q_m(x)=Q(x)$. Otherwise some fixed element outside $Q(x)$ occurs in $Q(w)$ along a sequence $w\to x$, contradicting closedness. Keep $m$ fixed. Then $F=\{v:R(v)\nsubseteq Q_m(v)\}$ contains $x$ and is closed by fixing an offending element on a subsequence. Multiplying witnesses gives $Q_m(v)Q_m(w)\subseteq Q_m(vw)$, so the complement of $F$ is closed under products.
+ 
+-For each $j\ge m$ prove by induction on depth for $\lambda_j$ that every $y\in F$ that is a factor of $x$ has a factor $pzp\in F$ with $p\notin F$ and $\lambda_j(p)=\lambda_j(z)=e=e^2$. Leaves are excluded and a binary product has a child in $F$. In the ternary case $y\in\cl{X^+}$ since both ends belong to the set $X$ of Theorem~\ref{thm:forest}. Since the complement of $F$ is closed under products, every factorization $y=y_1\cdots y_n$, $n\ge1$, has some $y_i\in F$. Thus Lemma~\ref{lem:ends} gives $p$ or $pzp$ in $F$ with $p\in X$, $z\in\cl{X^+}$. If $p\in F$ use induction there. Otherwise $pzp$ suffices.
++For each $j\ge m$ prove by induction on depth for $\beta_j$ that every factor $y\in F\cap\cl{G^*}$ of $x$ has a factor $pzp\in F$ with $p,z\in\cl{G^*}$, $p\notin F$ and $\beta_j(p)=\beta_j(z)=e=e^2$. Leaves are excluded. In the binary case both children lie in $\cl{G^*}$ at smaller depth and at least one belongs to $F$. In the ternary case $y\in\cl{X^+}$ since both ends belong to the set $X$ of Theorem~\ref{thm:forest}. Since the complement of $F$ is closed under products, every factorization $y=y_1\cdots y_n$, $n\ge1$, has some $y_i\in F$. Thus Lemma~\ref{lem:ends} gives $p$ or $pzp$ in $F$ with $p\in X$, $z\in\cl{X^+}\subseteq\cl{G^*}$. If $p\in F$ use induction there. Otherwise $pzp$ suffices.
+ 
+-Apply this to $x$ and take simultaneous limits $p_j,z_j\to h=h^2$ on a subsequence. Eventually $Q_m(p_jz_jp_j)=Q_m(p_j)=Q_m(h)$ contains both $R(p_j)$ and $Q(h)$. Discard the initial terms.
++Apply this to $x$ and take simultaneous limits of $p_j,z_j$ on a subsequence. Since $\beta_j$ retains the $L$-component and eventually includes each $\alpha_i$, both limits are the same $h=h^2$. Eventually $Q_m(p_jz_jp_j)=Q_m(p_j)=Q_m(h)$ contains both $R(p_j)$ and $Q(h)$. Discard the initial terms.
+ \end{proof}
+ 
+ \begin{samepage}
+@@ -295,7 +298,7 @@
+ \end{samepage}
+ 
+ \begin{lemma}[Generators of the graph]\label{lem:generators}
+-If $U$ has singleton root block, the unit, diagonal letters and merge outputs of Definition~\ref{def:generation} form a closed set $G$ with $\cl{G^*}=H=\{(s,v):s\in D_U(v)\}$.
++If $U$ has singleton root block, the unit, diagonal letters and merge outputs $(h,g)$ of Definition~\ref{def:generation} form a closed set $G$ with $\cl{G^*}=\{(v,s):s\in D_U(v)\}$.
+ \end{lemma}
+ \begin{proof}
+ By Lemma~\ref{lem:sound} take limits of merge witnesses fixing positions, $p$ and $m$ on a subsequence. Leastness gives equality since we keep all merges and assembly cannot conclude on $U$.
+@@ -311,23 +314,24 @@
+ Suppose $2n\le C$ and attachment of $n$ copies to $U$ fails at $u$. At some factor $p$ of $u$ either attachment of $n$ fails after duplicating a subtree at the root of $U$ within its bound, or attachment of $2n$ to $U$ fails and every setwise factor of $D_S(\uparrow_i p)$ is properly contained in a setwise factor of $D_S(\uparrow_i u)$.
+ \end{lemma}
+ \begin{proof}
+-On $H$ of Lemma~\ref{lem:generators} take $K=K_S^n$ and put
++Take $G$ from Lemma~\ref{lem:generators}, $L=K_U$ and $K=K_S^n$. On all of $\profwords\times K_U$ put
+ \[
+- R(s,v)=D_S(\uparrow_i v)^n,\qquad Q(s,v)=\{b:(s,b)\in D_{U+nS}(v)\}.
++ R(v,s)=D_S(\uparrow_i v)^n,\qquad Q(v,s)=\{b:(s,b)\in D_{U+nS}(v)\}.
+ \]
+-On $H$, splitting each entry gives $R(xy)=R(x)R(y)$ and products give $Q(x)Q(y)\subseteq Q(xy)$. Both graphs are closed by Lemma~\ref{lem:sound}. Take $x=(t,u)$ with $R(x)\nsubseteq Q(x)$.
++By detachment $Q(v,s)=\varnothing$ if $s\notin D_U(v)$. Splitting each entry gives $R(xy)=R(x)R(y)$ and products give $Q(x)Q(y)\subseteq Q(xy)$. Both graphs are closed by Lemma~\ref{lem:sound}. Take $x=(u,t)\in\cl{G^*}$ with $R(x)\nsubseteq Q(x)$.
+ 
+-If $R(s,v)\nsubseteq Q(s,v)$ at a generator $(s,v)$ that is a factor of $x$, take $b$ in the difference. At the unit we can merge $2n$ unit flanks in pairs around the entries of $b$ by Lemma~\ref{lem:merge}. For a letter $c$ split each entry at $\eps c\eps$ and use this on both sides of the diagonal. Thus the generator comes from a merge into $U=T+J$. The premise $T+2J$ is within bounds and $J\ne S$. Attachment of $n$ fails there at $v$. Otherwise attach $b$ to the premise and repeat the merge by Lemma~\ref{lem:merge}.
++If $R(v,s)\nsubseteq Q(v,s)$ at a generator $(v,s)$ that is a factor of $x$, then $v$ is a factor of $u$. Take $b$ in the difference. At the unit we can merge $2n$ unit flanks in pairs around the entries of $b$ by Lemma~\ref{lem:merge}. For a letter $c$ split each entry at $\eps c\eps$ and use this on both sides of the diagonal. Thus the generator comes from a merge into $U=T+J$. The premise $T+2J$ is within bounds and $J\ne S$. Attachment of $n$ fails there at $v$. Otherwise attach $b$ to the premise and repeat the merge by Lemma~\ref{lem:merge}.
+ 
+ Suppose now $R(g)\subseteq Q(g)$ for every $g\in G$ that is a factor of $x$. Corollary~\ref{cor:repeated} gives, after stabilizing the $K_U$-coordinate,
+-$(s,p_j),(s,z_j)\to(s,h)=(s,h)^2$ with $u=\ell_jp_jz_jp_jr_j$ and
+-$R(s,p_jz_jp_j)\nsubseteq R(s,p_j)\cup Q(s,h)$.
++$(p_j,s),(z_j,s)\to(h,s)=(h,s)^2$ with $u=\ell_jp_jz_jp_jr_j$ and
++$R(p_jz_jp_j,s)\nsubseteq R(p_j,s)\cup Q(h,s)$.
++Since $(p_j,s)\in\cl{G^*}$, Lemma~\ref{lem:generators} gives $s\in D_U(p_j)$.
+ In each fixed coordinate $p_jz_jp_j$ and $p_j$ eventually agree, so $\ell_jp_jr_j\to u$. By finiteness and closedness, for one sufficiently large $j$ (indices suppressed),
+ \[
+  D_S(\uparrow_i(\ell pr))\subseteq D_S(\uparrow_i u),\quad
+  D_S(\uparrow_i z)\subseteq D_S(\uparrow_i h),\quad D_{U+2nS}(p)\subseteq D_{U+2nS}(h).
+ \]
+-Take $b\in R(s,pzp)\setminus(R(s,p)\cup Q(s,h))$ and split its entries over $p,z,p$. If $2n$ copies attach at $p$, the flanks occur jointly with $s$ there, hence at $h$. Merge them in pairs around the middles at $h$ by Lemma~\ref{lem:merge}. This puts $b$ in $Q(s,h)$, a contradiction. Some entry of $b$ lies outside $D_S(\uparrow_i p)$. Apply Lemma~\ref{lem:growth} to the images of $\ell,p,z,r$ under $v\mapsto D_S(\uparrow_i v)$, using the product equality from Lemma~\ref{lem:split}.
++Take $b\in R(pzp,s)\setminus(R(p,s)\cup Q(h,s))$ and split its entries over $p,z,p$. If $2n$ copies attach at $p$, the flanks occur jointly with $s$ there, hence at $h$. Merge them in pairs around the middles at $h$ by Lemma~\ref{lem:merge}. This puts $b$ in $Q(h,s)$, a contradiction. Some entry of $b$ lies outside $D_S(\uparrow_i p)$. Apply Lemma~\ref{lem:growth} to the images of $\ell,p,z,r$ under $v\mapsto D_S(\uparrow_i v)$, using the product equality from Lemma~\ref{lem:split}.
+ \end{proof}
+ 
+ \begin{lemma}[Simultaneous attachment]\label{lem:simultaneous}
+@@ -346,14 +350,16 @@
+ Enumerate $t\in K_T$ for the input tree and morphism. Normalize by copying the values of $t$ to the new parents (Lemma~\ref{lem:normal}) and reduce by Lemma~\ref{lem:reduce}. To combine the roots supplied by separate comparisons, we shall append idempotents while preserving the level-one lifting condition in every context. For the tests we may assume that for all $u,v\in\profwords$,
+ \begin{equation*}\tag{*}\label{eq:powers}
+  \mu(u)=\mu(v)\quad\Longrightarrow\quad
+- \pi_\V(u^\omega)=\pi_\V(v^\omega).
++ u^\omega\equiv_\V v^\omega.
+ \end{equation*}
+ 
+-For each pair of distinct idempotents of the base quotient take a language in $\V$ distinguishing them. By quotient closure its syntactic morphism factors through $\pi_\V$. For this base fix their product $\eta$ (the trivial morphism for an empty product). It distinguishes the idempotents, so \eqref{eq:powers} holds for $\eta$ by powering.
++For each pair of distinct $\equiv_\V$-classes of idempotent profinite words choose a language in $\V$ whose closure contains one class and misses the other. For this fixed base take $\eta$ to be the product of their syntactic morphisms (the trivial morphism if there are no pairs). Equal $\eta$-images give equal images of the $\omega$-powers, hence \eqref{eq:powers} holds for $\eta$.
+ 
+ Take the product of the input morphism with $\eta$. On the reduced tree try all maps into the product image whose first coordinate is the reduced restriction. Each remains reduced since distinct restrictions stay distinct. Output the original $t$ iff one succeeds. Every realization giving the reduced restriction supplies such a map, and conversely we can forget the extra coordinate. Henceforth $\mu,M$ denote the product and its image, also in the bounds $N,C$ for every tree.
+ 
+-For varying bases any supplied finite coordinate $\eta$ satisfying \eqref{eq:powers} suffices. Given $\V$-separation and the exact number of idempotents of the base quotient, enumerate morphisms onto finite monoids with that many idempotents until all preimages of elements belong to $\V$, testing by separation from the complement. Each such morphism factors through $\pi_\V$. Every target idempotent lifts by powering, so equality of the counts gives injectivity on idempotents. The product of syntactic morphisms above, taken onto its image, qualifies by Boolean and quotient closure and the same lifting argument.
++For varying bases either separation procedure suffices if we are given a finite morphism $\eta$ satisfying \eqref{eq:powers}. Given $\V$-separation and the exact number of $\equiv_\V$-classes of idempotent profinite words, we can find such a morphism. Enumerate morphisms from $A^*$ onto finite monoids with that many idempotents until all preimages of elements belong to $\V$, testing each by separation from its complement.
++
++Any onto morphism with these preimages in $\V$ is constant on $\equiv_\V$-classes by recognition. It maps the classes of idempotent profinite words onto the target idempotents, since for each such idempotent we can take the $\omega$-power of a word mapping to it. Equal counts give a bijection, hence \eqref{eq:powers}. The product of syntactic morphisms above, taken onto its image, qualifies. The preimages of elements under each syntactic morphism are finite Boolean combinations of two-sided quotients of the chosen language, so the product has all preimages in $\V$. Since it distinguishes the classes, the same surjection gives the exact count.
+ 
+ In \S\S\ref{sec:tests}--\ref{sec:arbitrary} we work after normalization. The trees under test and their ordinary sources have root level zero. Targets obey the multiplicity bounds. Ordinary sources in the soundness proof have unrestricted multiplicities. Attachment at level $j$ uses an ordinary $j$-edge. Size counts vertices.
+ 
+@@ -398,7 +404,7 @@
+ 
+ Levels $j$ and, when present, $j-1$ are fresh. Among the moved lower copies of each tree $J$ we kept one for each distinct restriction of $p$, hence at most $|K_J|$. Thus each attachment at $z$ respects the bound of Theorem~\ref{thm:attach}, giving $q$ at $z$.
+ 
+-At level one all subtrees attached at the root of $q$ come from $m$, hence have size at most $b$. Since $h\le_1 z$ and hence $\pi_\V(h)=\pi_\V(z)$, the witnesses $h\in\cl{L_p(F_b)}$ and $z\in\cl{L_q(F_b)}$ give inseparability for either oracle by Lemma~\ref{lem:pairs}.
++At level one all subtrees attached at the root of $q$ come from $m$, hence have size at most $b$. Since $h\le_1 z$ and hence $h\equiv_\V z$, the witnesses $h\in\cl{L_p(F_b)}$ and $z\in\cl{L_q(F_b)}$ give inseparability for either oracle by Lemma~\ref{lem:pairs}.
+ \end{proof}
+ 
+ \begin{lemma}[Survival]\label{lem:survival}
+@@ -408,7 +414,7 @@
+ Each member of $F$ within distance $n-r$ belongs to $E_r$ by induction on $r\le n$, since its dependencies are at most one step farther. Thus $E_{n-1}$ contains all query dependencies in $F$. Take $F=F_\infty$. By Lemma~\ref{lem:actual} also $L_q(F)\ne\varnothing$ at higher levels, so every merge in $F$ passes on $F$.
+ \end{proof}
+ 
+-The tests may be cyclic since $m[a]$ may equal $m$. We induct on maps from ordinary trees. Lifting at level one needs equality of $(\omega+1)$-powers in the base quotient, with contexts for products.
++The tests may be cyclic since $m[a]$ may equal $m$. We induct on maps from ordinary trees. Lifting at level one needs agreement of $(\omega+1)$-powers on $\V$, with contexts for products.
+ 
+ \begin{definition}[Cost]\label{def:cost}
+ For subtrees of $T$ attached at $a$ by ordinary $i$-edges use the lexicographic cost
+@@ -421,7 +427,7 @@
+ \begin{lemma}[Soundness for tree maps]\label{lem:maps}
+ For each map $f\colon U\to T$ with $U$ ordinary we can compute $r(f)$ such that for all $r\ge r(f)$, finite $E_0$ and $t\in K_T$, every $w\in\cl{L_t(E_r)}$ admits a realization of $U$ with projection $t\circ f$ and root $x$ satisfying
+ \begin{equation}\label{ctx}
+- \pi_\V((uxv)^{\omega+1})=\pi_\V((uwv)^{\omega+1})\qquad\text{for all }u,v\in\profwords.
++ (uxv)^{\omega+1}\equiv_\V (uwv)^{\omega+1}\qquad\text{for all }u,v\in\profwords.
+ \end{equation}
+ \end{lemma}
+ \begin{proof}
+@@ -446,13 +452,13 @@
+ 
+ Each $j$-path from $a$ loses the old root term, so $R_j$ drops regardless of the new root cost. For $j>1$, on a $(j-1)$-path the old root term gives way to two smaller ones at $a$ and the copied premise root, or just the first on the trivial path. Below $j-1$ only the root term changes, decreasing each list.
+ 
+-For $j>1$ apply induction to a word of $L_q(E_{r-1})$. This gives $z_a\le_{j-1}v_a$ at $a$ and the copied premise root. Move the lower subtrees to $v_a$ by equivalence below $j-1$, giving $v_a\in X$. For $j=1$ inseparability gives elements of $\cl{L_p(E_{r-1})},\cl{L_q(E_{r-1})}$ with the same image under $\pi_\V$. Induction and \eqref{ctx} give $v_a\in X,z_a$ with $\pi_\V(v_a^{\omega+1})=\pi_\V(z_a^{\omega+1})$. In both cases the affected subtree of $U$ has a realization rooted at $z_a$ with projected value $m(f(c))$ at each vertex $c$.
++For $j>1$ apply induction to a word of $L_q(E_{r-1})$. This gives $z_a\le_{j-1}v_a$ at $a$ and the copied premise root. Move the lower subtrees to $v_a$ by equivalence below $j-1$, giving $v_a\in X$. At $j=1$ inseparability by either class gives two profinite words agreeing on $\V$, one in $\cl{L_p(E_{r-1})}$ and one in $\cl{L_q(E_{r-1})}$. Induction and \eqref{ctx} give $v_a\in X,z_a$ with $v_a^{\omega+1}\equiv_\V z_a^{\omega+1}$. In both cases the affected subtree of $U$ has a realization rooted at $z_a$ with projected value $m(f(c))$ at each vertex $c$.
+ 
+ \emph{A common root.} Repeat for every affected subtree of $U$, even for equal $f(a)$. Put $x=v'\prod_a v_a^\omega\in X$ in a fixed order. For each $a$ write $x=x_1v_a^\omega x_2$. Lemma~\ref{lem:lift} gives $x\le_j (x_1v_a^{\omega-1})z_a(v_a^\omega x_2)$. Both outer factors lie in $X$. From realizations of $U^+$ with projection $p\circ f^+$ at these roots take the respective flanks at $a$ and multiply them around the realization at $z_a$. Take unchanged subtrees from such a realization at $x$.
+ 
+-Check \eqref{ctx} for one appended $h=v_a^\omega$. Let $d$ be the prefix before $h$ including the left context and $y$ any right context. Since roots in $X$ share an idempotent image, $\mu(dh)=\mu(d)$. We now calculate in $\profwords_\V$ with $\pi_\V$ understood. Applying \eqref{eq:powers} to $dhy,dy$ and to $ydh,yd$ gives $(dhy)^\omega=(dy)^\omega$ and $(ydh)^\omega=(yd)^\omega$. Since $(ydh)^\omega h=(ydh)^\omega$, the latter gives $(yd)^\omega h=(yd)^\omega$. Thus
++Check \eqref{ctx} for one appended $h=v_a^\omega$. Let $d$ be the prefix before $h$ including the left context and $y$ any right context. Since roots in $X$ share an idempotent image, $\mu(dh)=\mu(d)$. Applying \eqref{eq:powers} to $dhy,dy$ and to $ydh,yd$ gives $(dhy)^\omega\equiv_\V(dy)^\omega$ and $(ydh)^\omega\equiv_\V(yd)^\omega$. Hence $(yd)^\omega h\equiv_\V(ydh)^\omega h=(ydh)^\omega\equiv_\V(yd)^\omega$, so
+ \[
+- (dhy)^{\omega+1}=(dy)^\omega dhy=d(yd)^\omega hy=(dy)^{\omega+1}.\qedhere
++ (dhy)^{\omega+1}\equiv_\V(dy)^\omega dhy=d(yd)^\omega hy\equiv_\V d(yd)^\omega y=(dy)^{\omega+1}.\qedhere
+ \]
+ \end{proof}
+ 

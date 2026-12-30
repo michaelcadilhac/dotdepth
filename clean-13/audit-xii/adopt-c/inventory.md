@@ -1,0 +1,17 @@
+# Paperman XII · Attachment by doubling
+
+This updates the [previous inventory](../linear-growth/inventory.md), [notation](../modular/notation.md) and [working definitions](../modular/definitions.md) for the [expert note](../../paperman-xii.tex) at SHA-256 `41aad033ce9a27ebd2160ab1dd7beaaad2739a05bf526e3efda99c31e20aec3d`. See the [brief](PROJECT-BRIEF.md) and [scientific record](science.md).
+
+## Definitions and uses
+
+* **§1, Profinite words.** The notation \([u]_\eta\) lost its only use in Failure. The closure identity for languages recognized by \(\eta\) remains, as does the class \([u]_i\) used in assembly and cuts.
+* **§2, Multiplicity.** For each shape \(S\) the augmented image \(M\) gives \(N=|M^{V(S)}|\). At one parent reduction leaves at most \(N\) ordinary copies. Generation and its premises allow \(C=N2^N\). Attachment starts with fewer than \(N\) old copies of \(S\), even when other shapes have reached their bounds.
+* **§3, Generators above a product.** For fixed \(x,k\), \(F\) consists of factors of \(x\) with a pair \((\lambda_k(y),b)\), \(b\in R(y)\), missing from the nonempty products of projected generators. The label semigroup \(K\) need not have a unit. At each \(j\ge k\) least depth and Equal ends give a factor \(p_jz_jp_j\in F\) with \(p_j\notin F\). One fixed label \(b\) on a subsequence gives the second kind of generator at the common idempotent limit.
+* **§3, Failure of attachment.** In \(H\) of Lemma 3.5 a pair \((s,v)\) specifies a labelling generated at \(v\). The graph of \((s,v)\mapsto D_S(\uparrow_i v)^n\) adds a list \(b\) with repetitions. A pair \(((s,v),b)\) in this graph is missing when \((s,b)\notin D_{U+nS}(v)\). The first kind forces a legal duplication of \(J\ne S\). For the second, \(p_j,z_j\) now denote the profinite word coordinates. Splitting the whole list at the same two cuts gives \(2n\) flanks. Joint attachment infinitely often would restore the list by successive merges at \(h\). One late term gives both failure and the two hypotheses of Growth under insertion for \(x\mapsto D_S(\uparrow_i x)\).
+* **§3, Simultaneous attachment.** With \(S\) and the set of root shapes fixed, maximize the child count over failures \((U,u,n)\) satisfying \(n2^{|Z|}\le C\) for every setwise factor at \(u\). Splitting preserves the condition after a duplication in \(U\). Strict inclusion preserves it after doubling \(n\). Either increases the child count. Theorem 2.12 takes \(n=r+1\le N\).
+
+## Checks
+
+The [computations](science.md#consequences-for-computation) use the new bounds in formal targets, duplications, dependency searches, costs, the ordinary threshold and replacement searches. Ordinary sources in soundness remain unrestricted. The new generators, failing pairs and setwise factors serve only the proof. Lemma 3.5 still supplies spelling in §4. Attachment still gives completeness, the actual comparisons and both attachments in compression. The supplied oracle, argument order and projected outputs are unchanged. The languages queried and the number of calls may change.
+
+Against the [frozen source](baseline.tex), textual changes are confined to lines 56 and 106 and §3. The only other changes are four `samepage` lines to keep Theorem 2.12 together and Lemma 3.4 with its proof. The forest theorem, Equal ends, Growth under insertion, Generators of the graph, the final proof of Attachment and §§4–6 retain their wording. All 77 references resolve among 46 distinct labels. The six sections and external links are unchanged.
