@@ -1,0 +1,9 @@
+# First mentions of the hierarchies in v65
+
+[PDF](../../versions/v65/paper.pdf) · [Source](../../versions/v65/paper.tex) · [Reference map](references-v65.md) · [Previous review](place-v64.md)
+
+In §1.1 the first mention of the Straubing–Thérien hierarchy cites both [Straubing](https://doi.org/10.1016/0304-3975(81)90036-0) and [Thérien](https://doi.org/10.1016/0304-3975(81)90057-8). [Place and Zeitoun](https://www.labri.fr/perso/tplace/Files/TOCS18.pdf#page=4) attribute the two introductions independently. For dot-depth the text cites [Cohen and Brzozowski](https://doi.org/10.1016/S0022-0000(71)80003-X) for the hierarchy and [Place and Zeitoun, §6](https://www.labri.fr/perso/tplace/Files/TOCS18.pdf#page=31) for the base used here. The [historical definition](https://www.labri.fr/perso/tplace/Files/TOCS18.pdf#page=3) had a different level zero.
+
+The first example with length modulo an integer cites [Place and Zeitoun, LICS 2019](https://www.labri.fr/perso/tplace/Files/LICS19.pdf#page=5). The example with letter counts and the well-suited extension in §7.2 cite [Place and Zeitoun, CSR 2022](https://www.labri.fr/perso/tplace/Files/csr22.pdf#page=5). The hierarchy based on all languages recognized by finite groups cites [Margolis and Pin](https://doi.org/10.1007/BFb0028813).
+
+The same student who read v63 and checked v64 reviewed the affected passages and page breaks in v65. The student found the citations clear and the bibliography legible. Only the spacing between references was reduced to keep Appendix B together on p. 35. The abstract, all 41 numbered statements and all 33 proof environments are unchanged. The full paper and both separate entry points compiled without warnings. All 32 citations to 18 entries, 292 cross-references and 35 contents links resolve. The v64 archive is intact.

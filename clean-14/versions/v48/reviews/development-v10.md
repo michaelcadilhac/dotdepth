@@ -1,0 +1,9 @@
+# Developmental student · versions 9 and 10
+
+**Verdict.** Yes, adopt the single-object structure. The returning developmental student compared [v9](../versions/v9/structured.tex) with the complete [v10 source](../versions/v10/structured.tex) and [all eleven pages](../versions/v10/structured.pdf) in the specialist setting. This report records the independent assessment before comparison with any other reader.
+
+In v9, one shared recognizer was convenient and there were fewer higher-level calls. In return the proof needed insertion closure, preservation of the current root entry, the laws of a second relational morphism and a second image equality. In v10 the same definition explains the generators used in attainment, the source-tree induction and the finite answer. The root lemma explains how a wider set of roots can serve and why one witness must work simultaneously in all contexts.
+
+The student also considered the proposal to retain a separate object organizing the approximations. Although a collection of languages can be packaged together, v10 needs no relational law combining independent choices for different requests. The argument uses only the two guarantees of the neighborhood of each requested preimage. The stronger quantifiers, regular substitution and the extra \(T^+\) calls are genuine costs. All three serve the replacement of individual factors.
+
+**First hesitation.** Before Lemma 2.5 on p. 3, the consequence of using \(vh\) is intelligible, but why would the computation want to start at \(v\) when \(h\) already gives the output? Say that for a fixed premise the proof covers the roots justifying the merge by using all roots of that premise. On p. 5 explain why the extra request at a higher edge supplies the words substituted for \(g\). These are local requests. No structural barrier remained.

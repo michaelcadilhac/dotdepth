@@ -1,0 +1,9 @@
+# Scientific check of §2.2 in v75
+
+[Paper](../versions/v75/paper.pdf) · [Source](../versions/v75/paper.tex) · [v72 checks](overview-v72.md) · [v73 objection](../reviews/full-paper/overview-v73.md) · [Repair in v74](../reviews/full-paper/overview-v74.md)
+
+The changes to the overview leave all statements, hypotheses and proofs intact.
+
+- In Lemma 6.3 the joined tree keeps the old edges and can have greater height. The proof extends the moves to allow arbitrary counts of remaining increases. A minimal counterexample would admit an infinite sequence without descents. Erase level-one edges with their subtrees, lower the remaining levels by one and keep their counts. Level-two attachments become descents. Only level-one decrements vanish, and they cannot account for an infinite tail. The overview describes the operation in the proof without asserting that arbitrary sequences of recursive calls survive it.
+- The transformations for the languages distinguishing the finitely many classes of §1 belong to the chosen finite image. Hence a premise shared by \(v,h\) gives equal base images for \(v^\omega\) and \(h\) by Lemma 5.2. Lemma 5.9 gives the output at \(vh\) and agreement with \(v^{\omega+1}\) on the base. Lemma 6.2 covers all genuine roots and preserves the powers. The comparison in Lemma 6.5 uses the premise language first and the middle language second, for either supplied procedure.
+- Under the hypotheses of Example 6.6 each finite root \(a^{n!}\) lies below only itself, whereas \(h=a^\omega\le_1 hbh\). The word \(hbh\) has image \(\{a,b\}\). Thus the equation \(1p=\{a,b\}\) for a leaf is solvable only at the limit along this sequence. Section 7.3 explains why passing to the limit from solutions at the approximating roots is insufficient. Simon’s theorem supplies bounded height for products of unbounded length, and Lemma 7.9 deals with limits at each height.

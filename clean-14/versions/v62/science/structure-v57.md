@@ -1,0 +1,18 @@
+# Scientific check of the proof order in v57
+
+[Source](../versions/v57/paper.tex) · [PDF](../versions/v57/paper.pdf) · [Previous check](notation-v56.md) · [Statement index](../reviews/full-paper/references-v57.md)
+
+The scientific author compared the entire source with [v56](../versions/v56/paper.tex) and inspected all 34 pages. The statements and arguments remain valid. The citations and bibliography are unchanged. We retain the [checks of the published inputs](../reviews/full-paper/sources-v28.md) and [comparison of rank conventions](../reviews/full-paper/ranks-v29.md).
+
+## Dependence of the proofs
+
+- The missing triple after Definition 3.4 requires a common witness, excluded by Example 3.3. One edge in Theorem 3.5 suffices for Theorem 3.1. Corollary 3.6 takes several edges with a common parent, using either procedure of Theorem 3.1. It now refers to the definition of covering immediately before it. Lemma 3.7 independently uses a single subsequence for the whole tree. The rank bound can depend on the language and edge. Conversion to prenex form need not preserve ranks.
+- Lemma 4.9 uses \(Lg=g\) from Lemma 4.8 and multiplication at \(vh\). Lemma 4.7 and idempotence of the premise give equality of the finite images at \(v^\omega\) and \(h\). Lemma 4.2 therefore identifies their base images. Neither result about cuts enters this argument.
+- Deletion gives the first inclusion of Theorem 4.12. The converse follows from Proposition 6.3 by taking \(n=1,\ x_1=1,\ y_1=m\). Corollary 4.13 uses that direction once per single edge. Example 4.14 excludes the same inference for repeated positions on one edge.
+- Proposition 5.1 and Lemma 5.2 use a common induction on terminating calls. The order at level one is premise before middle. For \(k>1\) the image on the auxiliary tree must contain \((m,p)\). Lemma 5.4 is applied to the base or to the dual of the preceding half-level. Lemma 5.5 identifies the possible outputs for each premise without necessarily recovering the proposed middle. Section 5.4 retains every substitution contribution, the restriction on the root entry, the comparison of powers and the limit argument. Projecting away \(\delta\) in §5.5 recovers the original realization images and proves Theorem 3.5.
+- Section 6 uses arbitrary quotienting lattices \(\mathcal L_i\) with \(\mathcal V_i=\operatorname{Pol}(\mathcal L_i)\). The reference to Example 5.6 illustrates a comparison obtainable by Lemma 5.4 independently of the algorithm. In Lemma 6.7 adding an old position decreases the induction sum. Lemma 6.1 keeps the new entries when recovering the output. In Lemma 6.8 the case \(r=n\) uses exclusion of shortcuts throughout the class. For \(r>n\) one uses the smaller sum at \(v\) and transfers the whole tuple in \(D_r(v)\) to \(h\). At sum zero no old edge admits an increase and Lemma 6.2 excludes \(r>n\). The common witness in Lemmas 6.4 and 6.9 may lie outside the finer class. Finally the choice for \(Z=\{u\}\) transfers the solution to the original root.
+- Section 7 restores the hierarchy recurrence. The algorithmic inputs and the group, dot-depth, finite-join, piecewise testable and commutative applications persist. Appendix A retains the arguments for effective recognition, preservation under limits and eventual periodicity.
+
+## Points of precision
+
+The scientific author recommends avoiding any suggestion that a class has a unique preimage under polynomial closure in §5.3. The first positive half-level comes directly from the base, which the opening of Appendix A can make clear. A short “possibly empty” at the first mention of blocks is consistent with §2 and leaves the argument about the empty word in Appendix A.1.

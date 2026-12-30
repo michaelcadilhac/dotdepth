@@ -2,6 +2,58 @@
 
 [Current manuscript](../paper.pdf) · [LaTeX](../paper.tex) · [Revision and review index](full-paper/README.md) · [Mathematical record](../science/README.md)
 
+For v75 see the [focused check of §2.2](full-paper/overview-v75.md) and [comparison with v72](full-paper/references-v75.md#length).
+
+For v72 see the [overview and applications](full-paper/overview-v72.md) and [comparison with v68](full-paper/references-v72.md#length).
+
+For v71 see the [overview and applications](full-paper/overview-v71.md) and [comparison with v68](full-paper/references-v71.md#length).
+
+For v70 see the [overview and applications](full-paper/overview-v70.md) and [comparison with v68](full-paper/references-v70.md#length).
+
+For v69 see the [overview and applications](full-paper/overview-v69.md) and [comparison with v68](full-paper/references-v69.md#length).
+
+For v68 see the [introduction and algorithms](full-paper/algorithms-v68.md) and [comparison with v65](full-paper/references-v68.md#length).
+
+For v67 see the [introduction and algorithms](full-paper/algorithms-v67.md) and [comparison with v65](full-paper/references-v67.md#length).
+
+For v66 see the [introduction and algorithms](full-paper/algorithms-v66.md) and [comparison with v65](full-paper/references-v66.md#length).
+
+For v65 see the [hierarchy citations](full-paper/citations-v65.md) and [comparison with v64](full-paper/references-v65.md#length).
+
+For v64 see the [review](full-paper/place-v64.md) and [comparison with v60](full-paper/references-v64.md#length).
+
+For v63 see the [review](full-paper/place-v63.md) and [comparison with v60](full-paper/references-v63.md#length).
+
+For v62 see the [review](full-paper/place-v62.md) and [comparison with v60](full-paper/references-v62.md#length).
+
+For v61 see the [review](full-paper/place-v61.md) and [comparison with v60](full-paper/references-v61.md#length).
+
+For v60 see the [review](full-paper/structure-v60.md) and [comparison with v55](full-paper/references-v60.md#length).
+
+For v59 see the [review](full-paper/structure-v59.md) and [comparison with v55](full-paper/references-v59.md#length).
+
+For v58 see the [review](full-paper/structure-v58.md) and [comparison with v55](full-paper/references-v58.md#length).
+
+For v57 see the [review](full-paper/structure-v57.md) and [comparison with v55](full-paper/references-v57.md#length).
+
+For v56 see the [review](full-paper/notation-v56.md) and [comparison with v55](full-paper/references-v56.md#length).
+
+For v55 see the [language review](full-paper/language-v55.md) and [comparison with v52](full-paper/references-v55.md#length).
+
+For v54 see the [language review](full-paper/language-v54.md) and [comparison with v52](full-paper/references-v54.md#length).
+
+For v53 see the [language editor’s findings](full-paper/language-v53.md) and [comparison with v52](full-paper/references-v53.md#length).
+
+For v52 see the [focused review](full-paper/review-v52.md), [scientific check](../science/conventions-v52.md) and [comparison with v51](full-paper/references-v52.md#length).
+
+For v51 see the [full-paper review](full-paper/review-v51.md), [scientific verification](../science/voice-v51.md), [authorial guidance](../PROJECT-BRIEF.md#voice-of-the-paper) and [comparison with v48](full-paper/references-v51.md#length).
+
+For v50 see the [review](full-paper/review-v50.md), [scientific check](../science/voice-v50.md) and [statement references](full-paper/references-v50.md).
+
+For v49 see the [guidance on the authors’ voice](../PROJECT-BRIEF.md#voice-of-the-paper), [review](full-paper/review-v49.md) and [scientific check](../science/voice-v49.md).
+
+For v48 see the [focused language review](full-paper/language-v48.md) and [authorial wording convention](../PROJECT-BRIEF.md#notation-and-diction).
+
 For v46 and v47 see the [revision and student recheck](full-paper/overview-v47.md) and [scientific check](../science/overview-v47.md).
 
 For v45 see the [independent reading of v44](full-paper/independent-v44.md), [revision and student recheck](full-paper/overview-v45.md) and [scientific check](../science/overview-v45.md).

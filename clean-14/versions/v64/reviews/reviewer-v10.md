@@ -1,0 +1,7 @@
+# Adversarial reader · version 10
+
+The independent reviewer first examined the statements and connecting prose with the proof environments elided. The reviewer then checked all 1,082 lines and eleven pages of the [frozen manuscript](build-v10.md). The sequence of statements supports reconstruction of the argument.
+
+**First possible ambiguity.** In Lemma 4.8, p. 9, lines 906–911, the last occurrence of each assigned piece bounds the number of blocks. If “blocks” denotes only the factors cut from finite products over \(L\), the set of such factors need not be compact. For example take \(L=\{a\}\), trivial morphisms and the whole profinite monoid as \(V\). The finite positive powers need not contain their limit. The compact set used in the proof should explicitly allow all elements of the finite union of \(U\cup UU\cup UCU\) over the pieces \(U\). With \(d\) pieces take all products of one to \(d\) such elements. This contains \(L^+\) and consists of good roots by Lemma 4.6. The passage already establishes goodness of all the sets being used.
+
+The reviewer checked termination and both tests, the fixed premise and possible change of middle, the single witness for all contexts, the induction in attainment, examples, application reductions and the data for uniformity. The assessment passes at this stage subject to clarifying the compact set. It does not cover full expansion of sketches or verification of the external inputs.

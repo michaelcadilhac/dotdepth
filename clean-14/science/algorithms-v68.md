@@ -1,0 +1,14 @@
+# Scientific recheck of v68
+
+I compared the complete [v68 source](../versions/v68/paper.tex) with [v67](../versions/v67/paper.tex), checked the affected arguments and inspected [PDF](../versions/v68/paper.pdf) pp. 1, 6–7, 13–14, 19, 21–22, 24–26, 28, 31 and 35–36. The changes preserve the results and resolve the [v67 question about substitution](algorithms-v67.md#recovery-and-computation). No scientific objection remains within this scope.
+
+| Frozen file | SHA-256 |
+| --- | --- |
+| Source | `aaca8c0fc2f2c7ec77737a710784dc37c52ac211e2d112d909ab4daa4d27cd86` |
+| PDF | `4f8e995cfa8a07018f344a5f86e7f029b3291b938bb2b4c62756b779ba71804d` |
+
+**Finite bases.** The [abstract](../versions/v68/paper.tex#L43-L66) fixes a quotienting Boolean algebra of regular languages. If it is finite, the sets in [Corollary 5.3](../versions/v68/paper.tex#L1245-L1276) range over its finite power set. Separation by this fixed base is decidable by testing its finitely many languages. [Corollary 8.4](../versions/v68/paper.tex#L3045-L3070) specifies the effective presentation. The three equivalent conditions in Corollary 5.3 remain together on p. 13 and the proof follows on p. 14.
+
+**Recovery and substitution.** In [§2.2](../versions/v68/paper.tex#L486-L526) both choices of \(\mathcal V\) are quotienting. From \(h\le_{\mathcal V}q\) we get \(xhy\le_{\mathcal V}xqy\) inside the factor by [matching the two contexts in a finite recognizer](../versions/v68/paper.tex#L3503-L3511). The full product becomes \(hqh=q\). Each occurrence of \(g\) now allows all letters with diagonal image \(g\) and all premise traces giving \(g\). [Algorithm 1](../versions/v68/paper.tex#L1796-L1848) fits on p. 19. Image takes the entire tuple \(g\) from each triple \((g,T^+,p)\), exactly the projection used in §6.4. Trace retains the premises. Removing \(\delta\) at both vertices in Algorithm 2 remains a separate step.
+
+**The number of copies and the two inductions.** For fixed \(T,S,k\), [Lemma 7.4](../versions/v68/paper.tex#L2519-L2557) supplies one \(\alpha\) at \(u\) for every \(1\le r\le |K_S|\). The expanded targets are distinct in the entire \(K_S\) by Lemma 7.2. The [overview](../versions/v68/paper.tex#L581-L628) correctly partitions the roots of factors including limits and allows the witness \(v\) outside its piece. In [Lemma 7.8](../versions/v68/paper.tex#L2748-L2776), the original list excludes shortcuts throughout the block’s \(\alpha\)-class. If nothing splits, that condition still holds for the height induction. A split decreases the sum of remaining increases by \(r-n\). [Proposition 7.3](../versions/v68/paper.tex#L2459-L2486) then requires only individual solvability and absence of forward shortcuts in \(F=R(v)\) for the expanded list. The entire solution transfers from \(D_r(v)\) to \(D_r(h)\) before merging.
