@@ -1,0 +1,687 @@
+## paper.tex
+47 \begin{abstract}
+48 We show that for any $i>0$, it is decidable, given a regular language,
+49 whether it is expressible in the $\Sigma_i[<]$ fragment of first-order
+50 logic $\mathrm{FO}[<]$ on ordered positions with letter predicates.
+51 The same holds for Boolean combinations of $\Sigma_i[<]$ sentences.
+52 In fact we decide separation for both fragments. Given two regular
+53 languages, we ask whether some sentence in the fragment is true of
+54 every word in the first language and false of every word in the
+55 second. The bound $i$ on the number of quantifier blocks is part
+56 of the input.
+58 Our main technical result relies on the notion of \emph{polynomial
+59 closure} of a class of languages $\V$, that is, the set of finite unions
+60 of products of languages of $\V$ with a fixed letter between
+61 successive factors. Fix an alphabet and a class $\V$
+62 of regular languages closed under Boolean operations and quotients.
+63 We assume a finiteness condition satisfied in particular by every
+64 finite such class. We show that if $\V$ or its polynomial closure has
+65 a decidable separation problem, then separation and covering are
+66 decidable at every positive half-level and full level of the
+67 hierarchy obtained by alternating polynomial and Boolean closure.
+68 In covering we ask whether finitely many languages of the level
+69 can cover a given regular language, each disjoint from at least
+70 one of a given list of regular languages.
+72 Corollaries include the decidability of the half-levels and full
+73 levels of the dot-depth hierarchy and the group-based concatenation
+74 hierarchy.
+75 \end{abstract}
+79 \tableofcontents
+## introduction.tex
+1 \section{Introduction}\label{sec:sep}
+43 \runin{Separation and covering}
+68 \runin{Concatenation hierarchies}
+106 \runin{The base}
+125 \begin{theorem}\label{thm:sep}
+126 Fix a finite alphabet $A$ and a quotienting Boolean algebra $\V$ of
+127 regular languages over $A$ of finite idempotent index. Given a separation
+128 procedure for either $\V$ or $\Pol(\V)$, we can decide separation and
+129 covering for $\W_k$ and $\Bool(\W_k)$, uniformly in $k\ge1$.
+130 \end{theorem}
+132 \runin{Consequences}
+142 \runin{Related work}
+## overview.tex
+1 \section{Overview of the proof}\label{sec:overview}
+22 \runin{From two words to a tree}
+80 \runin{How to add a branch}
+123 \runin{Why merges suffice}
+171 \runin{Two decisions}
+## preliminaries.tex
+1 \section{Preliminaries}\label{sec:prelim}
+11 \subsection{Recognition and polynomial closure}
+13 \runin{Monoids}
+40 \runin{The half-levels}
+60 \begin{lemma}\label{lem:pol}
+61 Polynomial closure preserves quotienting lattices of regular languages.
+62 For $i\ge1$ the class $\W_i$ is a quotienting lattice closed under
+63 marked and ordinary concatenation, and
+64 $\W_{i+1}=\Pol(\co\W_i)$.
+65 \end{lemma}
+74 \subsection{Quantifier blocks}\label{sec:syntax}
+87 \subsection{Profinite words and sequences}\label{sec:prof}
+94 \runin{Coordinates}
+120 \runin{Simultaneous limits}
+129 \runin{Products and powers}
+156 \runin{Regular languages}
+175 \subsection{Comparisons and separation}\label{sec:tests}
+188 \runin{Compatibility}
+213 \runin{Idempotents}
+224 \runin{Finite intersections}
+235 \begin{lemma}[Pairs and covering]\label{lem:pairs}
+236 For regular $L,L'$ there is no separator of $L$ from $L'$ in $\LL$
+237 if and only if
+238 \[
+239  (\exists u\in\cl L)(\exists v\in\cl{L'})\quad u\leL v.
+240 \]
+241 More generally, covering fails for $L_0,\ldots,L_r$ if and only if
+242 there are $u\in\cl{L_0}$ and $v_a\in\cl{L_a}$ with $u\leL v_a$ for
+243 every $1\le a\le r$.
+244 \end{lemma}
+260 \subsection{Lifting a comparison and lifting a cut}\label{sec:cuts}
+272 \begin{lemma}[Lifting]\label{lem:lift}
+273 Let $v,z\in\profwords$. Then
+274 \[
+275  v^\omega\le_j v^{\omega-1}zv^\omega
+276 \]
+277 if $j>1$ and $z\le_{j-1}v$, or if $j=1$ and
+278 $v^{\omega+1}\equiv_\V z^{\omega+1}$.
+279 \end{lemma}
+320 \begin{lemma}[Cut lifting]\label{lem:cut}
+321 Let $x,y,z\in\profwords$, $c\in A\cup\{\eps\}$ and $i\ge1$.
+322 If $xcy\le_i z$, there is a cut $z=x'cy'$ such that
+323 \[
+324  x\le_i x',\qquad y\le_i y',\qquad
+325  [z]_i=[x']_i\,c\,[y']_i .
+326 \]
+327 The last equality is an equality of sets of profinite words.
+328 \end{lemma}
+364 \begin{lemma}\label{lem:two-cuts}
+365 Suppose $xcy=uv$ in $\profwords$ with $c\in A\cup\{\eps\}$. Then
+366 either $u=xcy'$ and $y=y'v$ for some $y'$, or $v=x'cy$ and $x=ux'$
+367 for some $x'$. Moreover, if $u_n\to xcy$, then on a subsequence
+368 there are cuts $u_n=x_ncy_n$ with $x_n\to x$ and $y_n\to y$.
+369 \end{lemma}
+## factors.tex
+1 \section{Factors with a common idempotent limit}\label{sec:factors}
+23 \subsection{A decomposition into factors}
+38 \begin{theorem}[Profinite factorization forests]\label{thm:forest}
+39 Let $G\subseteq\profwords\times N$ be closed and contain the identity.
+40 For each continuous morphism $\beta\colon\profwords\times N\to M$ into
+41 a finite monoid, there is a function
+42 \[
+43  d\colon\cl{G^*}\to\{0,\ldots,3|M|\}
+44 \]
+45 such that $\{x:d(x)\le n\}$ is closed for every $n$. If $d(x)=0$,
+46 then $x\in G$. At positive depth there is a factorization $x=x_1x_2$
+47 or $x=x_1yx_2$, where $d(x_1),d(x_2)<d(x)$. In the latter case
+48 \[
+49  \beta(x_1)=\beta(y)=\beta(x_2)=\beta(x)=e=e^2,\qquad
+50  y\in\cl{X^+}
+51 \]
+52 for $X=\{v\in\cl{G^*}: d(v)<d(x),\ \beta(v)=e\}$.
+53 \end{theorem}
+78 \begin{lemma}[Equal ends]\label{lem:ends}
+79 Let $X,F\subseteq\profwords\times N$ be closed and $y\in\cl{X^+}$.
+80 Suppose that in every factorization $y=y_1\cdots y_n$ in
+81 $\profwords\times N$, with $n\ge1$, some $y_i$ belongs to $F$.
+82 Then $y$ has a factor in $F$ of the form $p$ or $pzp$ with $p\in X$
+83 and, in the second case, $z\in\cl{X^+}$.
+84 \end{lemma}
+111 \subsection{Failure of an inclusion}\label{sec:failure-inclusion}
+132 \begin{corollary}[Factors with a common idempotent limit]\label{cor:repeated}
+133 Let $G\subseteq\profwords\times N$ be closed and contain the identity.
+134 Let $K$ be a finite semigroup and
+135 $R,Q\colon\profwords\times N\to\mathcal P(K)$ have closed graphs,
+136 allowing empty values. Suppose that
+137 \[
+138  R(vw)\subseteq R(v)R(w),\qquad Q(v)Q(w)\subseteq Q(vw).
+139 \]
+140 If $x\in\cl{G^*}$ satisfies $R(x)\nsubseteq Q(x)$ but
+141 $R(g)\subseteq Q(g)$ whenever $g\in G$ is a factor of $x$, then $x$
+142 has factors $p_jz_jp_j$ with $p_j,z_j\in\cl{G^*}$ such that
+143 \[
+144  p_j,z_j\longrightarrow h=h^2,\qquad
+145  R(p_jz_jp_j)\nsubseteq R(p_j)\cup Q(h).
+146 \]
+147 \end{corollary}
+## trees.tex
+1 \section{Comparison trees}\label{sec:trees}
+9 \begin{definition}\label{def:trees}
+10 Fix $k\ge1$. A \emph{comparison tree} $T$ is a finite rooted tree with
+11 an order on the children of each vertex. Its vertices have levels in
+12 $\{0,\ldots,k\}$, positive off the root. Each edge is ordinary or
+13 bidirected. An \emph{ordinary tree} has only ordinary edges.
+14 An edge from $a$ to a child $b$ at level $i$ is an \emph{$i$-edge}.
+15 Thus a detached subtree keeps its attachment level at its root.
+17 A \emph{realization} of $T$ is a map $\xi\colon V(T)\to\profwords$
+18 such that for every $i$-edge from $a$ to a child $b$,
+19 \[
+20  \xi(a)\le_i\xi(b)\quad\text{if the edge is ordinary},\qquad
+21  \xi(a)\equiv_i\xi(b)\quad\text{if it is bidirected}.
+22 \]
+23 We say that the realization is rooted at $u$ if it has value $u$ at
+24 the root.
+26 For a morphism $\mu\colon A^*\to M$ into a finite monoid put
+27 $K_T=M^{V(T)}$, with pointwise product. When convenient, we view
+28 $t\in K_T$ as the tree $T$ labelled by $t$. The \emph{projection} of
+29 a realization $\xi$ is $\mu\circ\xi\in K_T$. We call such maps
+30 \emph{projected realizations} of $T$ under $\mu$.
+31 \end{definition}
+40 \begin{theorem}\label{thm:trees}
+41 Fix a finite alphabet $A$ and a quotienting Boolean algebra $\V$
+42 of regular languages over $A$ of finite idempotent index. Suppose
+43 we have a separation procedure for $\V$ or $\W_1$. Given a comparison
+44 tree $T$ and a morphism $\mu\colon A^*\to M$ into a finite monoid,
+45 we can compute all projected realizations of $T$ under $\mu$,
+46 uniformly in $k\ge1$.
+47 \end{theorem}
+54 \subsection{Ordering the comparisons}
+61 \begin{lemma}[Normalization]\label{lem:normal}
+62 A tree is \emph{normalized} if levels are nondecreasing down paths
+63 and constant along bidirected edges. We can normalize $T$ with root
+64 level zero, preserving ordinary trees. Every realization extends to
+65 the normalized tree by copying words to new parents, and every
+66 realization of the normalized tree restricts to one of $T$.
+67 \end{lemma}
+92 \subsection{Repeated subtrees}
+99 \begin{definition}\label{def:multiplicity}
+100 The \emph{multiplicity} of $S$ at a vertex of $T$ is the number of
+101 copies of $S$ attached there by ordinary edges. A map $t\in K_T$ is
+102 \emph{reduced} if at each vertex, for every $S$, the restrictions of
+103 $t$ to these copies are pairwise distinct elements of $K_S$.
+104 \end{definition}
+106 \begin{lemma}[Reduction]\label{lem:reduce}
+107 For a reduced map the multiplicity of $S$ at each vertex is at most
+108 $|K_S|$. Given a normalized tree $T$ and $t\in K_T$ we can delete
+109 subtrees to obtain a reduced restriction $t'\in K_{T'}$ such that
+110 $t$ is a projected realization of $T$ if and only if $t'$ is a
+111 projected realization of $T'$.
+112 \end{lemma}
+## generation.tex
+1 \section{Generation of projected realizations}\label{sec:generation}
+8 \subsection{Projection generation}
+41 \runin{Blocks}
+51 \begin{definition}[Generation]\label{def:generation}
+52 For all normalized trees within the multiplicity bounds above, define
+53 simultaneously maps $D_T\colon\profwords\to\mathcal P(K_T)$. We say
+54 that $t$ is \emph{generated at $u$} if $t\in D_T(u)$, and
+55 \emph{generated} if this holds for some $u$. For $S$ rooted at level
+56 $i\ge1$ put
+57 \[
+58  D_S(\uparrow_i u)=\bigcup_{u\le_i v}D_S(v).
+59 \]
+60 We say that $m\in K_S$ is \emph{generated above $u$} if
+61 $m\in D_S(\uparrow_i u)$.
+63 Take the least family of pairs $(u,t)$, written $t\in D_T(u)$,
+64 closed under the following rules.
+66 \emph{Block assembly.} If the root block $B$ is nonsingleton,
+67 at level $i$, the only rule is
+68 \[
+69  \frac{t_b\in D_{T_b}(w_b),\quad w_b\equiv_i w_r\qquad (b\in B)}
+70       {(t_b)_{b\in B}\in D_T(w_r)} .
+71 \]
+72 Thus at $u$ the root component uses $u$ itself. The other components
+73 can use any representatives of $[u]_i$.
+75 For a singleton root block use the following rules.
+77 \emph{Unit, letters, products and limits.} Write $\diag_T(c)$ for the
+78 constant map with value $\mu(c)$ for $c\in A\cup\{\eps\}$. Take
+79 $\diag_T(c)\in D_T(c)$, including the unit $1_{K_T}$ for $c=\eps$.
+80 Close the pairs under multiplication and limits on each tree.
+81 In particular if $u_n\to u$ and $t\in D_T(u_n)$ for all $n$, then
+82 $t\in D_T(u)$.
+84 \emph{Merge.} For $S$ rooted at level $i\ge1$, form $T+nS$ by adding
+85 $n$ distinguished copies of $S$ at the root of $T$ by ordinary
+86 $i$-edges, compatibly with normalization. Use
+87 $K_{T+nS}=K_T\times K_S^n$. The rule is
+88 \[
+89  \frac{h^2=h\qquad p=(t,e,e')\in D_{T+2S}(h)\qquad p^2=p
+90                  \qquad m\in D_S(\uparrow_i h)}
+91       {g=(t,eme')\in D_{T+S}(h)} .
+92 \]
+93 The condition $p^2=p$ will let the output absorb a restriction of
+94 the premise when we split at a cut in Lemma~\ref{lem:split}.
+95 The two maps $e,e'$ on $S$ are the \emph{flanks}, $m$ is the
+96 \emph{middle} and $eme'$ is their pointwise product in the indicated
+97 order. In premise and conclusion independently we allow any permutation
+98 of the root children, carrying along the values on their subtrees.
+99 \end{definition}
+134 \runin{Relational morphisms}
+140 \begin{lemma}\label{lem:sound}
+141 Every $t\in D_T(u)$ is the projection of a realization of $T$ rooted
+142 at $u$. Both $D_T\colon\profwords\relto K_T$ and
+143 $u\mapsto D_S(\uparrow_i u)$ for $S$ rooted at level $i\ge1$ are
+144 relational morphisms of monoids with closed graphs.
+145 \end{lemma}
+189 \subsection{Detachment and splitting}
+196 \begin{lemma}[Detachment]\label{lem:detach}
+197 If $(t,m)\in D_{T+S}(u)$, then $t\in D_T(u)$ and
+198 $m\in D_S(\uparrow_i u)$.
+199 \end{lemma}
+225 \begin{lemma}[Splitting]\label{lem:split}
+226 For $x,y\in\profwords$ and $c\in A\cup\{\eps\}$ we have
+227 \begin{align*}
+228  D_T(xcy)&=D_T(x)\diag_T(c)D_T(y)
+229        &&\text{if the root block is a singleton},\\
+230  D_T(\uparrow_i(xcy))&=D_T(\uparrow_i x)\diag_T(c)D_T(\uparrow_i y)
+231        &&\text{if the root has level $i\ge1$}.
+232 \end{align*}
+233 \end{lemma}
+296 \subsection{From merging to attachment}
+303 \begin{lemma}[Merge without the condition $p^2=p$]\label{lem:merge}
+304 For an arbitrary premise $p$ the following rule holds.
+305 \[
+306  \frac{h^2=h\qquad p=(t,e,e')\in D_{T+2S}(h)\qquad
+307                      m\in D_S(\uparrow_i h)}
+308       {(t,eme')\in D_{T+S}(h)}
+309 \]
+310 \end{lemma}
+338 \begin{theorem}[Attachment]\label{thm:attach}
+339 Suppose $T$ has a singleton root block and $S$ can be attached at
+340 its root by an ordinary $i$-edge compatibly with normalization.
+341 If fewer than $|K_S|$ copies of $S$ are already attached there, then
+342 \[
+343  \frac{t\in D_T(u)\qquad m\in D_S(\uparrow_i u)}
+344       {(t,m)\in D_{T+S}(u)} .
+345 \]
+346 This holds even if the multiplicities of other trees are at their bounds.
+347 \end{theorem}
+349 \begin{corollary}[Completeness]\label{cor:complete}
+350 Let $T$ be normalized with root $r$ and let $\xi$ be a realization
+351 of $T$. If $\mu\circ\xi$ is reduced, then
+352 $\mu\circ\xi\in D_T(\xi(r))$.
+353 \end{corollary}
+## attachment.tex
+1 \section{Admissibility of attachment}\label{sec:attach}
+24 \subsection{Two ingredients}
+32 \begin{lemma}[Growth under insertion]\label{lem:growth}
+33 Let $P,F,B,Q\subseteq M$. If $PFQ\subseteq PFBFQ$ and
+34 $FBF\nsubseteq F$, each setwise factor of $F$ is properly contained
+35 in a setwise factor of $PFBFQ$.
+36 \end{lemma}
+51 \begin{lemma}[Generators of the graph]\label{lem:generators}
+52 For a tree $U$ with singleton root block, take in $\profwords\times K_U$
+53 the set $G$ of the unit, diagonal letters and outputs $(h,g)$ of
+54 merges into $U$ in Definition~\ref{def:generation}. Then $G$ is
+55 closed and
+56 \[
+57  \cl{G^*}=\{(v,s): s\in D_U(v)\}.
+58 \]
+59 \end{lemma}
+76 \subsection{Where can attachment fail?}
+78 \begin{lemma}[Failure of attachment]\label{lem:failure}
+79 Suppose $2n\le C$ and attachment of $n$ copies to $U$ fails at $u$.
+80 There is a factor $p$ of $u$ at which one of the following holds.
+81 \begin{enumerate}[(i)]
+82 \item Attachment of $n$ copies fails after duplicating a subtree at
+83 the root of $U$ within its multiplicity bound.
+84 \item Attachment of $2n$ copies to $U$ fails and every setwise factor
+85 of $D_S(\uparrow_i p)$ is properly contained in a setwise factor of
+86 $D_S(\uparrow_i u)$.
+87 \end{enumerate}
+88 \end{lemma}
+188 \subsection{Bounding the number of copies}
+195 \begin{lemma}[Simultaneous attachment]\label{lem:simultaneous}
+196 We can attach $n\ge1$ copies to $U$ at $u$ if
+197 \[
+198  n\,2^{|Z|}\le C\qquad
+199  \text{for every setwise factor $Z$ of $D_S(\uparrow_i u)$}.
+200 \]
+201 In particular we can do so for every $n\le |K_S|$.
+202 \end{lemma}
+## roots.tex
+1 \section{Regular languages for the root}\label{sec:roots}
+18 \subsection{Augmentation before reduction}\label{sec:reduction}
+33 \begin{lemma}[Augmentation]\label{lem:augmentation}
+34 For the fixed base there is a morphism $\eta\colon A^*\to N$
+35 into a finite monoid satisfying~\eqref{eq:powers}. For varying bases
+36 we can compute one given $\V$-separation and the exact number of
+37 $\equiv_\V$-classes of idempotent profinite words.
+38 \end{lemma}
+86 \begin{procedure}[All projected realizations]\label{proc:projections}
+87 Given a comparison tree $T_0$ and a morphism $\mu_0\colon A^*\to M_0$
+88 into a finite monoid, compute all projected realizations of $T_0$
+89 under $\mu_0$. The morphism need not be onto.
+90 \begin{enumerate}
+91 \item Form $\mu=(\mu_0,\eta)$ onto its image $M$, computed by closing
+92 the unit and the letter images under products until no new element
+93 appears. Write $\pi\colon M\to M_0$ for first projection. The second
+94 coordinate gives~\eqref{eq:powers}.
+95 \item Normalize $T_0$ once with root level zero. Enumerate all full
+96 maps from the resulting vertices to $M$.
+97 \item For each full map separately, perform the reduction of
+98 Lemma~\ref{lem:reduce}. Test whether the reduced restriction $t$
+99 on the remaining tree $T$ is a projected realization under $\mu$.
+100 Use Procedure~\ref{proc:ordinary} for ordinary trees and
+101 Procedure~\ref{proc:general} in general. On success retain the
+102 \emph{full map before deletion}.
+103 \item Restrict every retained map to $V(T_0)$ and apply $\pi$ at
+104 each vertex. Return the set of these maps.
+105 \end{enumerate}
+106 \end{procedure}
+128 \runin{Convention for the algorithms}
+137 \subsection{What the root language must provide}
+148 \begin{theorem}[Root languages]\label{thm:roots}
+149 For every ordinary target $T$ and every $t\in K_T$ we can compute a
+150 regular language $L(t)\subseteq A^*$ with the following properties.
+151 \begin{enumerate}[(i)]
+152 \item If $t\in D_T(u)$ then $u\in\cl{L(t)}$.
+153 \item For every $w\in\cl{L(t)}$ there is a realization of $T$ with
+154 projection $t$ and root $x$ such that
+155 \begin{equation}\label{ctx}
+156  (dxy)^{\omega+1}\equiv_\V(dwy)^{\omega+1}
+157  \qquad\text{for all }d,y\in\profwords .
+158 \end{equation}
+159 \end{enumerate}
+160 \end{theorem}
+167 \subsection{The two recursive calls}\label{sec:update}
+174 \runin{Finite choices for a merge}
+199 \begin{definition}[Joining the premise]\label{def:join}
+200 Let $1<j\le k$. Let $p\in K_P$ and $r\in K_R$ be maps on targets,
+201 with all root edges of $R$ at levels at least $j$. To \emph{join}
+202 $p$ to $r$, detach from a copy of $p$ the subtrees attached at its
+203 root at levels $\ell<j-1$. Raise the remaining root to level $j-1$
+204 and attach it to the root of $r$ by an ordinary $(j-1)$-edge.
+205 Attach the detached subtrees directly to the root of $r$, keeping
+206 among the copies of each $J$ one per distinct restriction of $p$.
+207 Fix computable orders and choices of survivors.
+208 \end{definition}
+216 \runin{The comparison for an ordinary tree}
+248 \begin{procedure}[Automaton for $L(t)$]\label{proc:root}
+249 Given an ordinary target $T$ and any $t\in K_T$, construct an
+250 automaton for $L(t)$ as follows. A generator of value $g$ is
+251 specified by a regular language of words that may be read with
+252 that value.
+253 \begin{enumerate}
+254 \item For each $c\in A$ use the language $\{c\}$ with value
+255 $\diag_T(c)$.
+256 \item Enumerate all finite choices above for a merge into $T$, including
+257 every permissible duplication, order, position, matching and choice
+258 of $p=p^2$ and $m$. There is no test for generation. For each choice
+259 make two recursive calls, computing an automaton for $L(p)$ on the
+260 unmodified premise and one for $L(q)$ on the comparison.
+261 \begin{itemize}
+262 \item If $j=1$, ask whether $L(p)$ can be separated from $L(q)$ by
+263 the supplied class $\V$ or $\W_1$. The test succeeds on a negative
+264 answer.
+265 \item If $j>1$, the test succeeds if $L(q)\ne\varnothing$.
+266 \end{itemize}
+267 On success use \emph{all} of $L(p)$ as a generator language with
+268 value $g=(s,eme')$.
+269 \item Use states $K_T$, initial state $1_{K_T}$ and final state $t$.
+270 For each generator language of value $g$ and each state $a$ allow
+271 a transition from $a$ to $ag$ reading any word of that language.
+272 Implement it by a fresh copy of its automaton, with empty transitions
+273 into the initial state and from the final states to $ag$. Return
+274 the resulting automaton.
+275 \end{enumerate}
+276 \end{procedure}
+284 \subsection{Why both calls terminate}\label{sec:decrease}
+294 \begin{definition}[Cost]\label{def:cost}
+295 Let $T$ be a normalized tree within the multiplicity bounds of
+296 Section~\ref{sec:generation}. For a vertex $a$ and $i$ strictly
+297 above its level, let $J_1,\ldots,J_r$ be the subtrees attached at
+298 $a$ by ordinary $i$-edges, counting copies with repetitions. Put
+299 \[
+300  c_i(T,a)=\bigl(\max_{1\le l\le r}|J_l|,-r\bigr)
+301 \]
+302 if $r>0$, and $(0,0)$ otherwise.
+303 \end{definition}
+324 \begin{lemma}[Decrease]\label{lem:decrease}
+325 The ranks are well-ordered. Both the premise and the comparison of
+326 Section~\ref{sec:update} have strictly smaller rank than $T$.
+327 \end{lemma}
+389 \subsection{Persistence of generated roots}\label{sec:persistence}
+397 \begin{lemma}[Generation after joining]\label{lem:join}
+398 In Definition~\ref{def:join}, if $p\in D_P(h)$ and $r\in D_R(z)$
+399 with $h\le_j z$, the result of joining $p$ to $r$ is generated at $z$.
+400 \end{lemma}
+439 \subsection{Recovering a realization}\label{sec:recovery}
+453 \begin{lemma}[One branch]\label{lem:branch}
+454 Use the notation $P,S,T,p=(s,e,e')=p^2,m,g=(s,eme')$ of Section~\ref{sec:update} for ordinary trees, without any multiplicity bound. Let $\beta$ be a realization of $P$ at $v'$ with projection $p$ and $\gamma$ one of $S$ at $z$ with projection $m$. If
+455 \[
+456  (v')^{\omega+1}\equiv_\V z^{\omega+1}\quad(j=1),\qquad z\le_{j-1}v'\quad(j>1),
+457 \]
+458 then $T$ has a realization at $(v')^\omega$ with projection $g$.
+459 \end{lemma}
+474 \begin{lemma}[Inserting an idempotent]\label{lem:insert}
+475 Let $x,h\in\profwords$ with $h^2=h$ and $\mu(xh)=\mu(x)$.
+476 Then $xh$ satisfies~\eqref{ctx} with $x$.
+477 \end{lemma}
+## ordinary.tex
+1 \section{The decision for ordinary trees}\label{sec:ordinary}
+3 \begin{theorem}\label{thm:ordinary}
+4 Under the hypotheses of Theorem~\ref{thm:sep}, we can compute all
+5 projected realizations of a given ordinary comparison tree under
+6 a given morphism into a finite monoid, uniformly in $k\ge1$.
+7 \end{theorem}
+9 \begin{procedure}[Decision for an ordinary tree]\label{proc:ordinary}
+10 Given a reduced map $t\in K_T$ on an ordinary target $T$, with
+11 $\mu$ satisfying~\eqref{eq:powers}, decide whether $t$ is a projected
+12 realization. Call Procedure~\ref{proc:root} for the automaton of
+13 $L(t)$. Accept if its final state is reachable from its initial
+14 state, and reject otherwise.
+15 \end{procedure}
+54 \begin{corollary}\label{cor:half}
+55 Under the hypotheses of Theorem~\ref{thm:sep}, separation for $\W_k$
+56 is decidable, uniformly in $k\ge1$.
+57 \end{corollary}
+## arbitrary.tex
+1 \section{The algorithm for arbitrary comparison trees}\label{sec:arbitrary}
+18 \subsection{Ordinary traversals}\label{sec:traversals}
+20 \begin{definition}[Tree maps]\label{def:maps}
+21 Regard an ordinary $i$-edge as a downward arrow and a bidirected
+22 $i$-edge as two opposite arrows. A \emph{tree map} $f\colon U\to T$
+23 is a level-preserving map of vertices sending the endpoints of
+24 each $i$-arrow to the endpoints, in the same order, of a possibly
+25 empty directed path of $i$-arrows.
+26 \end{definition}
+37 \begin{procedure}[The $n$-th traversal test]\label{proc:traversal}
+38 Given a target $T$, any map $t\in K_T$ and $n\ge1$, construct an
+39 ordinary tree $U_n$ and a map $f_n\colon U_n\to T$. Keep the root
+40 of $T$. Replace each nonroot block at level $i$, even a singleton,
+41 by an ordinary $i$-path listing its vertices in a fixed order $n+1$
+42 times. Call each listing a \emph{traversal} of the block. Enter the
+43 path at its first occurrence by the incoming edge of the block.
+44 \begin{itemize}
+45 \item At each occurrence of a vertex, attach all subtrees originally
+46 attached there by edges of levels greater than $i$.
+47 \item For the subtrees leaving the block by ordinary $i$-edges, attach
+48 each just once, at the last vertex of the path.
+49 \end{itemize}
+50 Apply the construction recursively to all attached subtrees.
+51 The resulting $U_n$ is normalized. Sending each occurrence to its
+52 original vertex gives a tree map $f_n$. Indeed, within the block
+53 every vertex can reach every other by $i$-arrows. Thus we can enter
+54 at any vertex and leave from the last vertex by a path to any
+55 outgoing $i$-edge. In contrast, to use a higher edge we must be
+56 at the vertex where it starts.
+58 For example, suppose a block consists of $b,c$ at level $i$, with
+59 an ordinary $i$-branch $J$ and a higher branch $H$ of level $l>i$
+60 at $b$. Two traversals give the following part of the construction,
+61 before applying it inside $H$ and $J$.
+62 \begin{center}
+63 \begin{tikzpicture}[tree,x=.99cm,y=.83cm]
+64 \node (b) at (0,0) {$b$}; \node (c) at (1.45,0) {$c$};
+65 \node (h) at (-.45,1.25) {$H$}; \node (j) at (.45,-1.25) {$J$};
+66 \draw[blockedge] (b)--node[level] {$i$} (c);
+67 \draw[->] (b)--node[level] {$l$} (h);
+68 \draw[->] (b)--node[level] {$i$} (j);
+69 \node at (2.65,0) {$\longrightarrow$};
+70 \foreach \x/\name/\lab in {3.9/B/b,5.3/C/c,6.7/D/b,8.1/E/c,9.5/J/J}
+71  \node (\name) at (\x,0) {$\lab$};
+72 \foreach \a/\b in {B/C,C/D,D/E,E/J}
+73  \draw[->] (\a)--node[level] {$i$} (\b);
+74 \foreach \x/\name in {3.9/B,6.7/D}{
+75  \node (H\name) at (\x,1.25) {$H$};
+76  \draw[->] (\name)--node[level] {$l$} (H\name);}
+77 \end{tikzpicture}
+78 \end{center}
+79 The final step from $c$ to $J$ stands for the path from $c$ through
+80 $b$ to $J$.
+82 Reduce $t\circ f_n$ afresh by Lemma~\ref{lem:reduce}, using the
+83 same $\mu$. Even for a reduced input, identical branches formerly
+84 attached to distinct parents can become siblings at the last vertex
+85 of a path. Write $t_n$ for the reduced restriction.
+86 Return the answer of Procedure~\ref{proc:ordinary} on $t_n$.
+87 Thus the test succeeds if and only if $L(t_n)\ne\varnothing$.
+88 \end{procedure}
+90 \begin{lemma}[Traversals]\label{lem:traversals}
+91 The map $t$ is a projected realization of $T$ if and only if it passes
+92 the $n$-th test for every $n\ge1$.
+93 \end{lemma}
+122 \subsection{Finite sets of merges}\label{sec:pairs}
+138 \runin{Languages for a fixed $E$}
+157 \begin{procedure}[Automaton for $P_E(t)$]\label{proc:fixed}
+158 Given a finite set $E$ of pairs, a target $T$ and $t\in K_T$, use
+159 the multiplication automaton of Procedure~\ref{proc:root}, with the
+160 same diagonal letters. In step~2 use only merges into $T$ with
+161 $(p,m)\in E$. For each such merge make a single recursive call
+162 on $E,p$ for the automaton of $P_E(p)$. Use this language as a
+163 generator of value $g=(s,eme')$. Return the automaton with final
+164 state $t$ as in step~3.
+165 \end{procedure}
+169 \begin{lemma}\label{lem:least}
+170 Procedure~\ref{proc:fixed} terminates and computes the least family above.
+171 \end{lemma}
+193 \subsection{Comparisons for the possible images of a branch}\label{sec:comparisons}
+210 \begin{definition}[The comparison at $b$]\label{def:comparison}
+211 In a labelled tree the \emph{higher part} $\tau_b$ at a vertex $b$
+212 of level $j$ consists of $b$, still at level $j$, and all subtrees
+213 attached there at levels greater than $j$. For $b$ of level $j$ in
+214 $S$ let $m[b]$ be the restriction of $m$ to the entire subtree rooted
+215 at the vertex of the block of $b$ nearest the root of $S$. In
+216 particular $m[b]=m$ throughout the root block of $S$.
+218 Copy $\tau_b$ from $m$ with its root reset to level zero. Attach
+219 $m[b]$ at this root by an ordinary $j$-edge to obtain $C_b$.
+220 For $j=1$ put $q_b=C_b$. For $j>1$ let $q_b$ be the result of
+221 joining $p$ to $C_b$ by Definition~\ref{def:join}. Fix the orders
+222 and survivors as computable functions of $p,m,b$ alone.
+223 \end{definition}
+231 \subsection{Allowing replacements}\label{sec:replace}
+249 \begin{definition}[Replacement]\label{def:replace}
+250 Let $Q,T$ be normalized trees within the multiplicity bounds of
+251 Section~\ref{sec:generation}. Write $q\preceq s$ for $q\in K_Q$,
+252 $s\in K_T$ if some tree map $\varphi\colon Q\to T$ satisfies
+253 \[
+254  q=s\circ\varphi,\qquad
+255  c_i(T,\varphi(a))\le c_i(Q,a)
+256  \quad\text{for every $a$ and every $i$ strictly above its level}.
+257 \]
+258 We call $s$ a replacement for $q$.
+259 \end{definition}
+270 \subsection{The two tests and the stopping rule}\label{sec:generalalgo}
+272 \begin{procedure}[Checking a set of pairs]\label{proc:check}
+273 Given a finite set $E$ of pairs and any map $t$ on a target $T$,
+274 check the following conditions. Compute the automata for all
+275 languages needed below by Procedure~\ref{proc:fixed}.
+276 \begin{enumerate}
+277 \item For each $(p,m)\in E$, with $m$ on $S$ rooted at level $j$,
+278 and every level-$j$ vertex $b$ of $S$, form $q_b$.
+279 \begin{itemize}
+280 \item For $j=1$ require that $P_E(p)$ be inseparable from $P_E(q_b)$
+281 by the supplied class $\V$ or $\W_1$. Ask the separation question
+282 in this order and require a negative answer.
+283 \item For $j>1$ require that $P_E(s)$ be nonempty for some $s$
+284 with $q_b\preceq s$. The comparison with the premise is already
+285 expressed by the joining edge.
+286 \end{itemize}
+287 \item Independently require that $P_E(s)$ be nonempty for some $s$
+288 with $t\preceq s$. We call this the \emph{input condition}.
+289 \end{enumerate}
+290 All the searches start at level zero. Use the same $E$ throughout,
+291 including in the input condition when $E=\varnothing$.
+292 Return yes if all conditions hold and no otherwise.
+293 \end{procedure}
+295 \begin{procedure}[Decision for an arbitrary tree]\label{proc:general}
+296 Given a reduced map $t$ on a target $T$, with $\mu$ satisfying
+297 \eqref{eq:powers}, decide whether $t$ is a projected realization.
+298 Start with $n=1$.
+299 \begin{enumerate}
+300 \item Run Procedure~\ref{proc:traversal} on $T,t,n$. If it fails,
+301 reject $t$ and stop.
+302 \item Take the $n$-th set $E$ in the enumeration of
+303 Section~\ref{sec:pairs}. If Procedure~\ref{proc:check} answers yes
+304 on $E,t$, accept $t$ and stop.
+305 \item Increase $n$ by one and repeat from step~1.
+306 \end{enumerate}
+307 \end{procedure}
+## soundness.tex
+1 \section{Why acceptance gives a realization}\label{sec:accept}
+26 \subsection{Pulling back one merge}
+49 \begin{lemma}[The map for a branch]\label{lem:branchmap}
+50 For each affected $a$, reset the root $a$ of $U_a$ to level zero.
+51 If $j>1$, also join $U^+$ to this tree as in Definition~\ref{def:join},
+52 keeping \emph{all} moved source subtrees. There is a tree map
+53 $\psi_a$ from the resulting tree to the tree of $q_b$ with the
+54 following property.
+56 A realization with projection $q_b\circ\psi_a$ at $z_a$ gives a
+57 realization of $U_a$ with projection $m\circ(f|_{U_a})$ at $z_a$.
+58 If $j>1$ it also gives a realization of $U^+$ with projection
+59 $p\circ f^+$ at some $v_a$ with $z_a\le_{j-1}v_a$.
+60 \end{lemma}
+98 \subsection{The rank of a tree map}
+116 \begin{lemma}[Decrease for tree maps]\label{lem:mapdecrease}
+117 The maps $f^+$ and $\psi_a$ constructed above have strictly smaller
+118 rank than $f$. The same holds for $\varphi\circ\psi_a$ whenever
+119 $\varphi$ witnesses $q_b\preceq s'$ for a map $s'$ on a target.
+120 \end{lemma}
+158 \subsection{Combining the affected branches}
+160 \begin{lemma}[Soundness]\label{lem:acceptance}
+161 If $E$ passes all pair checks, every $t$ on a target satisfying the
+162 input condition is a projected realization, even if $t$ is not reduced.
+163 \end{lemma}
+## replacement.tex
+1 \section{Finite replacement and termination}\label{sec:replacement}
+19 \subsection{One replacement for many subtrees}
+39 \begin{lemma}[A common replacement]\label{lem:compress}
+40 For every $1\le i\le k$ and $u\in\profwords$ there are a condition
+41 at $u$ and one map $s$ rooted at level $i$, generated above $u$,
+42 such that $q\preceq s$ for every map $q$ rooted at level $i$ generated
+43 above some $v$ satisfying the condition.
+44 \end{lemma}
+53 \begin{lemma}[Higher parts]\label{lem:higher}
+54 Let $0\le i\le k$ and assume Lemma~\ref{lem:compress} for all $j>i$.
+55 For each $x\in\profwords$ there are a condition at $x$ and a finite
+56 list of higher parts rooted at level $i$, generated at $x$, such that
+57 whenever $y$ satisfies the condition, every higher part $q$ rooted
+58 at level $i$ generated at $y$ satisfies $q\preceq s$ for some $s$
+59 on the list.
+60 \end{lemma}
+101 \subsection{Combining the lists at one level}
+207 \begin{corollary}\label{cor:bound}
+208 There is a finite family $F$ of generated maps on targets such that
+209 every generated map $q$ on a target satisfies $q\preceq s$ for some
+210 $s\in F$.
+211 \end{corollary}
+223 \subsection{Why some finite set of pairs suffices}\label{sec:sufficiency}
+230 \begin{lemma}[Generation of the comparisons]\label{lem:gencomp}
+231 Consider a merge of Definition~\ref{def:generation} into a target,
+232 with $p\in D_P(h)$ and $m\in D_S(\uparrow_j h)$. For each level-$j$
+233 vertex $b$ of $S$, the comparison $q_b$ is generated at some $z\ge_j h$.
+234 \end{lemma}
+253 \begin{lemma}[A sufficient set of pairs]\label{lem:sufficient}
+254 For fixed $k,\mu$ there is a finite set $E$ passing all pair checks
+255 for which every generated $t$ on a target satisfies the input condition.
+256 \end{lemma}
+## applications.tex
+1 \section{Separation, covering and first-order logic}\label{sec:applications}
+33 \subsection{The trivial base and the number of quantifier blocks}
+45 \begin{corollary}\label{cor:logic}
+46 Given a positive integer $k$ and a finite automaton, we can decide
+47 whether its language is definable by a $\Sigma_k[<]$ sentence, and
+48 whether it is definable by a Boolean combination of such sentences.
+49 Separation and covering are decidable for both classes.
+50 \end{corollary}
+61 \subsection{Computing Place's trees}\label{sec:place}
+68 \begin{corollary}\label{cor:place}
+69 Given a morphism $\mu_0\colon A^*\to M_0$ into a finite monoid and
+70 positive levels $i_1,\ldots,i_h$, we can compute the set of all
+71 $\Sigma_{i_1,\ldots,i_h}$-trees for $\mu_0$.
+72 \end{corollary}
+127 \subsection{Group languages, dot-depth and varying bases}
+161 \runin{Uniformity}
+## background.tex
+1 \section{Quantifier blocks and polynomial closure}\label{app:background}
+3 \subsection{Quantifier blocks and the empty word}\label{app:prefix}
+52 \subsubsection{Place's convention}\label{app:place}
+86 \subsection{Polynomial closure}\label{app:pol}

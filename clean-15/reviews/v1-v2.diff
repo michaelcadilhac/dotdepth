@@ -1,0 +1,1595 @@
+--- v1/applications.tex
++++ v2/applications.tex
+@@ -9,15 +9,18 @@
+ recognizing morphism $\mu_0\colon A^*\to M_0$ with accepting sets
+ $F_0,\ldots,F_r$. Form a star with root $a_0$ and children
+ $a_1,\ldots,a_r$. For $\W_k$ use ordinary $k$-edges. For
+-$\Bool(\W_k)$ use bidirected $k$-edges. Compute the projected
+-realizations under $\mu_0$ by Theorem~\ref{thm:trees}. Answer that
++$\Bool(\W_k)$ use bidirected $k$-edges. Run
++Procedure~\ref{proc:projections} with this star and $\mu_0$.
++For the ordinary star, Procedure~\ref{proc:ordinary} in step~3
++suffices by Theorem~\ref{thm:ordinary}. For the bidirected star
++use Procedure~\ref{proc:general} by Theorem~\ref{thm:trees}. Answer that
+ covering fails exactly when some returned map $t$ satisfies
+ \[
+  t(a_l)\in F_l\qquad(0\le l\le r).
+ \]
+ 
+ Indeed, the closure of $L_l$ consists of the profinite words with
+-image in $F_l$. Thus at the half-level a map passing the test gives
++image in $F_l$. Thus at the half-level such a map gives
+ one $u\in\cl{L_0}$ and words $v_l\in\cl{L_l}$ with $u\le_k v_l$
+ for all $l>0$, and conversely. At the full level the same argument
+ uses $u\equiv_k v_l$, since the preorder of $\Bool(\W_k)$ is
+@@ -36,7 +39,7 @@
+ formulation of Place and Zeitoun~\cite[Section~8, Theorem~8.2]{pzGeneric},
+ its level $k-\tfrac12$ consists of the languages definable in
+ $\Sigma_k[<]$. Here we use the inductive syntax of
+-Section~\ref{sec:sep}, quantifying over positions with order, equality
++Section~\ref{sec:syntax}, quantifying over positions with order, equality
+ and letter predicates. Taking Boolean combinations gives level $k$.
+ 
+ \begin{corollary}\label{cor:logic}
+@@ -51,15 +54,9 @@
+ The only possible separator is the language itself.
+ \end{proof}
+ 
+-For clarity, the convention on the empty word can also be read off
+-from the hierarchy. In $\W_1$ a marked product over the trivial
+-base containing $\eps$ must have no mark and be $A^*$. Thus the
+-only language of $\W_1$ containing $\eps$ is $A^*$. At every
+-subsequent half-level we can choose membership of $\eps$ independently,
+-since both $\{\eps\}$ and its complement already belong to
+-$\Bool(\W_1)$. On nonempty words the prefix description with at most
+-$k$ alternating blocks starting existentially applies. In the opening
+-example the least such $k$ is two.
++Appendix~\ref{app:prefix} explains the prefix description on
++nonempty words and the choice on $\eps$. In the opening example
++the least $k$ is two.
+ 
+ \subsection{Computing Place's trees}\label{sec:place}
+ 
+@@ -85,39 +82,32 @@
+ different parents gives separate occurrences. For the trivial base
+ apply Theorem~\ref{thm:ordinary} with
+ $k=\max(\{1\}\cup\{i_1,\ldots,i_h\})$. Keep the element precisely
+-when the map of prescribed values is a projected realization.
++when the map assigning its labels to the vertices is a projected
++realization.
+ 
+-We verify that this tests Place's condition. For each rank bound
+-$q$, the condition asks for a word of the prescribed image at each
+-vertex, transferring all true $\Sigma_{i_d}[<]$ sentences of rank
+-at most $q$ to each child at depth $d$. A word chosen for a child
++We verify that this decides Place's condition. For each rank bound
++$q$ it asks for a word at each vertex with image equal to its label.
++Every $\Sigma_{i_d}[<]$ sentence of rank at most $q$ true at a parent
++must be true at each child at depth $d$. A word chosen for a child
+ is reused as the root word of its subtree. This is exactly the
+ simultaneous assignment required by the recursive definition.
+ 
+-In Place's convention the prefix may have $i$ blocks starting
+-existentially, or fewer blocks starting either way. The rank is the
+-maximum nesting depth of quantifiers in the original sentence. Even
+-when the sentence is not in prefix form, it defines a language of
+-$\W_i$ on all words. Indeed, after pushing negations down to atoms,
+-the quantifiers on each branch of the formula occur in the same order
+-in the prenex prefix. Thus the original nesting already satisfies the
+-inductive syntax of Section~\ref{sec:sep}.
+-Conversely, every language of $\W_i$ is a finite union of finite
+-intersections of these sentence languages, allowing empty operations.
+-Indeed convert to prefix form on nonempty words and intersect with
+-the language of $(\exists x)(x=x)$. For $i\ge2$ one may add $\eps$
+-by taking the union with the language of $(\forall x)(x\ne x)$,
+-a shorter prefix. For $i=1$ only $A^*$ can contain $\eps$. Equality
+-itself is expressible by order. This argument does not require the
+-conversion to preserve quantifier rank.
++Place allows a prefix of $i$ blocks starting existentially, or
++fewer blocks starting either way. The rank is the maximum nesting
++depth of quantifiers in the original sentence, before conversion
++to prefix form. As we show in Appendix~\ref{app:place}, each such
++sentence defines a language of $\W_i$ on all words. Conversely,
++each language of $\W_i$ is a finite union of finite intersections
++of these sentence languages, allowing empty operations.
+ 
+ If the condition holds for every $q$, choose witnessing tuples for
+ increasing $q$ and take limits at all vertices along one common
+-subsequence. Each fixed test of $\W_{i_d}$ uses only finitely many sentences in the
+-description just given. Their ranks are eventually covered by $q$.
++subsequence. For each fixed $H\in\W_{i_d}$ the description just
++given uses only finitely many sentences. Their ranks are eventually
++covered by $q$.
+ The implications persist under finite unions and intersections
+ and pass to the limit by regularity. The images also persist, giving
+-a realization with the prescribed projection.
++a realization with the given labels as projection.
+ 
+ Conversely, fix a rank bound $q$. There are only finitely many
+ sentence languages of rank at most $q$. With a fixed finite set of
+@@ -125,12 +115,13 @@
+ Boolean combinations up to equivalence. Induct on the rank, adding
+ to the atoms formulas obtained by quantifying one more variable in
+ a formula of smaller rank. This gives the finiteness assertion for
+-sentences. Use one common recognizing morphism for all the rank tests
+-at the finitely many edge levels together with $\mu_0$. At each
+-vertex choose a finite word agreeing with its profinite word under
+-this morphism. This single choice preserves all the required tests
+-on all incident edges and the prescribed image. The condition follows
+-for every $q$.
++sentences. Take the product of $\mu_0$ with a common recognizing
++morphism for the languages of rank at most $q$ in the fragments
++used on the edges. In a realization with the given labels as projection,
++choose at each vertex a finite word agreeing with its profinite word
++under this product. This one choice preserves the image and the truth
++of every required sentence on all incident edges. The condition
++follows for every $q$.
+ \end{proof}
+ 
+ \subsection{Group languages, dot-depth and varying bases}
+@@ -155,27 +146,28 @@
+ the base. More precisely, adjoin $\{\eps\}$ to a base with decidable
+ separation and take Boolean closure. On the nonempty words
+ $A^+=A^*\setminus\{\eps\}$ each new language agrees with an old
+-one. A quotient by a nonempty
+-word is a quotient of the old language. The extra test for $\eps$
+-adds at most one binary coordinate to agreement on idempotents,
+-since it is recognized by recording whether any letter was read.
++one. A quotient by a nonempty word is a quotient of the old
++language. The new base can split an old class of idempotents into
++at most two, according as the idempotent equals $\eps$ or not.
+ For separation check that $\eps$ is not in both input languages,
+ then ask the old procedure to separate their nonempty parts. The
+ choice on $\eps$ can be made independently of the resulting separator.
+ 
+ Starting this way from the trivial base gives the dot-depth hierarchy
+-\cite[Theorems~1.12 and~1.13]{pzGeneric}. Its base is
++\cite[Section~7]{pzGeneric}. Its base is
+ $\{\varnothing,\{\eps\},A^+,A^*\}$. Thus separation and covering
+ are decidable uniformly in the level for dot-depth as well.
+ 
+ \runin{Uniformity}
+ For each fixed alphabet and base of Theorem~\ref{thm:sep} the same
+-choice of $\eta$ works at all levels. If we vary the alphabet or
+-the base, either separation procedure still suffices when a morphism
+-satisfying~\eqref{eq:powers} is supplied. With base separation and
++choice of $\eta$ works at all levels. Recall that~\eqref{eq:powers}
++asks that equal images imply agreement of the $\omega$-powers on
++$\V$. If we vary the alphabet or the base, either separation procedure
++still suffices when such a morphism is supplied. With base separation and
+ the exact idempotent index, Lemma~\ref{lem:augmentation} computes
+ such a morphism. In particular the trivial morphism works for the
+ trivial base and the base of group languages. After adjoining
+-$\{\eps\}$ to either of these bases, it suffices to record emptiness.
++$\{\eps\}$ to either of these bases, it suffices to use the
++two-element monoid that distinguishes $\eps$ from all nonempty words.
+ For these hierarchies the decision procedures
+ therefore also allow the alphabet as input.
+--- v1/arbitrary.tex
++++ v2/arbitrary.tex
+@@ -2,7 +2,7 @@
+ 
+ Consider a bidirected $i$-edge. If we have a realization, we can go
+ back and forth along it arbitrarily often, obtaining a realization of
+-an ordinary path with alternating prescribed values. Conversely, on
++an ordinary path on which the two values alternate. Conversely, on
+ a sufficiently long such path we can find two consecutive words that
+ agree on any given finite list of languages of $\W_i$. This suggests
+ an infinite sequence of ordinary tests for a tree with bidirected
+@@ -34,9 +34,9 @@
+ transitivity at each level. We call this operation pulling back along
+ $f$.
+ 
+-\runin{The $n$-th test}
+-Given a target $T$ and $t\in K_T$, for $n\ge1$ construct an ordinary
+-tree $U_n$ and a map $f_n\colon U_n\to T$ as follows. Keep the root
++\begin{procedure}[The $n$-th traversal test]\label{proc:traversal}
++Given a target $T$, any map $t\in K_T$ and $n\ge1$, construct an
++ordinary tree $U_n$ and a map $f_n\colon U_n\to T$. Keep the root
+ of $T$. Replace each nonroot block at level $i$, even a singleton,
+ by an ordinary $i$-path listing its vertices in a fixed order $n+1$
+ times. Call each listing a \emph{traversal} of the block. Enter the
+@@ -82,8 +82,10 @@
+ Reduce $t\circ f_n$ afresh by Lemma~\ref{lem:reduce}, using the
+ same $\mu$. Even for a reduced input, identical branches formerly
+ attached to distinct parents can become siblings at the last vertex
+-of a path. Write $t_n$ for the reduced restriction. The $n$-th test
+-succeeds if $L(t_n)\ne\varnothing$, using Section~\ref{sec:update}.
++of a path. Write $t_n$ for the reduced restriction.
++Return the answer of Procedure~\ref{proc:ordinary} on $t_n$.
++Thus the test succeeds if and only if $L(t_n)\ne\varnothing$.
++\end{procedure}
+ 
+ \begin{lemma}[Traversals]\label{lem:traversals}
+ The map $t$ is a projected realization of $T$ if and only if it passes
+@@ -112,9 +114,9 @@
+ 
+ For each $n$ we have obtained words on the original vertices of $T$
+ with projection $t$ and all ordinary comparisons. Take simultaneous
+-limits along a subsequence. Within each block every fixed membership
+-test eventually agrees throughout the selected traversal. In the
+-limit we have all the bidirected comparisons as well.
++limits along a subsequence. For each $H\in\W_i$, the words on
++a block of level $i$ eventually all belong to $\cl H$ or all lie
++outside it. In the limit we have all the bidirected comparisons as well.
+ \end{proof}
+ 
+ \subsection{Finite sets of merges}\label{sec:pairs}
+@@ -152,14 +154,20 @@
+ other values $s$ with their vertices. Thus one pair can give several
+ different conclusions, even on the same target.
+ 
+-\runin{Computation of $P_E(t)$}
+-Use the multiplication automaton of Section~\ref{sec:update}, with
+-the same diagonal letters. For each merge into $T$ with $(p,m)\in E$,
+-compute only $P_E(p)$ recursively and use it as a generator language
+-of value $g=(s,eme')$. The checks on $E$ will be made separately.
++\begin{procedure}[Automaton for $P_E(t)$]\label{proc:fixed}
++Given a finite set $E$ of pairs, a target $T$ and $t\in K_T$, use
++the multiplication automaton of Procedure~\ref{proc:root}, with the
++same diagonal letters. In step~2 use only merges into $T$ with
++$(p,m)\in E$. For each such merge make a single recursive call
++on $E,p$ for the automaton of $P_E(p)$. Use this language as a
++generator of value $g=(s,eme')$. Return the automaton with final
++state $t$ as in step~3.
++\end{procedure}
++The checks on $E$ will be made separately in
++Procedure~\ref{proc:check}.
+ 
+ \begin{lemma}\label{lem:least}
+-This procedure terminates and computes the least family above.
++Procedure~\ref{proc:fixed} terminates and computes the least family above.
+ \end{lemma}
+ \begin{proof}
+ Let $d_S$ be the multiplicity of $S$ at the root of $T$. Each
+@@ -233,6 +241,11 @@
+ pull back the required values and must preserve the decrease used
+ in the proof of soundness.
+ 
++Recall from Definition~\ref{def:cost} that $c_i(T,a)$ compares
++first the largest size of a subtree attached at $a$ by an ordinary
++$i$-edge, then the negative of the number of such subtrees. It is
++$(0,0)$ if there is no such edge.
++
+ \begin{definition}[Replacement]\label{def:replace}
+ Let $Q,T$ be normalized trees within the multiplicity bounds of
+ Section~\ref{sec:generation}. Write $q\preceq s$ for $q\in K_Q$,
+@@ -245,9 +258,7 @@
+ We call $s$ a replacement for $q$.
+ \end{definition}
+ 
+-Recall that $c_i$ first compares the largest size of an ordinary
+-$i$-branch at the vertex, then the negative of the number of such
+-branches. At a level-zero root, $q\preceq s$ bounds the size of
++At a level-zero root, $q\preceq s$ bounds the size of
+ each subtree attached at the root of $s$ by the maximum at the same
+ level in $q$. Thus we can enumerate all replacements on targets.
+ List the finitely many possible shapes of branches, their multiplicities
+@@ -258,8 +269,10 @@
+ 
+ \subsection{The two tests and the stopping rule}\label{sec:generalalgo}
+ 
+-The input is a reduced $t$ on a target $T$ from
+-Section~\ref{sec:reduction}. Use the following checks for a finite $E$.
++\begin{procedure}[Checking a set of pairs]\label{proc:check}
++Given a finite set $E$ of pairs and any map $t$ on a target $T$,
++check the following conditions. Compute the automata for all
++languages needed below by Procedure~\ref{proc:fixed}.
+ \begin{enumerate}
+ \item For each $(p,m)\in E$, with $m$ on $S$ rooted at level $j$,
+ and every level-$j$ vertex $b$ of $S$, form $q_b$.
+@@ -276,13 +289,22 @@
+ \end{enumerate}
+ All the searches start at level zero. Use the same $E$ throughout,
+ including in the input condition when $E=\varnothing$.
+-
+-\runin{Decision procedure}
+-Start with $n=1$. Run the $n$-th traversal test of
+-Section~\ref{sec:traversals}. If it fails, reject $t$. Otherwise take
+-the $n$-th set $E$ in the enumeration of Section~\ref{sec:pairs}.
+-If all the pair checks and the input condition hold, accept $t$.
+-In every other case increase $n$ by one and repeat.
++Return yes if all conditions hold and no otherwise.
++\end{procedure}
++
++\begin{procedure}[Decision for an arbitrary tree]\label{proc:general}
++Given a reduced map $t$ on a target $T$, with $\mu$ satisfying
++\eqref{eq:powers}, decide whether $t$ is a projected realization.
++Start with $n=1$.
++\begin{enumerate}
++\item Run Procedure~\ref{proc:traversal} on $T,t,n$. If it fails,
++reject $t$ and stop.
++\item Take the $n$-th set $E$ in the enumeration of
++Section~\ref{sec:pairs}. If Procedure~\ref{proc:check} answers yes
++on $E,t$, accept $t$ and stop.
++\item Increase $n$ by one and repeat from step~1.
++\end{enumerate}
++\end{procedure}
+ 
+ Each step is finite by the ordinary decision, Lemma~\ref{lem:least}
+ and the finite searches for replacements. Lemma~\ref{lem:traversals}
+--- v1/attachment.tex
++++ v2/attachment.tex
+@@ -9,8 +9,8 @@
+ \end{equation}
+ The power on the right denotes lists of length $n$, with repetitions.
+ The inclusion from left to right is detachment. The other one asks for
+-generation of a prescribed list of $n$ maps on $S$ together with a
+-prescribed map on $U$, all at the same $u$. Treating an absent
++generation of any list of $n$ maps in $D_S(\uparrow_i u)$ together
++with any map in $D_U(u)$, all at the same $u$. Treating an absent
+ $S$ suffices. We can detach any copies already present and request
+ them together with the new one.
+ 
+@@ -44,7 +44,7 @@
+ $FBF\subseteq F$. So the middle set strictly contains $Z$.
+ \end{proof}
+ 
+-The second ingredient concerns the prescribed map on $U$. To apply
++The second ingredient concerns the map on $U$. To apply
+ Corollary~\ref{cor:repeated}, we need to know which pairs generate the
+ graph of $D_U$ by products and limits.
+ 
+--- /dev/null
++++ v2/background.tex
+@@ -0,0 +1,137 @@
++\section{Quantifier blocks and polynomial closure}\label{app:background}
++
++\subsection{Quantifier blocks and the empty word}\label{app:prefix}
++
++We compare the inductive syntax of Section~\ref{sec:syntax} with
++prefix form, first on nonempty words. For $\Sigma_i[<]$ allow $i$
++alternating blocks starting existentially. Any of them may be empty.
++
++Proceed by induction on $i$, starting with quantifier-free formulas
++at $i=0$. At level $i\ge1$ a formula of the preceding level fits in
++the first $i-1$ blocks, and its negation fits in the last $i-1$ by
++dualizing the quantifiers. This takes care of Boolean combinations
++once we can combine two prefixes across a conjunction or disjunction.
++Rename bound variables so that none occurs in the other operand.
++Bring out the quantifiers of both first blocks, then those of both
++second blocks, and so on. Each quantifier moves past a formula in
++which its variable does not occur. Nonemptiness justifies these moves,
++for instance
++\[
++ ((\exists x)\varphi)\lor\psi
++ \quad\longleftrightarrow\quad
++ (\exists x)(\varphi\lor\psi)
++ \qquad(x\text{ absent from }\psi).
++\]
++A further existential quantifier joins the first block. Conversely,
++after the initial existential block, the suffix is the negation of
++a formula of the preceding level, by duality and induction. For $i=1$
++the suffix is already quantifier-free. We can now add the initial
++existential block using the inductive syntax.
++
++On the empty word the displayed equivalence can fail. At $i=1$ a
++sentence of the inductive fragment true on $\eps$ is true on every
++word. Indeed all outermost existential subformulas are false on $\eps$,
++and the remaining closed quantifier-free parts are constants. The
++sentence combines these parts by conjunction and disjunction. Likewise,
++over the trivial base a marked product containing $\eps$ has no mark
++and equals $A^*$. Thus the only member of $\W_1$ containing $\eps$
++is $A^*$.
++
++For $i\ge2$ we can decide membership of $\eps$ independently of
++the nonempty words. The two sentences
++\[
++ (\exists x)(x=x),\qquad (\forall x)(x\ne x)
++\]
++define $A^+=A^*\setminus\{\eps\}$ and $\{\eps\}$, respectively,
++and both are Boolean combinations of existential sentences. Both
++languages already belong to $\Bool(\W_1)$ over the trivial base,
++since $A^+=\bigcup_{a\in A}A^*aA^*$. Insisting on a nonempty
++existential block at the start of every nonconstant sentence would
++exclude the second language.
++
++\subsubsection{Place's convention}\label{app:place}
++For Corollary~\ref{cor:place} we need the convention of
++Place~\cite[Section~II]{place15}. The prefix can have $i$ blocks
++starting existentially, or fewer blocks starting either way. A
++sentence with such a prefix, even when given before conversion to
++prefix form, belongs to our inductive fragment on \emph{all} words.
++To see this, push negations down to atoms. Along each branch of
++the formula the quantifiers occur in the same order as in the
++prefix, since bringing out quantifiers across the other operand
++preserves their order on that branch.
++
++In fact, suppose the quantifiers on each branch fit in $i$ alternating
++blocks starting existentially. Use induction on the formula, with
++zero blocks allowing only quantifier-free formulas. Conjunction
++and disjunction preserve this bound, and after an existential
++quantifier its scope still has the same bound. A universal quantifier
++must skip the first block. Negating the universal subformula and
++pushing negations inward gives a formula fitting in $i-1$ blocks
++starting existentially. It belongs to the preceding fragment by
++induction on the block bound, so its negation is allowed. This
++argument does not move quantifiers across connectives.
++
++Conversely, every language of $\W_i$ over the trivial base is a
++finite union of finite intersections of Place's sentence languages.
++Use the logical correspondence in Section~\ref{sec:applications}.
++Convert a defining sentence to prefix form on nonempty words and
++intersect its language with $A^+$. If needed for $i\ge2$, add
++$\{\eps\}$ by union, using the shorter universal prefix above.
++At $i=1$ we have already dealt with sentences true on $\eps$.
++Equality is definable by order. With a bound variable $x$ we may
++write truth constants as $x=x$ and $x\ne x$. Constant languages
++themselves are obtained by empty union or intersection. We use
++no assertion about preservation of quantifier rank in this conversion.
++
++\subsection{Polynomial closure}\label{app:pol}
++
++\begin{proof}[Proof of Lemma~\ref{lem:pol}]
++Let $\LL$ be a quotienting lattice of regular languages. A left
++quotient of a marked product by a letter $a$ is obtained by replacing
++the first factor $L_0$ by $a^{-1}L_0$, and adding a second possibility
++if $n\ge1$, $\eps\in L_0$ and $a_1=a$. In this case $a$ can be the first mark
++and we also include $L_1 a_2\cdots a_n L_n$. The same argument works
++on the right. Quotients by words and finite unions follow at once.
++
++To intersect two marked products, consider a word with a factorization
++for each of them. Order all the marks, allowing two marks to coincide
++if they carry the same letter. Each original factor is now a product
++of gaps between consecutive marks, including possibly the initial
++and final gaps, and the intervening letters. Choose a common recognizing
++morphism $\mu$ for all the factor languages. There are only finitely
++many orders of the marks and tuples of $\mu$-values of the gaps.
++Retain those occurring in words with both factorizations.
++
++For each such choice and each gap, take a word $v$ of the chosen
++value. Require a word $v'$ in that gap to satisfy
++\[
++ xvy\in H\ \Longrightarrow\ xv'y\in H
++ \qquad\text{for all factor languages $H$ and all $x,y\in A^*$}.
++\]
++This is an intersection of two-sided quotients of the $H$. Only
++finitely many are distinct, as the quotient depends only on $H$,
++$\mu(x)$ and $\mu(y)$. The requirement thus defines a language in
++$\LL$. Every word with image $\mu(v)$ satisfies it. Conversely,
++replacing the gaps of a witness one at a time by words satisfying
++these requirements preserves both factorizations. At each replacement
++the other gaps and letters in a factor supply the contexts $x,y$.
++The resulting finite union of marked products is exactly the intersection.
++This proves preservation.
++
++Marked concatenation of two polynomials is again a polynomial by
++distribution. For ordinary concatenation use
++\[
++ XY=\bigcup_{a\in A}Xa(a^{-1}Y)
++ \quad\text{with $X$ added if $\eps\in Y$}.
++\]
++This proves the closure properties for $\W_i$ by induction, since
++Boolean closure also preserves quotients.
++
++For the last identity let $\mathcal B$ be the preceding Boolean
++level, so $\W_i=\Pol(\mathcal B)$. Since $\mathcal B$ is Boolean
++and contained in $\W_i$, it is also contained in $\co\W_i$.
++Thus $\Pol(\co\W_i)$ contains $\W_i$ and $\co\W_i$. It is a lattice
++closed under marked concatenation, so it contains $\Bool(\W_i)$
++and hence $\W_{i+1}$. Conversely, $\co\W_i\subseteq\Bool(\W_i)$
++gives $\Pol(\co\W_i)\subseteq\W_{i+1}$.
++\end{proof}
+--- v1/factors.tex
++++ v2/factors.tex
+@@ -7,10 +7,12 @@
+ $R\subseteq Q$ on letters implies the inclusion on all nonempty words.
+ What can we say if the inclusion fails at a limit of products?
+ 
+-In Section~\ref{sec:attach}, $R$ will describe the values we would like
+-to attach at a vertex and $Q$ those we can attach simultaneously.
+-In passing to a factor, we have to remember the value of the part
+-of the tree already present. We therefore work in $\profwords\times N$
++In Section~\ref{sec:attach} we shall add several copies of a branch
++at the root of a tree. Each vertex carries a finite monoid value.
++The set $R$ will give the lists of values possible on the copies
++separately, and $Q$ those possible on all copies together with the
++old tree. In passing to a factor we must keep track of the values
++on the old tree as well. We therefore work in $\profwords\times N$
+ where $N$ is any finite monoid. Products and convergence are componentwise.
+ A \emph{factor} of $x$ is an element $v$ such that $x=\ell vr$ for some
+ $\ell,r$ in this monoid. Taking $N$ trivial gives the same terminology
+@@ -122,9 +124,10 @@
+ It is precisely why the inclusion on products need not pass to limits.
+ 
+ In the next statement one value in $R(p_jz_jp_j)$ will be missing
+-both from $R(p_j)$ and from $Q(h)$. In the attachment proof the
+-first exclusion will give a strict increase of a finite set and
+-the second will force failure after doubling the number of copies.
++both from $R(p_j)$ and from $Q(h)$. In Section~\ref{sec:attach}
++the first exclusion will give a strict increase in the size of a
++finite set. The second will force failure of the inclusion
++when we double the number of copies of that branch.
+ 
+ \begin{corollary}[Factors with a common idempotent limit]\label{cor:repeated}
+ Let $G\subseteq\profwords\times N$ be closed and contain the identity.
+@@ -163,7 +166,7 @@
+ fix a witness in the difference on a subsequence. It persists in $R$
+ at the limit and $\beta_m$ is eventually constant. Also
+ $Q_m(v)Q_m(w)\subseteq Q_m(vw)$, by multiplying witnesses having
+-the prescribed $\beta_m$-images. Consequently the complement of $F$
++the required $\beta_m$-images. Consequently the complement of $F$
+ is closed under products, since for $v,w$ outside $F$,
+ \[
+  R(vw)\subseteq R(v)R(w)\subseteq Q_m(v)Q_m(w)\subseteq Q_m(vw).
+--- v1/generation.tex
++++ v2/generation.tex
+@@ -206,11 +206,10 @@
+ products and limits use Lemma~\ref{lem:sound} on the remaining tree
+ and for generation above the root on each deleted branch.
+ 
+-Consider a merge at $h$. If the merged branch is kept, make the
+-prescribed deletions in the premise and perform the same merge on
+-the restriction, which is still idempotent. If the branch is deleted,
+-delete both flanks from the premise as well as the other prescribed
+-branches. This gives precisely the required restriction. The two
++Consider a merge at $h$. If the merged branch is kept, delete the
++same branches in the premise and perform the merge on the restriction,
++which is still idempotent. If the branch is deleted, delete both
++flanks from the premise along with the other branches to be removed. This gives precisely the required restriction. The two
+ flanks and the middle are each generated above $h$, hence their
+ product is generated above $h^3=h$. This proves the property for all
+ singleton root blocks by leastness. For a larger block we can first
+@@ -241,8 +240,8 @@
+ 
+ The unit and diagonal letters split directly. Indeed, a factorization
+ of $\eps$ or a single letter in $\profwords$ already consists of
+-finite words, by approximating the factors and testing for that
+-singleton. For a product of pairs at $u,v$ and a cut $uv=xcy$, use
++finite words, since a sequence of words converging to $\eps$ or
++a letter eventually equals that word. For a product of pairs at $u,v$ and a cut $uv=xcy$, use
+ Lemma~\ref{lem:two-cuts}. If $u=xcy'$ and $y=y'v$, split the first
+ restricted map there and multiply its right part by the second
+ restricted map, which is generated at $v$ by detachment. For a cut
+@@ -361,5 +360,5 @@
+ present of that shape is strictly less than $|K_S|$, since even
+ the final count is at most $|K_S|$ by reduction. Having done this
+ at every vertex of the block, assemble its components using the
+-prescribed words of $\xi$. This gives the assertion at the root.
+-\end{proof}
++words of $\xi$. This gives the assertion at the root.
++\end{proof}
+--- v1/introduction.tex
++++ v2/introduction.tex
+@@ -36,9 +36,9 @@
+ We show how to decide, given a regular language and a positive integer
+ $k$, whether the language can be defined by a $\Sigma_k[<]$ sentence.
+ We also decide whether it can be defined by a Boolean combination of
+-such sentences. We allow the truth constants.
+-The description by prefixes applies on nonempty words. We give the
+-convention for all words below.
++such sentences. On nonempty words we allow at most $k$ alternating
++blocks starting existentially, with empty blocks allowed. We give
++the convention for all words in Section~\ref{sec:syntax}.
+ 
+ \runin{Separation and covering}
+ Suppose that we only insist on accepting the words of one regular
+@@ -102,30 +102,12 @@
+ \]
+ so belongs to $\W_2$. In general, $\W_k$ over this
+ base corresponds to $\Sigma_k[<]$~\cite{perrin-pin86,pzGeneric}.
+-Here we use the following usual convention, which also takes care of
+-the empty word. Start with quantifier-free formulas, including the
+-truth constants. To obtain $\Sigma_k[<]$ for $k\ge1$, take Boolean
+-combinations of formulas of the preceding level, then close under
+-existential quantification, conjunction and disjunction. We use the
+-same notation for the class of languages defined by sentences in the
+-fragment.
+-
+-On nonempty words this is the prefix description above, allowing
+-empty blocks. We may move quantifiers past conjunctions and disjunctions,
+-renaming variables first, and combine adjacent blocks of the same kind.
+-Negation interchanges existential and universal blocks. Conversely a
+-prefix of the indicated form is obtained by these operations, using
+-negation to express a universal block. On the empty word one cannot
+-always move a quantifier to the front. For instance
+-$\neg(\exists x)\top$ belongs to $\Sigma_2[<]$ and defines
+-$\{\eps\}$, whereas a sentence beginning with an existential quantifier
+-is false on $\eps$.
+ 
+ \runin{The base}
+ We need a finiteness assumption on $\V$. Here is one way to state it
+ using words alone. For $w\in A^*$ consider the languages $H\in\V$ for
+-which $w^{n!}\in H$ for all sufficiently large $n$. Regularity ensures
+-that the answer to each of these tests eventually stabilizes. We say
++which $w^{n!}\in H$ for all sufficiently large $n$. For each regular
++$H$, membership of $w^{n!}$ in $H$ eventually stabilizes. We say
+ that $\V$ has \emph{finite idempotent index} if there are only finitely
+ many distinct sets
+ \[
+@@ -134,9 +116,11 @@
+ \]
+ In Section~\ref{sec:prelim} we give the equivalent formulation in
+ terms of idempotents used in the proof. Every finite base satisfies
+-the assumption. So does the infinite class of languages recognized by
+-finite groups over a nonempty alphabet, since in each finite group all
+-sufficiently large factorial powers are the identity.
++the assumption. So does the class of languages recognized by finite
++groups. Here we assign a group element to each letter and accept
++a word if the product of its letter images in reading order belongs
++to a fixed subset of the group. All sufficiently large factorial
++powers in a finite group are the identity.
+ 
+ \begin{theorem}\label{thm:sep}
+ Fix a finite alphabet $A$ and a quotienting Boolean algebra $\V$ of
+@@ -152,7 +136,7 @@
+ dot-depth. We also obtain the result for the hierarchy based on group
+ languages, using decidability of separation for the base. We give
+ these applications in Section~\ref{sec:applications}, where we also
+-specify which additional finite data suffice when the base varies.
++explain what else the algorithm needs when the base varies.
+ 
+ 
+ \runin{Related work}
+--- v1/ordinary.tex
++++ v2/ordinary.tex
+@@ -6,19 +6,22 @@
+ a given morphism into a finite monoid, uniformly in $k\ge1$.
+ \end{theorem}
+ 
+-\runin{Decision procedure}
+-Use Section~\ref{sec:reduction}. For each reduced input $t\in K_T$
+-compute the automaton for $L(t)$ by Section~\ref{sec:update}. Accept
+-$t$ if and only if the final state is reachable from the initial state.
++\begin{procedure}[Decision for an ordinary tree]\label{proc:ordinary}
++Given a reduced map $t\in K_T$ on an ordinary target $T$, with
++$\mu$ satisfying~\eqref{eq:powers}, decide whether $t$ is a projected
++realization. Call Procedure~\ref{proc:root} for the automaton of
++$L(t)$. Accept if its final state is reachable from its initial
++state, and reject otherwise.
++\end{procedure}
+ 
+-\begin{proof}
++\begin{proof}[Proof of Theorem~\ref{thm:ordinary}]
+ Normalization and reduction preserve ordinary trees. If $t$ is a
+ projected realization, Corollary~\ref{cor:complete} gives generation
+ at the root of a realization. By Theorem~\ref{thm:roots}(i),
+ $\cl{L(t)}$ and hence $L(t)$ are nonempty. Conversely, any word in
+ $L(t)$ gives a realization with projection $t$ by
+-Theorem~\ref{thm:roots}(ii). The reduction in Section~\ref{sec:reduction}
+-therefore gives all projected realizations on the original vertices
++Theorem~\ref{thm:roots}(ii). Thus Procedure~\ref{proc:projections}
++with Procedure~\ref{proc:ordinary} in step~3 gives all projected realizations on the original vertices
+ under the input morphism.
+ \end{proof}
+ 
+@@ -39,13 +42,13 @@
+  h\le_2(aa)^{\omega-1}a h .
+ \]
+ The word on the right has odd image. Thus $h$ is a possible root
+-for $t$ and the singleton middle is
+-generated above $h$. At that word the reset middle with the premise
+-joined to it is generated by Lemma~\ref{lem:join}. Thus
++for $t$ and the singleton middle is generated above $h$.
++By Lemma~\ref{lem:join} the reset middle with the premise joined to
++it is generated at the odd word $(aa)^{\omega-1}a h$. Thus
+ Theorem~\ref{thm:roots}(i) gives $L(q)\ne\varnothing$. Since
+ $\eps\in L(p)$ by the empty path, the merge transition gives
+ $\eps\in L(t)$. Yet $\eps\le_2 y$ implies $\eps\equiv_1 y$,
+-and the test $A^*aA^*$ then rules out every odd image for $y$.
++so $y\notin\cl{A^*aA^*}$. Hence $y=\eps$, with even image.
+ \end{example}
+ 
+ \begin{corollary}\label{cor:half}
+--- v1/overview.tex
++++ v2/overview.tex
+@@ -1,160 +1,212 @@
+ \section{Overview of the proof}\label{sec:overview}
+ 
+-A separator by an existential sentence can insist on the presence
+-of a fixed sequence of letters, in order, using one variable for each
+-letter. What would prevent us from separating two languages by such
+-sentences? Over $\{a\}$ consider the languages of words of even and
+-odd length. Any existential sentence true of $a^{2n}$ is true of
+-$a^{2n+1}$. For Boolean combinations the same argument no longer
+-applies, since we may also forbid the presence of a given sequence.
+-Still, every finite list of these tests gives the same answers on the
+-two words as soon as $2n$ exceeds the lengths of all the sequences.
+-Over the trivial base these tests generate the first full level by
+-Boolean operations, so even this level cannot separate the languages.
++Can we separate the words of even length from those of odd length
++over $\{a\}$? Take the trivial base. At the first half-level each
++nonempty marked product simply requires a lower bound on length,
++one letter for each mark. Already $\eps$ and $a$ witness failure
++of separation. Each language of $\W_1$ containing $\eps$ contains
++$a$. At the first full level this pair will no longer do. In fact,
++any two distinct words are distinguished by the lower bound given
++by the length of the longer one.
++
++Nevertheless, consider the pairs
++\[
++ a^{n!},\qquad a^{n!+1}\qquad(n\ge2).
++\]
++The first word has even length and the second odd. For any fixed
++Boolean combination of lower bounds the two words are eventually
++both in the language or both outside it. This holds simultaneously
++for any finite list of such languages. Thus separation fails even
++at the first full level.
+ 
+ \runin{From two words to a tree}
+-At an arbitrary half-level $\W_k$, take any finite list of its
+-languages. Can we choose a word of the first input language and one
+-of the second so that each test on the list true of the first word is
+-true of the second? At the full level insist on agreement.
+-If we can do this for every list, no separator exists. Conversely, a
+-list for which we cannot do it gives a separator by finite intersections
+-and unions of tests, operations available by Lemma~\ref{lem:pol}.
+-At the full level use also complements, to specify the negative
+-answers on the list.
+-
+-The words witnessing failure of separation may depend on the list. For
+-instance, the parity example at the full level has no fixed pair of
+-finite words agreeing on all tests, since the tests include all lower
+-bounds on length. We pass to limits of sequences of words, called
+-\emph{profinite words}. We require that each finite automaton eventually
+-give the same answer along the sequence. By taking a subsequence we
+-can always arrange this simultaneously for both words. Each fixed
+-morphism into a finite monoid then has an eventual value, since an
+-automaton can test for each possible value. We can multiply limits
+-by concatenating sequences term by term, as each eventual value of
+-the product is the product of the two eventual values. We write
+-$u\le_k v$ when every test of $\W_k$ true of the first limit is true of
+-the second, and $u\equiv_k v$ for agreement.
+-
+-Already for covering it matters which comparisons hold simultaneously.
+-Failure of covering at the half-level amounts to finding a limit
+-$u$ of words in $L_0$ and limits $v_a$ of words in $L_a$ with
+-\[
+- u\le_k v_1,\quad \ldots,\quad u\le_k v_r .
+-\]
+-For example, over $\{a,b,c\}$ take
++Can we find one pair witnessing this agreement for the whole level?
++A morphism into a finite monoid gives each letter a value and
++maps each word to the product of its letter values in reading order. It recognizes a language
++if membership amounts to having a value in a fixed accepting set.
++Both sequences converge in the following sense. Under each such
++morphism the images are eventually constant, by ultimate periodicity.
++We call such limits \emph{profinite words} and write
++$a^\omega,a^{\omega+1}$ for these two. They are distinct, since their
++images under length modulo two differ. We multiply limits by
++concatenating sequences term by term, so the eventual images
++multiply. For a regular language $H$ write $\cl H$ for the set of limits of words of $H$. A convergent
++sequence has limit in $\cl H$ exactly when all sufficiently late
++terms belong to $H$, as we see by taking a morphism recognizing $H$.
++Thus $a^\omega$ and $a^{\omega+1}$ agree on $\W_1$.
++
++In general write $u\le_k v$ if for every $H\in\W_k$,
++$u\in\cl H$ implies $v\in\cl H$. Write $u\equiv_k v$ if the
++implication holds both ways. Failure of separation of $L$ from
++$L'$ at the half-level amounts to finding $u\in\cl L$ and
++$v\in\cl{L'}$ with $u\le_k v$. Indeed, on each finite list of
++languages we can satisfy these implications by words of $L$ and
++$L'$, respectively, or else finite intersections and unions of the languages on the
++list give a separator. For increasing lists we take limits of both
++words along a common subsequence. At the full level we can also use
++complements, so the condition becomes $u\equiv_k v$.
++
++For covering we need several comparisons with the same first word.
++For instance take
+ \[
+  L_0=\{ab,ba\},\qquad L_1=\{acb\},\qquad L_2=\{bca\}.
+ \]
+-At the first half-level over the trivial base $ab$ is below $acb$
+-and $ba$ is below $bca$, since each test is a finite union of
+-requirements that letters occur in a given order. Yet
+-$A^*aA^*bA^*$ and $A^*bA^*aA^*$ cover $L_0$, with the first missing
+-$L_2$ and the second missing $L_1$. The two failures of separation
+-use different words of $L_0$.
+-
+-Even a common recognizing morphism for the three languages may give
+-the same value to $ab$ and $ba$. Indeed, no test of the form
+-$x(\cdot)y\in L_i$ distinguishes them. With a nonempty context neither
+-word can give a member of $L_0$, and neither occurs as a contiguous
+-factor of $acb$ or $bca$. Identifying words indistinguishable by all
+-these tests gives a finite monoid, since the tests depend only on the
+-transformations induced on the states of three automata.
+-
+-Represent the comparisons by a tree with a common root $u$ and one
+-child $v_a$ for each language to be avoided. We shall allow comparisons
+-at different levels and branches of arbitrary depth, using a bidirected
+-edge for agreement. Given a morphism into a finite monoid, we compute
+-all assignments of monoid elements to the vertices obtainable by
+-assigning profinite words satisfying the comparisons and taking their
+-images. In particular, we can use a morphism recognizing all the input
+-languages. This is the content of Theorem~\ref{thm:trees}.
++Over the trivial base we have $ab\le_1 acb$ and $ba\le_1 bca$,
++since the marked letters must occur in order. Yet $A^*aA^*bA^*$
++and $A^*bA^*aA^*$ cover $L_0$, the first missing $L_2$ and the
++second missing $L_1$. There is no single word of $L_0$ below
++both $acb$ and $bca$.
++
++Even a common recognizing morphism can give $ab$ and $ba$ the
++same image. Indeed $xaby$ and $xbay$ agree on each of the three
++languages for all $x,y$. With a nonempty context neither word is
++in $L_0$, and neither $ab$ nor $ba$ occurs as a contiguous factor
++of $acb$ or $bca$. Identifying words that agree in all contexts
++gives a finite monoid, since the transformations induced on the
++states of three automata suffice to decide all these memberships.
++
++Represent the required comparisons by a tree with a common root
++$u\in\cl{L_0}$ and a child $v_l\in\cl{L_l}$ for each $l>0$.
++Covering fails precisely when we can choose these words with
++$u\le_k v_l$ for all $l$ at the half-level, or with $u\equiv_k v_l$
++for all $l$ at the full level. We allow branches of arbitrary
++depth and comparisons at different levels, using an ordinary
++$j$-edge for $\le_j$ and a bidirected one for $\equiv_j$.
++Given such a tree and a finite morphism, we compute all assignments
++of monoid values obtainable as images of profinite words satisfying
++the comparisons. We call these assignments \emph{projected
++realizations} (Theorem~\ref{thm:trees}).
+ 
+ \runin{How to add a branch}
+-Suppose we know how to obtain a tree with root word $u$, and another
+-with root word $z$ such that $u\le_j z$. We would like to attach the
+-second tree to the first by a $j$-edge. But if we know only the monoid
+-values, testing whether the two trees admit such a choice of roots is
+-precisely the problem for the larger tree.
+-
+-To get around this difficulty we first work with rules that still
+-mention the actual words. Here is the main rule. Suppose the common
+-parent has word $h$ with $h^2=h$ and already has two copies of the
+-branch we wish to attach, both on $j$-edges. The copies have the same shape but may
+-carry different words and monoid values. Write $y_1,y_2$ for their root words.
+-Place a third copy, with root $z\ge_j h$, between them and multiply the three
+-copies vertex by vertex. The edge to the product is justified by
++We first give rules for generating a map of monoid values on the
++tree together with the actual profinite word at the root. We can
++arrange that all edges out of the root are ordinary. Suppose
++we have generated a map on a tree at $u$, and a map on another tree
++$S$ at some $z$ with $u\le_j z$. We want to attach $S$ by a
++$j$-edge at the root, keeping $u$ itself, every old value and
++every value on $S$. If we had just the finite values, deciding
++whether we could choose these two roots with $u\le_j z$ would
++already be the original problem on the larger tree. We seek rules
++that will let us use a weaker comparison.
++
++Start with the same letter or the empty word at every vertex.
++Products taken vertex by vertex and limits still give the same
++image everywhere. How then can we obtain the images of
++$\eps\le_1 a$ over the trivial base when the morphism distinguishes
++these words? Put $\eps$ at the root and at two copies of its child.
++Insert $a$ between the words of the two children and multiply.
++We get a single child with word $\eps a\eps=a$, keeping $\eps$
++at the root.
++
++More generally, suppose the root word is $h=h^2$ and two copies of
++$S$ are already attached there by ordinary $j$-edges. Write $y_1,y_2$
++for their root words. Insert a third copy with root $z\ge_j h$
++between them. Call it the \emph{middle} and multiply the three
++copies vertex by vertex. The new edge holds since
+ \[
+  h=h^3\le_j y_1zy_2 .
+ \]
+-This operation, which we call a \emph{merge}, reduces the number of
+-copies by one. For the algorithm it is important that we can justify
+-the new edge even with a weaker comparison. For $j>1$ it suffices that
+-$z\le_{j-1}h$. A marked product true of $h$ can use only finitely many
+-marks in a long product of copies of $h$. There is room for an unmarked
+-copy. The factor containing it is tested by a complement of a
+-language of $\W_{j-1}$, as we show in Lemma~\ref{lem:pol}. For
+-complements the comparison reverses, so we can replace that copy
+-of $h$ by $z$. Thus $h\le_j hzh\le_j y_1zy_2$.
+-For $j=1$ the corresponding argument uses agreement on the base.
+-
+-Why should merges suffice to obtain all the trees we need? We prove
+-that the rule of attachment follows from the rules using merges.
+-We try to attach several prescribed branches at once. If this fails
+-at a product, it must fail at a factor, since the prescribed values
+-can themselves be split along the product. If it fails at a single
+-merge, we can pass to its premise by duplicating a different branch.
+-
+-Suppose instead it fails at a limit of products although it succeeds
+-at all the individual generators that occur as factors. The number of
+-factors may grow without bound. We use Simon's factorization forest
+-theorem to find
+-a factor $pzp$ where the failure persists and where
+-$p$ and $z$ are close to the same idempotent in any prescribed finite
+-list of tests. There is a list of values permitted separately above
+-$pzp$ that we cannot attach jointly at the common idempotent limit.
+-Moreover one of its entries is not even permitted above $p$.
+-If we could attach twice as many branches at $p$, merging in pairs
+-would supply the missing list at the limit. The excluded entry
+-bounds how often we can pass to such a factor $p$. Each doubling strictly decreases the largest size of a set
+-that can occur as a factor, under setwise multiplication, of the set
+-of possible values on one branch. Sections~\ref{sec:factors} and~\ref{sec:attach} give
+-this argument.
++This \emph{merge} reduces the number of copies by one. We first
++require the map with the two copies to be idempotent as well.
++In the premise of the example with two children every value is
++the identity.
++
++For the algorithm we can justify the edge with a weaker comparison.
++For $j>1$ it suffices that $z\le_{j-1}h$. Indeed, write a language
++of $\W_j$ as a union of marked products over complements of languages
++of $\W_{j-1}$ (Lemma~\ref{lem:pol}). In a long product of copies
++of $h$ there is room for an interior copy carrying no mark.
++Taking complements reverses the comparison, so we can replace
++this copy by $z$ in the factor containing it. We obtain
++$h\le_j hzh\le_j y_1zy_2$. For $j=1$ we use agreement on the base.
++
++\runin{Why merges suffice}
++Suppose only ordinary edges meet the root. We try to attach several
++copies of $S$ at once. We can suppose $S$ absent there, since we can
++detach all copies already present and request them again. Each map
++requested on $S$ may be generated at a different word above $u$
++for $\le_j$.
++Suppose $u=xy$. We show that the old map splits into a product of
++maps generated at $x$ and $y$, and each requested map into a product
++of maps generated above $x$ and above $y$, respectively. If we can
++attach the two resulting lists at $x$ and $y$, multiplying the
++answers gives the attachment at $u$. Thus failure at a product
++implies failure at a factor. Splitting also lets us drop the
++idempotence requirement on the finite map. We can therefore attach
++the requested maps to a merge premise and repeat the merge without
++changing them. Failure at a merge implies failure in its premise,
++where a different branch occurs once more.
++
++What about a limit of products? We can retain values along a
++convergent sequence, but new values can become possible at the
++limit. Over $\{a,b\}$ take the finite and cofinite languages as
++base and map each word to its set of letters. Only $u_n=a^{n!}$
++lies above $u_n$ for $\le_1$, since its singleton belongs to the
++base. Yet at the idempotent $h=a^\omega$ we have
++\[
++ h\le_1 hbh .
++\]
++Indeed $h$ and $hbh$ are limits of $u_n$ and $u_nbu_n$, whose
++lengths tend to infinity. They agree on the base, as do their
++$(\omega+1)$-powers, the limits of their $(n!+1)$-st powers. Lemma~\ref{lem:lift} with $v=h$ and $z=hbh$
++gives $h\le_1 h(hbh)h=hbh$. Thus a leaf above the root can have
++image $\{a,b\}$ at the limit although it cannot have this image
++above any $u_n$.
++
++To deal with failure at a limit we use Simon's factorization forest
++theorem. We find factors $pzp$ of $u$ with $p$ and $z$ tending to
++the same idempotent. For a sufficiently late such factor there is a
++list possible separately above $pzp$ that we cannot attach jointly
++at the idempotent limit with the old map on this factor. Moreover
++one of its entries is impossible even separately above $p$. Split each entry into three factors.
++If we could attach twice as many branches at $p$, we could attach
++all the outer factors there, keep them at the limit and merge them
++in pairs around the middle factors. The first exclusion rules this
++out. The second bounds the number of doublings. Each doubling
++strictly decreases the largest size of a set that can occur as a
++factor, under setwise multiplication, of the set of possible maps
++on one branch. Sections~\ref{sec:factors} and~\ref{sec:attach}
++give the argument.
+ 
+ \runin{Two decisions}
+-For trees with ordinary edges, we compute a regular language whose
+-closure contains the roots obtained by the rules. From a word of the
+-language we can recover a tree with the prescribed values, possibly
+-at a different root word. After deleting repeated identical branches
+-the existence of the required assignment is thus equivalent to
+-nonemptiness of the language.
+-
+-To account for a merge we make two recursive calls.
+-One duplicates a branch to recover the premise. The other compares the
+-middle copy with the premise at a lower level, or supplies the second
+-language for the supplied separation procedure for $\V$ or $\W_1$
+-when $j=1$. Duplication increases the size of the tree. The number of
+-copies of each branch, however, is bounded, and the
+-second call shortens paths at the level of the merge. We give the order
+-that makes both calls decrease in Section~\ref{sec:decrease}. At the
+-end of Section~\ref{sec:ordinary} we already have the result on
+-separation at all half-levels.
+-
+-For agreement we can go back and forth along a bidirected edge as
+-often as we like. This gives an ordinary path of any length. Conversely,
+-along an ordinary path of $k$-edges each test of $\W_k$ changes its
+-answer at most once. A long enough path thus gives agreement for
+-any fixed finite list of tests. This supplies a way to reject a
+-proposed assignment, by finding an ordinary tree on which it fails.
+-
+-To accept we look for a finite set of merges that will work for all
+-these ordinary trees. We can check such a set by testing the comparisons
+-needed at each possible endpoint of a path through a merge. We prove
+-that passing the checks suffices by recovering the profinite words on
+-each ordinary tree. The last difficulty is to show that a finite set
+-will suffice. In Section~\ref{sec:replacement} we show how to replace
+-trees obtained by the rules, however large, by members of a finite family while retaining
+-the prescribed values and the decrease needed for the proof. We
+-need only the existence of this family, since we can alternate finite
+-steps of the searches for rejection and acceptance.
++For ordinary trees we compute a regular language whose closure
++contains the roots obtained by the rules for a given map. From a
++word in the language we can recover a realization with this map,
++possibly at a different root word. After deleting repeated identically
++labelled branches, attachment lets us generate the projection of
++every realization by working up from the leaves. Thus nonemptiness
++of the language decides whether the map is a projected realization.
++
++To account for a merge we make two recursive calls. One duplicates
++a branch to recover the premise. The other makes the middle into
++a tree with its root level reset to zero. For $j>1$ we join the
++premise to this root by a $(j-1)$-edge to express the reverse
++comparison. For $j=1$ we ask whether the language for the premise
++can be separated from that for the middle by $\V$ or $\W_1$.
++
++In the second call each path of $j$-edges starting at the reset
++root has lost the initial edge of a path from the old root.
++In the first call duplication only repeats paths, and we bound
++the number of copies of each branch. Section~\ref{sec:decrease} gives the
++order that makes both calls decrease. At the end of
++Section~\ref{sec:ordinary} we have separation at all half-levels.
++
++For agreement we can go back and forth along a bidirected edge
++arbitrarily often, giving an ordinary path. Conversely, along a
++path of ordinary $j$-edges membership in the closure of any language
++of $\W_j$ changes at most once. Long enough paths therefore yield
++agreement on any fixed finite list of languages. We can reject a
++map by finding an ordinary tree obtained this way on which it fails.
++
++To accept we look for a finite set of merges that will work for
++all these ordinary trees. A single $j$-edge out of the root of an
++ordinary tree may stand for a whole directed path of $j$-edges
++entering a merged branch. It can end at any vertex of level $j$
++in the branch, including its root. We check one comparison for
++each such endpoint. Section~\ref{sec:accept} shows how to recover
++realizations on the ordinary trees from these checks.
++Section~\ref{sec:replacement} proves that a finite set suffices
++by replacing arbitrarily large trees by members of a finite family
++while retaining the values and the decrease needed in the proof.
++We need only the existence of this family, since we can alternate
++finite steps of the searches for rejection and acceptance.
+--- v1/paper.tex
++++ v2/paper.tex
+@@ -5,10 +5,8 @@
+ \usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+ \definecolor{ink}{HTML}{16495B}
+ \definecolor{accent}{HTML}{905122}
+-\makeatletter
+-\let\@author\@empty
+-\let\@authorrunning\@empty
+-\makeatother
++\theoremstyle{definition}
++\newtheorem{procedure}{Procedure}
+ \setcounter{tocdepth}{1}
+ \emergencystretch=1em
+ \newcommand{\runin}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+@@ -33,6 +31,11 @@
+ 
+ \title{The Alternation Hierarchy of First-Order Logic on~Words is Decidable}
+ \titlerunning{The Alternation Hierarchy of First-Order Logic on Words}
++\author{Corentin Barloy}{Ruhr-Universität Bochum, Bochum, Germany}{}{https://orcid.org/0000-0001-5420-8761}{}
++\author{Micha\"el Cadilhac}{DePaul University, Chicago, USA}{}{https://orcid.org/0000-0001-9828-9129}{}
++\author{Charles Paperman}{Universit\'e de Lille, Lille, France}{}{https://orcid.org/0000-0002-6658-5238}{}
++\author{Howard Straubing}{Boston College, Boston, USA}{}{https://orcid.org/0000-0002-2939-2410}{}
++\authorrunning{C. Barloy, M. Cadilhac, C. Paperman, and H. Straubing}
+ \ccsdesc[500]{Theory of computation~Regular languages}
+ \keywords{regular languages, first-order logic, alternation hierarchy,
+   concatenation hierarchy, profinite words}
+@@ -54,7 +57,7 @@
+ 
+ Our main technical result relies on the notion of \emph{polynomial
+ closure} of a class of languages $\V$, that is, the set of finite unions
+-of products of languages of $\V$ with a prescribed letter between
++of products of languages of $\V$ with a fixed letter between
+ successive factors. Fix an alphabet and a class $\V$
+ of regular languages closed under Boolean operations and quotients.
+ We assume a finiteness condition satisfied in particular by every
+@@ -62,19 +65,18 @@
+ a decidable separation problem, then separation and covering are
+ decidable at every positive half-level and full level of the
+ hierarchy obtained by alternating polynomial and Boolean closure.
++In covering we ask whether finitely many languages of the level
++can cover a given regular language, each disjoint from at least
++one of a given list of regular languages.
+ 
+ Corollaries include the decidability of the half-levels and full
+ levels of the dot-depth hierarchy and the group-based concatenation
+ hierarchy.
+ \end{abstract}
+ 
++\clearpage
+ \pdfbookmark[1]{Contents}{contents}
+-\begingroup
+-\small
+-\setlength{\baselineskip}{11pt}
+ \tableofcontents
+-\endgroup
+-\clearpage
+ \input{introduction}
+ \input{overview}
+ \input{preliminaries}
+@@ -93,4 +95,7 @@
+ 
+ \bibliographystyle{plainurl}
+ \bibliography{references}
++\clearpage
++\appendix
++\input{background}
+ \end{document}
+--- v1/preliminaries.tex
++++ v2/preliminaries.tex
+@@ -1,8 +1,12 @@
+-\section{Finite tests on words}\label{sec:prelim}
+-
+-We work over a finite alphabet $A$. We first explain how to take limits which preserve the answer
+-to each fixed test. We then use these limits to describe failure of
+-separation and to compare factorizations of words.
++\section{Preliminaries}\label{sec:prelim}
++
++We work over a finite alphabet $A$. Given two regular languages
++we want to decide whether some language in a given class contains
++the first and is disjoint from the second. We call such a language
++a \emph{separator}. To describe failure of separation we shall
++take limits of sequences of words for which membership in each
++regular language eventually stabilizes. We first recall how finite
++monoids recognize regular languages.
+ 
+ \subsection{Recognition and polynomial closure}
+ 
+@@ -40,16 +44,18 @@
+ and each word $u$ it contains $u^{-1}L=\{v:uv\in L\}$ and
+ $Lu^{-1}=\{v:vu\in L\}$. Write $\Bool$ for Boolean closure and
+ $\co$ for taking the complements of all members of a class.
+-Fix a quotienting Boolean algebra $\V$ of regular languages. We use
+-the indexing of Section~\ref{sec:sep}, so that
++Fix a quotienting Boolean algebra $\V$ of regular languages, the
++base at level zero. For $i\ge1$ write $\W_i$ for level $i-\tfrac12$
++and $\Bool(\W_i)$ for level $i$ of the concatenation hierarchy, where
+ \[
+  \W_1=\Pol(\V),\qquad
+  \W_{i+1}=\Pol(\Bool(\W_i)).
+ \]
+-Here $\Pol$ takes finite unions of products $L_0a_1L_1\cdots a_nL_n$
+-where the $a_i$ are letters and the $L_i$ belong to the given class.
+-We shall use a description of $\W_{i+1}$ in which we only have to
+-compare the factors for complements of languages in $\W_i$.
++Here polynomial closure $\Pol$ takes finite unions of marked products $L_0a_1L_1\cdots a_nL_n$
++where $n\ge0$, the $a_i$ are letters and the $L_i$ belong to
++the given class.
++We shall use a description of $\W_{i+1}$ by marked products in
++which the factors belong to complements of languages in $\W_i$.
+ 
+ \begin{lemma}\label{lem:pol}
+ Polynomial closure preserves quotienting lattices of regular languages.
+@@ -57,66 +63,32 @@
+ marked and ordinary concatenation, and
+ $\W_{i+1}=\Pol(\co\W_i)$.
+ \end{lemma}
+-The preservation property is due to Arfi and Pin
+-\cite[Theorem~3.7]{pzGeneric}. We recall the argument, since the
+-direction of the tests used in an intersection will matter below.
+-
+-\begin{proof}
+-Let $\LL$ be a quotienting lattice of regular languages. A left
+-quotient of a marked product by a letter $a$ is obtained by replacing
+-the first factor $L_0$ by $a^{-1}L_0$, and adding a second possibility
+-if $n\ge1$, $\eps\in L_0$ and $a_1=a$. In this case $a$ can be the first mark
+-and we also include $L_1 a_2\cdots a_n L_n$. The same argument works
+-on the right. Quotients by words and finite unions follow at once.
+-
+-To intersect two marked products, consider a word with a factorization
+-for each of them. Order all the marks, allowing two marks to coincide
+-if they carry the same letter. Each original factor is now a product
+-of gaps between consecutive marks, including possibly the initial
+-and final gaps, and the intervening letters. Choose a common recognizing
+-morphism $\mu$ for all the factor languages. There are only finitely
+-many orders of the marks and tuples of $\mu$-values of the gaps.
+-Retain those occurring in words with both factorizations.
+-
+-For each such choice and each gap, take a word $v$ of its prescribed
+-value. Require a word $v'$ in that gap to satisfy
+-\[
+- xvy\in H\ \Longrightarrow\ xv'y\in H
+- \qquad\text{for all factor languages $H$ and all $x,y\in A^*$}.
+-\]
+-This is an intersection of two-sided quotients of the $H$. Only
+-finitely many are distinct, as the quotient depends only on $H$,
+-$\mu(x)$ and $\mu(y)$. The requirement thus defines a language in
+-$\LL$. Any word of the prescribed value satisfies it. Conversely,
+-replacing the gaps of a witness one at a time by words satisfying
+-these requirements preserves both factorizations. At each replacement
+-the other gaps and letters in a factor supply the contexts $x,y$.
+-The resulting finite union of marked products is exactly the intersection.
+-This proves preservation.
+-
+-Marked concatenation of two polynomials is again a polynomial by
+-distribution. For ordinary concatenation use
+-\[
+- XY=\bigcup_{a\in A}Xa(a^{-1}Y)
+- \quad\text{with $X$ added if $\eps\in Y$}.
+-\]
+-This proves the closure properties for $\W_i$ by induction, since
+-Boolean closure also preserves quotients.
+-
+-Put $\mathcal U_i=\Pol(\co\W_i)$. We have $\W_1\subseteq\mathcal U_1$
+-because $\V\subseteq\co\W_1$. For $i>1$, the inductive equality
+-$\W_i=\Pol(\co\W_{i-1})$ gives $\W_i\subseteq\mathcal U_i$ since
+-$\W_{i-1}\subseteq\W_i$. Now $\mathcal U_i$ is a lattice containing
+-$\W_i$ and $\co\W_i$, hence contains $\Bool(\W_i)$. Its closure under
+-marked concatenation gives $\W_{i+1}\subseteq\mathcal U_i$. The other
+-inclusion follows from $\co\W_i\subseteq\Bool(\W_i)$.
+-\end{proof}
++For the preservation property see Pin~\cite[Corollary~4.4]{pinInter}
++and Place and Zeitoun~\cite[Theorem~3.7]{pzGeneric}. The description
++by complements is the one in~\cite[Proposition~4.4]{pzGeneric}.
++We give a proof of Lemma~\ref{lem:pol} in Appendix~\ref{app:pol}.
++The two forms of concatenation will allow us to cut a word at a
++letter or between two factors. Complements will reverse the direction
++of the comparison on those factors.
++
++\subsection{Quantifier blocks}\label{sec:syntax}
++For the logical applications we use first-order formulas on positions
++of a word, with order $<$, equality and the letter predicates.
++Start with the quantifier-free formulas, including the truth constants.
++For $i\ge1$, to form $\Sigma_i[<]$ take Boolean combinations of
++formulas at the preceding level, then close under existential
++quantification, conjunction and disjunction. We use the same notation
++for the languages defined by sentences of the fragment.
++On nonempty words this is equivalent to allowing $i$ alternating
++blocks of quantifiers starting existentially, with empty blocks
++allowed. Appendix~\ref{app:prefix} gives the conversion and explains
++the convention on the empty word.
+ 
+ \subsection{Profinite words and sequences}\label{sec:prof}
+ 
+ Two words that a given automaton cannot distinguish may be distinguished
+-by another one. Instead of fixing an automaton, let us record the
+-image of a word under \emph{every} morphism into a finite monoid.
++by another one. Let us therefore consider the image of a word under
++\emph{every} morphism into a finite monoid.
+ For more on this approach to automata see Pin~\cite{pin2009}.
+ 
+ \runin{Coordinates}
+@@ -171,15 +143,25 @@
+ $v^{\omega-1}v=v^\omega$, $v^\omega v^\omega=v^\omega$ and
+ $v^\omega v^{\omega-1}=v^{\omega-1}$, as is seen in each finite monoid.
+ 
++For instance, the sequences $a^{n!}$ and $a^{n!+1}$ of
++Section~\ref{sec:overview} converge to $a^\omega$ and $a^{\omega+1}$.
++Their images under length modulo two are distinct. More generally,
++if $\mu$ gives length modulo $d\ge1$, then for every word $w$,
++\[
++ \mu(w^\omega)=0,\qquad \mu(w^{\omega+1})=\mu(w).
++\]
++Indeed $d$ divides $n!$ for every $n\ge d$. In particular the
++successor power retains the residue of the length of $w$.
++
+ \runin{Regular languages}
+ If $L=\mu^{-1}(P)$ on words, then
+ \[
+  \cl L=\{u\in\profwords:\mu(u)\in P\}.
+ \]
+ Indeed, any sequence of words converging to $u$ eventually has value
+-$\mu(u)$. Thus membership in $\cl L$ is a test whose answer eventually
+-stabilizes along every convergent sequence and gives the answer at
+-the limit. In particular, taking closures of regular languages commutes
++$\mu(u)$. Likewise if $u_n\to u$ in $\profwords$, then for all
++sufficiently large $n$ we have $u_n\in\cl L$ if and only if
++$u\in\cl L$. In particular, taking closures of regular languages commutes
+ with finite Boolean operations, with complements taken in $A^*$ on
+ one side and in $\profwords$ on the other.
+ 
+@@ -204,9 +186,11 @@
+ $\le_{\co\LL}$ is the reverse of $\leL$.
+ 
+ \runin{Compatibility}
+-Comparisons are preserved by limits. Indeed, for each $H\in\LL$ both
+-membership tests eventually give their limiting answers. They are
+-also preserved by products. For $u\leL v$ and $x,y\in A^*$,
++Comparisons are preserved by limits. Indeed, if $u_n\leL v_n$,
++$u_n\to u$ and $v_n\to v$, then $u\in\cl H$ for $H\in\LL$
++gives $u_n\in\cl H$ and hence $v_n\in\cl H$ for all sufficiently
++large $n$. Thus $v\in\cl H$. Comparisons are also preserved by
++products. For $u\leL v$ and $x,y\in A^*$,
+ \[
+  xuy\in\cl H\ \Longleftrightarrow\
+  u\in\cl{x^{-1}Hy^{-1}}\ \Longrightarrow\
+@@ -227,21 +211,20 @@
+ direction at a lower one.
+ 
+ \runin{Idempotents}
+-For any word $w$, the set of languages in the definition of finite
+-idempotent index is $\{H\in\V:w^\omega\in\cl H\}$. Thus the index is
+-finite exactly when $\equiv_\V$ has finitely many classes among
+-idempotent profinite words. To see the nontrivial implication, let
++The \emph{idempotent index} of $\V$ is the number of
++$\equiv_\V$-classes among idempotent profinite words.
++This number is finite exactly when the sets
++$\{H\in\V:w^\omega\in\cl H\}$ for $w\in A^*$ take only finitely
++many values, as in Section~\ref{sec:sep}. To see the nontrivial implication, let
+ $h=h^2$ and choose words $w_n\to h$. Then $w_n^\omega\to h^\omega=h$.
+ If only finitely many classes occur among the $w^\omega$, we may keep
+ one class along a subsequence. The limit $h$ agrees with it on every
+ language in $\V$. In particular, the two finite counts are the same.
+ 
+ \runin{Finite intersections}
+-Recall that covering $L_0$ against $L_1,\dots,L_r$ asks for a finite
+-cover by members of $\LL$, each disjoint from at least one of
+-$L_1,\dots,L_r$. A separator contains the first language and misses
+-the second.
+-To test several languages at once, list the languages $H_1,H_2,\ldots$ of $\LL$, with
++For regular $L_0,\dots,L_r$ with $r\ge1$, \emph{covering} asks
++whether $L_0$ is contained in the union of finitely many members
++of $\LL$, each disjoint from at least one of $L_1,\dots,L_r$. List the languages $H_1,H_2,\ldots$ of $\LL$, with
+ repetitions if necessary. This list need not be effective. For a
+ profinite word $x$ write
+ \[
+@@ -277,10 +260,14 @@
+ \subsection{Lifting a comparison and lifting a cut}\label{sec:cuts}
+ 
+ A comparison at level $j$ entails agreement at lower levels. We need
+-a partial converse. Suppose we want to insert $z$ inside a long
+-product of copies of $v$. A test in $\W_j$ can distinguish finitely
+-many marked positions. Between them the tests belong to $\co\W_{j-1}$
+-if $j>1$, which explains the direction of the inequality below.
++a partial converse. Suppose we want to replace one copy of $v$
++by $z$ in a long product of copies of $v$. By Lemma~\ref{lem:pol}, for $j>1$ we
++can write a language of $\W_j$ as a finite union of marked products
++with factors in $\co\W_{j-1}$. Taking complements explains the
++direction of the inequality below. Place~\cite[Lemma~7]{place15}
++uses this reverse comparison one level down between two flanks
++in the setting of bounded quantifier rank. Here we work with
++profinite powers and an arbitrary base.
+ 
+ \begin{lemma}[Lifting]\label{lem:lift}
+ Let $v,z\in\profwords$. Then
+@@ -346,31 +333,33 @@
+ Lemma~\ref{lem:pol}, even for $c=\eps$, and its closure contains
+ $acb$. By factoring in the closure we obtain a cut of $d$ whose
+ two sides retain at least the memberships of $a,b$, respectively,
+-in the first $n$ tests.
++in $\cl{H_1},\ldots,\cl{H_n}$.
+ 
+ Apply this to $xcy\le_i z$. We want to prevent either side from
+-gaining a test when we pass from $z$ to an equivalent word. Among all cuts $z=x_ncy_n$ retaining
+-these memberships, choose one maximizing the sum of the numbers
+-of tests passed by the two sides among the first $n$. There are
+-only $2n+1$ possible sums. Pass to a subsequence with
++acquiring new memberships when we move the cut to an equivalent word.
++Among all cuts $z=x_ncy_n$ retaining these memberships choose one
++maximizing
++\[
++ |\{l\le n:x_n\in\cl{H_l}\}|+|\{l\le n:y_n\in\cl{H_l}\}|.
++\]
++There are only $2n+1$ possible sums. Pass to a subsequence with
+ $x_n\to x'$ and $y_n\to y'$. We have $z=x'cy'$ and the two asserted
+ inequalities.
+ 
+ Fix any $z'\equiv_i z$. For each index in this subsequence, apply the
+ same argument to $x_ncy_n\le_i z'$ to obtain $z'=a_ncb_n$ with at
+ least the memberships of $x_n,y_n$ on the respective sides. There can
+-be no further membership on either side among the first $n$ tests.
++be no further membership on either side among these $n$ closures.
+ Indeed, applying the argument to $a_ncb_n\le_i z$ would give a cut
+ of $z$ retaining all the required memberships with a strictly larger
+ sum. Along a further subsequence take limits $a,b$ of $a_n,b_n$.
+-Each fixed test eventually agrees on $a_n,x_n$ and on $b_n,y_n$,
+-so $a\equiv_i x'$ and $b\equiv_i y'$. This gives the required cut
++For each fixed $l$, membership in $\cl{H_l}$ eventually agrees
++on $a_n,x_n$ and on $b_n,y_n$, so $a\equiv_i x'$ and $b\equiv_i y'$. This gives the required cut
+ of $z'$. The other inclusion follows from compatibility with products.
+ \end{proof}
+ 
+-We record two consequences of finite recognition for comparing cuts
+-of exactly the same word. These will let us split products and limits
+-in the generation rules.
++To split products and limits in Section~\ref{sec:generation}, we
++will also need to compare two cuts of the same word.
+ 
+ \begin{lemma}\label{lem:two-cuts}
+ Suppose $xcy=uv$ in $\profwords$ with $c\in A\cup\{\eps\}$. Then
+@@ -387,7 +376,7 @@
+ word. In that word the mark lies either in the first factor of the
+ unmarked cut or in the second. For an empty mark on the boundary
+ either choice works. Fix the case on a subsequence as $n$ increases
+-and take a limit of the intervening factor. The prescribed coordinates
++and take a limit of the intervening factor. The first $n$ coordinates
+ give the stated equalities.
+ 
+ For the last assertion the first product closure for precision $l$
+--- v1/references.bib
++++ v2/references.bib
+@@ -64,3 +64,10 @@
+   title={The alternation hierarchy of first-order logic on words is decidable},
+   year={2025},howpublished={\href{https://arxiv.org/abs/2501.14899v2}{arXiv:2501.14899v2}},
+   note={Withdrawn}}
++@inproceedings{pinInter,
++  author={Jean-{\'E}ric Pin},
++  title={An explicit formula for the intersection of two polynomials of regular languages},
++  booktitle={Developments in Language Theory (DLT)},
++  series={Lecture Notes in Computer Science},volume={7907},
++  publisher={Springer},pages={31--45},year={2013},
++  url={https://www.irif.fr/~jep/PDF/InterPol.pdf}}
+--- v1/replacement.tex
++++ v2/replacement.tex
+@@ -283,8 +283,8 @@
+ follows from closedness of $\cl{P_E(t)}$. For a merge into a bounded
+ target the premise is bounded too. Its pair $(p,m)$ belongs to $E$
+ by the generation hypotheses at the same $h$. Thus $P_E(p)\subseteq
+-P_E(g)$ for the conclusion $g$, so membership in the closure passes
+-from the premise to the conclusion. This proves~\eqref{eq:bounded}
++P_E(g)$ for the conclusion $g$, so $h\in\cl{P_E(p)}$ gives
++$h\in\cl{P_E(g)}$. This proves~\eqref{eq:bounded}
+ by leastness.
+ 
+ For each $(p,m)\in E$ fix such an $h$. By Lemma~\ref{lem:gencomp},
+@@ -303,15 +303,14 @@
+ \end{proof}
+ 
+ \begin{proof}[Proof of Theorem~\ref{thm:trees}]
+-For a reduced input $t$ run the procedure of
+-Section~\ref{sec:generalalgo}. If $t$ is not a projected realization,
++For a reduced input $t$ run Procedure~\ref{proc:general}. If $t$ is not a projected realization,
+ Lemma~\ref{lem:acceptance} prevents acceptance and
+ Lemma~\ref{lem:traversals} guarantees failure of some traversal.
+ Otherwise every traversal succeeds. Since $t$ is reduced it is
+ generated by Corollary~\ref{cor:complete}, so the enumeration reaches
+ a sufficient $E$ by Lemma~\ref{lem:sufficient} unless we accept earlier.
+ The procedure therefore terminates with the right answer in both
+-cases. Applying Section~\ref{sec:reduction} recovers all full maps,
++cases. Procedure~\ref{proc:projections} thus recovers all full maps,
+ restricts them to the original vertices and projects back to the
+ input morphism.
+ \end{proof}
+--- v1/roots.tex
++++ v2/roots.tex
+@@ -56,7 +56,9 @@
+ This equivalence respects multiplication and has finite index since
+ any morphism recognizing $H$ identifies only equivalent words.
+ Each class is a finite Boolean combination of two-sided quotients of
+-$H$, by the same finiteness of the tests as in Lemma~\ref{lem:pol}.
++$H$. Indeed, each quotient depends only on the images of $x$ and
++$y$ under a finite morphism recognizing $H$, so there are only
++finitely many distinct ones.
+ Thus the product of the syntactic morphisms, taken onto its image,
+ has all these preimages in $\V$ and satisfies~\eqref{eq:powers}.
+ 
+@@ -70,8 +72,8 @@
+ Now enumerate finite multiplication tables and letter images giving
+ onto morphisms with exactly the specified number of idempotents.
+ Check the preimage of each element for membership in $\V$ by testing
+-separation from its complement. Stop at the first morphism passing all tests. The
+-distinguishing product proves termination. For any morphism found,
++separation from its complement. Stop as soon as all the preimages
++belong to $\V$. The distinguishing product proves termination. For any morphism found,
+ the surjection just proved is a bijection by the count, which implies
+ \eqref{eq:powers} by taking powers of profinite words with equal images.
+ \end{proof}
+@@ -81,10 +83,10 @@
+ Lemma~\ref{lem:augmentation}. If the base varies and such an $\eta$
+ is supplied, either separation procedure suffices.
+ 
+-\runin{Computing all projections from a decision for one map}
+-Let $T_0$ be the input tree and $\mu_0\colon A^*\to M_0$ the input
+-morphism, which need not be onto. The following steps apply both to
+-ordinary trees and to arbitrary trees.
++\begin{procedure}[All projected realizations]\label{proc:projections}
++Given a comparison tree $T_0$ and a morphism $\mu_0\colon A^*\to M_0$
++into a finite monoid, compute all projected realizations of $T_0$
++under $\mu_0$. The morphism need not be onto.
+ \begin{enumerate}
+ \item Form $\mu=(\mu_0,\eta)$ onto its image $M$, computed by closing
+ the unit and the letter images under products until no new element
+@@ -95,10 +97,13 @@
+ \item For each full map separately, perform the reduction of
+ Lemma~\ref{lem:reduce}. Test whether the reduced restriction $t$
+ on the remaining tree $T$ is a projected realization under $\mu$.
+-On success retain the \emph{full map before deletion}.
++Use Procedure~\ref{proc:ordinary} for ordinary trees and
++Procedure~\ref{proc:general} in general. On success retain the
++\emph{full map before deletion}.
+ \item Restrict every retained map to $V(T_0)$ and apply $\pi$ at
+ each vertex. Return the set of these maps.
+ \end{enumerate}
++\end{procedure}
+ 
+ Normalization and reduction preserve the existence of a realization
+ as proved in Lemmas~\ref{lem:normal} and~\ref{lem:reduce}. For each
+@@ -112,8 +117,9 @@
+ procedure returns exactly the requested set as soon as we can perform
+ the test in step~3.
+ 
+-For example, on a unary alphabet suppose $\mu_0$ records length
+-modulo two and $\eta$ distinguishes $\eps$ from nonempty words.
++For example, on a unary alphabet let $\mu_0$ map a word to its
++length modulo two and let $\eta$ distinguish $\eps$ from nonempty
++words.
+ Two sibling leaves can have the same first coordinate, as for
+ $\eps,aa$, but different second coordinates. They must remain
+ distinct in this reduction, since copying either one would give
+@@ -174,7 +180,7 @@
+ \[
+  p=(s,e,e')=p^2\in K_P,\qquad m\in K_S,\qquad g=(s,eme')\in K_T .
+ \]
+-The data so far are finite. Generation by this merge would require
++There are finitely many choices. Generation by this merge would require
+ $p\in D_P(h)$ with $h=h^2$ and $m\in D_S(z)$ with $h\le_j z$.
+ What we need in order to recover a realization is weaker. If $v'$
+ and $z$ are the roots of realizations with projections $p$ and $m$,
+@@ -239,18 +245,19 @@
+ Here $p_0,m_0$ are the two root values. The dots stand for the
+ children of the middle, all retained at the reset root.
+ 
+-\runin{Computation of $L(t)$}
+-Given any ordinary target $T$ and $t\in K_T$, construct the following
+-automaton. A generator of value $g$ will be specified by a regular
+-language of words that may be read with that value.
++\begin{procedure}[Automaton for $L(t)$]\label{proc:root}
++Given an ordinary target $T$ and any $t\in K_T$, construct an
++automaton for $L(t)$ as follows. A generator of value $g$ is
++specified by a regular language of words that may be read with
++that value.
+ \begin{enumerate}
+ \item For each $c\in A$ use the language $\{c\}$ with value
+ $\diag_T(c)$.
+ \item Enumerate all finite choices above for a merge into $T$, including
+ every permissible duplication, order, position, matching and choice
+ of $p=p^2$ and $m$. There is no test for generation. For each choice
+-compute $L(p)$ on the unmodified premise and $L(q)$ on the comparison
+-by two recursive calls.
++make two recursive calls, computing an automaton for $L(p)$ on the
++unmodified premise and one for $L(q)$ on the comparison.
+ \begin{itemize}
+ \item If $j=1$, ask whether $L(p)$ can be separated from $L(q)$ by
+ the supplied class $\V$ or $\W_1$. The test succeeds on a negative
+@@ -263,9 +270,10 @@
+ For each generator language of value $g$ and each state $a$ allow
+ a transition from $a$ to $ag$ reading any word of that language.
+ Implement it by a fresh copy of its automaton, with empty transitions
+-into the initial state and from the final states to $ag$. Return the
+-language accepted by the resulting automaton.
++into the initial state and from the final states to $ag$. Return
++the resulting automaton.
+ \end{enumerate}
++\end{procedure}
+ The empty path supplies the unit. If no duplication is possible only
+ the letter transitions are needed. Thus a word $w$ belongs to $L(t)$
+ exactly when $(w,t)$ is a product of generators in $A^*\times K_T$.
+@@ -430,8 +438,13 @@
+ 
+ \subsection{Recovering a realization}\label{sec:recovery}
+ 
+-To prove Theorem~\ref{thm:roots}(ii) we start with a word $w$ read
+-by a merge transition. The recursive call on $p$ will give us one
++Recall the requirement~\eqref{ctx} in Theorem~\ref{thm:roots}(ii).
++If we recover a realization at $x$ from a word $w$, then
++$(dxy)^{\omega+1}$ and $(dwy)^{\omega+1}$ must agree on $\V$ for
++all contexts $d,y$. Empty contexts suffice for lifting at a $1$-edge.
++The other contexts let us use the same realization in a product.
++
++We start with a word $w$ read by a merge transition. The recursive call on $p$ will give us one
+ realization at a root $v$ satisfying~\eqref{ctx} with $w$. The test
+ for the merge will give us a second realization with the same
+ projection $p$ at a root $v'$ suitably compared with the middle.
+--- v1/trees.tex
++++ v2/trees.tex
+@@ -33,11 +33,14 @@
+ The distinction between the two maps matters. We can list every
+ $t\in K_T$. To tell whether $t$ is a projected realization we must
+ decide whether the values of $t$ admit simultaneous witnesses in
+-$\profwords$. The example of $ab$ and $ba$ in Section~\ref{sec:overview}
+-shows why treating the edges separately would fail.
++$\profwords$. Checking the edges separately might use different
++words with the same image at their common endpoint, as happens with
++$ab$ and $ba$ in Section~\ref{sec:overview}.
+ 
+ \begin{theorem}\label{thm:trees}
+-Under the hypotheses of Theorem~\ref{thm:sep}, given a comparison
++Fix a finite alphabet $A$ and a quotienting Boolean algebra $\V$
++of regular languages over $A$ of finite idempotent index. Suppose
++we have a separation procedure for $\V$ or $\W_1$. Given a comparison
+ tree $T$ and a morphism $\mu\colon A^*\to M$ into a finite monoid,
+ we can compute all projected realizations of $T$ under $\mu$,
+ uniformly in $k\ge1$.
+@@ -63,7 +66,7 @@
+ realization of the normalized tree restricts to one of $T$.
+ \end{lemma}
+ \begin{proof}
+-We describe a recursive procedure with a prescribed root level $s$
++We describe a recursive procedure with a given root level $s$
+ strictly below all edge levels, initially zero. A singleton simply
+ takes level $s$. Otherwise let $i$ be the least edge level. Remove
+ all $i$-edges and normalize each of the resulting components with
+@@ -118,7 +121,7 @@
+ $t'$. Conversely, undo the deletions in reverse order. At each step
+ the surviving copy is present, and we copy its profinite words to the
+ deleted subtree. The attachment has the same parent, level and kind,
+-so all comparisons hold and we restore precisely the prescribed values.
++so all comparisons hold and we restore exactly the values of $t$.
+ \end{proof}
+ 
+ We will apply this reduction separately to each map, after deciding

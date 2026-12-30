@@ -1,0 +1,247 @@
+\section{Why acceptance gives a realization}\label{sec:accept}
+
+Suppose a finite $E$ passes all the pair checks of
+Section~\ref{sec:generalalgo}. We want to show that the input
+condition suffices. By pullback it is enough to prove that
+$P_E(t)\ne\varnothing$ implies that $t$ is a projected realization
+on any target $T$. By Lemma~\ref{lem:traversals} we can do this
+by recovering realizations on ordinary trees.
+
+An induction just for the traversals of Section~\ref{sec:traversals}
+would restrict the shape of the trees available in recursive steps.
+Instead we shall prove the following assertion for \emph{every} tree
+map $f\colon U\to T$ from an ordinary normalized tree rooted at zero,
+with no multiplicity bound on $U$. For every $t\in K_T$ and
+$w\in\cl{P_E(t)}$, there is a realization of $U$ with projection
+$t\circ f$ and root $x$ satisfying
+\[
+ (dxy)^{\omega+1}\equiv_\V(dwy)^{\omega+1}
+ \qquad\text{for all } d,y\in\profwords .
+\]
+This is the assertion of Theorem~\ref{thm:roots}(ii) with the
+projection pulled back along $f$. One merge in $T$ may now affect
+several branches of $U$. We first describe the maps used in the
+induction and show that they have smaller rank.
+
+\subsection{Pulling back one merge}
+
+Fix a merge into $T$ with premise $p=(s,e,e')$ on $P$, middle
+$m$ on $S$ and conclusion $g=(s,eme')$. Let $j$ be the level at
+the root of $S$. A child $a$ of the root of $U$ is \emph{affected}
+if $f(a)$ belongs to the distinguished copy of $S$ in $T$.
+It must have level $j$, since its incoming edge maps to a path
+entering $S$ by the ordinary $j$-edge. Its entire subtree $U_a$
+maps into $S$, since a directed path cannot go back through that
+edge. Likewise every unaffected branch maps into a single unchanged
+root branch of $T$.
+
+To map to the premise of the merge, duplicate every affected
+subtree in $U$. Map its two copies by $f$ into the respective
+flanks. For each unaffected subtree follow $f$ into the corresponding
+unchanged branch of $P$. Several source branches can have images in
+the same branch of $P$. This gives a tree map
+\[
+ f^+\colon U^+\to P .
+\]
+For one affected child we will use a second map into the comparison
+$q_b$, where $b=f(a)$.
+
+\begin{lemma}[The map for a branch]\label{lem:branchmap}
+For each affected $a$, reset the root $a$ of $U_a$ to level zero.
+If $j>1$, also join $U^+$ to this tree as in Definition~\ref{def:join},
+keeping \emph{all} moved source subtrees. There is a tree map
+$\psi_a$ from the resulting tree to the tree of $q_b$ with the
+following property.
+
+A realization with projection $q_b\circ\psi_a$ at $z_a$ gives a
+realization of $U_a$ with projection $m\circ(f|_{U_a})$ at $z_a$.
+If $j>1$ it also gives a realization of $U^+$ with projection
+$p\circ f^+$ at some $v_a$ with $z_a\le_{j-1}v_a$.
+\end{lemma}
+\begin{proof}
+Recall that $C_b$ is the reset higher part of $b$ with $m[b]$
+attached at its root by a $j$-edge. Send the reset $a$ to that root.
+Use the original images in $S$ for all descendants of $a$, choosing
+between the two copies in $C_b$ as follows.
+\begin{itemize}
+\item For a child of $a$ at a level greater than $j$, its image is
+reached from $b$ by a path at that higher level. This path and the
+images of the descendants belong to the copy of the higher part
+$\tau_b$.
+\item For a child at level $j$ the image is reachable from $b$ by
+a possibly empty $j$-path. It belongs to $m[b]$. Use the new edge
+into $m[b]$, then the path from its entry to $b$ and on to the image.
+In particular this works when the old edge collapsed to $b$. All
+descendants can still use the original images within $m[b]$.
+\end{itemize}
+Both choices preserve the required values of $m$. Restoring the
+level of $a$ after restricting the realization therefore gives the
+assertion about $U_a$.
+
+For $j>1$ extend the map on the joined part by $f^+$. Each root
+branch in $U^+$ maps into a root branch of $P$ with the same
+attachment level. Thus a source branch moves in the join exactly
+when its image branch moves. If the latter was deleted, redirect
+all its images to corresponding vertices in the identical survivor.
+We may send several source branches into one survivor, so no source
+copy need be deleted. For the branches left at the copied premise
+root the original paths are still available.
+
+In a realization of this joined source, let $v_a$ be the word at
+the copied root of $U^+$. The joining edge gives
+$z_a\le_{j-1}v_a$. Thus $z_a\equiv_\ell v_a$ at every moved level
+$\ell<j-1$. We may move all lower branches back to $v_a$ and
+restore the root level. This gives the entire tree $U^+$ with the
+required projection, since redirection preserved the values.
+\end{proof}
+
+\subsection{The rank of a tree map}
+
+At a vertex $a$ of the source $U$, use the paths of $U$ in
+\eqref{eq:rank} but use the cost $c_i(T,f(a))$ at its image. More
+explicitly, put $R_{k+1}(a)=0$ and, for $i$ strictly above the
+level of $a$,
+\[
+ R_i(a)=\left(\max_\gamma\operatorname{sort}_{\downarrow}
+ [R_{i+1}(b):b\text{ on }\gamma],\ c_i(T,f(a))\right).
+\]
+Here $\gamma$ runs over all $i$-paths from $a$ in $U$, including
+the trivial path. The rank of $f$ is $R_1$ at the root of $U$.
+We use costs in the target for two reasons. It is the target that
+satisfies the multiplicity bounds, so the ranks are well-ordered
+as in Lemma~\ref{lem:decrease}. Also a duplication in the target
+must give a decrease even when the source misses the entire
+distinguished branch.
+
+\begin{lemma}[Decrease for tree maps]\label{lem:mapdecrease}
+The maps $f^+$ and $\psi_a$ constructed above have strictly smaller
+rank than $f$. The same holds for $\varphi\circ\psi_a$ whenever
+$\varphi$ witnesses $q_b\preceq s'$ for a map $s'$ on a target.
+\end{lemma}
+\begin{proof}
+For $f^+$ each $j$-path from the root of $U^+$ has the list of
+an old path in $U$, and every old list still occurs. In the target,
+copies inherit all internal costs, and the costs at the root above
+$j$ have not changed. Thus the maximum list at $j$ is unchanged.
+The extra copy in $P$ lowers the cost $c_j$ at the image of the
+root, whether or not any source child is affected. At lower indices
+only the root term of each path decreases. This proves the claim
+for $f^+$.
+
+For $\psi_a$, extend each $j$-path from the reset root of the source
+to a path in $U$ by prepending the old root and its edge to $a$.
+Compare the terms $R_{j+1}$ of the lists. At the reset root the
+branches above level $j$ at $b$ are intact in $\tau_b$. Elsewhere
+the copies used in the proof of Lemma~\ref{lem:branchmap} preserve
+the higher costs at each image and the higher source paths.
+Consequently all retained terms agree. The new list has lost the
+old root term, so even the maximum drops at index $j$.
+
+If $j>1$, the copied premise root in the source of $\psi_a$ has
+the $R_j$ of the root for $f^+$, since its paths and costs from
+$j$ upwards are unchanged. At $j-1$ remove the joining edge and
+the copied premise root from a nontrivial path, putting back the
+old root of $U$ in place of the reset one. As in
+Lemma~\ref{lem:decrease}, the old root term gives way to two smaller
+terms, or to one for the trivial path. Below $j-1$ only the root
+term decreases. Moving branches whole and redirecting images into
+identical survivors preserve every internal rank.
+
+Finally, postcomposition with $\varphi$ does not change any source
+path. By Definition~\ref{def:replace}, none of the costs used at
+its vertices increases. Starting at $R_{k+1}=0$ we see inductively
+that every term weakly decreases. Sorting a list and taking the
+maximum over paths preserve this inequality. Hence the strict
+decrease from $f$ is preserved.
+\end{proof}
+
+\subsection{Combining the affected branches}
+
+\begin{lemma}[Soundness]\label{lem:acceptance}
+If $E$ passes all pair checks, every $t$ on a target satisfying the
+input condition is a projected realization, even if $t$ is not reduced.
+\end{lemma}
+\begin{proof}
+We prove the assertion at the start of Section~\ref{sec:accept}
+by induction on the rank of $f$. By Lemma~\ref{lem:least} we can
+first treat generators and then products and limits.
+
+\runin{The first realization}
+For a merge transition reading $w\in P_E(p)$ with value $g$, apply
+induction to $f^+$ at $w$. We obtain a realization of $U^+$ with
+projection $p\circ f^+$ and a root $v$ satisfying~\eqref{ctx} with
+$w$. Keep the left copy of every affected branch in this realization,
+together with the unchanged branches and the root. We will multiply
+this realization on $U$ by one more realization for each affected
+child.
+
+\runin{A separate comparison for each child}
+Fix an affected $a$ and put $b=f(a)$. We want a realization of
+\emph{all} of $U^+$ with projection $p\circ f^+$ at a root $v_a$
+and one of $U_a$ with projection $m\circ(f|_{U_a})$ at $z_a$,
+satisfying the hypothesis of Lemma~\ref{lem:branch}.
+
+If $j=1$, the check for $b$ gives $u_b\in\cl{P_E(p)}$ and
+$u'_b\in\cl{P_E(q_b)}$ agreeing on $\V$, by Lemma~\ref{lem:pairs}
+for either procedure. The first word may differ from $w$. Apply
+induction to $f^+$ at $u_b$ and to $\psi_a$ at $u'_b$. By
+Lemma~\ref{lem:branchmap} and~\eqref{ctx} with empty contexts we have
+the required realizations with
+\[
+ v_a^{\omega+1}\equiv_\V u_b^{\omega+1}
+ \equiv_\V (u'_b)^{\omega+1}\equiv_\V z_a^{\omega+1}.
+\]
+
+If $j>1$, take $s',\varphi$ witnessing $q_b\preceq s'$ with
+$P_E(s')\ne\varnothing$. Apply induction to $\varphi\circ\psi_a$
+at any word of $P_E(s')$. Its projection is
+$s'\circ\varphi\circ\psi_a=q_b\circ\psi_a$. By
+Lemma~\ref{lem:branchmap} we obtain the required realizations with
+$z_a\le_{j-1}v_a$. All these applications of induction are justified
+by Lemma~\ref{lem:mapdecrease}.
+
+\runin{The product}
+Order the affected children. For the factor corresponding to $a$,
+restrict the realization at $v_a$ to both copies for $a$, the right
+copies for earlier children and the left copies for later children.
+Keep the root and all unaffected branches. The restricted projection
+is idempotent since $p$ is idempotent. Apply Lemma~\ref{lem:branch}
+to this restriction and the middle realization on $U_a$. It applies
+without a multiplicity bound and gives a realization on $U$ at
+$v_a^\omega$.
+
+For example, with three affected children the successive projections
+on these branches have the following form. Each entry is pulled back
+along the restriction of $f$ to the branch in that column.
+\[
+\begin{array}{c|ccc}
+ & a_1 & a_2 & a_3\\ \hline
+ \text{initial restriction} &e&e&e\\
+ \text{factor for }a_1 &eme'&e&e\\
+ \text{factor for }a_2 &e'&eme'&e\\
+ \text{factor for }a_3 &e'&e'&eme'
+\end{array}
+\]
+Multiply pointwise in this order. On each affected branch the product
+is $e^r(eme')(e')^\ell=eme'$ with $r\ge1$ and $\ell\ge0$.
+All other values are unchanged by idempotence. This gives exactly
+$g\circ f$, even if several children have the same image. The roots
+$v,v_a$ have the same idempotent image. Each successive insertion
+of $v_a^\omega$ therefore preserves~\eqref{ctx} by
+Lemma~\ref{lem:insert}. Only the initial $v$ needs to satisfy it
+with $w$. If no child is affected we simply use that initial realization.
+
+\runin{Finishing the induction}
+For the unit and letters use diagonal realizations. For products
+multiply vertex by vertex, replacing one factor at a time in
+\eqref{ctx}. For a limit of words from $P_E(t)$ extract simultaneous
+limits on all vertices of $U$ before fixing the contexts $d,y$.
+As in Theorem~\ref{thm:roots}(ii), this gives the assertion on
+$\cl{P_E(t)}$ for a single realization and all contexts.
+
+If $P_E(s)$ is nonempty for a map $s$ on any target, apply the
+assertion to each of its ordinary traversal maps $f_n$. We obtain
+a realization with projection $s\circ f_n$ for every $n$. Thus
+$s$ is a projected realization by Lemma~\ref{lem:traversals}.
+For $t\preceq s$ pull back along the witnessing tree map.
+\end{proof}

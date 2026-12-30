@@ -1,0 +1,71 @@
+\section{The decision for ordinary trees}\label{sec:ordinary}
+
+\begin{theorem}\label{thm:ordinary}
+Under the hypotheses of Theorem~\ref{thm:sep}, we can compute all
+projected realizations of a given ordinary comparison tree under
+a given morphism into a finite monoid, uniformly in $k\ge1$.
+\end{theorem}
+
+\begin{procedure}[Decision for an ordinary tree]\label{proc:ordinary}
+Given a reduced map $t\in K_T$ on an ordinary target $T$, with
+$\mu$ satisfying~\eqref{eq:powers}, decide whether $t$ is a projected
+realization. Call Procedure~\ref{proc:root} for the automaton of
+$L(t)$. Accept if its final state is reachable from its initial
+state, and reject otherwise.
+\end{procedure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ordinary}]
+Normalization and reduction preserve ordinary trees. If $t$ is a
+projected realization, Corollary~\ref{cor:complete} gives generation
+at the root of a realization. By Theorem~\ref{thm:roots}(i),
+$\cl{L(t)}$ and hence $L(t)$ are nonempty. Conversely, any word in
+$L(t)$ gives a realization with projection $t$ by
+Theorem~\ref{thm:roots}(ii). Thus Procedure~\ref{proc:projections}
+with Procedure~\ref{proc:ordinary} in step~3 gives all projected realizations on the original vertices
+under the input morphism.
+\end{proof}
+
+\begin{example}\label{ex:parity}
+A word of $L(t)$ need not itself be a possible root. Over $A=\{a\}$
+take the trivial base and let $\mu$ be length modulo two, written
+additively. On one ordinary $2$-edge consider the map $t=(0,1)$.
+The algorithm can duplicate the child, use $p=(0,0,0)$ and take
+the middle value $1$. The comparison $q$ joins the premise to this
+middle by a $1$-edge. It has a realization with $a$ at the reset
+root and $aa$ at every vertex of the premise, since $a\le_1 aa$.
+
+This alone does not give $L(q)\ne\varnothing$ by completeness,
+since the two identically labelled children make $q$ unreduced.
+To see that $L(q)$ is nonempty, put $h=(aa)^\omega$. The entire diagonal premise is
+generated at $h$. By Lemma~\ref{lem:lift} applied to $a\le_1 aa$,
+\[
+ h\le_2(aa)^{\omega-1}a h .
+\]
+The word on the right has odd image. Thus $h$ is a possible root
+for $t$ and the singleton middle is generated above $h$.
+By Lemma~\ref{lem:join} the reset middle with the premise joined to
+it is generated at the odd word $(aa)^{\omega-1}a h$. Thus
+Theorem~\ref{thm:roots}(i) gives $L(q)\ne\varnothing$. Since
+$\eps\in L(p)$ by the empty path, the merge transition gives
+$\eps\in L(t)$. Yet $\eps\le_2 y$ implies $\eps\equiv_1 y$,
+so $y\notin\cl{A^*aA^*}$. Hence $y=\eps$, with even image.
+\end{example}
+
+\begin{corollary}\label{cor:half}
+Under the hypotheses of Theorem~\ref{thm:sep}, separation for $\W_k$
+is decidable, uniformly in $k\ge1$.
+\end{corollary}
+\begin{proof}
+Given regular languages $L,L'$ take a common recognizing morphism
+$\mu_0$ with accepting sets $P,Q$, respectively. Apply
+Theorem~\ref{thm:ordinary} to one ordinary $k$-edge. The result is
+the set of pairs $(\mu_0(u),\mu_0(v))$ with $u\le_k v$.
+By Lemma~\ref{lem:pairs} there is no separator precisely when
+this set meets $P\times Q$.
+\end{proof}
+
+The same algorithm handles several ordinary edges out of a common
+root, hence also covering at the half-level. To deal with the Boolean
+closure we need agreement on $\W_k$. Asking for the two opposite
+comparisons separately could use different words with the same images.
+We now turn to trees that impose both comparisons on the same words.

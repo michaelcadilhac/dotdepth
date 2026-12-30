@@ -1,0 +1,137 @@
+\section{Quantifier blocks and polynomial closure}\label{app:background}
+
+\subsection{Quantifier blocks and the empty word}\label{app:prefix}
+
+We compare the inductive syntax of Section~\ref{sec:syntax} with
+prefix form, first on nonempty words. For $\Sigma_i[<]$ allow $i$
+alternating blocks starting existentially. Any of them may be empty.
+
+Proceed by induction on $i$, starting with quantifier-free formulas
+at $i=0$. At level $i\ge1$ a formula of the preceding level fits in
+the first $i-1$ blocks, and its negation fits in the last $i-1$ by
+dualizing the quantifiers. This takes care of Boolean combinations
+once we can combine two prefixes across a conjunction or disjunction.
+Rename bound variables so that none occurs in the other operand.
+Bring out the quantifiers of both first blocks, then those of both
+second blocks, and so on. Each quantifier moves past a formula in
+which its variable does not occur. Nonemptiness justifies these moves,
+for instance
+\[
+ ((\exists x)\varphi)\lor\psi
+ \quad\longleftrightarrow\quad
+ (\exists x)(\varphi\lor\psi)
+ \qquad(x\text{ absent from }\psi).
+\]
+A further existential quantifier joins the first block. Conversely,
+after the initial existential block, the suffix is the negation of
+a formula of the preceding level, by duality and induction. For $i=1$
+the suffix is already quantifier-free. We can now add the initial
+existential block using the inductive syntax.
+
+On the empty word the displayed equivalence can fail. At $i=1$ a
+sentence of the inductive fragment true on $\eps$ is true on every
+word. Indeed all outermost existential subformulas are false on $\eps$,
+and the remaining closed quantifier-free parts are constants. The
+sentence combines these parts by conjunction and disjunction. Likewise,
+over the trivial base a marked product containing $\eps$ has no mark
+and equals $A^*$. Thus the only member of $\W_1$ containing $\eps$
+is $A^*$.
+
+For $i\ge2$ we can decide membership of $\eps$ independently of
+the nonempty words. The two sentences
+\[
+ (\exists x)(x=x),\qquad (\forall x)(x\ne x)
+\]
+define $A^+=A^*\setminus\{\eps\}$ and $\{\eps\}$, respectively,
+and both are Boolean combinations of existential sentences. Both
+languages already belong to $\Bool(\W_1)$ over the trivial base,
+since $A^+=\bigcup_{a\in A}A^*aA^*$. Insisting on a nonempty
+existential block at the start of every nonconstant sentence would
+exclude the second language.
+
+\subsubsection{Place's convention}\label{app:place}
+For Corollary~\ref{cor:place} we need the convention of
+Place~\cite[Section~II]{place15}. The prefix can have $i$ blocks
+starting existentially, or fewer blocks starting either way. A
+sentence with such a prefix, even when given before conversion to
+prefix form, belongs to our inductive fragment on \emph{all} words.
+To see this, push negations down to atoms. Along each branch of
+the formula the quantifiers occur in the same order as in the
+prefix, since bringing out quantifiers across the other operand
+preserves their order on that branch.
+
+In fact, suppose the quantifiers on each branch fit in $i$ alternating
+blocks starting existentially. Use induction on the formula, with
+zero blocks allowing only quantifier-free formulas. Conjunction
+and disjunction preserve this bound, and after an existential
+quantifier its scope still has the same bound. A universal quantifier
+must skip the first block. Negating the universal subformula and
+pushing negations inward gives a formula fitting in $i-1$ blocks
+starting existentially. It belongs to the preceding fragment by
+induction on the block bound, so its negation is allowed. This
+argument does not move quantifiers across connectives.
+
+Conversely, every language of $\W_i$ over the trivial base is a
+finite union of finite intersections of Place's sentence languages.
+Use the logical correspondence in Section~\ref{sec:applications}.
+Convert a defining sentence to prefix form on nonempty words and
+intersect its language with $A^+$. If needed for $i\ge2$, add
+$\{\eps\}$ by union, using the shorter universal prefix above.
+At $i=1$ we have already dealt with sentences true on $\eps$.
+Equality is definable by order. With a bound variable $x$ we may
+write truth constants as $x=x$ and $x\ne x$. Constant languages
+themselves are obtained by empty union or intersection. We use
+no assertion about preservation of quantifier rank in this conversion.
+
+\subsection{Polynomial closure}\label{app:pol}
+
+\begin{proof}[Proof of Lemma~\ref{lem:pol}]
+Let $\LL$ be a quotienting lattice of regular languages. A left
+quotient of a marked product by a letter $a$ is obtained by replacing
+the first factor $L_0$ by $a^{-1}L_0$, and adding a second possibility
+if $n\ge1$, $\eps\in L_0$ and $a_1=a$. In this case $a$ can be the first mark
+and we also include $L_1 a_2\cdots a_n L_n$. The same argument works
+on the right. Quotients by words and finite unions follow at once.
+
+To intersect two marked products, consider a word with a factorization
+for each of them. Order all the marks, allowing two marks to coincide
+if they carry the same letter. Each original factor is now a product
+of gaps between consecutive marks, including possibly the initial
+and final gaps, and the intervening letters. Choose a common recognizing
+morphism $\mu$ for all the factor languages. There are only finitely
+many orders of the marks and tuples of $\mu$-values of the gaps.
+Retain those occurring in words with both factorizations.
+
+For each such choice and each gap, take a word $v$ of the chosen
+value. Require a word $v'$ in that gap to satisfy
+\[
+ xvy\in H\ \Longrightarrow\ xv'y\in H
+ \qquad\text{for all factor languages $H$ and all $x,y\in A^*$}.
+\]
+This is an intersection of two-sided quotients of the $H$. Only
+finitely many are distinct, as the quotient depends only on $H$,
+$\mu(x)$ and $\mu(y)$. The requirement thus defines a language in
+$\LL$. Every word with image $\mu(v)$ satisfies it. Conversely,
+replacing the gaps of a witness one at a time by words satisfying
+these requirements preserves both factorizations. At each replacement
+the other gaps and letters in a factor supply the contexts $x,y$.
+The resulting finite union of marked products is exactly the intersection.
+This proves preservation.
+
+Marked concatenation of two polynomials is again a polynomial by
+distribution. For ordinary concatenation use
+\[
+ XY=\bigcup_{a\in A}Xa(a^{-1}Y)
+ \quad\text{with $X$ added if $\eps\in Y$}.
+\]
+This proves the closure properties for $\W_i$ by induction, since
+Boolean closure also preserves quotients.
+
+For the last identity let $\mathcal B$ be the preceding Boolean
+level, so $\W_i=\Pol(\mathcal B)$. Since $\mathcal B$ is Boolean
+and contained in $\W_i$, it is also contained in $\co\W_i$.
+Thus $\Pol(\co\W_i)$ contains $\W_i$ and $\co\W_i$. It is a lattice
+closed under marked concatenation, so it contains $\Bool(\W_i)$
+and hence $\W_{i+1}$. Conversely, $\co\W_i\subseteq\Bool(\W_i)$
+gives $\Pol(\co\W_i)\subseteq\W_{i+1}$.
+\end{proof}

@@ -1,0 +1,229 @@
+\section{Admissibility of attachment}\label{sec:attach}
+
+We prove Theorem~\ref{thm:attach}. Fix a tree $S$ rooted at level
+$i\ge1$ and write $C=C_S=|K_S|2^{|K_S|}$. Let $U$ have a singleton
+root block at which $S$ can be attached but is absent. For
+$1\le n\le C$, we can \emph{attach $n$ copies to $U$ at $u$} if
+\begin{equation}\label{eq:simultaneous}
+ D_{U+nS}(u)=D_U(u)\times D_S(\uparrow_i u)^n .
+\end{equation}
+The power on the right denotes lists of length $n$, with repetitions.
+The inclusion from left to right is detachment. The other one asks for
+generation of a prescribed list of $n$ maps on $S$ together with a
+prescribed map on $U$, all at the same $u$.
+
+The reason for working with lists is that a merge needs two flanks.
+If we split each requested value into three factors, we want to attach
+the two outer factors of every entry simultaneously, then use the
+middle factors in merges. This can double the length of the list.
+We first isolate a finite calculation that will bound the number of
+doublings.
+
+\subsection{Two ingredients}
+
+For subsets of a monoid $M$, call $Z$ a \emph{setwise factor} of $F$
+if $F=XZY$ for some $X,Y\subseteq M$. By Lemma~\ref{lem:split}, if
+$p$ is a factor of $u$, then $D_S(\uparrow_i p)$ is a setwise factor
+of $D_S(\uparrow_i u)$. We need to know when we can obtain a
+\emph{strictly larger} factor.
+
+\begin{lemma}[Growth under insertion]\label{lem:growth}
+Let $P,F,B,Q\subseteq M$. If $PFQ\subseteq PFBFQ$ and
+$FBF\nsubseteq F$, each setwise factor of $F$ is properly contained
+in a setwise factor of $PFBFQ$.
+\end{lemma}
+\begin{proof}
+Write $F=XZY$. The first hypothesis allows us to take the union
+with $PFQ$ without changing the product. Thus
+\[
+ PFBFQ=P(F\cup FBF)Q=PX(Z\cup ZYBXZ)YQ .
+\]
+If $ZYBXZ\subseteq Z$, multiplication by $X$ and $Y$ would give
+$FBF\subseteq F$. So the middle set strictly contains $Z$.
+\end{proof}
+
+The second ingredient concerns the prescribed map on $U$. To apply
+Corollary~\ref{cor:repeated}, we need to know which pairs generate the
+graph of $D_U$ by products and limits.
+
+\begin{lemma}[Generators of the graph]\label{lem:generators}
+For a tree $U$ with singleton root block, take in $\profwords\times K_U$
+the set $G$ of the unit, diagonal letters and outputs $(h,g)$ of
+merges into $U$ in Definition~\ref{def:generation}. Then $G$ is
+closed and
+\[
+ \cl{G^*}=\{(v,s): s\in D_U(v)\}.
+\]
+\end{lemma}
+\begin{proof}
+In a convergent sequence of outputs of merges into $U$, fix on a
+subsequence the subtree being merged, all positions and orders, and
+the finite maps of the premise and middle. This is possible since $U$
+is fixed. The two generation conditions pass to the limit by
+Lemma~\ref{lem:sound} and idempotence of the word is preserved.
+Adding the finitely many unit and letter pairs preserves closedness.
+
+The graph contains $\cl{G^*}$ by the rules. For the reverse inclusion
+replace the graph on $U$ by $\cl{G^*}$ and leave the family unchanged
+on all other trees. The resulting family is closed under products and
+limits wherever required. A merge into $U$ already gives an element
+of $G$, and assembly cannot conclude on $U$. Thus the family is still
+closed under all rules, giving equality by leastness.
+\end{proof}
+
+\subsection{Where can attachment fail?}
+
+\begin{lemma}[Failure of attachment]\label{lem:failure}
+Suppose $2n\le C$ and attachment of $n$ copies to $U$ fails at $u$.
+There is a factor $p$ of $u$ at which one of the following holds.
+\begin{enumerate}[(i)]
+\item Attachment of $n$ copies fails after duplicating a subtree at
+the root of $U$ within its multiplicity bound.
+\item Attachment of $2n$ copies to $U$ fails and every setwise factor
+of $D_S(\uparrow_i p)$ is properly contained in a setwise factor of
+$D_S(\uparrow_i u)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $(v,s)\in\profwords\times K_U$ put
+\[
+ R(v,s)=D_S(\uparrow_i v)^n,\qquad
+ Q(v,s)=\{b\in K_S^n:(s,b)\in D_{U+nS}(v)\}.
+\]
+Here $R$ lists the requests and $Q$ the lists we can attach together
+with $s$. If $s\notin D_U(v)$ then $Q(v,s)$ is empty by detachment.
+The graphs of both maps are closed by Lemma~\ref{lem:sound}. Splitting
+the $n$ entries independently and using products gives
+\[
+ R(xy)=R(x)R(y),\qquad Q(x)Q(y)\subseteq Q(xy).
+\]
+Choose $t\in D_U(u)$ for which some request fails, so that
+$x=(u,t)\in\cl{G^*}$ by Lemma~\ref{lem:generators} and
+$R(x)\nsubseteq Q(x)$.
+
+\runin{Failure at a generator}
+Suppose there is a factor $(v,s)\in G$ of $x$ and
+$b\in R(v,s)\setminus Q(v,s)$. In particular $v$ is a factor of $u$.
+We first exclude the unit and diagonal letters.
+
+At the unit start with the unit on $U+2nS$. Pair the $2n$ copies
+and merge each pair in turn around the corresponding entry of $b$.
+The common word is $\eps$ and the maps on the two flanks are units,
+so each merge gives exactly the required entry. We can continue
+after each merge by Lemma~\ref{lem:merge}, even if the last output
+was not idempotent. Thus every list at the unit is possible. For a
+letter $c$ split each entry at $\eps c\eps$ by Lemma~\ref{lem:split}.
+We can attach the lists of left and right factors at the unit and
+multiply the two resulting maps around $\diag_{U+nS}(c)$. This gives
+the required list at the letter.
+
+Hence $(v,s)$ is the output of a merge into $U=T+J$ for some tree
+$J$. The premise on $T+2J$ is within the bounds and $J\ne S$ since
+$S$ is absent. If $n$ copies could be attached to $T+2J$ at $v$, we
+could attach $b$ with this premise and repeat the merge on $J$.
+Lemma~\ref{lem:merge} permits the added entries to be arbitrary and
+leaves them unchanged. This would give $b\in Q(v,s)$. We have obtained
+case (i) with $p=v$.
+
+\runin{Failure at a limit}
+We may now suppose $R(g)\subseteq Q(g)$ for every $g\in G$ that is a
+factor of $x$. Apply Corollary~\ref{cor:repeated} with $N=K_U$ and
+$K=K_S^n$. After discarding initial terms, the two finite components
+are equal to one fixed $s$, with $s^2=s$. We obtain
+\[
+ (p_j,s),(z_j,s)\to(h,s)=(h,s)^2,\qquad
+ u=\ell_jp_jz_jp_jr_j,
+\]
+where $(p_j,s)\in\cl{G^*}$ and
+\[
+ R(p_jz_jp_j,s)\nsubseteq R(p_j,s)\cup Q(h,s).
+\]
+Thus $s\in D_U(p_j)$. Also $\ell_jp_jr_j\to u$. Indeed in each
+fixed coordinate $p_jz_jp_j$ and $p_j$ eventually have the same
+idempotent value. This suffices even though the two contexts vary
+with $j$.
+
+By the eventual inclusions for closed graphs with finite values
+from Section~\ref{sec:failure-inclusion}, we can fix one sufficiently
+large $j$ so that, omitting indices,
+\begin{align}
+ D_S(\uparrow_i(\ell pr))&\subseteq D_S(\uparrow_i u),\label{eq:outer}\\
+ D_S(\uparrow_i z)&\subseteq D_S(\uparrow_i h),\label{eq:middle}\\
+ D_{U+2nS}(p)&\subseteq D_{U+2nS}(h).\label{eq:flanks}
+\end{align}
+Take a single list
+\[
+ b\in R(pzp,s)\setminus\bigl(R(p,s)\cup Q(h,s)\bigr).
+\]
+Its two exclusions give the two assertions of case (ii).
+
+First, split each $b_a$ as $l_a m_a r_a$ at $p,z,p$ by
+Lemma~\ref{lem:split}. Thus $l_a,r_a$ are generated above $p$ and
+$m_a$ above $z$. If $2n$ copies could be attached to $U$ at $p$,
+we could generate
+\[
+ (s,l_1,r_1,\ldots,l_n,r_n)\in D_{U+2nS}(p).
+\]
+By~\eqref{eq:flanks} the same map is generated at $h$, and
+by~\eqref{eq:middle} all $m_a$ are generated above $h$. We now have
+one idempotent word for all the merges. Merge each pair of flanks
+around $m_a$ by Lemma~\ref{lem:merge}. This gives $(s,b)$ at $h$,
+contrary to $b\notin Q(h,s)$.
+
+Second, put
+\[
+ P=D_S(\uparrow_i\ell),\quad F=D_S(\uparrow_i p),\quad
+ B=D_S(\uparrow_i z),\quad Q'=D_S(\uparrow_i r).
+\]
+By splitting, $PFQ'=D_S(\uparrow_i(\ell pr))$ and
+$PFBFQ'=D_S(\uparrow_i u)$, so~\eqref{eq:outer} gives the first
+hypothesis of Lemma~\ref{lem:growth}. Since $b\notin R(p,s)$,
+some entry of $b$ lies outside $F$ although it belongs to $FBF$.
+This gives the second hypothesis and proves the strict inclusions
+of case (ii).
+\end{proof}
+
+\subsection{Bounding the number of copies}
+
+In case (ii) of Lemma~\ref{lem:failure}, doubling $n$ costs one
+power of two, but the size of each setwise factor at $p$ is at least
+one smaller than the size of a setwise factor at $u$. This accounts
+for the exponent in the following assertion.
+
+\begin{lemma}[Simultaneous attachment]\label{lem:simultaneous}
+We can attach $n\ge1$ copies to $U$ at $u$ if
+\[
+ n\,2^{|Z|}\le C\qquad
+ \text{for every setwise factor $Z$ of $D_S(\uparrow_i u)$}.
+\]
+In particular we can do so for every $n\le |K_S|$.
+\end{lemma}
+\begin{proof}
+Suppose a counterexample exists. Fix the set of distinct trees
+attached at the root of $U+nS$ by ordinary edges, including $S$,
+and allow the multiplicities to vary. Among counterexamples with
+this set choose $(U,u,n)$ maximizing the number of children at
+that root. The multiplicity bounds make the maximum finite.
+
+The nonempty set $D_S(\uparrow_i u)$ is a setwise factor of itself,
+so $2n\le C$. Apply Lemma~\ref{lem:failure}. In case (i), since
+$p$ is a factor of $u$, splitting shows that every setwise factor
+at $p$ is also one at $u$. The same bound on $n$ applies and
+duplication has added a child. In case (ii), for every setwise factor
+$Z$ at $p$ there is one $Z'$ at $u$ with $|Z|+1\le |Z'|$. Thus
+\[
+ (2n)2^{|Z|}\le n2^{|Z'|}\le C .
+\]
+This again gives a counterexample with more children and the same
+set of distinct trees. Both cases contradict maximality. For the
+last assertion use $|Z|\le |K_S|$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:attach}]
+Write $T=U+rS$ where $S$ is absent at the root of $U$ and
+$r<|K_S|$. Detach all $r$ copies from $t\in D_T(u)$ by
+Lemma~\ref{lem:detach}. Their restrictions and the new map $m$ are
+generated above $u$. Attach these $r+1\le |K_S|$ maps together with
+the restriction to $U$ by Lemma~\ref{lem:simultaneous}. Restoring
+the order gives $(t,m)\in D_{T+S}(u)$.
+\end{proof}

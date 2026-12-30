@@ -1,0 +1,579 @@
+\section{Regular languages for the root}\label{sec:roots}
+
+For a reduced map $t$ on a normalized tree $T$ we now know exactly
+which profinite words can occur at the root of a realization with
+projection $t$. They are the $u$ such that $t\in D_T(u)$, by
+Lemma~\ref{lem:sound} and Corollary~\ref{cor:complete}. How can we
+decide whether there is such a word? The generating rules still
+quantify over profinite words and require the same word to witness
+several comparisons.
+
+We first give a reduction common to both algorithms. Then, for
+ordinary trees, we construct a regular language whose nonemptiness
+answers the question. For the rest of the paper assume the hypotheses
+of Theorem~\ref{thm:sep}. Thus $A,\V$ are fixed, the idempotent index
+is finite and we have a procedure for separation by $\V$ or by
+$\W_1$. We use the same procedure throughout.
+
+\subsection{Augmentation before reduction}\label{sec:reduction}
+
+For a merge we shall allow any word of a regular language computed
+for the premise. For each such word we shall prove the existence of
+a realization of the premise, while the comparison with the middle
+may give another with a more suitable root.
+
+To use both we shall append the idempotent power of one root to
+the other, the roots having the same idempotent image. Lifting at
+a $1$-edge asks for agreement of $(\omega+1)$-powers on $\V$.
+To preserve this agreement we shall need a morphism $\mu$ satisfying
+\begin{equation*}\tag{*}\label{eq:powers}
+ \mu(u)=\mu(v)\quad\Longrightarrow\quad
+ u^\omega\equiv_\V v^\omega
+ \qquad(u,v\in\profwords).
+\end{equation*}
+Here the exponent on the right is $\omega$. It is this exponent
+that allows us to use the hypothesis on idempotents.
+
+\begin{lemma}[Augmentation]\label{lem:augmentation}
+For the fixed base there is a morphism $\eta\colon A^*\to N$
+into a finite monoid satisfying~\eqref{eq:powers}. For varying bases
+we can compute one given $\V$-separation and the exact number of
+$\equiv_\V$-classes of idempotent profinite words.
+\end{lemma}
+\begin{proof}
+For each pair of distinct classes among the idempotents choose a
+language in $\V$ whose closure distinguishes them. There are finitely
+many chosen languages. Taking the product of recognizing morphisms
+gives a morphism $\eta$ as required, since equal images give equal
+images of the idempotent powers. If there is just one class, use
+the trivial morphism.
+
+To make the search effective when the base varies, we need such a
+morphism onto a finite monoid for which the preimage of each element
+belongs to $\V$.
+For a chosen language $H$, use its \emph{syntactic morphism}, which
+identifies two words $v,v'$ if
+\[
+ xvy\in H\quad\Longleftrightarrow\quad xv'y\in H
+ \qquad(x,y\in A^*).
+\]
+This equivalence respects multiplication and has finite index since
+any morphism recognizing $H$ identifies only equivalent words.
+Each class is a finite Boolean combination of two-sided quotients of
+$H$. Indeed, each quotient depends only on the images of $x$ and
+$y$ under a finite morphism recognizing $H$, so there are only
+finitely many distinct ones.
+Thus the product of the syntactic morphisms, taken onto its image,
+has all these preimages in $\V$ and satisfies~\eqref{eq:powers}.
+
+For any onto morphism with this preimage property, agreement on $\V$
+implies equality of images. Its restriction to the idempotents therefore
+induces a map from their $\equiv_\V$-classes onto the idempotents of
+the finite monoid. Indeed, for a finite idempotent take a word
+preimage and raise it to the $\omega$-power. For the distinguishing
+product above this map is injective by~\eqref{eq:powers}.
+
+Now enumerate finite multiplication tables and letter images giving
+onto morphisms with exactly the specified number of idempotents.
+Check the preimage of each element for membership in $\V$ by testing
+separation from its complement. Stop as soon as all the preimages
+belong to $\V$. The distinguishing product proves termination. For any morphism found,
+the surjection just proved is a bijection by the count, which implies
+\eqref{eq:powers} by taking powers of profinite words with equal images.
+\end{proof}
+
+For a fixed base we fix the table and letter images of $\eta$ once,
+independently of $k$. This choice uses only existence in
+Lemma~\ref{lem:augmentation}. If the base varies and such an $\eta$
+is supplied, either separation procedure suffices.
+
+\begin{algorithm}[Computing all projected realizations]\label{alg:projections}
+Fix $A,\V$ as in Theorem~\ref{thm:trees}, a separation procedure for
+$\V$ or $\W_1$ and an augmenting morphism $\eta$ satisfying
+\eqref{eq:powers}. Given a comparison tree $T_0$ and a morphism
+$\mu_0\colon A^*\to M_0$ into a finite monoid, compute all projected
+realizations of $T_0$ under $\mu_0$. The morphism need not be onto.
+\begin{enumerate}
+\item Form $\mu=(\mu_0,\eta)$ onto its image $M$, computed by closing
+the unit and the letter images under products until no new element
+appears. Write $\pi\colon M\to M_0$ for first projection. The second
+coordinate gives~\eqref{eq:powers}.
+\item Normalize $T_0$ once with root level zero. Enumerate all full
+maps from the resulting vertices to $M$.
+\item For each full map separately, perform the reduction of
+Lemma~\ref{lem:reduce}. Test whether the reduced restriction $t$
+on the remaining tree $T$ is a projected realization under $\mu$.
+Use Algorithm~\ref{alg:ordinary} for ordinary trees and
+Algorithm~\ref{alg:general} in general. On success retain the
+\emph{full map before deletion}.
+\item Restrict every retained map to $V(T_0)$ and apply $\pi$ at
+each vertex. Return the set of these maps.
+\end{enumerate}
+\end{algorithm}
+
+Normalization and reduction preserve the existence of a realization
+as proved in Lemmas~\ref{lem:normal} and~\ref{lem:reduce}. For each
+realization $\xi$ on the normalized tree,
+\[
+ \mu\circ\xi=(\mu_0\circ\xi,\eta\circ\xi).
+\]
+One and the same realization gives both coordinates. Conversely, a
+realization on $T_0$ extends, and the full map obtained by applying
+$\mu$ to such an extension occurs in the enumeration. Thus the
+procedure returns exactly the requested set as soon as we can perform
+the test in step~3.
+
+For example, on a unary alphabet let $\mu_0$ map a word to its
+length modulo two and let $\eta$ distinguish $\eps$ from nonempty
+words.
+Two sibling leaves can have the same first coordinate, as for
+$\eps,aa$, but different second coordinates. They must remain
+distinct in this reduction, since copying either one would give
+the wrong value at the other.
+
+\runin{Convention for the algorithms}
+From now on $\mu\colon A^*\to M$ may be any finite morphism
+satisfying~\eqref{eq:powers}. In particular, on the product all
+equalities use both coordinates. In every $K_S=M^{V(S)}$ and in
+both multiplicity bounds we use this $M$. A \emph{target} is a
+normalized tree rooted at level zero with multiplicities at most
+$C_S$ for each $S$. Its root block is a singleton. The input in
+step~3 of Algorithm~\ref{alg:projections} is reduced, but a premise
+used in deciding it need not be.
+
+\subsection{What the root language must provide}
+
+Suppose we knew that a merge with premise $p$ could be used, without
+knowing the idempotent word $h$ at which the premise and middle are
+compatible. We would like to use all the words in the language
+computed for $p$. These words need not be suitable for the merge.
+We therefore ask that from each word we can recover a realization,
+allowing a change of root that preserves the comparison needed for
+a later application of lifting. The contexts $d,y$ below make this
+property stable under products.
+
+\begin{theorem}[Root languages]\label{thm:roots}
+For every ordinary target $T$ and every $t\in K_T$ we can compute a
+regular language $L(t)\subseteq A^*$ with the following properties.
+\begin{enumerate}[(i)]
+\item If $t\in D_T(u)$ then $u\in\cl{L(t)}$.
+\item For every $w\in\cl{L(t)}$ there is a realization of $T$ with
+projection $t$ and root $x$ such that
+\begin{equation}\label{ctx}
+ (dxy)^{\omega+1}\equiv_\V(dwy)^{\omega+1}
+ \qquad\text{for all }d,y\in\profwords .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Thus for a reduced map $t$ we need only test $L(t)$ for nonemptiness.
+The root $x$ in (ii) may differ from $w$. We give the computation
+next and prove termination in Section~\ref{sec:decrease}, (i) in
+Section~\ref{sec:persistence} and (ii) in Section~\ref{sec:recovery}.
+
+\subsection{The two recursive calls}\label{sec:update}
+
+By Lemma~\ref{lem:generators}, the graph of $D_T$ is generated by
+the unit, diagonal letters and merge outputs using products and limits.
+We will use a finite automaton to take products. The same construction
+will serve later for trees with bidirected edges.
+
+\begin{lemma}[Products of generators]\label{lem:products}
+Let $T$ be any target. Given a finite list $\mathcal H$ of pairs
+$(H,g)$, with $H$ a regular language given by an automaton and
+$g\in K_T$, and given $t\in K_T$, we can compute an automaton for
+\[
+ \left\{w\in A^*:(w,t)\in
+   \left(\bigcup_{(H,g)\in\mathcal H}H\times\{g\}\right)^*\right\}.
+\]
+Here the star takes all finite products in $A^*\times K_T$,
+including the unit $(\eps,1_{K_T})$. We call $H$ a \emph{generator
+language} of value $g$.
+\end{lemma}
+\begin{proof}
+Take states $K_T$ with initial state $1_{K_T}$ and final state $t$.
+For each $(H,g)\in\mathcal H$ and each $a\in K_T$, allow a transition
+from $a$ to $ag$ reading any word of $H$. Use a fresh copy of the
+automaton for $H$, with empty transitions from $a$ to its initial
+state and from its final states to $ag$.
+
+Split a path at its visits to $K_T$. Each piece reads a generator
+word and multiplies the current value on the right by the value of
+that generator. Conversely every product in the display gives such
+a path from $1_{K_T}$ to $t$. The empty path gives $(\eps,1_{K_T})$.
+Other paths may also read $\eps$, even with a different value.
+\end{proof}
+
+We shall use $\{c\}$ with value $\diag_T(c)$ for each letter $c$.
+It remains to find the generator languages for the merge outputs.
+
+\runin{Finite choices for a merge}
+For any target $T$ choose a distinguished subtree $S$ attached at
+its root by an ordinary $j$-edge. Duplicate it to obtain a premise
+tree $P$, provided the multiplicity bound still holds. Fix the root
+orders, the positions of the two flanks in $P$ and the matching of
+unchanged branches with $T$. Use the notation
+\[
+ p=(s,e,e')=p^2\in K_P,\qquad m\in K_S,\qquad g=(s,eme')\in K_T .
+\]
+There are finitely many choices. Generation by this merge would require
+$p\in D_P(h)$ with $h=h^2$ and $m\in D_S(z)$ with $h\le_j z$.
+What we need in order to recover a realization is weaker. If $v'$
+and $z$ are the roots of realizations with projections $p$ and $m$,
+respectively, we shall use
+\[
+ \begin{cases}
+ (v')^{\omega+1}\equiv_\V z^{\omega+1}&\text{if }j=1,\\
+ z\le_{j-1}v'&\text{if }j>1 .
+ \end{cases}
+\]
+For $j=1$ a negative answer to a separation question will imply
+the existence of witnesses by Lemma~\ref{lem:pairs}. For $j>1$ we can express it by an ordinary
+edge from the middle to the premise. To do this we have to respect
+the order of levels on paths.
+
+\begin{definition}[Joining the premise]\label{def:join}
+Let $1<j\le k$. Let $p\in K_P$ and $r\in K_R$ be maps on targets,
+with all root edges of $R$ at levels at least $j$. To \emph{join}
+$p$ to $r$, detach from a copy of $p$ the subtrees attached at its
+root at levels $\ell<j-1$. Raise the remaining root to level $j-1$
+and attach it to the root of $r$ by an ordinary $(j-1)$-edge.
+Attach the detached subtrees directly to the root of $r$, keeping
+among the copies of each $J$ one per distinct restriction of $p$.
+Fix computable orders and choices of survivors.
+\end{definition}
+
+The result is again a target. All the newly used levels at the root
+were vacant. There is a single $(j-1)$-child, and each moved $J$
+contributes at most $|K_J|$ copies. These are the smaller bounds
+needed to use attachment. The definition will also apply to trees
+with bidirected edges below the root.
+
+\runin{The comparison for an ordinary tree}
+For an ordinary $T$ reset the root level of the middle $m$ to zero,
+keeping all its children, even those of level $j$. If $j=1$, let
+$q$ be this labelled tree. If $j>1$, let $q$ be the result of joining
+$p$ to it. For example, at $j=3$ the $1$-branches of $p$ have to
+move, while its $2$-branches stay with its root. In the picture
+$J,K$ represent branches of the indicated levels, and the two copies
+of $S$ carry the flanks.
+\begin{center}
+\begin{tikzpicture}[tree,x=1.02cm,y=.61cm]
+\node (p) at (0,0) {$p_0$};
+\foreach \x/\id/\lbl/\idx in {-1.65/a/J/1,-.55/b/K/2,.55/c/e/3,1.65/d/e'/3}{
+ \node (\id) at (\x,-2) {$\lbl$};
+ \draw[->] (p)--node[level] {$\idx$} (\id);}
+\node[tag] at (0,1) {premise};
+\node at (2.9,-1.1) {$\longrightarrow$};
+\node (r) at (5.9,.65) {$m_0$};
+\node (j) at (4.15,-1) {$J$};
+\node (u) at (5.9,-1) {$p_0$};
+\node (d) at (8.1,-1) {$\cdots$};
+\draw[->] (r)--node[level] {$1$} (j);
+\draw[->] (r)--node[level] {$2$} (u);
+\draw[->] (r)--node[level] {$\ge3$} (d);
+\foreach \x/\id/\lbl/\idx in {4.8/l/K/2,5.9/o/e/3,7/t/e'/3}{
+ \node (\id) at (\x,-2.9) {$\lbl$};
+ \draw[->] (u)--node[level] {$\idx$} (\id);}
+\node[tag] at (5.9,1.65) {comparison};
+\end{tikzpicture}
+\end{center}
+Here $p_0,m_0$ are the two root values. The dots stand for the
+children of the middle, all retained at the reset root.
+
+\begin{definition}[Root languages]\label{def:root}
+For every ordinary target $T$ and every $t\in K_T$, even unreduced,
+let $L(t)$ be the language of Lemma~\ref{lem:products} with the
+following generators. Use the diagonal letters and consider all
+merge choices into $T$ as above. For each choice use $L(p)$ on
+the unchanged premise and $L(q)$ on the comparison to make the
+following test.
+\begin{itemize}
+\item If $j=1$, the test succeeds if $L(p)$ cannot be separated from
+$L(q)$ by the supplied class $\V$ or $\W_1$.
+\item If $j>1$, the test succeeds if $L(q)\ne\varnothing$.
+\end{itemize}
+On success include \emph{all} of $L(p)$ as a generator language of
+value $g=(s,eme')$.
+\end{definition}
+
+The test in Definition~\ref{def:root} depends only on the merge,
+whereas the transition may read
+any word of $L(p)$. In the proof of Theorem~\ref{thm:roots}(ii)
+this will require two realizations with projection $p$.
+
+\subsection{Why both calls terminate}\label{sec:decrease}
+
+The premise can be larger than $T$. But duplication increases the
+number of branches at level $j$ without increasing the largest size of
+such a branch. For the comparison, resetting the root of $S$ removes
+one $j$-edge on the way to every vertex of $S$. We order trees so
+that the first observation gives a decrease when paths do not change
+and the second can give a decrease even when the new branches at lower
+levels are large.
+
+\begin{definition}[Cost]\label{def:cost}
+Let $T$ be a normalized tree within the multiplicity bounds of
+Section~\ref{sec:generation}. For a vertex $a$ and $i$ strictly
+above its level, let $J_1,\ldots,J_r$ be the subtrees attached at
+$a$ by ordinary $i$-edges, counting copies with repetitions. Put
+\[
+ c_i(T,a)=\bigl(\max_{1\le l\le r}|J_l|,-r\bigr)
+\]
+if $r>0$, and $(0,0)$ otherwise.
+\end{definition}
+
+For an ordinary target, take a maximum over paths so that duplicating
+a path does not affect this maximum. On a path we shall sometimes
+replace one term by two smaller ones. To make this decrease the list
+of terms, sort it in nonincreasing order before comparing.
+
+More precisely, put $R_{k+1}(a)=0$ at each vertex. For decreasing
+$i$ strictly above the level of $a$, put
+\begin{equation}\label{eq:rank}
+ R_i(a)=\left(\max_{\gamma}\operatorname{sort}_{\downarrow}
+      [R_{i+1}(b):b\text{ on }\gamma],\ c_i(T,a)\right).
+\end{equation}
+Take all paths of $i$-edges starting at $a$, including the trivial
+path. Each list includes the term for $a$. Every later vertex has
+level $i$, so all the terms are defined. Use lexicographic order
+throughout, with a proper prefix smaller. The rank of $T$ is $R_1$
+at its root. For example, if $k=1$ the lists consist of zeros.
+The longest path determines the first component, and duplicating a
+branch at the root then decreases the cost.
+
+\begin{lemma}[Decrease]\label{lem:decrease}
+The ranks are well-ordered. Both the premise and the comparison of
+Section~\ref{sec:update} have strictly smaller rank than $T$.
+\end{lemma}
+\begin{proof}
+At fixed largest size only finitely many different trees are possible,
+and the multiplicity of each is bounded. Thus at fixed first component
+the negative count in a cost can take only finitely many values.
+This proves that costs are well-ordered.
+
+Finite nonincreasing lists over a well-order are well-ordered. Indeed,
+if there is an infinite strict descent of lists, take one with least
+possible initial head. The heads cannot increase and eventually
+stabilize. Their positive multiplicities then cannot increase and
+also stabilize. Removing this fixed initial block from the tail of
+the sequence gives an infinite descent with smaller initial head, a
+contradiction. Consequently~\eqref{eq:rank} gives well-ordered ranks
+by downward induction. In particular, deleting one term or replacing
+it by finitely many strictly smaller terms decreases the sorted list.
+All larger entries are unchanged and the multiplicity of the term
+has dropped.
+
+\runin{The premise}
+Compare the two roots at index $j$. In $P$ each new $j$-path copies
+an old path and every old list still occurs. The terms $R_{j+1}$
+are unchanged since all branches at higher levels remain intact.
+The maximum list is therefore unchanged. At the root, the largest
+size of a $j$-branch is unchanged while the count increases by one,
+so $c_j$ and hence $R_j$ decrease strictly.
+
+\runin{The comparison}
+Take any $j$-path from the reset root in the tree of $q$. Prepending
+the old root and the edge to $S$ gives a $j$-path in $T$.
+The $R_{j+1}$ terms on the retained vertices are unchanged, including
+at the reset root, since all branches above level $j$ are intact.
+The new list has lost the term of the old root. Thus even the largest
+new list is strictly smaller than an old list. This proves a strict
+decrease of $R_j$ at the reset root, independently of its cost.
+
+\runin{Lower levels}
+For $j=1$ we have already proved the required decrease for both
+calls. Assume $j>1$.
+For $P$ every path starting at the root at an index $i<j$ has the
+same branches as before. For $i=j-1$ just its root term $R_j$ has
+decreased. Its sorted list therefore decreases, and the same argument
+propagates the decrease down to $R_1$.
+
+For $q$ and $j>1$, there is an extra vertex to consider at index
+$j-1$, the copied root of $P$. Its $R_j$ is exactly that of the
+premise root, since only branches below level $j$ have moved.
+A nontrivial $(j-1)$-path starts with the joining edge. Remove the
+copied premise root and put back the old root of $T$ in place of the
+reset root. We obtain an old path, possibly trivial. In the new list
+the old root term has thus given way to \emph{two} smaller terms.
+On the trivial path it has given way to one. Either way $R_{j-1}$
+decreases. For $i<j-1$ every surviving $i$-path starting at the reset
+root comes from an old one with just its root term decreased. Removing
+repeated copies in the join can increase a cost, but the list takes
+precedence. This proves the decrease down to $R_1$ also for $q$.
+\end{proof}
+
+Every request uses only finitely many recursive calls. By induction
+on the rank, all of them terminate and the automaton computes a
+regular language. The algorithm need not compute the rank.
+
+\subsection{Persistence of generated roots}\label{sec:persistence}
+
+We prove Theorem~\ref{thm:roots}(i). At a merge in the generating
+rules we already have words $h\le_j z$ at the roots of the premise
+and middle. We need generation on the comparison itself to apply
+induction. The next observation applies also to the joins used later
+for arbitrary targets.
+
+\begin{lemma}[Generation after joining]\label{lem:join}
+In Definition~\ref{def:join}, if $p\in D_P(h)$ and $r\in D_R(z)$
+with $h\le_j z$, the result of joining $p$ to $r$ is generated at $z$.
+\end{lemma}
+\begin{proof}
+Detach the lower subtrees of $p$ at $h$ by Lemma~\ref{lem:detach}.
+The restriction is still generated at $h$ after raising its root to
+$j-1$, by the invariance following Lemma~\ref{lem:sound}. Since
+$z\equiv_{j-1}h$ we can attach this restriction at $z$. Also
+$z\equiv_\ell h$ for each moved level $\ell<j-1$. Thus every
+detached subtree generated above $h$ at its level is generated above
+$z$ there. The counts following Definition~\ref{def:join} allow
+all these attachments by Theorem~\ref{thm:attach}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:roots}(i)]
+Induct on the rank for all maps on ordinary targets. First consider
+a merge at $h=h^2$ giving $g$, with $p\in D_P(h)$ and
+$m\in D_S(z)$ for some $z\ge_j h$. Changing the middle root to
+level zero preserves generation at $z$, since the tree is ordinary.
+Thus the comparison $q$ is generated at $z$, using Lemma~\ref{lem:join}
+if $j>1$.
+
+By induction $h\in\cl{L(p)}$ and $z\in\cl{L(q)}$. If $j=1$ we
+have $h\le_1 z$ and consequently $h\equiv_\V z$. By
+Lemma~\ref{lem:pairs} these are witnesses of inseparability of
+$L(p)$ from $L(q)$ for either supplied procedure. If $j>1$, the
+second closure being nonempty gives $L(q)\ne\varnothing$. In
+both cases the test succeeds, hence $L(p)\subseteq L(g)$ and
+$h\in\cl{L(g)}$.
+
+Now suppose $t\in D_T(u)$. By Lemma~\ref{lem:generators}, $(u,t)$
+is a limit of products of the unit, diagonal letters and such merge
+outputs. The values of these products are eventually $t$. In the
+$n$-th product replace each word of a merge output by a word of its
+generator language $L(p)$ agreeing in the first $n$ coordinates.
+Leave units and letters unchanged. The concatenation belongs to
+$L(t)$ for all sufficiently large $n$ and still converges to $u$,
+since each of the first $n$ coordinates is preserved under the
+entire product, regardless of its length.
+\end{proof}
+
+\subsection{Recovering a realization}\label{sec:recovery}
+
+Recall the requirement~\eqref{ctx} in Theorem~\ref{thm:roots}(ii).
+If we recover a realization at $x$ from a word $w$, then
+$(dxy)^{\omega+1}$ and $(dwy)^{\omega+1}$ must agree on $\V$ for
+all contexts $d,y$. Empty contexts suffice for lifting at a $1$-edge.
+The other contexts let us use the same realization in a product.
+
+We start with a word $w$ read by a merge transition. The recursive call on $p$ will give us one
+realization at a root $v$ satisfying~\eqref{ctx} with $w$. The test
+for the merge will give us a second realization with the same
+projection $p$ at a root $v'$ suitably compared with the middle.
+First we make the merge using $v'$. Then we show how to multiply by
+its result without losing~\eqref{ctx} for $v$.
+\begin{lemma}[One branch]\label{lem:branch}
+Use the notation $P,S,T,p=(s,e,e')=p^2,m,g=(s,eme')$ of Section~\ref{sec:update} for ordinary trees, without any multiplicity bound. Let $\beta$ be a realization of $P$ at $v'$ with projection $p$ and $\gamma$ one of $S$ at $z$ with projection $m$. If
+\[
+ (v')^{\omega+1}\equiv_\V z^{\omega+1}\quad(j=1),\qquad z\le_{j-1}v'\quad(j>1),
+\]
+then $T$ has a realization at $(v')^\omega$ with projection $g$.
+\end{lemma}
+\begin{proof}
+Take all powers and products of realizations pointwise. Use
+$\beta^\omega$ at the root and on the unchanged subtrees. Writing $\beta_L,\beta_R$ for the restrictions to the two copies of $S$, use $\beta_L^{\omega-1}\gamma\beta_R^\omega$ on the merged branch. Products and limits preserve all internal comparisons. For the roots $y_L,y_R$ of these copies in $\beta$, Lemma~\ref{lem:lift} and the two premise edges give
+\[
+ (v')^\omega\le_j (v')^{\omega-1}z(v')^\omega\le_j y_L^{\omega-1}zy_R^\omega.
+\]
+For the projection, every positive power of $p$ equals $p$, and $n!-1$ is positive for all sufficiently large $n$. Thus we retain $s$ off the branch and get $eme'$ on it.
+\end{proof}
+
+
+The only use of the extra coordinate in $\mu$ is in the following
+calculation, where we apply~\eqref{eq:powers} to a product and to
+a cyclic shift of it.
+
+\begin{lemma}[Inserting an idempotent]\label{lem:insert}
+Let $x,h\in\profwords$ with $h^2=h$ and $\mu(xh)=\mu(x)$.
+Then $xh$ satisfies~\eqref{ctx} with $x$.
+\end{lemma}
+\begin{proof}
+Fix contexts $d,y$ and put $D=dx$. We have $\mu(Dh)=\mu(D)$.
+By~\eqref{eq:powers} applied first with $y$ on the right and then
+with $y$ on the left,
+\[
+ (Dhy)^\omega\equiv_\V(Dy)^\omega,\qquad
+ (yDh)^\omega\equiv_\V(yD)^\omega .
+\]
+The second equivalence allows us to absorb a final $h$, since
+\[
+ (yD)^\omega h\equiv_\V(yDh)^\omega h
+   =(yDh)^\omega\equiv_\V(yD)^\omega .
+\]
+The equality uses $h^2=h$. Using the first equivalence and then
+moving $D$ through the power gives
+\begin{align*}
+ (Dhy)^{\omega+1}
+ &\equiv_\V(Dy)^\omega Dhy
+ =D(yD)^\omega hy\\
+ &\equiv_\V D(yD)^\omega y=(Dy)^{\omega+1}.
+\end{align*}
+The equality moving $D$ holds at every finite exponent, hence at
+the limit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:roots}(ii)]
+We induct again on the rank of the ordinary target, for every map
+on it and every word in the closure of its language.
+
+\runin{A merge transition}
+Suppose $(w,g)$ comes from a successful test, so $w\in L(p)$.
+By induction we have a realization of $P$ with projection $p$ rooted
+at $v$ satisfying~\eqref{ctx} with $w$. We now obtain the second
+realization at $v'$ and a realization of $S$ with projection $m$
+at $z$ for Lemma~\ref{lem:branch}.
+
+If $j=1$, take $u\in\cl{L(p)}$ and $u'\in\cl{L(q)}$ witnessing
+inseparability by Lemma~\ref{lem:pairs}. Thus $u\equiv_\V u'$ for
+either procedure. In particular the first witness $u$ need not be
+the word $w$ read by the transition. Apply induction to $p$ at $u$
+and to $q$ at $u'$, obtaining roots $v'$ and $z$. Restore level $1$
+at the middle root. With empty contexts in~\eqref{ctx} we have
+\[
+ (v')^{\omega+1}\equiv_\V u^{\omega+1}
+ \equiv_\V (u')^{\omega+1}\equiv_\V z^{\omega+1}.
+\]
+
+If $j>1$, apply induction to any word in $L(q)$. In the resulting
+realization of the comparison, write $z$ for its root word and $v'$
+for the word at the copied premise root. The joining edge gives
+$z\le_{j-1}v'$, hence $z\equiv_\ell v'$ at every moved level
+$\ell<j-1$. We can move the lower subtrees back to $v'$, since
+each original edge $z\le_\ell y$ gives $v'\le_\ell y$. Copy the
+survivors to restore repetitions. Separating the two trees and
+restoring their root levels gives the desired realizations of the
+entire premise and the middle.
+
+Thus in both cases Lemma~\ref{lem:branch} gives a realization of $T$
+with projection $g$ rooted at $(v')^\omega$. In the realization at
+$v$ keep the left copy of $S$ and the unchanged branches. Multiply
+this restriction by the realization at $(v')^\omega$. The projection
+is $(s,e)g=g$ by idempotence of $p$. The roots $v,v'$ have the same
+idempotent image, namely the root value of $p$, so
+$\mu(v(v')^\omega)=\mu(v)$. Lemma~\ref{lem:insert} gives~\eqref{ctx}
+for $v(v')^\omega$ with $v$, hence with $w$.
+
+\runin{Products and limits}
+Use constant realizations for the unit and letters. For a path
+reading a word of $L(t)$ multiply the realizations of its transitions
+pointwise. The product of the root words satisfies~\eqref{ctx} with
+the concatenation of the transition words. Indeed replace one root
+word at a time, including the factors to its left and right in the
+two contexts.
+
+Finally take a sequence of words in $L(t)$ converging to $w$ and,
+for each, a realization just obtained. Take simultaneous limits
+at all vertices along one subsequence. All comparisons and the finite
+values persist. For each fixed $d,y$, continuity of products and
+powers gives~\eqref{ctx} in the limit. The subsequence was chosen
+before fixing $d,y$, so the same root works for all contexts.
+\end{proof}

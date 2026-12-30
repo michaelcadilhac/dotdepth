@@ -1,0 +1,385 @@
+\section{Preliminaries}\label{sec:prelim}
+
+We work over a finite alphabet $A$. Given two regular languages
+we want to decide whether some language in a given class contains
+the first and is disjoint from the second. We call such a language
+a \emph{separator}. To describe failure of separation we shall
+take limits of sequences of words for which membership in each
+regular language eventually stabilizes. We first recall how finite
+monoids recognize regular languages.
+
+\subsection{Recognition and polynomial closure}
+
+\runin{Monoids}
+A semigroup is a set with an associative product. A monoid has, in
+addition, an identity element, denoted by $1$. A morphism of monoids
+preserves products and the identity. We consider $A^*$ as a monoid
+under concatenation with identity $\eps$. A morphism $\mu\colon A^*\to M$
+into a finite monoid is given by the multiplication table of $M$ and
+the image of each letter. It \emph{recognizes} $L$ if $L=\mu^{-1}(P)$
+for some $P\subseteq M$.
+
+A deterministic automaton gives such a morphism by sending a word to
+the transformation it induces on the states. Multiply transformations
+in the order in which the words are read. Take for $P$ the transformations
+sending the initial state to a final state. Conversely a recognizing
+morphism gives an automaton with states $M$, initial state $1$, final
+states $P$ and transitions $s\xrightarrow{a}s\mu(a)$. Thus the languages
+recognized by finite monoids are exactly the regular languages. For
+finitely many such languages, taking the product of the morphisms gives
+a common recognizing morphism.
+
+An element $e$ of a monoid is \emph{idempotent} if $e^2=e$.
+The powers of an element $s$ of a finite monoid are ultimately periodic.
+Consequently the powers $s^{n!}$ are eventually constant. Their eventual
+value, denoted by $s^\omega$, is idempotent, since the exponents $n!$
+and $2n!$ are eventually multiples of the period beyond the preperiod.
+It is the unique idempotent positive power of $s$. Indeed if $s^r$ is
+idempotent for $r>0$, then $s^{n!}=s^r$ for $n\ge r$.
+
+\runin{The half-levels}
+Recall that a lattice contains $\varnothing,A^*$ and is closed under
+finite unions and intersections. A Boolean algebra is also closed
+under complement. A class is quotienting if for each $L$ in the class
+and each word $u$ it contains $u^{-1}L=\{v:uv\in L\}$ and
+$Lu^{-1}=\{v:vu\in L\}$. Write $\Bool$ for Boolean closure and
+$\co$ for taking the complements of all members of a class.
+Fix a quotienting Boolean algebra $\V$ of regular languages, the
+base at level zero. For $i\ge1$ write $\W_i$ for level $i-\tfrac12$
+and $\Bool(\W_i)$ for level $i$ of the concatenation hierarchy, where
+\[
+ \W_1=\Pol(\V),\qquad
+ \W_{i+1}=\Pol(\Bool(\W_i)).
+\]
+Here polynomial closure $\Pol$ takes finite unions of marked products $L_0a_1L_1\cdots a_nL_n$
+where $n\ge0$, the $a_i$ are letters and the $L_i$ belong to
+the given class.
+We shall use a description of $\W_{i+1}$ by marked products in
+which each factor language belongs to $\co\W_i$.
+
+\begin{lemma}\label{lem:pol}
+Polynomial closure preserves quotienting lattices of regular languages.
+For $i\ge1$ the class $\W_i$ is a quotienting lattice closed under
+marked and ordinary concatenation, and
+$\W_{i+1}=\Pol(\co\W_i)$.
+\end{lemma}
+For the preservation property see Pin~\cite[Corollary~4.4]{pinInter}
+and Place and Zeitoun~\cite[Theorem~3.7]{pzGeneric}. The description
+by complements is the one in~\cite[Proposition~4.4]{pzGeneric}.
+We give a proof of Lemma~\ref{lem:pol} in Appendix~\ref{app:pol}.
+The two forms of concatenation will allow us to cut a word at a
+letter or between two factors.
+
+\subsection{Quantifier blocks}\label{sec:syntax}
+For the logical applications we use first-order formulas on positions
+of a word, with order $<$, equality and the letter predicates.
+Start with the quantifier-free formulas, including the truth constants.
+For $i\ge1$, to form $\Sigma_i[<]$ take Boolean combinations of
+formulas at the preceding level, then close under existential
+quantification, conjunction and disjunction. We use the same notation
+for the languages defined by sentences of the fragment.
+On nonempty words this is equivalent to allowing $i$ alternating
+blocks of quantifiers starting existentially, with empty blocks
+allowed. Appendix~\ref{app:prefix} gives the conversion and explains
+the convention on the empty word.
+
+\subsection{Profinite words and sequences}\label{sec:prof}
+
+Two words that a given automaton cannot distinguish may be distinguished
+by another one. Let us therefore consider the image of a word under
+\emph{every} morphism into a finite monoid.
+For more on this approach to automata see Pin~\cite{pin2009}.
+
+\runin{Coordinates}
+List all morphisms $\alpha_1,\alpha_2,\ldots$ from $A^*$ to finite
+monoids up to isomorphism. These can be listed since their descriptions
+are finite. The $i$-th coordinate of $w$ is $\alpha_i(w)$. The tuple
+of all coordinates determines the word, since the singleton $\{w\}$
+is regular.
+
+A sequence of words $(w_n)$ \emph{converges} if for each $i$ the
+sequence $\alpha_i(w_n)$ is eventually constant. Its limit is the tuple
+of eventual values. A \emph{profinite word} is such a limit. We write
+$\profwords$ for the set of profinite words and identify a word with
+the limit of the constant sequence. Every morphism $\mu\colon A^*\to M$
+into a finite monoid extends to $\profwords$ by reading the corresponding
+coordinate. We still write $\mu$ for the extension. In particular
+$\mu(u)$ always belongs to $\mu(A^*)$, even if $\mu$ is not onto.
+
+We use the same definition of convergence for sequences of profinite
+words. If the coordinates of $u_n$ stabilize, their eventual values
+indeed form a profinite word. Choose a word $w_n$ agreeing with $u_n$
+in the first $n$ coordinates. Then $(w_n)$ has these same eventual
+values. This argument also proves that if $\cl X$ denotes the set of
+limits of sequences in $X\subseteq\profwords$, then $\cl X$ is
+\emph{closed}, that is, it contains the limits of all its convergent
+sequences. Just choose $w_n$ in $X$ when $u_n\in\cl X$. We call
+$\cl X$ the \emph{closure} of $X$.
+
+\runin{Simultaneous limits}
+Every sequence of profinite words has a convergent subsequence.
+Pass to an infinite subsequence constant in the first coordinate,
+then to one constant also in the second, and so on. Taking the $n$-th
+term of the $n$-th subsequence gives a convergent subsequence. For
+finitely many sequences we can do this with the same indices, by
+stabilizing the tuple of values at each step. We can also keep track of
+elements of any fixed finite set by making them constant at the outset.
+
+\runin{Products and powers}
+We call a map continuous if it preserves limits of sequences. Coordinatewise
+multiplication is continuous, since in each coordinate the two factors
+eventually stabilize. If $w_n\to u$ and $w'_n\to v$ are sequences
+of words, then $w_nw'_n\to uv$. Thus $\profwords$ is a monoid and the
+extensions of the morphisms are continuous morphisms. Put
+\[
+ v^\omega=\lim_n v^{n!},\qquad
+ v^{\omega-1}=\lim_n v^{n!-1},\qquad
+ v^{\omega+1}=\lim_n v^{n!+1}.
+\]
+These limits exist by ultimate periodicity in every coordinate.
+They too are continuous functions of $v$, since each coordinate of the
+result depends only on that coordinate of $v$. We have, for example,
+$v^{\omega-1}v=v^\omega$, $v^\omega v^\omega=v^\omega$ and
+$v^\omega v^{\omega-1}=v^{\omega-1}$, as is seen in each finite monoid.
+
+For instance, the sequences $a^{n!}$ and $a^{n!+1}$ of
+Section~\ref{sec:overview} converge to $a^\omega$ and $a^{\omega+1}$.
+Their images under length modulo two are distinct. More generally,
+if $\mu$ gives length modulo $d\ge1$, then for every word $w$,
+\[
+ \mu(w^\omega)=0,\qquad \mu(w^{\omega+1})=\mu(w).
+\]
+Indeed $d$ divides $n!$ for every $n\ge d$. In particular the
+successor power retains the residue of the length of $w$.
+
+\runin{Regular languages}
+If $L=\mu^{-1}(P)$ on words, then
+\[
+ \cl L=\{u\in\profwords:\mu(u)\in P\}.
+\]
+Indeed, any sequence of words converging to $u$ eventually has value
+$\mu(u)$. Likewise if $u_n\to u$ in $\profwords$, then for all
+sufficiently large $n$ we have $u_n\in\cl L$ if and only if
+$u\in\cl L$. In particular, taking closures of regular languages commutes
+with finite Boolean operations, with complements taken in $A^*$ on
+one side and in $\profwords$ on the other.
+
+We shall often use $\cl{XY}=\cl X\,\cl Y$ for sets of words. One
+inclusion follows by multiplying approximating sequences. For the
+other, write each term of a sequence converging to a point of
+$\cl{XY}$ as $x_ny_n$ with $x_n\in X$, $y_n\in Y$, and take simultaneous
+limits of the two factors along a subsequence. The same proof works
+for any fixed number of factors, including marked products.
+
+\subsection{Comparisons and separation}\label{sec:tests}
+
+For a quotienting lattice $\LL$ of regular languages, put
+\[
+ u\leL v\quad\Longleftrightarrow\quad
+ (\forall H\in\LL)\ [\,u\in\cl H\ \Longrightarrow\ v\in\cl H\,].
+\]
+This is a preorder. Write $u\equiv_{\LL}v$ if both comparisons hold,
+and say that $u$ and $v$ \emph{agree on $\LL$}. This is equivalent to
+agreement on $\Bool(\LL)$, since closures commute with Boolean operations.
+If $\LL$ is Boolean, $\leL$ already means agreement. In general
+$\le_{\co\LL}$ is the reverse of $\leL$.
+
+\runin{Compatibility}
+Comparisons are preserved by limits. Indeed, if $u_n\leL v_n$,
+$u_n\to u$ and $v_n\to v$, then $u\in\cl H$ for $H\in\LL$
+gives $u_n\in\cl H$ and hence $v_n\in\cl H$ for all sufficiently
+large $n$. Thus $v\in\cl H$. Comparisons are also preserved by
+products. For $u\leL v$ and $x,y\in A^*$,
+\[
+ xuy\in\cl H\ \Longleftrightarrow\
+ u\in\cl{x^{-1}Hy^{-1}}\ \Longrightarrow\
+ v\in\cl{x^{-1}Hy^{-1}}\ \Longleftrightarrow\ xvy\in\cl H.
+\]
+The equivalences follow from a morphism recognizing $H$. Taking limits
+of $x,y$ proves $xuy\leL xvy$ for arbitrary profinite contexts.
+Replacing two factors successively now gives compatibility with products.
+These properties also give compatibility with the three powers above.
+
+Write $\le_i,\equiv_i$ for the relations of $\W_i$ and $[u]_i$ for the
+$\equiv_i$-class of $u$. By the inclusions of the hierarchy,
+\begin{equation}\label{eq:lower}
+ u\le_j v\quad\Longrightarrow\quad u\equiv_\V v
+ \quad\text{and}\quad u\equiv_i v\quad(1\le i<j).
+\end{equation}
+In particular a comparison at a higher level can be used in either
+direction at a lower one.
+
+\runin{Idempotents}
+The \emph{idempotent index} of $\V$ is the number of
+$\equiv_\V$-classes among idempotent profinite words.
+This number is finite exactly when the sets
+$\{H\in\V:w^\omega\in\cl H\}$ for $w\in A^*$ take only finitely
+many values, as in Section~\ref{sec:sep}. To see the nontrivial implication, let
+$h=h^2$ and choose words $w_n\to h$. Then $w_n^\omega\to h^\omega=h$.
+If only finitely many classes occur among the $w^\omega$, we may keep
+one class along a subsequence. The limit $h$ agrees with it on every
+language in $\V$. In particular, the two finite counts are the same.
+
+\runin{Finite intersections}
+For regular $L_0,\dots,L_r$ with $r\ge1$, \emph{covering} asks
+whether $L_0$ is contained in the union of finitely many members
+of $\LL$, each disjoint from at least one of $L_1,\dots,L_r$. List the languages $H_1,H_2,\ldots$ of $\LL$, with
+repetitions if necessary. This list need not be effective. For a
+profinite word $x$ write
+\[
+ I_n(x)=\bigcap_{\substack{1\le l\le n\\ x\in\cl{H_l}}} H_l,
+\]
+with $A^*$ for the empty intersection.
+
+\begin{lemma}[Pairs and covering]\label{lem:pairs}
+For regular $L,L'$ there is no separator of $L$ from $L'$ in $\LL$
+if and only if
+\[
+ (\exists u\in\cl L)(\exists v\in\cl{L'})\quad u\leL v.
+\]
+More generally, covering fails for $L_0,\ldots,L_r$ if and only if
+there are $u\in\cl{L_0}$ and $v_a\in\cl{L_a}$ with $u\leL v_a$ for
+every $1\le a\le r$.
+\end{lemma}
+\begin{proof}
+The first assertion is the case $r=1$. If such words exist, the
+closure of some member of any finite cover of $L_0$ must contain $u$.
+Its closure contains every $v_a$, so the member meets every $L_a$.
+
+Conversely, for fixed $n$ there are only finitely many different
+intersections $I_n(x)$. Those for $x\in L_0$ cover $L_0$.
+If covering fails, for each $n$ there is therefore a word $x_n\in L_0$
+such that $I_n(x_n)$ meets every $L_a$. Choose
+$y_{a,n}\in I_n(x_n)\cap L_a$ for each $a$. Take simultaneous limits
+$u,v_1,\ldots,v_r$ on a subsequence. For fixed $l$, once $n\ge l$,
+membership of $x_n$ in $H_l$ implies that of all $y_{a,n}$. Passing
+to the limit gives the required comparisons.
+\end{proof}
+
+\subsection{Lifting a comparison and lifting a cut}\label{sec:cuts}
+
+A comparison at level $j$ entails agreement at lower levels. We need
+a partial converse. Suppose we want to replace one copy of $v$
+by $z$ in a long product of copies of $v$. By Lemma~\ref{lem:pol}, for $j>1$ we
+can write a language of $\W_j$ as a finite union of marked products
+with factors in $\co\W_{j-1}$. Taking complements explains the
+direction of the inequality below. Place~\cite[Lemma~7]{place15}
+uses this reverse comparison one level down between two flanks
+in the setting of bounded quantifier rank. Here we work with
+profinite powers and an arbitrary base.
+
+\begin{lemma}[Lifting]\label{lem:lift}
+Let $v,z\in\profwords$. Then
+\[
+ v^\omega\le_j v^{\omega-1}zv^\omega
+\]
+if $j>1$ and $z\le_{j-1}v$, or if $j=1$ and
+$v^{\omega+1}\equiv_\V z^{\omega+1}$.
+\end{lemma}
+\begin{proof}
+Put $h=v^\omega$ and $y=v^{\omega-1}zh$, so that $hyh=y$.
+Write $\W_j=\Pol(\LL)$ as in Lemma~\ref{lem:pol}, with $\LL=\V$
+for $j=1$ and $\LL=\co\W_{j-1}$ otherwise. First we show $h\leL y$.
+For $j>1$ we have $v\leL z$ and replace $v$ in $h=v^{\omega-1}vh$
+by $z$. For $j=1$ take the $\omega$-power of the given equivalence.
+Since $(v^{\omega+1})^\omega=v^\omega$ in each coordinate, we get
+$h\equiv_\V z^\omega$, whence
+\[
+ y=v^{\omega-1}zh\equiv_\V v^{\omega-1}z^{\omega+1}
+ \equiv_\V v^{\omega-1}v^{\omega+1}=h.
+\]
+
+Consider a marked product over $\LL$ with $s$ marks whose closure
+contains $h$. Choose words $w_n\to h$. Since $w_n^{s+3}\to h$, all
+sufficiently late terms belong to this product. Fix a witnessing
+factorization for each. Of the $s+1$ interior copies of $w_n$ at
+least one carries no mark. Pass to a subsequence on which the index
+of this copy and the factor containing it are fixed. For an empty
+copy choose a gap at its position. Split this factor just before
+and just after the copy, and take simultaneous limits of the pieces
+of the factorization.
+
+The factor in question now has the form $phq$ and belongs to the
+closure of its language in $\LL$. As $h\leL y$, it can be replaced
+by $pyq$ there. The part before the selected copy and the part after
+it each have limit $h$, being fixed positive numbers of copies of
+$w_n$. Hence the resulting product is $hyh=y$. This proves the
+assertion for each marked product, and therefore for finite unions.
+\end{proof}
+
+We will also need to cut several equivalent words in a consistent way.
+For $c\in A$ a cut $xcy$ specifies the occurrence of one letter.
+With $c=\eps$ it specifies a position between factors. The lifting
+of an individual cut is familiar from the work of Almeida, Klíma
+and Kunc~\cite[Theorem~3.1 and Corollary~3.2]{almeidaKK18} for classes
+defined by finite ordered monoids. Here we work on
+one alphabet and need the same two classes of factors for every
+representative of the upper class.
+
+\begin{lemma}[Cut lifting]\label{lem:cut}
+Let $x,y,z\in\profwords$, $c\in A\cup\{\eps\}$ and $i\ge1$.
+If $xcy\le_i z$, there is a cut $z=x'cy'$ such that
+\[
+ x\le_i x',\qquad y\le_i y',\qquad
+ [z]_i=[x']_i\,c\,[y']_i .
+\]
+The last equality is an equality of sets of profinite words.
+\end{lemma}
+\begin{proof}
+Use $I_n$ from Lemma~\ref{lem:pairs} for $\LL=\W_i$. If $acb\le_i d$,
+then $d$ belongs to the closure of
+$I_n(a)cI_n(b)$. Indeed this language belongs to $\W_i$ by
+Lemma~\ref{lem:pol}, even for $c=\eps$, and its closure contains
+$acb$. By factoring in the closure we obtain a cut of $d$ whose
+two sides retain at least the memberships of $a,b$, respectively,
+in $\cl{H_1},\ldots,\cl{H_n}$.
+
+Apply this to $xcy\le_i z$. We want to prevent either side from
+acquiring new memberships when we move the cut to an equivalent word.
+Among all cuts $z=x_ncy_n$ retaining these memberships choose one
+maximizing
+\[
+ |\{l\le n:x_n\in\cl{H_l}\}|+|\{l\le n:y_n\in\cl{H_l}\}|.
+\]
+There are only $2n+1$ possible sums. Pass to a subsequence with
+$x_n\to x'$ and $y_n\to y'$. We have $z=x'cy'$ and the two asserted
+inequalities.
+
+Fix any $z'\equiv_i z$. For each index in this subsequence, apply the
+same argument to $x_ncy_n\le_i z'$ to obtain $z'=a_ncb_n$ with at
+least the memberships of $x_n,y_n$ on the respective sides. There can
+be no further membership on either side among these $n$ closures.
+Indeed, applying the argument to $a_ncb_n\le_i z$ would give a cut
+of $z$ retaining all the required memberships with a strictly larger
+sum. Along a further subsequence take limits $a,b$ of $a_n,b_n$.
+For each fixed $l$, membership in $\cl{H_l}$ eventually agrees
+on $a_n,x_n$ and on $b_n,y_n$, so $a\equiv_i x'$ and $b\equiv_i y'$. This gives the required cut
+of $z'$. The other inclusion follows from compatibility with products.
+\end{proof}
+
+To split products and limits in Section~\ref{sec:generation}, we
+will also need to compare two cuts of the same word.
+
+\begin{lemma}\label{lem:two-cuts}
+Suppose $xcy=uv$ in $\profwords$ with $c\in A\cup\{\eps\}$. Then
+either $u=xcy'$ and $y=y'v$ for some $y'$, or $v=x'cy$ and $x=ux'$
+for some $x'$. Moreover, if $u_n\to xcy$, then on a subsequence
+there are cuts $u_n=x_ncy_n$ with $x_n\to x$ and $y_n\to y$.
+\end{lemma}
+\begin{proof}
+For a profinite word $a$, the words agreeing with $a$ through coordinate
+$n$ form a regular language, recognized by the product of the first
+$n$ morphisms. Its closure contains $a$. Use these languages for the
+factors $x,y$ with mark $c$ and for $u,v$ with no mark. The two product
+closures both contain $xcy$, so the two regular products have a common
+word. In that word the mark lies either in the first factor of the
+unmarked cut or in the second. For an empty mark on the boundary
+either choice works. Fix the case on a subsequence as $n$ increases
+and take a limit of the intervening factor. The first $n$ coordinates
+give the stated equalities.
+
+For the last assertion the first product closure for precision $l$
+contains all sufficiently late $u_n$. Choose one such index, increasing
+with $l$, and factor $u_n$ in this closure. The two factors agree
+with $x,y$ through coordinate $l$, as required.
+\end{proof}

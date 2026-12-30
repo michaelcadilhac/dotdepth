@@ -1,0 +1,334 @@
+--- v3/applications.tex
++++ v4/applications.tex
+@@ -54,8 +54,9 @@
+ \end{corollary}
+ \begin{proof}
+ Apply Theorem~\ref{thm:sep} to the trivial base. For the first two
+-questions separate the language of the automaton from its complement.
+-The only possible separator is the language itself.
++questions ask, in each class, whether the language of the automaton
++can be separated from its complement. The only possible separator
++is the language itself.
+ \end{proof}
+ 
+ For instance the language over $\{a,b,c\}$ of words containing an
+--- v3/arbitrary.tex
++++ v4/arbitrary.tex
+@@ -161,7 +161,7 @@
+ different conclusions, even on the same target.
+ \end{definition}
+ 
+-\begin{lemma}\label{lem:least}
++\begin{lemma}[Automata for a fixed $E$]\label{lem:least}
+ Given a finite set $E$ of pairs and a map $t$ on any target $T$,
+ we can compute an automaton for $P_E(t)$.
+ \end{lemma}
+--- v3/background.tex
++++ v4/background.tex
+@@ -62,8 +62,8 @@
+ preserves their order on that branch.
+ 
+ In fact, suppose the quantifiers on each branch fit in $i$ alternating
+-blocks starting existentially. Use induction on the formula, with
+-zero blocks allowing only quantifier-free formulas. Conjunction
++blocks starting existentially. We induct on $i$, and for fixed $i$
++on the formula. Zero blocks allow only quantifier-free formulas. Conjunction
+ and disjunction preserve this bound, and after an existential
+ quantifier its scope still has the same bound. A universal quantifier
+ must skip the first block. Negating the universal subformula and
+--- v3/generation.tex
++++ v4/generation.tex
+@@ -280,7 +280,9 @@
+  [v]_i=[x']_i\,c\,[y']_i,\qquad x\le_i x',\quad y\le_i y'.
+ \]
+ Thus each $w_b$ has a cut $x_bcy_b$ with $x_b\equiv_i x'$ and
+-$y_b\equiv_i y'$. Use the first equality on $T_b$ at this cut.
++$y_b\equiv_i y'$. Apply the first equality at this cut to the
++component $T_b$ of $b$ after deleting the bidirected edges of the
++root block.
+ All left factors reassemble at $x_r\ge_i x$ because their root words
+ agree on $\W_i$. Likewise the right factors reassemble at
+ $y_r\ge_i y$. The diagonal maps at $c$ together form $\diag_T(c)$.
+--- v3/ordinary.tex
++++ v4/ordinary.tex
+@@ -9,7 +9,8 @@
+ \begin{algorithm}[Deciding ordinary trees]\label{alg:ordinary}
+ Given a reduced map $t\in K_T$ on an ordinary target $T$, with
+ $\mu$ satisfying~\eqref{eq:powers}, decide whether $t$ is a projected
+-realization. Compute the automaton for $L(t)$ recursively as follows.
++realization. Compute the automaton for $L(t)$ by the recursion of
++Definition~\ref{def:root}.
+ A call on a map $r$ on an ordinary target $R$ returns an automaton
+ for $L(r)$, even when $r$ is unreduced.
+ \begin{enumerate}
+--- v3/overview.tex
++++ v4/overview.tex
+@@ -83,8 +83,9 @@
+ \runin{How to add a branch}
+ We first give rules for generating a map of monoid values on the
+ tree together with the actual profinite word at the root. We can
+-arrange that all edges out of the root are ordinary. Suppose
+-we have generated a map on a tree at $u$, and a map on another tree
++arrange that all edges out of the root are ordinary, levels never
++decrease down a path and both ends of a bidirected edge have the
++same level (Section~\ref{sec:trees}). Suppose we have generated a map on a tree at $u$, and a map on another tree
+ $S$ at some $z$ with $u\le_j z$. We want to attach $S$ by a
+ $j$-edge at the root, keeping $u$ itself, every old value and
+ every value on $S$. If we had just the finite values, deciding
+@@ -152,13 +153,13 @@
+ \]
+ Indeed $h$ and $hbh$ are limits of $u_n$ and $u_nbu_n$, whose
+ lengths tend to infinity. Both sequences eventually avoid each
+-finite language and belong to each cofinite language. The same
+-holds if we raise the $n$-th terms to the power $n!+1$, so the
+-$(\omega+1)$-powers of the two limits agree on the base. Indeed,
+-in each finite monoid the $n$-th images eventually equal the images
+-of the limits before we take these powers.
+-Lemma~\ref{lem:lift} with $v=h$ and $z=hbh$
+-gives $h\le_1 h(hbh)h=hbh$. Thus a leaf above the root can have
++finite language and belong to each cofinite language.
++Lemma~\ref{lem:lift} asks for agreement of the $(\omega+1)$-powers
++on the base. Raising the $n$-th terms to the power $n!+1$ still
++gives lengths tending to infinity. The limits are the required powers,
++since in each finite monoid the images already stabilize before we
++take powers. The lemma with $v=h$ and $z=hbh$ therefore gives
++$h\le_1 h(hbh)h=hbh$. A leaf above the root can have
+ image $\{a,b\}$ at the limit although it cannot have this image
+ above any $u_n$.
+ 
+@@ -173,8 +174,9 @@
+ one of its entries is impossible even separately above $p$. Split each entry into three factors.
+ If we could attach twice as many branches at $p$, we could attach
+ all the outer factors there, keep them at the limit and merge them
+-in pairs around the middle factors. The first exclusion rules this
+-out. The second bounds the number of doublings. Each doubling
++in pairs around the middle factors. This would attach the missing
++list at the limit with the old map. The entry impossible above $p$
++bounds the number of doublings. Each doubling
+ strictly decreases the largest size of a set that can occur as a
+ factor, under setwise multiplication, of the set of possible maps
+ on one branch. Sections~\ref{sec:factors} and~\ref{sec:attach}
+@@ -193,8 +195,14 @@
+ a branch to recover the premise. The other makes the middle into
+ a tree with its root level reset to zero. For $j>1$ we join the
+ premise to this root by a $(j-1)$-edge to express the reverse
+-comparison. For $j=1$ we ask whether the language for the premise
+-can be separated from that for the middle by $\V$ or $\W_1$.
++comparison. In this case we require the language for the comparison
++to be nonempty. For $j=1$ we ask whether the language for the premise
++can be separated from that for the middle by $\V$ or $\W_1$, and
++require a negative answer. In either case a successful test lets us
++use the entire premise language for the merge. The word read and
++the comparison may give different premise roots. Finite idempotent
++index supplies an extra finite coordinate that lets us combine the
++two realizations while preserving the agreement needed for lifting.
+ 
+ In the second call each path of $j$-edges starting at the reset
+ root has lost the initial edge of a path from the old root.
+@@ -215,8 +223,11 @@
+ ordinary tree may stand for a whole directed path of $j$-edges
+ entering a merged branch. It can end at any vertex of level $j$
+ in the branch, including its root. We check one comparison for
+-each such endpoint. The input map must also satisfy a separate
+-condition using this same finite set. Section~\ref{sec:accept}
++each such endpoint. With the same set of merges we must also obtain
++a nonempty language for the input map or for a replacement. In the
++latter case we must be able to map the input tree into the replacement
++and recover each value at its image, subject to the bounds of
++Section~\ref{sec:replace}. Section~\ref{sec:accept}
+ shows that these checks together imply the existence of realizations
+ on all the ordinary trees. In Section~\ref{sec:replacement} we show
+ that a finite set suffices by replacing generated maps on arbitrarily
+--- v3/preliminaries.tex
++++ v4/preliminaries.tex
+@@ -110,11 +110,13 @@
+ words. If the coordinates of $u_n$ stabilize, their eventual values
+ indeed form a profinite word. Choose a word $w_n$ agreeing with $u_n$
+ in the first $n$ coordinates. Then $(w_n)$ has these same eventual
+-values. This argument also proves that if $\cl X$ denotes the set of
+-limits of sequences in $X\subseteq\profwords$, then $\cl X$ is
+-\emph{closed}, that is, it contains the limits of all its convergent
+-sequences. Just choose $w_n$ in $X$ when $u_n\in\cl X$. We call
+-$\cl X$ the \emph{closure} of $X$.
++values.
++
++For $X\subseteq\profwords$, its \emph{closure} $\cl X$ consists of
++the limits of sequences in $X$. It is \emph{closed}, that is, it
++contains the limits of all its convergent sequences. Indeed, if
++$u_n\in\cl X$ and $u_n\to u$, choose $v_n\in X$ agreeing with $u_n$
++in the first $n$ coordinates. Then $v_n\to u$, so $u\in\cl X$.
+ 
+ \runin{Simultaneous limits}
+ Every sequence of profinite words has a convergent subsequence.
+@@ -166,9 +168,9 @@
+ 
+ We shall often use $\cl{XY}=\cl X\,\cl Y$ for sets of words. One
+ inclusion follows by multiplying approximating sequences. For the
+-other, write each term of a sequence converging to a point of
+-$\cl{XY}$ as $x_ny_n$ with $x_n\in X$, $y_n\in Y$, and take simultaneous
+-limits of the two factors along a subsequence. The same proof works
++other, given $u\in\cl{XY}$, choose $x_n\in X$ and $y_n\in Y$ with
++$x_ny_n\to u$. Take simultaneous limits of the two factors along a
++subsequence. The same proof works
+ for any fixed number of factors, including marked products.
+ 
+ \subsection{Comparisons and separation}\label{sec:tests}
+--- v3/replacement.tex
++++ v4/replacement.tex
+@@ -119,7 +119,8 @@
+ and passage to the limit. It is still a failure. Indeed, if it had
+ a condition and a replacement, the replacement would be generated
+ above every earlier term. Every sufficiently late term along the
+-subsequence agrees with $u$ on the prefix specifying the condition.
++subsequence agrees with $u$ in the first $n$ coordinates, where
++$n$ is the length of the condition.
+ The same condition is therefore a condition at that term and would
+ give the same replacement for all the maps in question, a contradiction.
+ 
+@@ -155,13 +156,14 @@
+ 
+ \runin{Constructing a single tree}
+ Start with a singleton of level $i$ generated at $u$, of value
+-$\mu(u)$. Attach the selected entire trees to it by ordinary $i$-edges,
+-once per distinct labelled tree. Each is generated above $u$ by
++$\mu(u)$. For each replacement $s'$ selected in the second case,
++attach its tree to this vertex by an ordinary $i$-edge, once per
++distinct labelled tree. Each $s'$ is generated above $u$ by
+ transitivity. Each shape $S$ contributes at most $|K_S|$ copies,
+ so Theorem~\ref{thm:attach} permits all these attachments.
+ 
+-For every higher part in the selected lists, join its root by a
+-bidirected $i$-edge to this same vertex. Its representative $x$
++For every higher part in the lists selected in the first case,
++join its root by a bidirected $i$-edge to this same vertex. Its representative $x$
+ satisfies $x\equiv_i u$. Thus block assembly gives a map $s$ generated
+ at $u$, as does the preceding construction alone if there are no
+ higher parts. These extra edges do not count towards ordinary
+@@ -174,14 +176,14 @@
+ block witnessing generation, using the generating word for a singleton
+ block. They all agree on $\W_i$ and satisfy $y_a\ge_i v$.
+ 
+-Suppose first that some $y_a$ satisfies a selected condition for
+-entire trees. The map $q$ itself is generated above $y_a$, since
+-the generating word at its root is equivalent to $y_a$. Therefore
+-$q\preceq s'$ for the entire tree $s'$ chosen with that condition.
+-It is an attached subtree of $s$, so the same map into this copy
+-witnesses $q\preceq s$.
+-
+-Otherwise each $y_a$ satisfies a selected condition for higher parts.
++Suppose first that some $y_a$ satisfies a condition for which we
++selected a single replacement $s'$. The map $q$ itself is generated
++above $y_a$, since the generating word at its root is equivalent to
++$y_a$. Thus $q\preceq s'$. The tree of $s'$ is an attached subtree
++of $s$, so the same map into this copy witnesses $q\preceq s$.
++
++Otherwise each $y_a$ satisfies a condition for which we selected
++a list of higher parts.
+ In the component at $a$ detach all ordinary $i$-branches. The higher
+ part $\tau_a$ is generated at $y_a$, so $\tau_a\preceq\tau_b$ for
+ one of the higher parts joined at a vertex $b$ of the new root block.
+--- v3/roots.tex
++++ v4/roots.tex
+@@ -1,19 +1,16 @@
+ \section{Regular languages for the root}\label{sec:roots}
+ 
+-For a reduced map $t$ on a normalized tree $T$ we now know exactly
+-which profinite words can occur at the root of a realization with
+-projection $t$. They are the $u$ such that $t\in D_T(u)$, by
+-Lemma~\ref{lem:sound} and Corollary~\ref{cor:complete}. How can we
+-decide whether there is such a word? The generating rules still
+-quantify over profinite words and require the same word to witness
+-several comparisons.
+-
+-We first give a reduction common to both algorithms. Then, for
+-ordinary trees, we construct a regular language whose nonemptiness
+-answers the question. For the rest of the paper assume the hypotheses
+-of Theorem~\ref{thm:sep}. Thus $A,\V$ are fixed, the idempotent index
+-is finite and we have a procedure for separation by $\V$ or by
+-$\W_1$. We use the same procedure throughout.
++For a reduced map $t$ on a normalized tree $T$, the possible roots
++of realizations with projection $t$ are exactly the $u$ with
++$t\in D_T(u)$, by Lemma~\ref{lem:sound} and Corollary~\ref{cor:complete}.
++How can we decide whether such a word exists? The rules still require
++one profinite word to witness several comparisons.
++
++After a reduction common to both decisions, we answer this question
++for ordinary trees by testing a regular language for nonemptiness.
++As in Theorem~\ref{thm:sep}, we fix $A$, a base $\V$ of finite
++idempotent index and a separation procedure for $\V$ or $\W_1$
++for the rest of the paper.
+ 
+ \subsection{Augmentation before reduction}\label{sec:reduction}
+ 
+@@ -31,8 +28,7 @@
+  u^\omega\equiv_\V v^\omega
+  \qquad(u,v\in\profwords).
+ \end{equation*}
+-Here the exponent on the right is $\omega$. It is this exponent
+-that allows us to use the hypothesis on idempotents.
++The exponent $\omega$ on the right lets us use the hypothesis on idempotents.
+ 
+ \begin{lemma}[Augmentation]\label{lem:augmentation}
+ For the fixed base there is a morphism $\eta\colon A^*\to N$
+@@ -82,10 +78,9 @@
+ \eqref{eq:powers} by taking powers of profinite words with equal images.
+ \end{proof}
+ 
+-For a fixed base we fix the table and letter images of $\eta$ once,
+-independently of $k$. This choice uses only existence in
+-Lemma~\ref{lem:augmentation}. If the base varies and such an $\eta$
+-is supplied, either separation procedure suffices.
++For a fixed base we need only the existence of $\eta$. Its table and
++letter images work for all $k$. For varying bases a supplied $\eta$
++suffices with either separation procedure.
+ 
+ \begin{algorithm}[Computing all projected realizations]\label{alg:projections}
+ Fix $A,\V$ as in Theorem~\ref{thm:trees}, a separation procedure for
+@@ -100,14 +95,12 @@
+ coordinate gives~\eqref{eq:powers}.
+ \item Normalize $T_0$ once with root level zero. Enumerate all full
+ maps from the resulting vertices to $M$.
+-\item For each full map separately, perform the reduction of
+-Lemma~\ref{lem:reduce}. Test whether the reduced restriction $t$
+-on the remaining tree $T$ is a projected realization under $\mu$.
+-Use Algorithm~\ref{alg:ordinary} for ordinary trees and
+-Algorithm~\ref{alg:general} in general. On success retain the
+-\emph{full map before deletion}.
+-\item Restrict every retained map to $V(T_0)$ and apply $\pi$ at
+-each vertex. Return the set of these maps.
++\item Reduce each full map separately by Lemma~\ref{lem:reduce}.
++Decide whether its restriction $t$ on the remaining tree $T$ is a
++projected realization under $\mu$, using Algorithm~\ref{alg:ordinary}
++for ordinary trees and Algorithm~\ref{alg:general} in general.
++On success keep the \emph{full map before deletion}.
++\item Return the retained maps restricted to $V(T_0)$ and projected by $\pi$.
+ \end{enumerate}
+ \end{algorithm}
+ 
+@@ -465,10 +458,11 @@
+ all contexts $d,y$. Empty contexts suffice for lifting at a $1$-edge.
+ The other contexts let us use the same realization in a product.
+ 
+-We start with a word $w$ read by a merge transition. The recursive call on $p$ will give us one
+-realization at a root $v$ satisfying~\eqref{ctx} with $w$. The test
+-for the merge will give us a second realization with the same
+-projection $p$ at a root $v'$ suitably compared with the middle.
++We start with a word $w$ read by a merge transition. Since $w\in L(p)$,
++the induction hypothesis gives a realization of the premise with
++projection $p$ at a root $v$ satisfying~\eqref{ctx} with $w$.
++We use the successful test to show that a second realization with
++projection $p$ exists at a root $v'$ suitably compared with the middle.
+ First we make the merge using $v'$. Then we show how to multiply by
+ its result without losing~\eqref{ctx} for $v$.
+ \begin{lemma}[One branch]\label{lem:branch}
+--- v3/soundness.tex
++++ v4/soundness.tex
+@@ -194,7 +194,7 @@
+ 
+ If $j>1$, take $s',\varphi$ witnessing $q_b\preceq s'$ with
+ $P_E(s')\ne\varnothing$. Apply induction to $\varphi\circ\psi_a$
+-at any word of $P_E(s')$. Its projection is
++at any word of $P_E(s')$. The resulting realization has projection
+ $s'\circ\varphi\circ\psi_a=q_b\circ\psi_a$. By
+ Lemma~\ref{lem:branchmap} we obtain the required realizations with
+ $z_a\le_{j-1}v_a$. All these applications of induction are justified

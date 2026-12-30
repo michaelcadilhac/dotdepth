@@ -1,0 +1,292 @@
+\section{The algorithm for arbitrary comparison trees}\label{sec:arbitrary}
+
+Consider a bidirected $i$-edge. If we have a realization, we can go
+back and forth along it arbitrarily often, obtaining a realization of
+an ordinary path with alternating prescribed values. Conversely, on
+a sufficiently long such path we can find two consecutive words that
+agree on any given finite list of languages of $\W_i$. This suggests
+an infinite sequence of ordinary tests for a tree with bidirected
+edges. A single failure will suffice to reject a map. To accept one,
+we shall check a finite set of premises and middles that allows us
+to recover realizations for all the tests at once.
+
+We continue to use the targets and morphism of Section~\ref{sec:reduction}.
+In particular the working $\mu$ satisfies~\eqref{eq:powers}, the root
+of each target has level zero and its multiplicities are bounded by
+$C_S$ for each $S$.
+
+\subsection{Ordinary traversals}\label{sec:traversals}
+
+\begin{definition}[Tree maps]\label{def:maps}
+Regard an ordinary $i$-edge as a downward arrow and a bidirected
+$i$-edge as two opposite arrows. A \emph{tree map} $f\colon U\to T$
+is a level-preserving map of vertices sending the endpoints of
+each $i$-arrow to the endpoints, in the same order, of a possibly
+empty directed path of $i$-arrows.
+\end{definition}
+
+An edge along which the level increases cannot collapse to a vertex.
+A level-zero root must map to the root, since it is the only vertex
+of that level. We impose no further condition on roots at positive
+levels. Tree maps compose by concatenating paths. If $\xi$ is a
+realization of $T$ with projection $t$, then $\xi\circ f$ is a
+realization of $U$ with projection $t\circ f$, by reflexivity and
+transitivity at each level. We call this operation pulling back along
+$f$.
+
+\runin{The $n$-th test}
+Given a target $T$ and $t\in K_T$, for $n\ge1$ construct an ordinary
+tree $U_n$ and a map $f_n\colon U_n\to T$ as follows. Keep the root
+of $T$. Replace each nonroot block at level $i$, even a singleton,
+by an ordinary $i$-path listing its vertices in a fixed order $n+1$
+times. Call each listing a \emph{traversal} of the block. Enter the
+path at its first occurrence by the incoming edge of the block.
+\begin{itemize}
+\item At each occurrence of a vertex, attach all subtrees originally
+attached there by edges of levels greater than $i$.
+\item For the subtrees leaving the block by ordinary $i$-edges, attach
+each just once, at the last vertex of the path.
+\end{itemize}
+Apply the construction recursively to all attached subtrees.
+The resulting $U_n$ is normalized. Sending each occurrence to its
+original vertex gives a tree map $f_n$. Indeed, within the block
+every vertex can reach every other by $i$-arrows. Thus we can enter
+at any vertex and leave from the last vertex by a path to any
+outgoing $i$-edge. In contrast, to use a higher edge we must be
+at the vertex where it starts.
+
+For example, suppose a block consists of $b,c$ at level $i$, with
+an ordinary $i$-branch $J$ and a higher branch $H$ of level $l>i$
+at $b$. Two traversals give the following part of the construction,
+before applying it inside $H$ and $J$.
+\begin{center}
+\begin{tikzpicture}[tree,x=.99cm,y=.83cm]
+\node (b) at (0,0) {$b$}; \node (c) at (1.45,0) {$c$};
+\node (h) at (-.45,1.25) {$H$}; \node (j) at (.45,-1.25) {$J$};
+\draw[blockedge] (b)--node[level] {$i$} (c);
+\draw[->] (b)--node[level] {$l$} (h);
+\draw[->] (b)--node[level] {$i$} (j);
+\node at (2.65,0) {$\longrightarrow$};
+\foreach \x/\name/\lab in {3.9/B/b,5.3/C/c,6.7/D/b,8.1/E/c,9.5/J/J}
+ \node (\name) at (\x,0) {$\lab$};
+\foreach \a/\b in {B/C,C/D,D/E,E/J}
+ \draw[->] (\a)--node[level] {$i$} (\b);
+\foreach \x/\name in {3.9/B,6.7/D}{
+ \node (H\name) at (\x,1.25) {$H$};
+ \draw[->] (\name)--node[level] {$l$} (H\name);}
+\end{tikzpicture}
+\end{center}
+The final step from $c$ to $J$ stands for the path from $c$ through
+$b$ to $J$.
+
+Reduce $t\circ f_n$ afresh by Lemma~\ref{lem:reduce}, using the
+same $\mu$. Even for a reduced input, identical branches formerly
+attached to distinct parents can become siblings at the last vertex
+of a path. Write $t_n$ for the reduced restriction. The $n$-th test
+succeeds if $L(t_n)\ne\varnothing$, using Section~\ref{sec:update}.
+
+\begin{lemma}[Traversals]\label{lem:traversals}
+The map $t$ is a projected realization of $T$ if and only if it passes
+the $n$-th test for every $n\ge1$.
+\end{lemma}
+\begin{proof}
+By reduction and Theorem~\ref{thm:ordinary} with its decision
+procedure, the $n$-th test succeeds exactly when $t\circ f_n$ is a
+projected realization of $U_n$. Pullback along $f_n$ gives one direction.
+
+Conversely, take a realization of each $U_n$ with projection
+$t\circ f_n$. For the proof only, list the languages in each $\W_i$,
+repeating them if necessary. On a path replacing a block at level $i$,
+membership in the closure of any one language of $\W_i$ can only
+change from false to true. Thus among $n+1$ traversals some traversal
+has no internal change for any of the first $n$ languages. Keep its
+occurrences and their higher subtrees.
+
+The edge entering the block is an ordinary $i$-edge. By transitivity
+it still gives the comparison to the selected occurrence of the entry
+vertex. From each selected occurrence we can likewise follow the path
+to its end and take any outgoing $i$-edge. Thus all the required
+ordinary comparisons are preserved. Apply the selection recursively
+in the retained subtrees, including the outgoing subtrees at the end
+of the path.
+
+For each $n$ we have obtained words on the original vertices of $T$
+with projection $t$ and all ordinary comparisons. Take simultaneous
+limits along a subsequence. Within each block every fixed membership
+test eventually agrees throughout the selected traversal. In the
+limit we have all the bidirected comparisons as well.
+\end{proof}
+
+\subsection{Finite sets of merges}\label{sec:pairs}
+
+To prove that all traversals succeed, we shall allow certain merges
+when forming regular languages on arbitrary targets. We have to say
+which merges to use and how to check them. We begin by making a finite
+choice and computing the languages for that choice.
+
+A pair $(p,m)$ consists of an idempotent map $p\in K_P$ on a target
+$P$ and a map $m\in K_S$ such that at least two copies of $S$ are
+attached at the root of $P$ by ordinary $j$-edges, $j\ge1$. The
+order of the children is part of the trees. Enumerate all finite
+sets $E$ of such pairs, including the empty set. For example, take
+successive bounds on the number of vertices of $P$, list all pairs
+up to the bound, and take every subset. Repetitions cause no problem.
+The enumeration uses no profinite words.
+
+\runin{Languages for a fixed $E$}
+Define $P_E(t)\subseteq A^*$ for all maps $t$ on all targets by
+the least family closed under the following rules. On each $T$ use
+the unit, letters and products
+\[
+ \eps\in P_E(1_{K_T}),\qquad c\in P_E(\diag_T(c))\ (c\in A),\qquad
+ \frac{u\in P_E(t)\qquad v\in P_E(t')}{uv\in P_E(tt')}.
+\]
+For each $(p,m)\in E$ allow the merge
+\[
+ \frac{p=(s,e,e')\qquad w\in P_E(p)}
+      {w\in P_E((s,eme'))}.
+\]
+Here we may use any ordered pair of distinct copies of $S$ at the
+root of $P$ for the flanks $e,e'$. We allow all the orders and
+matchings in the conclusion of Section~\ref{sec:update}, moving the
+other values $s$ with their vertices. Thus one pair can give several
+different conclusions, even on the same target.
+
+\runin{Computation of $P_E(t)$}
+Use the multiplication automaton of Section~\ref{sec:update}, with
+the same diagonal letters. For each merge into $T$ with $(p,m)\in E$,
+compute only $P_E(p)$ recursively and use it as a generator language
+of value $g=(s,eme')$. The checks on $E$ will be made separately.
+
+\begin{lemma}\label{lem:least}
+This procedure terminates and computes the least family above.
+\end{lemma}
+\begin{proof}
+Let $d_S$ be the multiplicity of $S$ at the root of $T$. Each
+recursive call duplicates one existing branch, so
+\[
+ \sum_{S:\,d_S>0}(C_S-d_S)
+\]
+decreases by one. The sum ranges over the distinct trees present,
+a set unchanged by duplication. Thus the computation terminates.
+
+The path languages satisfy all rules. For products concatenate paths,
+multiplying the $K_T$-states between generator transitions on the
+second path on the left by the final value of the first. Use the
+same generator words on the translated transitions. For each allowed merge a single transition out
+of the unit state gives the required inclusion. Conversely take any
+family satisfying the rules. By induction on the sum above each
+merge transition reads words in that family's premise language.
+The merge rule puts them into the language for its value. Letters
+and the empty path are accounted for directly, and repeated application
+of the product rule gives every path word at its final state.
+\end{proof}
+
+\subsection{Comparisons for the possible images of a branch}\label{sec:comparisons}
+
+For ordinary trees we compared the middle with the premise once.
+For a merge with $(p,m)\in E$ we want to recover a realization
+for each tree map from a normalized ordinary tree rooted at zero
+to the conclusion of the merge. A single
+ordinary $j$-edge from the root of such a tree can map to a path
+ending at any level-$j$ vertex $b$ of the merged copy of $S$. Thus
+we shall make one comparison for each such $b$, including the root
+of $S$.
+
+Suppose a source child $a$ maps to $b$. A higher edge out of $b$
+can be used directly from $a$, or after a $j$-edge collapsed at $b$.
+When we reset $a$ to level zero, the collapsed edge must acquire a
+nonempty image. We therefore provide two copies of the higher branches
+at $b$, one at the new root and one accessible after a $j$-edge.
+
+\begin{definition}[The comparison at $b$]\label{def:comparison}
+In a labelled tree the \emph{higher part} $\tau_b$ at a vertex $b$
+of level $j$ consists of $b$, still at level $j$, and all subtrees
+attached there at levels greater than $j$. For $b$ of level $j$ in
+$S$ let $m[b]$ be the restriction of $m$ to the entire subtree rooted
+at the vertex of the block of $b$ nearest the root of $S$. In
+particular $m[b]=m$ throughout the root block of $S$.
+
+Copy $\tau_b$ from $m$ with its root reset to level zero. Attach
+$m[b]$ at this root by an ordinary $j$-edge to obtain $C_b$.
+For $j=1$ put $q_b=C_b$. For $j>1$ let $q_b$ be the result of
+joining $p$ to $C_b$ by Definition~\ref{def:join}. Fix the orders
+and survivors as computable functions of $p,m,b$ alone.
+\end{definition}
+
+The level-$j$ vertices in $m[b]$ are exactly those reachable from
+$b$ by directed $j$-paths. We can go back to the entry of the block,
+but cannot go back through the ordinary edge entering it. From the
+entry all level-$j$ descendants can be reached, by normalization.
+The same comparison serves all choices of the two flanks in $p$.
+
+\subsection{Allowing replacements}\label{sec:replace}
+
+For fixed $k,\mu$ we will show that one finite $E$ suffices for all
+generated inputs. In that proof we bound the sizes of the individual
+subtrees attached at the roots of its premises. Duplication preserves
+this bound. So does forming $q_b=C_b$ for $j=1$, since all the
+subtrees at its root come from $S$. At $j>1$ the joining edge may
+carry almost the entire premise as a single subtree. We therefore
+allow a replacement for $q_b$ when $j>1$, and also for the input itself,
+which may be arbitrarily large. The replacement must allow us to
+pull back the required values and must preserve the decrease used
+in the proof of soundness.
+
+\begin{definition}[Replacement]\label{def:replace}
+Let $Q,T$ be normalized trees within the multiplicity bounds of
+Section~\ref{sec:generation}. Write $q\preceq s$ for $q\in K_Q$,
+$s\in K_T$ if some tree map $\varphi\colon Q\to T$ satisfies
+\[
+ q=s\circ\varphi,\qquad
+ c_i(T,\varphi(a))\le c_i(Q,a)
+ \quad\text{for every $a$ and every $i$ strictly above its level}.
+\]
+We call $s$ a replacement for $q$.
+\end{definition}
+
+Recall that $c_i$ first compares the largest size of an ordinary
+$i$-branch at the vertex, then the negative of the number of such
+branches. At a level-zero root, $q\preceq s$ bounds the size of
+each subtree attached at the root of $s$ by the maximum at the same
+level in $q$. Thus we can enumerate all replacements on targets.
+List the finitely many possible shapes of branches, their multiplicities
+up to $C_S$ and their orders, then all values and all vertex maps.
+Check levels, paths and equality of the finite values, and compare
+each pair of costs lexicographically. Identity is allowed. The relation will also be used on
+trees with positive root level, where no such search is needed.
+
+\subsection{The two tests and the stopping rule}\label{sec:generalalgo}
+
+The input is a reduced $t$ on a target $T$ from
+Section~\ref{sec:reduction}. Use the following checks for a finite $E$.
+\begin{enumerate}
+\item For each $(p,m)\in E$, with $m$ on $S$ rooted at level $j$,
+and every level-$j$ vertex $b$ of $S$, form $q_b$.
+\begin{itemize}
+\item For $j=1$ require that $P_E(p)$ be inseparable from $P_E(q_b)$
+by the supplied class $\V$ or $\W_1$. Ask the separation question
+in this order and require a negative answer.
+\item For $j>1$ require that $P_E(s)$ be nonempty for some $s$
+with $q_b\preceq s$. The comparison with the premise is already
+expressed by the joining edge.
+\end{itemize}
+\item Independently require that $P_E(s)$ be nonempty for some $s$
+with $t\preceq s$. We call this the \emph{input condition}.
+\end{enumerate}
+All the searches start at level zero. Use the same $E$ throughout,
+including in the input condition when $E=\varnothing$.
+
+\runin{Decision procedure}
+Start with $n=1$. Run the $n$-th traversal test of
+Section~\ref{sec:traversals}. If it fails, reject $t$. Otherwise take
+the $n$-th set $E$ in the enumeration of Section~\ref{sec:pairs}.
+If all the pair checks and the input condition hold, accept $t$.
+In every other case increase $n$ by one and repeat.
+
+Each step is finite by the ordinary decision, Lemma~\ref{lem:least}
+and the finite searches for replacements. Lemma~\ref{lem:traversals}
+shows that rejection is sound and eventually occurs on any negative
+instance unless the procedure accepts first. In Section~\ref{sec:accept}
+we prove that acceptance is sound. In Section~\ref{sec:replacement}
+we prove that every positive instance eventually gives acceptance.

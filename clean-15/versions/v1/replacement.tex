@@ -1,0 +1,317 @@
+\section{Finite replacement and termination}\label{sec:replacement}
+
+By Lemma~\ref{lem:acceptance}, if $E$ passes the pair checks,
+every map satisfying the input condition for $E$ is a projected
+realization. Conversely, for each reduced projected realization we
+must find a finite $E$ passing the pair checks and satisfying the
+input condition. We know from
+Corollary~\ref{cor:complete} that such a map is generated. We will
+find one finite $E$ that suffices for \emph{all} generated maps on
+targets, for fixed $k,\mu$.
+
+We first show that we can replace every generated map on a target
+by one from a finite family of generated maps. This will give us a
+bound on the sizes of the individual subtrees at the roots of the
+premises to include in $E$. We need no algorithm to find this bound,
+since Section~\ref{sec:generalalgo} enumerates all finite sets of
+pairs.
+
+\subsection{One replacement for many subtrees}
+
+Work throughout with normalized trees satisfying the multiplicity
+bounds of Section~\ref{sec:generation}, allowing positive root levels.
+Recall that a replacement $q\preceq s$ is witnessed by a tree map
+preserving values and weakly decreasing the costs at levels strictly
+above each vertex. At a vertex with several large subtrees attached
+by ordinary $i$-edges, we would like to send them all to a single
+subtree. If the map on the component at that vertex is generated at $u$,
+then by detachment all these subtree maps are generated above $u$.
+We shall find one replacement for every map
+generated above $u$ at that level, and even for maps generated above
+words agreeing with $u$ on sufficiently many coordinates.
+
+A \emph{condition of length $n$ at $u$} requires agreement with $u$
+in the first $n$ coordinates of Section~\ref{sec:prof}. There are
+only finitely many different conditions of length at most $n$.
+If $u_l\to u$, then every fixed condition at $u$ holds for all
+sufficiently late $u_l$.
+
+\begin{lemma}[A common replacement]\label{lem:compress}
+For every $1\le i\le k$ and $u\in\profwords$ there are a condition
+at $u$ and one map $s$ rooted at level $i$, generated above $u$,
+such that $q\preceq s$ for every map $q$ rooted at level $i$ generated
+above some $v$ satisfying the condition.
+\end{lemma}
+
+The proof is by descending induction on $i$. First consider the
+higher part of one vertex, that is, the vertex with only the branches
+at strictly higher levels. Here the induction hypothesis will let us
+bound the sizes of the branches. We obtain a finite list of possible
+replacements at a specified root word. We shall then use bidirected
+edges to combine the different choices in such lists.
+
+\begin{lemma}[Higher parts]\label{lem:higher}
+Let $0\le i\le k$ and assume Lemma~\ref{lem:compress} for all $j>i$.
+For each $x\in\profwords$ there are a condition at $x$ and a finite
+list of higher parts rooted at level $i$, generated at $x$, such that
+whenever $y$ satisfies the condition, every higher part $q$ rooted
+at level $i$ generated at $y$ satisfies $q\preceq s$ for some $s$
+on the list.
+\end{lemma}
+\begin{proof}
+For each $j>i$ take a common replacement $s_j$ and a condition at
+$x$ by Lemma~\ref{lem:compress}. Require $y$ to agree with $x$
+on enough initial coordinates to satisfy all these conditions. If
+$i=k$ there are no such requirements.
+
+Consider a higher part $q$ generated at $y$. At each $j>i$, if
+\emph{one} subtree attached at the root by a $j$-edge is larger
+than the tree of $s_j$, delete \emph{all} the subtrees attached
+there by $j$-edges. This ensures that when we attach just one copy
+of $s_j$ at that level, the largest size drops strictly. Replacing
+just some of the subtrees could leave the largest size unchanged
+while decreasing the number of copies, which would increase the cost.
+
+All remaining root branches have bounded size at each level.
+There are finitely many possible shapes and each has bounded
+multiplicity. Thus only finitely many labelled remainders are
+possible. They are generated at the respective $y$ by detachment.
+By requiring agreement on sufficiently many more coordinates we
+can ensure that every such remainder is generated at $x$. Otherwise
+take $y_n$ agreeing with $x$ through coordinate $n$ and a remainder
+generated there but excluded at $x$. On a subsequence keep this
+remainder fixed. Since $y_n\to x$ this contradicts the closed graph
+property of Lemma~\ref{lem:sound}.
+
+At every vacated level $j$, attach one $s_j$ to the remainder at $x$
+by Theorem~\ref{thm:attach}. The level was empty and $s_j$ is generated
+above $x$. There are finitely many possible results, giving our list.
+For each deleted subtree $J$ at level $j$, detachment gave $q|_J$
+generated above $y$. Hence $q|_J\preceq s_j$. Use each witnessing
+map there and the identity on the remainder. A root of $J$ can map
+strictly below the root of $s_j$. Its image still has level $j$,
+so the new edge followed by the path to this image is a directed
+$j$-path. At the original root the costs decrease strictly at the
+vacated levels and are unchanged at the others. All internal costs
+satisfy the inequalities by the witnessing maps. This proves the
+replacement. At $i=k$ the argument simply keeps the possible singleton
+at $x$.
+\end{proof}
+
+\subsection{Combining the lists at one level}
+
+\begin{proof}[Proof of Lemma~\ref{lem:compress}]
+Assume the assertion for all levels greater than $i$. We can thus
+use Lemma~\ref{lem:higher} at $i$. Call a profinite word a failure
+if the conclusion of Lemma~\ref{lem:compress} does not hold for
+it at level $i$. Suppose a failure exists.
+
+\runin{A maximal failure}
+We first choose a failure $u$ such that every failure $v\ge_i u$
+satisfies $v\equiv_i u$. This will allow us to use the assertion
+at the same level for words strictly above $u$.
+
+Start at any failure and consider each $G\in\W_i$ in turn. At the
+turn of $G$, if the current word is $w$, choose a failure $v\in\cl G$
+with $w\le_i v$ whenever possible and continue from $v$. Otherwise
+keep $w$. We obtain a nondecreasing sequence of failures. Let $u$
+be a subsequential limit. It is above each term, by transitivity
+and passage to the limit. It is still a failure. Indeed, if it had
+a condition and a replacement, the replacement would be generated
+above every earlier term. Every sufficiently late term along the
+subsequence agrees with $u$ on the prefix specifying the condition.
+The same condition is therefore a condition at that term and would
+give the same replacement for all the maps in question, a contradiction.
+
+If $v\ge_i u$ is a failure and $v\in\cl G$, then $v$ was available
+at the turn of $G$. We therefore chose a word in $\cl G$ at that
+turn, and all subsequent terms and $u$ belong to $\cl G$. Thus
+$v\le_i u$, proving maximality.
+
+\runin{Finitely many choices above $u$}
+For each $x\ge_i u$ make one of the following choices.
+\begin{itemize}
+\item If $x\equiv_i u$, take a condition at $x$ and a finite list
+of higher parts generated at $x$ by Lemma~\ref{lem:higher}.
+\item Otherwise $x$ is not a failure by maximality. By the definition
+of failure we can choose a condition at $x$ and a single replacement
+$s'$ generated above $x$. It satisfies $q\preceq s'$ for every map
+$q$ rooted at level $i$ generated above a word meeting the condition.
+\end{itemize}
+We claim that there is an $n$ such that whenever $v$ agrees with
+$u$ through coordinate $n$, every $y\ge_i v$ satisfies one of
+these chosen conditions of length at most $n$. If no such $n$
+exists, take $v_n$ agreeing with $u$ through coordinate $n$ and
+$y_n\ge_i v_n$ missing all the chosen conditions of length at most
+$n$. On a subsequence take a limit $y$ of the $y_n$. Then $y\ge_i u$
+because $v_n\to u$. The condition we chose at $y$ has some fixed
+length and is eventually satisfied along the subsequence, a contradiction.
+
+Fix this $n$. Only finitely many distinct chosen conditions have
+length at most $n$. For each distinct condition keep one $x$ giving
+it, together with the choice made there. This is enough even if
+another word gave the same condition with a different choice, since
+each choice applies to every word meeting its condition.
+
+\runin{Constructing a single tree}
+Start with a singleton of level $i$ generated at $u$, of value
+$\mu(u)$. Attach the selected entire trees to it by ordinary $i$-edges,
+once per distinct labelled tree. Each is generated above $u$ by
+transitivity. Each shape $S$ contributes at most $|K_S|$ copies,
+so Theorem~\ref{thm:attach} permits all these attachments.
+
+For every higher part in the selected lists, join its root by a
+bidirected $i$-edge to this same vertex. Its representative $x$
+satisfies $x\equiv_i u$. Thus block assembly gives a map $s$ generated
+at $u$, as does the preceding construction alone if there are no
+higher parts. These extra edges do not count towards ordinary
+multiplicities.
+
+\runin{Mapping into the tree}
+Fix $v$ agreeing with $u$ through coordinate $n$. We prove $q\preceq s$
+for every $q$ rooted at level $i$ generated above $v$, by induction
+on the size of its tree. Choose representatives $y_a$ in the root
+block witnessing generation, using the generating word for a singleton
+block. They all agree on $\W_i$ and satisfy $y_a\ge_i v$.
+
+Suppose first that some $y_a$ satisfies a selected condition for
+entire trees. The map $q$ itself is generated above $y_a$, since
+the generating word at its root is equivalent to $y_a$. Therefore
+$q\preceq s'$ for the entire tree $s'$ chosen with that condition.
+It is an attached subtree of $s$, so the same map into this copy
+witnesses $q\preceq s$.
+
+Otherwise each $y_a$ satisfies a selected condition for higher parts.
+In the component at $a$ detach all ordinary $i$-branches. The higher
+part $\tau_a$ is generated at $y_a$, so $\tau_a\preceq\tau_b$ for
+one of the higher parts joined at a vertex $b$ of the new root block.
+The witnessing map sends $a$ to $b$ since each of these higher
+parts has only its root at level $i$. We can choose such a map
+separately at each $a$. The bidirected comparisons in the old block
+are respected since the new roots can reach one another in both
+directions.
+
+Each ordinary $i$-branch detached at $a$ was generated above $y_a$,
+hence above $v$. By size induction it maps into $s$ with all required
+values and costs. Its root image has level $i$. From $b$ we can reach
+every level-$i$ vertex of $s$ by an $i$-path, first through the new
+root block and then downwards if necessary. Thus all the maps combine.
+At the vertices $a$ only costs strictly above level $i$ are compared,
+and those are just the costs of the higher parts already checked.
+This proves $q\preceq s$ also in the second case.
+
+The condition of length $n$ at $u$ and this $s$ contradict failure at
+$u$. The downward induction is complete.
+\end{proof}
+
+\begin{corollary}\label{cor:bound}
+There is a finite family $F$ of generated maps on targets such that
+every generated map $q$ on a target satisfies $q\preceq s$ for some
+$s\in F$.
+\end{corollary}
+\begin{proof}
+At level zero every target is a higher part. Take the condition
+and list of Lemma~\ref{lem:higher} for each $x\in\profwords$.
+Some $n$ suffices for every word to satisfy a chosen condition of
+length at most $n$. Otherwise choose $y_n$ missing all such conditions.
+A subsequential limit has its own condition, eventually satisfied
+on the subsequence. Thus we may take one list for each of the
+finitely many distinct conditions of length at most $n$. Their union
+gives $F$.
+\end{proof}
+
+\subsection{Why some finite set of pairs suffices}\label{sec:sufficiency}
+
+We will use the finite family on the input and on the comparisons
+$q_b$ for $j>1$. We first locate the words at which the comparisons
+are generated. They must be related to the same word $h$ that
+witnesses generation in the premise of the merge.
+
+\begin{lemma}[Generation of the comparisons]\label{lem:gencomp}
+Consider a merge of Definition~\ref{def:generation} into a target,
+with $p\in D_P(h)$ and $m\in D_S(\uparrow_j h)$. For each level-$j$
+vertex $b$ of $S$, the comparison $q_b$ is generated at some $z\ge_j h$.
+\end{lemma}
+\begin{proof}
+Follow the path in $S$ down to the block of $b$. All its edges
+have level $j$. Invert assembly at each block and detach the next
+ordinary branch by Lemma~\ref{lem:detach}. The representatives in
+each block agree on $\W_j$, so by transitivity $m[b]$, the entire
+subtree from the entry of the block of $b$, is generated above $h$.
+
+For a singleton block take $z$ witnessing this generation. Otherwise
+take the representative $z$ at $b$ in the assembly of the block.
+It agrees with the entry word, so $h\le_j z$ and $m[b]$ is generated
+above $z$. In the component at $b$ detach the ordinary $j$-branches.
+This gives $\tau_b$ generated at $z$. Its root block is a singleton,
+so reset its root to zero. At the vacant level $j$ attach $m[b]$
+by Theorem~\ref{thm:attach}, obtaining $C_b$ at $z$. This is $q_b$
+for $j=1$. For $j>1$ apply Lemma~\ref{lem:join} with the premise at
+$h$ to obtain the same assertion for $q_b$.
+\end{proof}
+
+\begin{lemma}[A sufficient set of pairs]\label{lem:sufficient}
+For fixed $k,\mu$ there is a finite set $E$ passing all pair checks
+for which every generated $t$ on a target satisfies the input condition.
+\end{lemma}
+\begin{proof}
+Choose $F$ by Corollary~\ref{cor:bound}. Let $B$ bound the sizes of
+the individual subtrees attached at the roots of the trees in $F$.
+Call a target \emph{bounded} here if every subtree attached at its
+root has size at most $B$. Only finitely many such targets exist by
+the multiplicity bounds. Duplicating one of these branches within
+the bounds still gives a bounded tree.
+
+Take for $E$ all pairs in the enumeration with $P$ bounded such that
+for some $h=h^2$,
+\[
+ p\in D_P(h),\qquad m\in D_S(\uparrow_j h).
+\]
+This specifies a finite set. The definition is used only to prove
+existence.
+
+For every bounded target $T$ we claim
+\begin{equation}\label{eq:bounded}
+ t\in D_T(u)\quad\Longrightarrow\quad u\in\cl{P_E(t)}.
+\end{equation}
+On bounded targets restrict the generating family to pairs $(u,t)$
+with $u\in\cl{P_E(t)}$, leaving it unchanged elsewhere. We check
+that this subfamily is closed under the generation rules. No assembly
+can conclude on a bounded target, since its root has level zero.
+The unit and letters are included, products preserve the condition
+by multiplication of approximating sequences, and closure under limits
+follows from closedness of $\cl{P_E(t)}$. For a merge into a bounded
+target the premise is bounded too. Its pair $(p,m)$ belongs to $E$
+by the generation hypotheses at the same $h$. Thus $P_E(p)\subseteq
+P_E(g)$ for the conclusion $g$, so membership in the closure passes
+from the premise to the conclusion. This proves~\eqref{eq:bounded}
+by leastness.
+
+For each $(p,m)\in E$ fix such an $h$. By Lemma~\ref{lem:gencomp},
+for each level-$j$ vertex $b$ of $S$, $q_b$ is generated at some
+$z\ge_j h$. If $j=1$, all branches at the root of $q_b=C_b$ are
+subtrees of $S$, possibly $S$ itself. Thus both its tree and $P$
+are bounded. By~\eqref{eq:bounded} we have $h\in\cl{P_E(p)}$ and
+$z\in\cl{P_E(q_b)}$. Since $h\le_1 z$ also implies $h\equiv_\V z$,
+these witness the required inseparability for either procedure.
+
+If $j>1$, apply Corollary~\ref{cor:bound} to $q_b$ to find
+$q_b\preceq s$ with $s\in F$. Since $s$ is generated on a bounded
+target, \eqref{eq:bounded} gives $P_E(s)\ne\varnothing$. This proves
+the pair checks. The same argument with any generated $t$ in place
+of $q_b$ proves the input condition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:trees}]
+For a reduced input $t$ run the procedure of
+Section~\ref{sec:generalalgo}. If $t$ is not a projected realization,
+Lemma~\ref{lem:acceptance} prevents acceptance and
+Lemma~\ref{lem:traversals} guarantees failure of some traversal.
+Otherwise every traversal succeeds. Since $t$ is reduced it is
+generated by Corollary~\ref{cor:complete}, so the enumeration reaches
+a sufficient $E$ by Lemma~\ref{lem:sufficient} unless we accept earlier.
+The procedure therefore terminates with the right answer in both
+cases. Applying Section~\ref{sec:reduction} recovers all full maps,
+restricts them to the original vertices and projects back to the
+input morphism.
+\end{proof}

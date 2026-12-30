@@ -1,0 +1,783 @@
+--- v2/applications.tex
++++ v3/applications.tex
+@@ -10,10 +10,10 @@
+ $F_0,\ldots,F_r$. Form a star with root $a_0$ and children
+ $a_1,\ldots,a_r$. For $\W_k$ use ordinary $k$-edges. For
+ $\Bool(\W_k)$ use bidirected $k$-edges. Run
+-Procedure~\ref{proc:projections} with this star and $\mu_0$.
+-For the ordinary star, Procedure~\ref{proc:ordinary} in step~3
++Algorithm~\ref{alg:projections} with this star and $\mu_0$.
++For the ordinary star, Algorithm~\ref{alg:ordinary} in step~3
+ suffices by Theorem~\ref{thm:ordinary}. For the bidirected star
+-use Procedure~\ref{proc:general} by Theorem~\ref{thm:trees}. Answer that
++use Algorithm~\ref{alg:general} by Theorem~\ref{thm:trees}. Answer that
+ covering fails exactly when some returned map $t$ satisfies
+ \[
+  t(a_l)\in F_l\qquad(0\le l\le r).
+@@ -38,9 +38,13 @@
+ correspondence of Perrin and Pin~\cite{perrin-pin86}, in the
+ formulation of Place and Zeitoun~\cite[Section~8, Theorem~8.2]{pzGeneric},
+ its level $k-\tfrac12$ consists of the languages definable in
+-$\Sigma_k[<]$. Here we use the inductive syntax of
+-Section~\ref{sec:syntax}, quantifying over positions with order, equality
+-and letter predicates. Taking Boolean combinations gives level $k$.
++$\Sigma_k[<]$. On nonempty words the prefix description agrees with
++the inductive syntax of Section~\ref{sec:syntax}. As shown in
++Appendix~\ref{app:prefix}, the same choices on $\eps$ are available
++in $\W_k$ and in the inductive fragment. At $k=1$ only $A^*$ can
++contain $\eps$, while at $k\ge2$ we can choose membership of $\eps$
++independently. Taking Boolean
++combinations gives level $k$.
+ 
+ \begin{corollary}\label{cor:logic}
+ Given a positive integer $k$ and a finite automaton, we can decide
+@@ -54,16 +58,40 @@
+ The only possible separator is the language itself.
+ \end{proof}
+ 
+-Appendix~\ref{app:prefix} explains the prefix description on
+-nonempty words and the choice on $\eps$. In the opening example
+-the least $k$ is two.
++For instance the language over $\{a,b,c\}$ of words containing an
++$a$ and ending in $a$ or $c$, from Section~\ref{sec:sep}, belongs to
++$\Sigma_2[<]$ and does not belong to $\Sigma_1[<]$.
+ 
+ \subsection{Computing Place's trees}\label{sec:place}
+ 
+-The ordinary algorithm also gives the following consequence for the
+-trees introduced by Place~\cite[Sections~IV.A--B]{place15}. It is
+-important here that each bound on quantifier rank can have its own
+-tuple of witnessing words.
++We recall the trees of Place~\cite[Sections~IV.A--B]{place15}.
++Fix a morphism $\mu_0\colon A^*\to M_0$ into a finite monoid and
++positive levels $i_1,\ldots,i_h$. To enumerate the possible labelled trees put
++\[
++ M(0)=M_0,\qquad M(r+1)=M_0\times\mathcal P(M(r)).
++\]
++A pair specifies the label at the root and the set of labelled
++subtrees at its children. Each element of $M(h)$ describes a tree
++of depth at most $h$. A subtree occurring at different parents
++gives separate occurrences.
++
++A \emph{$\Sigma_{i_1,\ldots,i_h}$-tree} for $\mu_0$ is such an
++element satisfying the following condition. For every quantifier
++rank bound $q$ there must exist an assignment of words to the vertices
++such that the image of each word is the label at its vertex and the
++following implications hold. For each child at depth $d$, every
++$\Sigma_{i_d}[<]$
++sentence of rank at most $q$ true on the word at its parent must
++also be true on the child's word. The assignment may depend on $q$.
++For a given $q$ the same word must serve on every edge incident to
++a vertex, since the word chosen for a child is reused as the root
++word of its subtree in Place's recursive definition.
++
++For $\Sigma_i[<]$ Place allows $i$ blocks starting existentially
++or fewer blocks
++starting either way. The rank is the maximum nesting depth of
++quantifiers in the original sentence, before conversion to prefix
++form.
+ 
+ \begin{corollary}\label{cor:place}
+ Given a morphism $\mu_0\colon A^*\to M_0$ into a finite monoid and
+@@ -71,34 +99,18 @@
+ $\Sigma_{i_1,\ldots,i_h}$-trees for $\mu_0$.
+ \end{corollary}
+ \begin{proof}
+-To enumerate the possible labelled trees put
+-\[
+- M(0)=M_0,\qquad M(r+1)=M_0\times\mathcal P(M(r)).
+-\]
+-A pair specifies the value at the root and the set of labelled
+-subtrees at its children. For each element of $M(h)$ order the
+-children arbitrarily, give the root level zero and use ordinary
+-$i_d$-edges from depth $d-1$ to depth $d$. A subtree occurring at
+-different parents gives separate occurrences. For the trivial base
+-apply Theorem~\ref{thm:ordinary} with
+-$k=\max(\{1\}\cup\{i_1,\ldots,i_h\})$. Keep the element precisely
+-when the map assigning its labels to the vertices is a projected
+-realization.
++For each element of $M(h)$ order the children arbitrarily, give
++the root level zero and use ordinary $i_d$-edges from depth $d-1$
++to depth $d$. For the trivial base apply Theorem~\ref{thm:ordinary}
++with $k=\max(\{1\}\cup\{i_1,\ldots,i_h\})$. Keep the element
++precisely when the map assigning its labels to the vertices is a
++projected realization.
+ 
+-We verify that this decides Place's condition. For each rank bound
+-$q$ it asks for a word at each vertex with image equal to its label.
+-Every $\Sigma_{i_d}[<]$ sentence of rank at most $q$ true at a parent
+-must be true at each child at depth $d$. A word chosen for a child
+-is reused as the root word of its subtree. This is exactly the
+-simultaneous assignment required by the recursive definition.
+-
+-Place allows a prefix of $i$ blocks starting existentially, or
+-fewer blocks starting either way. The rank is the maximum nesting
+-depth of quantifiers in the original sentence, before conversion
+-to prefix form. As we show in Appendix~\ref{app:place}, each such
+-sentence defines a language of $\W_i$ on all words. Conversely,
+-each language of $\W_i$ is a finite union of finite intersections
+-of these sentence languages, allowing empty operations.
++We verify that this decides Place's condition. As we show in
++Appendix~\ref{app:place}, each of his $\Sigma_i[<]$ sentences
++defines a language of $\W_i$ on all words. Conversely each language
++of $\W_i$ is a finite union of finite intersections of these sentence
++languages, allowing empty operations.
+ 
+ If the condition holds for every $q$, choose witnessing tuples for
+ increasing $q$ and take limits at all vertices along one common
+@@ -160,7 +172,8 @@
+ 
+ \runin{Uniformity}
+ For each fixed alphabet and base of Theorem~\ref{thm:sep} the same
+-choice of $\eta$ works at all levels. Recall that~\eqref{eq:powers}
++morphism $\eta$ of Lemma~\ref{lem:augmentation} works at all levels.
++Recall that~\eqref{eq:powers}
+ asks that equal images imply agreement of the $\omega$-powers on
+ $\V$. If we vary the alphabet or the base, either separation procedure
+ still suffices when such a morphism is supplied. With base separation and
+--- v2/arbitrary.tex
++++ v3/arbitrary.tex
+@@ -34,7 +34,7 @@
+ transitivity at each level. We call this operation pulling back along
+ $f$.
+ 
+-\begin{procedure}[The $n$-th traversal test]\label{proc:traversal}
++\begin{definition}[The $n$-th traversal test]\label{def:traversal}
+ Given a target $T$, any map $t\in K_T$ and $n\ge1$, construct an
+ ordinary tree $U_n$ and a map $f_n\colon U_n\to T$. Keep the root
+ of $T$. Replace each nonroot block at level $i$, even a singleton,
+@@ -48,9 +48,16 @@
+ each just once, at the last vertex of the path.
+ \end{itemize}
+ Apply the construction recursively to all attached subtrees.
+-The resulting $U_n$ is normalized. Sending each occurrence to its
+-original vertex gives a tree map $f_n$. Indeed, within the block
+-every vertex can reach every other by $i$-arrows. Thus we can enter
++Let $f_n$ send each occurrence to its original vertex.
++Reduce $t\circ f_n$ afresh by Lemma~\ref{lem:reduce} with the same
++$\mu$, and call the reduced restriction $t_n$. The $n$-th traversal
++test succeeds if Algorithm~\ref{alg:ordinary} accepts $t_n$, that
++is, if $L(t_n)\ne\varnothing$.
++\end{definition}
++
++The resulting $U_n$ is normalized and $f_n$ is a tree map. Indeed,
++within a block at level $i$ every vertex can reach every other by
++$i$-arrows. Thus we can enter
+ at any vertex and leave from the last vertex by a path to any
+ outgoing $i$-edge. In contrast, to use a higher edge we must be
+ at the vertex where it starts.
+@@ -79,21 +86,17 @@
+ The final step from $c$ to $J$ stands for the path from $c$ through
+ $b$ to $J$.
+ 
+-Reduce $t\circ f_n$ afresh by Lemma~\ref{lem:reduce}, using the
+-same $\mu$. Even for a reduced input, identical branches formerly
+-attached to distinct parents can become siblings at the last vertex
+-of a path. Write $t_n$ for the reduced restriction.
+-Return the answer of Procedure~\ref{proc:ordinary} on $t_n$.
+-Thus the test succeeds if and only if $L(t_n)\ne\varnothing$.
+-\end{procedure}
++The new reduction matters even for a reduced input. Identical
++branches formerly attached to distinct parents can become siblings
++at the last vertex of a path.
+ 
+ \begin{lemma}[Traversals]\label{lem:traversals}
+ The map $t$ is a projected realization of $T$ if and only if it passes
+ the $n$-th test for every $n\ge1$.
+ \end{lemma}
+ \begin{proof}
+-By reduction and Theorem~\ref{thm:ordinary} with its decision
+-procedure, the $n$-th test succeeds exactly when $t\circ f_n$ is a
++By reduction and the correctness of Algorithm~\ref{alg:ordinary},
++the $n$-th test succeeds exactly when $t\circ f_n$ is a
+ projected realization of $U_n$. Pullback along $f_n$ gives one direction.
+ 
+ Conversely, take a realization of each $U_n$ with projection
+@@ -121,22 +124,25 @@
+ 
+ \subsection{Finite sets of merges}\label{sec:pairs}
+ 
+-To prove that all traversals succeed, we shall allow certain merges
+-when forming regular languages on arbitrary targets. We have to say
+-which merges to use and how to check them. We begin by making a finite
+-choice and computing the languages for that choice.
++To establish success on all traversals we again use generator
++languages for merges. We cannot always form the comparison of
++Section~\ref{sec:update}. If a bidirected $j$-edge meets the root
++of the middle, resetting just that root to level zero would give
++the edge endpoints different levels, contrary to normalization.
++We shall first choose a finite set of merges and compute regular
++languages using those merges. We can then use the languages
++themselves to check the comparisons.
+ 
+ A pair $(p,m)$ consists of an idempotent map $p\in K_P$ on a target
+ $P$ and a map $m\in K_S$ such that at least two copies of $S$ are
+ attached at the root of $P$ by ordinary $j$-edges, $j\ge1$. The
+-order of the children is part of the trees. Enumerate all finite
+-sets $E$ of such pairs, including the empty set. For example, take
+-successive bounds on the number of vertices of $P$, list all pairs
+-up to the bound, and take every subset. Repetitions cause no problem.
+-The enumeration uses no profinite words.
+-
+-\runin{Languages for a fixed $E$}
+-Define $P_E(t)\subseteq A^*$ for all maps $t$ on all targets by
++order of the children is part of the trees. For any bound on the
++number of vertices of $P$, we can list all these pairs up to the
++bound without using profinite words.
++
++\begin{definition}[Languages for a fixed $E$]\label{def:fixed}
++For a finite set $E$ of pairs define $P_E(t)\subseteq A^*$ for
++all maps $t$ on all targets by
+ the least family closed under the following rules. On each $T$ use
+ the unit, letters and products
+ \[
+@@ -153,23 +159,19 @@
+ matchings in the conclusion of Section~\ref{sec:update}, moving the
+ other values $s$ with their vertices. Thus one pair can give several
+ different conclusions, even on the same target.
+-
+-\begin{procedure}[Automaton for $P_E(t)$]\label{proc:fixed}
+-Given a finite set $E$ of pairs, a target $T$ and $t\in K_T$, use
+-the multiplication automaton of Procedure~\ref{proc:root}, with the
+-same diagonal letters. In step~2 use only merges into $T$ with
+-$(p,m)\in E$. For each such merge make a single recursive call
+-on $E,p$ for the automaton of $P_E(p)$. Use this language as a
+-generator of value $g=(s,eme')$. Return the automaton with final
+-state $t$ as in step~3.
+-\end{procedure}
+-The checks on $E$ will be made separately in
+-Procedure~\ref{proc:check}.
++\end{definition}
+ 
+ \begin{lemma}\label{lem:least}
+-Procedure~\ref{proc:fixed} terminates and computes the least family above.
++Given a finite set $E$ of pairs and a map $t$ on any target $T$,
++we can compute an automaton for $P_E(t)$.
+ \end{lemma}
+ \begin{proof}
++Use Lemma~\ref{lem:products} with the diagonal letters and the
++following generators. For each merge into $T$ with $(p,m)\in E$
++make just one recursive call, for the automaton of $P_E(p)$ with
++the same $E$. Take $P_E(p)$ as a generator language of value
++$g=(s,eme')$. We make no comparison in this computation.
++
+ Let $d_S$ be the multiplicity of $S$ at the root of $T$. Each
+ recursive call duplicates one existing branch, so
+ \[
+@@ -178,11 +180,12 @@
+ decreases by one. The sum ranges over the distinct trees present,
+ a set unchanged by duplication. Thus the computation terminates.
+ 
+-The path languages satisfy all rules. For products concatenate paths,
+-multiplying the $K_T$-states between generator transitions on the
+-second path on the left by the final value of the first. Use the
+-same generator words on the translated transitions. For each allowed merge a single transition out
+-of the unit state gives the required inclusion. Conversely take any
++The path languages satisfy the rules of Definition~\ref{def:fixed}.
++The empty path and letters are included. Concatenating two lists
++of generators gives the product rule, since this multiplies each
++$K_T$-state on the second path on the left by the final value of
++the first. For each allowed merge a single generator transition
++out of the unit gives the required inclusion. Conversely take any
+ family satisfying the rules. By induction on the sum above each
+ merge transition reads words in that family's premise language.
+ The merge rule puts them into the language for its value. Letters
+@@ -269,42 +272,55 @@
+ 
+ \subsection{The two tests and the stopping rule}\label{sec:generalalgo}
+ 
+-\begin{procedure}[Checking a set of pairs]\label{proc:check}
+-Given a finite set $E$ of pairs and any map $t$ on a target $T$,
+-check the following conditions. Compute the automata for all
+-languages needed below by Procedure~\ref{proc:fixed}.
+-\begin{enumerate}
+-\item For each $(p,m)\in E$, with $m$ on $S$ rooted at level $j$,
+-and every level-$j$ vertex $b$ of $S$, form $q_b$.
++\begin{definition}[Pair checks and input condition]\label{def:check}
++Let $E$ be a finite set of pairs and $t$ a map on a target $T$.
++The \emph{pair checks} require, for each $(p,m)\in E$ with $m$
++on $S$ rooted at level $j$ and each level-$j$ vertex $b$ of $S$,
++the following condition on $q_b$ of Definition~\ref{def:comparison}.
+ \begin{itemize}
+-\item For $j=1$ require that $P_E(p)$ be inseparable from $P_E(q_b)$
+-by the supplied class $\V$ or $\W_1$. Ask the separation question
+-in this order and require a negative answer.
+-\item For $j>1$ require that $P_E(s)$ be nonempty for some $s$
+-with $q_b\preceq s$. The comparison with the premise is already
+-expressed by the joining edge.
++\item If $j=1$, $P_E(p)$ cannot be separated from $P_E(q_b)$
++by the supplied class $\V$ or $\W_1$.
++\item If $j>1$, $P_E(s)$ is nonempty for some $s$ with
++$q_b\preceq s$.
+ \end{itemize}
+-\item Independently require that $P_E(s)$ be nonempty for some $s$
+-with $t\preceq s$. We call this the \emph{input condition}.
+-\end{enumerate}
+-All the searches start at level zero. Use the same $E$ throughout,
+-including in the input condition when $E=\varnothing$.
+-Return yes if all conditions hold and no otherwise.
+-\end{procedure}
+-
+-\begin{procedure}[Decision for an arbitrary tree]\label{proc:general}
++Independently, the \emph{input condition} requires that $P_E(s)$
++be nonempty for some $s$ with $t\preceq s$.
++\end{definition}
++
++Both conditions are decidable. The searches for replacements start
++at level zero and are finite by Section~\ref{sec:replace}. For
++each map considered, Lemma~\ref{lem:least} gives the automaton we
++need for separation or nonemptiness.
++
++\begin{algorithm}[Deciding arbitrary trees]\label{alg:general}
+ Given a reduced map $t$ on a target $T$, with $\mu$ satisfying
+ \eqref{eq:powers}, decide whether $t$ is a projected realization.
+-Start with $n=1$.
++Enumerate the finite sets $E$ of Section~\ref{sec:pairs} by taking
++successively larger bounds on premise size and listing all subsets
++of the pairs up to each bound, including the empty set.
++
++Whenever an automaton for $P_E(s)$ is needed, apply
++Lemma~\ref{lem:least}. Use the product construction of
++Lemma~\ref{lem:products} with the diagonal letters and one recursive
++call for $P_E(p)$ per allowed merge. There is no recursive call on
++a comparison. For $n=1,2,\ldots$ perform the following steps.
+ \begin{enumerate}
+-\item Run Procedure~\ref{proc:traversal} on $T,t,n$. If it fails,
+-reject $t$ and stop.
+-\item Take the $n$-th set $E$ in the enumeration of
+-Section~\ref{sec:pairs}. If Procedure~\ref{proc:check} answers yes
+-on $E,t$, accept $t$ and stop.
+-\item Increase $n$ by one and repeat from step~1.
++\item Construct $f_n$ of Definition~\ref{def:traversal}, reduce
++$t\circ f_n$ afresh under $\mu$ and run Algorithm~\ref{alg:ordinary}
++on the reduced restriction. If it rejects, reject $t$ and stop.
++\item Take the $n$-th set $E$. For each $(p,m)\in E$ with $m$ on
++$S$ rooted at level $j$, form $q_b$ for every level-$j$ vertex $b$
++of $S$ and perform the pair check of Definition~\ref{def:check}.
++At $j=1$ ask for separation of $P_E(p)$ from $P_E(q_b)$ by the
++supplied class $\V$ or $\W_1$ and require a negative answer.
++At $j>1$ look for a replacement $q_b\preceq s$ with
++$P_E(s)\ne\varnothing$.
++\item With the same $E$ look for a replacement $t\preceq s$ with
++$P_E(s)\ne\varnothing$, even if $E$ is empty. If the pair checks
++and this input condition all hold, accept $t$ and stop. Otherwise
++go on to $n+1$.
+ \end{enumerate}
+-\end{procedure}
++\end{algorithm}
+ 
+ Each step is finite by the ordinary decision, Lemma~\ref{lem:least}
+ and the finite searches for replacements. Lemma~\ref{lem:traversals}
+--- v2/background.tex
++++ v3/background.tex
+@@ -45,16 +45,17 @@
+ define $A^+=A^*\setminus\{\eps\}$ and $\{\eps\}$, respectively,
+ and both are Boolean combinations of existential sentences. Both
+ languages already belong to $\Bool(\W_1)$ over the trivial base,
+-since $A^+=\bigcup_{a\in A}A^*aA^*$. Insisting on a nonempty
+-existential block at the start of every nonconstant sentence would
+-exclude the second language.
++since $A^+=\bigcup_{a\in A}A^*aA^*$. A sentence beginning with an
++existential quantifier is always false on $\eps$, even for an
++empty alphabet.
+ 
+ \subsubsection{Place's convention}\label{app:place}
+ For Corollary~\ref{cor:place} we need the convention of
+ Place~\cite[Section~II]{place15}. The prefix can have $i$ blocks
+ starting existentially, or fewer blocks starting either way. A
+ sentence with such a prefix, even when given before conversion to
+-prefix form, belongs to our inductive fragment on \emph{all} words.
++prefix form, is equivalent on \emph{all} words to a sentence of
++our inductive fragment.
+ To see this, push negations down to atoms. Along each branch of
+ the formula the quantifiers occur in the same order as in the
+ prefix, since bringing out quantifiers across the other operand
+--- v2/ordinary.tex
++++ v3/ordinary.tex
+@@ -6,13 +6,35 @@
+ a given morphism into a finite monoid, uniformly in $k\ge1$.
+ \end{theorem}
+ 
+-\begin{procedure}[Decision for an ordinary tree]\label{proc:ordinary}
++\begin{algorithm}[Deciding ordinary trees]\label{alg:ordinary}
+ Given a reduced map $t\in K_T$ on an ordinary target $T$, with
+ $\mu$ satisfying~\eqref{eq:powers}, decide whether $t$ is a projected
+-realization. Call Procedure~\ref{proc:root} for the automaton of
+-$L(t)$. Accept if its final state is reachable from its initial
+-state, and reject otherwise.
+-\end{procedure}
++realization. Compute the automaton for $L(t)$ recursively as follows.
++A call on a map $r$ on an ordinary target $R$ returns an automaton
++for $L(r)$, even when $r$ is unreduced.
++\begin{enumerate}
++\item Start with the generators $\{c\}$ of value $\diag_R(c)$ for
++$c\in A$. Consider every premise obtained from $R$ by duplicating
++one branch $S$ on a $j$-edge at the root within the bound $C_S$.
++Enumerate all orders, flank positions and matchings, and all maps
++$p=(s,e,e')=p^2$ on the premise and $m$ on $S$. Perform steps~2
++and~3 for each choice.
++\item Reset the root of $m$ to level zero, keeping
++all children. For $j=1$ this gives $q$. For $j>1$ join $p$ to the
++reset middle by Definition~\ref{def:join} to obtain $q$. Call the
++construction recursively on the unchanged $p$ and on $q$.
++\item For $j=1$ ask whether $L(p)$ can be separated from $L(q)$
++by the supplied class $\V$ or $\W_1$. On a negative answer add
++$L(p)$ with value
++$(s,eme')$. For $j>1$ add this same generator if $L(q)$ is nonempty.
++\item After all choices return the automaton of Lemma~\ref{lem:products}
++for $r$ with these generators. If no duplication is possible this
++uses only the diagonal letters.
++\end{enumerate}
++In the automaton returned for the input $t$, test reachability of
++the final state from the initial state. Accept if it is reachable
++and reject otherwise.
++\end{algorithm}
+ 
+ \begin{proof}[Proof of Theorem~\ref{thm:ordinary}]
+ Normalization and reduction preserve ordinary trees. If $t$ is a
+@@ -20,9 +42,9 @@
+ at the root of a realization. By Theorem~\ref{thm:roots}(i),
+ $\cl{L(t)}$ and hence $L(t)$ are nonempty. Conversely, any word in
+ $L(t)$ gives a realization with projection $t$ by
+-Theorem~\ref{thm:roots}(ii). Thus Procedure~\ref{proc:projections}
+-with Procedure~\ref{proc:ordinary} in step~3 gives all projected realizations on the original vertices
+-under the input morphism.
++Theorem~\ref{thm:roots}(ii). Thus Algorithm~\ref{alg:projections}
++with Algorithm~\ref{alg:ordinary} in step~3 gives all projected
++realizations on the original vertices under the input morphism.
+ \end{proof}
+ 
+ \begin{example}\label{ex:parity}
+--- v2/overview.tex
++++ v3/overview.tex
+@@ -72,10 +72,13 @@
+ for all $l$ at the full level. We allow branches of arbitrary
+ depth and comparisons at different levels, using an ordinary
+ $j$-edge for $\le_j$ and a bidirected one for $\equiv_j$.
++A vertex reached from its parent by a $j$-edge has level $j$.
++When we detach a subtree its root keeps this level.
+ Given such a tree and a finite morphism, we compute all assignments
+ of monoid values obtainable as images of profinite words satisfying
+ the comparisons. We call these assignments \emph{projected
+-realizations} (Theorem~\ref{thm:trees}).
++realizations} (Theorem~\ref{thm:trees}). Algorithm~\ref{alg:projections}
++reduces their computation to deciding one map at a time.
+ 
+ \runin{How to add a branch}
+ We first give rules for generating a map of monoid values on the
+@@ -107,9 +110,10 @@
+  h=h^3\le_j y_1zy_2 .
+ \]
+ This \emph{merge} reduces the number of copies by one. We first
+-require the map with the two copies to be idempotent as well.
+-In the premise of the example with two children every value is
+-the identity.
++require the map with the two copies to be idempotent as well,
++so that we can split the output of a merge when we split its root
++word. In the example with two children every value of the premise
++is the identity.
+ 
+ For the algorithm we can justify the edge with a weaker comparison.
+ For $j>1$ it suffices that $z\le_{j-1}h$. Indeed, write a language
+@@ -132,9 +136,9 @@
+ attach the two resulting lists at $x$ and $y$, multiplying the
+ answers gives the attachment at $u$. Thus failure at a product
+ implies failure at a factor. Splitting also lets us drop the
+-idempotence requirement on the finite map. We can therefore attach
+-the requested maps to a merge premise and repeat the merge without
+-changing them. Failure at a merge implies failure in its premise,
++idempotence requirement on the finite map. If we can attach the
++requested maps to a merge premise, we can therefore repeat the
++merge without changing them. Failure at a merge implies failure in its premise,
+ where a different branch occurs once more.
+ 
+ What about a limit of products? We can retain values along a
+@@ -147,14 +151,22 @@
+  h\le_1 hbh .
+ \]
+ Indeed $h$ and $hbh$ are limits of $u_n$ and $u_nbu_n$, whose
+-lengths tend to infinity. They agree on the base, as do their
+-$(\omega+1)$-powers, the limits of their $(n!+1)$-st powers. Lemma~\ref{lem:lift} with $v=h$ and $z=hbh$
++lengths tend to infinity. Both sequences eventually avoid each
++finite language and belong to each cofinite language. The same
++holds if we raise the $n$-th terms to the power $n!+1$, so the
++$(\omega+1)$-powers of the two limits agree on the base. Indeed,
++in each finite monoid the $n$-th images eventually equal the images
++of the limits before we take these powers.
++Lemma~\ref{lem:lift} with $v=h$ and $z=hbh$
+ gives $h\le_1 h(hbh)h=hbh$. Thus a leaf above the root can have
+ image $\{a,b\}$ at the limit although it cannot have this image
+ above any $u_n$.
+ 
+-To deal with failure at a limit we use Simon's factorization forest
+-theorem. We find factors $pzp$ of $u$ with $p$ and $z$ tending to
++Suppose now that attachment fails at the limit but succeeds at
++every generator occurring as a factor of the pair consisting of
++$u$ and the old map. These generators are the unit, the diagonal
++letters and the outputs of merges. We use Simon's factorization
++forest theorem to find factors $pzp$ of $u$ with $p$ and $z$ tending to
+ the same idempotent. For a sufficiently late such factor there is a
+ list possible separately above $pzp$ that we cannot attach jointly
+ at the idempotent limit with the old map on this factor. Moreover
+@@ -169,10 +181,10 @@
+ give the argument.
+ 
+ \runin{Two decisions}
+-For ordinary trees we compute a regular language whose closure
+-contains the roots obtained by the rules for a given map. From a
+-word in the language we can recover a realization with this map,
+-possibly at a different root word. After deleting repeated identically
++For ordinary trees Algorithm~\ref{alg:ordinary} computes a regular
++language whose closure contains the roots obtained by the rules for
++a given map. For each word in this language we prove that there is
++a realization with this map, possibly at a different root word. After deleting repeated identically
+ labelled branches, attachment lets us generate the projection of
+ every realization by working up from the leaves. Thus nonemptiness
+ of the language decides whether the map is a projected realization.
+@@ -203,10 +215,12 @@
+ ordinary tree may stand for a whole directed path of $j$-edges
+ entering a merged branch. It can end at any vertex of level $j$
+ in the branch, including its root. We check one comparison for
+-each such endpoint. Section~\ref{sec:accept} shows how to recover
+-realizations on the ordinary trees from these checks.
+-Section~\ref{sec:replacement} proves that a finite set suffices
+-by replacing arbitrarily large trees by members of a finite family
+-while retaining the values and the decrease needed in the proof.
+-We need only the existence of this family, since we can alternate
+-finite steps of the searches for rejection and acceptance.
++each such endpoint. The input map must also satisfy a separate
++condition using this same finite set. Section~\ref{sec:accept}
++shows that these checks together imply the existence of realizations
++on all the ordinary trees. In Section~\ref{sec:replacement} we show
++that a finite set suffices by replacing generated maps on arbitrarily
++large trees by members of a finite family while retaining the values
++and the decrease needed in the proof. We need only the existence of
++this family, since Algorithm~\ref{alg:general} alternates finite
++steps of the searches for rejection and acceptance.
+--- v2/paper.tex
++++ v3/paper.tex
+@@ -6,7 +6,7 @@
+ \definecolor{ink}{HTML}{16495B}
+ \definecolor{accent}{HTML}{905122}
+ \theoremstyle{definition}
+-\newtheorem{procedure}{Procedure}
++\newtheorem{algorithm}{Algorithm}
+ \setcounter{tocdepth}{1}
+ \emergencystretch=1em
+ \newcommand{\runin}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+--- v2/preliminaries.tex
++++ v3/preliminaries.tex
+@@ -55,7 +55,7 @@
+ where $n\ge0$, the $a_i$ are letters and the $L_i$ belong to
+ the given class.
+ We shall use a description of $\W_{i+1}$ by marked products in
+-which the factors belong to complements of languages in $\W_i$.
++which each factor language belongs to $\co\W_i$.
+ 
+ \begin{lemma}\label{lem:pol}
+ Polynomial closure preserves quotienting lattices of regular languages.
+@@ -68,8 +68,7 @@
+ by complements is the one in~\cite[Proposition~4.4]{pzGeneric}.
+ We give a proof of Lemma~\ref{lem:pol} in Appendix~\ref{app:pol}.
+ The two forms of concatenation will allow us to cut a word at a
+-letter or between two factors. Complements will reverse the direction
+-of the comparison on those factors.
++letter or between two factors.
+ 
+ \subsection{Quantifier blocks}\label{sec:syntax}
+ For the logical applications we use first-order formulas on positions
+--- v2/replacement.tex
++++ v3/replacement.tex
+@@ -303,14 +303,14 @@
+ \end{proof}
+ 
+ \begin{proof}[Proof of Theorem~\ref{thm:trees}]
+-For a reduced input $t$ run Procedure~\ref{proc:general}. If $t$ is not a projected realization,
++For a reduced input $t$ run Algorithm~\ref{alg:general}. If $t$ is not a projected realization,
+ Lemma~\ref{lem:acceptance} prevents acceptance and
+ Lemma~\ref{lem:traversals} guarantees failure of some traversal.
+ Otherwise every traversal succeeds. Since $t$ is reduced it is
+ generated by Corollary~\ref{cor:complete}, so the enumeration reaches
+ a sufficient $E$ by Lemma~\ref{lem:sufficient} unless we accept earlier.
+ The procedure therefore terminates with the right answer in both
+-cases. Procedure~\ref{proc:projections} thus recovers all full maps,
++cases. Algorithm~\ref{alg:projections} thus recovers all full maps,
+ restricts them to the original vertices and projects back to the
+ input morphism.
+ \end{proof}
+--- v2/roots.tex
++++ v3/roots.tex
+@@ -17,11 +17,15 @@
+ 
+ \subsection{Augmentation before reduction}\label{sec:reduction}
+ 
+-The lifting argument for a $1$-edge asks for agreement of
+-$(\omega+1)$-powers on $\V$. We shall combine two realizations with
+-the same idempotent root image by appending the idempotent power of
+-one root to the other. To preserve the agreement in this operation
+-we shall need a morphism $\mu$ satisfying
++For a merge we shall allow any word of a regular language computed
++for the premise. For each such word we shall prove the existence of
++a realization of the premise, while the comparison with the middle
++may give another with a more suitable root.
++
++To use both we shall append the idempotent power of one root to
++the other, the roots having the same idempotent image. Lifting at
++a $1$-edge asks for agreement of $(\omega+1)$-powers on $\V$.
++To preserve this agreement we shall need a morphism $\mu$ satisfying
+ \begin{equation*}\tag{*}\label{eq:powers}
+  \mu(u)=\mu(v)\quad\Longrightarrow\quad
+  u^\omega\equiv_\V v^\omega
+@@ -83,10 +87,12 @@
+ Lemma~\ref{lem:augmentation}. If the base varies and such an $\eta$
+ is supplied, either separation procedure suffices.
+ 
+-\begin{procedure}[All projected realizations]\label{proc:projections}
+-Given a comparison tree $T_0$ and a morphism $\mu_0\colon A^*\to M_0$
+-into a finite monoid, compute all projected realizations of $T_0$
+-under $\mu_0$. The morphism need not be onto.
++\begin{algorithm}[Computing all projected realizations]\label{alg:projections}
++Fix $A,\V$ as in Theorem~\ref{thm:trees}, a separation procedure for
++$\V$ or $\W_1$ and an augmenting morphism $\eta$ satisfying
++\eqref{eq:powers}. Given a comparison tree $T_0$ and a morphism
++$\mu_0\colon A^*\to M_0$ into a finite monoid, compute all projected
++realizations of $T_0$ under $\mu_0$. The morphism need not be onto.
+ \begin{enumerate}
+ \item Form $\mu=(\mu_0,\eta)$ onto its image $M$, computed by closing
+ the unit and the letter images under products until no new element
+@@ -97,13 +103,13 @@
+ \item For each full map separately, perform the reduction of
+ Lemma~\ref{lem:reduce}. Test whether the reduced restriction $t$
+ on the remaining tree $T$ is a projected realization under $\mu$.
+-Use Procedure~\ref{proc:ordinary} for ordinary trees and
+-Procedure~\ref{proc:general} in general. On success retain the
++Use Algorithm~\ref{alg:ordinary} for ordinary trees and
++Algorithm~\ref{alg:general} in general. On success retain the
+ \emph{full map before deletion}.
+ \item Restrict every retained map to $V(T_0)$ and apply $\pi$ at
+ each vertex. Return the set of these maps.
+ \end{enumerate}
+-\end{procedure}
++\end{algorithm}
+ 
+ Normalization and reduction preserve the existence of a realization
+ as proved in Lemmas~\ref{lem:normal} and~\ref{lem:reduce}. For each
+@@ -132,7 +138,8 @@
+ both multiplicity bounds we use this $M$. A \emph{target} is a
+ normalized tree rooted at level zero with multiplicities at most
+ $C_S$ for each $S$. Its root block is a singleton. The input in
+-step~3 is reduced, but a premise used in deciding it need not be.
++step~3 of Algorithm~\ref{alg:projections} is reduced, but a premise
++used in deciding it need not be.
+ 
+ \subsection{What the root language must provide}
+ 
+@@ -168,8 +175,37 @@
+ 
+ By Lemma~\ref{lem:generators}, the graph of $D_T$ is generated by
+ the unit, diagonal letters and merge outputs using products and limits.
+-We will use a finite automaton to take products. It remains to find
+-regular languages to use for the merge outputs.
++We will use a finite automaton to take products. The same construction
++will serve later for trees with bidirected edges.
++
++\begin{lemma}[Products of generators]\label{lem:products}
++Let $T$ be any target. Given a finite list $\mathcal H$ of pairs
++$(H,g)$, with $H$ a regular language given by an automaton and
++$g\in K_T$, and given $t\in K_T$, we can compute an automaton for
++\[
++ \left\{w\in A^*:(w,t)\in
++   \left(\bigcup_{(H,g)\in\mathcal H}H\times\{g\}\right)^*\right\}.
++\]
++Here the star takes all finite products in $A^*\times K_T$,
++including the unit $(\eps,1_{K_T})$. We call $H$ a \emph{generator
++language} of value $g$.
++\end{lemma}
++\begin{proof}
++Take states $K_T$ with initial state $1_{K_T}$ and final state $t$.
++For each $(H,g)\in\mathcal H$ and each $a\in K_T$, allow a transition
++from $a$ to $ag$ reading any word of $H$. Use a fresh copy of the
++automaton for $H$, with empty transitions from $a$ to its initial
++state and from its final states to $ag$.
++
++Split a path at its visits to $K_T$. Each piece reads a generator
++word and multiplies the current value on the right by the value of
++that generator. Conversely every product in the display gives such
++a path from $1_{K_T}$ to $t$. The empty path gives $(\eps,1_{K_T})$.
++Other paths may also read $\eps$, even with a different value.
++\end{proof}
++
++We shall use $\{c\}$ with value $\diag_T(c)$ for each letter $c$.
++It remains to find the generator languages for the merge outputs.
+ 
+ \runin{Finite choices for a merge}
+ For any target $T$ choose a distinguished subtree $S$ attached at
+@@ -191,8 +227,8 @@
+  z\le_{j-1}v'&\text{if }j>1 .
+  \end{cases}
+ \]
+-For $j=1$ the separation procedure will supply the comparison via
+-Lemma~\ref{lem:pairs}. For $j>1$ we can express it by an ordinary
++For $j=1$ a negative answer to a separation question will imply
++the existence of witnesses by Lemma~\ref{lem:pairs}. For $j>1$ we can express it by an ordinary
+ edge from the middle to the premise. To do this we have to respect
+ the order of levels on paths.
+ 
+@@ -245,41 +281,26 @@
+ Here $p_0,m_0$ are the two root values. The dots stand for the
+ children of the middle, all retained at the reset root.
+ 
+-\begin{procedure}[Automaton for $L(t)$]\label{proc:root}
+-Given an ordinary target $T$ and any $t\in K_T$, construct an
+-automaton for $L(t)$ as follows. A generator of value $g$ is
+-specified by a regular language of words that may be read with
+-that value.
+-\begin{enumerate}
+-\item For each $c\in A$ use the language $\{c\}$ with value
+-$\diag_T(c)$.
+-\item Enumerate all finite choices above for a merge into $T$, including
+-every permissible duplication, order, position, matching and choice
+-of $p=p^2$ and $m$. There is no test for generation. For each choice
+-make two recursive calls, computing an automaton for $L(p)$ on the
+-unmodified premise and one for $L(q)$ on the comparison.
++\begin{definition}[Root languages]\label{def:root}
++For every ordinary target $T$ and every $t\in K_T$, even unreduced,
++let $L(t)$ be the language of Lemma~\ref{lem:products} with the
++following generators. Use the diagonal letters and consider all
++merge choices into $T$ as above. For each choice use $L(p)$ on
++the unchanged premise and $L(q)$ on the comparison to make the
++following test.
+ \begin{itemize}
+-\item If $j=1$, ask whether $L(p)$ can be separated from $L(q)$ by
+-the supplied class $\V$ or $\W_1$. The test succeeds on a negative
+-answer.
++\item If $j=1$, the test succeeds if $L(p)$ cannot be separated from
++$L(q)$ by the supplied class $\V$ or $\W_1$.
+ \item If $j>1$, the test succeeds if $L(q)\ne\varnothing$.
+ \end{itemize}
+-On success use \emph{all} of $L(p)$ as a generator language with
++On success include \emph{all} of $L(p)$ as a generator language of
+ value $g=(s,eme')$.
+-\item Use states $K_T$, initial state $1_{K_T}$ and final state $t$.
+-For each generator language of value $g$ and each state $a$ allow
+-a transition from $a$ to $ag$ reading any word of that language.
+-Implement it by a fresh copy of its automaton, with empty transitions
+-into the initial state and from the final states to $ag$. Return
+-the resulting automaton.
+-\end{enumerate}
+-\end{procedure}
+-The empty path supplies the unit. If no duplication is possible only
+-the letter transitions are needed. Thus a word $w$ belongs to $L(t)$
+-exactly when $(w,t)$ is a product of generators in $A^*\times K_T$.
+-The test in step~2 depends only on the merge, whereas the word read
+-can be any word of $L(p)$. In the proof of Theorem~\ref{thm:roots}(ii) this will require
+-two realizations with projection $p$.
++\end{definition}
++
++The test in Definition~\ref{def:root} depends only on the merge,
++whereas the transition may read
++any word of $L(p)$. In the proof of Theorem~\ref{thm:roots}(ii)
++this will require two realizations with projection $p$.
+ 
+ \subsection{Why both calls terminate}\label{sec:decrease}
+ 

@@ -1,0 +1,181 @@
+\section{Separation, covering and first-order logic}\label{sec:applications}
+
+We return to the original decision problems. The tree algorithm
+computes a finite set of maps, so it remains to specify the tree
+and which values to look for at each vertex.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sep}]
+Given automata for $L_0,\ldots,L_r$ with $r\ge1$, compute a common
+recognizing morphism $\mu_0\colon A^*\to M_0$ with accepting sets
+$F_0,\ldots,F_r$. Form a star with root $a_0$ and children
+$a_1,\ldots,a_r$. For $\W_k$ use ordinary $k$-edges. For
+$\Bool(\W_k)$ use bidirected $k$-edges. Compute the projected
+realizations under $\mu_0$ by Theorem~\ref{thm:trees}. Answer that
+covering fails exactly when some returned map $t$ satisfies
+\[
+ t(a_l)\in F_l\qquad(0\le l\le r).
+\]
+
+Indeed, the closure of $L_l$ consists of the profinite words with
+image in $F_l$. Thus at the half-level a map passing the test gives
+one $u\in\cl{L_0}$ and words $v_l\in\cl{L_l}$ with $u\le_k v_l$
+for all $l>0$, and conversely. At the full level the same argument
+uses $u\equiv_k v_l$, since the preorder of $\Bool(\W_k)$ is
+agreement on $\W_k$. Lemma~\ref{lem:pairs} proves the result in
+both cases. Taking $r=1$ gives separation, recovering
+Corollary~\ref{cor:half} in the ordinary case. All constructions
+use $k$ as part of the input.
+\end{proof}
+
+\subsection{The trivial base and the number of quantifier blocks}
+
+For $\V=\{\varnothing,A^*\}$ all idempotents agree, and separation
+amounts to testing whether one of the two languages is empty. The
+resulting hierarchy is the Straubing--Thérien hierarchy. By the
+correspondence of Perrin and Pin~\cite{perrin-pin86}, in the
+formulation of Place and Zeitoun~\cite[Section~8, Theorem~8.2]{pzGeneric},
+its level $k-\tfrac12$ consists of the languages definable in
+$\Sigma_k[<]$. Here we use the inductive syntax of
+Section~\ref{sec:sep}, quantifying over positions with order, equality
+and letter predicates. Taking Boolean combinations gives level $k$.
+
+\begin{corollary}\label{cor:logic}
+Given a positive integer $k$ and a finite automaton, we can decide
+whether its language is definable by a $\Sigma_k[<]$ sentence, and
+whether it is definable by a Boolean combination of such sentences.
+Separation and covering are decidable for both classes.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:sep} to the trivial base. For the first two
+questions separate the language of the automaton from its complement.
+The only possible separator is the language itself.
+\end{proof}
+
+For clarity, the convention on the empty word can also be read off
+from the hierarchy. In $\W_1$ a marked product over the trivial
+base containing $\eps$ must have no mark and be $A^*$. Thus the
+only language of $\W_1$ containing $\eps$ is $A^*$. At every
+subsequent half-level we can choose membership of $\eps$ independently,
+since both $\{\eps\}$ and its complement already belong to
+$\Bool(\W_1)$. On nonempty words the prefix description with at most
+$k$ alternating blocks starting existentially applies. In the opening
+example the least such $k$ is two.
+
+\subsection{Computing Place's trees}\label{sec:place}
+
+The ordinary algorithm also gives the following consequence for the
+trees introduced by Place~\cite[Sections~IV.A--B]{place15}. It is
+important here that each bound on quantifier rank can have its own
+tuple of witnessing words.
+
+\begin{corollary}\label{cor:place}
+Given a morphism $\mu_0\colon A^*\to M_0$ into a finite monoid and
+positive levels $i_1,\ldots,i_h$, we can compute the set of all
+$\Sigma_{i_1,\ldots,i_h}$-trees for $\mu_0$.
+\end{corollary}
+\begin{proof}
+To enumerate the possible labelled trees put
+\[
+ M(0)=M_0,\qquad M(r+1)=M_0\times\mathcal P(M(r)).
+\]
+A pair specifies the value at the root and the set of labelled
+subtrees at its children. For each element of $M(h)$ order the
+children arbitrarily, give the root level zero and use ordinary
+$i_d$-edges from depth $d-1$ to depth $d$. A subtree occurring at
+different parents gives separate occurrences. For the trivial base
+apply Theorem~\ref{thm:ordinary} with
+$k=\max(\{1\}\cup\{i_1,\ldots,i_h\})$. Keep the element precisely
+when the map of prescribed values is a projected realization.
+
+We verify that this tests Place's condition. For each rank bound
+$q$, the condition asks for a word of the prescribed image at each
+vertex, transferring all true $\Sigma_{i_d}[<]$ sentences of rank
+at most $q$ to each child at depth $d$. A word chosen for a child
+is reused as the root word of its subtree. This is exactly the
+simultaneous assignment required by the recursive definition.
+
+In Place's convention the prefix may have $i$ blocks starting
+existentially, or fewer blocks starting either way. The rank is the
+maximum nesting depth of quantifiers in the original sentence. Even
+when the sentence is not in prefix form, it defines a language of
+$\W_i$ on all words. Indeed, after pushing negations down to atoms,
+the quantifiers on each branch of the formula occur in the same order
+in the prenex prefix. Thus the original nesting already satisfies the
+inductive syntax of Section~\ref{sec:sep}.
+Conversely, every language of $\W_i$ is a finite union of finite
+intersections of these sentence languages, allowing empty operations.
+Indeed convert to prefix form on nonempty words and intersect with
+the language of $(\exists x)(x=x)$. For $i\ge2$ one may add $\eps$
+by taking the union with the language of $(\forall x)(x\ne x)$,
+a shorter prefix. For $i=1$ only $A^*$ can contain $\eps$. Equality
+itself is expressible by order. This argument does not require the
+conversion to preserve quantifier rank.
+
+If the condition holds for every $q$, choose witnessing tuples for
+increasing $q$ and take limits at all vertices along one common
+subsequence. Each fixed test of $\W_{i_d}$ uses only finitely many sentences in the
+description just given. Their ranks are eventually covered by $q$.
+The implications persist under finite unions and intersections
+and pass to the limit by regularity. The images also persist, giving
+a realization with the prescribed projection.
+
+Conversely, fix a rank bound $q$. There are only finitely many
+sentence languages of rank at most $q$. With a fixed finite set of
+free variables there are finitely many atoms, hence finitely many
+Boolean combinations up to equivalence. Induct on the rank, adding
+to the atoms formulas obtained by quantifying one more variable in
+a formula of smaller rank. This gives the finiteness assertion for
+sentences. Use one common recognizing morphism for all the rank tests
+at the finitely many edge levels together with $\mu_0$. At each
+vertex choose a finite word agreeing with its profinite word under
+this morphism. This single choice preserves all the required tests
+on all incident edges and the prescribed image. The condition follows
+for every $q$.
+\end{proof}
+
+\subsection{Group languages, dot-depth and varying bases}
+
+A \emph{group language} is recognized by a morphism into a finite
+group. These languages form a quotienting Boolean algebra. We can
+take products of the groups for Boolean operations, and for quotients
+we can change the accepting set. The only idempotent in a group
+is its identity, so every idempotent profinite word agrees with
+$\eps$ on this base.
+
+Place and Zeitoun~\cite[Theorem~8]{pzStrike} give a decision
+procedure for covering $A^*$ by group languages each avoiding one
+of a list of regular languages. Applied to two languages this
+decides separation by group languages. Indeed a separator and its
+complement give such a cover. Conversely take the union of the
+members of the cover missing the second language. This union contains
+the first language and misses the second. Thus Theorem~\ref{thm:sep}
+applies to the hierarchy based on group languages.
+
+We can also allow membership of $\eps$ to be chosen separately at
+the base. More precisely, adjoin $\{\eps\}$ to a base with decidable
+separation and take Boolean closure. On the nonempty words
+$A^+=A^*\setminus\{\eps\}$ each new language agrees with an old
+one. A quotient by a nonempty
+word is a quotient of the old language. The extra test for $\eps$
+adds at most one binary coordinate to agreement on idempotents,
+since it is recognized by recording whether any letter was read.
+For separation check that $\eps$ is not in both input languages,
+then ask the old procedure to separate their nonempty parts. The
+choice on $\eps$ can be made independently of the resulting separator.
+
+Starting this way from the trivial base gives the dot-depth hierarchy
+\cite[Theorems~1.12 and~1.13]{pzGeneric}. Its base is
+$\{\varnothing,\{\eps\},A^+,A^*\}$. Thus separation and covering
+are decidable uniformly in the level for dot-depth as well.
+
+\runin{Uniformity}
+For each fixed alphabet and base of Theorem~\ref{thm:sep} the same
+choice of $\eta$ works at all levels. If we vary the alphabet or
+the base, either separation procedure still suffices when a morphism
+satisfying~\eqref{eq:powers} is supplied. With base separation and
+the exact idempotent index, Lemma~\ref{lem:augmentation} computes
+such a morphism. In particular the trivial morphism works for the
+trivial base and the base of group languages. After adjoining
+$\{\eps\}$ to either of these bases, it suffices to record emptiness.
+For these hierarchies the decision procedures
+therefore also allow the alphabet as input.

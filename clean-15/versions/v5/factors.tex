@@ -1,0 +1,204 @@
+\section{Factors with a common idempotent limit}\label{sec:factors}
+
+Suppose that with each word we associate two sets of possible values,
+$R(u)$ and $Q(u)$. Suppose also that every value in $R(uv)$ splits
+into a product of values in $R(u)$ and $R(v)$, and that values in
+$Q(u)$ and $Q(v)$ multiply to a value in $Q(uv)$. Then the inclusion
+$R\subseteq Q$ on letters implies the inclusion on all nonempty words.
+What can we say if the inclusion fails at a limit of products?
+
+In Section~\ref{sec:attach} we shall add several copies of a branch
+at the root of a tree. Each vertex carries a finite monoid value.
+The set $R$ will give the lists of values possible on the copies
+separately, and $Q$ those possible on all copies together with the
+old tree. In passing to a factor we must keep track of the values
+on the old tree as well. We therefore work in $\profwords\times N$
+where $N$ is any finite monoid. Products and convergence are componentwise.
+A \emph{factor} of $x$ is an element $v$ such that $x=\ell vr$ for some
+$\ell,r$ in this monoid. Taking $N$ trivial gives the same terminology
+for profinite words. For a subset $G$ of a monoid, $G^+$ consists
+of the products of nonempty finite sequences of elements of $G$,
+and $G^*$ also includes the identity.
+
+\subsection{A decomposition into factors}
+
+We use Simon's factorization forest theorem~\cite{simon90}, with
+the height bound of Kufleitner~\cite[Section~2]{kufleitner}.
+For a morphism from nonempty words over a finite alphabet to a finite
+monoid $M$, every nonempty word admits the following ordered tree.
+The leaves, read from left to right, are its letters. Each internal
+vertex has at least two children. If it has at least three, the words
+under the children all have the same idempotent image. The height
+is at most $3|M|$, counting a leaf as having height zero.
+
+At a vertex with many children the first and last factors will
+play a special role. The intervening factors may grow in number
+when we take limits, so we take just one limit for their product.
+
+\begin{theorem}[Profinite factorization forests]\label{thm:forest}
+Let $G\subseteq\profwords\times N$ be closed and contain the identity.
+For each continuous morphism $\beta\colon\profwords\times N\to M$ into
+a finite monoid, there is a function
+\[
+ d\colon\cl{G^*}\to\{0,\ldots,3|M|\}
+\]
+such that $\{x:d(x)\le n\}$ is closed for every $n$. If $d(x)=0$,
+then $x\in G$. At positive depth there is a factorization $x=x_1x_2$
+or $x=x_1yx_2$, where $d(x_1),d(x_2)<d(x)$. In the latter case
+\[
+ \beta(x_1)=\beta(y)=\beta(x_2)=\beta(x)=e=e^2,\qquad
+ y\in\cl{X^+}
+\]
+for $X=\{v\in\cl{G^*}: d(v)<d(x),\ \beta(v)=e\}$.
+\end{theorem}
+\begin{proof}
+For a product $g_1\cdots g_r$ over $G$ use the theorem on the word
+$\beta(g_1)\cdots\beta(g_r)$ over the finite alphabet $\beta(G)$,
+with the morphism that multiplies its letters in $M$. Replace each
+leaf by the corresponding $g_i$. The empty product is represented by
+one leaf carrying the identity.
+
+Take $d(x)$ least such that $x$ is a limit of products with trees of
+height at most $d(x)$. This gives the bound and the closed sets in
+the statement by the definition of closure. At depth zero use that
+$G$ is closed. At positive depth, fix along a subsequence one of the
+two kinds of root, binary or of arity at least three. Leaves cannot
+occur infinitely often by minimality. In the binary case take simultaneous
+limits of both children. In the other case fix also the common
+idempotent image $e$, and take limits of the two end children and
+of the product of the interior children. All children have depth at
+most $d(x)-1$ and image $e$. Hence the ends have smaller depth in the
+limit and the nonempty interior products belong to $X^+$.
+\end{proof}
+
+The two ends above have the same image under $\beta$. To use the same
+factor twice in a product we shall want the ends themselves to be equal.
+For this we use progressively more coordinates.
+
+\begin{lemma}[Equal ends]\label{lem:ends}
+Let $X,F\subseteq\profwords\times N$ be closed and $y\in\cl{X^+}$.
+Suppose that in every factorization $y=y_1\cdots y_n$ in
+$\profwords\times N$, with $n\ge1$, some $y_i$ belongs to $F$.
+Then $y$ has a factor in $F$ of the form $p$ or $pzp$ with $p\in X$
+and, in the second case, $z\in\cl{X^+}$.
+\end{lemma}
+\begin{proof}
+Fix $j$. Partition $X$ according to the first $j$ word coordinates
+and the $N$-component. In a nonempty product over $X$, divide the
+sequence of factors into as few consecutive blocks as possible so that
+the first and last elements of each block lie in the same part.
+Singletons are allowed. No two blocks have their ends in the same part,
+since otherwise we could join those two blocks and all blocks between
+them. Thus the number of blocks is at most the number of parts.
+Split blocks of length two into singletons. We still have a bound
+depending only on $j$, and every nonsingleton has a nonempty interior.
+
+Apply this to products tending to $y$. On a subsequence fix the
+number of blocks and which are singletons. Take limits simultaneously
+of the singleton factors and of the first factor, interior product and
+last factor of each longer block. This gives a factorization of $y$
+into limiting blocks. One of them belongs to $F$. If it is a singleton,
+its value is in $X$ and we are done. Otherwise it has the form $pzq$
+with $p,q\in X$ agreeing on the specified coordinates and $z\in\cl{X^+}$.
+
+If no singleton has given the result, do this for $j=1,2,\ldots$.
+Write $y=\ell_j p_j z_j q_j r_j$ and take simultaneous limits of all
+five factors on a subsequence. Since $p_j$ and $q_j$ agree eventually
+in each coordinate and in $N$, they have the same limit $p$. Closedness
+of $X$, $\cl{X^+}$ and $F$ now gives the second possibility.
+\end{proof}
+
+\subsection{Failure of an inclusion}\label{sec:failure-inclusion}
+
+For subsets of a semigroup $K$ use the setwise product
+$XY=\{xy:x\in X,\ y\in Y\}$. For a map $R$ to the power set
+$\mathcal P(K)$ its graph consists of pairs $(x,a)$ with $a\in R(x)$.
+When $K$ is finite the graph is closed exactly when
+\[
+ x_n\to x,\quad a\in R(x_n)\text{ for all }n
+ \quad\Longrightarrow\quad a\in R(x).
+\]
+In particular $R(x_n)\subseteq R(x)$ for all sufficiently large $n$
+if $x_n\to x$. Otherwise a fixed $a\notin R(x)$ would occur along
+a subsequence. This implication allows new values at the limit.
+It is precisely why the inclusion on products need not pass to limits.
+
+In the next statement one value in $R(p_jz_jp_j)$ will be missing
+both from $R(p_j)$ and from $Q(h)$. In Section~\ref{sec:attach}
+the first exclusion will give a strict increase in the size of a
+finite set. The second will force failure of the inclusion
+when we double the number of copies of that branch.
+
+\begin{corollary}[Factors with a common idempotent limit]\label{cor:repeated}
+Let $G\subseteq\profwords\times N$ be closed and contain the identity.
+Let $K$ be a finite semigroup and
+$R,Q\colon\profwords\times N\to\mathcal P(K)$ have closed graphs,
+allowing empty values. Suppose that
+\[
+ R(vw)\subseteq R(v)R(w),\qquad Q(v)Q(w)\subseteq Q(vw).
+\]
+If $x\in\cl{G^*}$ satisfies $R(x)\nsubseteq Q(x)$ but
+$R(g)\subseteq Q(g)$ whenever $g\in G$ is a factor of $x$, then $x$
+has factors $p_jz_jp_j$ with $p_j,z_j\in\cl{G^*}$ such that
+\[
+ p_j,z_j\longrightarrow h=h^2,\qquad
+ R(p_jz_jp_j)\nsubseteq R(p_j)\cup Q(h).
+\]
+\end{corollary}
+\begin{proof}
+We want the set of failures to be closed so that we can use
+Lemma~\ref{lem:ends}. For this purpose we enlarge $Q$ using a fixed
+number of coordinates, without changing its value at $x$. Put
+\[
+ \beta_j(u,s)=(\alpha_1(u),\ldots,\alpha_j(u),s),\qquad
+ Q_j(v)=\bigcup_{\beta_j(w)=\beta_j(v)}Q(w).
+\]
+There is an $m$ with $Q_m(x)=Q(x)$. Otherwise we could find a fixed
+$a\notin Q(x)$ in $Q(w_j)$ for arbitrarily large $j$ with
+$\beta_j(w_j)=\beta_j(x)$. This would contradict closedness of the
+graph of $Q$, since $w_j\to x$ along these indices.
+
+Fix this $m$. The set
+\[
+ F=\{v:R(v)\nsubseteq Q_m(v)\}
+\]
+contains $x$ and is closed. Indeed, along a converging sequence in $F$
+fix a witness in the difference on a subsequence. It persists in $R$
+at the limit and $\beta_m$ is eventually constant. Also
+$Q_m(v)Q_m(w)\subseteq Q_m(vw)$, by multiplying witnesses having
+the required $\beta_m$-images. Consequently the complement of $F$
+is closed under products, since for $v,w$ outside $F$,
+\[
+ R(vw)\subseteq R(v)R(w)\subseteq Q_m(v)Q_m(w)\subseteq Q_m(vw).
+\]
+
+For each $j\ge m$ apply Theorem~\ref{thm:forest} to $\beta_j$.
+We claim that every factor $y$ of $x$ in $F\cap\cl{G^*}$ has a factor
+$pzp\in F$ with
+\[
+ p,z\in\cl{G^*},\qquad p\notin F,\qquad
+ \beta_j(p)=\beta_j(z)=e=e^2 .
+\]
+We argue by induction on the depth of $y$. Depth zero is excluded by
+the hypothesis on the factors in $G$. In the binary case at least one
+child belongs to $F$, so apply induction to it. In the other case,
+take $X$ as in Theorem~\ref{thm:forest} for $y$. This set is closed
+and consists of elements of smaller depth. The two ends are in $X$
+and the middle in $\cl{X^+}$, so $y$ itself belongs to $\cl{X^+}$.
+Every factorization of $y$ must have an entry in $F$. Lemma~\ref{lem:ends}
+gives a factor $p$ or $pzp$ in $F$ with $p\in X$, and in the latter
+case $z\in\cl{X^+}$. If $p\in F$, induction applies to $p$. If
+$p\notin F$, the factor must be $pzp$ and it has the desired properties,
+since products of elements of $X$ have the same idempotent image.
+
+Use the claim on $x$ for increasing $j$ and take simultaneous limits
+of the $p_j,z_j$ on a subsequence. In each fixed coordinate the two
+images eventually coincide and are idempotent, so the common limit
+$h$ satisfies $h^2=h$. For all sufficiently late indices,
+\[
+ Q_m(p_jz_jp_j)=Q_m(p_j)=Q_m(h)\supseteq R(p_j)\cup Q(h).
+\]
+Here $p_j\notin F$ gives the inclusion for $R(p_j)$. Since
+$p_jz_jp_j\in F$, the asserted noninclusion follows. Discard the
+initial terms and reindex.
+\end{proof}

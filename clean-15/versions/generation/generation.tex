@@ -1,0 +1,359 @@
+\section{Generation of projected realizations}\label{sec:generation}
+
+We shall give rules for producing maps $t\in K_T$ together with a
+profinite word at the root. Every map so obtained will be the projection
+of a realization at that word. Conversely, we shall obtain the projection
+of every realization for which the projection is reduced.
+
+\subsection{Projection generation}
+
+If two trees have the same shape, we can multiply their realizations
+vertex by vertex. All comparisons are preserved and the projections
+multiply in $K_T$. In particular we can multiply two copies of a
+subtree already present in a realization. Suppose these copies are
+attached by ordinary $i$-edges at a common parent with word $h=h^2$,
+and let their root words be $y_1,y_2$. We can even put a third
+realization of the subtree between them, with root word $z$ such that
+$h\le_i z$. For the attachment of the product we have
+\[
+ h=h^3\le_i y_1zy_2 .
+\]
+We call this operation a \emph{merge}. It permits us to introduce
+new values on a branch while reducing the number of copies by one.
+
+For the moment we require the same $h$ in all three comparisons,
+although its finite image $\mu(h)$ need not determine it. When
+computing with the finite values we shall use a weaker requirement.
+For instance, if $i>1$ and $z\le_{i-1}h$, then Lemma~\ref{lem:lift}
+gives $h\le_i hzh\le_i y_1zy_2$. The full form of that lemma will be
+used in Section~\ref{sec:recovery}.
+
+For each $S$ the multiplicity bound $|K_S|$ of Lemma~\ref{lem:reduce}
+suffices for the maps we want to generate. A merge may need more
+copies in its premise. Throughout generation allow, for each $S$ and
+at each vertex, multiplicity at most
+\[
+ C_S=|K_S|\,2^{|K_S|}.
+\]
+The extra factor will let us double the number of copies in the proof
+of attachment in Section~\ref{sec:attach}.
+
+\runin{Blocks}
+The components formed by the bidirected edges, including isolated
+vertices, are called \emph{blocks}. In a normalized tree the vertices of a
+block have a common level $i$. If $i\ge1$, their words in every
+realization agree on $\W_i$. Delete the bidirected edges of
+the block $B$ containing the root $r$. Write $T_b$ for the component
+rooted at $b$ for each $b\in B$. Each $T_b$ has a singleton root block.
+Conversely, to realize $T$ it suffices to realize these components
+using words in one class at their roots.
+
+\begin{definition}[Generation]\label{def:generation}
+For all normalized trees within the multiplicity bounds above, define
+simultaneously maps $D_T\colon\profwords\to\mathcal P(K_T)$. We say
+that $t$ is \emph{generated at $u$} if $t\in D_T(u)$, and
+\emph{generated} if this holds for some $u$. For $S$ rooted at level
+$i\ge1$ put
+\[
+ D_S(\uparrow_i u)=\bigcup_{u\le_i v}D_S(v).
+\]
+We say that $m\in K_S$ is \emph{generated above $u$} if
+$m\in D_S(\uparrow_i u)$.
+
+Take the least family of pairs $(u,t)$, written $t\in D_T(u)$,
+closed under the following rules.
+
+\emph{Block assembly.} If the root block $B$ is nonsingleton,
+at level $i$, the only rule is
+\[
+ \frac{t_b\in D_{T_b}(w_b),\quad w_b\equiv_i w_r\qquad (b\in B)}
+      {(t_b)_{b\in B}\in D_T(w_r)} .
+\]
+Thus at $u$ the root component uses $u$ itself. The other components
+can use any representatives of $[u]_i$.
+
+For a singleton root block use the following rules.
+
+\emph{Unit, letters, products and limits.} Write $\diag_T(c)$ for the
+constant map with value $\mu(c)$ for $c\in A\cup\{\eps\}$. Take
+$\diag_T(c)\in D_T(c)$, including the unit $1_{K_T}$ for $c=\eps$.
+Close the pairs under multiplication and limits on each tree.
+In particular if $u_n\to u$ and $t\in D_T(u_n)$ for all $n$, then
+$t\in D_T(u)$.
+
+\emph{Merge.} For $S$ rooted at level $i\ge1$, form $T+nS$ by adding
+$n$ distinguished copies of $S$ at the root of $T$ by ordinary
+$i$-edges, compatibly with normalization. Use
+$K_{T+nS}=K_T\times K_S^n$. The rule is
+\[
+ \frac{h^2=h\qquad p=(t,e,e')\in D_{T+2S}(h)\qquad p^2=p
+                 \qquad m\in D_S(\uparrow_i h)}
+      {g=(t,eme')\in D_{T+S}(h)} .
+\]
+The two maps $e,e'$ on $S$ are the \emph{flanks}, $m$ is the
+\emph{middle} and $eme'$ is their pointwise product in the indicated
+order. In premise and conclusion independently we allow any permutation
+of the root children, carrying along the values on their subtrees.
+\end{definition}
+
+For example, let $S$ consist of a bidirected $i$-edge. The two values
+of $m=(m_0,m_1)$ use words in the same class above $h$. The merge
+replaces the two copies of $S$ by one as follows.
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=.57cm,>=Stealth,thick,draw=ink,
+ lab/.style={font=\scriptsize,inner sep=1.4pt,fill=white},every node/.style={inner sep=2pt}]
+\node (s) at (0,0) {$t$};
+\foreach \y/\n/\labA/\labB in {1/X/e_0/e_1,-1/Y/e'_0/e'_1}{
+\node (a\n) at (1.45,\y) {$\labA$};
+\node (b\n) at (3.05,\y) {$\labB$};
+\draw[->] (s)--node[lab] {$i$}(a\n);
+\draw[<->,accent] (a\n)--node[lab] {$i$}(b\n);}
+\node at (4.35,0) {$\xrightarrow{\ \ m\ \ }$};
+\node (r) at (5.5,0) {$t$};
+\node (u) at (7.4,0) {$e_0m_0e'_0$};
+\node (v) at (10.15,0) {$e_1m_1e'_1$};
+\draw[->] (r)--node[lab] {$i$}(u);
+\draw[<->,accent] (u)--node[lab] {$i$}(v);
+\end{tikzpicture}
+\end{center}
+
+
+By least family we mean the intersection of all families closed under
+the rules. For instance, to prove a property of generated pairs it
+suffices to show that the pairs having the property are closed under
+each rule, including limits. We can also use block assembly in reverse.
+The subfamily obtained by keeping all pairs on singleton root blocks
+and just the outputs of assembly on nonsingleton root blocks is closed
+under the rules. Thus every pair on a nonsingleton root block has the
+indicated representatives.
+
+\runin{Relational morphisms}
+For monoids $H,K$, a \emph{relational morphism} $R\colon H\relto K$
+is a map $H\to\mathcal P(K)$ with nonempty values such that
+$1_K\in R(1_H)$ and $R(x)R(y)\subseteq R(xy)$. In particular this
+allows several values at the identity.
+
+\begin{lemma}\label{lem:sound}
+Every $t\in D_T(u)$ is the projection of a realization of $T$ rooted
+at $u$. Both $D_T\colon\profwords\relto K_T$ and
+$u\mapsto D_S(\uparrow_i u)$ for $S$ rooted at level $i\ge1$ are
+relational morphisms of monoids with closed graphs.
+\end{lemma}
+\begin{proof}
+The pairs admitting such realizations are closed under the rules.
+For the unit and letters use the same word at every vertex. Products
+preserve comparisons and multiply the finite values. At a limit of
+pairs take simultaneous limits of the words at every vertex, keeping
+the given limit at the root. Assembly is justified by agreement of
+the representatives.
+
+For merge take realizations of $T+2S$ at $h$ and of $S$ at $z\ge_i h$
+with projections $p$ and $m$. Multiply the restrictions of the first
+realization to the two copies of $S$ around the realization at $z$.
+This preserves the internal comparisons and gives the projection $eme'$.
+For the words $y_1,y_2$ at the roots of the two copies the calculation
+$h=h^3\le_i y_1zy_2$ justifies the edge from the parent. This proves
+the first assertion by leastness.
+
+For a singleton root block closure under products and limits is part
+of the definition. At every $u$ the constant map with value $\mu(u)$
+is generated, by products of letters and limits. For a nonsingleton
+root block use these constant maps in the components with the same
+representative $u$. To multiply two assemblies, multiply the respective
+representatives at each vertex of the block. They remain equivalent
+to the product at the root. For a limit of assemblies extract limits
+of all these representatives together. These arguments give the
+relational morphism and closed graph properties for $D_T$. For
+generation above $u$, multiply witnesses $v\ge_i u$ or extract limits
+of such witnesses, using the same properties of $D_S$.
+\end{proof}
+
+In particular on a one-vertex tree the only value generated at $u$ is
+$\mu(u)$, and it is always generated. For any tree with a singleton
+root block, changing the level of its root compatibly with normalization
+preserves generation at each fixed word. So does permuting its root
+children together with their values. To see this by leastness, require
+the pair after each such change to be generated. Unit, letters, products
+and limits preserve this requirement. In a merge the premise has the
+same set of child levels at the root as the conclusion, since only one
+copy was added. We can therefore make the same level change in the
+premise, and the rule allows the desired order in the conclusion.
+Both changes are reversible.
+
+\subsection{Detachment and splitting}
+
+An ordinary child of a realization rooted at $u$ has its own realization
+at some $v\ge_i u$. The next rule gives the corresponding fact about
+generation. We continue to use $T+S$ for an ordinary attachment to a
+singleton root block.
+
+\begin{lemma}[Detachment]\label{lem:detach}
+If $(t,m)\in D_{T+S}(u)$, then $t\in D_T(u)$ and
+$m\in D_S(\uparrow_i u)$.
+\end{lemma}
+\begin{proof}
+We prove the assertion for simultaneous deletion of any set of
+ordinary branches at the root. We require generation at $u$ of the
+restriction to the remaining tree, and generation above $u$ of each
+deleted branch at its own level. We check closure of this property
+under the rules. The diagonal cases follow by reflexivity. For
+products and limits use Lemma~\ref{lem:sound} on the remaining tree
+and for generation above the root on each deleted branch.
+
+Consider a merge at $h$. If the merged branch is kept, make the
+prescribed deletions in the premise and perform the same merge on
+the restriction, which is still idempotent. If the branch is deleted,
+delete both flanks from the premise as well as the other prescribed
+branches. This gives precisely the required restriction. The two
+flanks and the middle are each generated above $h$, hence their
+product is generated above $h^3=h$. This proves the property for all
+singleton root blocks by leastness. For a larger block we can first
+invert assembly and apply the assertion in any component at its own
+representative.
+\end{proof}
+
+The converse problem of attaching a branch will require a stronger
+form of compatibility with products. If a given root word is cut in
+two, we need to split a given finite value in two as well. We allow
+the cut to specify a letter, whose contribution will then be diagonal.
+
+\begin{lemma}[Splitting]\label{lem:split}
+For $x,y\in\profwords$ and $c\in A\cup\{\eps\}$ we have
+\begin{align*}
+ D_T(xcy)&=D_T(x)\diag_T(c)D_T(y)
+       &&\text{if the root block is a singleton},\\
+ D_T(\uparrow_i(xcy))&=D_T(\uparrow_i x)\diag_T(c)D_T(\uparrow_i y)
+       &&\text{if the root has level $i\ge1$}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+The inclusions from right to left follow from Lemma~\ref{lem:sound}.
+For the first equality we prove the other inclusion simultaneously
+for every restriction obtained by deleting ordinary branches at the
+root, including the restriction with no deletion. This lets us use a
+different deletion in the premise of a merge.
+
+The unit and diagonal letters split directly. Indeed, a factorization
+of $\eps$ or a single letter in $\profwords$ already consists of
+finite words, by approximating the factors and testing for that
+singleton. For a product of pairs at $u,v$ and a cut $uv=xcy$, use
+Lemma~\ref{lem:two-cuts}. If $u=xcy'$ and $y=y'v$, split the first
+restricted map there and multiply its right part by the second
+restricted map, which is generated at $v$ by detachment. For a cut
+in $v$ multiply the first restricted map by the left part of the
+split of the second.
+
+Suppose next the root words tend to $xcy$ and the maps to $t$.
+By Lemma~\ref{lem:two-cuts} on a subsequence we have cuts with the
+same mark and sides tending to $x,y$. Split the restricted maps at
+these cuts. The two finite factors can be fixed on a further subsequence,
+so closedness of the graphs gives the required splitting in the limit.
+
+Consider a merge with premise $p=(t,e,e')$ at $h=h^2$ and output
+$g=(t,eme')$. If the merged branch is deleted, apply the assertion
+to the premise with both flanks deleted. Otherwise incorporate any
+deletions of unchanged branches into the notation $t$. Compare the
+given cut $h=xcy$ with $h=hh$. In the first case of
+Lemma~\ref{lem:two-cuts}, $h=xcy'$ and $y=y'h$. Delete the second
+flank and split the restriction $(t,e)$ of the premise at $xcy'$.
+Append the intact output $g$ at $h$ to the right part. This works
+because
+\[
+ (t,e)g=(t^2,e^2me')=g .
+\]
+In the second case $h=x'cy$ and $x=hx'$. Delete the first flank,
+split $(t,e')$ at $x'cy$ and prepend $g$ to the left part, using
+$g(t,e')=g$. The restricted output used in these products is generated
+at $h$ by detachment. Both identities use $p^2=p$. This completes
+the proof by leastness for singleton root blocks.
+
+For the second equality let $t$ be generated at $v\ge_i xcy$.
+Write $w_b$ for the representatives at the vertices $b$ of the root
+block, with $w_r=v$ at its root. This includes a singleton with one
+representative. Apply Lemma~\ref{lem:cut} \emph{once} to obtain
+\[
+ [v]_i=[x']_i\,c\,[y']_i,\qquad x\le_i x',\quad y\le_i y'.
+\]
+Thus each $w_b$ has a cut $x_bcy_b$ with $x_b\equiv_i x'$ and
+$y_b\equiv_i y'$. Use the first equality on $T_b$ at this cut.
+All left factors reassemble at $x_r\ge_i x$ because their root words
+agree on $\W_i$. Likewise the right factors reassemble at
+$y_r\ge_i y$. The diagonal maps at $c$ together form $\diag_T(c)$.
+This is why lifting independent cuts of the $w_b$ without controlling
+their classes would have been insufficient.
+\end{proof}
+
+With $c=\eps$ we have product equalities, even though
+$D_S(\uparrow_i\eps)$ may strictly contain $\{1_{K_S}\}$. For example
+over the trivial base $\eps\le_1 a$, so a singleton at level one can
+have value $\mu(a)$ above $\eps$.
+
+\subsection{From merging to attachment}
+
+In the splitting argument we used idempotence of the finite premise.
+It will be convenient to perform several merges one after another.
+The first one may destroy idempotence of the map needed for the
+second one. We can now dispense with this condition.
+
+\begin{lemma}[Merge without the condition $p^2=p$]\label{lem:merge}
+For an arbitrary premise $p$ the following rule holds.
+\[
+ \frac{h^2=h\qquad p=(t,e,e')\in D_{T+2S}(h)\qquad
+                     m\in D_S(\uparrow_i h)}
+      {(t,eme')\in D_{T+S}(h)}
+\]
+\end{lemma}
+\begin{proof}
+Since $h=hh$, Lemma~\ref{lem:split} gives factorizations of $p$ of
+arbitrary positive length with every factor in $D_{T+2S}(h)$.
+Take enough factors for two nonempty prefixes strictly before the
+end to have the same product. Write $p=\ell b r$, where these two
+products are $\ell=\ell b$. Then $\ell b^n=\ell$ for all $n\ge1$.
+Replace $b$ by an idempotent positive power $f$ to get
+\[
+ p=\ell f r,\qquad \ell,f,r\in D_{T+2S}(h),\qquad f^2=f .
+\]
+All three maps are generated at $h$ because every positive power
+of $h$ equals $h$.
+
+Use subscripts $1,2$ for the two flanks. By detachment and products,
+$r_1m\ell_2$ is generated above $h$. Merge $f$ around this middle.
+Multiply the result on the left by $\ell$ with its second flank
+deleted and on the right by $r$ with its first flank deleted.
+The projection on the new branch is
+\[
+ \ell_1 f_1(r_1m\ell_2)f_2 r_2=eme'.
+\]
+The unchanged entries give $t$ and the root word is $h$.
+\end{proof}
+
+We can now state the rule that will account for every reduced
+projection. Its proof occupies Section~\ref{sec:attach}.
+
+\begin{theorem}[Attachment]\label{thm:attach}
+Suppose $T$ has a singleton root block and $S$ can be attached at
+its root by an ordinary $i$-edge compatibly with normalization.
+If fewer than $|K_S|$ copies of $S$ are already attached there, then
+\[
+ \frac{t\in D_T(u)\qquad m\in D_S(\uparrow_i u)}
+      {(t,m)\in D_{T+S}(u)} .
+\]
+This holds even if the multiplicities of other trees are at their bounds.
+\end{theorem}
+
+\begin{corollary}[Completeness]\label{cor:complete}
+Let $T$ be normalized with root $r$ and let $\xi$ be a realization
+of $T$. If $\mu\circ\xi$ is reduced, then
+$\mu\circ\xi\in D_T(\xi(r))$.
+\end{corollary}
+\begin{proof}
+Assuming Theorem~\ref{thm:attach}, work from the leaves upwards.
+At a vertex $b$ of a block start with the singleton at $\xi(b)$.
+For each ordinary child $a$ of level $i$, the projection on its
+subtree has already been generated at $\xi(a)\ge_i\xi(b)$.
+Attach it by the theorem. Before each attachment the number already
+present of that shape is strictly less than $|K_S|$, since even
+the final count is at most $|K_S|$ by reduction. Having done this
+at every vertex of the block, assemble its components using the
+prescribed words of $\xi$. This gives the assertion at the root.
+\end{proof}

@@ -1,0 +1,130 @@
+\section{Comparison trees}\label{sec:trees}
+
+By Lemma~\ref{lem:pairs}, to decide separation for $\W_k$ it suffices
+to find which pairs of values of a finite morphism occur on comparable
+profinite words. For covering we need several comparisons with a common
+first word. In the algorithm we will also need to compare this first
+word with the root of another such system of comparisons.
+
+\begin{definition}\label{def:trees}
+Fix $k\ge1$. A \emph{comparison tree} $T$ is a finite rooted tree with
+an order on the children of each vertex. Its vertices have levels in
+$\{0,\ldots,k\}$, positive off the root. Each edge is ordinary or
+bidirected. An \emph{ordinary tree} has only ordinary edges.
+An edge from $a$ to a child $b$ at level $i$ is an \emph{$i$-edge}.
+Thus a detached subtree keeps its attachment level at its root.
+
+A \emph{realization} of $T$ is a map $\xi\colon V(T)\to\profwords$
+such that for every $i$-edge from $a$ to a child $b$,
+\[
+ \xi(a)\le_i\xi(b)\quad\text{if the edge is ordinary},\qquad
+ \xi(a)\equiv_i\xi(b)\quad\text{if it is bidirected}.
+\]
+We say that the realization is rooted at $u$ if it has value $u$ at
+the root.
+
+For a morphism $\mu\colon A^*\to M$ into a finite monoid put
+$K_T=M^{V(T)}$, with pointwise product. When convenient, we view
+$t\in K_T$ as the tree $T$ labelled by $t$. The \emph{projection} of
+a realization $\xi$ is $\mu\circ\xi\in K_T$. We call such maps
+\emph{projected realizations} of $T$ under $\mu$.
+\end{definition}
+
+The distinction between the two maps matters. We can list every
+$t\in K_T$. To tell whether $t$ is a projected realization we must
+decide whether the values of $t$ admit simultaneous witnesses in
+$\profwords$. Checking the edges separately might use different
+words with the same image at their common endpoint, as happens with
+$ab$ and $ba$ in Section~\ref{sec:overview}.
+
+\begin{theorem}\label{thm:trees}
+Fix a finite alphabet $A$ and a quotienting Boolean algebra $\V$
+of regular languages over $A$ of finite idempotent index. Suppose
+we have a separation procedure for $\V$ or $\W_1$. Given a comparison
+tree $T$ and a morphism $\mu\colon A^*\to M$ into a finite monoid,
+we can compute all projected realizations of $T$ under $\mu$,
+uniformly in $k\ge1$.
+\end{theorem}
+
+We first prove this for ordinary trees in Section~\ref{sec:ordinary}.
+Sections~\ref{sec:arbitrary}--\ref{sec:replacement} give the general
+algorithm and its proof. The application to Theorem~\ref{thm:sep}
+is in Section~\ref{sec:applications}.
+
+\subsection{Ordering the comparisons}
+
+In a path with a $3$-edge followed by a $1$-edge, the first two
+words agree on $\W_1$ by~\eqref{eq:lower}. We can therefore move
+the $1$-edge to the first vertex. More generally we can arrange to
+make all the weaker comparisons first.
+
+\begin{lemma}[Normalization]\label{lem:normal}
+A tree is \emph{normalized} if levels are nondecreasing down paths
+and constant along bidirected edges. We can normalize $T$ with root
+level zero, preserving ordinary trees. Every realization extends to
+the normalized tree by copying words to new parents, and every
+realization of the normalized tree restricts to one of $T$.
+\end{lemma}
+\begin{proof}
+We describe a recursive procedure with a given root level $s$
+strictly below all edge levels, initially zero. A singleton simply
+takes level $s$. Otherwise let $i$ be the least edge level. Remove
+all $i$-edges and normalize each of the resulting components with
+root level $i$. Restore the removed edges with their original kinds,
+joining the roots of the corresponding components. Use any fixed
+computable order when combining lists of children.
+
+The resulting root has level $i$. Lower it to $s$ unless it is
+incident with a bidirected edge. In that case keep it at level $i$
+and give it a new parent of level $s$ by an ordinary $i$-edge.
+This finishes the procedure. At every recursive call the components
+are smaller, and their internal edges all have levels strictly
+greater than $i$, both before and after normalization.
+
+By~\eqref{eq:lower}, within each such component all words of a
+realization agree on $\W_i$. Thus each endpoint of a removed edge
+can be moved to its component root without changing the comparison.
+This works in both directions. By induction we can extend or restrict
+within the components. At a new parent we may copy the word of its
+child when extending, and simply forget the parent when restricting.
+\end{proof}
+
+\subsection{Repeated subtrees}
+
+We identify trees up to rooted isomorphism preserving vertex levels,
+edge kinds and child order. The order fixes the identification of
+vertices of two copies. The \emph{size} of a tree is its number of
+vertices.
+
+\begin{definition}\label{def:multiplicity}
+The \emph{multiplicity} of $S$ at a vertex of $T$ is the number of
+copies of $S$ attached there by ordinary edges. A map $t\in K_T$ is
+\emph{reduced} if at each vertex, for every $S$, the restrictions of
+$t$ to these copies are pairwise distinct elements of $K_S$.
+\end{definition}
+
+\begin{lemma}[Reduction]\label{lem:reduce}
+For a reduced map the multiplicity of $S$ at each vertex is at most
+$|K_S|$. Given a normalized tree $T$ and $t\in K_T$ we can delete
+subtrees to obtain a reduced restriction $t'\in K_{T'}$ such that
+$t$ is a projected realization of $T$ if and only if $t'$ is a
+projected realization of $T'$.
+\end{lemma}
+\begin{proof}
+The bound counts the distinct restrictions. For the procedure work
+from the leaves upwards. At each parent consider the copies of the
+same tree $S$ attached there by ordinary edges \emph{after} the
+deletions below that parent. Keep one copy per distinct restriction.
+Indeed, two subtrees that were different may have become identical.
+
+A realization with projection $t$ restricts to one with projection
+$t'$. Conversely, undo the deletions in reverse order. At each step
+the surviving copy is present, and we copy its profinite words to the
+deleted subtree. The attachment has the same parent, level and kind,
+so all comparisons hold and we restore exactly the values of $t$.
+\end{proof}
+
+We will apply this reduction separately to each map, after deciding
+which finite morphism to use. In particular we keep the values on all
+original vertices for the output, including the vertices that disappear
+during reduction.

@@ -1,0 +1,9 @@
+# Notes for the writing pass
+
+The author's immediate instruction to keep the abstract nontechnical takes priority over the older sample brief listing a formal hypothesis by name there. In paper.tex, please move “quotienting Boolean algebra” and “finite idempotent index” out of the abstract. Define what separating two languages asks, state what the two algorithms can decide in plain language, qualify the generalization to bases satisfying a finiteness condition (including every finite base), keep the formal scope in the introduction. No priority or byline. Include a concrete readable question for the overview and distinguish Boolean operations on sentences from general prenex minimization.
+
+Please periodically consult reviews/development.md as files are added.
+
+**Latest author instruction, takes precedence.** Use LIPIcs and preserve the previous title and abstract as closely as compatible with current results. The coordinator installed lipics-v2021.cls in clean-15 from clean-12. Follow clean-12/main.tex's formatting setup for a byline-free draft (use hideLIPIcs, nolinenumbers, running title etc), keeping BibTeX and the standard LIPIcs environments. Use src/main.tex title and abstract as starting point unless updated here. Keep the first sentence, define separation, add Boolean cases, correct polynomial closure to finite unions, use our precise hypotheses instead of positive varieties, no complexity conjecture or priority language. Keep applications. No need to force contents on page one. Stay elementary. Please revise in your next pass before the first full compile. If a user clarification arrives I will post it here.
+
+Confirmed by author: src/main.tex. Exact title “The Alternation Hierarchy of First-Order Logic on Words is Decidable”. Keep original abstract and structure as much as possible as above. LIPIcs option numberwithinsect for XII numbering and plainurl.bst are available.

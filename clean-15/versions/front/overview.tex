@@ -1,0 +1,145 @@
+\section{Overview of the proof}\label{sec:overview}
+
+A separator by an existential sentence can insist on the presence
+of a fixed sequence of letters, in order, using one variable for each
+letter. What would prevent us from separating two languages by such
+sentences? Over $\{a\}$ consider the languages of words of even and
+odd length. Any existential sentence true of $a^{2n}$ is true of
+$a^{2n+1}$. For Boolean combinations the same argument no longer
+applies, since we may also forbid the presence of a given sequence.
+Still, every finite list of these tests gives the same answers on the
+two words as soon as $2n$ exceeds the lengths of all the sequences.
+
+\st{From two words to a tree}
+At an arbitrary half-level $\W_k$, take any finite list of its
+languages. Can we choose a word of the first input language and one
+of the second so that each test on the list true of the first word is
+true of the second? At the full level insist on agreement.
+If we can do this for every list, no separator exists. Conversely, a
+list for which we cannot do it gives a separator by finite intersections
+and unions of tests, operations available by Lemma~\ref{lem:pol}.
+
+The words witnessing failure of separation may depend on the list. For
+instance, the parity example at the full level has no fixed pair of
+finite words agreeing on all tests, since the tests include all lower
+bounds on length. We pass to limits of sequences of words, called
+\emph{profinite words}. We require that each finite automaton eventually
+give the same answer along the sequence. By taking a subsequence we
+can always arrange this simultaneously for both words. Each fixed
+morphism into a finite monoid then has an eventual value, since an
+automaton can test for each possible value. We can multiply limits
+by concatenating sequences term by term, as each eventual value of
+the product is the product of the two eventual values. We write
+$u\le_k v$ when every test of $\W_k$ true of the first limit is true of
+the second, and $u\equiv_k v$ for agreement.
+
+Already for covering it matters which comparisons hold simultaneously.
+Failure of covering asks for a word $u$ in the limit of $L_0$ and a
+word $v_a$ in the limit of each $L_a$ with
+\[
+ u\le_k v_1,\quad \ldots,\quad u\le_k v_r .
+\]
+For example, over $\{a,b,c\}$ take
+\[
+ L_0=\{ab,ba\},\qquad L_1=\{acb\},\qquad L_2=\{bca\}.
+\]
+At the first half-level over the trivial base $ab$ is below $acb$
+and $ba$ is below $bca$, since each test is a finite union of
+requirements that letters occur in a given order. Yet
+$A^*aA^*bA^*$ and $A^*bA^*aA^*$ cover $L_0$, with the first missing
+$L_2$ and the second missing $L_1$. The two failures of separation
+use different words of $L_0$.
+
+Even a common recognizing morphism for the three languages may give
+the same value to $ab$ and $ba$. Indeed, no test of the form
+$x(\cdot)y\in L_i$ distinguishes them. With a nonempty context neither
+word can give a member of $L_0$, and neither occurs as a contiguous
+factor of $acb$ or $bca$. Identifying words indistinguishable by all
+these tests gives a finite monoid, since the tests depend only on the
+transformations induced on the states of three automata.
+
+Represent the comparisons by a tree with a common root $u$ and one
+child $v_a$ for each language to be avoided. We shall allow comparisons
+at different levels and branches of arbitrary depth, using a bidirected
+edge for agreement. Given a morphism into a finite monoid, we compute
+all assignments of monoid elements to the vertices obtainable by
+assigning profinite words satisfying the comparisons and taking their
+images. In particular, we can use a morphism recognizing all the input
+languages. This is the content of Theorem~\ref{thm:trees}.
+
+\st{How to add a branch}
+Suppose we know how to obtain a tree with root word $u$, and another
+with root word $z$ such that $u\le_j z$. We would like to attach the
+second tree to the first by a $j$-edge. But if we know only the monoid
+values, testing whether the two trees admit such a choice of roots is
+precisely the problem for the larger tree.
+
+To get around this difficulty we first work with rules that still
+mention the actual words. Here is the main rule. Suppose the common
+parent has word $h$ with $h^2=h$ and already has two copies of the
+branch we wish to attach. The copies have the same shape but may
+carry different words and monoid values. Write $y_1,y_2$ for their root words.
+Place a third copy, with root $z\ge_j h$, between them and multiply the three
+copies vertex by vertex. The edge to the product is justified by
+\[
+ h=h^3\le_j y_1zy_2 .
+\]
+This operation, which we call a \emph{merge}, reduces the number of
+copies by one. For the algorithm it is important that we can justify
+the new edge even with a weaker comparison. For $j>1$ it suffices that
+$z\le_{j-1}h$. A marked product true of $h$ can use only finitely many
+marks in a long product of copies of $h$. There is room for an unmarked
+copy. The factor containing it is tested by a complement of a
+language of $\W_{j-1}$, as we show in Lemma~\ref{lem:pol}. For
+complements the comparison reverses, so we can replace that copy
+of $h$ by $z$.
+At level one the corresponding argument uses agreement on the base.
+
+Why should merges suffice to obtain all the trees we need? We prove
+that the rule of attachment follows from the rules using merges.
+We try to attach several prescribed branches at once. If this fails
+at a product, it must fail at a factor, since the prescribed values
+can themselves be split along the product. At a limit the number of
+factors may grow without bound. Failure at a single merge leads to the same problem after
+duplicating a different branch. If no individual generator accounts
+for the failure, we use Simon's factorization forest theorem to find
+a factor $pzp$ where the failure persists and where
+$p$ and $z$ are close to the same idempotent in any prescribed finite
+list of tests. If we could attach twice as many branches at $p$, a
+merge on each pair would supply a missing tuple of values at the
+common idempotent limit. Each doubling strictly decreases the largest size of a set
+that can occur as a factor, under setwise multiplication, of the set
+of possible values on one branch. This bounds the number of doublings. Sections~\ref{sec:factors} and~\ref{sec:attach} give
+this argument.
+
+\st{Two decisions}
+For trees with ordinary edges, we compute a regular language whose
+closure contains the roots obtained by the rules. From a word of the
+language we can recover a tree with the prescribed values, possibly
+at a different root word. To account for a merge we make two recursive calls.
+One duplicates a branch to recover the premise. The other compares the
+middle copy with the premise at a lower level, or supplies the second
+language for the separation procedure at level one. Duplication increases
+the size of the tree. Its multiplicity, however, is bounded, and the
+second call shortens paths at the level of the merge. We give the order
+that makes both calls decrease in Section~\ref{sec:decrease}. At the
+end of Section~\ref{sec:ordinary} we already have the result on
+separation at all half-levels.
+
+For agreement we can go back and forth along a bidirected edge as
+often as we like. This gives an ordinary path of any length. Conversely,
+along an ordinary path of $k$-edges each test of $\W_k$ changes its
+answer at most once. A long enough path thus gives agreement for
+any fixed finite list of tests. This supplies a way to reject a
+proposed assignment, by finding an ordinary tree on which it fails.
+
+To accept we look for a finite set of merges that will work for all
+these ordinary trees. We can check such a set by testing the comparisons
+needed at each possible endpoint of a path through a merge. We prove
+that passing the checks suffices by recovering the profinite words on
+each ordinary tree. The last difficulty is to show that a finite set
+will suffice. In Section~\ref{sec:replacement} we show how to replace
+trees obtained by the rules, however large, by members of a finite family while retaining
+the prescribed values and the decrease needed for the proof. We need
+only the existence of this family, since we can alternate finite steps of the searches for rejection and
+acceptance.
