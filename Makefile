@@ -2,13 +2,15 @@
 
 all: paper note
 
-LATEXMK = latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=../build
+LATEXMK = latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -file-line-error
 
 paper: | build
-	cd clean-15 && TEXINPUTS=.:../lib: $(LATEXMK) paper.tex
+	cp clean-15/*.tex clean-15/*.cls clean-15/*.bib lib/orcid.pdf build/
+	cd build && $(LATEXMK) paper.tex
 
 note: | build
-	cd clean-13 && $(LATEXMK) paperman-xii.tex
+	cp clean-13/paperman-xii.tex build/
+	cd build && $(LATEXMK) paperman-xii.tex
 
 build:
 	mkdir -p $@

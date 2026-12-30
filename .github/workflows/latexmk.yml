@@ -17,21 +17,21 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    container: ghcr.io/xu-cheng/texlive-debian@sha256:22744fff0ca3b6740310ade1121e0327ff3c6302a0decadc513ea82b7c3ef9ed
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install TeX Live and PDF tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            latexmk lmodern cm-super tex-gyre texlive-latex-extra texlive-pictures \
-            texlive-bibtex-extra texlive-fonts-recommended texlive-fonts-extra qpdf
       - name: Compile and check both PDFs
+        shell: bash
         run: |
-          make -j2
-          qpdf --check build/paper.pdf
-          qpdf --check build/paperman-xii.pdf
+          if ! make -j2 > compile.log 2>&1; then
+            cat compile.log
+            grep -E '^!|^.*\.tex:[0-9]+:|^make:.*Error' compile.log | head -10 |
+              while IFS= read -r line; do echo "::error::$line"; done
+            exit 1
+          fi
+          gs -q -dBATCH -dNOPAUSE -dSAFER -dPDFSTOPONERROR -sDEVICE=nullpage build/*.pdf
           if grep -E 'There were undefined references|Citation .* undefined|Reference .* undefined' build/*.log; then
             exit 1
           fi
