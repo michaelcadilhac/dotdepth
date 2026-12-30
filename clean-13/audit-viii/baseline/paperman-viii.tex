@@ -1,0 +1,644 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=19mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Paperman VIII. Separation at half and full levels}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Pol}{\operatorname{Pol}}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\W}{\mathcal W}
+\newcommand{\G}{\mathcal G}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1}\quad\ignorespaces}
+\titleformat{\section}{\large\bfseries}{\thesection.}{.6em}{}
+\titlespacing*{\section}{0pt}{1.4ex plus .3ex}{.7ex}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{.6em}{}
+\titlespacing*{\subsection}{0pt}{1.2ex plus .3ex}{.5ex}
+\setlength{\parindent}{1em}
+\raggedbottom
+\DeclareMathOperator{\diag}{diag}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+{\centering\small\scshape Paperman VIII\par}
+{\centering\Large Separation at half and full levels\par}
+
+\section{Half-level separation and the lifting property}
+\noindent
+Fix a quotienting Boolean algebra \(\V\) of regular languages over \(A\).
+Put \(\W_1=\Pol(\V)\), \(\W_{i+1}=\Pol(\co\W_i)\), with \(\co\) taking complements.
+These are the half-levels. Indeed \(\V\subseteq\co\W_1\) gives
+\(\W_1\subseteq\W_2\) and inductively \(\W_i\subseteq\W_{i+1}\).
+Hence \(\W_{i+1}\) contains \(\operatorname{Bool}(\W_i)\) and equals its polynomial closure.
+
+\head{Theorem.}
+Suppose the quotient \(\pi\colon\widehat{A^*}\twoheadrightarrow P\)
+by agreement on \(\V\) has finitely many idempotents.
+Given separation for \(\V\) or for \(\W_1\), we can decide separation
+for both \(\W_k\) and \(\operatorname{Bool}(\W_k)\), uniformly in \(k\ge1\).
+
+\head{Pairs.}
+Omit hats on morphisms. Let \(\eta_n\) be the product of the first \(n\)
+finite morphisms in an enumeration. Extract simultaneous limits by successive stabilization under the \(\eta_n\).
+For a quotienting lattice \(\mathcal L\) write \(u\le_{\mathcal L}v\)
+if \(u\in\overline L\) implies \(v\in\overline L\) for every \(L\in\mathcal L\).
+The preorder respects products and limits. Write \(\le_i,\equiv_i\) for the
+preorder of \(\W_i\) and its associated equivalence. In particular
+\(h\le_j z\) implies \(h\equiv_{j-1}z\) for \(j>1\).
+
+Regular \(X,Y\) are \(\mathcal L\)-inseparable iff some
+\(u\in\overline X,v\in\overline Y\) satisfy \(u\le_{\mathcal L}v\).
+Take simultaneous limits of pairs satisfying the first \(n\) implications.
+If no such pair exists, the union over \(w\in X\) of the intersections of
+those languages containing \(w\) separates. The converse is immediate.
+For a common recognizer
+\(\mu\colon A^*\twoheadrightarrow M\) our goal is therefore to compute
+\[
+                \{(\mu(u),\mu(v))\mid u\le_k v\}.
+\]
+
+\head{Finite data.}
+To control idempotent insertions in \S6, augment \(\mu\) so that
+\(\mu(u)=\mu(v)\) implies \(\pi(u^\omega)=\pi(v^\omega)\).
+Indeed syntactic morphisms of base languages factor through \(P\) by quotient
+closure and distinguish its elements. Take one per pair of distinct idempotents.
+For varying bases supply this extra coordinate. With base separation the exact
+number of idempotents suffices. Enumerate finite morphisms with all preimages
+of elements in \(\V\) (test by separation from the complement), taking successive
+products onto their images until that count is reached. Each idempotent lifts by
+powering and the required syntactic morphisms occur by Boolean and quotient closure.
+
+\head{Lifting.}
+To insert a factor at level \(j\) we use the reverse comparison one level down.
+For profinite words \(v,z\),
+\[
+ \left.\begin{array}{ll}
+ z\le_{j-1}v & (j>1)\\
+ \pi(v^{\omega+1})=\pi(z^{\omega+1}) & (j=1)
+ \end{array}\right\}
+ \quad\Longrightarrow\quad v^\omega\le_j v^{\omega-1}zv^\omega .
+\]
+Indeed put \(h=v^\omega\), \(r=v^{\omega-1}=\lim_{n\to\infty}v^{n!-1}\).
+Replace \(v\) in \(h=rvh\) by \(z\), giving \(q=rzh=hqh\).
+Write \(\W_j=\Pol(\mathcal L)\). We have \(h\le_{\mathcal L}q\).
+For \(j>1\) this follows from \(v\le_{\co\W_{j-1}}z\) by compatibility.
+For \(j=1\), \(\mathcal L=\V\). Put \(a=\pi(v)\), \(b=\pi(z)\).
+Powering \(a^{\omega+1}=b^{\omega+1}\) gives \(a^\omega=b^\omega\), so
+\(\pi(q)=a^{\omega-1}b^{\omega+1}=a^\omega=\pi(h)\).
+
+For a marked product over \(\mathcal L\) with \(s\) marks containing \(h\)
+in its closure, factor \(h_i^{s+3}\) accordingly for words \(h_i\to h\)
+and large \(i\). Fix an unmarked interior copy on a subsequence. Take limits
+of all factors, splitting the one containing this copy at both ends of the copy.
+Replace \(h\) there by \(q\), using \(h\le_{\mathcal L}q\) and compatibility.
+This gives \(hqh=q\), proving \(h\le_j q\).
+
+In particular at \(h^2=h\), for \(j>1\),
+\[
+    h\le_j u,\quad h\le_j v,\quad z\le_{j-1}h
+    \quad\Longrightarrow\quad h\le_j hzh\le_j uzv .
+\]
+Thus we can merge two witnesses above \(h\) around \(z\).
+The two pairs of images alone do not ensure a common source \(h\).
+
+\section{Generating sets of witnesses at a common source}
+\noindent
+Branching records several witnesses above one source. Think of a forest
+of level-\(i\) comparisons with one tuple attached at each node. Passing
+to a lower level to check the middle must retain the higher comparisons
+on the two sides, hence the tuples themselves may contain forests.
+
+For termination we shall collect several higher tuples at one \(\equiv_i\)-class
+\(D\) in \S5. They may require different representatives of \(D\).
+Placing them along a finite path bounds the number of alternations when
+moving downwards. Attaching them to one node allows arbitrary alternation.
+
+\newpage
+\head{Shapes and tuples.}
+A shape \(T\) has a root and at most one edge per level \(i=1,\ldots,k\).
+The edge at \(i\) bears a nonempty finite forest \(R_i\). Each node bears
+a nonempty list of shapes \(S\) using only levels \(>i\), called attachments.
+For a forest \(R\) and a shape \(T\) put
+\[
+ K_R=\prod_{\text{attachments }S} K_S,\qquad
+ K_T=M\times\prod_{\text{edges }i}\mathcal P_+(K_{R_i}),
+\]
+with a coordinate per occurrence and nonempty subsets multiplied setwise.
+Thus a tuple \(t\in K_T\) gives a root image and, on each edge, a set
+\(F_i(t)\) of labellings of the forest. For an edgeless shape \(K_T=M\).
+Diagonals \(\diag_T(x),\diag_R(x)\) use \(\mu(x)\) and singletons recursively.
+
+\head{Permission and generation.}
+Write \(D_T(x)\subseteq K_T\) for the tuples generated at \(x\), starting
+with \(\{\mu(x)\}\) for an edgeless shape. Given \(D_S\) for higher shapes,
+a labelling \(m\in K_R\) of a level-\(i\) forest is \emph{permitted} at \(x\),
+written \(m\in R(x)\), if we can assign each node an \(\equiv_i\)-class
+above \(x\), weakly increasing down branches, and generate each attachment's
+tuple at some representative of its node's class. Each attachment may
+use its own representative.
+
+\head{Merging two labellings.}
+Generate pairs \((x,t)\), meaning \(t\in D_T(x)\), by products (including
+the unit) and limits of products of diagonal letters \((b,\diag_T(b))\)
+and the following expansions. At \(h^2=h\), take \(p^2=p\in D_T(h)\)
+and \(m\in R_j(h)\). On edge \(j\) merge any two labellings around \(m\),
+keeping the old choices. Thus \((h,g)\) is a generator if \(g\) is obtained
+from \(p\) by the strict enlargement
+\[
+                F=F_j(p)\quad\longmapsto\quad G=F\cup FmF.
+\]
+All other coordinates stay fixed. Since \(F^2=F\), \(FG=GF=G\)
+and \(pg=gp=g\).
+
+\head{Why the recursion is finite.}
+Use the largest size of a factor in the power monoid and sum over the root edges.
+\[
+      \rho(F)=\max_{F=XBY}|B|,\qquad
+      \lambda(t)=\sum_{\text{edges }i}\rho(F_i(t)).
+\]
+Passing to a factor cannot increase \(\rho\). If \(F\subsetneq G=FGF\),
+then \(\rho(F)<\rho(G)\). Indeed for \(F=XBY\) maximizing \(|B|\),
+\(G=X(B\cup BYGXB)Y\), with a strictly larger middle factor.
+Thus \(\lambda(p)<\lambda(g)\), and each factor of a product has
+weight at most that of the product. We can define generation by induction
+on available levels, then on \(\lambda\).
+
+The graph of \(D_T\) contains all diagonals and respects products and
+limits (approximate term \(n\) with the same tuple and \(\eta_n\)-image).
+Permissions respect products and limits by multiplying representatives
+and extracting simultaneous subsequences. Hence \(t\in D_T(x)\) has root
+image \(\mu(x)\) and \(F_i(t)\subseteq R_i(x)\) by induction. Deleting
+root edges preserves generation, omitting expansions on those edges.
+
+\head{Attainment theorem.}
+Let \(T'\) add an edge with forest \(R\) at a level unused at the root of \(T\).
+We can generate the entire permitted set while retaining the old tuple.
+\[
+             t\in D_T(x)\quad\Longrightarrow\quad (t,R(x))\in D_{T'}(x).
+\]
+Using this rule directly would be circular. With \(T\) edgeless
+and \(R\) a single level-\(k\) node with one edgeless attachment, asking
+which \(m\) occur in this set for a given root image is exactly the
+problem of \S1.
+
+\section{Proof of attainment}\label{sec:att}
+\noindent
+At an idempotent premise as above we may enlarge \(F\) to \(FR_j(h)F\).
+Indeed in any order
+\[
+               FR_j(h)F=\prod_{m\in R_j(h)}(F\cup FmF).
+\]
+The right side lies in the left since \(R_j(h)\) is a semigroup containing
+\(F\). Each \(FmF\) occurs by choosing \(F\) elsewhere. Use \(p\) for
+unchanged factors. The other coordinates stay fixed by idempotence.
+
+\head{Splitting at \(b\in A\cup\{\eps\}\).}
+We claim, in the appropriate coordinates,
+\[
+                   F(xby)=F(x)\diag(b)F(y)\qquad(F=D_T\text{ or }R).
+\]
+
+A cut lifts along \(xby\le_i z\) with both factors increasing for \(\le_i\).
+Indeed intersect the languages among the first \(n\) of \(\W_i\)
+containing \(x\) in their closures, and likewise for \(y\).
+Their product around \(b\) belongs to \(\W_i\) by closure under marked
+and ordinary products. Factor \(z\) in its closure and take simultaneous limits.
+
+Lift down the forest. At a node we need equivalent left factors for all
+representatives, and likewise on the right. Among cuts of any of these
+representatives above the incoming cut, maximize the total number of
+memberships on both sides in the first \(n\) languages of \(\W_i\).
+Lift this cut to each representative. No membership is lost, hence none
+is gained. Take simultaneous limits and use any resulting cut for each child.
+Split the attached tuples there at their respective cuts by induction on levels.
+Products give the converse.
+
+For \(D_T\), compare two cuts on one approximating word by prescribing
+the \(\eta_n\)-images of their factors and any marked letters.
+Both regular products accept the given profinite word. Fix the order
+along a subsequence and take limits of intervening factors.
+Similarly a cut of a limit lifts along a subsequence to convergent cuts.
+Thus splitting passes to products and limits. Letters and the unit split directly.
+For an expansion at \(h=xby=hh\), suppose the cut is in the first copy,
+\(h=xbr,\ y=rh\). Split the premise there by induction on \(\lambda\)
+and append \(g\) on the second copy, using \(pg=g\). In the other case
+prepend \(g\), using \(gp=g\).
+
+\head{Working modulo one finite quotient.}
+Fix \(t\in D_T(u)\). Induct on \(b=\lambda(t)+\rho(R(u))\).
+At each \(z\), throughout its class under some \(\eta_i\) we have
+\[
+             R(w)\subseteq R(z),\qquad D_{T'}(w)\subseteq D_{T'}(z). \tag{1}
+\]
+Otherwise take \(w_i\to z\) retaining a fixed excluded value, contradicting
+preservation under limits.
+Fix such an \(\alpha=\eta_i\) at \(u\).
+Call \((x,s)\) with \(s\in D_T(x)\) good if some \(v\) with \(\alpha(v)=\alpha(x)\)
+satisfies \((s,U)\in D_{T'}(v)\) for some \(U\supseteq R(x)\).
+At \((u,t)\), (1) forces \(U=R(u)\) and transfers the tuple back to \(u\).
+Good pairs multiply by splitting. Bad pairs have bad limits by (1),
+since a witness at the limit works for all sufficiently late terms.
+
+In the graph of \(D_T\), let \((u,t)=(l,a)(x,s)(r,z)\).
+For \(\alpha(v)=\alpha(x)\) and \(R(x)\subseteq U\subseteq R(v)\), splitting and (1) give
+\[
+ R(u)\subseteq R(l)UR(r)\subseteq R(lvr)\subseteq R(u),
+ \qquad\text{so}\quad\lambda(s)+\rho(U)\le b.
+\]
+
+If the factor \((x,s)\) is a generator, it is good. The unit attains \(R(\eps)\)
+by enlarging \(\{1\}\) as above. Letters follow by splitting
+\(R(a)=R(\eps)\diag_R(a)R(\eps)\).
+For an expansion on an old edge take \(v=x,\ U=R(x)\) in the bound.
+The premise has strictly smaller weight, so append \(R(x)\) by induction.
+Repeat the expansion since \(R(x)^2=R(x)\) by splitting at \(x^2=x\).
+
+\head{Limits of products.}
+Suppose \((u,t)\) bad. For each \(m\) with \(\eta_m\) refining \(\alpha\),
+apply Simon's factorization forest theorem to products of generators
+labelled by \((\eta_m(x),s)\). Choose the least height bound admitting
+a bad limit which factors \((u,t)\). Only the limit need be a factor.
+Every limit of a consecutive piece is then a factor too, by extracting
+both contexts. Generators contain their limits by fixing the finite expansion data.
+Binary roots give good limits by minimality. Thus on a subsequence the
+children have one idempotent label \((c,s)\) and all their limits are good.
+Suppress \(s\) in the products below.
+
+To obtain identical ends, group the children into blocks of length \(2^H+1\),
+where \(H\) is Simon's height bound for the power monoid of \(K_R\).
+Leave a bounded remainder. For each \(\ell\), cut after the last block
+with the first block's \(\eta_\ell\)-image and repeat on the suffix.
+Each cut exhausts an image. Fix this bounded decomposition on a subsequence
+and take limits. Some piece has bad limit, hence eventually contains at least three
+blocks, since boundedly many children give good limits.
+Its end blocks agree under \(\eta_\ell\).
+
+Let \(\ell\to\infty\), taking limits of the children in the first block,
+the intervening product and the last block. We obtain a bad \(v z v\).
+At fixed \(m\) each limiting child still has lower-height approximants
+by diagonal extraction matching \(\eta_\ell\) and \(s\).
+Thus \(v\) is a product of good factors. Applied to their permission sets,
+Simon's theorem forces a node with at least three children by the block length.
+An interior child gives a factor \(d\) with \(F=R(d)\)
+idempotent by splitting.
+Use the same factorization of \(v\) twice. Removing the good outer factors
+leaves a bad \(d y d\), with \(d\) good and \(\eta_m(d)=\eta_m(y)=c\).
+
+Now let \(m\to\infty\), fixing \(s\) and taking simultaneous limits of \(d,y\).
+Their common idempotent \(\eta_m\)-image forces both limits to be the same
+idempotent \(h\). Thus \(s\in D_T(h)\) by limits. For large \(m\), (1)
+transfers permissions and generated tuples from \(d,y\) to \(h\), and
+all three agree under \(\alpha\).
+Put \(C=FR(h)F\), so \(R(dyd)\subseteq C\subseteq R(h)\).
+If \(C=F\), the witness for \(d\) works for \(dyd\).
+Otherwise apply the factor bound at \(x=dyd,\ v=h,\ U=C\).
+Since \(F\subsetneq C=FCF\), we get \(\lambda(s)+\rho(F)<\lambda(s)+\rho(C)\le b\).
+By induction \((s,F)\in D_{T'}(d)\). Transfer to \(h\) and enlarge the
+idempotent premise to \((s,C)\) as above. Thus \(dyd\) is good, a contradiction.\hfill\(\square\)
+
+\section{Finite tests for expansions}\label{sec:tests}
+\noindent
+Forget the source \(h\). A \emph{formal expansion} retains \(T,p,j,m\)
+with \(p^2=p\in K_T\), \(m\in K_{R_j}\) and \(F_j(p)\subsetneq F_j(p)\cup F_j(p)mF_j(p)\).
+
+Given a set \(E\) of formal expansions, take diagonal letters and outputs
+of expansions in \(E\) on shape \(T\). To spell \(t\in K_T\), choose a sequence
+of these symbols whose product is \(t\), allowing the empty sequence.
+Read a letter as itself and an expansion as any spelling
+of its premise \(p\). This gives a regular language \(L_t(E)\) by substitution
+in a finite monoid preimage. Only symbols of weight at most \(\lambda(t)\)
+can occur, so recursive substitutions decrease the weight strictly.
+
+\head{Recovering the comparison.}
+For each attachment of the middle labelling \(m\), we seek a representative
+\(z\) to insert between the flanks. Start a tuple \(q\) with this attachment's
+tuple. At level \(j\) append an edge whose forest is the subtree at its node,
+with a set containing the restriction of \(m\) to that subtree. This retains
+all possible continuations at level \(j\).
+
+For \(j>1\) we need \(z\le_{j-1}v\) for a premise root \(v\).
+Write \(p_{\ge j}\) for \(p\) restricted to the root and edges of levels
+at least \(j\). Complete \(q\) as follows.
+\begin{itemize}\setlength\itemsep{0pt}\setlength\parsep{0pt}
+\item At \(j-1\) append an edge whose set contains the following labelled
+forest. Its root bears \(p_{\ge j}\). Hang below it one copy of the old
+\((j-1)\)-forest per member of \(F_{j-1}(p)\), with that labelling,
+if the edge was present.
+\item At each old level \(i<j-1\) append the old forest with a set
+containing \(F_i(p)\).
+\end{itemize}
+All appended sets are chosen from finite power monoids. The freedom to
+enlarge them lets us apply attainment at \(z\).
+
+\head{Visits.}
+The comparisons introduce new shapes without an a priori bound.
+To see when a smaller tuple suffices, start at a tuple's root. On starting
+a branch at level \(i\), choose one labelling in \(F_i\) and read the
+root image of any attachment in it. Continue at \(i\) at the same node
+or below, keeping this labelling, or start a higher level in the attachment
+tuple. Branch and repeat choices freely. A \emph{visit} is a finite tree of
+these steps including the starting root. A realization assigns profinite words
+of the indicated images, increasing for \(\le_i\) on every \(i\)-step.
+
+\head{Replacing a tuple.}
+Let \(r(R)\) count attachment occurrences, recursively in the shape alone.
+Put \(c_i(t)=(r(R_i),\rho(F_i(t)))\) in lexicographic order, or \((0,0)\)
+for an absent edge. These pairs bound the search and control the induction
+in \S\ref{sec:sound}.
+
+Write \(q\preceq t\) if root images agree and, at every level \(i\),
+\(c_i(t)\le c_i(q)\) and each labelled forest of \(q\) maps into one
+of \(t\) at that level as follows.
+\begin{itemize}\setlength\itemsep{0pt}\setlength\parsep{0pt}
+\item Roots may go anywhere. A child goes to its parent's image or a descendant thereof.
+\item Each tuple attached at a node maps to a tuple attached at its image,
+satisfying \(\preceq\) recursively for levels \(>i\). Reuse is allowed throughout.
+\end{itemize}
+Every visit of \(q\) thus transfers to \(t\) with the same images.
+Each node bears an attachment, so bounded \(r\) allows only finitely many
+shapes and hence finitely many tuples. We can enumerate all replacements.
+
+\head{Tests.}
+For a formal expansion \(x\) require, for each attachment
+of \(m\), some choice of \(q\) above such that
+\begin{itemize}\setlength\itemsep{0pt}\setlength\parsep{0pt}
+\item if \(j=1\), \(L_p(E)\) is inseparable from \(L_q(E)\) by the supplied procedure,
+\item if \(j>1\), \(L_t(E)\ne\varnothing\) for some \(t\) with \(q\preceq t\).
+\end{itemize}
+For a tuple \(a\) require \(L_a(E)\ne\varnothing\).
+The tests are monotone in \(E\). For their finite dependencies take
+all formal expansions on the shapes whose spelling languages occur in the test.
+
+A set \(E\) \emph{justifies} \(a\) if \(a\) and every member of \(E\) pass their tests on \(E\).
+We prove
+\[
+ a\text{ generated}
+ \ \Longrightarrow\ a\text{ justified by a finite set}
+ \ \Longrightarrow\ a\text{ justified}
+ \ \Longrightarrow\ \text{every visit of }a\text{ realizable}.
+\]
+In \S7 we recover generation by extending the tuple recursively.
+
+\newpage
+\section{Compression gives finite justifications}\label{sec:finite}
+\head{Finite basis.}
+We need a finite list of generated tuples such that each generated \(C\)
+satisfies \(C\preceq t\) for some listed \(t\).
+
+\head{One labelled forest suffices locally.}
+Work downwards through \(i=k,\ldots,1\). We claim that each \(\equiv_i\)-class \(D\)
+permits a labelled forest into which every labelled forest permitted near \(D\)
+maps as in \S\ref{sec:tests}. Near \(D\) means agreement with it on sufficiently
+many initial languages of \(\W_i\).
+
+\head{Sequences of higher tuples.}
+Assume the claim for levels \(j>i\). If \(x_n\to x\) and \(t_n\) uses only
+these levels and is generated at \(x_n\), some \(t\) generated at \(x\)
+satisfies \(t_n\preceq t\) infinitely often.
+Indeed, for each \(j>i\) take the labelled forest \(U_j\) of the claim at \([x]_j\).
+Delete from \(t_n\) each root edge with \(r(R_j)>r(U_j)\).
+Fix the deleted levels and the remaining tuple on a subsequence by finiteness.
+This tuple is generated at \(x\) by deletion and limits.
+At each deleted level append by attainment the full permission set for
+the shape of \(U_j\). It contains \(U_j\), into which all late deleted
+labellings map, and the first component of the edge cost decreases.
+
+\head{Proof of the claim at level \(i\).}
+If the claim fails, take a maximal failing class \(D\). Starting at a failure, move up among
+failures to satisfy each successive language whenever possible.
+A subsequential limit gives an upper bound still failing, since a labelled forest
+working there would work for late classes below it with the same agreement
+condition. Any strictly higher failure would have supplied a missed language at its turn.
+
+At one node of class \(D\) put the first \(n\) higher tuples generated in \(D\),
+each with its own representative. Hang below it the first \(n\) labelled forests
+permitted at \(D\), taking all entries of either list if shorter.
+Some labelled forest permitted at a source agreeing with \(D\) through \(n\)
+languages admits no map into this one. In a witnessing assignment cut each
+branch at the first node with an attachment whose tuple maps to none of
+the listed tuples. Some cut subtree maps into none of the listed forests,
+since all nodes outside the cut subtrees can map to the new root.
+
+For each \(n\) select such a subtree and a representative generating an
+unmatched tuple at its root. Take simultaneous limits of the sources and
+these representatives along a subsequence. The latter limit \(x\) lies
+weakly above \(D\). If \(x\in D\), the sequence argument gives one higher
+tuple in \(D\) to which infinitely many selected tuples map.
+Otherwise maximality gives a labelled forest at \([x]_i\) into which the
+late selected subtrees map, since each is permitted at its chosen representative.
+This forest is permitted at \(D\). In either case the required entry is
+eventually listed, a contradiction.
+
+The sequence argument now applies to tuples using all levels. If no finite
+basis sufficed, choose for each \(n\) a generated tuple mapping to none of
+the first \(n\) generated tuples and extract convergent sources.
+A subsequence maps to one generated tuple, a contradiction.
+
+\head{The finite set of expansions.}
+Take the shapes on the global list and that of a generated tuple \(a\).
+Close under the construction of \(q\) at level one. This is finite since
+each new level-one forest is a subtree of an old forest and the higher
+root shape comes from an attachment. Take for \(E\) precisely the formal
+expansions on these shapes admitting an actual witness \(h\).
+On these shapes \(t\in D_T(u)\) implies \(u\in\overline{L_t(E)}\).
+Indeed approximate products of generators by spelling each premise
+recursively on weight, then take limits. Hence \(a\) passes.
+
+For an actual expansion at \(h\), fix an attachment of \(m\) and its
+representative \(z\ge_j h\). The level-\(j\) subtree remains permitted
+at \(z\). Below \(j\), \(z\) and \(h\) are equivalent, so all permissions
+agree. In particular at \(j-1\), when present in the construction,
+use the class of \(h\) at the new node, generating \(p_{\ge j}\) at \(h\)
+by deletion. Use the old witnesses for the forests below it.
+Thus we can generate \(q\) at \(z\) by appending the full sets by attainment.
+
+At level one \(h\in\overline{L_p(E)}\), \(z\in\overline{L_q(E)}\) and
+\(h\le_1z\), giving inseparability both for \(\W_1\) and for \(\V\subseteq\W_1\).
+Otherwise \(q\preceq t\) for a listed \(t\) with nonempty language.
+Every member of \(E\) passes.
+
+\section{Soundness by induction on finite visits}\label{sec:sound}
+\noindent
+Fix \(E\) passing its own tests and put \(L_t=L_t(E)\).
+Dependencies may be cyclic, so we induct on visits. Separate comparisons
+may give different premise roots. To combine them we argue in context.
+
+\head{Claim.}
+For every visit of \(t\) and \(w\in\overline{L_t}\) there is a realization
+whose root \(x\) satisfies
+\[
+           \pi((uxv)^{\omega+1})=\pi((uwv)^{\omega+1})\quad\text{for all }u,v. \tag{2}
+\]
+
+\newpage
+\head{Rank.}
+Take a maximum over paths to ignore duplicated branches.
+Sort each path's ranks so one term can give way to several smaller ones.
+At each vertex entered at level \(e\) compute ranks for levels \(i>e\)
+(\(e=0\) at the root). Put \(\sigma_{k+1}=0\), and
+\[
+ \sigma_i=\big(\max_{\text{paths of }i\text{-steps from here}}
+     \operatorname{sort}_{\downarrow}(\sigma_{i+1}\text{ at all vertices of the path}),\
+     c_i\big).
+\]
+Include the trivial path. Compute the edge cost \(c_i\) of \S4 on the tuple read here. Use lexicographic order throughout, proper prefixes smaller.
+Decreasingly sorted finite lists over a well-order are well-ordered. In an
+infinite descent with least possible initial head, heads and then their multiplicities
+eventually stabilize. Removing this common block contradicts minimality.
+Replacing one term by finitely many strictly smaller terms decreases the list.
+Transfer along \(\preceq\) cannot increase a rank.
+
+\head{Factoring a visit.}
+A visit of a product splits into visits of its factors. On starting a branch
+factor the chosen forest labelling and keep this factorization on every
+continuation at that level. Repeat inside higher attachments. At every
+vertex we thus read factors of the original tuple, so no \(c_i\) increases.
+
+Induct on \(\sigma_1\). It suffices to treat single expansions at the current
+or smaller rank. Indeed, split the visit along a spelling, multiply realizations
+pointwise using (2) one factor at a time, and for limits extract all vertices
+simultaneously. The unit and letters give diagonals.
+
+\head{The premise visit.}
+Consider \(F\mapsto G=F\cup FmF\) at \(j\), with premise \(p\) reading \(w\in L_p\).
+For each root branch at \(j\) using a new labelling of \(G\setminus F\),
+write it as \(fmf'\) with \(f,f'\in F\). Split the whole branch accordingly.
+Keep its middle subtree for the comparison. In the visit of \(p\) take
+both flank branches and keep every unchanged branch.
+
+Individual labellings need not be idempotent.
+Split this premise visit over \(p=p^2\). Adjoin both factors and repeat
+for each new visit. The fixed visit tree has only finitely many labellings. Join these visits at the root.
+The roots realizing the joined visit are closed under products. Indeed,
+for each visit multiply realizations of its two factors at the two roots.
+Limits work by simultaneous extraction.
+
+\head{Smaller visits.}
+At \(j\) the maximum path list cannot grow under these copies and \(c_j\)
+drops strictly. In each comparison \(q\) start with the middle subtree
+at its first attachment. The retained labelling supplies all continuations
+at \(j\). Each \(j\)-path loses the old root term. Thus both the joined
+premise visit and the middle have smaller \(\sigma_j\).
+
+For \(j>1\) keep the premise branches below \(j-1\) at the root of \(q\).
+Take one \((j-1)\)-step to \(p_{\ge j}\) in the prescribed labelling.
+Continue there with the higher premise branches and, in the same labelling,
+all old \((j-1)\)-branches. On each \((j-1)\)-path the initial \(\sigma_j\)
+gives way to one or two smaller terms. No other term grows. Below \(j-1\)
+the initial term decreases before the edge cost is compared. Thus the premise and comparison visits have smaller \(\sigma_1\), also after transfer along \(\preceq\).
+
+\head{Comparisons.}
+Induction at \(w\) gives a root \(v'\) of the joined visit satisfying (2).
+If no branch changed this suffices. For each changed branch \(a\) we need
+a middle root \(z_a\) and a root \(v_a\) of the joined visit.
+For \(j>1\), induction on a spelling of the replacement gives
+\(z_a\le_{j-1}v_a\). Move the lower branches to \(v_a\) by equivalence below \(j-1\).
+For \(j=1\), inseparability supplies elements of
+\(\overline{L_p},\overline{L_q}\) agreeing on the Boolean base. Apply induction
+to both. By (2), \(\pi(v_a^{\omega+1})=\pi(z_a^{\omega+1})\).
+\par
+
+\head{A common root.}
+Take \(x=v'\prod_a v_a^\omega\), using the joined visit at \(x\) for
+unchanged branches. For branch \(a\) write \(x=d v_a^\omega y\).
+The roots \(l=d v_a^{\omega-1}\) and \(r=v_a^\omega y\) still realize
+the joined visit. Lifting gives \(x\le_j l z_a r\). Multiply the flanks
+at \(l,r\) around the middle at \(z_a\).
+
+Write \(x=v'h\). All premise roots have the same idempotent image under
+\(\mu\), so their \(\omega\)-powers have the same image under \(\pi\).
+Thus \(\pi(h)\) is idempotent. For \(d=uv'\) we have \(\mu(dh)=\mu(d)\).
+For any suffix \(y\), computing in \(P\) and omitting \(\pi\), augmentation gives
+\((dhy)^\omega=(dy)^\omega\) and \((ydh)^\omega=(yd)^\omega\).
+Thus \((yd)^\omega h=(yd)^\omega\), preserving (2) since
+\[
+ (dhy)^{\omega+1}=(dy)^\omega dhy=d(yd)^\omega hy=(dy)^{\omega+1}.
+\]
+
+\newpage
+\section{Deciding realizability of visits and separation}
+\noindent
+Given a tuple \(a\), we decide whether every visit of \(a\) is realizable.
+The search may supply more labellings than requested. On the same shape,
+say \(t\) extends \(a\) if the root images agree and each labelling of each
+edge of \(a\) has a labelling in the corresponding set of \(t\) extending
+it at every attachment, recursively. Every visit of \(a\) transfers to \(t\).
+No bound on edge costs is needed for this initial query.
+
+\head{From visits to generation.}
+If every visit of \(a\) is realizable, some extension of \(a\) is generated.
+For each \(n\), start at the common root with one branch per forest root
+for every labelling of every edge. At each node traverse its attachment
+list \(n+1\) times, starting the higher visits recursively at every occurrence.
+Branch to the children after the last traversal, keeping the labelling.
+
+In a realization, one traversal at each level-\(i\) node has constant
+membership in the first \(n\) languages of \(\W_i\), by monotonicity.
+Retain it and make the same selection recursively in its higher visits.
+Each selected representative is below every selected child representative.
+Take simultaneous limits of the fixed finite selection as \(n\to\infty\).
+Each list now lies in one class. Working from the innermost attachments
+outwards, extend their tuples to generated ones at the selected representatives.
+Indeed at each tuple's root append the full sets by attainment, once per edge.
+They contain the labellings just obtained from the attachments.
+
+\head{Algorithm.}
+Use a single query for \(a\), testing \(L_t(E)\ne\varnothing\) for some
+extension \(t\) of \(a\). This is a finite disjunction. Let \(B_n\) consist
+of this query and the formal expansions reachable from it in at most \(n\)
+steps by following test dependencies.
+For \(n=1,2,\ldots\), start with \(B_n\). In each round simultaneously
+delete all members whose tests fail on the surviving expansions.
+Accept if the query survives to stabilization. If it disappears in round
+\(r\) (counting from \(1\)), reject for \(r\le n\) and restart with
+\(n+1\) otherwise.
+
+\head{Termination and correctness.}
+Acceptance gives a finite justification of an extension, hence realizability
+by \S\ref{sec:sound}. For rejection compare with simultaneous deletion
+on the whole reachable set. After \(r\le n\) rounds the computations agree
+on \(B_{n-r}\), since dependencies lie at most one step farther.
+Every justification of an extension restricts to the reachable expansions
+and survives there by monotonicity. Thus early deletion rules out all
+generated extensions by \S\ref{sec:finite}.
+
+If we never reject, the query survives every unrestricted round.
+The intersection of the surviving sets passes all remaining tests by finite
+dependence. This justifies some extension, hence every visit of \(a\)
+is realizable. Thus some extension is generated and has a finite justification.
+Its reachable part lies in some \(B_n\) and survives there, forcing acceptance.
+
+\head{Half-levels.}
+Use root image \(s\) and one level-\(k\) node with one edgeless attachment,
+its edge set \(\{m\}\). A single step asks for \(u\le_k v\) with images
+\(s,m\). Conversely such a pair realizes every visit, reusing \(v\).
+This computes the pairs of \S1.
+
+\head{Full levels.}
+Put two edgeless attachments at the same node with edge set
+\(\{(m,m')\}\). The traversal argument gives two \(\equiv_k\)-equivalent
+representatives above the source. Conversely they realize all visits.
+Discard the source image since the first representative can itself serve
+as source. These are the pairs for \(\operatorname{Bool}(\W_k)\).
+
+\head{Consequences.}
+The trivial base and the group languages give Straubing--Th\'erien and the
+group hierarchy by known base separation. Every idempotent agrees with
+\(\eps\) on group languages. Allowing membership of \(\eps\) to be chosen
+separately adds only the coordinate distinguishing \(\eps\) from \(A^+\).
+For separation at this enlarged base, check \(\eps\) separately and separate
+the nonempty parts in the original base. This includes dot-depth.
+
+\head{Remark on covering.}
+Given regular \(X_0,\ldots,X_r\), \(r\ge1\), seek a finite cover of \(X_0\)
+by languages of the level, each disjoint from some \(X_a\), \(a>0\).
+By the finite intersections of \S1, failure means that some
+\(u\in\overline X_0\) has, for every \(a>0\), a \(v_a\in\overline X_a\)
+with \(u\le_k v_a\) at the half-level or \(u\equiv_k v_a\) at the full level.
+
+Use a common recognizer. At the half-level put the \(r\) images of the \(v_a\)
+on separate roots of one forest and visit them from the common source.
+At the full level put all \(r+1\) images at one node as above.
+\end{document}

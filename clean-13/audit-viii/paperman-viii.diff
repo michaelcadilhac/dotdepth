@@ -1,0 +1,81 @@
+--- a/clean-13/paperman-viii.tex
++++ b/clean-13/paperman-viii.tex
+@@ -29,7 +29,8 @@
+ \noindent
+ Fix a quotienting Boolean algebra \(\V\) of regular languages over \(A\).
+ Put \(\W_1=\Pol(\V)\), \(\W_{i+1}=\Pol(\co\W_i)\), with \(\co\) taking complements.
+-These are the half-levels. Indeed \(\V\subseteq\co\W_1\) gives
++These are the half-levels. Indeed polynomial closure preserves quotienting
++lattices, and \(\V\subseteq\co\W_1\) gives
+ \(\W_1\subseteq\W_2\) and inductively \(\W_i\subseteq\W_{i+1}\).
+ Hence \(\W_{i+1}\) contains \(\operatorname{Bool}(\W_i)\) and equals its polynomial closure.
+ 
+@@ -50,9 +51,10 @@
+ 
+ Regular \(X,Y\) are \(\mathcal L\)-inseparable iff some
+ \(u\in\overline X,v\in\overline Y\) satisfy \(u\le_{\mathcal L}v\).
+-Take simultaneous limits of pairs satisfying the first \(n\) implications.
+-If no such pair exists, the union over \(w\in X\) of the intersections of
+-those languages containing \(w\) separates. The converse is immediate.
++Take simultaneous limits of pairs in \(X\times Y\) satisfying the first \(n\) implications.
++If no pair exists for some \(n\), intersect for each \(w\in X\) those
++of the \(n\) languages containing \(w\). The finite union of these
++intersections separates. The converse is immediate.
+ For a common recognizer
+ \(\mu\colon A^*\twoheadrightarrow M\) our goal is therefore to compute
+ \[
+@@ -153,7 +155,8 @@
+ and \(pg=gp=g\).
+ 
+ \head{Why the recursion is finite.}
+-Use the largest size of a factor in the power monoid and sum over the root edges.
++In the power monoid, \(F=XBY\) for some \(X,Y\) means \(F\le_{\mathcal J}B\)
++in Green's preorder. Sum the largest factor sizes over the root edges.
+ \[
+       \rho(F)=\max_{F=XBY}|B|,\qquad
+       \lambda(t)=\sum_{\text{edges }i}\rho(F_i(t)).
+@@ -255,7 +258,7 @@
+ The premise has strictly smaller weight, so append \(R(x)\) by induction.
+ Repeat the expansion since \(R(x)^2=R(x)\) by splitting at \(x^2=x\).
+ 
+-\head{Limits of products.}
++\head{Minimal height at fixed \(m\).}
+ Suppose \((u,t)\) bad. For each \(m\) with \(\eta_m\) refining \(\alpha\),
+ apply Simon's factorization forest theorem to products of generators
+ labelled by \((\eta_m(x),s)\). Choose the least height bound admitting
+@@ -266,7 +269,8 @@
+ children have one idempotent label \((c,s)\) and all their limits are good.
+ Suppress \(s\) in the products below.
+ 
+-To obtain identical ends, group the children into blocks of length \(2^H+1\),
++\head{Identical ends as \(\ell\to\infty\).}
++Group the children into blocks of length \(2^H+1\),
+ where \(H\) is Simon's height bound for the power monoid of \(K_R\).
+ Leave a bounded remainder. For each \(\ell\), cut after the last block
+ with the first block's \(\eta_\ell\)-image and repeat on the suffix.
+@@ -286,7 +290,8 @@
+ Use the same factorization of \(v\) twice. Removing the good outer factors
+ leaves a bad \(d y d\), with \(d\) good and \(\eta_m(d)=\eta_m(y)=c\).
+ 
+-Now let \(m\to\infty\), fixing \(s\) and taking simultaneous limits of \(d,y\).
++\head{A common idempotent as \(m\to\infty\).}
++Fix \(s\) and take simultaneous limits of \(d,y\).
+ Their common idempotent \(\eta_m\)-image forces both limits to be the same
+ idempotent \(h\). Thus \(s\in D_T(h)\) by limits. For large \(m\), (1)
+ transfers permissions and generated tuples from \(d,y\) to \(h\), and
+@@ -567,8 +572,13 @@
+ it at every attachment, recursively. Every visit of \(a\) transfers to \(t\).
+ No bound on edge costs is needed for this initial query.
+ 
+-\head{From visits to generation.}
+-If every visit of \(a\) is realizable, some extension of \(a\) is generated.
++\head{Realizability theorem.}
++Every visit of \(a\) is realizable iff some extension of \(a\) is generated.
++
++If \(t\) is a generated extension, each visit of \(a\) transfers to \(t\)
++and is realizable by \S\S\ref{sec:finite}--\ref{sec:sound}.
++
++Conversely, suppose every visit of \(a\) is realizable.
+ For each \(n\), start at the common root with one branch per forest root
+ for every labelling of every edge. At each node traverse its attachment
+ list \(n+1\) times, starting the higher visits recursively at every occurrence.

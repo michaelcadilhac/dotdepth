@@ -1,0 +1,45 @@
+--- a/clean-13/paperman-ix.tex
++++ b/clean-13/paperman-ix.tex
+@@ -161,3 +161,3 @@
+ \st{The bound}
+-Fix the fresh type $S$ and put $K=K_S$, $R=R_S$. Given $t\in D_T(u)$, take at most $|K|$ lists of equations $x_ip_i=y_i$ over $K$, numbering the equations consecutively from $1$ to $n$ across all lists. Suppose
++Fix the fresh type $S$ and put $K=K_S$, $R=R_S$. Given $t\in D_T(u)$, take at most $|K|$ lists of equations $x_ip_i=y_i$ over $K$, numbered $1$ to $n$ across the lists. Suppose
+ \[
+@@ -165,3 +165,3 @@
+ \]
+-We seek a joint solution $(t,p_1,\ldots,p_n)\in D_n(u)$. Excluding forward shortcuts by the second condition makes the targets distinct within each list, so $n\le |K|^2$. For attainment use one list per equation $1p_i=m_i$.
++We seek a joint solution $(t,p_1,\ldots,p_n)\in D_n(u)$. The second condition excludes forward shortcuts, so targets within each list are distinct and $n\le |K|^2$. For attainment start each list with one equation $1p_i=m_i$. Each list records the descendants of that equation.
+ 
+@@ -232,3 +232,18 @@
+ \sect{5. Compression}
+-If $t$ is generated, we show that $L_t(F)\ne\varnothing$ for some finite set $F$ of merges all passing on $F$.
++Start with a finite set $E_0$ of formal merges. In round $r+1$ retain in $E_{r+1}$ the merges of $E_r$ passing on $E_r$. The query survives through this round iff $L_t(E_r)\ne\varnothing$. We prove
++\[
++ t\text{ generated}
++ \overset{\text{\S5}}{\Longrightarrow}
++ \begin{gathered}
++ L_t(F)\ne\varnothing\text{ for some finite }F\\
++ \text{whose merges all pass on }F
++ \end{gathered}
++ \overset{E_0=F}{\Longrightarrow}
++ \begin{gathered}
++ \forall r\ge0\ \exists E_0\\
++ L_t(E_r)\ne\varnothing
++ \end{gathered}
++ \overset{\text{\S6}}{\Longrightarrow}
++ t\text{ realizable}.
++\]
+ 
+@@ -267,3 +282,3 @@
+ \sect{6. Soundness by maps from ordinary trees}
+-Starting from any finite set $E_0$ of merges, retain in $E_{r+1}$ those merges of $E_r$ passing on $E_r$. The tests may be cyclic, since $m[v]$ may be all of $m$. To see what survives after sufficiently many rounds we induct on maps $f:U\to T$ from trees with only ordinary edges. Here $U$ may have arbitrary multiplicities and we impose no cost inequalities on $f$. Distinct vertices of $U$ with the same image may receive different profinite words.
++The tests may be cyclic, since $m[v]$ may be all of $m$. We therefore induct on maps $f:U\to T$ from trees with only ordinary edges. Multiplicities in $U$ are unrestricted and $f$ need not satisfy the cost inequalities. Vertices with the same image may receive different profinite words.
+ 
+@@ -316,5 +331,5 @@
+ \st{Algorithm}
+-For the reduced input $t$ take $L_t(E)\ne\varnothing$ as query. For $n=1,2,\ldots$ let $E_0$ consist of the merges reachable in at most $n$ dependency steps from the query. Run the simultaneous deletions of \S6 to stabilization. In round $r+1$ also delete the query if $L_t(E_r)=\varnothing$. Accept if it survives to stabilization. Reject if it fails within $n$ rounds, i.e., if $L_t(E_{n-1})=\varnothing$. Otherwise increase $n$.
++For $n=1,2,\ldots$ take as $E_0$ the merges reachable in at most $n$ dependency steps from the query for the reduced input $t$. Run the rounds of \S5 to stabilization. Accept if the query survives. Reject if it fails within $n$ rounds, i.e., if $L_t(E_{n-1})=\varnothing$. Otherwise increase $n$.
+ 
+-If the query survives arbitrarily many rounds, possibly by stabilizing in a single search, \S6 realizes $t\circ f$ for each fixed $f$, hence $t$ itself. Conversely, if $t$ is realizable, attainment gives generation. Take $F$ from \S5. By induction on $r\le n$, every member of $F$ within distance $n-r$ of the query belongs to $E_r$, since its dependencies are at most one step farther. Thus $L_t(E_{n-1})\ne\varnothing$. Once the reachable part of $F$ fits in the search it survives to stabilization. This proves correctness and termination.
++Acceptance or an infinite search gives survival through arbitrarily many rounds, hence realizability by \S6. Conversely, if $t$ is realizable, attainment gives generation. Take $F$ from \S5. By induction on $r\le n$, every member of $F$ within distance $n-r$ of the query belongs to $E_r$, since its dependencies are at most one step farther. Thus $L_t(E_{n-1})\ne\varnothing$. Once the reachable part of $F$ fits in the search it survives to stabilization. This proves correctness and termination.
+ 
