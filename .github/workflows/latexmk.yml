@@ -1,39 +1,84 @@
-name: Build LaTeX document
-on: [push]
+name: Build and publish the paper and expert note
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manuscripts-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build_latex:
-    runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-24.04
     steps:
-      - name: Set up Git repository
-        uses: actions/checkout@v4
-      - uses: xu-cheng/texlive-action@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          scheme: full
-          run: |
-            latexmk '@all'
-      - name: Rename document
-        shell: bash
-        run: >-
-          br=-$(basename "$GITHUB_REF");
-          [[ "$br" == '-main' || "$br" == '-master' ]] && br='';
-          for f in _build/*.pdf; do
-            bn=$(echo $f | sed "s@.*/\(.*\)\.pdf@\1$br@");
-            cp $f $bn.pdf;
-            cp $f $bn.$(date -Iseconds | sed 's/-[^-]*\$//').${{ github.sha }}.pdf;
-          done
-      - name: Upload current version
-        uses: bxb100/action-upload@main
+          persist-credentials: false
+      - name: Install TeX Live and PDF tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            latexmk lmodern cm-super tex-gyre texlive-latex-extra texlive-pictures \
+            texlive-bibtex-extra texlive-fonts-recommended texlive-fonts-extra qpdf
+      - name: Compile and check both PDFs
+        run: |
+          make -j2
+          qpdf --check build/paper.pdf
+          qpdf --check build/paperman-xii.pdf
+          if grep -E 'There were undefined references|Citation .* undefined|Reference .* undefined' build/*.log; then
+            exit 1
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          provider: webdav
-          provider_options: |
-            endpoint=${{ secrets.DAV_ENDPOINT }}
-            username=${{ secrets.DAV_USER }}
-            password=${{ secrets.DAV_PASSWD }}
-            root=/dotdepth/
-          include: |
-            *.pdf
-      - name: Create artifact
-        uses: actions/upload-artifact@v4
+          name: manuscripts
+          path: |
+            build/paper.pdf
+            build/paperman-xii.pdf
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: PDF
-          path: '_build/*.pdf'
+          name: manuscripts
+          path: build
+      - name: Publish the latest successful build on the pdfs branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git init -b pdfs public
+          cd public
+          repo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git remote add origin "$repo.git"
+          # A rerun of an earlier commit must not supersede the current paper.
+          head=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "The main branch has advanced. Skipping publication."
+            exit 0
+          fi
+          if git ls-remote --exit-code origin refs/heads/pdfs; then
+            git pull --ff-only --depth=1 origin pdfs
+          fi
+          cp ../build/paper.pdf ../build/paperman-xii.pdf .
+          printf '# [Full paper](paper.pdf) · [Paperman XII](paperman-xii.pdf)\n\nBuilt from [%s](%s/tree/%s).\n' \
+            "$GITHUB_SHA" "$repo" "$GITHUB_SHA" > README.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md paper.pdf paperman-xii.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "Build both PDFs from $GITHUB_SHA"
+            git push origin HEAD:refs/heads/pdfs
+          fi
