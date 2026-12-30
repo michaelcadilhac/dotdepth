@@ -23,7 +23,7 @@ produce the structured note. Stop at that stage.
 
 The accepted starting point is clean-13/paperman-uniformity.tex and its
 eight-page PDF. Preserve both. Work only under clean-14/. Do not read
-src/main.tex, earlier drafts or the research archive to learn the proof.
+src/main-flawed.tex, earlier drafts or the research archive to learn the proof.
 Only the scientist may consult an earlier argument for a specific missing
 justification. Record the reason and verify its applicability. Never consult
 the arXiv version of the flawed manuscript.
@@ -154,7 +154,7 @@ transfer theorem central. Make the table of contents and overview reveal
 how the algorithm and proof fit together. Distinguish fixed-base uniformity
 from the effective requirements for varying bases.
 
-Use src/main.tex only for the authors' voice and compatible notation.
+Use src/main-flawed.tex only for the authors' voice and compatible notation.
 Never consult its arXiv version. Preserve the verified mathematics and
 terminology. Introduce specialist concepts before use, distinguish words
 from profinite words and prefer direct mathematical reasons to a sequence

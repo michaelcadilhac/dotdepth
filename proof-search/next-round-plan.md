@@ -2,7 +2,7 @@
 
 **Outcome.** The [exact addition lemma](exact-burst.md) removes the two bounds. The [group construction](direct-groups.md) includes a mixed finite lattice base and uses the group identity fibre to check negative separators. The [independent audit](exact-audit.md) records the checked versions. The [single-middle example](single-middle-boundary.md) explains the role of simultaneous additions. The original research brief follows.
 
-The [audited proof](direct-audit.md) covers pure order. The claims below are proposed changes for independent verification. Use the [original draft](../src/main.tex) for the relational expansion, the difficulty with three unrelated witnesses and the pointwise forest argument. Its proposed iteration on the alphabet of rows does not justify the new construction.
+The [audited proof](direct-audit.md) covers pure order. The claims below are proposed changes for independent verification. Use the [original draft](../src/main-flawed.tex) for the relational expansion, the difficulty with three unrelated witnesses and the pointwise forest argument. Its proposed iteration on the alphabet of rows does not justify the new construction.
 
 ## What the reader should see
 

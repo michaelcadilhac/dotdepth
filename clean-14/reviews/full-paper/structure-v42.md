@@ -4,7 +4,7 @@ The starting point is [v41](../../versions/v41/paper.pdf) and [its source](../..
 
 ## The authors' presentation
 
-The [sample](../../../src/main.tex) supplied the voice and the order in which to explain the objects. Its opening example decodes a logical fragment. Its preliminaries start with the languages to be separated, explain a relation by the possible images of one element, and introduce limits by asking what finite morphisms see. Later the sample returns to sets of words with fixed images. These are choices about exposition. The mathematical basis remains the accepted work in this directory.
+The [sample](../../../src/main-flawed.tex) supplied the voice and the order in which to explain the objects. Its opening example decodes a logical fragment. Its preliminaries start with the languages to be separated, explain a relation by the possible images of one element, and introduce limits by asking what finite morphisms see. Later the sample returns to sets of words with fixed images. These are choices about exposition. The mathematical basis remains the accepted work in this directory.
 
 Apply those choices in seven places.
 

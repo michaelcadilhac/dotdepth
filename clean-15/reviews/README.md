@@ -1,6 +1,6 @@
 # Expansion and review record
 
-The [brief](../PROJECT-BRIEF.md) identifies the [mathematical source](../../clean-13/paperman-xii.tex), the [voice and abstract sample](../../src/main.tex), and the [comparison with earlier work](../../clean-14/paper.tex). See the [input checksums](../versions/SOURCES.sha256), [scientific record](../science/README.md), [source checks](../science/sources.md) and [notation, terminology, definition and algorithm inventory](../inventory.md). All review summaries here are the coordinator's, except where the record identifies another author. Paths in review comments refer to the indicated snapshot.
+The [brief](../PROJECT-BRIEF.md) identifies the [mathematical source](../../clean-13/paperman-xii.tex), the [voice and abstract sample](../../src/main-flawed.tex), and the [comparison with earlier work](../../clean-14/paper.tex). See the [input checksums](../versions/SOURCES.sha256), [scientific record](../science/README.md), [source checks](../science/sources.md) and [notation, terminology, definition and algorithm inventory](../inventory.md). All review summaries here are the coordinator's, except where the record identifies another author. Paths in review comments refer to the indicated snapshot.
 
 ## Assignments and independence
 

@@ -1,6 +1,6 @@
 # One computation in the cyclic example
 
-This is the example from §2.3 of [clean-6](../clean-6/main.tex). Let $\mu(a)=g$ generate the cyclic group of order four and take level two.
+This is the example from §2.3 of [clean-6](../archive/clean-6/main.tex). Let $\mu(a)=g$ generate the cyclic group of order four and take level two.
 
 ## What we can compute
 

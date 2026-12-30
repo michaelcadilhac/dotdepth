@@ -1,5 +1,13 @@
 # Proof search
 
+This is a research archive. The [first corrected proof](_archive/all-level-feedback-writeup.pdf)
+and its [internal check](all-level-compact-feedback-independent-audit.md)
+cover all positive alternation levels. The [Boolean extension](boolean-all-levels.md)
+came later. See the [project history](../README.md#history) for dates and the
+[current paper](../clean-15/) for the proof used today.
+
+## Earlier research programme
+
 For new research, read the [proof-search guidelines](../CHARLES.md).
 The main goal is to simplify the general decidability proof for
 concatenation hierarchies in [Paperman III](../clean-13/paperman-ideals.tex).
@@ -49,7 +57,7 @@ on all 45 monoids of size at most four with equality order, run
 
 ## Research index
 
-See [FUTURE.md](FUTURE.md) for the current goal and the earlier stability search. The manuscript from that search is in [clean-1](../clean-1/README.md). Earlier manuscripts in [main-fix.tex](../src/main-fix.tex) and [main-stability.tex](../src/main-stability.tex) give the integrated proof and the separate stability argument. The notes below describe particular proofs, variants, and examples.
+See [FUTURE.md](FUTURE.md) for the current goal and the earlier stability search. The manuscript from that search is in [clean-1](../archive/clean-1/README.md). Earlier manuscripts in [main-fix.tex](../src/main-fix.tex) and [main-stability.tex](../src/main-stability.tex) give the integrated proof and the separate stability argument. The notes below describe particular proofs, variants, and examples.
 
 The [agentic proof-search prompt](agentic-search-prompt.md) specifies the direct stability target, the roles and their reading packets, and the rules for auditing and resuming work.
 

@@ -4,7 +4,7 @@
 
 ## Scope
 
-This revision integrates the local submonoid argument into §§2–3 of the [expert note](../../README.md#brief). The baseline is the file in the working tree immediately before editing, MD5 `71fe85f09e5f79200575b19c2deb89cb`. The only preamble change is the relational arrow from the [authors' notation](../../../../src/main.tex#L385-L391).
+This revision integrates the local submonoid argument into §§2–3 of the [expert note](../../README.md#brief). The baseline is the file in the working tree immediately before editing, MD5 `71fe85f09e5f79200575b19c2deb89cb`. The only preamble change is the relational arrow from the [authors' notation](../../../../src/main-flawed.tex#L385-L391).
 
 Section 2 distinguishes closure under products from the factorization of a given labelling at a prescribed cut. The former gives relational morphisms of monoids. The latter gives the equality defining a powerset morphism for generation with a singleton root block, and for permission with any root block. The term *powerset morphism* is local to the note. Closed graph refers to preservation of membership under limits.
 

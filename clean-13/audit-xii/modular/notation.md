@@ -2,7 +2,7 @@
 
 [Project brief](PROJECT-BRIEF.md) · [Frozen source](baseline.tex) · [Working definitions](definitions.md) · [Scientific record](science.md)
 
-The inventory was recovered before editing, then checked against the [integrated source](../../paperman-xii.tex) at SHA-256 `499e7bfccc349858c69d31798cba449a9edaf63ed4d842c7e49b76e6d11dc3cb`. The conventions below are applied. **Author** means the current assignment, [repository guidance](../../../AGENTS.md) or the [previous instructions](../structured/EXPERT-NOTE.md) where retained. **XII** marks a pattern in the baseline. **Modular** refers to the approved §3. **Editorial** marks a choice by the writer, including coordinator guidance. The [author sample](../../../src/main.tex#L285) supplies idiom only.
+The inventory was recovered before editing, then checked against the [integrated source](../../paperman-xii.tex) at SHA-256 `499e7bfccc349858c69d31798cba449a9edaf63ed4d842c7e49b76e6d11dc3cb`. The conventions below are applied. **Author** means the current assignment, [repository guidance](../../../AGENTS.md) or the [previous instructions](../structured/EXPERT-NOTE.md) where retained. **XII** marks a pattern in the baseline. **Modular** refers to the approved §3. **Editorial** marks a choice by the writer, including coordinator guidance. The [author sample](../../../src/main-flawed.tex#L285) supplies idiom only.
 
 ## Symbols by type and role
 

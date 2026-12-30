@@ -2,7 +2,7 @@
 
 [Fixed source](../../versions/v38/paper.tex) · [PDF](../../versions/v38/paper.pdf) · [Structural assessment](structure-v38.md)
 
-After the scientific and structural readings a fresh language editor read the source and PDF with the [authors’ sample](../../../src/main.tex#L423) for voice. The editor received no previous findings. The questions introducing the examples and convergence serve the same purpose as the question about what a sequence of words converges to in the sample. Keep them. The finite-coordinate development reads coherently. The contents of the first page show the argument.
+After the scientific and structural readings a fresh language editor read the source and PDF with the [authors’ sample](../../../src/main-flawed.tex#L423) for voice. The editor received no previous findings. The questions introducing the examples and convergence serve the same purpose as the question about what a sequence of words converges to in the sample. Keep them. The finite-coordinate development reads coherently. The contents of the first page show the argument.
 
 | Location in v38 | Assessment and proposed repair |
 | --- | --- |

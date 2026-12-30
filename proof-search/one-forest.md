@@ -262,7 +262,7 @@ For a fixed-alphabet lattice the pair is for $\lambda$.
 This completes the finite construction. Completeness for this quotient
 follows directly since $u\le_W v$ implies $q(u)\le q(v)$, so
 $\mu v\in S_{\lambda u}$ for every arm of the same $u$. Alternatively
-the general stability implication of [the original draft](../src/main.tex),
+the general stability implication of [the original draft](../src/main-flawed.tex),
 section “Stable implies complete”, uses the profinite forest of $u$
 for $\lambda$. Transfer binary cuts and multiply, transfer a letter's
 marked cut and use the unit triangle on its empty sides, and use that

@@ -24,7 +24,7 @@ The repository root is [dotdepth](/home/micha/src/dotdepth).
 
 Constraints and provenance:
 
-- The user asked that their arXiv version not be consulted. Do **not** read the arXiv version or the local alternative [main-arxiv.tex](../../src/main-arxiv.tex). The manuscript inspected was [main.tex](../../src/main.tex).
+- The user asked that their arXiv version not be consulted. Do **not** read the arXiv version or the local alternative [main-arxiv.tex](../../src/main-arxiv.tex). The manuscript inspected was [main.tex](../../src/main-flawed.tex).
 - This was a side conversation. No subagents were used or contacted, and the parent thread was not messaged.
 - Before this handoff, the side conversation's computations were read-only or in-memory. Existing research files and temporary datasets were inspected, not rewritten. This Markdown file is the requested new artifact.
 - Some statements below are independently proved here; some are results of existing scripts or parent-thread certificates. Their dependence is explicitly identified.
@@ -843,7 +843,7 @@ A fresh exact projected Π₂ oracle run on E955, with nine generators, was stop
 
 | File | Purpose |
 |---|---|
-| [main.tex](../../src/main.tex) | Non-arXiv manuscript; stable-completeness argument, construction, soundness, Algorithm 1, appendix forest proof |
+| [main.tex](../../src/main-flawed.tex) | Non-arXiv manuscript; stable-completeness argument, construction, soundness, Algorithm 1, appendix forest proof |
 | [modified-expansion-sigma3.tex](pdf/modified-expansion-sigma3.tex) | Soundness, termination, 9/10 lifting obstruction |
 | [sigma3-power-before-pair-lemma.tex](sigma3-power-before-pair-lemma.tex) | Soundness of (PB), idempotent-middle lemma, downward-cover consequence |
 | [full_expansion_sigma1.py](../../experiments/full_expansion_sigma1.py) | Expansion multiplication, generation, maxima, graph |

@@ -5,7 +5,7 @@ from itertools import product
 from pathlib import Path
 from runpy import run_path
 
-checks = run_path(str(Path(__file__).resolve().parents[1] / "clean-12/records/check-examples.py"))
+checks = run_path(str(Path(__file__).resolve().parents[1] / "archive/clean-12/records/check-examples.py"))
 generate = checks["generate"]
 preorder = checks["next_relation"]
 a, b, c = (1, 2, 0), (2, 1, 0), (1, 1, 1)

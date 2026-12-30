@@ -2,7 +2,7 @@
 
 [Baseline PDF](../../versions/v48/paper.pdf) · [Source](../../versions/v48/paper.tex) · [Project guidance](../../PROJECT-BRIEF.md#voice-of-the-paper) · [Previous review](language-v48.md)
 
-The authors asked for the voice of the [sample abstract](../../../src/main.tex#L113) throughout the full paper. The baseline source, PDF, project brief, science and reviews match the archive. All 183 archived files were hashed before editing. The guidance belongs to this repository and the project brief. The installed TCS-writing framework remains unchanged.
+The authors asked for the voice of the [sample abstract](../../../src/main-flawed.tex#L113) throughout the full paper. The baseline source, PDF, project brief, science and reviews match the archive. All 183 archived files were hashed before editing. The guidance belongs to this repository and the project brief. The installed TCS-writing framework remains unchanged.
 
 ## Editorial decisions
 

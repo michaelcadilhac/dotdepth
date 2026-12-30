@@ -1,6 +1,6 @@
 # Stopping the lower computation without finite refinements
 
-Research note for [clean-9, revision E](../clean-9/main.tex). The numbering is that of the [frozen manuscript](../clean-9/records/current.sha256). This argument replaces the use of the upper bound in §§3–4 and 7. It uses the lower soundness proof, the deletion and generator lemmas, and the greatest-set theorem of §5. In particular, the finite approximations used **inside the proof** of Theorem 20 remain.
+Research note for [clean-9, revision E](../archive/clean-9/main.tex). The numbering is that of the [frozen manuscript](../archive/clean-9/records/current.sha256). This argument replaces the use of the upper bound in §§3–4 and 7. It uses the lower soundness proof, the deletion and generator lemmas, and the greatest-set theorem of §5. In particular, the finite approximations used **inside the proof** of Theorem 20 remain.
 
 ## What to look for in the computed tables
 

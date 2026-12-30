@@ -1,6 +1,6 @@
 # One round suffices as a primitive
 
-The [original draft](../src/main.tex), §§III–VIII, makes the local
+The [original draft](../src/main-flawed.tex), §§III–VIII, makes the local
 stability law explain the entire algorithm. The [pointwise proof](pointwise-expansion-proof.md)
 solves the three-source problem. Its [audit](pointwise-expansion-audit.md)
 identifies the remaining cost of following a lower comparison back

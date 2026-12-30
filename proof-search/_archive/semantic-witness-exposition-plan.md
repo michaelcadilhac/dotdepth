@@ -4,7 +4,7 @@
 
 A pair tells us that *some* word with the first image works. To use two pairs together we may need the same word twice. Take the quotient on \(a,b,x,y\) that identifies all words longer than three with zero and imposes \(ab=ba\). The image of \(ab\) has exactly two representatives, even among profinite words. At \(\Sigma_1[<]\) it reaches the image of \(axb\) by scattered inclusion, and it reaches the image of \(bya\). Those two target fibres are singletons. The first requires \(ab\), the second \(ba\). There is no common first word.
 
-Now return to the insertion in [the manuscript's discussion of the difficulty](../../src/main.tex#L948). We already know how to move from one word \(h\) to each of several alternatives. We want to put a middle word \(z\) between two of them. In pure order, the enabling comparison goes **from the middle to the old source** one level down. Ask for the following witnesses together.
+Now return to the insertion in [the manuscript's discussion of the difficulty](../../src/main-flawed.tex#L948). We already know how to move from one word \(h\) to each of several alternatives. We want to put a middle word \(z\) between two of them. In pure order, the enabling comparison goes **from the middle to the old source** one level down. Ask for the following witnesses together.
 
 \[
  z\le_{j-1}h,\qquad h\le_j u_f\quad(f\in F).

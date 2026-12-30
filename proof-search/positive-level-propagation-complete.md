@@ -17,7 +17,7 @@ $$
 
 The upper word of the lower comparison is itself the common first word of the other two. We will see why the computation can keep the value of $z$ alone, provided it can ask for all these comparisons together.
 
-The [short statement](_archive/pdf/positive-level-propagation-fresh.tex) and the [local manuscript](../src/main.tex) provide the notation. All the propagation arguments are given below. The principal steps are [the basic theorem](#the-basic-one-step-theorem), [the extension](#allowing-a-condition-on-one-upper-word), [semantic saturation](#semantic-saturation), [computing the first step](#computing-the-first-step), [computing a higher step](#computing-a-higher-step) and [the decisions and corollaries](#decisions-and-corollaries).
+The [short statement](_archive/pdf/positive-level-propagation-fresh.tex) and the [local manuscript](../src/main-flawed.tex) provide the notation. All the propagation arguments are given below. The principal steps are [the basic theorem](#the-basic-one-step-theorem), [the extension](#allowing-a-condition-on-one-upper-word), [semantic saturation](#semantic-saturation), [computing the first step](#computing-the-first-step), [computing a higher step](#computing-a-higher-step) and [the decisions and corollaries](#decisions-and-corollaries).
 
 ## Words, languages and comparisons
 
@@ -759,7 +759,7 @@ $$
 
 **Proof.** Take $\mathcal C=\{\emptyset,A^*\}$ and $Q,S$ one-element monoids. The only coordinate fibre is $A^*$. For $H^2=H$ the comparison $H\le_{\mathcal C}HzH$ always holds, hence $H\le_P HzH$ by insertion. Return the unique value if both inputs contain it, and otherwise return the empty set. These are precisely the required choices since $H=z=\varepsilon$ witnesses the first case. For paths delete edges with empty sets and test for an accepting path, allowing an empty path. Emptiness is immediate. Theorem 1 applies.
 
-Here $\Sigma_i[<]$ is the existential-first fragment of first-order word logic with order and letter predicates, with at most $i$ alternating quantifier blocks, and $\Pi_i[<]$ is its complement class. At zero both classes are $\{\emptyset,A^*\}$. On $A^*$, including the empty word, we take the convention of the following Pin–Weil characterization. We use the result of Jean-Éric Pin and Pascal Weil, *Polynomial closure and unambiguous product* (1997, [local bibliography](../src/bib.bib)), in the form stated in the [local manuscript](../src/main.tex) for $\Sigma_i$ and $\Pi_{i-1}$,
+Here $\Sigma_i[<]$ is the existential-first fragment of first-order word logic with order and letter predicates, with at most $i$ alternating quantifier blocks, and $\Pi_i[<]$ is its complement class. At zero both classes are $\{\emptyset,A^*\}$. On $A^*$, including the empty word, we take the convention of the following Pin–Weil characterization. We use the result of Jean-Éric Pin and Pascal Weil, *Polynomial closure and unambiguous product* (1997, [local bibliography](../src/bib.bib)), in the form stated in the [local manuscript](../src/main-flawed.tex) for $\Sigma_i$ and $\Pi_{i-1}$,
 
 $$
  \Sigma_{i+1}[<]=\operatorname{Pol}(\Pi_i[<])\qquad(i\ge0).

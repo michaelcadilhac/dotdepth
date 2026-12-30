@@ -1,6 +1,6 @@
 # A simpler proof of the stable expansion theorem
 
-The [original draft](../src/main.tex), §§III–VIII, gives the reader one
+The [original draft](../src/main-flawed.tex), §§III–VIII, gives the reader one
 finite object, a reason it is hard to build, and a local law that explains
 the algorithm. Its proposed iteration is unreliable. The
 [audited construction](exact-audit.md) already proves the theorem at

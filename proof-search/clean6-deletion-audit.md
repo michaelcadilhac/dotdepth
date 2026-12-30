@@ -5,7 +5,7 @@
 I found no unsupported implication in the three claims of
 [the proposal](clean6-deletion.md) or in
 [the approximation claim](clean6-approximation.md).
-I first worked from the claims and [clean-6](../clean-6/main.tex).
+I first worked from the claims and [clean-6](../archive/clean-6/main.tex).
 I then checked the proofs in [the finite search](clean6-finite-search.md),
 [the intrinsic search](clean6-intrinsic-search.md) and the approximation note.
 The proofs below give the dependencies and the precise scope of the decision.

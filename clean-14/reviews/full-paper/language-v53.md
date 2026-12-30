@@ -2,7 +2,7 @@
 
 [Source](../../versions/v53/paper.tex) · [PDF](../../versions/v53/paper.pdf) · [v52 archive](../../versions/v52/) · [Authorial convention](../../PROJECT-BRIEF.md#notation-and-diction) · [References and length](references-v53.md)
 
-The authors asked that the paper use the established term or its notation whenever one exists. A fresh TCS-writing language editor read all 3,278 lines and all 33 PDF pages, compared the 61 groups of changes with v52 and inspected the rendered formulas on pp. 3, 5, 9, 12, 25 and 33. The editor used the authors’ [voice sample](../../../src/main.tex#L144).
+The authors asked that the paper use the established term or its notation whenever one exists. A fresh TCS-writing language editor read all 3,278 lines and all 33 PDF pages, compared the 61 groups of changes with v52 and inspected the rendered formulas on pp. 3, 5, 9, 12, 25 and 33. The editor used the authors’ [voice sample](../../../src/main-flawed.tex#L144).
 
 ## Findings
 

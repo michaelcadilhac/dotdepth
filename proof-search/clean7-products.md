@@ -1,6 +1,6 @@
 # Computing the common witnesses by adjoining power monoids
 
-Proof search on [clean-7 Q](../clean-7/main.tex). The manuscript is unchanged. The question is whether the finite recursion needs trees. The same argument works with successive products and one numerical bound on each power factor. We still need to know how the products were formed. Simon's factorization forests in §5 have a separate purpose.
+Proof search on [clean-7 Q](../archive/clean-7/main.tex). The manuscript is unchanged. The question is whether the finite recursion needs trees. The same argument works with successive products and one numerical bound on each power factor. We still need to know how the products were formed. Simon's factorization forests in §5 have a separate purpose.
 
 ## What one comparison adds
 
@@ -98,7 +98,7 @@ Pass to a subsequence with fixed premise tuple $p$, middle $m$ and output $r$. C
 * **Level.** Let $\mu(a)=a$ into $M=\{1,a,0\}$ with $a^2=0$. In $M\times 2^M$, $(1,\{1,a\})$ occurs at level one by inserting $a$ at $\varepsilon$. At level two only $\varepsilon$ has image $1$, and $\{\varepsilon\}$ belongs to the level. No word above it has image $a$.
 * **Restrictions inside a power.** Let $\mu(a)=g$ generate $C_4$, and put $H=\{1,g^2\}$. At level two both $(1,\{1\})$ and $(1,H)$ allow a strict insertion of $g$. Use $a^4$ for the former. For the latter, first insert $g^2$ at $a^4$ using $a^2$ to obtain $H$ at $a^\omega$, and use $a$ as middle word. The two reversed calls have identical products and letter maps. Their inner bounds are respectively $16$ and $4$, since $HY$ ranges over unions of the two cosets. At $16$ the inner problem gives only singletons. At $4$ it still gives $(1,H)$. In the latter outer level-one call, insert $(1,H)$ at the unit to get $(1,\{(1,\{1\}),(1,H)\})$. In the former this is impossible by (11). This distinguishes whole outputs. It does not disprove all alternative algorithms for an individual query.
 
-As a finite check, in the two-coordinate test in [the Q script](../clean-7/records/check-examples.py) replace the smaller permission set $P\setminus\{(j,F)\}$ by $\{(k,U)\in P:k\ne j\ \text{or}\ c(U)>c(F)\}$. Running this variant in memory gave the same results as simultaneous saturation in all 941 cases on 14 multiplication tables of size at most three and the 16 cases on $C_4$. These are level-one comparisons only.
+As a finite check, in the two-coordinate test in [the Q script](../archive/clean-7/records/check-examples.py) replace the smaller permission set $P\setminus\{(j,F)\}$ by $\{(k,U)\in P:k\ne j\ \text{or}\ c(U)>c(F)\}$. Running this variant in memory gave the same results as simultaneous saturation in all 941 cases on 14 multiplication tables of size at most three and the 16 cases on $C_4$. These are level-one comparisons only.
 
 ## Reading and terminology
 

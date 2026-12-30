@@ -131,7 +131,7 @@ They give no optimality claim for its length.
 
 ## Articulation
 
-**10/10** on the scale of [the original](../src/main.tex) at 10
+**10/10** on the scale of [the original](../src/main-flawed.tex) at 10
 and the [pointwise proof](pointwise-expansion-proof.md) at 9.8.
 The worked reversal now connects (7) directly to (5). I checked its
 second rewrite independently. The first request leaves $2r+1$ rounds

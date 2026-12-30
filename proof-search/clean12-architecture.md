@@ -1,6 +1,6 @@
 # Two finite approximations to the common-witness relation
 
-Proof search on [clean-12 F](../clean-12/main.tex). The manuscript and Algorithm 1 are unchanged. This note uses its definitions and numbering. The branch on termination below revisits an idea from [clean-9](../clean-9/main.tex) in the setting of the stronger theorem of clean-12.
+Proof search on [clean-12 F](../archive/clean-12/main.tex). The manuscript and Algorithm 1 are unchanged. This note uses its definitions and numbering. The branch on termination below revisits an idea from [clean-9](../archive/clean-9/main.tex) in the setting of the stronger theorem of clean-12.
 
 ## The proposed architecture
 

@@ -25,8 +25,8 @@ statements about particular monoids.
 
 ## Earlier search for a stable expansion
 
-The following sections record the work around [clean-1/main.tex](../clean-1/main.tex)
-([PDF](../clean-1/main.pdf)). The aim was to construct a sound, stable
+The following sections record the work around [clean-1/main.tex](../archive/clean-1/main.tex)
+([PDF](../archive/clean-1/main.pdf)). The aim was to construct a sound, stable
 finite expansion from lower-level information and deduce completeness
 from stability.
 

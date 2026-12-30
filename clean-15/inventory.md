@@ -77,7 +77,7 @@ The following rows reproduce the source dependencies. Section numbers in these r
 
 ## First complete draft
 
-The proof order in the 13 sections is introduction, overview, preliminaries, factors, trees, generation, attachment, roots, ordinary, arbitrary, soundness, replacement, applications. These names are the input file stems in paper.tex. The [developmental comments](reviews/development.md) and [verified source choices](science/sources.md) give the scope of the first pass. The later author instructions require the LIPIcs title and wording of the abstract from src/main.tex where mathematically compatible, and the applicable Related work from clean-14. The transfer claim, root theorem, failure and comparison arguments and algorithms follow XII. This is a working index, separate from the rendered paper.
+The proof order in the 13 sections is introduction, overview, preliminaries, factors, trees, generation, attachment, roots, ordinary, arbitrary, soundness, replacement, applications. These names are the input file stems in paper.tex. The [developmental comments](reviews/development.md) and [verified source choices](science/sources.md) give the scope of the first pass. The later author instructions require the LIPIcs title and wording of the abstract from src/main-flawed.tex where mathematically compatible, and the applicable Related work from clean-14. The transfer claim, root theorem, failure and comparison arguments and algorithms follow XII. This is a working index, separate from the rendered paper.
 
 | Additional role | Declaration | Uses and checks |
 | --- | --- | --- |
@@ -103,7 +103,7 @@ The final local pass before the first independent reading separates enumeration 
 
 This entry updates the draft-specific rows above. See the [handoff](IMPORTED-FROM-v14.md), [complete readings](reviews/complete.md), [scientific check](science/README.md#prospective-revision-after-v1) and [sources](science/sources.md#references-after-the-review-of-v1).
 
-The title and scope of the abstract are retained. The abstract now explains the disjointness condition on the members of a cover. The names, affiliations and order come from [the author sample](../src/main.tex#L91). The four ORCIDs use the full links expected in argument four of the LIPIcs class. The first uses the author's correction to 0000-0001-5420-8761. The contact and funding fields are empty. The contents follows the title page.
+The title and scope of the abstract are retained. The abstract now explains the disjointness condition on the members of a cover. The names, affiliations and order come from [the author sample](../src/main-flawed.tex#L91). The four ORCIDs use the full links expected in argument four of the LIPIcs class. The first uses the author's correction to 0000-0001-5420-8761. The contact and funding fields are empty. The contents follows the title page.
 
 | Module | Definition or example | Use |
 | --- | --- | --- |

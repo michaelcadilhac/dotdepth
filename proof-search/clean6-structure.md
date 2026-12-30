@@ -1,6 +1,6 @@
 # Start with the output
 
-Proposed outline for discussion. The [baseline](../clean-6/main.tex) remains unchanged. The mathematical proposal is [deletion](clean6-deletion.md).
+Proposed outline for discussion. The [baseline](../archive/clean-6/main.tex) remains unchanged. The mathematical proposal is [deletion](clean6-deletion.md).
 
 The reader is promised a decision on a finite input. The first object of computation after the input morphism is $\mathcal T_j$. At each subsequent step the question is again which tuples occur at *some* word. The tree records the type of a tuple and the insertions still allowed. It does not represent a profinite word.
 

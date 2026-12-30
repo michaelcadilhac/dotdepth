@@ -1,6 +1,6 @@
 # Revising the presentation of the full paper
 
-The author requested a results-only abstract, an introduction in the voice of [the supplied sample](../../../src/main.tex), a body readable from Preliminaries, a review of heading levels and explicit proofs of substantive claims. The starting point is [v32](../../versions/v32/paper.tex). Its [PDF](../../versions/v32/paper.pdf) was already archived. Both files were compared byte for byte before editing. The [brief](../../versions/v32/PROJECT-BRIEF.md), [science](../../versions/v32/science/) and [reviews](../../versions/v32/reviews/) were copied and compared with the live records. The accepted complete proof and structured note keep their own archives.
+The author requested a results-only abstract, an introduction in the voice of [the supplied sample](../../../src/main-flawed.tex), a body readable from Preliminaries, a review of heading levels and explicit proofs of substantive claims. The starting point is [v32](../../versions/v32/paper.tex). Its [PDF](../../versions/v32/paper.pdf) was already archived. Both files were compared byte for byte before editing. The [brief](../../versions/v32/PROJECT-BRIEF.md), [science](../../versions/v32/science/) and [reviews](../../versions/v32/reviews/) were copied and compared with the live records. The accepted complete proof and structured note keep their own archives.
 
 ## Architectural reconstruction
 

@@ -4,7 +4,7 @@
 
 ## Decisions before writing
 
-The author asked for a first-year TCS reader who has never studied topology. The comparison passage in the [authors' sample](../../../src/main.tex#L423) starts with eventual constancy in a finite monoid, illustrates it by factorial powers and asks what such a sequence converges to. The revised preliminaries keep this progression. The coordinates are the resulting images, so there is no second construction of the free profinite monoid by equivalence classes of sequences.
+The author asked for a first-year TCS reader who has never studied topology. The comparison passage in the [authors' sample](../../../src/main-flawed.tex#L423) starts with eventual constancy in a finite monoid, illustrates it by factorial powers and asks what such a sequence converges to. The revised preliminaries keep this progression. The coordinates are the resulting images, so there is no second construction of the free profinite monoid by equivalence classes of sequences.
 
 The [earlier architectural reconstruction](plan-v33.md) remains applicable. The architect recommended keeping the coordinates, proving a fact on cuts before splitting, and stating the common choice of finite tests in §4.3 where its exact hypotheses become available. This keeps existence of the quotients in attainment separate from the inputs of the recursive computation. The simplifier independently recovered a choice of a single refinement for each of three applications. An alternative would select finitely many classes of different quotients, retaining a center in each. The single refinement suffices because the representative is only required to lie in the original class. The paper need not develop both arguments.
 

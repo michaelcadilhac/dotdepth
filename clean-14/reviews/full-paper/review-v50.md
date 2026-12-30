@@ -28,7 +28,7 @@ A focused recheck by the same reader, including any further wording changes and 
 
 ## Independent language review
 
-A fresh language editor read the entire v50 source and the text of all 34 pages, with the authors’ samples from the [abstract](../../../src/main.tex#L113), [introduction](../../../src/main.tex#L143), [preliminaries](../../../src/main.tex#L285) and [convergence](../../../src/main.tex#L424). The editor found the voice consistent overall. The opening questions lead to separate mathematical choices. The explanation of a shared premise with a possibly different middle and the distinction between the two suffixes in §5.4 each prevent a concrete misreading.
+A fresh language editor read the entire v50 source and the text of all 34 pages, with the authors’ samples from the [abstract](../../../src/main-flawed.tex#L113), [introduction](../../../src/main-flawed.tex#L143), [preliminaries](../../../src/main-flawed.tex#L285) and [convergence](../../../src/main-flawed.tex#L424). The editor found the voice consistent overall. The opening questions lead to separate mathematical choices. The explanation of a shared premise with a possibly different middle and the distinction between the two suffixes in §5.4 each prevent a concrete misreading.
 
 The first and last paragraphs of the abstract can stand. In the middle paragraph replace the repeated “decidability of separation” with a sentence whose subject is separation by the base or by its polynomial closure. Keep the fixed alphabet and base, finite idempotent index and uniformity in the level explicit.
 

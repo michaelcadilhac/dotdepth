@@ -36,7 +36,7 @@ group oracle and effective base hypotheses. The mixed example verifies
 why the first jump retains $C$. Ordinary separation alone for an
 arbitrary positive variety remains open here.
 
-**Articulation · 9.8/10.** On the scale of [the original](../src/main.tex)
+**Articulation · 9.8/10.** On the scale of [the original](../src/main-flawed.tex)
 at 10 and [the preceding proof](stable-expansion-proof.md) at 9.5,
 the pointwise identity explains why one target suffices. The remaining
 expository cost is tracing the call from the output construction back

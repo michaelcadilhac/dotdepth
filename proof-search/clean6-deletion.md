@@ -2,7 +2,7 @@
 
 [Worked example](clean6-example.md) · [Contents and transitions](clean6-structure.md) · [Independent proof audit](clean6-deletion-audit.md)
 
-The [current manuscript](../clean-6/main.tex) is unchanged. The proposed proof replaces prescribed sequences of rounds with one prohibition at a time. The algorithm acts on finite monoids throughout. A closed relation at profinite words specifies the meaning of each finite output.
+The [current manuscript](../archive/clean-6/main.tex) is unchanged. The proposed proof replaces prescribed sequences of rounds with one prohibition at a time. The algorithm acts on finite monoids throughout. A closed relation at profinite words specifies the meaning of each finite output.
 
 The main input is still one morphism $\mu:A^*\to M$ and a level $j>0$. The output is still
 

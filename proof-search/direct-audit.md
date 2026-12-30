@@ -91,7 +91,7 @@ between the two alphabets for canonical pairs needs inverse morphism
 closure in both directions.
 
 The forest implication used after the construction is exactly the
-decomposition of [the original draft](../src/main.tex), theorem
+decomposition of [the original draft](../src/main-flawed.tex), theorem
 `forest` in the section on stability implying completeness. The middle
 at an idempotent node shares its idempotent state with both shallow
 flanks. Transfer the two cuts and use the lower pair for this middle.

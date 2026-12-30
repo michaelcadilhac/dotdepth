@@ -1,6 +1,6 @@
 # Keep the source itself
 
-The [original difficulty](../src/main.tex) is the mismatch of three first
+The [original difficulty](../src/main-flawed.tex) is the mismatch of three first
 words. The [audited proof](stable-expansion-proof.md) answers it locally,
 then leaves the reader with a second question. Why does an algorithm
 about one source have to replace it by a word agreeing on all lower

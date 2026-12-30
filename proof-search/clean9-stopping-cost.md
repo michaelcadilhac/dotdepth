@@ -1,6 +1,6 @@
 # The cost of deciding when to stop
 
-Proof search on [clean-9 E](../clean-9/main.tex), continuing the [intrinsic stopping argument](clean9-intrinsic-stopping.md). No changes to the manuscript. Here $O_n$ always means the table $O_n^{(N)}$ computed at the current cutoff $N$.
+Proof search on [clean-9 E](../archive/clean-9/main.tex), continuing the [intrinsic stopping argument](clean9-intrinsic-stopping.md). No changes to the manuscript. Here $O_n$ always means the table $O_n^{(N)}$ computed at the current cutoff $N$.
 
 **Recommendation.** Use one counter per coordinate in both the algorithm and the proof. Reuse the level-one answer in the same tables to rule out impossible comparisons. The check takes polynomial time in the size of the explicit lower tables, with no additional oracle calls. The depth required to pass the check is a separate cost. Even a polynomial test can be expensive if it asks for one more power monoid.
 

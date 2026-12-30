@@ -6,7 +6,7 @@
 
 Revise only [Paperman XII](../../paperman-xii.tex), its PDF and the present records. The mathematical change is the fully modular argument approved by the author after the comparison of §3. Elsewhere check notation, terminology, definition order, algorithmic status and the consequences of the revision. Preserve earlier notes and reviews. The [baseline](baseline.tex) has SHA-256 `25655fe1f16a047818338a0cae1c5c486b07fd67b95ca7b466ca40e7f3d65755`. Its ten-page PDF has SHA-256 `fc53592e6f7cbc614c2b8a7cca102bb3a6fd771c344f0e01945e94a9d47499fa`.
 
-Keep the six-section expert note. A specialist in algebraic language theory knows finite monoids, separation, polynomial closure, classical factorization forests and the usual finite-coordinate arguments for profinite words. Assume no previous knowledge of this proof. Use sequences and finite morphisms per [the project conventions](../../../AGENTS.md). Use the [authors' sample](../../../src/main.tex) and [voice guide](../../../clean-14/PROJECT-BRIEF.md#voice-of-the-paper) for style only. The proof, its scope and its inputs come from XII. Preserve the present typography and density.
+Keep the six-section expert note. A specialist in algebraic language theory knows finite monoids, separation, polynomial closure, classical factorization forests and the usual finite-coordinate arguments for profinite words. Assume no previous knowledge of this proof. Use sequences and finite morphisms per [the project conventions](../../../AGENTS.md). Use the [authors' sample](../../../src/main-flawed.tex) and [voice guide](../../../clean-14/PROJECT-BRIEF.md#voice-of-the-paper) for style only. The proof, its scope and its inputs come from XII. Preserve the present typography and density.
 
 ## Scientific decisions
 

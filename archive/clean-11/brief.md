@@ -1,0 +1,5 @@
+# Separation in the alternation hierarchy
+
+Start from [clean-10 upper/lower E](../clean-10/upper-lower.tex) and preserve the earlier directories. Deliver one complete LIPIcs paper in main.tex with Algorithm 1 unchanged. Keep the original notation of [src/main.tex](../../src/main-flawed.tex) wherever applicable. The audience is a first-year TCS doctoral student oriented toward ICALP Track B. No length limit. Build with latexmk, pdfLaTeX and Biber.
+
+Replace the recursive classes of comparisons in the proof of lower convergence by the direct deletion and reversal argument, including the extension to group languages. Include the characterization of realizable tuples at every depth as a corollary. After drafting, compare the terminology and concepts with [clean-7](../clean-7/main.tex), retaining only distinctions that help the proof. Keep [CHARLES.md](../../CHARLES.md) in mind. Use local tcs-writer (72c834e), the [student scope rule](harness/STUDENT.md) and [mathematical-exposition](../../.agents/skills/tcs-writer/mathematical-exposition/SKILL.md). Use only local material. No arXiv. Keep separate records in records/ and reviews/.

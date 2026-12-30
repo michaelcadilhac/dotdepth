@@ -1,6 +1,6 @@
 # What is computed at every depth?
 
-Research note for [clean-11 F](../clean-11/main.tex), using its notation and numbering. The proposed main route preserves Algorithm 1 and the original tests in §7. It retains the stronger corollary. No change to the manuscript is part of this search.
+Research note for [clean-11 F](../archive/clean-11/main.tex), using its notation and numbering. The proposed main route preserves Algorithm 1 and the original tests in §7. It retains the stronger corollary. No change to the manuscript is part of this search.
 
 ## 1. A single operation at a fixed depth
 

@@ -8,7 +8,7 @@
 
 Use an established term or its usual notation whenever it expresses the concept. In §1.2 the example now leads directly to the question of finding \(u\in X\) and \(v\in Y\) such that every language in the class containing \(u\) also contains \(v\). For a profinite word the corresponding assertion uses membership in the closure. Words satisfy sentences, automata accept words and morphisms recognize languages.
 
-No language is called a “test” and no word “passes” a language. Of the five remaining uses of “test” or “testing”, four are decision steps and one concerns predicates on positions, as in the [authors’ example](../../../src/main.tex#L144). Established expressions such as “piecewise testable” and “pass to a subsequence” retain their usual meanings. The paper uses “identity” for the monoid identity and retains “unit vector”.
+No language is called a “test” and no word “passes” a language. Of the five remaining uses of “test” or “testing”, four are decision steps and one concerns predicates on positions, as in the [authors’ example](../../../src/main-flawed.tex#L144). Established expressions such as “piecewise testable” and “pass to a subsequence” retain their usual meanings. The paper uses “identity” for the monoid identity and retains “unit vector”.
 
 ## Review and final change
 

@@ -211,7 +211,7 @@ accept a cover. For any onto input $\mu:A^*\to M$ choose lifts of the
 letters into $N$ and restrict to the submonoid they generate. Its
 pairs map to pairs on $N$ by inclusion. Common sources over $M$ transfer
 to $A$ by choosing a $\mu$-representative for each element of $M$.
-The proof in [the original draft](../src/main.tex), Section
+The proof in [the original draft](../src/main-flawed.tex), Section
 “Stable implies complete”, puts each upper image of a profinite word
 in the support of its lift. Specifically, factorization at a binary
 node uses multiplicativity, and at an idempotent node the two shallow
