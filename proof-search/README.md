@@ -6,6 +6,19 @@ cover all positive alternation levels. The [Boolean extension](boolean-all-level
 came later. See the [project history](../README.md#history) for dates and the
 [current paper](../clean-15/) for the proof used today.
 
+## Separation and polynomial closure
+
+Both constructions give a positive variety with uniformly decidable covering
+and separation for which separation becomes recursively enumerable complete
+after polynomial closure.
+
+* [Varying alphabet](positive-variety-separation.md) ([PDF](positive-variety-separation.pdf)).
+  A finite basis of words gives a direct algorithm for computing the least
+  language in the variety containing a given regular language.
+* [Fixed binary alphabet](positive-variety-separation-binary.md) ([PDF](positive-variety-separation-binary.pdf)).
+  A different variety gives the reduction over two letters by encoding the
+  machine index in the spacing of long gaps.
+
 ## Earlier research programme
 
 For new research, read the [proof-search guidelines](../CHARLES.md).
